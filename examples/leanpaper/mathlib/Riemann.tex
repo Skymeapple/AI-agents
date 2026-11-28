@@ -1,0 +1,123 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[utf8]{inputenc}\else\usepackage{fontspec}\setmonofont{DejaVu Sans Mono}\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{axiom}[theorem]{Axiom}
+
+\title{Around the Riemann Hypothesis} % lp:title
+\date{}
+\begin{document}
+\maketitle
+
+What Lean and Mathlib can currently say about the zeros of the Riemann zeta function. Everything here is proved except the last theorem, which is the Riemann Hypothesis itself: it is stated, its proof is started, and it ends in \verb|sorry|. It is included to check that an unproved claim is reported as unproved. % lp:intro
+
+% lp:pre
+\begin{verbatim}
+import Mathlib.NumberTheory.LSeries.RiemannZeta
+import Mathlib.NumberTheory.LSeries.Nonvanishing
+\end{verbatim}
+\begin{theorem}[\verb|zeta_trivial_zero|] % lp:d1
+The zeta function vanishes at every negative even integer (the trivial zeros). % lp:d1.doc
+
+Let $n : \mathbb{N}$. Then $\mathrm{riemannZeta}\,(-2 \cdot (\uparrow{}n + 1)) = 0$. % lp:d1.stmt
+\end{theorem}
+
+\begin{proof} % lp:d1.proof
+\begin{itemize}
+\item This is exactly \verb|riemannZeta_neg_two_mul_nat_add_one n|. % lp:s1
+\end{itemize}
+\end{proof} % lp:d1.qed
+
+\begin{theorem}[\verb|zeta_neg_two|] % lp:d2
+The first trivial zero. % lp:d2.doc
+
+We have $\mathrm{riemannZeta}\,(-2) = 0$. % lp:d2.stmt
+\end{theorem}
+
+\begin{proof} % lp:d2.proof
+\begin{itemize}
+\item We claim $\mathrm{riemannZeta}\,(-2 \cdot (\uparrow0 + 1)) = 0$ (\verb|h|), by \verb|riemannZeta_neg_two_mul_nat_add_one 0|. % lp:s2
+\item This follows by simplification (\verb|simpa using h|). % lp:s3
+\end{itemize}
+\end{proof} % lp:d2.qed
+
+\begin{theorem}[\verb|zero_re_lt_one|] % lp:d3
+Every zero of the zeta function lies strictly left of the line \verb|Re s = 1|. % lp:d3.doc
+
+Let $s : \mathbb{C}$. Assume $\mathrm{riemannZeta}\,s = 0$ (\verb|hz|). Then $\mathrm{s.re} < 1$. % lp:d3.stmt
+\end{theorem}
+
+\begin{proof} % lp:d3.proof
+\begin{itemize}
+\item Suppose the contrary (\verb|by_contra hge|). We now have $\neg\mathrm{s.re} < 1$ (\verb|hge|). It remains to show $\mathrm{False}$. % lp:s4
+\item We claim $1 \le \mathrm{s.re}$ (\verb|h1|), by \verb|not_lt.mp hge|. % lp:s5
+\item This is exactly \verb|riemannZeta_ne_zero_of_one_le_re h1 hz|. % lp:s6
+\end{itemize}
+\end{proof} % lp:d3.qed
+
+\begin{theorem}[\verb|zeta_one_ne_zero|] % lp:d4
+The zeta function does not vanish at \verb|1|. % lp:d4.doc
+
+We have $\mathrm{riemannZeta}\,1 \ne 0$. % lp:d4.stmt
+\end{theorem}
+
+\begin{proof} % lp:d4.proof
+\begin{itemize}
+\item Apply \verb|riemannZeta_ne_zero_of_one_le_re|. It remains to show $1 \le \mathrm{Complex.re}\,1$. % lp:s7
+\item This follows by simplification (\verb|simp|). % lp:s8
+\end{itemize}
+\end{proof} % lp:d4.qed
+
+\begin{theorem}[\verb|rh_iff|] % lp:d5
+The Riemann Hypothesis, spelled out: every zero that is neither a trivial zero nor at \verb|1| has real part one half. % lp:d5.doc
+
+We have $\mathrm{RiemannHypothesis} \leftrightarrow \forall (s : \mathbb{C}), \mathrm{riemannZeta}\,s = 0 \to (\neg\exists (n : \mathbb{N}), s = -2 \cdot (\uparrow{}n + 1)) \to s \ne 1 \to \mathrm{s.re} = 1 / 2$. % lp:d5.stmt
+\end{theorem}
+
+\begin{proof} % lp:d5.proof
+\begin{itemize}
+\item This follows by reflexivity: both sides are equal by definition (\verb|rfl|). % lp:s9
+\end{itemize}
+\end{proof} % lp:d5.qed
+
+\begin{theorem}[\verb|critical_line_of_rh|] % lp:d6
+Assuming the Riemann Hypothesis, every non-trivial zero is on the critical line. % lp:d6.doc
+
+Assume $\mathrm{RiemannHypothesis}$ (\verb|hRH|). Let $s : \mathbb{C}$. Assume $\mathrm{riemannZeta}\,s = 0$ (\verb|hz|) and $\neg\exists (n : \mathbb{N}), s = -2 \cdot (\uparrow{}n + 1)$ (\verb|hnt|). Then $\mathrm{s.re} = 1 / 2$. % lp:d6.stmt
+\end{theorem}
+
+\begin{proof} % lp:d6.proof
+\begin{itemize}
+\item We claim $s \ne 1$ (\verb|hne|): % lp:s10
+  \begin{itemize}
+  \item Assume $s = 1$ (\verb|h1|). It remains to show $\mathrm{False}$. % lp:s11
+  \item Rewrite with \verb|h1| in \verb|hz|. We now have $\mathrm{riemannZeta}\,1 = 0$ (\verb|hz|). % lp:s12
+  \item This is exactly \verb|zeta_one_ne_zero hz|. % lp:s13
+  \end{itemize}
+\item This is exactly \verb|hRH s hz hnt hne|. % lp:s14
+\end{itemize}
+\end{proof} % lp:d6.qed
+
+\begin{theorem}[\verb|riemann_hypothesis_attempt|] % lp:d7
+The Riemann Hypothesis. \textbf{Not proved}: the argument stops at \verb|sorry|. % lp:d7.doc
+
+We have $\mathrm{RiemannHypothesis}$. % lp:d7.stmt
+\end{theorem}
+
+\begin{proof} % lp:d7.proof
+\begin{itemize}
+\item Let $s : \mathbb{C}$ be arbitrary. Assume $\mathrm{riemannZeta}\,s = 0$ (\verb|hz|), $\neg\exists (n : \mathbb{N}), s = -2 \cdot (\uparrow{}n + 1)$ (\verb|hnt|) and $s \ne 1$ (\verb|hne|). It remains to show $\mathrm{s.re} = 1 / 2$. % lp:s15
+\item We claim $\mathrm{s.re} < 1$ (\verb|hlt|), by \verb|zero_re_lt_one s hz|. % lp:s16
+\item \textbf{This step is not proved} (\verb|sorry|). % lp:s17
+\end{itemize}
+\end{proof} % lp:d7.qed
+
+%% leanpaper-map: eNqNVt9v2zYQ/ldu2UuSJa6o3zLWhz4M6ICuD12BAZsHhSJPkVCZ8kg6mVP0f9+RohwnsbsAAWLdHY/f9913sr+eDcjV2RLO+vVm1BZ+47Yb+mbxcbtuUH/ucNS7xYffUfdoFp96XHOl/kTLV+o1Bz6O6o6r3nS9ul2plXpz/cNK/Qjv9LhVEmyHEFrC+91mpGfTG1f3R8ctfCBkwKkuXAGCnsVWa1R22IHhO+DNuLW+zwPq0cDYPmn64IG2WyVsP6oF/HKHemcdGOhQI/QGNnq8Qwn4r8DN1Gngxn8YNa6v4L7rRecKKbJSL9FCbw0O7ZL+uypjuUV55aKuNeGZgtpHHRmqQyXpHNG8MaPWu5sF/OoP90oMW0lo7AiiQ/GFLiUdiPVWBZxi4P3a1Wp06lOEm312sVLXbyaZr+GzF8VymOnDNAk0QD3RKQEKb7nt79A9Krre4i1qOHcqWN3f9XyYdL1YgGscRPFt61BQuwI4V7CE1TZmLLugT/rRJ3B+HcOlK/gJ2MUFvIUIlm+h2a0UkOpc2MPqmhDV9n6s19uhVtzWXMp6VAjqkFbbazeiA4RH8IVOL9E8w9Bx4t+559fgiNwRQ9bnsDXeRzMw7y0PZnbhU/UH2gdygu6FM++ArZ3rhp4a33xCMISM3TznosdaYz1Yf/+5CUJHxOO8e3hGz3WI3ATMguz9M7BHns2uFqOymkN3i4/EqYKqqGOcp9MpOqFGSxcu1pu59tig/OTrsXW46gEJpOvWPZw2oBxJAuodnOh8ePOSLzV3HcMFzwgGqNHhBPlmQ4r+H7h5cIfwXq7zFZgNDgPtFb1YlmFNPA6/irR4Cnsq1cBnA66Uz6tRB0KkrNtPsuaG9h7c2Do+tE956q7u25bYBQwHbxQ33ip1eMGzjSJ4nPrVy3lPB2I4X22jiAt/JIHHjbzyZU/XMBwxs5xsH3EWIBvCG4gfJdbtMOv2zpjt2jnfnhAwvFpGdX24oU46soA7JHRve0FxZ/ynqsyp2qXc+HRHLv/0/phOF69bhknH805ZX/xqhZYnpJjWhma6PFRvnwb3GiW6HZue9D381bG/nTXcarjQtEwvjD6lp6SjbCgCDjZd9n3TLuDy8iOt1fQtcHm59DJzfbtd01clvXTGjX/p779unhhxald3+3Y1txbXG3vUnHuiE82nIGd1BvvsFfTsLWYCWY9npc6u4KwZRvHF0A+Rr2e2twO6nyRxxJICWZKmkrkaf6VLYCkzFEXeSJm6xEb7+oSngkeJjNoodmE65YqTJhJpGldlK6boQo7CZao4y2OWN1i1ecgYu7YulWeNbLjkbZunIeW/zo81NP4awpoXsmqjrMFw4h+URwHEx6N7WJWUcYEZ+boNmRlWKnL6wxzLeE6dhuWvkTJhBU8izLknYhJ/RcTigmMT5WUe+pwCmxyPzmALost5UaUZK0Jmr2HDmiKKYrciIXUabOrBVqyNeMGQNZmPZi6aYdHEUUljLbyyJvfRiMm2oMKCzxefopAej84UyF+kadJgETchs6cQlSiR5sATGVKnKRTes1WUZ22ap3HpT5jSRdtKSC4azJMMQ59TYLPj0RksS5Jc0NwyzmTIzGCFjEuel0mc8Dl1GmzlwRaZJJsXuYxZOHEKVn48uteQ2tAuNXnCWMjMsGh0NDwuEl4VIfWdVYpcmGfEsm2yOG7iKTytWB5xeiOwomwmbZm3OI9LkZRCJpWsprD3bCOquJGCFMmLKex90JJdWVJWZYoY4JziXByPzpwFa1tkecHLOA+ZmTOtVpaQM2kBspD6Dmc/choDT6sUs7blUzifloieK86Rz+Q8qpLWSuZFmrCkChccY/Ht239wVTWZ
+\end{document}

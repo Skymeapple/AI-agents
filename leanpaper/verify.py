@@ -90,8 +90,7 @@ def _decl_status(d: Decl) -> tuple[str, list[str]]:
 
 
 def _statement_status(d: Decl) -> tuple[str, list[str]]:
-    """A statement is judged on its own: did Lean accept it as a well-formed claim?
-    Whether it is *proved* is reported on the end-of-proof line."""
+    """Failed if Lean rejects the statement itself; verified only if it is also proved."""
     errors = [m["text"] for m in d.messages
               if m["severity"] == "error" and d.code_start <= m["start"] < d.body_start
               and not m["text"].startswith("unsolved goals")]
@@ -100,7 +99,10 @@ def _statement_status(d: Decl) -> tuple[str, list[str]]:
     status, notes = _decl_status(d)
     if status == VERIFIED:
         return status, notes
-    return VERIFIED, ["Lean accepted the statement. The proof is not complete; see the end of the proof."]
+    # Well-formed but not established.  Showing it as verified would let a
+    # skimming reader take an unproved theorem for a proved one.
+    why = "its proof depends on `sorry`" if status == UNCHECKED else "its proof has errors"
+    return UNCHECKED, [f"Lean accepted this as a well-formed statement, but it is not proved: {why}."]
 
 
 def verify(paper: Paper, doc: LeanDoc, run=None) -> dict:

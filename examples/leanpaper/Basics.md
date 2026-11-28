@@ -52,7 +52,7 @@ Conjunction is commutative. <!-- lp:d3.doc -->
 
 Every natural number is below some even number. <!-- lp:d4.doc -->
 
-**Statement.** Let $n : \mathbb{N}$. Then $\exists m, n \le m \land m \bmod 2 = 0$. <!-- lp:d4.stmt -->
+**Statement.** Let $n : \mathbb{N}$. Then $\exists (m : \mathbb{N}), n \le m \land m \bmod 2 = 0$. <!-- lp:d4.stmt -->
 
 **Proof.** <!-- lp:d4.proof -->
 
@@ -65,4 +65,4 @@ Every natural number is below some even number. <!-- lp:d4.doc -->
 
 ∎ <!-- lp:d4.qed -->
 
-<!-- leanpaper-map: eNp9U8ly3DYQ/ZXOpFKxnJGEjQSplHJxpXJxUjn4lnHJWBoexiQw4iJZcfzvwTKUS/Yoh6kB3mt0v37d/LTpUfnNFWwuz7/b+e/hzX5EhGlQfQ8jTks/T6B0WGbwal5G1YNfBo1jRL2FPrzvzM7v/KswIryOqUBA8P3Dz+AD/K7mfd/pi50/v0xBl+fnMX/MvgwQHMzx6LpxmuGdf/d1+gtIbyy6FP0mwBX8oWbYLYy2LB13HuBfIHD9C5By9vAT0HQvD9L1RcbO1tq/qWWafpzAhXFYerWFaVYzWrjv5n3q0HZ33dQFX2pHebGpoaS7Ob5JKbOUs/jH4OVjsev4e7kWhKtr0A9JVuftYuaYM9KpTJH6D44hKR1dX4BpMQY+QLePaEIAFu9Cb0v6goz38FcsfBFl3ChrtzH67RcmO0OSsotI3sSgLazRJgzD29WEV8H/vfiiqZsgcUu0obvDp23H8d5M9+oALw5wG5v9cwyHM3ixj8dDmgNjEm6TC7fr7fCl7aBn1flESGz2hy3sb/O5TSHZBBP8NI/RmzCm624hREvAj8rMKfgb6LDq//UOx4evtiU1orEP9zCFAQHv0B+Zpz3hx26ap5vE38SlvsMn40xtEA7DFrJyVgsY1t4G+CGO+zou3GOPJVleAv98R1HPe/XtfbOFje6D+TDFb+/TZu7mHtNXyAmlkltBBDYppvPzGBKBom2VlLVVhbA0o1wTIwRrG2cKemGDSYwkDiWjFadWHRkTbK5hNW8dOmeQFYqdTMXWVJVgksiKMOraIzPNw5xTCcVNS2xdG3ekDmMI7lTCKSumVmpnOGsqxTOaizNXtYhKO6wxozyjsrJWq9g0oxkVCTU151YZXUVHMlolVChtmSE1N01B64RqbdApXmskpZrMqOVaVK6SNWdH1bdoT5rAT6OrNbXQ0RZBo3B2ZFZrKofWoOINM/xIPW9Nk1BlrFGUElbzbObUJpRIo6VTgtRKFBtJXpTKEVOJikfTCpztlYpWVBnCG3mEs7/GMJRVY3lTFx9oMRi1pKgowWbV+JwR4jT6uG5O1C1rBVVqZVYjuFYokeiWoztS/7MjuQ5VTSU1I00jmwLnGSvNRdO4itW1LXBdrFC2qpiWDZY1oXnKrSZCO2UpWa0oLmuJlMStIrwucHsqOqo8ZcXnz/8BrFkIPQ== -->
+<!-- leanpaper-map: eNp9U9ty2zYQ/ZWtOp3aqSzjRoJ0x33JdPqSdvKQtyqj4BqxIQGJBO24af49uIjOOJH7oBFwzmL37Nnlp1VvhFvdwOr66oet+xHe7EdjYBpE38NoprkPEwjp5wBOhHkUPbh5kGaMqNPQ+/ed2rqte+lHA69iKmDgXf/wKzgPf4qw7zu52bqr6xR0fXUV88fs8wDeQohH241TgHfu3bfpN5DeaGNT9BsPN/CXCLCdCW5JOm4dwH+A4PY3QOXs4BfA6V4epOtFxi6X2n+IeZp+nsD6cZh7sYYpiGA03HdhnzrU3V03dd6V2lFebGoo6XanNylllnIZ/wi8eCx2G38vloJwcwvyIcnqnJ5ViDkjncoUqf+a0Selo+0LMM1KwQfo9hFNCMDsrO91SV+Q8R7+joU3UcZOaL2O0W+/MtkZlJRtIrmLQWtYopUfhreLCS+9+2d2RVM3QeLmaEN3Z562Hce7m+7FAS4OcIzNvh794RIu9vF4SHMghMMxuXBcboevbXsZROcSwU2zP6xhf8znNoVkE5R3UxijN35M1+2MkORgPgoVUvB30GHR//udGR++2ZbUiDS9v4fJDwbMnXEn5mlP5mM3hWmX+F1c6jvzZJypDURhWENWTmoGw9LbAD/Fcd/GhXvssSTLS+Ce7yjqeS++v6/WsJK9Vx+m+O19WoUu9CZ9hRRhzKlmiJkmxXQujD4RhrWt4LzWohAaZ5RKpBgjbWNVQTfaq8RwZA0nuKJYixOjvM41tKStNdYqQwpFzqYiS6qKEY54hQi27YmZwhByKiaoapGua2VP1GH03p5LOGXFWHNpFSVNJWhGc3Fiq9YYIa2pTUZpRnmltRSxaYIzyhKqakq1ULKKjmS0SigTUhOFaqqagtYJlVIZK2gtDSrVeEY1layyFa8pOak+Gn3WBHoeXaypmYy2MByFkxOzWFNZo5URtCGKnqjnrWkSKpRWAmNEaprNnNqEIq4kt4KhWrBiI8qLUlmkKlbRaFqBs71c4AoLhWjDT3D2VylieNVo2tTFB1wMNpJjIzAyzaLxOSPYefRx3SyrW9IyLMTCLEZQownnutGM8RP1PzuS62DRVFwS1DS8KXCesZCUNY2tSF3rAtfFCqGrikjemLImOE+5lYhJKzRGixXFZckNRnGrEK0L3J6LjirPWfH58xdEwAe4 -->

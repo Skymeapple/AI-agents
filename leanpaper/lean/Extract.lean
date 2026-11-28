@@ -26,6 +26,12 @@ def rangeJson (fm : FileMap) (stx : Syntax) : Option Json := do
     ("start", Json.arr #[toJson a.line, toJson a.column]),
     ("stop", Json.arr #[toJson b.line, toJson b.column])]
 
+/-- Print an expression so that it can be read back with the same meaning:
+binder types are shown (`∃ n : ℕ, …`, not `∃ n, …`), since a paper rebuilt
+from these formulas has nothing else to recover them from. -/
+def pp (e : Expr) : MetaM Format :=
+  withOptions (fun o => (o.setBool `pp.funBinderTypes true)) (ppExpr e)
+
 /-- One goal as structured data: named hypotheses and a target. -/
 def goalJson (g : MVarId) : MetaM Json := do
   let some decl := (← getMCtx).findDecl? g | return Json.null
@@ -33,15 +39,15 @@ def goalJson (g : MVarId) : MetaM Json := do
     let mut hyps : Array Json := #[]
     for ld in decl.lctx do
       if ld.isImplementationDetail then continue
-      let ty ← ppExpr (← instantiateMVars ld.type)
+      let ty ← pp (← instantiateMVars ld.type)
       let isP ← try isProp ld.type catch _ => pure false
       let mut fields := [("name", Json.str (toString ld.userName)), ("type", Json.str (toString ty)),
         ("isProp", Json.bool isP)]
       if let some v := ld.value? then
-        let pv ← ppExpr (← instantiateMVars v)
+        let pv ← pp (← instantiateMVars v)
         fields := fields ++ [("value", Json.str (toString pv))]
       hyps := hyps.push (Json.mkObj fields)
-    let tgt ← ppExpr (← instantiateMVars decl.type)
+    let tgt ← pp (← instantiateMVars decl.type)
     return Json.mkObj [
       ("tag", Json.str (toString decl.userName)),
       ("hyps", Json.arr hyps),
@@ -78,7 +84,7 @@ partial def walk (fm : FileMap) (ctx? : Option ContextInfo) (t : InfoTree) (acc 
             let ty ← try
                 ci.runMetaM ti.lctx do
                   let some c := (← getEnv).find? n | return ""
-                  return toString (← ppExpr c.type)
+                  return toString (← pp c.type)
               catch _ => pure ""
             acc.modify fun a => { a with refs := a.refs.push (Json.mkObj [
               ("name", Json.str (toString n)),
@@ -107,7 +113,7 @@ def declsJson (env : Environment) (fm : FileMap) (fileName : String) : IO Json :
     let st : Core.State := { env }
     let work : CoreM (Option Json) := do
       let some rs ← findDeclarationRanges? n | return none
-      let ty ← (ppExpr c.type).run'
+      let ty ← (pp c.type).run'
       let sig ← try
           let f ← (PrettyPrinter.ppSignature n).run'
           pure (toString f.fmt)
@@ -123,9 +129,9 @@ def declsJson (env : Environment) (fm : FileMap) (fileName : String) : IO Json :
               let isP ← try Meta.isProp ld.type catch _ => pure false
               bs := bs.push (Json.mkObj [
                 ("name", Json.str (toString ld.userName)),
-                ("type", Json.str (toString (← ppExpr ld.type))),
+                ("type", Json.str (toString (← pp ld.type))),
                 ("isProp", Json.bool isP)])
-            return (bs, toString (← ppExpr body))).run'
+            return (bs, toString (← pp body))).run'
         catch _ => pure (#[], toString ty)
       return some <| Json.mkObj [
         ("name", Json.str (toString n)),

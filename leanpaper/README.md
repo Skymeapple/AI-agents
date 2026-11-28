@@ -87,20 +87,37 @@ Lake project (a `lakefile` in a parent directory, or `--project DIR`) Lean runs
 under `lake env`, so project dependencies resolve as they do for the project's
 own build. 
 
-Mathlib was tested once, by hand, against Mathlib `v4.36.0`:
-`examples/leanpaper/mathlib/Reals.lean` (real numbers, `linarith`, `ring`,
-`use`) converts with every line verified, returns the identical file from both
-paper formats, and rebuilds from a footer-less paper. To repeat it:
+Mathlib was tested by hand against Mathlib `v4.36.0`, on two files in
+`examples/leanpaper/mathlib/`:
+
+- `Reals.lean`: real numbers, `linarith`, `ring`, `use`. Every line verified.
+- `Riemann.lean`: results about the zeros of the Riemann zeta function (the
+  trivial zeros, no zeros with real part at least 1, a consequence derived
+  *assuming* the Riemann Hypothesis) and one theorem stating the Riemann
+  Hypothesis itself whose proof ends in `sorry`. No proof of the Riemann
+  Hypothesis exists; that theorem is there to check the tool says so. Result:
+  29 lines verified, and the hypothesis's statement, its `sorry` step and its
+  end-of-proof line are reported as unchecked, with `sorryAx` among its axioms.
+
+  ![The Riemann file in the viewer](../examples/leanpaper/mathlib/Riemann_viewer.png)
+
+Both files return the identical Lean file from Markdown and from LaTeX, and
+rebuild from a footer-less paper into Lean that Mathlib accepts. To repeat it:
 
 ```bash
 cd examples/leanpaper/mathlib
 lake update && lake exe cache get      # several GB; needs github.com and cache.mathlib.org
-leanpaper verify Reals.lean Reals.md
+leanpaper verify Reals.lean Riemann.lean Riemann.md
 ```
 
-That is one small file, not a survey of Mathlib: expect generic sentences for
-Mathlib tactics without a template, and about six seconds per uncached run for
-`import Mathlib.Tactic`. The automated tests do not cover Mathlib.
+The Riemann file found one defect, now fixed: Lean prints `∃ n, …` without the
+type of `n`, so a paper rebuilt from scratch re-read the formula over the wrong
+type. The extractor now prints binder types (`∃ (n : ℕ), …`).
+
+This is two small files, not a survey of Mathlib: expect generic sentences for
+Mathlib tactics without a template, and six to fifteen seconds per uncached run
+once Mathlib's files are warm (minutes on a cold disk). The automated tests do
+not cover Mathlib.
 
 ## Honest limitations
 
@@ -108,7 +125,9 @@ Mathlib tactics without a template, and about six seconds per uncached run for
   token-level translations (`2 \cdot \mathrm{sumTo}\,n`, not typeset by taste).
   About thirty tactic families have a dedicated lead; the rest are quoted.
 - **"Verified" has a precise, limited meaning:** Lean accepted the linked code,
-  and the sentence's formulas and citations match Lean's state there. Whether a
+  and the sentence's formulas and citations match Lean's state there. A
+  theorem's statement is verified only if its proof is complete; otherwise it
+  is shown as well-formed but not proved. Whether a
   statement means what its author intended is not something this can check.
 - **The equivalence check is a fixed tactic** (`first | exact Iff.rfl | omega |
   simp | decide`). A correct rewording it cannot prove is reported as failed,

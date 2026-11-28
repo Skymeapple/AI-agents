@@ -151,6 +151,8 @@ def test_sorry_is_never_reported_as_verified():
     step = next(b for b in r.paper.blocks if b.step)
     qed = next(b for b in r.paper.blocks if b.kind == "qed")
     assert step.status == UNCHECKED and qed.status == UNCHECKED
+    stmt = next(b for b in r.paper.blocks if b.kind == "statement")
+    assert stmt.status == UNCHECKED and "not proved" in stmt.notes[0]
     assert not r.summary["all_verified"] and r.summary["sorry"] == 1
 
 
@@ -166,7 +168,7 @@ def test_hand_written_latex_paper():
     r = paper_to_lean(example("handwritten.tex"), RUN)
     assert "theorem double_le (n : Nat) : n ≤ 2 * n := by\n  omega" in r.lean
     assert "theorem sum_comm_example (a b : Nat) (h : a ≤ b) : a + 0 ≤ 0 + b := by" in r.lean
-    assert r.summary["failed"] == 0 and r.summary["unchecked"] == 2
+    assert r.summary["failed"] == 0 and r.summary["unchecked"] == 3
     unknown = next(b for b in r.paper.blocks if "moment's thought" in b.text)
     assert unknown.status == UNCHECKED and "not recognised" in unknown.notes[0]
     assert unknown.paper_line == 30

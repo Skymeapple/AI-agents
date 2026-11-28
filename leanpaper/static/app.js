@@ -162,7 +162,9 @@
         const rest = Math.max(before.length - 1, 0);
         const fresh = after.slice(0, Math.max(after.length - rest, 0));
         mid += `<div class="arrow">↓ ${esc(step.text.split(/\s+/)[0])}</div>`;
-        mid += fresh.length ? fresh.map((g) => goalHtml(g, before[0])).join("") : '<div class="small">This goal is closed.</div>';
+        const assumed = /^sorry\b/.test(step.text);
+        mid += fresh.length ? fresh.map((g) => goalHtml(g, before[0])).join("")
+          : `<div class="small">${assumed ? "Lean was told to accept this goal without proof." : "This goal is closed."}</div>`;
         if (rest) mid += `<div class="small">${rest} other goal(s) still open.</div>`;
       }
     } else if (decl) {

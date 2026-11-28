@@ -308,3 +308,10 @@ planted, missing citation data is scored as absent rather than zero, a two-year
 publication history is refused as a trend, a scenario file cannot introduce a
 number without saying where it came from, and discovery recovers 16 of 16 planted
 directions on a corpus built with adjacent topic pairs.
+
+## Also in this repository: leanpaper
+
+A separate tool, unrelated to sciscout except in spirit: it converts Lean 4
+proofs into human-readable papers and papers back into Lean 4, links the two
+line by line in an interactive viewer, and has Lean check both the code and
+each inference the prose claims. See [`leanpaper/README.md`](leanpaper/README.md).

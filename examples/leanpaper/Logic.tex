@@ -1,0 +1,140 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[utf8]{inputenc}\else\usepackage{fontspec}\setmonofont{DejaVu Sans Mono}\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{axiom}[theorem]{Axiom}
+
+\title{Propositional and predicate logic, step by step} % lp:title
+\date{}
+\begin{document}
+\maketitle
+
+Small results chosen to exercise the common proof moves: introducing hypotheses, case analysis, intermediate claims, witnesses and term proofs. % lp:intro
+
+\begin{theorem}[\verb|imp_trans|] % lp:d1
+Implication is transitive. % lp:d1.doc
+
+Let $p\,q\,r : \mathrm{Prop}$. Then $(p \to q) \to (q \to r) \to p \to r$. % lp:d1.stmt
+\end{theorem}
+
+\begin{proof} % lp:d1.proof
+\begin{itemize}
+\item Assume $p \to q$ (\verb|hpq|), $q \to r$ (\verb|hqr|) and $p$ (\verb|hp|). It remains to show $r$. % lp:s1
+\item Apply \verb|hqr|. It remains to show $q$. % lp:s2
+\item Apply \verb|hpq|. It remains to show $p$. % lp:s3
+\item This is exactly \verb|hp|. % lp:s4
+\end{itemize}
+\end{proof} % lp:d1.qed
+
+\begin{theorem}[\verb|or_swap|] % lp:d2
+Disjunction is commutative. % lp:d2.doc
+
+Let $p\,q : \mathrm{Prop}$. Assume $p \lor q$ (\verb|h|). Then $q \lor p$. % lp:d2.stmt
+\end{theorem}
+
+\begin{proof} % lp:d2.proof
+\begin{itemize}
+\item Consider the cases of \verb|h|. % lp:s5
+  \begin{itemize}
+  \item \textbf{Case} \verb|inl|. Here $p$ (\verb|hp|). We must show $q \lor p$. % lp:s6
+    \begin{itemize}
+    \item We prove the right alternative. It remains to show $p$. % lp:s7
+    \item This is exactly \verb|hp|. % lp:s8
+    \end{itemize}
+  \item \textbf{Case} \verb|inr|. Here $q$ (\verb|hq|). We must show $q \lor p$. % lp:s9
+    \begin{itemize}
+    \item We prove the left alternative. It remains to show $q$. % lp:s10
+    \item This is exactly \verb|hq|. % lp:s11
+    \end{itemize}
+  \end{itemize}
+\end{itemize}
+\end{proof} % lp:d2.qed
+
+\begin{theorem}[\verb|absurd_elim|] % lp:d3
+From a contradiction, anything follows. % lp:d3.doc
+
+Let $p\,q : \mathrm{Prop}$. Assume $p$ (\verb|hp|) and $\neg{}p$ (\verb|hnp|). Then $q$. % lp:d3.stmt
+\end{theorem}
+
+\begin{proof} % lp:d3.proof
+\begin{itemize}
+\item It suffices to derive a contradiction (\verb|exfalso|). % lp:s12
+\item This is exactly \verb|hnp hp|. % lp:s13
+\end{itemize}
+\end{proof} % lp:d3.qed
+
+\begin{theorem}[\verb|and_imp_elim|] % lp:d4
+Modus ponens under a conjunction, via an intermediate claim. % lp:d4.doc
+
+Let $p\,q\,r : \mathrm{Prop}$. Assume $p \land (p \to q) \land (q \to r)$ (\verb|h|). Then $r$. % lp:d4.stmt
+\end{theorem}
+
+\begin{proof} % lp:d4.proof
+\begin{itemize}
+\item Decompose \verb|h|. We now have $p$ (\verb|hp|), $p \to q$ (\verb|hpq|) and $q \to r$ (\verb|hqr|). % lp:s14
+\item We claim $q$ (\verb|hq|), by \verb|hpq hp|. % lp:s15
+\item We claim $r$ (\verb|hr|): % lp:s16
+  \begin{itemize}
+  \item Apply \verb|hqr|. It remains to show $q$. % lp:s17
+  \item This is exactly \verb|hq|. % lp:s18
+  \end{itemize}
+\item This is exactly \verb|hr|. % lp:s19
+\end{itemize}
+\end{proof} % lp:d4.qed
+
+\begin{theorem}[\verb|forall_to_exists|] % lp:d5
+A universal statement gives an existential one over the naturals. % lp:d5.doc
+
+Let $P : \mathbb{N} \to \mathrm{Prop}$. Assume $\forall (n : \mathbb{N}), P\,n$ (\verb|h|). Then $\exists n, P\,n$. % lp:d5.stmt
+\end{theorem}
+
+\begin{proof} % lp:d5.proof
+\begin{itemize}
+\item Take the witness $0$. It remains to show $P\,0$. % lp:s20
+\item This is exactly \verb|h 0|. % lp:s21
+\end{itemize}
+\end{proof} % lp:d5.qed
+
+\begin{theorem}[\verb|and_swap_term|] % lp:d6
+The same fact as \verb|and_swap|, written as a proof term. % lp:d6.doc
+
+Let $p\,q : \mathrm{Prop}$. Assume $p \land q$ (\verb|h|). Then $q \land p$. % lp:d6.stmt
+\end{theorem}
+
+\begin{proof} % lp:d6.proof
+\begin{itemize}
+\item The proof is the term \verb|⟨h.2, h.1⟩|. % lp:d6.term
+\end{itemize}
+\end{proof} % lp:d6.qed
+
+\begin{theorem}[\verb|two_mul_eq|] % lp:d7
+Doubling is the same as adding a number to itself. % lp:d7.doc
+
+Let $n : \mathbb{N}$. Then $2 \cdot n = n + n$. % lp:d7.stmt
+\end{theorem}
+
+\begin{proof} % lp:d7.proof
+\begin{itemize}
+\item This follows by linear arithmetic over the integers and natural numbers (\verb|omega|). % lp:s22
+\end{itemize}
+\end{proof} % lp:d7.qed
+
+\begin{example}[\verb|example|] % lp:d8
+Let $a\,b : \mathbb{N}$. Assume $a \le b$ (\verb|h|). Then $a < b + 1$. % lp:d8.stmt
+\end{example}
+
+\begin{proof} % lp:d8.proof
+\begin{itemize}
+\item This follows by linear arithmetic over the integers and natural numbers (\verb|omega|). % lp:s23
+\end{itemize}
+\end{proof} % lp:d8.qed
+
+%% leanpaper-map: eNp9VU1v3DYQ/Suse7Eb26FISpSMpkCBokAPLQK0xwU2Q2roVauvFbV2jCT/vUNKWq9jrQ+LJd8bkm/eDKkvFzVCe3HHLt7f/LBpf2Qfh67vfDVWXQs1g7Zk/YBlZWFEVnf3lb1mfsSemaf4v2k37d8N1DUb0B/q0TO76zy2bOwYfsbBVh7ZuENmu6bpWtqs6xxrugf0d6xqx6ErD7Zq7zft7qnvKNCjv2YWaBWQgCdf0ZTicGhIRRBha6gaAh+rsUVP4VFkCJg297eb9uZ90PX+5ob90fR1EE/psMqzcYA2JPeAtywE0YHdgA2rmn4bOXbZsz0b2F004or+CdgcRFIItr9aRpf7ZTQcsWMYLf5A9mxaNiXIdv2e7fYD/QcM+r5+CvOTSb8PE/wMdoxRk/bfKv/vobWL9uDgYYTX4rth6x+hn6Qvwi93NIyahMiD9Du2X2b9s8LgtGe74OYuzL+S5po0sA+/hCljQ3W/G6fhs74pjjLaH+NqdC/D9ksavw9dw4DkkxlAnRTyuaaiPY07KjxzXV13j/5lSmD8YSi3WFfN92n1Ia8waMNoc+AcbD+ld8wKPzuofXdiKgU/G/snNZ1nfdciFfzQljhM+ha3r9lDBaRwpfG+k9mW29A6zzqH1QLoV10UsZMuCgmcNE5nRqjaQGvMd/11aJHr2DQBKUJgLNcOHjBUYc4+dlr/TAwvd/2u+U5LdRwPi0m/kjPUaoOnZ8BT22GD7cjuCQo3jsIruv/tWBFNRjK60UO86C2Mh4Hcf+mU6wirt2O3jQvpnn0kbX/BuFhwYlqwh3NGZfjI2qsFkDNwWuW4Ez9RHyaT/H9IiocGmQsEePYpFCvck0/0dgzVSOIDDPOTFAr9urghfhvflrOXS7+4XDperqBort2toLrdJlPdjje7O5g6NH94khahQUxZBhRYe2hM8LNj1eixdi+VjY/dtjnUW9yzy3ayMUgQ7Cey5wP93p3a1DV4D+Fk8oheQ2SXwMyyKmYCUXummLmKs5+Jf8eSV1tcXLMLU3f2P08fjC8XYzXWGD4dWSlMmnJjE2VDTHz2AqG1yXIHQiXOBKJMAorScKuUKHJnJ/S27GxgbKITrYtM2qKYGT82Y6ByUGmaCQ2glkWxcGsb+niMLAuRCceTNM8iKuI+UkgsaEXGy4jKKJRbLbJCgBRRqFcBFWh0gpBwzOV85h7L1RTEOrokxm2RZ7LUWoh0ZpbEJC8yCwBWSJip84mlAVXoQJkMnVIqollAncipBpqTgTyiOqCF5MidzDOup8TytcR8EdA0L9C4lHxIptiER9gYqVCrwrkZjvZqSNIELJe5drPuc+bIdXQxR4NItLWAtnQzs5jDSyBY2bQUOFNvVD0WwWktM545YfhU9iQeD0lhFSCkRZbOO52Tq9bRRa7TXGEJKDDhM7PIRRQJ6ExmiSpm6g250zmpktR8MkU7y02nhgGhhclAQTLBschlZrO0cMblHCZYrzZ1kq+VyCexzmAADZQoZLkkcM6KdB1drChclkuZyNSinpmjFVorbo1M3dzx6RtWiNhomQIyznCjpiVexEbLLPWlyrRLDJ93Oic3W0cXuTnKtFAylaVNZmaRmzosLYLMhZUzdVYuceGTEB8sultGyKzgppipc9r0OrpoS3hqoHBKqELMzKLNuQxFrrBIQc7UG1bGS1AYroyDMuHz5dRndeXr6PF05YykKiepmO3P3zpdrp6er57+7dv/qZGMxw==
+\end{document}

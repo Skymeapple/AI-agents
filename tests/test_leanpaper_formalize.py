@@ -67,3 +67,10 @@ def test_lean_name():
     assert lean_name("sumTo_formula", "x") == "sumTo_formula"
     assert lean_name("Gauss's formula", "x") == "Gauss_s_formula"
     assert lean_name(None, "result_1") == "result_1"
+
+
+def test_implicit_and_instance_arguments_keep_their_brackets():
+    text = (r"Let $\{a\,b : \mathbb{N}\}$ and $[\mathrm{Inhabited}\,\alpha]$. "
+            r"Assume $a \le b$ (`h`). Then $a < b + 1$.")
+    assert parse_statement(text) == ("{a b : Nat} [Inhabited α] (h : a ≤ b)", "a < b + 1")
+    assert parse_statement(r"Let $\lBrace s : \mathbb{C}\rBrace$. Then $s = s$.") == ("⦃s : Complex⦄", "s = s")

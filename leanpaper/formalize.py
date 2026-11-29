@@ -219,7 +219,9 @@ def parse_statement(text: str) -> tuple[str, str] | None:
         for m in _FORMULA.finditer(head):
             label = m.group(2) or m.group(3)
             lean = from_latex(m.group(1))
-            if assume or label:
+            if re.fullmatch(r"\{[^{}]+\}|⦃[^⦃⦄]+⦄|\[[^\[\]]+\]", lean.strip()) and not label:
+                binders.append(lean.strip())  # implicit or instance argument, kept as written
+            elif assume or label:
                 if not label:
                     auto += 1
                     label = f"h{auto}"
@@ -301,13 +303,28 @@ def write_lean(paper: Paper, llm=None, overrides: dict | None = None) -> Draft:
             break
         if b.kind == "prose":
             lead_prose.append(b.text)
-    preamble = next((b for b in blocks if b.kind == "code" and not b.decl
-                     and re.match(r"(import|open|universe|variable|set_option|namespace|section)\b", b.text)), None)
-    if preamble is not None:
-        preamble.id = "pre"
-        for k, ln in enumerate(preamble.text.split("\n")):
-            emit(ln, preamble if k == 0 else None)
+    namespaces: list[str] = []
+
+    def emit_glue(b: Block) -> None:
+        for k, ln in enumerate(b.text.split("\n")):
+            emit(ln, b if k == 0 else None)
+            m = re.match(r"\s*namespace\s+(\S+)", ln)
+            if m:
+                namespaces.append(m.group(1))
+            m = re.match(r"\s*end\s+(\S+)", ln)
+            if m and namespaces and namespaces[-1] == m.group(1):
+                namespaces.pop()
         emit()
+
+    # Imports must open the file, ahead of the module comment.
+    preamble = next((b for b in blocks if b.kind == "code" and not b.decl
+                     and re.match(r"(module|public|import|open|universe|variable|set_option|namespace|section|@\[)",
+                                  b.text.lstrip())), None)
+    if preamble is not None and not any(x.kind == "decl" for x in blocks[:blocks.index(preamble)]):
+        preamble.id = "pre"
+        emit_glue(preamble)
+    else:
+        preamble = None
     if title or lead_prose:
         emit("/-!")
         if title:
@@ -323,9 +340,7 @@ def write_lean(paper: Paper, llm=None, overrides: dict | None = None) -> Draft:
         b = blocks[i]
         if b.kind != "decl":
             if b.kind == "code" and not b.decl and b is not preamble:
-                for ln in b.text.split("\n"):
-                    emit(ln)
-                emit()
+                emit_glue(b)
             i += 1
             continue
         j = i + 1
@@ -336,6 +351,9 @@ def write_lean(paper: Paper, llm=None, overrides: dict | None = None) -> Draft:
         n_thm += 1
         name = lean_name(b.name, f"result_{n_thm}")
         draft.decls[b.id] = name
+        prefix = ".".join(namespaces) + "."
+        if namespaces and name.startswith(prefix):
+            name = name[len(prefix):]  # inside `namespace X`, declare `foo`, not `X.foo`
         for p in (g for g in group if g.kind == "prose"):
             emit("/-- " + p.text.replace("-/", "- /") + " -/")
             break

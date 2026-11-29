@@ -87,37 +87,56 @@ Lake project (a `lakefile` in a parent directory, or `--project DIR`) Lean runs
 under `lake env`, so project dependencies resolve as they do for the project's
 own build. 
 
-Mathlib was tested by hand against Mathlib `v4.36.0`, on two files in
-`examples/leanpaper/mathlib/`:
+Mathlib was tested by hand against Mathlib `v4.36.0`. The papers and viewer
+screenshots are in `examples/leanpaper/mathlib/`.
 
-- `Reals.lean`: real numbers, `linarith`, `ring`, `use`. Every line verified.
-- `Riemann.lean`: results about the zeros of the Riemann zeta function (the
+| File | Lean → paper | Paper with footer → Lean | Paper without footer → Lean |
+|---|---|---|---|
+| `Reals.lean` (2 theorems) | 10 / 10 verified | identical file | 10 / 10 verified |
+| `Riemann.lean` (7 theorems) | 29 verified, 3 unchecked | identical file | 29 verified, 3 unchecked |
+| Mathlib's own `RiemannZeta.lean` (262 lines, 35 declarations) | 144 / 144 verified | identical file | 106 verified, 18 failed, 20 unchecked |
+
+- **`Riemann.lean`** proves facts about the zeros of the zeta function (the
   trivial zeros, no zeros with real part at least 1, a consequence derived
-  *assuming* the Riemann Hypothesis) and one theorem stating the Riemann
-  Hypothesis itself whose proof ends in `sorry`. No proof of the Riemann
-  Hypothesis exists; that theorem is there to check the tool says so. Result:
-  29 lines verified, and the hypothesis's statement, its `sorry` step and its
-  end-of-proof line are reported as unchecked, with `sorryAx` among its axioms.
+  *assuming* the Riemann Hypothesis) and states the Riemann Hypothesis itself
+  with a proof ending in `sorry`. No proof of the Riemann Hypothesis exists;
+  the 3 unchecked lines are that theorem's statement, its `sorry` step and its
+  end of proof, and `sorryAx` is listed among its axioms.
+- **`RiemannZeta.lean`** is Mathlib's file defining ζ and stating
+  `RiemannHypothesis`, run unmodified. Its 67 tactic steps got 57 template
+  sentences and 10 generic "Run …" sentences; 10 proofs are terms and are shown
+  as one block each. The same paper is identical from Markdown and LaTeX.
+- **Without the footer**, the file has to be rebuilt from the prose alone.
+  That is the hardest test, and 18 lines still fail on this file. The causes
+  left: tactic blocks nested inside a term argument (`rw [h, f (by grind)]`)
+  come back on separate lines; `simp` calls whose behaviour depended on context
+  the prose does not state; and failures that cascade from those. They are
+  reported as failed, never verified.
 
-  ![The Riemann file in the viewer](../examples/leanpaper/mathlib/Riemann_viewer.png)
+Defects these files exposed, all fixed with tests:
 
-Both files return the identical Lean file from Markdown and from LaTeX, and
-rebuild from a footer-less paper into Lean that Mathlib accepts. To repeat it:
+- Lean prints `∃ n, …` without the type of `n` and `↑n` without the coercion's
+  target, so a paper rebuilt from scratch re-read formulas over the wrong type.
+  The extractor now prints both (`∃ (n : ℕ), …`, `(↑n : ℂ)`).
+- Implicit and instance arguments (`{s : ℂ}`, `[Field K]`) were rebuilt as
+  explicit ones. They are now written with their brackets in the statement.
+- Top-level Lean outside any declaration (`module`, imports, `namespace … end`,
+  `open`) was dropped from papers; it is now carried as Lean code blocks.
+- A rewrite citing a lemma with a nested `(by …)` argument was falsely flagged.
+- A theorem whose proof ends in `sorry` had its statement shown as verified.
+- Author comments containing Markdown headings were misread as theorem headings.
+
+To repeat these runs:
 
 ```bash
 cd examples/leanpaper/mathlib
 lake update && lake exe cache get      # several GB; needs github.com and cache.mathlib.org
-leanpaper verify Reals.lean Riemann.lean Riemann.md
+cp .lake/packages/mathlib/Mathlib/NumberTheory/LSeries/RiemannZeta.lean .
+leanpaper verify Reals.lean Riemann.lean RiemannZeta.lean RiemannZeta.md
 ```
 
-The Riemann file found one defect, now fixed: Lean prints `∃ n, …` without the
-type of `n`, so a paper rebuilt from scratch re-read the formula over the wrong
-type. The extractor now prints binder types (`∃ (n : ℕ), …`).
-
-This is two small files, not a survey of Mathlib: expect generic sentences for
-Mathlib tactics without a template, and six to fifteen seconds per uncached run
-once Mathlib's files are warm (minutes on a cold disk). The automated tests do
-not cover Mathlib.
+Runs take 6–20 seconds once Mathlib's files are cached by the OS, and a few
+minutes on a cold disk. The automated tests do not cover Mathlib.
 
 ## Honest limitations
 

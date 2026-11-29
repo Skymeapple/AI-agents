@@ -1,6 +1,6 @@
 # Two small facts using Mathlib <!-- lp:title -->
 
-```lean
+```lean glue
 import Mathlib.Tactic
 ```
 <!-- lp:pre -->

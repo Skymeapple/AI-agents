@@ -66,6 +66,9 @@ def _known(goals: list[Goal]) -> tuple[set[str], dict[str, set[str]]]:
 
 
 def _formula_ok(lean: str, exprs: set[str], types: dict[str, set[str]], texts: list[str]) -> bool:
+    m = re.fullmatch(r"\{([^{}]+)\}|⦃([^⦃⦄]+)⦄|\[([^\[\]]+)\]", lean.strip())
+    if m:  # an implicit or instance argument: check what is inside the brackets
+        lean = next(g for g in m.groups() if g is not None)
     c = canonical(lean)
     if c in exprs:
         return True
@@ -124,11 +127,11 @@ def verify(paper: Paper, doc: LeanDoc, run=None) -> dict:
             b.status = ""
             b.notes = extra
             continue
-        if d is None and b.id == "pre":
+        if d is None and b.kind == "code" and (b.id == "pre" or b.label == "glue"):
             bad = [m["text"] for m in doc.messages if m["severity"] == "error"
                    and any(a <= m["start"] <= z for a, z in b.segs)]
             b.status = FAILED if bad else VERIFIED
-            b.notes = extra + (["Lean: " + bad[0]] if bad else ["Lean loaded these imports."])
+            b.notes = extra + (["Lean: " + bad[0]] if bad else ["Lean accepted these lines."])
             continue
         if d is None:
             b.status = UNCHECKED
@@ -180,7 +183,10 @@ def verify(paper: Paper, doc: LeanDoc, run=None) -> dict:
                 seen = {(h.name, h.type) for h in s.before[0].hyps}
                 candidates += [(g, h.type) for h in g.hyps if h.is_prop and (h.name, h.type) not in seen]
         b.status, b.notes = VERIFIED, []
-        _claims(b, exprs, types, [s.text], candidates, pending, cite=s)
+        # The step's whole source, including nested `by` blocks inside its
+        # arguments, which `s.text` (the step's own head) leaves out.
+        whole = _norm(doc.source[s.start:s.stop])
+        _claims(b, exprs, types, [s.text, whole], candidates, pending, cite=s, whole=whole)
         b.notes = extra + b.notes
 
     if pending:
@@ -192,7 +198,8 @@ def verify(paper: Paper, doc: LeanDoc, run=None) -> dict:
     return summary(paper, doc)
 
 
-def _claims(b: Block, exprs, types, texts, candidates, pending, cite: Step | None) -> None:
+def _claims(b: Block, exprs, types, texts, candidates, pending, cite: Step | None,
+            whole: str = "") -> None:
     for formula in _FORMULA.findall(b.text):
         lean = from_latex(formula)
         if _formula_ok(lean, exprs, types, texts):
@@ -205,7 +212,7 @@ def _claims(b: Block, exprs, types, texts, candidates, pending, cite: Step | Non
     text = _norm(cite.text)
     for a, c in _CODE.findall(b.text):
         quoted = _norm(a or c)
-        if quoted in text or quoted in names or quoted == "sorry":
+        if quoted in text or quoted in whole or quoted in names or quoted == "sorry":
             continue
         b.status = FAILED
         b.notes.append(f"The sentence cites `{quoted}`, but the Lean step is `{text}`.")

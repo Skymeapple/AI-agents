@@ -194,3 +194,21 @@ def test_real_lean_agrees_with_the_recording(tmp_path):
     recorded = RUN(src)
     strip = lambda d: {k: v for k, v in d.items() if k != "version"}
     assert strip(live) == strip(recorded)
+
+
+def test_rewrite_rule_with_a_nested_tactic_block_is_not_a_false_alarm():
+    src = ("theorem nested (a b : Nat) (h : 0 < 1 → a = b) : a + 0 = b := by\n"
+           "  rw [Nat.add_zero, h (by decide)]\n")
+    r = lean_to_paper(src, RUN)
+    assert r.summary["all_verified"], [b.notes for b in by_status(r, FAILED)]
+
+
+def test_implicit_arguments_survive_a_rebuild_from_prose():
+    src = ("theorem lt_succ_of_le' {a b : Nat} (h : a ≤ b) : a < b + 1 := by\n  omega\n\n"
+           "theorem use_it (n : Nat) : n < n + 1 := by\n  exact lt_succ_of_le' (Nat.le_refl n)\n")
+    r = lean_to_paper(src, RUN)
+    stmt = next(b for b in r.paper.blocks if b.kind == "statement")
+    assert r"\{a\,b : \mathbb{N}\}" in stmt.text and stmt.status == VERIFIED
+    back = paper_to_lean(r.markdown(anchors=False), RUN)
+    assert "{a b : Nat}" in back.lean
+    assert back.summary["all_verified"], [b.notes for b in by_status(back, FAILED)]

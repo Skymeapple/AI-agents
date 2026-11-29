@@ -153,6 +153,12 @@ def render(paper: Paper, anchors: bool = True, footer: bool = True) -> str:
         elif b.kind == "statement":
             out.append(inline_to_tex(b.text) + tag(b))
             close_env()
+        elif b.kind == "code" and b.label == "glue":
+            close_lists(-1)
+            close_env()
+            if anchors:
+                out.append(f"% lp:{b.id}")
+            out += [r"\begin{verbatim}", b.text.rstrip(), r"\end{verbatim}", ""]
         elif b.kind == "code":
             if anchors:
                 out.append(f"% lp:{b.id}")
@@ -243,6 +249,7 @@ def parse(text: str) -> tuple[Paper, dict | None]:
         head_line = text[m.end():text.find("\n", m.end()) if "\n" in text[m.end():] else end]
         if env in ("verbatim", "lstlisting"):
             b = add("code", body.strip("\n"), m.start(), code=True)
+            b.label = "glue"  # verbatim outside any theorem-like environment
             if pending_code_id:
                 b.id, b._anchored = pending_code_id, True  # type: ignore[attr-defined]
             pending_code_id = None

@@ -66,21 +66,34 @@ def code(text: str) -> str:
     return f"`` {text} ``" if "`" in text else f"`{text}`"
 
 
-def hyp_list(hyps: list[Hyp]) -> str:
-    """Hypotheses as prose; consecutive variables of one type are grouped."""
+def hyp_list(hyps: list[Hyp], binders: bool = False) -> str:
+    """Hypotheses as prose; consecutive variables of one type are grouped.
+
+    With ``binders`` (used for theorem statements), arguments Lean passes
+    implicitly are written as Lean writes them, ``{s : ℂ}`` or ``[Field K]``,
+    so that the statement can be rebuilt exactly from the paper.
+    """
     parts: list[str] = []
     i = 0
     while i < len(hyps):
         h = hyps[i]
-        if h.is_prop:
+        kind = h.binder if binders else "default"
+        if kind == "instImplicit":
+            parts.append(math("[" + h.type + "]"))
+            i += 1
+            continue
+        if h.is_prop and kind == "default":
             parts.append(f"{math(h.type)} ({code(h.name)})")
             i += 1
             continue
         names = [h.name]
-        while i + 1 < len(hyps) and not hyps[i + 1].is_prop and hyps[i + 1].type == h.type:
+        while (i + 1 < len(hyps) and hyps[i + 1].is_prop == h.is_prop and hyps[i + 1].type == h.type
+               and (hyps[i + 1].binder if binders else "default") == kind and not h.is_prop):
             i += 1
             names.append(hyps[i].name)
-        parts.append(math(" ".join(names) + " : " + h.type))
+        inner = " ".join(names) + " : " + h.type
+        wrap = {"implicit": "{}", "strictImplicit": "⦃⦄"}.get(kind, "")
+        parts.append(math(wrap[:1] + inner + wrap[1:]) if wrap else math(inner))
         i += 1
     return join_and(parts)
 
@@ -284,14 +297,17 @@ def _split_commas(s: str) -> list[str]:
 
 def statement(hyps: list[Hyp], conclusion: str) -> str:
     """"Let ... Assume ... Then ..." from a list of hypotheses and a goal."""
+    def assumed(h: Hyp) -> bool:
+        return h.is_prop and h.binder == "default"
+
     parts = []
     i = 0
     while i < len(hyps):
         j = i
-        while j < len(hyps) and hyps[j].is_prop == hyps[i].is_prop:
+        while j < len(hyps) and assumed(hyps[j]) == assumed(hyps[i]):
             j += 1
-        group = hyp_list(hyps[i:j])
-        parts.append(f"Assume {group}." if hyps[i].is_prop else f"Let {group}.")
+        group = hyp_list(hyps[i:j], binders=True)
+        parts.append(f"Assume {group}." if assumed(hyps[i]) else f"Let {group}.")
         i = j
     parts.append(("Then " if hyps else "We have ") + math(conclusion) + ".")
     return " ".join(parts)
@@ -333,14 +349,12 @@ def build_paper(doc: LeanDoc) -> Paper:
     if doc.intro:
         blocks.append(Block("intro", "prose", doc.intro, provenance="author",
                             segs=[doc.intro_span] if doc.intro_span else []))
-    # Imports and `open` lines: a paper has to carry them or it cannot be turned back.
-    first = doc.decls[0].start if doc.decls else len(src)
-    pre = [m for m in re.finditer(r"^(?:import|open|universe|variable|set_option|namespace|section)\b.*$",
-                                  src[:first], re.M)]
-    if pre:
-        blocks.append(Block("pre", "code", "\n".join(m.group() for m in pre), provenance="lean",
-                            segs=[(m.start(), m.end()) for m in pre]))
-    for d in doc.decls:
+    glue = _glue(doc)
+    if 0 in glue:
+        blocks.append(glue.pop(0))
+    for k, d in enumerate(doc.decls):
+        if k in glue:
+            blocks.append(glue[k])
         label = label_for(d, src)
         proves = d.kind in ("theorem", "example") or (d.kind == "def" and d.is_prop and d.steps)
         blocks.append(Block(d.id, "decl", "", decl=d.id, label=label, name=d.name, provenance="lean"))
@@ -366,7 +380,36 @@ def build_paper(doc: LeanDoc) -> Paper:
             blocks.append(Block(s.id, "step", sentence(s, index.get(s.parent)), depth=s.depth,
                                 segs=list(s.segs), step=s.id, decl=d.id))
         blocks.append(Block(f"{d.id}.qed", "qed", "", decl=d.id))
+    if len(doc.decls) in glue and doc.decls:
+        blocks.append(glue[len(doc.decls)])
     return Paper(blocks=blocks, lean=src)
+
+
+def _glue(doc: LeanDoc) -> dict[int, Block]:
+    """Top-level Lean that belongs to no declaration: `module`, imports, `open`,
+    `namespace ... end`, `variable`.  A paper has to carry these lines or the
+    file cannot be rebuilt from it.  Keyed by the index of the declaration
+    they precede; comments are left out."""
+    src = doc.source
+    masked = re.sub(r"/-.*?-/", lambda m: re.sub(r"[^\n]", " ", m.group()), src, flags=re.S)
+    masked = re.sub(r"--.*", lambda m: " " * len(m.group()), masked)
+    bounds = [0] + [x for d in doc.decls for x in (d.start, d.stop)] + [len(src)]
+    out: dict[int, Block] = {}
+    for k in range(0, len(bounds), 2):
+        a, b = bounds[k], bounds[k + 1]
+        segs, pos = [], a
+        for line in masked[a:b].split("\n"):
+            stripped = line.strip()
+            if stripped:
+                start = pos + (len(line) - len(line.lstrip()))
+                segs.append((start, start + len(stripped)))
+            pos += len(line) + 1
+        if segs:
+            i = k // 2
+            out[i] = Block("pre" if i == 0 else f"g{i}", "code",
+                           "\n".join(src[x:y] for x, y in segs), label="glue",
+                           provenance="lean", segs=segs)
+    return out
 
 
 def _term_gap(src: str, d: Decl, top: list[Step]) -> bool:

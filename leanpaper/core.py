@@ -102,6 +102,11 @@ def link(paper: Paper, draft: Draft, doc: LeanDoc) -> None:
             decl_of[old] = d.id
     used: set[str] = set()
     counter = 0
+    fresh_glue = [f for f in fresh.values() if f.label == "glue"]
+    paper_glue = [b for b in paper.blocks if b.kind == "code" and not b.decl
+                  and (b.label == "glue" or b.id == "pre" or b.id in draft.anchors)]
+    glue_id = {id(b): f.id for b, f in zip(paper_glue, fresh_glue)} \
+        if len(paper_glue) == len(fresh_glue) else {}
     for b in paper.blocks:
         b.notes = list(draft.notes.get(b.id, []))
         if b.id in draft.provenance:
@@ -125,8 +130,13 @@ def link(paper: Paper, draft: Draft, doc: LeanDoc) -> None:
             suffix = {"statement": "stmt", "code": "code", "proof": "proof", "qed": "qed",
                       "prose": "doc"}[b.kind]
             new_id = f"{owner}.{suffix}"
-        elif old_id in ("title", "intro", "pre"):
+        elif id(b) in glue_id:
+            new_id = glue_id[id(b)]
+            b.label = "glue"
+        elif old_id in ("title", "intro"):
             new_id = old_id
+        if id(b) in glue_id:
+            owner = None
         b.decl = owner
         if new_id and new_id not in used:
             b.id = new_id

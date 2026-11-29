@@ -23,10 +23,11 @@ What Lean and Mathlib can currently say about the zeros of the Riemann zeta func
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.NumberTheory.LSeries.Nonvanishing
 \end{verbatim}
+
 \begin{theorem}[\verb|zeta_trivial_zero|] % lp:d1
 The zeta function vanishes at every negative even integer (the trivial zeros). % lp:d1.doc
 
-Let $n : \mathbb{N}$. Then $\mathrm{riemannZeta}\,(-2 \cdot (\uparrow{}n + 1)) = 0$. % lp:d1.stmt
+Let $n : \mathbb{N}$. Then $\mathrm{riemannZeta}\,(-2 \cdot ((\uparrow{}n : \mathbb{C}) + 1)) = 0$. % lp:d1.stmt
 \end{theorem}
 
 \begin{proof} % lp:d1.proof
@@ -43,7 +44,7 @@ We have $\mathrm{riemannZeta}\,(-2) = 0$. % lp:d2.stmt
 
 \begin{proof} % lp:d2.proof
 \begin{itemize}
-\item We claim $\mathrm{riemannZeta}\,(-2 \cdot (\uparrow0 + 1)) = 0$ (\verb|h|), by \verb|riemannZeta_neg_two_mul_nat_add_one 0|. % lp:s2
+\item We claim $\mathrm{riemannZeta}\,(-2 \cdot ((\uparrow0 : \mathbb{C}) + 1)) = 0$ (\verb|h|), by \verb|riemannZeta_neg_two_mul_nat_add_one 0|. % lp:s2
 \item This follows by simplification (\verb|simpa using h|). % lp:s3
 \end{itemize}
 \end{proof} % lp:d2.qed
@@ -78,7 +79,7 @@ We have $\mathrm{riemannZeta}\,1 \ne 0$. % lp:d4.stmt
 \begin{theorem}[\verb|rh_iff|] % lp:d5
 The Riemann Hypothesis, spelled out: every zero that is neither a trivial zero nor at \verb|1| has real part one half. % lp:d5.doc
 
-We have $\mathrm{RiemannHypothesis} \leftrightarrow \forall (s : \mathbb{C}), \mathrm{riemannZeta}\,s = 0 \to (\neg\exists (n : \mathbb{N}), s = -2 \cdot (\uparrow{}n + 1)) \to s \ne 1 \to \mathrm{s.re} = 1 / 2$. % lp:d5.stmt
+We have $\mathrm{RiemannHypothesis} \leftrightarrow \forall (s : \mathbb{C}), \mathrm{riemannZeta}\,s = 0 \to (\neg\exists (n : \mathbb{N}), s = -2 \cdot ((\uparrow{}n : \mathbb{C}) + 1)) \to s \ne 1 \to \mathrm{s.re} = 1 / 2$. % lp:d5.stmt
 \end{theorem}
 
 \begin{proof} % lp:d5.proof
@@ -90,7 +91,7 @@ We have $\mathrm{RiemannHypothesis} \leftrightarrow \forall (s : \mathbb{C}), \m
 \begin{theorem}[\verb|critical_line_of_rh|] % lp:d6
 Assuming the Riemann Hypothesis, every non-trivial zero is on the critical line. % lp:d6.doc
 
-Assume $\mathrm{RiemannHypothesis}$ (\verb|hRH|). Let $s : \mathbb{C}$. Assume $\mathrm{riemannZeta}\,s = 0$ (\verb|hz|) and $\neg\exists (n : \mathbb{N}), s = -2 \cdot (\uparrow{}n + 1)$ (\verb|hnt|). Then $\mathrm{s.re} = 1 / 2$. % lp:d6.stmt
+Assume $\mathrm{RiemannHypothesis}$ (\verb|hRH|). Let $s : \mathbb{C}$. Assume $\mathrm{riemannZeta}\,s = 0$ (\verb|hz|) and $\neg\exists (n : \mathbb{N}), s = -2 \cdot ((\uparrow{}n : \mathbb{C}) + 1)$ (\verb|hnt|). Then $\mathrm{s.re} = 1 / 2$. % lp:d6.stmt
 \end{theorem}
 
 \begin{proof} % lp:d6.proof
@@ -113,11 +114,11 @@ We have $\mathrm{RiemannHypothesis}$. % lp:d7.stmt
 
 \begin{proof} % lp:d7.proof
 \begin{itemize}
-\item Let $s : \mathbb{C}$ be arbitrary. Assume $\mathrm{riemannZeta}\,s = 0$ (\verb|hz|), $\neg\exists (n : \mathbb{N}), s = -2 \cdot (\uparrow{}n + 1)$ (\verb|hnt|) and $s \ne 1$ (\verb|hne|). It remains to show $\mathrm{s.re} = 1 / 2$. % lp:s15
+\item Let $s : \mathbb{C}$ be arbitrary. Assume $\mathrm{riemannZeta}\,s = 0$ (\verb|hz|), $\neg\exists (n : \mathbb{N}), s = -2 \cdot ((\uparrow{}n : \mathbb{C}) + 1)$ (\verb|hnt|) and $s \ne 1$ (\verb|hne|). It remains to show $\mathrm{s.re} = 1 / 2$. % lp:s15
 \item We claim $\mathrm{s.re} < 1$ (\verb|hlt|), by \verb|zero_re_lt_one s hz|. % lp:s16
 \item \textbf{This step is not proved} (\verb|sorry|). % lp:s17
 \end{itemize}
 \end{proof} % lp:d7.qed
 
-%% leanpaper-map: eNqNVt9v2zYQ/ldu2UuSJa6o3zLWhz4M6ICuD12BAZsHhSJPkVCZ8kg6mVP0f9+RohwnsbsAAWLdHY/f9913sr+eDcjV2RLO+vVm1BZ+47Yb+mbxcbtuUH/ucNS7xYffUfdoFp96XHOl/kTLV+o1Bz6O6o6r3nS9ul2plXpz/cNK/Qjv9LhVEmyHEFrC+91mpGfTG1f3R8ctfCBkwKkuXAGCnsVWa1R22IHhO+DNuLW+zwPq0cDYPmn64IG2WyVsP6oF/HKHemcdGOhQI/QGNnq8Qwn4r8DN1Gngxn8YNa6v4L7rRecKKbJSL9FCbw0O7ZL+uypjuUV55aKuNeGZgtpHHRmqQyXpHNG8MaPWu5sF/OoP90oMW0lo7AiiQ/GFLiUdiPVWBZxi4P3a1Wp06lOEm312sVLXbyaZr+GzF8VymOnDNAk0QD3RKQEKb7nt79A9Krre4i1qOHcqWN3f9XyYdL1YgGscRPFt61BQuwI4V7CE1TZmLLugT/rRJ3B+HcOlK/gJ2MUFvIUIlm+h2a0UkOpc2MPqmhDV9n6s19uhVtzWXMp6VAjqkFbbazeiA4RH8IVOL9E8w9Bx4t+559fgiNwRQ9bnsDXeRzMw7y0PZnbhU/UH2gdygu6FM++ArZ3rhp4a33xCMISM3TznosdaYz1Yf/+5CUJHxOO8e3hGz3WI3ATMguz9M7BHns2uFqOymkN3i4/EqYKqqGOcp9MpOqFGSxcu1pu59tig/OTrsXW46gEJpOvWPZw2oBxJAuodnOh8ePOSLzV3HcMFzwgGqNHhBPlmQ4r+H7h5cIfwXq7zFZgNDgPtFb1YlmFNPA6/irR4Cnsq1cBnA66Uz6tRB0KkrNtPsuaG9h7c2Do+tE956q7u25bYBQwHbxQ33ip1eMGzjSJ4nPrVy3lPB2I4X22jiAt/JIHHjbzyZU/XMBwxs5xsH3EWIBvCG4gfJdbtMOv2zpjt2jnfnhAwvFpGdX24oU46soA7JHRve0FxZ/ynqsyp2qXc+HRHLv/0/phOF69bhknH805ZX/xqhZYnpJjWhma6PFRvnwb3GiW6HZue9D381bG/nTXcarjQtEwvjD6lp6SjbCgCDjZd9n3TLuDy8iOt1fQtcHm59DJzfbtd01clvXTGjX/p779unhhxald3+3Y1txbXG3vUnHuiE82nIGd1BvvsFfTsLWYCWY9npc6u4KwZRvHF0A+Rr2e2twO6nyRxxJICWZKmkrkaf6VLYCkzFEXeSJm6xEb7+oSngkeJjNoodmE65YqTJhJpGldlK6boQo7CZao4y2OWN1i1ecgYu7YulWeNbLjkbZunIeW/zo81NP4awpoXsmqjrMFw4h+URwHEx6N7WJWUcYEZ+boNmRlWKnL6wxzLeE6dhuWvkTJhBU8izLknYhJ/RcTigmMT5WUe+pwCmxyPzmALost5UaUZK0Jmr2HDmiKKYrciIXUabOrBVqyNeMGQNZmPZi6aYdHEUUljLbyyJvfRiMm2oMKCzxefopAej84UyF+kadJgETchs6cQlSiR5sATGVKnKRTes1WUZ22ap3HpT5jSRdtKSC4azJMMQ59TYLPj0RksS5Jc0NwyzmTIzGCFjEuel0mc8Dl1GmzlwRaZJJsXuYxZOHEKVn48uteQ2tAuNXnCWMjMsGh0NDwuEl4VIfWdVYpcmGfEsm2yOG7iKTytWB5xeiOwomwmbZm3OI9LkZRCJpWsprD3bCOquJGCFMmLKex90JJdWVJWZYoY4JziXByPzpwFa1tkecHLOA+ZmTOtVpaQM2kBspD6Dmc/choDT6sUs7blUzifloieK86Rz+Q8qpLWSuZFmrCkChccY/Ht239wVTWZ
+%% leanpaper-map: eNqNVk1vGzcQ/Suse7FdWyG530JzyKFACqQ5pAEKtCrWXHLWu8iKq5KUXTnIf++Qy5VlW0oNGLA1Mxy+9+YN5a9nAwh9tiRn/XozGkd+E64b+mbxcbtuwHzuYDS7xYffwfRgF596WAut/wQnVvo1Bz6O+k7o3na9vl3plX5z/cNK/0jemXGrFXEdkNiSvN9tRvxse+vr/uiEIx8QGRFYF68gEj/LrTGg3bAjVuyIaMatC30ewIyWjO2Tpg8BaLvV0vWjXpBf7sDsnAdDOjBAeks2ZrwDReBfCZup0yBs+GM0sL4i910vO1+IkZV+iZb0zsLQLvG3r7JOOFBXPupbI54paELUk8E60ArPIc0bOxqzu1mQX8PhXsthqxCNG4nsQH7BS1EHZL3VEaccRL/2tQa8+hgRdp9drPT1m0nma/I5iOIEmemTaRJgCfYErwTRcCtcfwf+o8brHdyCIedeBWf6u14Mk64XC+IbR1FC2zoW1L6AnGuyJKstZyy7wL/Mo0/I+TUnl77gJ8IuLshbQsnyLWl2K01QdSHdYXWNiGp3P9br7VBr4WqhVD1qIPqQVtsbP6IDhEfwxU4v0TzD0Ank3/nPr8FB/RGL1hdka4OPZmDBWwHM7MKn6g+4D+gE00tv3gFaN9cNPTa++QTEIjJ285yLGWsD9eDC/ec2Ck2Rx3n38Iye70D9BOwC7f0zYY88m10tR+2MIN0tPBLHCqzCjjxPp1N4Qo8OL1ysN3PtsUGFyddj63HVAyBI3617OG1ANaIE2Ds60fvw5iVfbO47xgueEYxQ6eEExWaDiv4fuHlwh/BervMVsRsYBtwrfFiWcU0CjrCKuHgaeiw1RMwGXOmQ16OJhFBZv59ozQ3uPfFj68TQPuVpurpvW2QXMRy8KH68VerxksCWUvI49auX854OcHK+2lIqZDiSkMeNvAplT9cwHrGznGwf8RZAG5I3hD9KbNph1u2dtdu1d747IWB8WkZ9fbihXjq0gD8kTe96iXFv/KeqzKnap/z4TIcu//T+mE4Xr1uGScfzTrtQ/GqFliekmNYGZ7o8VG+fJv4ZRbodmz6Ze/JXx/721vCr4UPTMr0w+pSekp6yxQjxsPGy75t2QS4vP+JaTd8Cl5fLILMwt9s1flXiozNuwqO//7p5YsSpXd3t29XCOVhv3FFz7olONJ+CnNUZ3LMn6NkrZiPZgGelz67IWTOM8ovFf0S+nrneDeD/JeGUJQWwJE0V8zXhSp+AUmUgi7xRKvWJjQn1iUiloImiLeU+jKd8cdJQmaa8Kls5RRdqlD5T8SznLG+gavOYsW7tfEolHApeiDJrVUyFr/NjDW24BrHmhapamjUQT/wD6igAfjy6h1UpxQvI0NdtzMywUpnjD+RQ8jl1Gla4pqzKkicZA55O0SRcQRmSg4bmZR77nAKbHI/OYAukK0RRpRkrYmYGmzesKSjlfkVi6jTYNKhesZaKggFrshDNfDSDouG0xLEWQVmbhyhlqi2wsBDzxacopMejMwX0F2qaNDjwJmb2FGgJCnAOIlExdZpCETxb0Txr0zzlZThhSx9tK6mEbCBPMoh9ToHNjkdnsCxJcolzywRTMTODlZDwIoUkKZWIqdNgqwC2yJRqRJErzuKJU7Dy49G9htgGd6nJE8ZiZoYFnJVMpBwELWPqO6tEfVhkyLJtMs4bPoWnFcupwBeBFWUzacuCxQUvZVJKlVSqmsLBs42seKOkQIsXUzj4oEW7sgTXIgWIcE5xLo5HZ86StS2wHB8JnsfMzBlXK0vQmbgAWUx9h3MYuaRlUvCECZrFcD4tUduKSggQM7mAqsS1UnmRJiyp4gXHWHz79h+o4DO/
 \end{document}

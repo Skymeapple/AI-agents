@@ -22,6 +22,7 @@ from . import papermap
 from .ir import Block, Paper
 
 ANCHOR = re.compile(r"\s*<!-- lp:([\w.]+) -->")
+_STRUCTURED = re.compile(r"^\s*(?:[#>*+-]|\d+[.)]|```|\*\*(?:Statement|Proof))", re.M)
 _HEADING = re.compile(r"^(?P<label>[A-Za-z]+)(?:\s+[\d.]+)?\.?(?:\s*\((?P<name>.+)\))?\s*$")
 
 
@@ -37,7 +38,15 @@ def render(paper: Paper, anchors: bool = True, footer: bool = True) -> str:
         if b.kind == "title":
             out += [f"# {b.text}{tag(b)}", ""]
         elif b.kind == "prose":
-            out += [b.text.strip() + tag(b), ""]
+            text = b.text.strip()
+            if _STRUCTURED.search(text):
+                # Author prose with its own headings or lists: quote it so it
+                # cannot be mistaken for the paper's structure when read back.
+                quoted = [("> " + ln).rstrip() for ln in text.split("\n")]
+                quoted[-1] += tag(b)
+                out += quoted + [""]
+            else:
+                out += [text + tag(b), ""]
         elif b.kind == "decl":
             n += 1
             numbers[b.id] = n
@@ -45,7 +54,7 @@ def render(paper: Paper, anchors: bool = True, footer: bool = True) -> str:
         elif b.kind == "statement":
             out += [f"**Statement.** {b.text}{tag(b)}", ""]
         elif b.kind == "code":
-            out += ["```lean", b.text.rstrip(), "```" + ("" if not anchors else ""),]
+            out += ["```lean glue" if b.label == "glue" else "```lean", b.text.rstrip(), "```"]
             if anchors:
                 out.append(f"<!-- lp:{b.id} -->")
             out.append("")
@@ -97,6 +106,8 @@ def parse(text: str) -> tuple[Paper, dict | None]:
             body = "\n".join(lines[i + 1:j])
             b = add("code", "", i)
             b.text = body
+            if "glue" in stripped[3:].split():
+                b.label = "glue"
             i = j + 1
             if i < len(lines) and ANCHOR.fullmatch(lines[i].strip() or " "):
                 b.id = ANCHOR.fullmatch(lines[i].strip()).group(1)
@@ -105,6 +116,19 @@ def parse(text: str) -> tuple[Paper, dict | None]:
             continue
         if ANCHOR.fullmatch(stripped):
             i += 1
+            continue
+        if stripped.startswith(">"):
+            j, quoted = i, []
+            while j < len(lines) and lines[j].lstrip().startswith(">"):
+                quoted.append(re.sub(r"^\s*> ?", "", lines[j]))
+                j += 1
+            ids = ANCHOR.findall(quoted[-1])
+            quoted[-1] = ANCHOR.sub("", quoted[-1])
+            b = add("prose", "", i)
+            b.text = "\n".join(quoted).strip()
+            if ids:
+                b.id, b._anchored = ids[-1], True  # type: ignore[attr-defined]
+            i = j
             continue
         if stripped.startswith("# "):
             add("title", stripped[2:], i)
@@ -168,5 +192,7 @@ def _owners(blocks: list[Block]) -> None:
         if b.kind == "decl":
             current = b.id
             b.decl = b.id
+        elif b.label == "glue":
+            current = None  # top-level Lean between declarations belongs to none
         elif b.kind != "title" and current:
             b.decl = current

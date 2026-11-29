@@ -19,6 +19,10 @@ EXPRESSIONS = [
     "x :: xs ++ [] = x :: xs",
     "P : Nat → Prop",
     "α → β × γ",
+    "{a b : Nat}",
+    "⦃s : Nat⦄",
+    "[Field K]",
+    "s.Gammaℝ = Complex.Gammaℝ s",
 ]
 
 

@@ -38,6 +38,7 @@ class Hyp:
     type: str
     is_prop: bool = False
     value: str | None = None
+    binder: str = "default"  # implicit | strictImplicit | instImplicit | default
 
 
 @dataclass

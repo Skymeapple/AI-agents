@@ -32,13 +32,15 @@ SYMBOLS = {
     "<=": r"\le", ">=": r"\ge", "!=": r"\ne", "->": r"\to", "<->": r"\leftrightarrow",
     "ℕ": r"\mathbb{N}", "ℤ": r"\mathbb{Z}", "ℚ": r"\mathbb{Q}", "ℝ": r"\mathbb{R}",
     "ℂ": r"\mathbb{C}", "√": r"\surd", "∂": r"\partial", "∫": r"\int", "⊕": r"\oplus",
-    "⊗": r"\otimes", "•": r"\bullet", "∙": r"\bullet", "⬝": r"\cdot", "≪": r"\ll", "≫": r"\gg",
+    "⊗": r"\otimes", "⦃": r"\lBrace", "⦄": r"\rBrace", "•": r"\bullet", "∙": r"\bullet", "⬝": r"\cdot", "≪": r"\ll", "≫": r"\gg",
 }
 NAMES = {"Nat": r"\mathbb{N}", "Int": r"\mathbb{Z}", "Rat": r"\mathbb{Q}",
          "Real": r"\mathbb{R}", "Complex": r"\mathbb{C}",
          # Mathlib prints the blackboard letters themselves; they tokenize as identifiers.
          "ℕ": r"\mathbb{N}", "ℤ": r"\mathbb{Z}", "ℚ": r"\mathbb{Q}", "ℝ": r"\mathbb{R}",
          "ℂ": r"\mathbb{C}"}
+_BB = {"ℕ": r"\mathbb{N}", "ℤ": r"\mathbb{Z}", "ℚ": r"\mathbb{Q}", "ℝ": r"\mathbb{R}",
+       "ℂ": r"\mathbb{C}"}
 GREEK = dict(zip("αβγδεζηθικμνξπρστυφχψωΓΔΘΛΞΠΣΦΨΩ", [
     "alpha", "beta", "gamma", "delta", "varepsilon", "zeta", "eta", "theta", "iota", "kappa",
     "mu", "nu", "xi", "pi", "rho", "sigma", "tau", "upsilon", "varphi", "chi", "psi", "omega",
@@ -94,7 +96,10 @@ def _ident(name: str) -> str:
     if len(core) == 1:
         base = "\\" + GREEK[core] if core in GREEK else core
     else:
-        base = r"\mathrm{" + core.replace("_", r"\_") + "}"
+        inner = core.replace("_", r"\_")
+        for ch, bb in _BB.items():  # e.g. `Gammaℝ`: keep the blackboard letter
+            inner = inner.replace(ch, bb)
+        base = r"\mathrm{" + inner + "}"
     return base + primes + sub + dagger
 
 
@@ -203,7 +208,8 @@ def from_latex(tex: str) -> str:
 
     def emit(text: str, glue: bool = False):
         nonlocal space
-        if out and not glue and space:
+        if out and not glue and space and out[-1] not in ("(", "[", "{", "⦃", "⟨") \
+                and text not in (")", "]", "}", "⦄", "⟩"):
             out.append(" ")
         out.append(text)
         space = False
@@ -251,6 +257,8 @@ def from_latex(tex: str) -> str:
                 elif name == "mathbb":
                     emit(_REV_NAMES.get(r"\mathbb{" + inner + "}", inner))
                 else:
+                    for ch, bb in _BB.items():
+                        inner = inner.replace(bb, ch)
                     emit(inner.replace(r"\_", "_").replace(r"\textbackslash ", "\\"))
                 i = j
                 continue

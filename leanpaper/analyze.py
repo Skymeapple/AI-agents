@@ -55,7 +55,8 @@ def _goal(g: dict[str, Any] | None) -> Goal | None:
     if not g:
         return None
     return Goal(
-        hyps=[Hyp(h["name"], _ws(h["type"]), bool(h.get("isProp")), h.get("value")) for h in g["hyps"]],
+        hyps=[Hyp(h["name"], _ws(h["type"]), bool(h.get("isProp")), h.get("value"),
+                  h.get("binder", "default")) for h in g["hyps"]],
         target=_ws(g["target"]), tag="" if g.get("tag") == "[anonymous]" else g.get("tag", ""))
 
 
@@ -144,7 +145,8 @@ def _decls(source: str, data: dict[str, Any], off: Offsets) -> list[Decl]:
             signature=_ws(r.get("signature", "")), type=_ws(r.get("type", "")),
             doc=(r.get("doc") or "").strip() or None, axioms=list(r.get("axioms", [])),
             start=start, stop=stop, code_start=code_start, body_start=stop,
-            binders=[Hyp(b["name"], _ws(b["type"]), bool(b.get("isProp"))) for b in r.get("binders", [])],
+            binders=[Hyp(b["name"], _ws(b["type"]), bool(b.get("isProp")), None, b.get("binder", "default"))
+                     for b in r.get("binders", [])],
             conclusion=_ws(r.get("conclusion", r.get("type", "")))))
     return out
 

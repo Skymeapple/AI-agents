@@ -590,3 +590,10 @@ runbook).
 4. **Opportunities are heuristics.** "Fast and uncrowded" or "open source ahead
    of product" are patterns in the radar's own table, graded `assumed`. They
    generate research questions; the agent's analysis is where they are tested.
+
+## Also in this repository: leanpaper
+
+A separate tool, unrelated to sciscout except in spirit: it converts Lean 4
+proofs into human-readable papers and papers back into Lean 4, links the two
+line by line in an interactive viewer, and has Lean check both the code and
+each inference the prose claims. See [`leanpaper/README.md`](leanpaper/README.md).

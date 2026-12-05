@@ -129,6 +129,15 @@ ones to use for a claim about the whole table, such as which directions are
 confidently in the top five. On the demo corpus none is, under either kind of
 set: even on its own, the leading direction's set runs from first to eighth.
 
+**The ranking says how much it leans on the weights.** Every weight is graded
+`assumed`, and rank sets hold them fixed. `sensitivity` redraws the weights
+around their current values (a Dirichlet draw; `--concentration` sets how far,
+and is itself an assumption), recombines each direction's sub-scores, and
+reports each direction's 90% rank range and how often it is in the top five. It
+then scales each weight alone by 0.5 and 1.5 to show which one the order rests
+on. On the demo corpus the top five stays the same set in 44% of draws, and the
+balance between importance and urgency moves the order most.
+
 **Foundationality uses the citation graph where the corpus carries one.** Works
 may carry `references` (the OpenAlex adapter fills them). When references resolve
 to other tracked works, foundationality is how many other directions build on
@@ -345,6 +354,7 @@ python -m sciscout.cli discover --corpus data/demo_corpus.json --evaluate --rank
 
 # Rank research directions, with intervals on priority and rank
 python -m sciscout.cli rank --corpus data/demo_corpus.json --resamples 200
+python -m sciscout.cli sensitivity --corpus data/demo_corpus.json
 
 # Model one direction's investment case
 python -m sciscout.cli model --corpus data/demo_corpus.json \

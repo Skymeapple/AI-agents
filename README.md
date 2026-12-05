@@ -109,10 +109,25 @@ scored against the baseline with its own works removed. A direction alone in its
 discipline then has to be compared across fields, and its provenance says so.
 
 **A ranking says how sure it is.** `rank --resamples 200` resamples each
-direction's works and rescores it, giving a 90% interval for the priority and for
-the rank. Directions whose rank intervals overlap are not separated by the
-evidence, whatever order the table prints them in. On the demo corpus the top
-five are not.
+direction's works and rescores it, giving a 90% interval for the priority and a
+90% confidence set for the rank. Directions whose rank sets overlap are not
+separated by the evidence, whatever order the table prints them in.
+
+The rank sets are not percentiles of each direction's rank across resamples.
+Those miss when scores are close: with eight directions tied on priority, they
+cover a direction's true rank in 63% of trials rather than 90%, and all eight at
+once in none (Hall and Miller, Annals of Statistics 2009, doi:10.1214/09-AOS699).
+Instead every pairwise difference in priority is tested at once, following
+Mogstad, Romano, Shaikh and Wilhelm (Review of Economic Studies,
+doi:10.1093/restud/rdad006, the method of the R package `csranks`). A direction's
+set runs from one plus the directions confidently above it to the total minus
+those confidently below. On the same ties these cover 97% and 90%.
+
+By default each set covers its own direction's rank. Add `--simultaneous` for
+sets that cover every direction's rank at once: they are wider, and they are the
+ones to use for a claim about the whole table, such as which directions are
+confidently in the top five. On the demo corpus none is, under either kind of
+set: even on its own, the leading direction's set runs from first to eighth.
 
 **Foundationality uses the citation graph where the corpus carries one.** Works
 may carry `references` (the OpenAlex adapter fills them). When references resolve

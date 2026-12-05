@@ -100,8 +100,15 @@ def cmd_harvest(args) -> int:
 
 def cmd_rank(args) -> int:
     """Score and rank research directions."""
+    if args.simultaneous and not args.resamples:
+        print("error: --simultaneous needs --resamples", file=sys.stderr)
+        return 2
     pipeline = Pipeline(
-        asof=args.asof, draws=args.draws, seed=args.seed, resamples=args.resamples
+        asof=args.asof,
+        draws=args.draws,
+        seed=args.seed,
+        resamples=args.resamples,
+        simultaneous_ranks=args.simultaneous,
     )
     _, tracks = _load_tracks(pipeline, Path(args.corpus), args.label_key)
     reports = pipeline.analyse(tracks, simulate=not args.no_simulate)
@@ -123,9 +130,17 @@ def cmd_rank(args) -> int:
             )
         print(line)
     if args.resamples:
+        scope = (
+            "Each rank set covers every direction's rank at once."
+            if args.simultaneous
+            else "Each rank set covers that direction's own rank; "
+            "use --simultaneous to read the table as a whole."
+        )
         print(
             f"\nIntervals from {args.resamples} resamples of each direction's works. "
-            "Directions whose rank intervals overlap are not separated by the evidence."
+            "Rank sets come from testing every pairwise difference in priority. "
+            "Directions whose rank sets overlap are not separated by the evidence. "
+            + scope
         )
     return 0
 
@@ -369,7 +384,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--resamples",
         type=int,
         default=0,
-        help="bootstrap resamples for priority and rank intervals (e.g. 200); 0 skips them",
+        help="bootstrap resamples for priority intervals and rank sets (e.g. 200); 0 skips them",
+    )
+    rank.add_argument(
+        "--simultaneous",
+        action="store_true",
+        help="rank sets that cover every direction's rank at once (wider)",
     )
     rank.set_defaults(func=cmd_rank)
 

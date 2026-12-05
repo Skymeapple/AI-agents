@@ -2,12 +2,13 @@
 
 import datetime as dt
 
+import numpy as np
 import pytest
 
 from sciscout.models import Author, Maturity, Track, Work
 from sciscout.provenance import Grade
 from sciscout.scoring.baseline import CitationBaseline
-from sciscout.scoring.importance import Scorer
+from sciscout.scoring.importance import Scorer, rank_confidence_sets
 from sciscout.scoring.trl import infer_trl
 
 ASOF = dt.date(2026, 9, 18)
@@ -307,3 +308,62 @@ def test_citation_baseline_median_stays_correct_as_a_pool_grows():
     pool = next(iter(baseline._by_discipline.values()))
     pool.extend(w.citations for w in high.works)
     assert baseline.expected("physics", age)[0] == 90
+
+
+def test_simultaneous_rank_sets_are_flagged_and_contain_the_marginal_ones():
+    tracks = [make_track("a"), make_track("b", citations=30), make_track("c", n_groups=1)]
+    marginal = {a.track_id: a for a in _ranked(tracks, resamples=100)}
+    joint = {a.track_id: a for a in _ranked(tracks, resamples=100, simultaneous=True)}
+    for track_id, assessment in joint.items():
+        assert assessment.rank_interval_simultaneous
+        assert not marginal[track_id].rank_interval_simultaneous
+        low, high = assessment.rank_interval
+        assert low <= marginal[track_id].rank_interval[0]
+        assert high >= marginal[track_id].rank_interval[1]
+
+
+# -- rank confidence sets from bootstrap draws ----------------------------------
+
+
+def _draws(scores, spread, resamples=400, seed=0):
+    rng = np.random.default_rng(seed)
+    scores = np.asarray(scores, dtype=float)
+    noise = rng.normal(0.0, 1.0, (len(scores), resamples)) * np.asarray(spread)[:, None]
+    return scores[:, None] + noise - noise.mean(axis=1, keepdims=True)
+
+
+def test_well_separated_scores_get_single_ranks():
+    scores = [0.9, 0.5, 0.1]
+    sets = rank_confidence_sets(scores, _draws(scores, [0.01] * 3), simultaneous=True)
+    assert sets == [(1, 1), (2, 2), (3, 3)]
+
+
+def test_scores_inside_the_noise_share_every_rank():
+    scores = [0.50, 0.51, 0.49]
+    assert rank_confidence_sets(scores, _draws(scores, [0.2] * 3)) == [(1, 3)] * 3
+
+
+def test_a_noiseless_difference_is_decided_by_its_sign():
+    scores = [0.2, 0.8, 0.8]
+    draws = np.array([[0.2] * 50, [0.8] * 50, [0.8] * 50])
+    assert rank_confidence_sets(scores, draws) == [(3, 3), (1, 2), (1, 2)]
+
+
+def test_rank_sets_reject_draws_of_the_wrong_shape():
+    with pytest.raises(ValueError, match="shape"):
+        rank_confidence_sets([0.1, 0.2], np.zeros((3, 50)))
+
+
+def test_rank_sets_keep_their_coverage_when_every_score_is_tied():
+    # Eight directions with the same true priority all have true rank 1 (rank
+    # counts the directions strictly above). Ranks read off resamples spread
+    # each tied direction across ranks 1-8 and miss that; the sets must not.
+    rng = np.random.default_rng(11)
+    replications, hits = 200, 0
+    for _ in range(replications):
+        estimates = 0.5 + rng.normal(0.0, 0.05, 8)
+        draws = estimates[:, None] + rng.normal(0.0, 0.05, (8, 200))
+        draws -= draws.mean(axis=1, keepdims=True) - estimates[:, None]
+        sets = rank_confidence_sets(list(estimates), draws, coverage=0.9)
+        hits += sets[0][0] == 1
+    assert hits / replications >= 0.85

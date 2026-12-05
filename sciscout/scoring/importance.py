@@ -26,6 +26,8 @@ import math
 import random
 from dataclasses import dataclass, field
 
+import numpy as np
+
 from ..models import Track
 from ..provenance import Estimate, Grade, ProvenanceLedger, assumed, observed
 from .baseline import CitationBaseline
@@ -102,10 +104,13 @@ class Assessment:
     importance_parts: dict[str, Estimate[float]] = field(default_factory=dict)
     urgency_parts: dict[str, Estimate[float]] = field(default_factory=dict)
     ledger: ProvenanceLedger = field(default_factory=ProvenanceLedger)
-    # Filled by ``Scorer.rank(..., resamples=N)``: how far the priority, and the
-    # track's place in the ranking, move when its works are resampled.
+    # Filled by ``Scorer.rank(..., resamples=N)``: how far the priority moves
+    # when its works are resampled, and the set of ranks the evidence allows.
     priority_interval: tuple[float, float] | None = None
     rank_interval: tuple[int, int] | None = None
+    # True when ``rank_interval`` holds jointly for every track in the ranking,
+    # False when it holds for this track on its own.
+    rank_interval_simultaneous: bool = False
 
     @property
     def confidence(self) -> float:
@@ -438,16 +443,21 @@ class Scorer:
         return sum(parts[k].value * weights.get(k, 0.0) for k in parts) / total_weight
 
     def rank(
-        self, tracks: list[Track], resamples: int = 0, seed: int = 20260918
+        self,
+        tracks: list[Track],
+        resamples: int = 0,
+        seed: int = 20260918,
+        simultaneous: bool = False,
     ) -> list[Assessment]:
         """Score every track, highest priority first.
 
         With ``resamples`` set, each assessment also carries a 90% interval for
-        its priority and for its rank; see :meth:`add_intervals`.
+        its priority and a 90% confidence set for its rank; see
+        :meth:`add_intervals`.
         """
         assessments = [self.score(t) for t in tracks]
         if resamples:
-            self.add_intervals(tracks, assessments, resamples, seed)
+            self.add_intervals(tracks, assessments, resamples, seed, simultaneous)
         return sorted(assessments, key=lambda a: a.priority, reverse=True)
 
     def add_intervals(
@@ -456,8 +466,10 @@ class Scorer:
         assessments: list[Assessment],
         resamples: int = 200,
         seed: int = 20260918,
+        simultaneous: bool = False,
+        coverage: float = 0.90,
     ) -> None:
-        """Attach bootstrap intervals for priority and rank to ``assessments``.
+        """Attach a priority interval and a rank confidence set to each assessment.
 
         A priority is computed from the works that happen to be in the corpus.
         A direction with eight works and one with eight hundred get a number to
@@ -466,21 +478,40 @@ class Scorer:
         replacement and the track rescored, ``resamples`` times; the spread of
         the results is how much the score depends on which works were caught.
 
-        Rank intervals come from ranking the tracks within each resample. Two
-        tracks whose rank intervals overlap are not separated by the evidence,
-        whatever order the table lists them in.
-
         Each track's resampled scores are recentred on its actual score before
-        intervals and ranks are read off. Resampling with replacement thins the
+        intervals are read off. Resampling with replacement thins the
         count-based signals -- distinct groups, disciplines, publication years
         -- so the raw resamples sit systematically low; what carries over
         honestly is their spread, not their level.
+
+        The rank set is not read off the resampled ranks. A track's rank in a
+        resample jumps whenever it trades places with a near-tie, and the
+        percentiles of those jumps are not a valid interval for the rank: Hall
+        and Miller (Annals of Statistics, 2009, doi:10.1214/09-AOS699) show the
+        bootstrap distribution of an empirical rank can fail to converge when
+        scores are close. The
+        sets here follow Mogstad, Romano, Shaikh and Wilhelm ("Inference for
+        Ranks with Applications to Mobility across Neighbourhoods and Academic
+        Achievement across Countries", Review of Economic Studies,
+        doi:10.1093/restud/rdad006): test
+        every pairwise difference in priority at once, and a track's rank set
+        runs from one plus the number of tracks confidently above it to the
+        number of tracks minus those confidently below it. See
+        :func:`rank_confidence_sets`.
+
+        ``simultaneous=False`` gives each track a set that covers its own rank
+        with probability ``coverage``. ``simultaneous=True`` gives sets that
+        cover every track's rank at once with that probability; they are wider,
+        and they are the ones to use when reading the whole table, for instance
+        to say which directions are confidently in the top five.
 
         This measures sampling variability only. It does not know whether the
         weights are right or whether the corpus is biased toward some fields.
         """
         if resamples < 20:
             raise ValueError("fewer than 20 resamples gives intervals that are noise")
+        if not 0.0 < coverage < 1.0:
+            raise ValueError(f"coverage must be between 0 and 1, got {coverage}")
         rng = random.Random(seed)
         samples: list[list[float]] = []
         for track in tracks:
@@ -503,19 +534,96 @@ class Scorer:
             shift = assessment.priority - sum(samples[index]) / resamples
             samples[index] = [min(1.0, max(0.0, v + shift)) for v in samples[index]]
 
+        tail = (1.0 - coverage) / 2.0
+
         def interval(values: list[float]) -> tuple[float, float]:
             ordered = sorted(values)
-            low = ordered[int(0.05 * (len(ordered) - 1))]
-            high = ordered[int(round(0.95 * (len(ordered) - 1)))]
+            low = ordered[int(tail * (len(ordered) - 1))]
+            high = ordered[int(round((1.0 - tail) * (len(ordered) - 1)))]
             return low, high
 
-        ranks: list[list[int]] = [[] for _ in tracks]
-        for b in range(resamples):
-            order = sorted(range(len(tracks)), key=lambda i: -samples[i][b])
-            for position, index in enumerate(order, start=1):
-                ranks[index].append(position)
-
+        rank_sets = rank_confidence_sets(
+            [a.priority for a in assessments],
+            np.array(samples),
+            coverage=coverage,
+            simultaneous=simultaneous,
+        )
         for index, assessment in enumerate(assessments):
             assessment.priority_interval = interval(samples[index])
-            low, high = interval([float(r) for r in ranks[index]])
-            assessment.rank_interval = (int(low), int(high))
+            assessment.rank_interval = rank_sets[index]
+            assessment.rank_interval_simultaneous = simultaneous
+
+
+def rank_confidence_sets(
+    estimates: list[float],
+    draws: np.ndarray,
+    coverage: float = 0.90,
+    simultaneous: bool = False,
+) -> list[tuple[int, int]]:
+    """Confidence sets for ranks from bootstrap draws of the scores.
+
+    ``estimates`` holds each item's score and ``draws`` its bootstrap scores,
+    shape ``(items, resamples)``, centred on the estimate. Rank 1 is the
+    highest score.
+
+    The construction is that of Mogstad, Romano, Shaikh and Wilhelm (Review of
+    Economic Studies, doi:10.1093/restud/rdad006). For every ordered pair
+    ``(j, i)`` it tests whether ``j`` scores above ``i``, using the studentised
+    difference ``(s_j - s_i) / se_ji``. The critical value is the ``coverage``
+    quantile of the largest bootstrap deviation over the pairs under test, so
+    the error rate holds across all of them together, not pair by pair. The
+    test is repeated over the pairs not yet decided until nothing new is
+    decided (the step-down, which narrows the sets without losing coverage).
+
+    The rank set of ``i`` is then ``1 + #{j confidently above i}`` to
+    ``items - #{j confidently below i}``. With ``simultaneous=False`` only the
+    pairs involving ``i`` are tested, so each set covers its own item's rank;
+    with ``simultaneous=True`` all pairs are tested together, so the sets cover
+    every item's rank at once.
+
+    A pair whose bootstrap difference never varies is decided by its sign
+    alone: there is no sampling noise to doubt it.
+    """
+    scores = np.asarray(estimates, dtype=float)
+    draws = np.asarray(draws, dtype=float)
+    n = len(scores)
+    if draws.shape[0] != n or draws.ndim != 2:
+        raise ValueError(f"draws must have shape ({n}, resamples), got {draws.shape}")
+    if n == 0:
+        return []
+    diff = scores[:, None] - scores[None, :]  # diff[j, i] = s_j - s_i
+    boot = draws[:, None, :] - draws[None, :, :]
+    se = boot.std(axis=2, ddof=1)
+    deviation = boot - boot.mean(axis=2, keepdims=True)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        t_stat = np.where(se > 0, diff / se, np.sign(diff) * np.inf)
+        t_boot = np.where(se[:, :, None] > 0, deviation / se[:, :, None], 0.0)
+    off_diagonal = ~np.eye(n, dtype=bool)
+
+    def decide(candidates: np.ndarray) -> np.ndarray:
+        """Step-down over ``candidates``; return the pairs confidently ordered."""
+        decided = np.zeros_like(candidates)
+        while True:
+            open_pairs = candidates & ~decided
+            if not open_pairs.any():
+                return decided
+            critical = np.quantile(t_boot[open_pairs].max(axis=0), coverage)
+            newly = open_pairs & (t_stat > critical)
+            if not newly.any():
+                return decided
+            decided |= newly
+
+    if simultaneous:
+        above = decide(off_diagonal)  # above[j, i]: j confidently above i
+        sets = []
+        for i in range(n):
+            sets.append((1 + int(above[:, i].sum()), n - int(above[i, :].sum())))
+        return sets
+
+    sets = []
+    for i in range(n):
+        involving = np.zeros((n, n), dtype=bool)
+        involving[:, i] = involving[i, :] = True
+        above = decide(involving & off_diagonal)
+        sets.append((1 + int(above[:, i].sum()), n - int(above[i, :].sum())))
+    return sets

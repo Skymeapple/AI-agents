@@ -23,7 +23,10 @@ from __future__ import annotations
 
 import datetime as dt
 import math
+import random
 from dataclasses import dataclass, field
+
+import numpy as np
 
 from ..models import Track
 from ..provenance import Estimate, Grade, ProvenanceLedger, assumed, observed
@@ -101,6 +104,13 @@ class Assessment:
     importance_parts: dict[str, Estimate[float]] = field(default_factory=dict)
     urgency_parts: dict[str, Estimate[float]] = field(default_factory=dict)
     ledger: ProvenanceLedger = field(default_factory=ProvenanceLedger)
+    # Filled by ``Scorer.rank(..., resamples=N)``: how far the priority moves
+    # when its works are resampled, and the set of ranks the evidence allows.
+    priority_interval: tuple[float, float] | None = None
+    rank_interval: tuple[int, int] | None = None
+    # True when ``rank_interval`` holds jointly for every track in the ranking,
+    # False when it holds for this track on its own.
+    rank_interval_simultaneous: bool = False
 
     @property
     def confidence(self) -> float:
@@ -128,10 +138,25 @@ class Scorer:
         baseline: CitationBaseline,
         weights: Weights | None = None,
         asof: dt.date | None = None,
+        tracks: list[Track] | None = None,
     ) -> None:
         self.baseline = baseline
         self.weights = weights or Weights()
         self.asof = asof or dt.date.today()
+        # Which other tracks cite each track, where works carry reference lists.
+        self._cited_by: dict[str, set[str]] = {}
+        self._resolved_references = 0
+        if tracks:
+            owner = {w.id: t.id for t in tracks for w in t.works}
+            for track in tracks:
+                for work in track.works:
+                    for reference in work.references:
+                        cited = owner.get(reference)
+                        if cited is None:
+                            continue
+                        self._resolved_references += 1
+                        if cited != track.id:
+                            self._cited_by.setdefault(cited, set()).add(track.id)
 
     # -- importance sub-scores ------------------------------------------------
 
@@ -143,9 +168,16 @@ class Scorer:
         important is usually that its *best* results landed, not that its median
         one did -- but a raw max would let one fluke paper carry a whole track.
         """
-        ratios = [
-            e.value for w in track.works if (e := self.baseline.normalised_impact(w))
+        # Compared against everyone else: a track is never part of its own
+        # baseline. See CitationBaseline.excluding for why.
+        others = self.baseline.excluding(track.works)
+        measured = [
+            (e.value, others.within_discipline(w))
+            for w in track.works
+            if (e := others.normalised_impact(w))
         ]
+        ratios = [value for value, _ in measured]
+        same_field = sum(1 for _, within in measured if within)
         if not ratios:
             return Estimate(
                 0.0,
@@ -166,7 +198,10 @@ class Scorer:
             score,
             observed(
                 f"75th-percentile normalised citation impact {p75:.2f}x expected "
-                f"across {len(ratios)} works with citation data"
+                f"across {len(ratios)} works with citation data, against other "
+                f"tracks' works only; {same_field} compared within their own "
+                f"discipline and {len(ratios) - same_field} against the whole "
+                f"corpus at that age, which does not correct for field"
             ),
             label="impact",
         )
@@ -251,6 +286,21 @@ class Scorer:
         """Whether the direction enables downstream work or is an endpoint."""
         if not track.works:
             return Estimate(0.0, assumed("track has no works"), label="foundationality")
+        if self._resolved_references:
+            # The real thing, where the corpus carries it: how many other
+            # directions build on this one.
+            citing = self._cited_by.get(track.id, set())
+            return Estimate(
+                _saturating(len(citing), scale=3.0),
+                observed(
+                    f"works in {len(citing)} other tracked direction(s) cite this "
+                    f"one, out of {self._resolved_references} references in the "
+                    "corpus that resolve to a tracked work. Only citations between "
+                    "tracked directions are visible, so this understates "
+                    "directions whose downstream work has not been ingested"
+                ),
+                label="foundationality",
+            )
         hits = track.matches(_FOUNDATIONAL_PATTERNS)
         fraction = hits / len(track.works)
         return Estimate(
@@ -392,8 +442,188 @@ class Scorer:
             return 0.0
         return sum(parts[k].value * weights.get(k, 0.0) for k in parts) / total_weight
 
-    def rank(self, tracks: list[Track]) -> list[Assessment]:
-        """Score every track, highest priority first."""
-        return sorted(
-            (self.score(t) for t in tracks), key=lambda a: a.priority, reverse=True
+    def rank(
+        self,
+        tracks: list[Track],
+        resamples: int = 0,
+        seed: int = 20260918,
+        simultaneous: bool = False,
+    ) -> list[Assessment]:
+        """Score every track, highest priority first.
+
+        With ``resamples`` set, each assessment also carries a 90% interval for
+        its priority and a 90% confidence set for its rank; see
+        :meth:`add_intervals`.
+        """
+        assessments = [self.score(t) for t in tracks]
+        if resamples:
+            self.add_intervals(tracks, assessments, resamples, seed, simultaneous)
+        return sorted(assessments, key=lambda a: a.priority, reverse=True)
+
+    def add_intervals(
+        self,
+        tracks: list[Track],
+        assessments: list[Assessment],
+        resamples: int = 200,
+        seed: int = 20260918,
+        simultaneous: bool = False,
+        coverage: float = 0.90,
+    ) -> None:
+        """Attach a priority interval and a rank confidence set to each assessment.
+
+        A priority is computed from the works that happen to be in the corpus.
+        A direction with eight works and one with eight hundred get a number to
+        the same two decimal places, and a ranking printed from those numbers
+        looks equally sure of both. Here each track's works are resampled with
+        replacement and the track rescored, ``resamples`` times; the spread of
+        the results is how much the score depends on which works were caught.
+
+        Each track's resampled scores are recentred on its actual score before
+        intervals are read off. Resampling with replacement thins the
+        count-based signals -- distinct groups, disciplines, publication years
+        -- so the raw resamples sit systematically low; what carries over
+        honestly is their spread, not their level.
+
+        The rank set is not read off the resampled ranks. A track's rank in a
+        resample jumps whenever it trades places with a near-tie, and the
+        percentiles of those jumps are not a valid interval for the rank: Hall
+        and Miller (Annals of Statistics, 2009, doi:10.1214/09-AOS699) show the
+        bootstrap distribution of an empirical rank can fail to converge when
+        scores are close. The
+        sets here follow Mogstad, Romano, Shaikh and Wilhelm ("Inference for
+        Ranks with Applications to Mobility across Neighbourhoods and Academic
+        Achievement across Countries", Review of Economic Studies,
+        doi:10.1093/restud/rdad006): test
+        every pairwise difference in priority at once, and a track's rank set
+        runs from one plus the number of tracks confidently above it to the
+        number of tracks minus those confidently below it. See
+        :func:`rank_confidence_sets`.
+
+        ``simultaneous=False`` gives each track a set that covers its own rank
+        with probability ``coverage``. ``simultaneous=True`` gives sets that
+        cover every track's rank at once with that probability; they are wider,
+        and they are the ones to use when reading the whole table, for instance
+        to say which directions are confidently in the top five.
+
+        This measures sampling variability only. It does not know whether the
+        weights are right or whether the corpus is biased toward some fields.
+        """
+        if resamples < 20:
+            raise ValueError("fewer than 20 resamples gives intervals that are noise")
+        if not 0.0 < coverage < 1.0:
+            raise ValueError(f"coverage must be between 0 and 1, got {coverage}")
+        rng = random.Random(seed)
+        samples: list[list[float]] = []
+        for track in tracks:
+            draws: list[float] = []
+            for _ in range(resamples):
+                if not track.works:
+                    draws.append(0.0)
+                    continue
+                resampled = Track(
+                    id=track.id,
+                    name=track.name,
+                    works=rng.choices(track.works, k=len(track.works)),
+                    sector=track.sector,
+                    trl_override=track.trl_override,
+                )
+                draws.append(self.score(resampled).priority)
+            samples.append(draws)
+
+        for index, assessment in enumerate(assessments):
+            shift = assessment.priority - sum(samples[index]) / resamples
+            samples[index] = [min(1.0, max(0.0, v + shift)) for v in samples[index]]
+
+        tail = (1.0 - coverage) / 2.0
+
+        def interval(values: list[float]) -> tuple[float, float]:
+            ordered = sorted(values)
+            low = ordered[int(tail * (len(ordered) - 1))]
+            high = ordered[int(round((1.0 - tail) * (len(ordered) - 1)))]
+            return low, high
+
+        rank_sets = rank_confidence_sets(
+            [a.priority for a in assessments],
+            np.array(samples),
+            coverage=coverage,
+            simultaneous=simultaneous,
         )
+        for index, assessment in enumerate(assessments):
+            assessment.priority_interval = interval(samples[index])
+            assessment.rank_interval = rank_sets[index]
+            assessment.rank_interval_simultaneous = simultaneous
+
+
+def rank_confidence_sets(
+    estimates: list[float],
+    draws: np.ndarray,
+    coverage: float = 0.90,
+    simultaneous: bool = False,
+) -> list[tuple[int, int]]:
+    """Confidence sets for ranks from bootstrap draws of the scores.
+
+    ``estimates`` holds each item's score and ``draws`` its bootstrap scores,
+    shape ``(items, resamples)``, centred on the estimate. Rank 1 is the
+    highest score.
+
+    The construction is that of Mogstad, Romano, Shaikh and Wilhelm (Review of
+    Economic Studies, doi:10.1093/restud/rdad006). For every ordered pair
+    ``(j, i)`` it tests whether ``j`` scores above ``i``, using the studentised
+    difference ``(s_j - s_i) / se_ji``. The critical value is the ``coverage``
+    quantile of the largest bootstrap deviation over the pairs under test, so
+    the error rate holds across all of them together, not pair by pair. The
+    test is repeated over the pairs not yet decided until nothing new is
+    decided (the step-down, which narrows the sets without losing coverage).
+
+    The rank set of ``i`` is then ``1 + #{j confidently above i}`` to
+    ``items - #{j confidently below i}``. With ``simultaneous=False`` only the
+    pairs involving ``i`` are tested, so each set covers its own item's rank;
+    with ``simultaneous=True`` all pairs are tested together, so the sets cover
+    every item's rank at once.
+
+    A pair whose bootstrap difference never varies is decided by its sign
+    alone: there is no sampling noise to doubt it.
+    """
+    scores = np.asarray(estimates, dtype=float)
+    draws = np.asarray(draws, dtype=float)
+    n = len(scores)
+    if draws.shape[0] != n or draws.ndim != 2:
+        raise ValueError(f"draws must have shape ({n}, resamples), got {draws.shape}")
+    if n == 0:
+        return []
+    diff = scores[:, None] - scores[None, :]  # diff[j, i] = s_j - s_i
+    boot = draws[:, None, :] - draws[None, :, :]
+    se = boot.std(axis=2, ddof=1)
+    deviation = boot - boot.mean(axis=2, keepdims=True)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        t_stat = np.where(se > 0, diff / se, np.sign(diff) * np.inf)
+        t_boot = np.where(se[:, :, None] > 0, deviation / se[:, :, None], 0.0)
+    off_diagonal = ~np.eye(n, dtype=bool)
+
+    def decide(candidates: np.ndarray) -> np.ndarray:
+        """Step-down over ``candidates``; return the pairs confidently ordered."""
+        decided = np.zeros_like(candidates)
+        while True:
+            open_pairs = candidates & ~decided
+            if not open_pairs.any():
+                return decided
+            critical = np.quantile(t_boot[open_pairs].max(axis=0), coverage)
+            newly = open_pairs & (t_stat > critical)
+            if not newly.any():
+                return decided
+            decided |= newly
+
+    if simultaneous:
+        above = decide(off_diagonal)  # above[j, i]: j confidently above i
+        sets = []
+        for i in range(n):
+            sets.append((1 + int(above[:, i].sum()), n - int(above[i, :].sum())))
+        return sets
+
+    sets = []
+    for i in range(n):
+        involving = np.zeros((n, n), dtype=bool)
+        involving[:, i] = involving[i, :] = True
+        above = decide(involving & off_diagonal)
+        sets.append((1 + int(above[:, i].sum()), n - int(above[i, :].sum())))
+    return sets

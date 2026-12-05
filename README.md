@@ -171,6 +171,16 @@ the demo corpus clusters in about a second. The micro-clustering step is the
 approximation, and it is measured: on the demo corpus the two methods agree at an
 adjusted Rand index of 1.00.
 
+Up to that limit clustering is exact, but it never builds the works x works
+matrix either. An average can only reach the floor if some pair of members
+does, so only the pairs at or above the floor are found (a block of rows at a
+time) and linkage runs from summed vectors. On a synthetic 12,000-work benchmark
+that measured 0.8GB peak instead of 4.9GB and about 6 seconds instead of 14,
+with identical clusters. So the limit is no longer about memory. It marks how
+far exact clustering's quality has been measured: on that benchmark it began
+fusing directions that share a third of their vocabulary as corpora grew past
+it.
+
 **Discovery is measured, not asserted.** `--evaluate` scores the clustering
 against known labels where a corpus has them. On the shipped demo corpus — 1,174
 works across 16 planted directions, including deliberately adjacent pairs like

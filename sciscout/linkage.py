@@ -1,110 +1,17 @@
-"""Average-linkage clustering down to a similarity floor, two ways.
+"""Exact average-linkage clustering from sparse rows, without a similarity matrix.
 
-Both functions answer the same question -- which works belong together if
-clusters keep merging while their average pairwise similarity stays at or above
-a threshold -- and on a corpus without exact ties they return the same clusters.
-They differ in what they spend:
-
-``agglomerate_dense`` holds every pairwise similarity in memory. It is the
-faster of the two on a small corpus, and its memory grows with the square of
-the number of works.
-
-``agglomerate_sparse`` never forms that matrix. It works from the sparse
-document vectors, so its memory grows with the amount of text. It is slower per
-work on a small corpus and is the only one of the two that can run on a large
-one.
-
-Average linkage rather than single linkage because single linkage chains: one
-paper bridging two topics would otherwise fuse them into one direction.
+Discovery's dense method holds every pairwise similarity in memory, which grows
+with the square of the number of works. This module clusters the same way from
+the sparse feature rows instead: with dot-product similarity the total
+similarity between two clusters is the dot product of their summed vectors, so
+no works-by-works matrix is ever formed. Memory grows with the amount of text,
+and the clusters match the dense method's except where similarities tie exactly.
 """
 
 from __future__ import annotations
 
 import numpy as np
 import scipy.sparse as sp
-
-
-class _AverageLinkage:
-    """Mutable state for average-linkage clustering, with cached row maxima.
-
-    ``pair_sum[i, j]`` is the total similarity between members of ``i`` and
-    members of ``j``; dividing by the product of sizes gives average linkage.
-    Each active row caches its best partner, so finding the closest pair is a
-    scan of one vector rather than of the whole matrix.
-    """
-
-    def __init__(self, similarity: np.ndarray) -> None:
-        n = similarity.shape[0]
-        self.clusters: dict[int, list[int]] = {i: [i] for i in range(n)}
-        self.pair_sum = similarity.astype(np.float64)  # astype copies
-        np.fill_diagonal(self.pair_sum, -np.inf)
-        self.sizes = np.ones(n, dtype=np.float64)
-        self.active = np.ones(n, dtype=bool)
-        self.average = self.pair_sum.copy()  # sizes are all 1 initially
-        self.best_index = np.zeros(n, dtype=np.int64)
-        self.best_value = np.full(n, -np.inf)
-        for row in range(n):
-            self.refresh(row)
-
-    def refresh(self, row: int) -> None:
-        """Recompute the cached best partner for ``row``."""
-        masked = np.where(self.active, self.average[row], -np.inf)
-        masked[row] = -np.inf
-        best = int(np.argmax(masked))
-        self.best_index[row] = best
-        self.best_value[row] = masked[best]
-
-    def closest(self) -> tuple[int, int, float]:
-        """The active row with the highest cached similarity, and its partner."""
-        candidates = np.where(self.active, self.best_value, -np.inf)
-        i = int(np.argmax(candidates))
-        return i, int(self.best_index[i]), float(candidates[i])
-
-    def merge(self, i: int, j: int) -> None:
-        """Merge cluster ``j`` into ``i`` and repair the caches it invalidates."""
-        self.clusters[i].extend(self.clusters.pop(j))
-        self.pair_sum[i, :] += self.pair_sum[j, :]
-        self.pair_sum[:, i] = self.pair_sum[i, :]
-        self.sizes[i] += self.sizes[j]
-        self.active[j] = False
-        self.pair_sum[i, i] = -np.inf
-
-        # Recompute average linkage for the merged row only.
-        with np.errstate(invalid="ignore"):
-            denom = self.sizes[i] * self.sizes
-            safe = np.where(denom > 0, denom, 1.0)
-            self.average[i, :] = np.where(denom > 0, self.pair_sum[i, :] / safe, -np.inf)
-        self.average[i, i] = -np.inf
-        self.average[:, i] = self.average[i, :]
-
-        self.refresh(i)
-        # Any row that was pointing at i or j needs a new best partner.
-        pointed_at_merge = (self.best_index == i) | (self.best_index == j)
-        for row in np.where(self.active & pointed_at_merge)[0]:
-            if row != i:
-                self.refresh(int(row))
-
-
-def agglomerate_dense(similarity: np.ndarray, threshold: float) -> list[list[int]]:
-    """Cluster from a full similarity matrix, merging the closest pair each time.
-
-    Stops when the best available merge falls below ``threshold``.
-
-    Implemented with cached per-row maxima rather than rescanning the whole
-    matrix on every merge. The naive form is O(n^3), which takes tens of seconds
-    at a thousand works. Here a merge updates one row and column, then refreshes
-    only the rows whose best partner was one of the two clusters just merged.
-    """
-    linkage = _AverageLinkage(similarity)
-    while True:
-        i, j, value = linkage.closest()
-        if not np.isfinite(value) or value < threshold:
-            break
-        if not linkage.active[j] or i == j:
-            linkage.refresh(i)
-            continue
-        linkage.merge(i, j)
-    return list(linkage.clusters.values())
 
 
 # Two similarities closer than this are treated as tied. Far above floating

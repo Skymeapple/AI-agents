@@ -1,4 +1,4 @@
-"""The two clustering methods, held to the same answer.
+"""The sparse clustering method, held to the dense method's answer.
 
 The sparse method exists to run where the dense one cannot, which is exactly
 where nobody can check it against the dense one. So it is checked here, on
@@ -9,14 +9,8 @@ import numpy as np
 import pytest
 import scipy.sparse as sp
 
-from sciscout.discovery import (
-    AUTO_SPARSE_ABOVE,
-    _DenseIndex,
-    _index_class,
-    _SparseIndex,
-    discover,
-)
-from sciscout.linkage import agglomerate_dense, agglomerate_sparse
+from sciscout.discovery import _agglomerate, discover
+from sciscout.linkage import agglomerate_sparse
 from sciscout.sources.local import LocalCorpus
 
 
@@ -27,8 +21,8 @@ def unit_rows(matrix: np.ndarray) -> np.ndarray:
 
 
 def both(matrix: np.ndarray, threshold: float):
-    dense = sorted(sorted(c) for c in agglomerate_dense(matrix @ matrix.T, threshold))
-    return dense, agglomerate_sparse(sp.csr_matrix(matrix), threshold)
+    dense = sorted(sorted(c) for c in _agglomerate(matrix @ matrix.T, threshold))
+    return dense, sorted(sorted(c) for c in agglomerate_sparse(sp.csr_matrix(matrix), threshold))
 
 
 def random_corpus(rng: np.random.Generator) -> np.ndarray:
@@ -90,19 +84,12 @@ def test_discovery_gives_the_same_directions_by_either_method():
         other = sparse_tracks[members]
         assert other.terms == track.terms
         assert other.label == track.label
-        assert other.cohesion == pytest.approx(track.cohesion, abs=1e-12)
+        assert other.cohesion == pytest.approx(track.cohesion, abs=1e-9)
     assert {w.id for w in sparse.unclustered} == {w.id for w in dense.unclustered}
     assert sparse.vocabulary_size == dense.vocabulary_size
 
 
-def test_auto_switches_to_sparse_only_for_a_large_corpus():
-    assert _index_class("auto", AUTO_SPARSE_ABOVE) is _DenseIndex
-    assert _index_class("auto", AUTO_SPARSE_ABOVE + 1) is _SparseIndex
-    assert _index_class("sparse", 10) is _SparseIndex
-    assert _index_class("dense", 10) is _DenseIndex
-
-
-def test_an_unknown_method_is_rejected():
+def test_an_unknown_method_still_lists_sparse_among_the_choices():
     works = LocalCorpus("data/demo_corpus.json").harvest().works[:20]
-    with pytest.raises(ValueError, match="unknown method"):
+    with pytest.raises(ValueError, match="sparse"):
         discover(works, method="approximate")

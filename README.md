@@ -531,7 +531,10 @@ or star farming, and discounted rather than dropped.
 
 **Self-iteration is measured, not asserted.** Every day's ranking is recorded as
 a forecast. Once its 7-day horizon passes, it is scored against the growth that
-followed: Spearman rank correlation and precision@k. The tuner nudges each
+followed: Spearman rank correlation, precision@k and rank-biased overlap (RBO,
+weighted so the top 25 carry 90%, ties counted at their expected overlap, and
+also given rescaled against a random order so pools of 50 and 2,500 apps
+compare). RBO is reported, not tuned on. The tuner nudges each
 knob one step up and down, replays every matured day with each candidate, and
 adopts the best only if it beats the current settings by 0.02 on mean Spearman,
 across at least 3 days, winning on two-thirds of them. The yardstick is computed

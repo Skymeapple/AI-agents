@@ -256,6 +256,67 @@ artefact, indistinguishable from a real effect. A worked three-scenario
 comparison is in
 [`examples/sodium-battery-comparison.md`](examples/sodium-battery-comparison.md).
 
+## autoscout: a self-iterating research agent
+
+`autoscout/` is a research project built on sciscout: an agent that keeps up
+with the newest work on AI agents and improves itself as it goes. Each cycle
+it gathers new papers, triages them into a digest, learns emerging vocabulary
+from them, proposes changes to its own configuration, and keeps a change only
+if a paired bootstrap on a labelled benchmark says it helps and a holdout
+split agrees. A sealed split that no decision ever reads tracks whether the
+gains are real. The research questions, first results and roadmap are in
+[`docs/RESEARCH_PLAN.md`](docs/RESEARCH_PLAN.md).
+
+```bash
+python scripts/make_agent_corpus.py                 # synthetic stream + benchmark
+python -m autoscout.cli run --cycles 12             # offline: replay 12 weeks
+cat autoscout_runs/local/REPORT.md                  # trajectory: tune / holdout / sealed
+python scripts/run_ablation.py --seeds 5            # frozen vs mutation vs literature vs full
+python -m autoscout.cli cycle --live                # with egress: real arXiv papers
+```
+
+On the synthetic stream, where the field's vocabulary drifts week by week, the
+agent's sealed triage utility goes from 0.735 (frozen seed) to 0.98. Tuning
+parameters alone reaches 0.88 and cannot keep up with the drift. Learning from
+the literature is what closes the gap ([ablation](examples/autoscout-ablation.md)).
+The same caveat as the demo corpus applies, only more so: the drift was
+planted by the author of the agent, so this shows the mechanism works, not
+how it does on real papers. Real-paper evaluation comes from human labels
+(`autoscout queue` / `autoscout label`), and in live mode the agent will not
+modify itself until those exist.
+
+The agent changes only a bounded, validated configuration, never its own
+code. A Claude proposer (optional; set `ANTHROPIC_API_KEY`) can suggest code
+changes, but they go to an ideas backlog for a person. The scheduled workflow
+(`.github/workflows/autoscout.yml`) opens each cycle as a pull request, so a
+human merge is the checkpoint.
+## World problems model
+
+`worldsim/` is a second, separate model that shares sciscout's provenance
+machinery. It simulates ten global problems from 2025 to 2050 -- climate, war,
+extreme poverty, hunger, pandemics and drug resistance, biodiversity, water and
+sanitation, displacement, AI governance and inequality -- as one coupled system.
+
+```bash
+python -m worldsim.cli fetch     # refresh data/world from World Bank, OWID and NASA
+python -m worldsim.cli run       # three scenarios -> examples/world-problems-simulation.md
+python -m worldsim.cli run --lever peacebuilding=1 --lever development=0.5
+```
+
+Baseline rates of change are fitted from 18 global series in
+`data/world/observed.csv`, each with its URL and retrieval date in
+`manifest.json`. Figures that exist only in agency reports sit in
+`data/world/sourced.yaml` with a citation each. The links between problems and
+the effect of each policy lever are in `worldsim/params.yaml`, and almost all of
+them are graded `assumed`.
+
+**It is not a forecast.** 34 of its 43 uncertain inputs are judgement calls, and
+the report says for every result how much of the spread rests on them. It is
+built to answer two narrower questions: where measured trends lead if they
+persist, and which conclusions would survive a change of assumptions. The worked
+output, including where the model disagrees with published projections, is in
+[`examples/world-problems-simulation.md`](examples/world-problems-simulation.md).
+
 ## Quick start
 
 ```bash
@@ -369,9 +430,35 @@ sciscout/
   commercial/            TRL -> stages, costs, timelines, constraints
   invest/                distributions, investment case, Monte Carlo engine
   priors/sectors.yaml    commercialisation priors, graded by provenance
+autoscout/
+  config.py              the bounded configuration the agent may change
+  scout.py               gather: arXiv (live) or replayed stream (offline)
+  triage.py              flag new papers for reading, by topic
+  mining.py              learn emerging vocabulary from new papers
+  proposers.py           mutation / literature / Claude proposers, bandit
+  bench.py               per-item benchmarks, tune/holdout/sealed splits
+  gate.py                paired-bootstrap acceptance gate
+  loop.py                the self-iteration cycle
+  cli.py                 init / cycle / run / status / queue / label
+docs/RESEARCH_PLAN.md    research questions, results, roadmap for autoscout
 examples/                worked scenario file and its comparison output
-scripts/                 synthetic corpus generator
-tests/                   113 tests
+scripts/                 synthetic corpus generators, autoscout ablation
+tests/                   206 tests across sciscout, autoscout, airadar, worldsim, cosmos
+worldsim/
+  fetch.py               download the observed global series
+  model.py               trend fitting, the coupled simulation, lever experiments
+  report.py              markdown and JSON output
+  params.yaml            couplings, lever effects and scenarios, graded by provenance
+data/world/              observed series, manifest, cited report figures, results
+airadar/                 self-tuning radar for the fastest-growing AI apps
+cosmos/                  data and simulations for ten open problems in cosmology
+open-problems-sim/       numerical experiments for ten open mathematical problems
+aisci-verifiers/         verifier suite and autonomous-science prototypes
+world-understanding/     study: how learning machines model a complex world
+ai2035/                  20 foundational AI science questions for 2035
+research/                AI-100 question papers and Human Frontier Mission projects
+experiments/             discovery validated on real titles
+reports/, research_notes/  frontier technology trends and 2027-2031 forecasts
 ```
 
 ## Tests
@@ -393,3 +480,85 @@ the exact variance split matches the simulated variance, a track that dominates
 its discipline is not scored against itself, shattering every direction keeps
 purity at 1.0 but not the adjusted Rand index, and the scalable clustering agrees
 with the exact one.
+
+
+# airadar: the AI app radar
+
+A second tool in this repo, built on the same provenance discipline. It collects
+signals on AI applications every day, ranks the fastest-growing ones, groups
+them into directions, generates innovation hypotheses, and **grades its own
+forecasts and tunes itself on the result**.
+
+```
+collect             ->  score growth   ->  directions,     ->  forecast and    ->  tune one knob
+(live APIs, inbox       (measured,         emergent           score matured       by backtest,
+ from agent web         stated,            groupings,         forecasts           if the evidence
+ research)              reported)          hypotheses                             clears the bar)
+```
+
+**Growth is derived, never stored.** Observations are append-only and dated;
+every score is recomputed from them with an `asof` date that hides the future.
+That is what makes backtesting honest: replaying a past day sees exactly what
+was known that day.
+
+**Three grades of growth evidence.** A *delta* between two of the radar's own
+snapshots is measured. A *period* gain ("+4,774 stars this week") is stated by a
+source. A *reported* growth rate ("ARR tripled") is a company's chosen framing.
+Each carries a trust weight, and every number reaches the report labelled with
+how it was obtained.
+
+**Comparable across kinds by percentile.** Stars and revenue cannot be compared
+directly. Relative growth (log-growth per day) is ranked across everything;
+absolute velocity is ranked only within its own metric family. Thin evidence is
+shrunk toward the median, so one page-read claim cannot top the table. A gain of
+more than half an app's total in a week is flagged as possible extraction error
+or star farming, and discounted rather than dropped.
+
+**Self-iteration is measured, not asserted.** Every day's ranking is recorded as
+a forecast. Once its 7-day horizon passes, it is scored against the growth that
+followed: Spearman rank correlation and precision@k. The tuner nudges each
+knob one step up and down, replays every matured day with each candidate, and
+adopts the best only if it beats the current settings by 0.02 on mean Spearman,
+across at least 3 days, winning on two-thirds of them. The yardstick is computed
+with fixed default parameters, so the tuner can never move its own target. A
+test plants a noisy source in a synthetic world and checks the tuner learns to
+discount it, and that it holds still when nothing is wrong.
+
+**Collection works around a sandbox.** Live collectors (GitHub search, Hugging
+Face, Hacker News, npm, PyPI) run wherever outbound network is open, such as the
+included GitHub Actions workflow. A daily Claude Code session collects through
+web tools into a strictly validated inbox (`airadar/INBOX.md`): every
+observation needs a source URL and a method, and a malformed file is rejected
+whole, not partially loaded. The session then writes the prose analysis and makes
+one tested improvement to the system. The procedure and its guardrails are in
+`airadar/DAILY_AGENT.md`.
+
+```bash
+python -m airadar.cli collect                          # live APIs (needs network)
+python -m airadar.cli validate data/radar/inbox/*.json # check inbox files
+python -m airadar.cli daily                            # the full daily cycle
+python -m airadar.cli recheck                          # apps to re-observe today
+```
+
+Reports land in `data/radar/reports/`: `DATE.md` is the radar's own output,
+`DATE-analysis.md` the agent's researched commentary on it.
+The daily run also refreshes a shared web page of the latest report
+(`python -m airadar.cli dashboard` exports its data files; the page template is
+`airadar/dashboard_page.html`, and the refresh procedure is step 7 of the
+runbook).
+
+### Limitations
+
+1. **The first week has no measured growth.** Until apps are re-observed, every
+   signal is a stated period gain or a reported rate, graded `sourced`. The
+   report says so. The forecast scorecard and the tuner need about 10 days of
+   history before either says anything.
+2. **Page reads go through a model.** Numbers read off rendered pages by the
+   agent's fetch tool can be mangled; they are graded `sourced`, flagged
+   `needs_review`, and re-observation corrects them over time.
+3. **Coverage follows the sources.** Open-source repos are easy to measure daily;
+   commercial apps are mostly seen through what companies choose to report. A
+   direction with no open-source footprint is under-represented.
+4. **Opportunities are heuristics.** "Fast and uncrowded" or "open source ahead
+   of product" are patterns in the radar's own table, graded `assumed`. They
+   generate research questions; the agent's analysis is where they are tested.

@@ -6,22 +6,22 @@ _Generated 2026-09-18 by sciscout._
 
 | # | Direction | Priority | Importance | Urgency | Confidence | TRL | P(market) | E[MOIC] |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Quantum error correction | **0.69** | 0.58 | 0.91 | 88% | 3 | 27% | 1.54x |
-| 2 | Protein structure and design models | **0.69** | 0.59 | 0.86 | 88% | 5 | 26% | 5.59x |
-| 3 | Machine learning climate emulators | **0.66** | 0.56 | 0.86 | 88% | 5 | 25% | 5.40x |
-| 4 | Solid-state sodium batteries | **0.66** | 0.52 | 0.95 | 88% | 6 | 31% | 1.46x |
-| 5 | CRISPR base and prime editing | **0.65** | 0.55 | 0.84 | 88% | 6 | 10% | 1.15x |
-| 6 | Direct air carbon capture | **0.63** | 0.48 | 0.94 | 88% | 5 | 25% | 1.46x |
-| 7 | Perovskite tandem photovoltaics | **0.63** | 0.49 | 0.91 | 88% | 5 | 27% | 1.56x |
-| 8 | CAR-T for solid tumours | **0.61** | 0.48 | 0.87 | 88% | 7 | 12% | 1.25x |
-| 9 | Neuromorphic photonic computing | **0.61** | 0.52 | 0.79 | 88% | 3 | 24% | 1.48x |
-| 10 | Targeted protein degradation | **0.61** | 0.48 | 0.87 | 88% | 5 | 10% | 1.11x |
-| 11 | Green hydrogen electrolysis catalysts | **0.61** | 0.47 | 0.88 | 88% | 3 | 24% | 1.53x |
-| 12 | Topological qubits | **0.55** | 0.42 | 0.80 | 88% | 2 | 24% | 1.56x |
-| 13 | Precision fermentation proteins | **0.54** | 0.42 | 0.78 | 88% | 5 | 30% | 4.99x |
-| 14 | Gene-edited climate-resilient crops | **0.52** | 0.39 | 0.80 | 88% | 5 | 28% | 4.66x |
-| 15 | Gut microbiome therapeutics | **0.50** | 0.39 | 0.75 | 88% | 5 | 11% | 1.25x |
-| 16 | Ambient-pressure high-Tc superconductivity | **0.50** | 0.44 | 0.60 | 88% | 2 | 21% | 1.46x |
+| 1 | Quantum error correction | **0.69** | 0.58 | 0.91 | 88% | 3 | 26% | 1.10x |
+| 2 | Protein structure and design models | **0.69** | 0.59 | 0.86 | 88% | 5 | 24% | 5.02x |
+| 3 | Machine learning climate emulators | **0.66** | 0.56 | 0.86 | 88% | 5 | 23% | 4.86x |
+| 4 | Solid-state sodium batteries | **0.66** | 0.52 | 0.95 | 88% | 6 | 30% | 1.15x |
+| 5 | CRISPR base and prime editing | **0.65** | 0.55 | 0.84 | 88% | 6 | 9% | 0.70x |
+| 6 | Direct air carbon capture | **0.63** | 0.48 | 0.94 | 88% | 5 | 24% | 0.98x |
+| 7 | Perovskite tandem photovoltaics | **0.63** | 0.49 | 0.91 | 88% | 5 | 25% | 1.02x |
+| 8 | CAR-T for solid tumours | **0.61** | 0.48 | 0.87 | 88% | 7 | 10% | 0.76x |
+| 9 | Neuromorphic photonic computing | **0.61** | 0.52 | 0.79 | 88% | 3 | 22% | 0.99x |
+| 10 | Targeted protein degradation | **0.61** | 0.48 | 0.87 | 88% | 5 | 9% | 0.72x |
+| 11 | Green hydrogen electrolysis catalysts | **0.61** | 0.47 | 0.88 | 88% | 3 | 22% | 0.94x |
+| 12 | Topological qubits | **0.55** | 0.42 | 0.80 | 88% | 2 | 23% | 1.01x |
+| 13 | Precision fermentation proteins | **0.54** | 0.42 | 0.78 | 88% | 5 | 29% | 4.60x |
+| 14 | Gene-edited climate-resilient crops | **0.52** | 0.39 | 0.80 | 88% | 5 | 26% | 4.25x |
+| 15 | Gut microbiome therapeutics | **0.50** | 0.39 | 0.75 | 88% | 5 | 9% | 0.70x |
+| 16 | Ambient-pressure high-Tc superconductivity | **0.50** | 0.44 | 0.60 | 88% | 2 | 19% | 0.84x |
 
 Priority combines importance and urgency geometrically, so a direction cannot rank highly on one axis alone. Confidence is the share of scoring inputs that were measured rather than assumed — read it alongside priority, because a confident 0.5 is a better basis for a decision than an unfounded 0.8.
 
@@ -66,39 +66,39 @@ _20,000 Monte Carlo draws, seed 20260918._
 
 | Measure | P10 | P50 | P90 |
 | --- | --- | --- | --- |
-| Project NPV | -$403M | -$114M | -$4M |
-| Investor MOIC | 0.00x | 0.00x | 4.05x |
-| Years to market _(successes)_ | 2.2 | 5.1 | 10.9 |
-| Capital consumed _(successes)_ | $228M | $595M | $1.02B |
-| Investor stake at exit _(successes)_ | 1.06% | 1.93% | 4.31% |
+| Project NPV | -$406M | -$117M | -$5M |
+| Investor MOIC | 0.00x | 0.00x | 3.56x |
+| Years to market _(successes)_ | 2.5 | 5.8 | 11.1 |
+| Capital consumed _(successes)_ | $299M | $616M | $1.03B |
+| Investor stake at exit _(successes)_ | 1.04% | 1.86% | 3.47% |
 
-- Probability of reaching market: **26.7%**
-- Expected investor multiple across all outcomes: **1.54x** (**5.77x** conditional on reaching market). Sampling error at this draw count: 1.47x to 1.61x (90% interval); the top 1% of draws contribute 28% of it
-- Probability the project destroys value: **91.4%**
-- Starting readiness simulated per draw: TRL 1 11%, TRL 2 13%, TRL 3 15%, TRL 4 15%, TRL 5 12%, TRL 6 15%, TRL 7 11%, TRL 8 7%, TRL 9 2%
-- 1.6% of draws start with no development stage left and carry 30% of the expected multiple. Entry terms are the same in every draw, so those are worlds in which an early-stage price buys a finished technology: if that share is large, narrow the TRL with an analyst override before reading the multiple
+- Probability of reaching market: **25.6%**
+- Expected investor multiple across all outcomes: **1.10x** (**4.27x** conditional on reaching market). Sampling error at this draw count: 1.08x to 1.12x (90% interval); the top 1% of draws contribute 12% of it
+- Probability the project destroys value: **92.8%**
+- Starting readiness simulated per draw: TRL 1 11%, TRL 2 13%, TRL 3 15%, TRL 4 15%, TRL 5 13%, TRL 6 15%, TRL 7 11%, TRL 8 8%
+- The TRL belief puts 1.5% on levels with no development stage left. Those are left out and the rest renormalised: entry terms are an early-stage price, and a finished technology bought at that price is not the investment modelled here
 
 **Where the programme dies**
 
-- Device demonstration: 22.4%
-- Process integration and yield: 37.0%
-- Qualification and ramp: 13.7%
-- reached market: 26.8%
+- Device demonstration: 22.8%
+- Process integration and yield: 37.5%
+- Qualification and ramp: 14.0%
+- reached market: 25.8%
 
 **What drives the outcome** (rank correlation with project NPV)
 
 | Input | All draws | Conditional on success | Provenance |
 | --- | --- | --- | --- |
-| starting TRL | -0.32 | +0.25 | _measured_ |
-| Process integration and yield: cost (USD) | -0.23 | -0.10 | _ASSUMED_ |
-| Qualification and ramp: cost (USD) | -0.19 | -0.48 | _ASSUMED_ |
-| TAM (USD) | +0.15 | +0.46 | _ASSUMED_ |
-| peak market share | +0.12 | +0.39 | _ASSUMED_ |
-| exit revenue multiple | +0.07 | +0.17 | _ASSUMED_ |
+| starting TRL | -0.39 | +0.12 | _measured_ |
+| Process integration and yield: cost (USD) | -0.23 | -0.11 | _ASSUMED_ |
+| Qualification and ramp: cost (USD) | -0.19 | -0.53 | _ASSUMED_ |
+| TAM (USD) | +0.15 | +0.50 | _ASSUMED_ |
+| peak market share | +0.13 | +0.42 | _ASSUMED_ |
+| exit revenue multiple | +0.07 | +0.19 | _ASSUMED_ |
 | Device demonstration: cost (USD) | -0.05 | +0.02 | _ASSUMED_ |
-| Device demonstration: P(success) | -0.04 | -0.02 | _ASSUMED_ |
+| Device demonstration: P(success) | -0.04 | -0.01 | _ASSUMED_ |
 
-**Where the spread comes from:** 38% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 62% is uncertainty about the inputs: 15.7% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **15.3% from assumptions**, and 31.1% from combinations of inputs that no single one accounts for.
+**Where the spread comes from:** 48% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 52% is uncertainty about the inputs: 6.4% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **17.2% from assumptions**, and 28.8% from combinations of inputs that no single one accounts for.
 
 17 of 18 simulation inputs are flagged as placeholders awaiting a real number.
 
@@ -142,39 +142,39 @@ _20,000 Monte Carlo draws, seed 20260918._
 
 | Measure | P10 | P50 | P90 |
 | --- | --- | --- | --- |
-| Project NPV | -$40M | -$8M | $345M |
-| Investor MOIC | 0.00x | 0.00x | 18.32x |
-| Years to market _(successes)_ | 0.7 | 2.8 | 4.7 |
-| Capital consumed _(successes)_ | $12M | $45M | $79M |
-| Investor stake at exit _(successes)_ | 8.06% | 10.55% | 13.85% |
+| Project NPV | -$41M | -$8M | $306M |
+| Investor MOIC | 0.00x | 0.00x | 16.77x |
+| Years to market _(successes)_ | 1.2 | 2.9 | 4.7 |
+| Capital consumed _(successes)_ | $24M | $48M | $80M |
+| Investor stake at exit _(successes)_ | 7.94% | 10.30% | 12.53% |
 
-- Probability of reaching market: **25.5%**
-- Expected investor multiple across all outcomes: **5.59x** (**21.92x** conditional on reaching market). Sampling error at this draw count: 5.49x to 5.69x (90% interval); the top 1% of draws contribute 11% of it
-- Probability the project destroys value: **75.4%**
-- Starting readiness simulated per draw: TRL 1 10%, TRL 2 12%, TRL 3 13%, TRL 4 13%, TRL 5 18%, TRL 6 14%, TRL 7 10%, TRL 8 7%, TRL 9 2%
-- 2.3% of draws start with no development stage left and carry 12% of the expected multiple. Entry terms are the same in every draw, so those are worlds in which an early-stage price buys a finished technology: if that share is large, narrow the TRL with an analyst override before reading the multiple
+- Probability of reaching market: **23.7%**
+- Expected investor multiple across all outcomes: **5.02x** (**21.13x** conditional on reaching market). Sampling error at this draw count: 4.94x to 5.09x (90% interval); the top 1% of draws contribute 9% of it
+- Probability the project destroys value: **77.0%**
+- Starting readiness simulated per draw: TRL 1 10%, TRL 2 12%, TRL 3 14%, TRL 4 13%, TRL 5 19%, TRL 6 14%, TRL 7 10%, TRL 8 7%
+- The TRL belief puts 2.3% on levels with no development stage left. Those are left out and the rest renormalised: entry terms are an early-stage price, and a finished technology bought at that price is not the investment modelled here
 
 **Where the programme dies**
 
-- Research to working system: 19.5%
-- Productisation: 32.3%
-- Scale and distribution: 23.0%
-- reached market: 25.2%
+- Research to working system: 20.0%
+- Productisation: 33.1%
+- Scale and distribution: 23.3%
+- reached market: 23.6%
 
 **What drives the outcome** (rank correlation with project NPV)
 
 | Input | All draws | Conditional on success | Provenance |
 | --- | --- | --- | --- |
-| Productisation: cost (USD) | -0.15 | -0.00 | _ASSUMED_ |
-| Scale and distribution: P(success) | +0.08 | +0.02 | _ASSUMED_ |
-| Scale and distribution: cost (USD) | -0.08 | -0.05 | _ASSUMED_ |
+| Productisation: cost (USD) | -0.16 | -0.01 | _ASSUMED_ |
+| Scale and distribution: P(success) | +0.08 | +0.03 | _ASSUMED_ |
+| Scale and distribution: cost (USD) | -0.08 | -0.06 | _ASSUMED_ |
 | Research to working system: cost (USD) | -0.07 | -0.01 | _ASSUMED_ |
-| TAM (USD) | +0.05 | +0.69 | _ASSUMED_ |
-| peak market share | +0.04 | +0.57 | _ASSUMED_ |
+| starting TRL | -0.06 | +0.13 | _measured_ |
+| TAM (USD) | +0.05 | +0.70 | _ASSUMED_ |
+| peak market share | +0.03 | +0.58 | _ASSUMED_ |
 | Research to working system: P(success) | -0.02 | -0.02 | _ASSUMED_ |
-| Productisation: P(success) | +0.02 | +0.01 | _ASSUMED_ |
 
-**Where the spread comes from:** 65% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 35% is uncertainty about the inputs: 8.6% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **12.1% from assumptions**, and 14.2% from combinations of inputs that no single one accounts for.
+**Where the spread comes from:** 77% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 23% is uncertainty about the inputs: 2.9% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **11.5% from assumptions**, and 8.2% from combinations of inputs that no single one accounts for.
 
 17 of 18 simulation inputs are flagged as placeholders awaiting a real number.
 
@@ -218,39 +218,39 @@ _20,000 Monte Carlo draws, seed 20260918._
 
 | Measure | P10 | P50 | P90 |
 | --- | --- | --- | --- |
-| Project NPV | -$40M | -$7M | $328M |
-| Investor MOIC | 0.00x | 0.00x | 17.79x |
-| Years to market _(successes)_ | 0.7 | 2.9 | 4.7 |
-| Capital consumed _(successes)_ | $14M | $46M | $79M |
-| Investor stake at exit _(successes)_ | 8.04% | 10.53% | 13.59% |
+| Project NPV | -$40M | -$8M | $291M |
+| Investor MOIC | 0.00x | 0.00x | 16.13x |
+| Years to market _(successes)_ | 1.3 | 3.1 | 4.8 |
+| Capital consumed _(successes)_ | $25M | $49M | $81M |
+| Investor stake at exit _(successes)_ | 7.94% | 10.30% | 12.51% |
 
-- Probability of reaching market: **24.7%**
-- Expected investor multiple across all outcomes: **5.40x** (**21.88x** conditional on reaching market). Sampling error at this draw count: 5.30x to 5.49x (90% interval); the top 1% of draws contribute 11% of it
-- Probability the project destroys value: **76.2%**
-- Starting readiness simulated per draw: TRL 1 9%, TRL 2 14%, TRL 3 16%, TRL 4 13%, TRL 5 17%, TRL 6 13%, TRL 7 9%, TRL 8 6%, TRL 9 2%
-- 2.1% of draws start with no development stage left and carry 11% of the expected multiple. Entry terms are the same in every draw, so those are worlds in which an early-stage price buys a finished technology: if that share is large, narrow the TRL with an analyst override before reading the multiple
+- Probability of reaching market: **23.0%**
+- Expected investor multiple across all outcomes: **4.86x** (**21.12x** conditional on reaching market). Sampling error at this draw count: 4.79x to 4.93x (90% interval); the top 1% of draws contribute 9% of it
+- Probability the project destroys value: **77.7%**
+- Starting readiness simulated per draw: TRL 1 10%, TRL 2 15%, TRL 3 16%, TRL 4 13%, TRL 5 18%, TRL 6 13%, TRL 7 10%, TRL 8 6%
+- The TRL belief puts 2.1% on levels with no development stage left. Those are left out and the rest renormalised: entry terms are an early-stage price, and a finished technology bought at that price is not the investment modelled here
 
 **Where the programme dies**
 
-- Research to working system: 21.2%
-- Productisation: 32.2%
-- Scale and distribution: 22.3%
-- reached market: 24.3%
+- Research to working system: 21.6%
+- Productisation: 32.9%
+- Scale and distribution: 22.7%
+- reached market: 22.9%
 
 **What drives the outcome** (rank correlation with project NPV)
 
 | Input | All draws | Conditional on success | Provenance |
 | --- | --- | --- | --- |
-| Productisation: cost (USD) | -0.15 | +0.00 | _ASSUMED_ |
-| Scale and distribution: P(success) | +0.08 | +0.02 | _ASSUMED_ |
-| Research to working system: cost (USD) | -0.08 | -0.02 | _ASSUMED_ |
+| Productisation: cost (USD) | -0.16 | -0.01 | _ASSUMED_ |
+| Scale and distribution: P(success) | +0.08 | +0.03 | _ASSUMED_ |
+| Research to working system: cost (USD) | -0.08 | -0.01 | _ASSUMED_ |
 | Scale and distribution: cost (USD) | -0.07 | -0.05 | _ASSUMED_ |
-| TAM (USD) | +0.05 | +0.69 | _ASSUMED_ |
-| peak market share | +0.04 | +0.57 | _ASSUMED_ |
+| starting TRL | -0.06 | +0.13 | _measured_ |
+| TAM (USD) | +0.05 | +0.70 | _ASSUMED_ |
+| peak market share | +0.03 | +0.58 | _ASSUMED_ |
 | Research to working system: P(success) | -0.02 | -0.02 | _ASSUMED_ |
-| Productisation: P(success) | +0.02 | +0.00 | _ASSUMED_ |
 
-**Where the spread comes from:** 66% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 34% is uncertainty about the inputs: 8.3% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **11.6% from assumptions**, and 14.2% from combinations of inputs that no single one accounts for.
+**Where the spread comes from:** 78% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 22% is uncertainty about the inputs: 2.7% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **11.0% from assumptions**, and 7.8% from combinations of inputs that no single one accounts for.
 
 17 of 18 simulation inputs are flagged as placeholders awaiting a real number.
 
@@ -295,39 +295,39 @@ _20,000 Monte Carlo draws, seed 20260918._
 
 | Measure | P10 | P50 | P90 |
 | --- | --- | --- | --- |
-| Project NPV | -$520M | -$90M | -$3M |
-| Investor MOIC | 0.00x | 0.00x | 3.98x |
-| Years to market _(successes)_ | 3.0 | 5.5 | 11.7 |
-| Capital consumed _(successes)_ | $270M | $670M | $1.20B |
-| Investor stake at exit _(successes)_ | 0.83% | 1.65% | 3.67% |
+| Project NPV | -$525M | -$91M | -$3M |
+| Investor MOIC | 0.00x | 0.00x | 3.66x |
+| Years to market _(successes)_ | 3.2 | 5.7 | 11.9 |
+| Capital consumed _(successes)_ | $313M | $686M | $1.21B |
+| Investor stake at exit _(successes)_ | 0.82% | 1.61% | 3.27% |
 
-- Probability of reaching market: **30.7%**
-- Expected investor multiple across all outcomes: **1.46x** (**4.76x** conditional on reaching market). Sampling error at this draw count: 1.41x to 1.52x (90% interval); the top 1% of draws contribute 24% of it
-- Probability the project destroys value: **91.8%**
-- Starting readiness simulated per draw: TRL 1 4%, TRL 2 5%, TRL 3 10%, TRL 4 9%, TRL 5 15%, TRL 6 27%, TRL 7 21%, TRL 8 7%, TRL 9 1%
-- 1.1% of draws start with no development stage left and carry 22% of the expected multiple. Entry terms are the same in every draw, so those are worlds in which an early-stage price buys a finished technology: if that share is large, narrow the TRL with an analyst override before reading the multiple
+- Probability of reaching market: **30.0%**
+- Expected investor multiple across all outcomes: **1.15x** (**3.84x** conditional on reaching market). Sampling error at this draw count: 1.13x to 1.17x (90% interval); the top 1% of draws contribute 11% of it
+- Probability the project destroys value: **92.8%**
+- Starting readiness simulated per draw: TRL 1 5%, TRL 2 5%, TRL 3 10%, TRL 4 9%, TRL 5 15%, TRL 6 28%, TRL 7 21%, TRL 8 7%
+- The TRL belief puts 1.0% on levels with no development stage left. Those are left out and the rest renormalised: entry terms are an early-stage price, and a finished technology bought at that price is not the investment modelled here
 
 **Where the programme dies**
 
-- Lab validation: 10.8%
-- Pilot and scale-up: 39.0%
-- First commercial plant: 19.7%
-- reached market: 30.5%
+- Lab validation: 10.9%
+- Pilot and scale-up: 39.4%
+- First commercial plant: 19.9%
+- reached market: 29.8%
 
 **What drives the outcome** (rank correlation with project NPV)
 
 | Input | All draws | Conditional on success | Provenance |
 | --- | --- | --- | --- |
-| starting TRL | -0.40 | +0.04 | _measured_ |
-| First commercial plant: cost (USD) | -0.26 | -0.61 | _ASSUMED_ |
+| starting TRL | -0.44 | -0.06 | _measured_ |
+| First commercial plant: cost (USD) | -0.27 | -0.65 | _ASSUMED_ |
 | Pilot and scale-up: cost (USD) | -0.19 | -0.06 | _ASSUMED_ |
-| TAM (USD) | +0.17 | +0.46 | _ASSUMED_ |
-| peak market share | +0.13 | +0.36 | _ASSUMED_ |
-| exit revenue multiple | +0.06 | +0.16 | _ASSUMED_ |
-| First commercial plant: P(success) | +0.04 | +0.01 | _ASSUMED_ |
+| TAM (USD) | +0.17 | +0.49 | _ASSUMED_ |
+| peak market share | +0.13 | +0.38 | _ASSUMED_ |
+| exit revenue multiple | +0.06 | +0.17 | _ASSUMED_ |
 | Pilot and scale-up: P(success) | -0.04 | -0.02 | _ASSUMED_ |
+| First commercial plant: P(success) | +0.04 | +0.01 | _ASSUMED_ |
 
-**Where the spread comes from:** 35% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 65% is uncertainty about the inputs: 16.0% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **20.0% from assumptions**, and 28.6% from combinations of inputs that no single one accounts for.
+**Where the spread comes from:** 40% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 60% is uncertainty about the inputs: 11.0% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **21.7% from assumptions**, and 27.2% from combinations of inputs that no single one accounts for.
 
 17 of 18 simulation inputs are flagged as placeholders awaiting a real number.
 
@@ -373,41 +373,41 @@ _20,000 Monte Carlo draws, seed 20260918._
 
 | Measure | P10 | P50 | P90 |
 | --- | --- | --- | --- |
-| Project NPV | -$114M | -$25M | -$4M |
-| Investor MOIC | 0.00x | 0.00x | 0.50x |
-| Years to market _(successes)_ | 0.0 | 6.0 | 10.6 |
-| Capital consumed _(successes)_ | $0 | $368M | $589M |
-| Investor stake at exit _(successes)_ | 1.93% | 3.81% | 15.00% |
+| Project NPV | -$117M | -$25M | -$4M |
+| Investor MOIC | 0.00x | 0.00x | 0.00x |
+| Years to market _(successes)_ | 3.2 | 6.8 | 10.9 |
+| Capital consumed _(successes)_ | $243M | $398M | $603M |
+| Investor stake at exit _(successes)_ | 1.86% | 3.40% | 6.63% |
 
-- Probability of reaching market: **10.3%**
-- Expected investor multiple across all outcomes: **1.15x** (**11.24x** conditional on reaching market). Sampling error at this draw count: 1.09x to 1.22x (90% interval); the top 1% of draws contribute 37% of it
-- Probability the project destroys value: **94.9%**
-- Starting readiness simulated per draw: TRL 1 7%, TRL 2 8%, TRL 3 9%, TRL 4 13%, TRL 5 20%, TRL 6 26%, TRL 7 11%, TRL 8 5%, TRL 9 2%
-- 1.6% of draws start with no development stage left and carry 40% of the expected multiple. Entry terms are the same in every draw, so those are worlds in which an early-stage price buys a finished technology: if that share is large, narrow the TRL with an analyst override before reading the multiple
+- Probability of reaching market: **8.8%**
+- Expected investor multiple across all outcomes: **0.70x** (**7.95x** conditional on reaching market). Sampling error at this draw count: 0.69x to 0.72x (90% interval); the top 1% of draws contribute 12% of it
+- Probability the project destroys value: **96.5%**
+- Starting readiness simulated per draw: TRL 1 7%, TRL 2 8%, TRL 3 9%, TRL 4 13%, TRL 5 20%, TRL 6 26%, TRL 7 12%, TRL 8 5%
+- The TRL belief puts 1.5% on levels with no development stage left. Those are left out and the rest renormalised: entry terms are an early-stage price, and a finished technology bought at that price is not the investment modelled here
 
 **Where the programme dies**
 
-- Discovery and target validation: 9.1%
-- Preclinical: 25.3%
-- Phase I: 22.8%
-- Phase II: 25.4%
-- Phase III and filing: 7.2%
-- reached market: 10.1%
+- Discovery and target validation: 9.3%
+- Preclinical: 25.7%
+- Phase I: 23.2%
+- Phase II: 25.8%
+- Phase III and filing: 7.4%
+- reached market: 8.6%
 
 **What drives the outcome** (rank correlation with project NPV)
 
 | Input | All draws | Conditional on success | Provenance |
 | --- | --- | --- | --- |
-| starting TRL | -0.44 | +0.40 | _measured_ |
+| starting TRL | -0.52 | +0.12 | _measured_ |
 | Preclinical: cost (USD) | -0.10 | -0.02 | _ASSUMED_ |
-| Phase I: cost (USD) | -0.08 | -0.04 | _sourced_ |
-| Phase II: cost (USD) | -0.06 | -0.04 | _sourced_ |
-| peak market share | +0.06 | +0.42 | _ASSUMED_ |
-| TAM (USD) | +0.06 | +0.55 | _ASSUMED_ |
-| Preclinical: P(success) | -0.06 | -0.04 | _ASSUMED_ |
-| Phase III and filing: cost (USD) | -0.05 | -0.28 | _sourced_ |
+| Phase I: cost (USD) | -0.08 | -0.03 | _sourced_ |
+| peak market share | +0.07 | +0.49 | _ASSUMED_ |
+| TAM (USD) | +0.06 | +0.64 | _ASSUMED_ |
+| Phase II: cost (USD) | -0.06 | -0.03 | _sourced_ |
+| Phase III and filing: cost (USD) | -0.05 | -0.40 | _sourced_ |
+| Preclinical: P(success) | -0.05 | -0.03 | _ASSUMED_ |
 
-**Where the spread comes from:** 37% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 63% is uncertainty about the inputs: 23.5% from not knowing the starting readiness level, 0.0% from measured inputs, 0.6% from sourced figures, **3.5% from assumptions**, and 34.9% from combinations of inputs that no single one accounts for.
+**Where the spread comes from:** 71% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 29% is uncertainty about the inputs: 2.7% from not knowing the starting readiness level, 0.0% from measured inputs, 1.3% from sourced figures, **3.6% from assumptions**, and 20.9% from combinations of inputs that no single one accounts for.
 
 23 of 24 simulation inputs are flagged as placeholders awaiting a real number.
 
@@ -452,39 +452,39 @@ _20,000 Monte Carlo draws, seed 20260918._
 
 | Measure | P10 | P50 | P90 |
 | --- | --- | --- | --- |
-| Project NPV | -$427M | -$71M | -$3M |
-| Investor MOIC | 0.00x | 0.00x | 3.62x |
-| Years to market _(successes)_ | 2.9 | 7.6 | 13.0 |
-| Capital consumed _(successes)_ | $235M | $671M | $1.21B |
-| Investor stake at exit _(successes)_ | 0.88% | 1.79% | 4.57% |
+| Project NPV | -$432M | -$73M | -$3M |
+| Investor MOIC | 0.00x | 0.00x | 3.04x |
+| Years to market _(successes)_ | 3.4 | 8.1 | 13.1 |
+| Capital consumed _(successes)_ | $330M | $703M | $1.22B |
+| Investor stake at exit _(successes)_ | 0.87% | 1.70% | 3.47% |
 
-- Probability of reaching market: **25.2%**
-- Expected investor multiple across all outcomes: **1.46x** (**5.80x** conditional on reaching market). Sampling error at this draw count: 1.39x to 1.53x (90% interval); the top 1% of draws contribute 31% of it
-- Probability the project destroys value: **93.0%**
-- Starting readiness simulated per draw: TRL 1 7%, TRL 2 9%, TRL 3 16%, TRL 4 15%, TRL 5 20%, TRL 6 15%, TRL 7 11%, TRL 8 5%, TRL 9 2%
-- 1.7% of draws start with no development stage left and carry 34% of the expected multiple. Entry terms are the same in every draw, so those are worlds in which an early-stage price buys a finished technology: if that share is large, narrow the TRL with an analyst override before reading the multiple
+- Probability of reaching market: **24.0%**
+- Expected investor multiple across all outcomes: **0.98x** (**4.09x** conditional on reaching market). Sampling error at this draw count: 0.96x to 1.00x (90% interval); the top 1% of draws contribute 11% of it
+- Probability the project destroys value: **94.6%**
+- Starting readiness simulated per draw: TRL 1 7%, TRL 2 9%, TRL 3 17%, TRL 4 15%, TRL 5 20%, TRL 6 15%, TRL 7 12%, TRL 8 5%
+- The TRL belief puts 1.6% on levels with no development stage left. Those are left out and the rest renormalised: entry terms are an early-stage price, and a finished technology bought at that price is not the investment modelled here
 
 **Where the programme dies**
 
-- Lab validation: 17.8%
-- Pilot and scale-up: 41.8%
-- First commercial plant: 15.5%
-- reached market: 24.9%
+- Lab validation: 18.0%
+- Pilot and scale-up: 42.4%
+- First commercial plant: 15.9%
+- reached market: 23.8%
 
 **What drives the outcome** (rank correlation with project NPV)
 
 | Input | All draws | Conditional on success | Provenance |
 | --- | --- | --- | --- |
-| starting TRL | -0.41 | +0.10 | _measured_ |
-| Pilot and scale-up: cost (USD) | -0.21 | -0.07 | _ASSUMED_ |
-| First commercial plant: cost (USD) | -0.19 | -0.57 | _ASSUMED_ |
-| TAM (USD) | +0.13 | +0.43 | _ASSUMED_ |
-| peak market share | +0.11 | +0.34 | _ASSUMED_ |
-| exit revenue multiple | +0.06 | +0.18 | _ASSUMED_ |
-| Pilot and scale-up: P(success) | -0.03 | -0.02 | _ASSUMED_ |
-| Lab validation: cost (USD) | -0.03 | +0.00 | _ASSUMED_ |
+| starting TRL | -0.48 | -0.10 | _measured_ |
+| Pilot and scale-up: cost (USD) | -0.22 | -0.08 | _ASSUMED_ |
+| First commercial plant: cost (USD) | -0.20 | -0.64 | _ASSUMED_ |
+| TAM (USD) | +0.14 | +0.48 | _ASSUMED_ |
+| peak market share | +0.11 | +0.37 | _ASSUMED_ |
+| exit revenue multiple | +0.06 | +0.19 | _ASSUMED_ |
+| Pilot and scale-up: P(success) | -0.04 | -0.02 | _ASSUMED_ |
+| Pilot and scale-up: duration (y) | +0.03 | +0.05 | _ASSUMED_ |
 
-**Where the spread comes from:** 34% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 66% is uncertainty about the inputs: 22.3% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **13.7% from assumptions**, and 29.6% from combinations of inputs that no single one accounts for.
+**Where the spread comes from:** 44% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 56% is uncertainty about the inputs: 13.5% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **16.3% from assumptions**, and 26.5% from combinations of inputs that no single one accounts for.
 
 17 of 18 simulation inputs are flagged as placeholders awaiting a real number.
 
@@ -529,39 +529,39 @@ _20,000 Monte Carlo draws, seed 20260918._
 
 | Measure | P10 | P50 | P90 |
 | --- | --- | --- | --- |
-| Project NPV | -$449M | -$75M | -$3M |
-| Investor MOIC | 0.00x | 0.00x | 3.78x |
-| Years to market _(successes)_ | 2.8 | 6.9 | 12.6 |
-| Capital consumed _(successes)_ | $226M | $667M | $1.21B |
-| Investor stake at exit _(successes)_ | 0.87% | 1.77% | 4.56% |
+| Project NPV | -$452M | -$77M | -$3M |
+| Investor MOIC | 0.00x | 0.00x | 3.14x |
+| Years to market _(successes)_ | 3.4 | 7.6 | 12.7 |
+| Capital consumed _(successes)_ | $328M | $700M | $1.22B |
+| Investor stake at exit _(successes)_ | 0.86% | 1.68% | 3.40% |
 
-- Probability of reaching market: **26.7%**
-- Expected investor multiple across all outcomes: **1.56x** (**5.83x** conditional on reaching market). Sampling error at this draw count: 1.48x to 1.63x (90% interval); the top 1% of draws contribute 31% of it
-- Probability the project destroys value: **92.6%**
-- Starting readiness simulated per draw: TRL 1 8%, TRL 2 10%, TRL 3 11%, TRL 4 11%, TRL 5 23%, TRL 6 17%, TRL 7 13%, TRL 8 5%, TRL 9 2%
-- 1.9% of draws start with no development stage left and carry 36% of the expected multiple. Entry terms are the same in every draw, so those are worlds in which an early-stage price buys a finished technology: if that share is large, narrow the TRL with an analyst override before reading the multiple
+- Probability of reaching market: **25.3%**
+- Expected investor multiple across all outcomes: **1.02x** (**4.01x** conditional on reaching market). Sampling error at this draw count: 1.00x to 1.03x (90% interval); the top 1% of draws contribute 11% of it
+- Probability the project destroys value: **94.3%**
+- Starting readiness simulated per draw: TRL 1 8%, TRL 2 10%, TRL 3 11%, TRL 4 11%, TRL 5 24%, TRL 6 18%, TRL 7 13%, TRL 8 5%
+- The TRL belief puts 1.8% on levels with no development stage left. Those are left out and the rest renormalised: entry terms are an early-stage price, and a finished technology bought at that price is not the investment modelled here
 
 **Where the programme dies**
 
-- Lab validation: 15.6%
-- Pilot and scale-up: 41.5%
-- First commercial plant: 16.6%
-- reached market: 26.3%
+- Lab validation: 16.0%
+- Pilot and scale-up: 42.3%
+- First commercial plant: 16.8%
+- reached market: 25.0%
 
 **What drives the outcome** (rank correlation with project NPV)
 
 | Input | All draws | Conditional on success | Provenance |
 | --- | --- | --- | --- |
-| starting TRL | -0.39 | +0.11 | _measured_ |
-| Pilot and scale-up: cost (USD) | -0.21 | -0.06 | _ASSUMED_ |
-| First commercial plant: cost (USD) | -0.20 | -0.57 | _ASSUMED_ |
-| TAM (USD) | +0.14 | +0.43 | _ASSUMED_ |
-| peak market share | +0.11 | +0.34 | _ASSUMED_ |
-| exit revenue multiple | +0.06 | +0.17 | _ASSUMED_ |
-| Pilot and scale-up: P(success) | -0.03 | -0.02 | _ASSUMED_ |
-| Pilot and scale-up: duration (y) | +0.03 | +0.04 | _ASSUMED_ |
+| starting TRL | -0.47 | -0.09 | _measured_ |
+| Pilot and scale-up: cost (USD) | -0.22 | -0.07 | _ASSUMED_ |
+| First commercial plant: cost (USD) | -0.21 | -0.64 | _ASSUMED_ |
+| TAM (USD) | +0.15 | +0.48 | _ASSUMED_ |
+| peak market share | +0.12 | +0.38 | _ASSUMED_ |
+| exit revenue multiple | +0.06 | +0.19 | _ASSUMED_ |
+| Pilot and scale-up: P(success) | -0.04 | -0.02 | _ASSUMED_ |
+| Pilot and scale-up: duration (y) | +0.04 | +0.05 | _ASSUMED_ |
 
-**Where the spread comes from:** 33% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 67% is uncertainty about the inputs: 22.2% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **14.7% from assumptions**, and 30.2% from combinations of inputs that no single one accounts for.
+**Where the spread comes from:** 43% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 57% is uncertainty about the inputs: 13.1% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **17.3% from assumptions**, and 26.5% from combinations of inputs that no single one accounts for.
 
 17 of 18 simulation inputs are flagged as placeholders awaiting a real number.
 
@@ -606,41 +606,41 @@ _20,000 Monte Carlo draws, seed 20260918._
 
 | Measure | P10 | P50 | P90 |
 | --- | --- | --- | --- |
-| Project NPV | -$141M | -$26M | -$3M |
-| Investor MOIC | 0.00x | 0.00x | 1.71x |
-| Years to market _(successes)_ | 0.0 | 5.3 | 10.2 |
-| Capital consumed _(successes)_ | $0 | $362M | $586M |
-| Investor stake at exit _(successes)_ | 1.85% | 3.48% | 15.00% |
+| Project NPV | -$147M | -$27M | -$4M |
+| Investor MOIC | 0.00x | 0.00x | 0.33x |
+| Years to market _(successes)_ | 3.2 | 6.0 | 10.6 |
+| Capital consumed _(successes)_ | $235M | $390M | $598M |
+| Investor stake at exit _(successes)_ | 1.80% | 3.14% | 6.22% |
 
-- Probability of reaching market: **11.8%**
-- Expected investor multiple across all outcomes: **1.25x** (**10.62x** conditional on reaching market). Sampling error at this draw count: 1.18x to 1.32x (90% interval); the top 1% of draws contribute 36% of it
-- Probability the project destroys value: **94.0%**
-- Starting readiness simulated per draw: TRL 1 7%, TRL 2 9%, TRL 3 10%, TRL 4 12%, TRL 5 17%, TRL 6 18%, TRL 7 18%, TRL 8 7%, TRL 9 2%
-- 1.7% of draws start with no development stage left and carry 40% of the expected multiple. Entry terms are the same in every draw, so those are worlds in which an early-stage price buys a finished technology: if that share is large, narrow the TRL with an analyst override before reading the multiple
+- Probability of reaching market: **10.3%**
+- Expected investor multiple across all outcomes: **0.76x** (**7.42x** conditional on reaching market). Sampling error at this draw count: 0.75x to 0.78x (90% interval); the top 1% of draws contribute 13% of it
+- Probability the project destroys value: **95.7%**
+- Starting readiness simulated per draw: TRL 1 7%, TRL 2 9%, TRL 3 10%, TRL 4 12%, TRL 5 18%, TRL 6 18%, TRL 7 18%, TRL 8 7%
+- The TRL belief puts 1.6% on levels with no development stage left. Those are left out and the rest renormalised: entry terms are an early-stage price, and a finished technology bought at that price is not the investment modelled here
 
 **Where the programme dies**
 
-- Discovery and target validation: 10.3%
-- Preclinical: 24.3%
-- Phase I: 18.5%
-- Phase II: 26.8%
-- Phase III and filing: 8.4%
-- reached market: 11.7%
+- Discovery and target validation: 10.5%
+- Preclinical: 24.7%
+- Phase I: 18.8%
+- Phase II: 27.4%
+- Phase III and filing: 8.6%
+- reached market: 10.1%
 
 **What drives the outcome** (rank correlation with project NPV)
 
 | Input | All draws | Conditional on success | Provenance |
 | --- | --- | --- | --- |
-| starting TRL | -0.45 | +0.38 | _measured_ |
+| starting TRL | -0.53 | +0.13 | _measured_ |
 | Preclinical: cost (USD) | -0.09 | -0.02 | _ASSUMED_ |
+| TAM (USD) | +0.08 | +0.65 | _ASSUMED_ |
 | Phase II: cost (USD) | -0.08 | -0.04 | _sourced_ |
-| TAM (USD) | +0.07 | +0.56 | _ASSUMED_ |
-| peak market share | +0.07 | +0.43 | _ASSUMED_ |
-| Phase III and filing: cost (USD) | -0.06 | -0.27 | _sourced_ |
+| peak market share | +0.07 | +0.49 | _ASSUMED_ |
+| Phase III and filing: cost (USD) | -0.06 | -0.39 | _sourced_ |
 | Phase I: cost (USD) | -0.06 | -0.03 | _sourced_ |
-| Preclinical: P(success) | -0.05 | -0.04 | _ASSUMED_ |
+| Preclinical: P(success) | -0.05 | -0.03 | _ASSUMED_ |
 
-**Where the spread comes from:** 40% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 60% is uncertainty about the inputs: 21.7% from not knowing the starting readiness level, 0.0% from measured inputs, 0.7% from sourced figures, **4.3% from assumptions**, and 33.7% from combinations of inputs that no single one accounts for.
+**Where the spread comes from:** 69% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 31% is uncertainty about the inputs: 2.4% from not knowing the starting readiness level, 0.0% from measured inputs, 1.4% from sourced figures, **4.4% from assumptions**, and 22.4% from combinations of inputs that no single one accounts for.
 
 23 of 24 simulation inputs are flagged as placeholders awaiting a real number.
 
@@ -685,39 +685,39 @@ _20,000 Monte Carlo draws, seed 20260918._
 
 | Measure | P10 | P50 | P90 |
 | --- | --- | --- | --- |
-| Project NPV | -$368M | -$96M | -$4M |
-| Investor MOIC | 0.00x | 0.00x | 3.75x |
-| Years to market _(successes)_ | 2.1 | 6.2 | 11.8 |
-| Capital consumed _(successes)_ | $214M | $606M | $1.03B |
-| Investor stake at exit _(successes)_ | 1.09% | 2.00% | 4.89% |
+| Project NPV | -$370M | -$100M | -$5M |
+| Investor MOIC | 0.00x | 0.00x | 3.21x |
+| Years to market _(successes)_ | 2.6 | 6.7 | 11.9 |
+| Capital consumed _(successes)_ | $310M | $634M | $1.04B |
+| Investor stake at exit _(successes)_ | 1.06% | 1.91% | 3.67% |
 
-- Probability of reaching market: **23.6%**
-- Expected investor multiple across all outcomes: **1.48x** (**6.29x** conditional on reaching market). Sampling error at this draw count: 1.42x to 1.55x (90% interval); the top 1% of draws contribute 31% of it
-- Probability the project destroys value: **92.3%**
-- Starting readiness simulated per draw: TRL 1 11%, TRL 2 16%, TRL 3 21%, TRL 4 16%, TRL 5 11%, TRL 6 10%, TRL 7 8%, TRL 8 6%, TRL 9 2%
-- 1.8% of draws start with no development stage left and carry 35% of the expected multiple. Entry terms are the same in every draw, so those are worlds in which an early-stage price buys a finished technology: if that share is large, narrow the TRL with an analyst override before reading the multiple
+- Probability of reaching market: **22.3%**
+- Expected investor multiple across all outcomes: **0.99x** (**4.42x** conditional on reaching market). Sampling error at this draw count: 0.97x to 1.00x (90% interval); the top 1% of draws contribute 12% of it
+- Probability the project destroys value: **94.0%**
+- Starting readiness simulated per draw: TRL 1 11%, TRL 2 16%, TRL 3 21%, TRL 4 16%, TRL 5 11%, TRL 6 10%, TRL 7 8%, TRL 8 6%
+- The TRL belief puts 1.7% on levels with no development stage left. Those are left out and the rest renormalised: entry terms are an early-stage price, and a finished technology bought at that price is not the investment modelled here
 
 **Where the programme dies**
 
-- Device demonstration: 28.0%
-- Process integration and yield: 36.3%
-- Qualification and ramp: 11.9%
-- reached market: 23.7%
+- Device demonstration: 28.5%
+- Process integration and yield: 36.9%
+- Qualification and ramp: 12.1%
+- reached market: 22.4%
 
 **What drives the outcome** (rank correlation with project NPV)
 
 | Input | All draws | Conditional on success | Provenance |
 | --- | --- | --- | --- |
-| starting TRL | -0.34 | +0.26 | _measured_ |
-| Process integration and yield: cost (USD) | -0.21 | -0.12 | _ASSUMED_ |
-| Qualification and ramp: cost (USD) | -0.15 | -0.45 | _ASSUMED_ |
-| TAM (USD) | +0.13 | +0.46 | _ASSUMED_ |
-| peak market share | +0.10 | +0.38 | _ASSUMED_ |
+| starting TRL | -0.42 | +0.09 | _measured_ |
+| Process integration and yield: cost (USD) | -0.22 | -0.14 | _ASSUMED_ |
+| Qualification and ramp: cost (USD) | -0.15 | -0.51 | _ASSUMED_ |
+| TAM (USD) | +0.14 | +0.50 | _ASSUMED_ |
+| peak market share | +0.11 | +0.42 | _ASSUMED_ |
 | Device demonstration: cost (USD) | -0.08 | +0.01 | _ASSUMED_ |
-| exit revenue multiple | +0.06 | +0.17 | _ASSUMED_ |
 | Device demonstration: P(success) | -0.06 | -0.02 | _ASSUMED_ |
+| exit revenue multiple | +0.06 | +0.18 | _ASSUMED_ |
 
-**Where the spread comes from:** 37% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 63% is uncertainty about the inputs: 19.1% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **12.8% from assumptions**, and 30.8% from combinations of inputs that no single one accounts for.
+**Where the spread comes from:** 49% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 51% is uncertainty about the inputs: 8.0% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **14.7% from assumptions**, and 27.8% from combinations of inputs that no single one accounts for.
 
 17 of 18 simulation inputs are flagged as placeholders awaiting a real number.
 
@@ -764,41 +764,41 @@ _20,000 Monte Carlo draws, seed 20260918._
 
 | Measure | P10 | P50 | P90 |
 | --- | --- | --- | --- |
-| Project NPV | -$122M | -$27M | -$4M |
-| Investor MOIC | 0.00x | 0.00x | 0.61x |
-| Years to market _(successes)_ | 0.0 | 6.2 | 10.6 |
-| Capital consumed _(successes)_ | $0 | $376M | $598M |
-| Investor stake at exit _(successes)_ | 1.94% | 3.65% | 15.00% |
+| Project NPV | -$126M | -$28M | -$5M |
+| Investor MOIC | 0.00x | 0.00x | 0.00x |
+| Years to market _(successes)_ | 3.4 | 6.6 | 10.8 |
+| Capital consumed _(successes)_ | $249M | $400M | $609M |
+| Investor stake at exit _(successes)_ | 1.87% | 3.35% | 6.50% |
 
-- Probability of reaching market: **10.3%**
-- Expected investor multiple across all outcomes: **1.11x** (**10.69x** conditional on reaching market). Sampling error at this draw count: 1.04x to 1.17x (90% interval); the top 1% of draws contribute 35% of it
-- Probability the project destroys value: **95.0%**
-- Starting readiness simulated per draw: TRL 1 5%, TRL 2 6%, TRL 3 8%, TRL 4 14%, TRL 5 21%, TRL 6 21%, TRL 7 19%, TRL 8 5%, TRL 9 1%
-- 1.3% of draws start with no development stage left and carry 36% of the expected multiple. Entry terms are the same in every draw, so those are worlds in which an early-stage price buys a finished technology: if that share is large, narrow the TRL with an analyst override before reading the multiple
+- Probability of reaching market: **9.2%**
+- Expected investor multiple across all outcomes: **0.72x** (**7.83x** conditional on reaching market). Sampling error at this draw count: 0.70x to 0.73x (90% interval); the top 1% of draws contribute 12% of it
+- Probability the project destroys value: **96.4%**
+- Starting readiness simulated per draw: TRL 1 6%, TRL 2 6%, TRL 3 8%, TRL 4 14%, TRL 5 22%, TRL 6 21%, TRL 7 19%, TRL 8 5%
+- The TRL belief puts 1.2% on levels with no development stage left. Those are left out and the rest renormalised: entry terms are an early-stage price, and a finished technology bought at that price is not the investment modelled here
 
 **Where the programme dies**
 
-- Discovery and target validation: 7.5%
-- Preclinical: 25.7%
-- Phase I: 20.2%
-- Phase II: 28.8%
-- Phase III and filing: 7.6%
-- reached market: 10.2%
+- Discovery and target validation: 7.6%
+- Preclinical: 26.1%
+- Phase I: 20.5%
+- Phase II: 29.1%
+- Phase III and filing: 7.7%
+- reached market: 9.0%
 
 **What drives the outcome** (rank correlation with project NPV)
 
 | Input | All draws | Conditional on success | Provenance |
 | --- | --- | --- | --- |
-| starting TRL | -0.46 | +0.35 | _measured_ |
-| Preclinical: cost (USD) | -0.10 | -0.03 | _ASSUMED_ |
+| starting TRL | -0.52 | +0.10 | _measured_ |
+| Preclinical: cost (USD) | -0.10 | -0.02 | _ASSUMED_ |
 | Phase II: cost (USD) | -0.08 | -0.04 | _sourced_ |
 | Phase I: cost (USD) | -0.07 | -0.03 | _sourced_ |
-| TAM (USD) | +0.07 | +0.57 | _ASSUMED_ |
-| peak market share | +0.07 | +0.42 | _ASSUMED_ |
-| Phase III and filing: cost (USD) | -0.06 | -0.30 | _sourced_ |
-| Preclinical: P(success) | -0.05 | -0.04 | _ASSUMED_ |
+| TAM (USD) | +0.07 | +0.65 | _ASSUMED_ |
+| peak market share | +0.07 | +0.49 | _ASSUMED_ |
+| Phase III and filing: cost (USD) | -0.06 | -0.39 | _sourced_ |
+| Preclinical: P(success) | -0.05 | -0.03 | _ASSUMED_ |
 
-**Where the spread comes from:** 41% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 59% is uncertainty about the inputs: 22.0% from not knowing the starting readiness level, 0.0% from measured inputs, 0.7% from sourced figures, **3.6% from assumptions**, and 32.7% from combinations of inputs that no single one accounts for.
+**Where the spread comes from:** 73% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 27% is uncertainty about the inputs: 2.9% from not knowing the starting readiness level, 0.0% from measured inputs, 1.5% from sourced figures, **3.9% from assumptions**, and 18.9% from combinations of inputs that no single one accounts for.
 
 23 of 24 simulation inputs are flagged as placeholders awaiting a real number.
 
@@ -844,39 +844,39 @@ _20,000 Monte Carlo draws, seed 20260918._
 
 | Measure | P10 | P50 | P90 |
 | --- | --- | --- | --- |
-| Project NPV | -$398M | -$62M | -$2M |
-| Investor MOIC | 0.00x | 0.00x | 3.60x |
-| Years to market _(successes)_ | 2.6 | 7.8 | 13.4 |
-| Capital consumed _(successes)_ | $188M | $662M | $1.20B |
-| Investor stake at exit _(successes)_ | 0.89% | 1.87% | 5.50% |
+| Project NPV | -$401M | -$64M | -$3M |
+| Investor MOIC | 0.00x | 0.00x | 2.84x |
+| Years to market _(successes)_ | 3.5 | 8.4 | 13.6 |
+| Capital consumed _(successes)_ | $331M | $702M | $1.22B |
+| Investor stake at exit _(successes)_ | 0.88% | 1.74% | 3.58% |
 
-- Probability of reaching market: **23.9%**
-- Expected investor multiple across all outcomes: **1.53x** (**6.40x** conditional on reaching market). Sampling error at this draw count: 1.46x to 1.60x (90% interval); the top 1% of draws contribute 33% of it
-- Probability the project destroys value: **93.0%**
-- Starting readiness simulated per draw: TRL 1 9%, TRL 2 11%, TRL 3 19%, TRL 4 18%, TRL 5 15%, TRL 6 11%, TRL 7 8%, TRL 8 6%, TRL 9 2%
-- 2.1% of draws start with no development stage left and carry 40% of the expected multiple. Entry terms are the same in every draw, so those are worlds in which an early-stage price buys a finished technology: if that share is large, narrow the TRL with an analyst override before reading the multiple
+- Probability of reaching market: **22.3%**
+- Expected investor multiple across all outcomes: **0.94x** (**4.20x** conditional on reaching market). Sampling error at this draw count: 0.92x to 0.96x (90% interval); the top 1% of draws contribute 11% of it
+- Probability the project destroys value: **95.0%**
+- Starting readiness simulated per draw: TRL 1 10%, TRL 2 11%, TRL 3 20%, TRL 4 19%, TRL 5 15%, TRL 6 11%, TRL 7 9%, TRL 8 6%
+- The TRL belief puts 2.1% on levels with no development stage left. Those are left out and the rest renormalised: entry terms are an early-stage price, and a finished technology bought at that price is not the investment modelled here
 
 **Where the programme dies**
 
-- Lab validation: 21.8%
-- Pilot and scale-up: 40.0%
-- First commercial plant: 14.5%
-- reached market: 23.6%
+- Lab validation: 22.3%
+- Pilot and scale-up: 40.9%
+- First commercial plant: 14.8%
+- reached market: 22.0%
 
 **What drives the outcome** (rank correlation with project NPV)
 
 | Input | All draws | Conditional on success | Provenance |
 | --- | --- | --- | --- |
-| starting TRL | -0.40 | +0.13 | _measured_ |
-| Pilot and scale-up: cost (USD) | -0.19 | -0.06 | _ASSUMED_ |
-| First commercial plant: cost (USD) | -0.17 | -0.55 | _ASSUMED_ |
-| TAM (USD) | +0.12 | +0.41 | _ASSUMED_ |
-| peak market share | +0.10 | +0.33 | _ASSUMED_ |
-| exit revenue multiple | +0.06 | +0.17 | _ASSUMED_ |
+| starting TRL | -0.50 | -0.11 | _measured_ |
+| Pilot and scale-up: cost (USD) | -0.20 | -0.08 | _ASSUMED_ |
+| First commercial plant: cost (USD) | -0.17 | -0.63 | _ASSUMED_ |
+| TAM (USD) | +0.13 | +0.48 | _ASSUMED_ |
+| peak market share | +0.10 | +0.37 | _ASSUMED_ |
+| exit revenue multiple | +0.06 | +0.19 | _ASSUMED_ |
 | Lab validation: cost (USD) | -0.05 | +0.01 | _ASSUMED_ |
-| Pilot and scale-up: duration (y) | +0.03 | +0.04 | _ASSUMED_ |
+| Pilot and scale-up: P(success) | -0.03 | -0.02 | _ASSUMED_ |
 
-**Where the spread comes from:** 32% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 68% is uncertainty about the inputs: 25.3% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **12.1% from assumptions**, and 30.9% from combinations of inputs that no single one accounts for.
+**Where the spread comes from:** 44% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 56% is uncertainty about the inputs: 14.3% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **14.6% from assumptions**, and 26.9% from combinations of inputs that no single one accounts for.
 
 17 of 18 simulation inputs are flagged as placeholders awaiting a real number.
 
@@ -921,39 +921,39 @@ _20,000 Monte Carlo draws, seed 20260918._
 
 | Measure | P10 | P50 | P90 |
 | --- | --- | --- | --- |
-| Project NPV | -$372M | -$97M | -$4M |
-| Investor MOIC | 0.00x | 0.00x | 3.87x |
-| Years to market _(successes)_ | 2.0 | 5.9 | 11.7 |
-| Capital consumed _(successes)_ | $197M | $598M | $1.02B |
-| Investor stake at exit _(successes)_ | 1.08% | 2.00% | 5.07% |
+| Project NPV | -$375M | -$101M | -$5M |
+| Investor MOIC | 0.00x | 0.00x | 3.27x |
+| Years to market _(successes)_ | 2.6 | 6.5 | 11.8 |
+| Capital consumed _(successes)_ | $307M | $629M | $1.04B |
+| Investor stake at exit _(successes)_ | 1.06% | 1.90% | 3.64% |
 
-- Probability of reaching market: **24.2%**
-- Expected investor multiple across all outcomes: **1.56x** (**6.45x** conditional on reaching market). Sampling error at this draw count: 1.49x to 1.64x (90% interval); the top 1% of draws contribute 32% of it
-- Probability the project destroys value: **92.0%**
-- Starting readiness simulated per draw: TRL 1 16%, TRL 2 19%, TRL 3 12%, TRL 4 11%, TRL 5 15%, TRL 6 11%, TRL 7 8%, TRL 8 6%, TRL 9 2%
-- 1.9% of draws start with no development stage left and carry 37% of the expected multiple. Entry terms are the same in every draw, so those are worlds in which an early-stage price buys a finished technology: if that share is large, narrow the TRL with an analyst override before reading the multiple
+- Probability of reaching market: **22.8%**
+- Expected investor multiple across all outcomes: **1.01x** (**4.42x** conditional on reaching market). Sampling error at this draw count: 0.99x to 1.03x (90% interval); the top 1% of draws contribute 12% of it
+- Probability the project destroys value: **93.8%**
+- Starting readiness simulated per draw: TRL 1 17%, TRL 2 19%, TRL 3 12%, TRL 4 11%, TRL 5 15%, TRL 6 11%, TRL 7 9%, TRL 8 6%
+- The TRL belief puts 1.9% on levels with no development stage left. Those are left out and the rest renormalised: entry terms are an early-stage price, and a finished technology bought at that price is not the investment modelled here
 
 **Where the programme dies**
 
-- Device demonstration: 27.6%
-- Process integration and yield: 35.9%
-- Qualification and ramp: 12.1%
-- reached market: 24.3%
+- Device demonstration: 28.1%
+- Process integration and yield: 36.6%
+- Qualification and ramp: 12.4%
+- reached market: 22.9%
 
 **What drives the outcome** (rank correlation with project NPV)
 
 | Input | All draws | Conditional on success | Provenance |
 | --- | --- | --- | --- |
-| starting TRL | -0.33 | +0.27 | _measured_ |
-| Process integration and yield: cost (USD) | -0.21 | -0.11 | _ASSUMED_ |
-| Qualification and ramp: cost (USD) | -0.15 | -0.45 | _ASSUMED_ |
-| TAM (USD) | +0.14 | +0.45 | _ASSUMED_ |
-| peak market share | +0.11 | +0.38 | _ASSUMED_ |
+| starting TRL | -0.41 | +0.10 | _measured_ |
+| Process integration and yield: cost (USD) | -0.22 | -0.14 | _ASSUMED_ |
+| Qualification and ramp: cost (USD) | -0.16 | -0.52 | _ASSUMED_ |
+| TAM (USD) | +0.14 | +0.50 | _ASSUMED_ |
+| peak market share | +0.11 | +0.42 | _ASSUMED_ |
 | Device demonstration: cost (USD) | -0.08 | +0.01 | _ASSUMED_ |
-| exit revenue multiple | +0.06 | +0.16 | _ASSUMED_ |
-| Device demonstration: P(success) | -0.06 | -0.02 | _ASSUMED_ |
+| exit revenue multiple | +0.06 | +0.18 | _ASSUMED_ |
+| Device demonstration: P(success) | -0.06 | -0.01 | _ASSUMED_ |
 
-**Where the spread comes from:** 36% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 64% is uncertainty about the inputs: 19.7% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **12.9% from assumptions**, and 31.7% from combinations of inputs that no single one accounts for.
+**Where the spread comes from:** 49% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 51% is uncertainty about the inputs: 7.7% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **15.0% from assumptions**, and 28.4% from combinations of inputs that no single one accounts for.
 
 17 of 18 simulation inputs are flagged as placeholders awaiting a real number.
 
@@ -998,39 +998,39 @@ _20,000 Monte Carlo draws, seed 20260918._
 
 | Measure | P10 | P50 | P90 |
 | --- | --- | --- | --- |
-| Project NPV | -$58M | -$14M | $250M |
-| Investor MOIC | 0.00x | 0.00x | 16.45x |
-| Years to market _(successes)_ | 2.5 | 6.4 | 10.4 |
-| Capital consumed _(successes)_ | $30M | $83M | $152M |
-| Investor stake at exit _(successes)_ | 5.20% | 7.82% | 11.42% |
+| Project NPV | -$59M | -$15M | $227M |
+| Investor MOIC | 0.00x | 0.00x | 15.47x |
+| Years to market _(successes)_ | 2.9 | 6.6 | 10.5 |
+| Capital consumed _(successes)_ | $39M | $86M | $154M |
+| Investor stake at exit _(successes)_ | 5.17% | 7.68% | 10.68% |
 
-- Probability of reaching market: **29.8%**
-- Expected investor multiple across all outcomes: **4.99x** (**16.77x** conditional on reaching market). Sampling error at this draw count: 4.90x to 5.09x (90% interval); the top 1% of draws contribute 12% of it
-- Probability the project destroys value: **73.5%**
-- Starting readiness simulated per draw: TRL 1 6%, TRL 2 7%, TRL 3 9%, TRL 4 8%, TRL 5 24%, TRL 6 22%, TRL 7 16%, TRL 8 6%, TRL 9 2%
-- 1.5% of draws start with no development stage left and carry 9% of the expected multiple. Entry terms are the same in every draw, so those are worlds in which an early-stage price buys a finished technology: if that share is large, narrow the TRL with an analyst override before reading the multiple
+- Probability of reaching market: **28.7%**
+- Expected investor multiple across all outcomes: **4.60x** (**16.04x** conditional on reaching market). Sampling error at this draw count: 4.53x to 4.67x (90% interval); the top 1% of draws contribute 10% of it
+- Probability the project destroys value: **74.7%**
+- Starting readiness simulated per draw: TRL 1 7%, TRL 2 7%, TRL 3 9%, TRL 4 8%, TRL 5 24%, TRL 6 22%, TRL 7 17%, TRL 8 6%
+- The TRL belief puts 1.4% on levels with no development stage left. Those are left out and the rest renormalised: entry terms are an early-stage price, and a finished technology bought at that price is not the investment modelled here
 
 **Where the programme dies**
 
-- Strain or trait development: 11.3%
-- Field trials or pilot production: 35.7%
-- Regulatory approval and market entry: 23.1%
-- reached market: 29.8%
+- Strain or trait development: 11.5%
+- Field trials or pilot production: 36.2%
+- Regulatory approval and market entry: 23.5%
+- reached market: 28.7%
 
 **What drives the outcome** (rank correlation with project NPV)
 
 | Input | All draws | Conditional on success | Provenance |
 | --- | --- | --- | --- |
-| Field trials or pilot production: cost (USD) | -0.18 | -0.04 | _ASSUMED_ |
-| Regulatory approval and market entry: cost (USD) | -0.12 | -0.14 | _ASSUMED_ |
-| TAM (USD) | +0.10 | +0.65 | _ASSUMED_ |
-| Regulatory approval and market entry: P(success) | +0.09 | -0.01 | _ASSUMED_ |
-| peak market share | +0.08 | +0.53 | _ASSUMED_ |
-| exit revenue multiple | +0.04 | +0.21 | _ASSUMED_ |
-| Strain or trait development: cost (USD) | -0.02 | +0.01 | _ASSUMED_ |
-| Field trials or pilot production: duration (y) | +0.02 | -0.04 | _ASSUMED_ |
+| Field trials or pilot production: cost (USD) | -0.19 | -0.05 | _ASSUMED_ |
+| Regulatory approval and market entry: cost (USD) | -0.12 | -0.16 | _ASSUMED_ |
+| TAM (USD) | +0.10 | +0.66 | _ASSUMED_ |
+| Regulatory approval and market entry: P(success) | +0.10 | +0.01 | _ASSUMED_ |
+| peak market share | +0.08 | +0.54 | _ASSUMED_ |
+| starting TRL | -0.05 | +0.25 | _measured_ |
+| exit revenue multiple | +0.05 | +0.22 | _ASSUMED_ |
+| Strain or trait development: cost (USD) | -0.02 | +0.02 | _ASSUMED_ |
 
-**Where the spread comes from:** 51% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 49% is uncertainty about the inputs: 12.7% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **13.1% from assumptions**, and 23.1% from combinations of inputs that no single one accounts for.
+**Where the spread comes from:** 63% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 37% is uncertainty about the inputs: 6.7% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **13.4% from assumptions**, and 17.2% from combinations of inputs that no single one accounts for.
 
 17 of 18 simulation inputs are flagged as placeholders awaiting a real number.
 
@@ -1075,39 +1075,39 @@ _20,000 Monte Carlo draws, seed 20260918._
 
 | Measure | P10 | P50 | P90 |
 | --- | --- | --- | --- |
-| Project NPV | -$55M | -$13M | $222M |
-| Investor MOIC | 0.00x | 0.00x | 15.54x |
-| Years to market _(successes)_ | 2.5 | 6.8 | 11.0 |
-| Capital consumed _(successes)_ | $29M | $84M | $153M |
-| Investor stake at exit _(successes)_ | 5.26% | 7.89% | 11.62% |
+| Project NPV | -$56M | -$14M | $195M |
+| Investor MOIC | 0.00x | 0.00x | 14.45x |
+| Years to market _(successes)_ | 3.0 | 7.0 | 11.1 |
+| Capital consumed _(successes)_ | $41M | $88M | $156M |
+| Investor stake at exit _(successes)_ | 5.20% | 7.71% | 10.73% |
 
-- Probability of reaching market: **27.6%**
-- Expected investor multiple across all outcomes: **4.66x** (**16.90x** conditional on reaching market). Sampling error at this draw count: 4.57x to 4.75x (90% interval); the top 1% of draws contribute 12% of it
-- Probability the project destroys value: **75.6%**
-- Starting readiness simulated per draw: TRL 1 7%, TRL 2 8%, TRL 3 16%, TRL 4 15%, TRL 5 18%, TRL 6 16%, TRL 7 12%, TRL 8 6%, TRL 9 2%
-- 1.6% of draws start with no development stage left and carry 10% of the expected multiple. Entry terms are the same in every draw, so those are worlds in which an early-stage price buys a finished technology: if that share is large, narrow the TRL with an analyst override before reading the multiple
+- Probability of reaching market: **26.4%**
+- Expected investor multiple across all outcomes: **4.25x** (**16.10x** conditional on reaching market). Sampling error at this draw count: 4.18x to 4.32x (90% interval); the top 1% of draws contribute 10% of it
+- Probability the project destroys value: **76.8%**
+- Starting readiness simulated per draw: TRL 1 7%, TRL 2 8%, TRL 3 17%, TRL 4 15%, TRL 5 18%, TRL 6 17%, TRL 7 13%, TRL 8 6%
+- The TRL belief puts 1.5% on levels with no development stage left. Those are left out and the rest renormalised: entry terms are an early-stage price, and a finished technology bought at that price is not the investment modelled here
 
 **Where the programme dies**
 
-- Strain or trait development: 15.7%
-- Field trials or pilot production: 35.5%
-- Regulatory approval and market entry: 21.2%
-- reached market: 27.6%
+- Strain or trait development: 15.9%
+- Field trials or pilot production: 36.0%
+- Regulatory approval and market entry: 21.6%
+- reached market: 26.5%
 
 **What drives the outcome** (rank correlation with project NPV)
 
 | Input | All draws | Conditional on success | Provenance |
 | --- | --- | --- | --- |
 | Field trials or pilot production: cost (USD) | -0.18 | -0.05 | _ASSUMED_ |
-| Regulatory approval and market entry: cost (USD) | -0.11 | -0.15 | _ASSUMED_ |
-| TAM (USD) | +0.09 | +0.64 | _ASSUMED_ |
-| Regulatory approval and market entry: P(success) | +0.08 | -0.01 | _ASSUMED_ |
-| peak market share | +0.07 | +0.53 | _ASSUMED_ |
-| starting TRL | -0.04 | +0.32 | _measured_ |
-| exit revenue multiple | +0.04 | +0.21 | _ASSUMED_ |
-| Strain or trait development: cost (USD) | -0.04 | +0.01 | _ASSUMED_ |
+| Regulatory approval and market entry: cost (USD) | -0.11 | -0.16 | _ASSUMED_ |
+| starting TRL | -0.09 | +0.25 | _measured_ |
+| TAM (USD) | +0.09 | +0.66 | _ASSUMED_ |
+| Regulatory approval and market entry: P(success) | +0.09 | +0.01 | _ASSUMED_ |
+| peak market share | +0.07 | +0.54 | _ASSUMED_ |
+| exit revenue multiple | +0.05 | +0.22 | _ASSUMED_ |
+| Strain or trait development: cost (USD) | -0.03 | +0.02 | _ASSUMED_ |
 
-**Where the spread comes from:** 50% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 50% is uncertainty about the inputs: 13.7% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **11.7% from assumptions**, and 24.6% from combinations of inputs that no single one accounts for.
+**Where the spread comes from:** 63% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 37% is uncertainty about the inputs: 6.8% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **12.2% from assumptions**, and 17.5% from combinations of inputs that no single one accounts for.
 
 17 of 18 simulation inputs are flagged as placeholders awaiting a real number.
 
@@ -1154,41 +1154,41 @@ _20,000 Monte Carlo draws, seed 20260918._
 
 | Measure | P10 | P50 | P90 |
 | --- | --- | --- | --- |
-| Project NPV | -$117M | -$22M | -$3M |
-| Investor MOIC | 0.00x | 0.00x | 1.08x |
-| Years to market _(successes)_ | 0.0 | 5.3 | 10.7 |
-| Capital consumed _(successes)_ | $0 | $358M | $585M |
-| Investor stake at exit _(successes)_ | 1.89% | 3.69% | 15.00% |
+| Project NPV | -$121M | -$23M | -$4M |
+| Investor MOIC | 0.00x | 0.00x | 0.00x |
+| Years to market _(successes)_ | 3.2 | 6.3 | 11.0 |
+| Capital consumed _(successes)_ | $238M | $394M | $600M |
+| Investor stake at exit _(successes)_ | 1.82% | 3.22% | 6.62% |
 
-- Probability of reaching market: **10.8%**
-- Expected investor multiple across all outcomes: **1.25x** (**11.57x** conditional on reaching market). Sampling error at this draw count: 1.18x to 1.32x (90% interval); the top 1% of draws contribute 38% of it
-- Probability the project destroys value: **94.4%**
-- Starting readiness simulated per draw: TRL 1 8%, TRL 2 10%, TRL 3 11%, TRL 4 14%, TRL 5 19%, TRL 6 15%, TRL 7 15%, TRL 8 6%, TRL 9 2%
-- 1.9% of draws start with no development stage left and carry 45% of the expected multiple. Entry terms are the same in every draw, so those are worlds in which an early-stage price buys a finished technology: if that share is large, narrow the TRL with an analyst override before reading the multiple
+- Probability of reaching market: **9.1%**
+- Expected investor multiple across all outcomes: **0.70x** (**7.69x** conditional on reaching market). Sampling error at this draw count: 0.68x to 0.71x (90% interval); the top 1% of draws contribute 13% of it
+- Probability the project destroys value: **96.3%**
+- Starting readiness simulated per draw: TRL 1 8%, TRL 2 10%, TRL 3 11%, TRL 4 14%, TRL 5 20%, TRL 6 16%, TRL 7 15%, TRL 8 6%
+- The TRL belief puts 1.8% on levels with no development stage left. Those are left out and the rest renormalised: entry terms are an early-stage price, and a finished technology bought at that price is not the investment modelled here
 
 **Where the programme dies**
 
-- Discovery and target validation: 11.5%
-- Preclinical: 27.3%
-- Phase I: 18.3%
-- Phase II: 24.6%
-- Phase III and filing: 7.4%
-- reached market: 10.8%
+- Discovery and target validation: 11.8%
+- Preclinical: 27.8%
+- Phase I: 18.7%
+- Phase II: 25.1%
+- Phase III and filing: 7.6%
+- reached market: 9.0%
 
 **What drives the outcome** (rank correlation with project NPV)
 
 | Input | All draws | Conditional on success | Provenance |
 | --- | --- | --- | --- |
-| starting TRL | -0.44 | +0.43 | _measured_ |
-| Preclinical: cost (USD) | -0.11 | -0.01 | _ASSUMED_ |
-| TAM (USD) | +0.06 | +0.55 | _ASSUMED_ |
-| peak market share | +0.06 | +0.42 | _ASSUMED_ |
-| Phase II: cost (USD) | -0.06 | -0.03 | _sourced_ |
-| Preclinical: P(success) | -0.06 | -0.04 | _ASSUMED_ |
-| Phase III and filing: cost (USD) | -0.05 | -0.27 | _sourced_ |
-| Phase I: cost (USD) | -0.05 | -0.04 | _sourced_ |
+| starting TRL | -0.53 | +0.13 | _measured_ |
+| Preclinical: cost (USD) | -0.12 | -0.02 | _ASSUMED_ |
+| TAM (USD) | +0.07 | +0.65 | _ASSUMED_ |
+| peak market share | +0.06 | +0.49 | _ASSUMED_ |
+| Phase II: cost (USD) | -0.06 | -0.04 | _sourced_ |
+| Phase III and filing: cost (USD) | -0.06 | -0.40 | _sourced_ |
+| Phase I: cost (USD) | -0.05 | -0.03 | _sourced_ |
+| Preclinical: P(success) | -0.05 | -0.02 | _ASSUMED_ |
 
-**Where the spread comes from:** 35% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 65% is uncertainty about the inputs: 24.7% from not knowing the starting readiness level, 0.0% from measured inputs, 0.6% from sourced figures, **3.8% from assumptions**, and 36.3% from combinations of inputs that no single one accounts for.
+**Where the spread comes from:** 70% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 30% is uncertainty about the inputs: 2.8% from not knowing the starting readiness level, 0.0% from measured inputs, 1.3% from sourced figures, **3.8% from assumptions**, and 22.2% from combinations of inputs that no single one accounts for.
 
 23 of 24 simulation inputs are flagged as placeholders awaiting a real number.
 
@@ -1234,38 +1234,38 @@ _20,000 Monte Carlo draws, seed 20260918._
 
 | Measure | P10 | P50 | P90 |
 | --- | --- | --- | --- |
-| Project NPV | -$327M | -$46M | -$2M |
-| Investor MOIC | 0.00x | 0.00x | 3.15x |
-| Years to market _(successes)_ | 0.0 | 8.4 | 14.7 |
-| Capital consumed _(successes)_ | $0 | $660M | $1.20B |
-| Investor stake at exit _(successes)_ | 0.93% | 2.01% | 15.00% |
+| Project NPV | -$333M | -$48M | -$3M |
+| Investor MOIC | 0.00x | 0.00x | 2.38x |
+| Years to market _(successes)_ | 3.6 | 9.3 | 15.0 |
+| Capital consumed _(successes)_ | $340M | $712M | $1.22B |
+| Investor stake at exit _(successes)_ | 0.90% | 1.83% | 3.82% |
 
-- Probability of reaching market: **20.7%**
-- Expected investor multiple across all outcomes: **1.46x** (**7.06x** conditional on reaching market). Sampling error at this draw count: 1.38x to 1.54x (90% interval); the top 1% of draws contribute 35% of it
-- Probability the project destroys value: **93.8%**
-- Starting readiness simulated per draw: TRL 1 20%, TRL 2 23%, TRL 3 13%, TRL 4 12%, TRL 5 11%, TRL 6 8%, TRL 7 6%, TRL 8 4%, TRL 9 2%
-- 2.2% of draws start with no development stage left and carry 44% of the expected multiple. Entry terms are the same in every draw, so those are worlds in which an early-stage price buys a finished technology: if that share is large, narrow the TRL with an analyst override before reading the multiple
+- Probability of reaching market: **19.0%**
+- Expected investor multiple across all outcomes: **0.84x** (**4.44x** conditional on reaching market). Sampling error at this draw count: 0.83x to 0.86x (90% interval); the top 1% of draws contribute 12% of it
+- Probability the project destroys value: **95.9%**
+- Starting readiness simulated per draw: TRL 1 20%, TRL 2 24%, TRL 3 13%, TRL 4 12%, TRL 5 11%, TRL 6 8%, TRL 7 7%, TRL 8 4%
+- The TRL belief puts 2.2% on levels with no development stage left. Those are left out and the rest renormalised: entry terms are an early-stage price, and a finished technology bought at that price is not the investment modelled here
 
 **Where the programme dies**
 
-- Lab validation: 30.7%
-- Pilot and scale-up: 36.6%
-- First commercial plant: 12.4%
-- reached market: 20.2%
+- Lab validation: 31.4%
+- Pilot and scale-up: 37.3%
+- First commercial plant: 12.7%
+- reached market: 18.6%
 
 **What drives the outcome** (rank correlation with project NPV)
 
 | Input | All draws | Conditional on success | Provenance |
 | --- | --- | --- | --- |
-| starting TRL | -0.38 | +0.16 | _measured_ |
-| Pilot and scale-up: cost (USD) | -0.15 | -0.07 | _ASSUMED_ |
-| First commercial plant: cost (USD) | -0.14 | -0.51 | _ASSUMED_ |
-| TAM (USD) | +0.11 | +0.40 | _ASSUMED_ |
+| starting TRL | -0.48 | -0.15 | _measured_ |
+| Pilot and scale-up: cost (USD) | -0.16 | -0.09 | _ASSUMED_ |
+| First commercial plant: cost (USD) | -0.14 | -0.62 | _ASSUMED_ |
+| TAM (USD) | +0.12 | +0.48 | _ASSUMED_ |
 | Lab validation: cost (USD) | -0.10 | +0.01 | _ASSUMED_ |
-| peak market share | +0.08 | +0.31 | _ASSUMED_ |
-| exit revenue multiple | +0.05 | +0.17 | _ASSUMED_ |
-| Lab validation: P(success) | -0.05 | -0.00 | _ASSUMED_ |
+| peak market share | +0.08 | +0.36 | _ASSUMED_ |
+| exit revenue multiple | +0.05 | +0.20 | _ASSUMED_ |
+| Lab validation: P(success) | -0.05 | +0.02 | _ASSUMED_ |
 
-**Where the spread comes from:** 30% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 70% is uncertainty about the inputs: 27.7% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **9.5% from assumptions**, and 32.3% from combinations of inputs that no single one accounts for.
+**Where the spread comes from:** 44% of the variance in project NPV is gate luck — which side of each gate the programme lands on — and would remain if every input were known exactly. The other 56% is uncertainty about the inputs: 16.9% from not knowing the starting readiness level, 0.0% from measured inputs, 0.0% from sourced figures, **11.9% from assumptions**, and 26.9% from combinations of inputs that no single one accounts for.
 
 17 of 18 simulation inputs are flagged as placeholders awaiting a real number.

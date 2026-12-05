@@ -403,11 +403,14 @@ These are the things most likely to mislead you. None are hidden in the code.
    behaviour so nobody later "fixes" it into agreeing with intuition.
 
 8. **Inferred readiness is wide, and it now shows.** From abstracts alone the TRL
-   belief is close to its prior. Because every draw starts at a sampled TRL, a few
-   percent of draws start with nothing left to develop, at the same entry terms
-   as the rest — an early-stage price for a finished technology. On the demo
-   corpus those draws carry between 9% and 45% of the expected multiple. The report
-   prints that share for each direction; an analyst `trl_override` removes it.
+   belief is close to its prior, and every draw starts at a sampled TRL, so the
+   spread of outcomes carries that width. One part of the belief is deliberately
+   not simulated: levels with no development stage left. A draw starting there
+   would be a finished technology bought at the same early-stage entry terms as
+   the rest, and before they were excluded a couple of percent of such draws
+   carried between 9% and 45% of the expected multiple on the demo corpus. The
+   simulation is conditional on development remaining, and the report prints the
+   probability mass set aside for each direction.
 
 9. **The variance attribution is for NPV in dollars.** It is dominated by
    whatever has the heaviest tail, and the per-input shares are estimated by

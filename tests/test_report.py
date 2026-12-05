@@ -66,3 +66,15 @@ def test_a_commercialised_direction_has_no_stage_table():
     assert "modelled as already commercialised" in text
     assert "| Stage | TRL |" not in text
     assert "_No investment simulation was run for this direction._" in text
+
+
+def test_the_report_says_how_much_of_the_readiness_belief_was_left_out():
+    """Inferred beliefs put some weight on levels with nothing left to develop."""
+    report = reports(simulate=True)[0]
+    assert report.simulation.excluded_readiness > 0
+    text = render_track(report)
+    assert f"{report.simulation.excluded_readiness:.1%} on levels" in text
+    assert "no development stage left" in text
+    # No draw is simulated as already at market.
+    simulation = report.simulation
+    assert not (simulation.reached_market & (simulation.total_spend == 0)).any()

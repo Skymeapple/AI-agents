@@ -195,19 +195,12 @@ def _starting_readiness_lines(simulation: MonteCarloResult) -> list[str]:
         if count / simulation.draws >= 0.005
     )
     lines = [f"- Starting readiness simulated per draw: {mix}"]
-    no_stage = simulation.reached_market & (simulation.total_spend == 0)
-    if no_stage.any() and simulation.moic_given_inputs.sum() > 0:
-        carried = (
-            simulation.moic_given_inputs[no_stage].sum()
-            / simulation.moic_given_inputs.sum()
-        )
+    if simulation.excluded_readiness > 0:
         lines.append(
-            f"- {no_stage.mean():.1%} of draws start with no development stage "
-            f"left and carry {carried:.0%} of the expected multiple. Entry terms "
-            "are the same in every draw, so those are worlds in which an "
-            "early-stage price buys a finished technology: if that share is "
-            "large, narrow the TRL with an analyst override before reading the "
-            "multiple"
+            f"- The TRL belief puts {simulation.excluded_readiness:.1%} on levels "
+            "with no development stage left. Those are left out and the rest "
+            "renormalised: entry terms are an early-stage price, and a finished "
+            "technology bought at that price is not the investment modelled here"
         )
     return lines
 

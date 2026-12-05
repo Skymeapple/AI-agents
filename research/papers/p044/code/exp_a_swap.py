@@ -45,5 +45,8 @@ for m in ["sae", "transcoder", "neurons"]:
     for k in READERS:
         mu, sd, n = mean_sim(m, lambda x, y: x[0] == y[0] == k and {x[1], y[1]} == {0.0, 1.0})
         out[m][f"data_swap_0_vs_1_reader_{k}"] = {"similarity": mu, "sd": sd, "n_pairs": n}
+    for rho in RHOS:   # seed floor separately for each training distribution
+        mu, sd, n = mean_sim(m, lambda x, y: x[0] == y[0] and x[1] == y[1] == rho)
+        out[m][f"seed_only_rho_{rho}"] = {"similarity": mu, "sd": sd, "n_pairs": n}
 json.dump(out, open("../results/exp_a_swap.json", "w"), indent=1)
 print(json.dumps(out, indent=1))

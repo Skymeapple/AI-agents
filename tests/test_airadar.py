@@ -1257,3 +1257,103 @@ def test_a_page_read_below_the_api_reading_is_flagged_as_stale():
     moved = stale_page_reads([obs("gh:o/old", "stars", 8_000, day, method=Method.PAGE_EXTRACT)], api,
                              {"gh:o/old": ("gh:o/a",)})
     assert len(moved) == 1
+
+
+# -- rank-biased overlap -------------------------------------------------------
+
+
+def _rbo_direct(xs, ys, p):
+    """RBO straight from the definition: expected prefix overlap under random
+    tie-breaks, item by item and depth by depth."""
+    items = sorted(set(xs) & set(ys))
+    n = len(items)
+
+    def places(scores):
+        out, start = {}, 0
+        for value in sorted({scores[a] for a in items}, reverse=True):
+            group = [a for a in items if scores[a] == value]
+            out.update({a: (start, len(group)) for a in group})
+            start += len(group)
+        return out
+
+    def inside(place, d):
+        start, size = place
+        return 1.0 if start + size <= d else (d - start) / size if start < d else 0.0
+
+    px, py = places(xs), places(ys)
+    total = sum(sum(inside(px[a], d) * inside(py[a], d) for a in items) / d * p ** d
+                for d in range(1, n + 1))
+    return (1 - p) / p * total + p ** n
+
+
+def test_rbo_matches_its_definition_with_ties():
+    from airadar.iterate import rbo
+
+    rng = random.Random(4)
+    for _ in range(100):
+        n = rng.randint(3, 30)
+        levels = rng.choice([1, 3, 50])
+        xs = {f"a{i}": rng.randint(0, levels) for i in range(n)}
+        ys = {f"a{i}": rng.randint(0, levels) for i in range(n)}
+        ys["only-in-ys"] = 9.0
+        p = rng.choice([0.5, 0.9, 0.95])
+        assert rbo(xs, ys, p)[0] == pytest.approx(_rbo_direct(xs, ys, p), abs=1e-12)
+
+
+def test_rbo_scores_agreement_at_the_top_more_than_at_the_bottom():
+    """Spearman cannot tell a swap of the two leaders from a swap of the two
+    laggards; RBO must, because the leaders are what the radar is for."""
+    from airadar.iterate import rbo
+
+    truth = {f"a{i}": float(20 - i) for i in range(20)}
+    top_swapped = dict(truth, a0=truth["a1"], a1=truth["a0"])
+    bottom_swapped = dict(truth, a18=truth["a19"], a19=truth["a18"])
+    assert spearman(list(truth.values()), list(top_swapped.values())) == pytest.approx(
+        spearman(list(truth.values()), list(bottom_swapped.values())))
+    assert rbo(truth, truth, 0.95)[0] == pytest.approx(1.0)
+    assert rbo(truth, top_swapped, 0.95)[0] < rbo(truth, bottom_swapped, 0.95)[0] < 1.0
+    assert rbo({"a": 1.0, "b": 2.0}, {"a": 1.0, "b": 2.0}, 0.95) is None
+
+
+def test_rbo_of_a_forecast_that_ties_everything_is_chance():
+    from airadar.iterate import Evaluation, rbo
+
+    truth = {f"a{i}": float(i) for i in range(40)}
+    score, chance = rbo({a: 0.0 for a in truth}, truth, 0.95)
+    assert score == pytest.approx(chance)
+    flat = Evaluation(dt.date(2026, 11, 1), 7, 40, None, None, 13, rbo=score, rbo_chance=chance)
+    perfect = Evaluation(dt.date(2026, 11, 1), 7, 40, None, None, 13, rbo=1.0, rbo_chance=chance)
+    assert flat.rbo_vs_chance == pytest.approx(0.0, abs=1e-12)
+    assert perfect.rbo_vs_chance == pytest.approx(1.0)
+    # The chance level falls as the pool grows, which is why the rescaled
+    # figure is the one to compare across days.
+    assert rbo({f"a{i}": 0.0 for i in range(2000)}, {f"a{i}": float(i) for i in range(2000)}, 0.95)[1] < chance
+
+
+def test_scorecard_scores_rbo_and_backfills_rows_frozen_without_it(tmp_path):
+    from airadar.iterate import Evaluation, scorecard
+    from airadar.params import FIXED
+
+    store = Store(tmp_path)
+    made = dt.date(2026, 10, 19)
+    later = made + dt.timedelta(days=7)
+    apps = [f"gh:o/r{i}" for i in range(6)]
+    rows = []
+    for i, app_id in enumerate(apps):
+        rows.append(obs(app_id, "stars", 1000, made))
+        rows.append(obs(app_id, "stars", 1000 + 100 * (i + 1), later))
+    store.add([], rows)
+    store.append_predictions([{"made_on": made.isoformat(), "horizon_days": 7, "params": {},
+                               "scores": {a: 0.1 * (i + 1) for i, a in enumerate(apps)}}])
+    (live,) = scorecard(store, later, store.load_observations())
+    assert live.rbo == pytest.approx(1.0) and live.rbo_p == FIXED["rbo_p"]
+    assert not live.rbo_backfilled
+    assert Evaluation.from_dict(live.to_dict()) == live
+
+    # A row published before RBO existed: its figures stay, RBO is added and flagged.
+    old = {k: v for k, v in live.to_dict().items() if not k.startswith("rbo")}
+    store.freeze_scores([dict(old, spearman=0.452, frozen_on=later.isoformat())])
+    (reported,) = scorecard(store, later + dt.timedelta(days=1), store.load_observations())
+    assert reported.spearman == pytest.approx(0.452)
+    assert reported.rbo == pytest.approx(1.0) and reported.rbo_backfilled
+    assert "rbo" not in store.frozen_scores()[made.isoformat()]   # the frozen file is not rewritten

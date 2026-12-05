@@ -154,7 +154,7 @@ is out of scope however good it looks:
   the tuner to the top-100 score"). It is the mean like-for-like rank
   correlation: each matured forecast scored on its own top `LIKE_FOR_LIKE_N`
   apps against the fixed yardstick. A candidate must also not lower the mean
-  top-15 hit rate over the same days. Full-pool Spearman, lift and the
+  top-15 hit rate over the same days. Full-pool Spearman, lift, RBO and the
   persistence baseline are reported but never gate adoption.
 - Observations are append-only. Nothing in `observations.jsonl` is edited or
   deleted.

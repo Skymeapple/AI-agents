@@ -1,3 +1,113 @@
 sum 0.0
 sum 0.9
 sum 1.0
+single 0.0
+single 0.9
+single 1.0
+{
+ "sae": {
+  "seed_only": {
+   "similarity": 0.8635406262344785,
+   "sd": 0.0971594036979891,
+   "n_pairs": 18
+  },
+  "data_swap_0_vs_1": {
+   "similarity": 0.7583622270160251,
+   "sd": 0.017296838400969725,
+   "n_pairs": 18,
+   "sensitivity_above_seed_floor": 0.1051783992184534
+  },
+  "data_swap_0_vs_0.9": {
+   "similarity": 0.8147897488541074,
+   "sd": 0.03138441718989316,
+   "n_pairs": 18,
+   "sensitivity_above_seed_floor": 0.048750877380371094
+  },
+  "model_swap": {
+   "similarity": 0.8655443434362058,
+   "sd": 0.09693496091733181,
+   "n_pairs": 27,
+   "sensitivity_above_seed_floor": -0.0020037172017273175
+  },
+  "data_swap_0_vs_1_reader_sum": {
+   "similarity": 0.767079148027632,
+   "sd": 0.015805056731787087,
+   "n_pairs": 9
+  },
+  "data_swap_0_vs_1_reader_single": {
+   "similarity": 0.7496453060044183,
+   "sd": 0.014021126744963383,
+   "n_pairs": 9
+  }
+ },
+ "transcoder": {
+  "seed_only": {
+   "similarity": 0.8829467627737257,
+   "sd": 0.057829777017464216,
+   "n_pairs": 18
+  },
+  "data_swap_0_vs_1": {
+   "similarity": 0.7851116557916006,
+   "sd": 0.10045399690486992,
+   "n_pairs": 18,
+   "sensitivity_above_seed_floor": 0.09783510698212516
+  },
+  "data_swap_0_vs_0.9": {
+   "similarity": 0.901733355389701,
+   "sd": 0.046896376133693914,
+   "n_pairs": 18,
+   "sensitivity_above_seed_floor": -0.01878659261597526
+  },
+  "model_swap": {
+   "similarity": 0.807357684329704,
+   "sd": 0.03021732544077852,
+   "n_pairs": 27,
+   "sensitivity_above_seed_floor": 0.07558907844402174
+  },
+  "data_swap_0_vs_1_reader_sum": {
+   "similarity": 0.8840644823180305,
+   "sd": 0.010331739986808234,
+   "n_pairs": 9
+  },
+  "data_swap_0_vs_1_reader_single": {
+   "similarity": 0.6861588292651706,
+   "sd": 0.022179774165503912,
+   "n_pairs": 9
+  }
+ },
+ "neurons": {
+  "seed_only": {
+   "similarity": 1.000000000000001,
+   "sd": 5.661048867003676e-16,
+   "n_pairs": 18
+  },
+  "data_swap_0_vs_1": {
+   "similarity": 1.000000000000001,
+   "sd": 5.661048867003676e-16,
+   "n_pairs": 18,
+   "sensitivity_above_seed_floor": 0.0
+  },
+  "data_swap_0_vs_0.9": {
+   "similarity": 1.000000000000001,
+   "sd": 5.661048867003676e-16,
+   "n_pairs": 18,
+   "sensitivity_above_seed_floor": 0.0
+  },
+  "model_swap": {
+   "similarity": 0.8990519222876032,
+   "sd": 1.1102230246251565e-16,
+   "n_pairs": 27,
+   "sensitivity_above_seed_floor": 0.10094807771239789
+  },
+  "data_swap_0_vs_1_reader_sum": {
+   "similarity": 1.0000000000000018,
+   "sd": 0.0,
+   "n_pairs": 9
+  },
+  "data_swap_0_vs_1_reader_single": {
+   "similarity": 1.0000000000000007,
+   "sd": 0.0,
+   "n_pairs": 9
+  }
+ }
+}

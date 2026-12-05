@@ -6,7 +6,8 @@ will keep growing fastest -- and a forecast can be checked. Each day's run:
 1. **Records a prediction**: the day's scores, made with the day's parameters.
 2. **Scores matured predictions**: once ``horizon_days`` have passed, compares
    the predicted ranking with the growth that actually followed (Spearman rank
-   correlation, and precision of the top-k). That scorecard is in every report,
+   correlation, precision of the top-k, and rank-biased overlap, which weights
+   agreement at the top most). That scorecard is in every report,
    so the radar's track record is never more than one page away.
 3. **Proposes one parameter step** by backtest. Every knob is nudged up and down
    one step; each candidate is replayed over every past day that has a matured
@@ -76,6 +77,101 @@ def spearman(xs: list[float], ys: list[float]) -> float | None:
     return cov / (vx * vy) ** 0.5
 
 
+def rbo(xs: dict[str, float], ys: dict[str, float], p: float) -> tuple[float, float] | None:
+    """Rank-biased overlap of two scorings of the same items, and its chance level.
+
+    RBO (Webber, Moffat and Zobel, "A similarity measure for indefinite
+    rankings", ACM TOIS 28(4), 2010) compares the top-d prefixes of two
+    rankings at every depth d and averages their overlap with weights that
+    fall geometrically, so agreement near the top counts most: with
+    persistence ``p`` the first ``d`` ranks carry weight
+    ``1 - p**(d-1) + (1-p)/p * d * (ln(1/(1-p)) - sum(p**i / i, i < d))``.
+    Both scorings rank the same items here, so the extrapolated form (their
+    eq. 32) is exact: identical orders score 1.
+
+    Ties are common -- many apps show no growth at all -- and an arbitrary
+    tie-break would invent agreement. The overlap at each depth is instead its
+    expectation when every tie is broken at random: an item in a tied group
+    straddling depth d is in the prefix with probability equal to the share of
+    the group that fits. RBO is linear in the overlaps, so this is the exact
+    expected RBO over random tie-breaks, and a forecast that ties everything
+    scores exactly at chance.
+
+    The chance level is the expected RBO of a random order of the same items,
+    ``p**n + (1-p)/p * sum(d/n * p**d)``. It falls as the pool grows, so raw RBO
+    is not comparable across pools of 50 and 2,500 apps; ``rbo_vs_chance`` on
+    :class:`Evaluation` rescales it. Returns ``(rbo, chance)``, or None below 3
+    items.
+    """
+    items = sorted(set(xs) & set(ys))
+    n = len(items)
+    if n < 3:
+        return None
+
+    def tie_groups(scores: dict[str, float]) -> list[list[str]]:
+        ordered = sorted(items, key=lambda a: -scores[a])
+        out: list[list[str]] = []
+        for a in ordered:
+            if out and scores[out[-1][0]] == scores[a]:
+                out[-1].append(a)
+            else:
+                out.append([a])
+        return out
+
+    class Prefix:
+        """One ranking's top-d prefix: tie groups wholly inside it, and the
+        group that straddles depth d, whose members are each inside with
+        probability ``fraction``."""
+
+        def __init__(self, scores: dict[str, float]):
+            self.groups = tie_groups(scores)
+            self.index = 0
+            self.start = 0
+            self.full: set[str] = set()
+
+        def straddling(self) -> list[str]:
+            return self.groups[self.index] if self.index < len(self.groups) else []
+
+        def advance(self, depth: int) -> list[str]:
+            added: list[str] = []
+            while (self.index < len(self.groups)
+                   and self.start + len(self.groups[self.index]) <= depth):
+                group = self.groups[self.index]
+                added += group
+                self.full.update(group)
+                self.start += len(group)
+                self.index += 1
+            return added
+
+        def fraction(self, depth: int) -> float:
+            group = self.straddling()
+            return (depth - self.start) / len(group) if group else 0.0
+
+    x, y = Prefix(xs), Prefix(ys)
+    both_full = 0
+    x_part_in_y = y_part_in_x = shared_part = 0
+    total, p_d = 0.0, 1.0
+    for depth in range(1, n + 1):
+        added_x, added_y = x.advance(depth), y.advance(depth)
+        # y has already advanced, so this counts items that joined both at once.
+        both_full += sum(1 for a in added_x if a in y.full)
+        new_x = set(added_x)
+        both_full += sum(1 for a in added_y if a in x.full and a not in new_x)
+        if depth == 1 or added_x or added_y:
+            gx, gy = x.straddling(), y.straddling()
+            x_part_in_y = sum(1 for a in gx if a in y.full)
+            y_part_in_x = sum(1 for a in gy if a in x.full)
+            shared_part = len(set(gx) & set(gy))
+        fx, fy = x.fraction(depth), y.fraction(depth)
+        overlap = both_full + fx * x_part_in_y + fy * y_part_in_x + fx * fy * shared_part
+        p_d *= p
+        total += overlap / depth * p_d
+    weight = (1 - p) / p
+    score = weight * total + p ** n  # at depth n both prefixes hold every item
+    chance = weight * sum(d / n * p ** d for d in range(1, n + 1)) + p ** n
+    return score, chance
+
+
 @dataclass
 class Evaluation:
     made_on: dt.date
@@ -86,6 +182,14 @@ class Evaluation:
     k: int
     spearman_top: float | None = None
     top_n: int = 0
+    # Rank-biased overlap of the forecast with the realised order, and what a
+    # random order of the same apps would score; see :func:`rbo`.
+    rbo: float | None = None
+    rbo_chance: float | None = None
+    rbo_p: float | None = None
+    # True when the row was frozen before RBO was scored, so RBO was computed
+    # later from the recorded forecast. Not stored.
+    rbo_backfilled: bool = False
 
     def to_dict(self) -> dict:
         return {
@@ -97,7 +201,19 @@ class Evaluation:
             "k": self.k,
             "spearman_top": self.spearman_top,
             "top_n": self.top_n,
+            "rbo": self.rbo,
+            "rbo_chance": self.rbo_chance,
+            "rbo_p": self.rbo_p,
         }
+
+    @property
+    def rbo_vs_chance(self) -> float | None:
+        """RBO rescaled so a random order scores 0 and a perfect one 1:
+        ``(rbo - chance) / (1 - chance)``. Raw RBO's chance level falls as the
+        pool grows; this is the RBO figure comparable across pool sizes."""
+        if self.rbo is None or self.rbo_chance is None or self.rbo_chance >= 1:
+            return None
+        return (self.rbo - self.rbo_chance) / (1 - self.rbo_chance)
 
     @property
     def lift(self) -> float | None:
@@ -111,7 +227,8 @@ class Evaluation:
     def from_dict(cls, raw: dict) -> "Evaluation":
         return cls(dt.date.fromisoformat(raw["made_on"]), int(raw["horizon_days"]), int(raw["apps"]),
                    raw["spearman"], raw["precision_at_k"], int(raw["k"]),
-                   raw.get("spearman_top"), int(raw.get("top_n", 0)))
+                   raw.get("spearman_top"), int(raw.get("top_n", 0)),
+                   raw.get("rbo"), raw.get("rbo_chance"), raw.get("rbo_p"))
 
 
 def realised_scores(observations: list[Observation], made_on: dt.date, horizon: int) -> dict[str, float]:
@@ -134,7 +251,10 @@ def evaluate(predicted: dict[str, float], realised: dict[str, float], made_on: d
         precision = len(top_pred & top_real) / k
     top = sorted(common, key=lambda a: (-predicted[a], a))[:LIKE_FOR_LIKE_N]
     rho_top = spearman([predicted[a] for a in top], [realised[a] for a in top])
-    return Evaluation(made_on, horizon, len(common), rho, precision, k, rho_top, len(top))
+    overlap = rbo(predicted, realised, FIXED["rbo_p"])
+    return Evaluation(made_on, horizon, len(common), rho, precision, k, rho_top, len(top),
+                      overlap[0] if overlap else None, overlap[1] if overlap else None,
+                      FIXED["rbo_p"])
 
 
 def record_prediction(store: Store, made_on: dt.date, scores, params: Params) -> None:
@@ -161,6 +281,9 @@ def scorecard(store: Store, today: dt.date, observations: list[Observation]) -> 
     that has moved since (a repo transfer) is looked up under its current id,
     or its realised growth -- recorded under the new id -- would never be
     compared and the app would silently drop out of the scorecard.
+
+    Rows frozen before RBO was scored keep every published figure; their RBO
+    is computed from the recorded forecast and flagged ``rbo_backfilled``.
     """
     aliases = store.aliases()
     frozen = store.frozen_scores()
@@ -170,14 +293,22 @@ def scorecard(store: Store, today: dt.date, observations: list[Observation]) -> 
         horizon = int(row["horizon_days"])
         if made_on + dt.timedelta(days=horizon) > today:
             continue
-        if row["made_on"] in frozen:
-            out.append(Evaluation.from_dict(frozen[row["made_on"]]))
+        published = frozen.get(row["made_on"])
+        if published is not None and published.get("rbo") is not None:
+            out.append(Evaluation.from_dict(published))
             continue
         predicted: dict[str, float] = {}
         for app_id, score in row["scores"].items():
             predicted.setdefault(aliases.get(app_id, (app_id,))[0], score)
         realised = realised_scores(observations, made_on, horizon)
-        out.append(evaluate(predicted, realised, made_on, horizon))
+        live = evaluate(predicted, realised, made_on, horizon)
+        if published is None:
+            out.append(live)
+            continue
+        evaluation = Evaluation.from_dict(published)
+        evaluation.rbo, evaluation.rbo_chance, evaluation.rbo_p = live.rbo, live.rbo_chance, live.rbo_p
+        evaluation.rbo_backfilled = True
+        out.append(evaluation)
     return out
 
 

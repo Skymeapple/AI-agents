@@ -72,6 +72,10 @@ FIXED = {
     "staleness_half_life_days": 45,
     "horizon_days": 7,
     "top_k": 15,
+    # Rank-biased overlap persistence for the forecast scorecard. At 0.95 the
+    # first 25 ranks -- the list the report publishes -- carry 90% of the
+    # weight (Webber, Moffat and Zobel 2010, eq. 21). Scored, never tuned on.
+    "rbo_p": 0.95,
     # Below these levels relative growth is noise (1 -> 10 stars is +900%), so it
     # is not computed; absolute velocity still counts.
     "min_base": {

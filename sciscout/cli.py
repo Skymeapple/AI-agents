@@ -509,9 +509,10 @@ def build_parser() -> argparse.ArgumentParser:
     discovery.add_argument("--rank", action="store_true", help="also score and rank")
     discovery.add_argument(
         "--method",
-        choices=["auto", "dense", "scalable"],
+        choices=["auto", "dense", "sparse", "scalable"],
         default="auto",
-        help="dense is exact; scalable clusters micro-clusters; auto picks by corpus size",
+        help="dense and sparse are exact (sparse stores no similarity matrix); "
+        "scalable clusters micro-clusters approximately; auto picks by corpus size",
     )
     discovery.add_argument(
         "--citation-weight",

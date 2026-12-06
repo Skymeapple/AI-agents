@@ -346,7 +346,7 @@ output, including where the model disagrees with published projections, is in
 ## Quick start
 
 ```bash
-pip install numpy pyyaml requests pytest
+pip install numpy scipy pyyaml requests pytest
 
 # Generate a synthetic demo corpus (no network required)
 python scripts/make_demo_corpus.py
@@ -411,7 +411,11 @@ These are the things most likely to mislead you. None are hidden in the code.
    that tie them. The shared-reference signal and the scalable method are both
    tested on synthetic corpora only; neither has been run on real abstracts,
    because this was built without network access. `--sensitivity` is the check to
-   run first on real data.
+   run first on real data. For large corpora, `--method sparse` gives the same exact
+   clusters as `--method dense` without storing the works×works matrix: memory grows
+   with the amount of text, and about a minute at 20,000 works on a laptop-class core.
+   The dense method is faster below that size. The two exact methods agree except
+   where similarities tie exactly.
 
 4. **Foundationality is a lexical proxy unless the corpus carries references**,
    and even then it sees only citations between tracked directions.
@@ -448,6 +452,7 @@ sciscout/
   models.py              Work and Track
   pipeline.py            corpus -> ranked investment cases
   discovery.py           unsupervised clustering into candidate directions
+  linkage.py             the two clustering methods: dense, and sparse for large corpora
   classify.py            routing to a commercialisation model, and coverage gaps
   scenarios.py           named scenarios, provenance-enforced config, comparison
   report.py              markdown rendering
@@ -470,7 +475,7 @@ autoscout/
 docs/RESEARCH_PLAN.md    research questions, results, roadmap for autoscout
 examples/                worked scenario file and its comparison output
 scripts/                 synthetic corpus generators, autoscout ablation
-tests/                   206 tests across sciscout, autoscout, airadar, worldsim, cosmos
+tests/                   267 tests across sciscout, autoscout, airadar, worldsim, cosmos
 worldsim/
   fetch.py               download the observed global series
   model.py               trend fitting, the coupled simulation, lever experiments

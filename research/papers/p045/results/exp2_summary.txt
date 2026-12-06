@@ -1,88 +1,88 @@
-seeds loaded: [0]; features per model: 16; fine-tuned features per model: 4
+seeds loaded: [0, 1, 2]; features per model: 16; fine-tuned features per model: 4
 
 == trained models ==
-d=16  n/d=4.00 task R2=0.948 | SAE l1=0.01: recon R2=0.999 L0=26.3 | SAE l1=0.03: recon R2=0.994 L0=25.0 | SAE l1=0.1: recon R2=0.962 L0=18.3
-d=24  n/d=2.67 task R2=0.991 | SAE l1=0.01: recon R2=0.999 L0=40.2 | SAE l1=0.03: recon R2=0.992 L0=35.6 | SAE l1=0.1: recon R2=0.951 L0=19.4
-d=32  n/d=2.00 task R2=1.000 | SAE l1=0.01: recon R2=0.998 L0=47.6 | SAE l1=0.03: recon R2=0.988 L0=31.6 | SAE l1=0.1: recon R2=0.941 L0=16.6
-d=48  n/d=1.33 task R2=1.000 | SAE l1=0.01: recon R2=0.998 L0=43.7 | SAE l1=0.03: recon R2=0.987 L0=25.5 | SAE l1=0.1: recon R2=0.947 L0=15.8
-d=64  n/d=1.00 task R2=1.000 | SAE l1=0.01: recon R2=0.997 L0=39.1 | SAE l1=0.03: recon R2=0.989 L0=21.2 | SAE l1=0.1: recon R2=0.955 L0=13.6
+d=16  n/d=4.00 task R2=0.950 | SAE l1=0.01: recon R2=0.999 L0=27.2 | SAE l1=0.03: recon R2=0.994 L0=25.4 | SAE l1=0.1: recon R2=0.965 L0=17.7
+d=24  n/d=2.67 task R2=0.991 | SAE l1=0.01: recon R2=0.999 L0=39.9 | SAE l1=0.03: recon R2=0.992 L0=34.0 | SAE l1=0.1: recon R2=0.953 L0=19.7
+d=32  n/d=2.00 task R2=1.000 | SAE l1=0.01: recon R2=0.998 L0=46.3 | SAE l1=0.03: recon R2=0.989 L0=32.7 | SAE l1=0.1: recon R2=0.940 L0=17.6
+d=48  n/d=1.33 task R2=1.000 | SAE l1=0.01: recon R2=0.998 L0=44.5 | SAE l1=0.03: recon R2=0.987 L0=28.8 | SAE l1=0.1: recon R2=0.945 L0=17.0
+d=64  n/d=1.00 task R2=1.000 | SAE l1=0.01: recon R2=0.997 L0=42.4 | SAE l1=0.03: recon R2=0.987 L0=24.7 | SAE l1=0.1: recon R2=0.950 L0=14.7
 
 == output-level FER, median over seeds x 16 features ==
 d       mean_ablate dom_projectio probe_project         leace         lmmse threshold_rea    mlp_reader   sae_l1_0.01   sae_l1_0.03    sae_l1_0.1
-16            0.960         4.272         4.338         4.376         0.805         0.599         0.168         1.324         0.975         0.761
-24            0.938         1.476         1.137         1.226         0.577         0.224         0.064         0.946         0.653         0.474
-32            0.934         1.132         0.712         0.704         0.421         0.134         0.029         0.909         0.771         0.372
-48            0.933         1.224         0.999         0.152         0.129         0.034         0.018         0.750         0.467         0.215
-64            0.932         0.857         1.000         0.016         0.016         0.004         0.010         0.625         0.377         0.199
+16            0.965         4.767         5.030         4.811         0.854         0.678         0.315         1.393         1.133         0.916
+24            0.948         2.531         1.734         2.126         0.660         0.398         0.113         1.064         0.871         0.676
+32            0.953         1.828         1.000         1.220         0.556         0.258         0.059         0.948         0.774         0.516
+48            0.957         1.695         1.000         0.211         0.184         0.051         0.036         0.807         0.569         0.422
+64            0.954         1.397         1.000         0.030         0.029         0.007         0.019         0.695         0.415         0.243
 
 == output-level FER, mean over seeds x 16 features ==
 d       mean_ablate dom_projectio probe_project         leace         lmmse threshold_rea    mlp_reader   sae_l1_0.01   sae_l1_0.03    sae_l1_0.1
-16            0.956       645.344       534.873       589.371         0.723         0.565         0.350         3.764         1.695         1.982
-24            0.940        27.601        23.414        24.524         0.618         0.347         0.167        10.766        14.654        17.341
-32            0.958         9.135         5.514         7.311         0.578         0.245         0.129         3.652         3.251         1.528
-48            0.952         7.462         0.999         1.027         0.390         0.120         0.077         0.725         0.515         0.412
-64            0.955         5.676         0.999         0.080         0.073         0.021         0.053         0.582         0.442         0.329
+16            2.636     33853.809     25150.235     34133.743         2.478         2.240         2.132         9.901       614.574       157.530
+24            3.334     55579.716     27151.404     49607.000         3.155         2.710         2.673         5.256         6.238       313.121
+32           70.177    545487.304         6.575    208634.329        70.433        67.086        86.208      2866.209      8573.588      3900.895
+48           12.552     19637.750         1.087      1362.122        17.698        19.374        46.662       154.571     10656.013      3908.912
+64            6.513       819.971         1.007        62.754        27.983        44.179        41.672       194.862       291.233        58.215
 
 == off-target part of FER (inputs without the concept), median ==
 d       mean_ablate dom_projectio probe_project         leace         lmmse threshold_rea    mlp_reader   sae_l1_0.01   sae_l1_0.03    sae_l1_0.1
-16            0.036         4.050         4.087         4.148         0.105         0.083         0.050         0.398         0.320         0.043
-24            0.023         1.372         1.007         1.140         0.103         0.053         0.019         0.176         0.142         0.014
-32            0.035         1.079         0.427         0.670         0.127         0.044         0.008         0.041         0.015         0.013
-48            0.035         1.163         0.000         0.143         0.089         0.008         0.005         0.028         0.006         0.007
-64            0.035         0.820         0.000         0.014         0.012         0.001         0.003         0.006         0.001         0.001
+16            0.056         4.385         4.540         4.328         0.153         0.088         0.063         0.655         0.504         0.113
+24            0.034         2.310         1.540         1.974         0.157         0.079         0.032         0.335         0.142         0.033
+32            0.044         1.689         0.000         1.103         0.177         0.065         0.017         0.135         0.041         0.015
+48            0.042         1.604         0.000         0.198         0.124         0.017         0.009         0.046         0.013         0.008
+64            0.044         1.298         0.000         0.025         0.023         0.001         0.004         0.014         0.005         0.003
 
 == on-target part of FER (inputs with the concept), median ==
 d       mean_ablate dom_projectio probe_project         leace         lmmse threshold_rea    mlp_reader   sae_l1_0.01   sae_l1_0.03    sae_l1_0.1
-16            0.909         0.222         0.237         0.228         0.700         0.480         0.115         0.790         0.633         0.659
-24            0.912         0.095         0.176         0.073         0.412         0.160         0.044         0.749         0.388         0.434
-32            0.911         0.086         0.302         0.043         0.289         0.092         0.022         0.852         0.762         0.357
-48            0.914         0.072         0.999         0.012         0.043         0.028         0.013         0.705         0.463         0.206
-64            0.911         0.062         1.000         0.003         0.004         0.004         0.008         0.561         0.374         0.187
+16            0.902         0.320         0.411         0.326         0.662         0.524         0.203         0.900         0.742         0.732
+24            0.907         0.170         0.281         0.131         0.469         0.243         0.084         0.792         0.661         0.580
+32            0.906         0.106         0.999         0.076         0.356         0.162         0.043         0.852         0.736         0.473
+48            0.907         0.119         1.000         0.020         0.051         0.035         0.025         0.737         0.507         0.345
+64            0.901         0.112         1.000         0.004         0.006         0.006         0.013         0.682         0.410         0.231
 
 == fine-tuning comparison (first 4 features per model; median FER) ==
 d     dom_projectio         leace         lmmse   finetune_l1  finetune_all threshold_rea    mlp_reader   sae_l1_0.03
-16            1.749         1.561         0.555         0.389         0.222         0.227         0.145         0.759
-24            0.614         0.535         0.331         0.239         0.152         0.168         0.073         0.383
-32            0.811         0.456         0.305         0.194         0.080         0.102         0.021         0.539
-48            0.745         0.112         0.097         0.153         0.067         0.023         0.012         0.329
-64            0.739         0.011         0.011         0.109         0.048         0.003         0.009         0.470
+16            2.739         2.614         0.735         0.493         0.372         0.660         0.257         1.053
+24            1.346         1.173         0.568         0.410         0.252         0.382         0.117         0.804
+32            1.408         1.049         0.508         0.337         0.211         0.357         0.081         0.753
+48            1.352         0.160         0.138         0.257         0.141         0.046         0.035         0.569
+64            1.203         0.032         0.031         0.176         0.092         0.006         0.017         0.622
 
 == fraction of (model, feature) cases with FER > 1 (edit worse than no edit) ==
 d       mean_ablate dom_projectio probe_project         leace         lmmse threshold_rea    mlp_reader   sae_l1_0.01   sae_l1_0.03    sae_l1_0.1
-16            0.188         0.750         0.750         0.750         0.062         0.062         0.062         0.688         0.438         0.312
-24            0.188         0.625         0.500         0.562         0.188         0.000         0.062         0.312         0.312         0.188
-32            0.250         0.562         0.375         0.438         0.125         0.062         0.062         0.250         0.188         0.062
-48            0.250         0.562         0.312         0.188         0.125         0.000         0.000         0.125         0.062         0.062
-64            0.250         0.500         0.375         0.000         0.000         0.000         0.000         0.062         0.062         0.062
+16            0.375         0.812         0.833         0.812         0.271         0.125         0.083         0.708         0.542         0.417
+24            0.333         0.688         0.646         0.667         0.292         0.125         0.062         0.542         0.396         0.292
+32            0.354         0.667         0.500         0.562         0.229         0.146         0.042         0.417         0.250         0.167
+48            0.354         0.646         0.354         0.208         0.188         0.021         0.042         0.229         0.167         0.146
+64            0.354         0.646         0.521         0.062         0.062         0.021         0.042         0.167         0.104         0.104
 
 == diagnostic: does activation-space identifiability predict output-level edit error? ==
-LMMSE edit: predicted FER (1-rho^2)var/E[f^2] vs realised output FER: n=80 Spearman=0.893 Pearson=0.738 mean pred=0.411 mean realised=0.476 median |diff|=0.062
-  d=16  mean rho2=0.259  pred=0.706 realised=0.723  Spearman=0.903
-  d=24  mean rho2=0.384  pred=0.588 realised=0.618  Spearman=0.741
-  d=32  mean rho2=0.481  pred=0.496 realised=0.578  Spearman=0.909
-  d=48  mean rho2=0.765  pred=0.226 realised=0.390  Spearman=0.953
-  d=64  mean rho2=0.961  pred=0.037 realised=0.073  Spearman=0.868
-all activation edits: h-space FER vs output FER: n=800 Spearman=0.937 Pearson(log)=0.967
+LMMSE edit: predicted FER (1-rho^2)var/E[f^2] vs realised output FER: n=240 Spearman=0.811 Pearson=0.103 mean pred=0.432 mean realised=24.350 median |diff|=0.079
+  d=16  mean rho2=0.238  pred=0.715 realised=2.478  Spearman=0.620
+  d=24  mean rho2=0.349  pred=0.612 realised=3.155  Spearman=0.531
+  d=32  mean rho2=0.466  pred=0.503 realised=70.433  Spearman=0.595
+  d=48  mean rho2=0.724  pred=0.260 realised=17.698  Spearman=0.867
+  d=64  mean rho2=0.928  pred=0.068 realised=27.983  Spearman=0.865
+all activation edits: h-space FER vs output FER: n=2400 Spearman=0.879 Pearson(log)=0.888
 
 == SAE latent quality vs edit error ==
-l1=0.01: median latent corr=0.697 median decoder cos=0.655 Spearman(corr, FER)=-0.826; frac beating LMMSE=0.037
-   d=16  median corr=0.255 dec cos=0.577 frac beating LMMSE=0.000
-   d=24  median corr=0.588 dec cos=0.698 frac beating LMMSE=0.062
-   d=32  median corr=0.591 dec cos=0.541 frac beating LMMSE=0.062
-   d=48  median corr=0.762 dec cos=0.719 frac beating LMMSE=0.062
-   d=64  median corr=0.915 dec cos=0.870 frac beating LMMSE=0.000
-l1=0.03: median latent corr=0.887 median decoder cos=0.849 Spearman(corr, FER)=-0.815; frac beating LMMSE=0.163
-   d=16  median corr=0.354 dec cos=0.685 frac beating LMMSE=0.062
-   d=24  median corr=0.678 dec cos=0.905 frac beating LMMSE=0.312
-   d=32  median corr=0.866 dec cos=0.843 frac beating LMMSE=0.250
-   d=48  median corr=0.928 dec cos=0.893 frac beating LMMSE=0.188
-   d=64  median corr=0.972 dec cos=0.958 frac beating LMMSE=0.000
-l1=0.1: median latent corr=0.920 median decoder cos=0.966 Spearman(corr, FER)=-0.837; frac beating LMMSE=0.362
-   d=16  median corr=0.606 dec cos=0.777 frac beating LMMSE=0.375
-   d=24  median corr=0.838 dec cos=0.899 frac beating LMMSE=0.562
-   d=32  median corr=0.906 dec cos=0.964 frac beating LMMSE=0.562
-   d=48  median corr=0.942 dec cos=0.981 frac beating LMMSE=0.312
-   d=64  median corr=0.971 dec cos=0.988 frac beating LMMSE=0.000
+l1=0.01: median latent corr=0.675 median decoder cos=0.700 Spearman(corr, FER)=-0.749; frac beating LMMSE=0.092
+   d=16  median corr=0.277 dec cos=0.624 frac beating LMMSE=0.104
+   d=24  median corr=0.513 dec cos=0.636 frac beating LMMSE=0.146
+   d=32  median corr=0.651 dec cos=0.671 frac beating LMMSE=0.125
+   d=48  median corr=0.785 dec cos=0.791 frac beating LMMSE=0.083
+   d=64  median corr=0.904 dec cos=0.853 frac beating LMMSE=0.000
+l1=0.03: median latent corr=0.829 median decoder cos=0.865 Spearman(corr, FER)=-0.796; frac beating LMMSE=0.196
+   d=16  median corr=0.401 dec cos=0.770 frac beating LMMSE=0.146
+   d=24  median corr=0.647 dec cos=0.838 frac beating LMMSE=0.333
+   d=32  median corr=0.843 dec cos=0.859 frac beating LMMSE=0.375
+   d=48  median corr=0.897 dec cos=0.908 frac beating LMMSE=0.104
+   d=64  median corr=0.955 dec cos=0.946 frac beating LMMSE=0.021
+l1=0.1: median latent corr=0.883 median decoder cos=0.949 Spearman(corr, FER)=-0.830; frac beating LMMSE=0.362
+   d=16  median corr=0.513 dec cos=0.886 frac beating LMMSE=0.396
+   d=24  median corr=0.802 dec cos=0.914 frac beating LMMSE=0.583
+   d=32  median corr=0.889 dec cos=0.959 frac beating LMMSE=0.542
+   d=48  median corr=0.935 dec cos=0.974 frac beating LMMSE=0.271
+   d=64  median corr=0.959 dec cos=0.982 frac beating LMMSE=0.021
 
-weight-edit equivalence: max |output(rank-one weight edit) - output(LMMSE activation edit)| over all cases = 4.02e-05
-write-vector estimate: min cosine(estimated a, true embedding column) = 0.7374
+weight-edit equivalence: max |output(rank-one weight edit) - output(LMMSE activation edit)| over all cases = 7.39e-05
+write-vector estimate: min cosine(estimated a, true embedding column) = -0.2820

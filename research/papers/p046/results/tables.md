@@ -116,6 +116,7 @@ Seeds: 6. task acc 0.909; edited-task acc 0.900; fraction of inputs whose behavi
   "mae_G_vs_edit": 0.07956193648796114,
   "mean_signed_edit_minus_G": -0.07795254298899736,
   "pearson_acc_vs_edit": 0.3710693160293547,
+  "spearman_acc_vs_edit": 0.3858011289622231,
   "pearson_gap_vs_G": 0.8946845003794633,
   "spearman_gap_vs_G": 0.9724272687798523,
   "r2_edit_from_G": 0.9621392542640902,
@@ -228,3 +229,30 @@ Seeds: 6. task acc 0.909; edited-task acc 0.900; fraction of inputs whose behavi
  }
 }
 ```
+
+## E4 training trajectories (sigma=0, bypass 2 hidden layers, 3 seeds; step = joint-training steps)
+
+| condition | step | acc_obs | G_patch mean | G min | G max |
+|---|---|---|---|---|---|
+| joint_tau0 | 250 | 0.912 | 0.252 | 0.195 | 0.311 |
+| joint_tau0 | 500 | 0.931 | 0.258 | 0.200 | 0.326 |
+| joint_tau0 | 1000 | 0.947 | 0.302 | 0.253 | 0.330 |
+| joint_tau0 | 2500 | 0.966 | 0.469 | 0.448 | 0.494 |
+| joint_tau0 | 5000 | 0.980 | 0.670 | 0.573 | 0.749 |
+| joint_tau0 | 10000 | 0.991 | 0.840 | 0.730 | 0.925 |
+| joint_tau0 | 20000 | 0.995 | 0.925 | 0.860 | 0.982 |
+| joint_tau0.3 | 250 | 0.912 | 0.247 | 0.179 | 0.338 |
+| joint_tau0.3 | 500 | 0.928 | 0.241 | 0.171 | 0.301 |
+| joint_tau0.3 | 1000 | 0.940 | 0.263 | 0.200 | 0.298 |
+| joint_tau0.3 | 2500 | 0.951 | 0.343 | 0.309 | 0.377 |
+| joint_tau0.3 | 5000 | 0.956 | 0.354 | 0.316 | 0.392 |
+| joint_tau0.3 | 10000 | 0.962 | 0.295 | 0.244 | 0.350 |
+| joint_tau0.3 | 20000 | 0.968 | 0.196 | 0.143 | 0.240 |
+| selfmodel_first_tau0 | 0 | 0.942 | 0.044 | 0.036 | 0.053 |
+| selfmodel_first_tau0 | 250 | 0.951 | 0.128 | 0.091 | 0.175 |
+| selfmodel_first_tau0 | 500 | 0.955 | 0.223 | 0.174 | 0.288 |
+| selfmodel_first_tau0 | 1000 | 0.963 | 0.348 | 0.312 | 0.385 |
+| selfmodel_first_tau0 | 2500 | 0.977 | 0.571 | 0.509 | 0.619 |
+| selfmodel_first_tau0 | 5000 | 0.986 | 0.735 | 0.641 | 0.819 |
+| selfmodel_first_tau0 | 10000 | 0.991 | 0.858 | 0.769 | 0.931 |
+| selfmodel_first_tau0 | 20000 | 0.995 | 0.928 | 0.879 | 0.981 |

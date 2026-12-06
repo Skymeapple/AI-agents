@@ -1,0 +1,38 @@
+# Runs the offline test suite on every pull request and on pushes to the
+# default branch. No network access or secrets are needed.
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [claude/project-thread-et9dgl]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install
+        run: pip install -e ".[dev,cosmos]"
+
+      - name: Test
+        run: python -m pytest -q

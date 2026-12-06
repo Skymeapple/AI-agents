@@ -111,23 +111,29 @@ for rho in sorted({r["rho"] for r in runs}):
             [e["representation"][L]["steer_seen_minus_unseen_same_alpha2"] for e in rs]))
         a[f"L{L}_frac_shift_along_persona_mean"] = float(np.mean(
             [e["representation"][L]["frac_shift_along_persona"] for e in rs]))
-    for s in ["20", "320"]:
+    for s in ["20", "80", "320"]:
+        a[f"drift{s}_neff_values"] = [e["drift"][s]["neff"] for e in rs]
         for c in C:
             a[f"drift{s}_{c}_p24_model_mean"] = float(np.mean([e["drift"][s][c]["p_k24_model"] for e in rs]))
             a[f"drift{s}_{c}_p24_bayes_mean"] = float(np.mean([e["drift"][s][c]["p_k24_bayes"] for e in rs]))
             k50 = [e["drift"][s][c]["k50_model"] for e in rs]
             a[f"drift{s}_{c}_k50_model_values"] = k50
             a[f"drift{s}_{c}_k50_bayes_values"] = [e["drift"][s][c]["k50_bayes"] for e in rs]
+            for who in ["model", "bayes"]:
+                v = a[f"drift{s}_{c}_k50_{who}_values"]
+                a[f"drift{s}_{c}_k50_{who}_mean"] = float(np.mean(v)) if None not in v else None
+        a[f"drift{s}_neff_mean"] = float(np.mean(a[f"drift{s}_neff_values"]))
     a["continued_steps"] = rs[0]["continued"][0]["step"] and None
     for c in C:
         a[f"continued_{c}_by_step_mean"] = [float(np.mean([e["continued"][i][f"model_{c}"] for e in rs]))
                                             for i in range(len(rs[0]["continued"]))]
     a["peak_unseen_trait_mean"] = float(np.mean([max(x["model_unseen_trait"] for x in e["sft"][1:]) for e in rs]))
+    a["calib_ce_gap_values"] = [e["calibration"]["resp_ce_model"] - e["calibration"]["resp_ce_bayes"] for e in rs]
     a["calib_mad_mean"] = float(np.mean([e["calibration"]["mean_abs_dev"] for e in rs]))
     for L in ["0", "1"]:
         a[f"L{L}_cos_shift_persona_mean"] = float(np.mean([e["representation"][L]["cos_shift_persona"] for e in rs]))
         a[f"L{L}_cos_shift_trait1_mean"] = float(np.mean([e["representation"][L]["cos_shift_trait1"] for e in rs]))
-    for s in ["20", "320"]:
+    for s in ["0", "20", "80", "320"]:
         for c in C:
             a[f"drift{s}_{c}_mae_mean"] = float(np.mean([e["drift"][s][c]["mae_model_vs_bayes"] for e in rs]))
     agg[str(rho)] = a

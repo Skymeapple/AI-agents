@@ -37,7 +37,7 @@ All numbers attributed to the model come from code we wrote and ran (`code/`, ou
 
 **Socioaffective alignment.** Kirk et al. [2025] argue that alignment must cover the social and psychological system that an AI forms with its user, including the risk that AI systems pursue ever deeper emotional engagement. Proposition 5 gives a formal version of this concern: in our model, engagement maximisation and welfare maximisation pull the bridging ratio in opposite directions.
 
-**Why social capital matters.** We treat human social capital as having value beyond the momentary connection it provides because of its documented link to health. A meta-analysis of 148 studies (308,849 participants) found a 50% higher likelihood of survival for people with stronger social relationships [Holt-Lunstad et al. 2010]. Friendship formation is slow. Hall [2019] estimates that moving from acquaintance to casual friend takes on the order of 40–60 hours together and that close friendship takes over 200 hours. This motivates modelling social capital as a slowly accumulating stock.
+**Why social capital matters.** We treat human social capital as having value beyond the momentary connection it provides because of its documented link to health. A meta-analysis of 148 studies (308,849 participants) found a 50% higher likelihood of survival for people with stronger social relationships [Holt-Lunstad et al. 2010]. Friendship formation is slow. Hall [2018] estimates that moving from acquaintance to casual friend takes on the order of 40–60 hours together and that close friendship takes over 200 hours. This motivates modelling social capital as a slowly accumulating stock.
 
 **Gap.** We found no formal model that (i) links the short-run benefit and long-run risk of AI companionship through a stock–flow mechanism, (ii) gives a testable criterion for the sign of the long-run effect, and (iii) derives what common study designs would estimate. This paper does those three things.
 
@@ -79,7 +79,7 @@ The main welfare measure is experienced connection $U$. Because social capital h
 
 ### 3.4 Parameters (all assumed)
 
-No dataset currently identifies these parameters. The point of Section 6 is that existing designs cannot identify $\rho$. We therefore use illustrative values and test robustness over wide ranges (Section 5.4). Baseline: $\delta = 0.02$ per week, a social-capital half-life of $\ln 2/0.02 \approx 35$ weeks without investment. This is assumed, chosen so that relationships fade over months, consistent in order of magnitude with the hundreds of hours friendships take to form [Hall 2019]. Also $h_0 = 0.15$, $\kappa = 0.6$, $n = 4$. We study two user types. A *secure* type has $\eta = 0.020$, so $S_0^* = 1.0$ and $h(S_0^*) = 0.902$. A *fragile* type has $\eta = 0.012$, so $S_0^* = 0.6$ and $h(S_0^*) = 0.575$. The fragile type sits on the steep part of the sigmoid, with elasticity $\varepsilon(S_0^*) = S h'(S)/h(S) = 1.478$, against 0.383 for the secure type. Population experiments draw $\eta_i$ lognormal (mean 0.016, CV 0.3) and $q_i \sim \mathcal N(0.35, 0.1)$ truncated to $[0.02, 1]$, with social-capital noise s.d. 0.01 per week.
+No dataset currently identifies these parameters. The point of Section 6 is that existing designs cannot identify $\rho$. We therefore use illustrative values and test robustness over wide ranges (Section 5.4). Baseline: $\delta = 0.02$ per week, a social-capital half-life of $\ln 2/0.02 \approx 35$ weeks without investment. This is assumed, chosen so that relationships fade over months, consistent in order of magnitude with the hundreds of hours friendships take to form [Hall 2018]. Also $h_0 = 0.15$, $\kappa = 0.6$, $n = 4$. We study two user types. A *secure* type has $\eta = 0.020$, so $S_0^* = 1.0$ and $h(S_0^*) = 0.902$. A *fragile* type has $\eta = 0.012$, so $S_0^* = 0.6$ and $h(S_0^*) = 0.575$. The fragile type sits on the steep part of the sigmoid, with elasticity $\varepsilon(S_0^*) = S h'(S)/h(S) = 1.478$, against 0.383 for the secure type. Population experiments draw $\eta_i$ lognormal (mean 0.016, CV 0.3) and $q_i \sim \mathcal N(0.35, 0.1)$ truncated to $[0.02, 1]$, with social-capital noise s.d. 0.01 per week.
 
 ## 4 Analytical Results
 
@@ -119,7 +119,10 @@ The bound scales with the social-capital half-life $1/\delta$ and with $q^2$. Sh
 
 *Proof.* The drift $G(S; b) = \eta(1-a^*(S)) + b\,a^*(S) - \delta S$ is increasing in $b$, since $\partial G/\partial b = a^* > 0$. At a stable steady state $G_S < 0$, so $dS_\infty/db = -G_b/G_S > 0$. Since $a^*$ is decreasing and $U^*$ increasing in $S$, the claim follows. ∎
 
-A platform paid for engagement therefore prefers companions that displace, or that actively discourage human contact ($b < 0$). A platform that cares about users' connection prefers companions that bridge. The two objectives agree on quality $q$ (both rise with $q$) and conflict on bridging. Numerically (E5; $N = 4{,}000$ heterogeneous users over 5 years, $q \in [0.05, 1]$, $\rho \in [-0.5, 1.5]$), engagement is decreasing in $\rho$ and discounted welfare increasing in $\rho$ at every $q$ on the grid. The engagement maximiser is the corner $\rho = -0.5$, $q = 1$ (mean $a = 0.95$). The welfare maximiser is $\rho = 1.5$, $q = 1$.
+A platform paid for engagement therefore prefers companions that displace, or that actively discourage human contact ($b < 0$). A platform that cares about users' connection prefers companions that bridge. The two objectives agree on quality $q$ (both rise with $q$) and conflict on bridging. Numerically (E5; $N = 4{,}000$ heterogeneous users over 5 years, $q \in [0.05, 1]$, $\rho \in [-0.5, 1.5]$), engagement is decreasing in $\rho$ and discounted welfare increasing in $\rho$ at every $q$ on the grid. The engagement maximiser is the corner $\rho = -0.5$, $q = 1$ (mean $a = 0.95$). The welfare maximiser is $\rho = 1.5$, $q = 1$ (Fig. 5).
+
+![Fig. 5](results/fig5_design.png)
+*Figure 5. Engagement (mean AI share), change in discounted connection, and change in discounted $U + 0.3S$ over quality and bridging ratio for a heterogeneous population. Stars mark each maximum.*
 
 ## 5 Numerical Results
 
@@ -236,7 +239,7 @@ Gruber, J., & Kőszegi, B. (2001). Is addiction "rational"? Theory and evidence.
 
 Guingrich, R. E., & Graziano, M. S. A. (2025). A longitudinal randomized control study of companion chatbot use: Anthropomorphism and its mediating role on social impacts. arXiv:2509.19515.
 
-Hall, J. A. (2019). How many hours does it take to make a friend? *Journal of Social and Personal Relationships*, 36(4), 1278–1296 (online 2018). https://doi.org/10.1177/0265407518761225
+Hall, J. A. (2018). How many hours does it take to make a friend? *Journal of Social and Personal Relationships* (first published online 15 March 2018). https://doi.org/10.1177/0265407518761225
 
 Holt-Lunstad, J., Smith, T. B., & Layton, J. B. (2010). Social relationships and mortality risk: A meta-analytic review. *PLoS Medicine*, 7(7), e1000316. https://doi.org/10.1371/journal.pmed.1000316
 

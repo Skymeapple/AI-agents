@@ -62,7 +62,7 @@ for ax, nt in zip(axs, [100, 300]):
         ax.bar(xs, zz.gain_mean, w, yerr=zz.gain_ci95, color=COL[rule], label=LAB[rule])
     ax.axhline(0, color="k", lw=0.8)
     ax.set_xticks(range(3)); ax.set_xticklabels(["b = 0.5 med(a)", "b = 1.0 med(a)", "b = 2.0 med(a)"])
-    ax.set_title(f"German Credit, AI trained on n = {nt}, k = 3, alpha = 0.63")
+    ax.set_title(f"German Credit, AI trained on n = {nt}, k = 3, alpha = 0.63", fontsize=9)
 axs[0].set_ylabel("accuracy change vs. no explanation")
 axs[0].legend(fontsize=7, frameon=False)
 fig.tight_layout()

@@ -71,6 +71,7 @@ class MemTask:
         self.codes = torch.tensor(g.integers(0, V, size=(K, L)))
         w = 1.0 / np.arange(1, K + 1) ** zipf
         self.freq = w / w.sum()
+        self.cdf = np.cumsum(self.freq)
         self.vocab = K + V + 1  # keys | values | SEP
         self.SEP = K + V
         self.T = L + 1  # inputs: key, SEP, a1..a_{L-1}  (targets a1..aL)
@@ -85,7 +86,7 @@ class MemTask:
         return x, y, ans_mask
 
     def batch(self, B, g):
-        keys = torch.tensor(g.choice(self.K, size=B, p=self.freq))
+        keys = torch.tensor(np.minimum(np.searchsorted(self.cdf, g.random(B)), self.K - 1))
         return self.seqs(keys)
 
     def eval_set(self):
@@ -95,7 +96,7 @@ class MemTask:
 class MQARTask:
     """Multi-query associative recall."""
 
-    def __init__(self, nk=64, nv=64, P=16, L=4, seed=1234):
+    def __init__(self, nk=64, nv=64, P=8, L=4, seed=1234):
         self.nk, self.nv, self.P, self.L = nk, nv, P, L
         self.vocab = nk + nv
         self.T = 2 * P + 2 * L - 1

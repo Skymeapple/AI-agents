@@ -20,10 +20,12 @@ out.append("\n== off-target share of FER (error on inputs where feature is absen
 out.append("n/d    " + "".join(f"{m[:14]:>16}" for m in methods))
 for ratio in d["config"]["ratios"]:
     out.append(f"{ratio:<6} " + "".join(f"{off[(ratio,0.05,m)]:16.3f}" for m in methods))
-out.append("\n== residual |corr(f_i, probe-direction readout)| after edit, p=0.05 ==")
-out.append("n/d    " + "".join(f"{m[:14]:>16}" for m in methods))
-for ratio in d["config"]["ratios"]:
-    out.append(f"{ratio:<6} " + "".join(f"{rc[(ratio,0.05,m)]:16.3f}" for m in methods))
+out.append("\n== fraction of cases with FER > 1 (edit worse than no edit), all p ==")
+for m in ["dom_projection", "probe_projection", "leace", "lmmse"]:
+    out.append(f"{m:18s} " + " ".join(f"n/d={ratio}: {np.mean([r['fer']>1 for r in rows if r['method']==m and r['ratio']==ratio]):.2f}" for ratio in d["config"]["ratios"]))
+out.append("\n== DoM projection FER vs random-embedding approximation ((n-1)/d)*var/E[f^2] ==")
+for p in d["config"]["ps"]:
+    out.append(f"p={p}: " + " ".join(f"n/d={ratio}: {fer[(ratio,p,'dom_projection')]:.2f} vs {(ratio*32-1)/32*(p/3-p*p/4)/(p/3):.2f};" for ratio in d["config"]["ratios"]))
 # analytic vs MC
 out.append("\n== analytic prediction vs Monte Carlo (all configs with a closed form) ==")
 for m in ["mean_ablate", "dom_projection", "leace", "lmmse"]:

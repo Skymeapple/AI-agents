@@ -49,15 +49,17 @@ n/d         mean_ablate  dom_projection  probe_projecti           leace         
 6.0               0.036           5.478           3.943           4.719           0.150           0.128           0.106
 8.0               0.036           7.149           5.232           6.202           0.130           0.139           0.142
 
-== residual |corr(f_i, probe-direction readout)| after edit, p=0.05 ==
-n/d         mean_ablate  dom_projection  probe_projecti           leace           lmmse  threshold_read      mlp_reader
-1.0               1.000           0.002           0.119           0.139           0.135           0.023           0.046
-1.5               0.818           0.004           0.265           0.458           0.818           0.110           0.015
-2.0               0.701           0.003           0.300           0.433           0.701           0.160           0.028
-3.0               0.564           0.004           0.259           0.439           0.564           0.208           0.068
-4.0               0.491           0.004           0.180           0.417           0.491           0.240           0.123
-6.0               0.405           0.003           0.195           0.268           0.405           0.265           0.192
-8.0               0.360           0.003           0.206           0.264           0.360           0.274           0.231
+== fraction of cases with FER > 1 (edit worse than no edit), all p ==
+dom_projection     n/d=1.0: 0.19 n/d=1.5: 0.94 n/d=2.0: 1.00 n/d=3.0: 1.00 n/d=4.0: 1.00 n/d=6.0: 1.00 n/d=8.0: 1.00
+probe_projection   n/d=1.0: 0.31 n/d=1.5: 0.33 n/d=2.0: 0.48 n/d=3.0: 0.96 n/d=4.0: 1.00 n/d=6.0: 1.00 n/d=8.0: 1.00
+leace              n/d=1.0: 0.00 n/d=1.5: 0.00 n/d=2.0: 0.44 n/d=3.0: 1.00 n/d=4.0: 1.00 n/d=6.0: 1.00 n/d=8.0: 1.00
+lmmse              n/d=1.0: 0.00 n/d=1.5: 0.00 n/d=2.0: 0.00 n/d=3.0: 0.00 n/d=4.0: 0.00 n/d=6.0: 0.00 n/d=8.0: 0.00
+
+== DoM projection FER vs random-embedding approximation ((n-1)/d)*var/E[f^2] ==
+p=0.02: n/d=1.0: 0.96 vs 0.95; n/d=1.5: 1.45 vs 1.45; n/d=2.0: 2.11 vs 1.94; n/d=3.0: 2.91 vs 2.92; n/d=4.0: 3.98 vs 3.91; n/d=6.0: 5.70 vs 5.88; n/d=8.0: 7.95 vs 7.85;
+p=0.05: n/d=1.0: 0.80 vs 0.93; n/d=1.5: 1.39 vs 1.41; n/d=2.0: 1.87 vs 1.89; n/d=3.0: 3.00 vs 2.86; n/d=4.0: 3.92 vs 3.82; n/d=6.0: 5.77 vs 5.74; n/d=8.0: 7.52 vs 7.67;
+p=0.1: n/d=1.0: 0.78 vs 0.90; n/d=1.5: 1.35 vs 1.36; n/d=2.0: 1.90 vs 1.82; n/d=3.0: 2.68 vs 2.75; n/d=4.0: 3.78 vs 3.67; n/d=6.0: 5.35 vs 5.52; n/d=8.0: 7.22 vs 7.37;
+p=0.3: n/d=1.0: 0.67 vs 0.75; n/d=1.5: 1.10 vs 1.14; n/d=2.0: 1.57 vs 1.53; n/d=3.0: 2.42 vs 2.30; n/d=4.0: 3.29 vs 3.08; n/d=6.0: 4.54 vs 4.63; n/d=8.0: 6.06 vs 6.18;
 
 == analytic prediction vs Monte Carlo (all configs with a closed form) ==
 mean_ablate        n=288  median rel.err=0.0114  max rel.err=0.0953  corr=0.95682

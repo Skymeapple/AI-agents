@@ -67,7 +67,7 @@ S["E1_stats"] = dict(
     pearson_acc_vs_G=float(np.corrcoef(acc, G)[0, 1]), spearman_acc_vs_G=spearman(acc, G),
     pearson_G_vs_edit=float(np.corrcoef(G, ed)[0, 1]), spearman_G_vs_edit=spearman(G, ed),
     mae_G_vs_edit=float(np.mean(np.abs(G - ed))), mean_signed_edit_minus_G=float(np.mean(ed - G)),
-    pearson_acc_vs_edit=float(np.corrcoef(acc, ed)[0, 1]),
+    pearson_acc_vs_edit=float(np.corrcoef(acc, ed)[0, 1]), spearman_acc_vs_edit=spearman(acc, ed),
     pearson_gap_vs_G=float(np.corrcoef(gap, G)[0, 1]), spearman_gap_vs_G=spearman(gap, G),
     r2_edit_from_G=float(np.corrcoef(G, ed)[0, 1] ** 2), r2_edit_from_acc=float(np.corrcoef(acc, ed)[0, 1] ** 2),
 )
@@ -106,6 +106,19 @@ for c in S["E3"]:
 for c in S["E3_joint_reference"]:
     L.append(f"| joint from scratch (E1) | {c['sigma']} | {c['acc_obs']:.3f} | {c['G_patch']:.3f} ({c['G_patch_se']:.3f}) | {c['acc_edit_changed']:.3f} |")
 L.append("\n## Statistics\n```\n" + json.dumps({k: S[k] for k in ["E1_stats", "E1_high_acc_cells", "E1_zero_gap_cells"]}, indent=1) + "\n```")
+tp = os.path.join(OUT, "traj.json")
+if os.path.exists(tp):
+    T = json.load(open(tp))["summary"]
+    L.append("\n## E4 training trajectories (sigma=0, bypass 2 hidden layers, 3 seeds; step = joint-training steps)\n")
+    L.append("| condition | step | acc_obs | G_patch mean | G min | G max |"); L.append("|---|---|---|---|---|---|")
+    for r in T:
+        L.append(f"| {r['cond']} | {r['step']} | {r['acc_obs']:.3f} | {r['G_patch']:.3f} | {r['G_min']:.3f} | {r['G_max']:.3f} |")
+    fig, ax = plt.subplots(figsize=(5.5, 3.8))
+    for cnd in sorted({r["cond"] for r in T}):
+        rr = [r for r in T if r["cond"] == cnd and r["step"] > 0]
+        ax.plot([r["step"] for r in rr], [r["G_patch"] for r in rr], marker="o", label=cnd)
+    ax.set_xscale("log"); ax.set_xlabel("joint training steps"); ax.set_ylabel("grounding G"); ax.legend(fontsize=8)
+    plt.tight_layout(); plt.savefig(os.path.join(OUT, "fig4_trajectory.png"), dpi=140); plt.close()
 open(os.path.join(OUT, "tables.md"), "w").write("\n".join(L) + "\n")
 
 # figures --------------------------------------------------------------------

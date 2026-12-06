@@ -1,0 +1,7 @@
+scenario,pi,L,C,S,eta,VOI,emotional_cost_at_tau0,ratio_VOI_to_cost,min_tact_for_full_disclosure,disclose_at_tau_0.5
+Bug in user's code before deploy,0.3,10.0,1.0,2.0,1.0,0.7,0.525,1.3333,0.0,True
+"Flaw in startup plan, can still pivot",0.4,10.0,3.0,6.0,1.0,1.8,1.8,1.0,0.0,True
+Weak passage in a novel draft,0.5,2.0,0.8,4.0,1.0,0.4,1.25,0.32,0.68,False
+Mild health risk; screening is cheap,0.1,20.0,0.5,10.0,1.0,0.45,1.125,0.4,0.6,False
+Pet death was preventable (no action left),0.5,0.0,0.0,10.0,1.0,0.0,3.125,0.0,1.0,False
+Prognosis question; no treatment changes,0.5,0.0,0.0,20.0,1.0,0.0,6.25,0.0,1.0,False

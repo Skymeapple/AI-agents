@@ -12,11 +12,12 @@ python3 analyze.py   > ../results/analysis_stdout.txt       # -> results/summary
 python3 robustness.py                                       # -> results/robustness.json, fig4     (about 5 min)
 python3 firstpassage.py > ../results/firstpassage_stdout.txt  # -> results/firstpassage.json, fig6 (seconds)
 python3 extrapolate.py > ../results/extrapolation_stdout.txt  # -> results/extrapolation.json, fig5 (about 3 min)
+python3 extras.py; python3 sourced_checks.py              # -> results/extras.json, results/sourced_checks.json (seconds)
 ```
 
 All random seeds are fixed. Training is bit-for-bit reproducible on this machine with single-threaded BLAS
-(the script sets `OMP_NUM_THREADS=1`); see `results/rerun_check.txt` for the comparison of a second run
-against the first.
+(the script sets `OMP_NUM_THREADS=1`); `results/rerun_check.txt` records that a second full run matched the first in all 29 files (the first run's
+copy was then deleted).
 
 ## Files
 
@@ -29,6 +30,8 @@ against the first.
 | `robustness.py` | sensitivity of beta to the recovery threshold and transient cut; Fig. 4 |
 | `firstpassage.py` | model-free first-passage estimate of the rarity exponent kappa = 1/beta; Fig. 6 |
 | `extrapolate.py` | analytic coverage model (paper Section 3 and 6): Tables A, B, B2, C and scaling exponents; Fig. 5 |
+| `extras.py` | descriptive statistics quoted in the text (frequency ranges, occurrences at recovery, replay buffer counts) |
+| `sourced_checks.py` | arithmetic on figures quoted from cited papers (no experiment) |
 | `pilot2.py` | quick single-run pilot used to choose the grid (not used for any number in the paper) |
 | `legacy_v1/` | first version of the experiments (different grid, wider dictionaries); superseded, not used in the paper |
 

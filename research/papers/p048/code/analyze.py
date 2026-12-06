@@ -62,6 +62,8 @@ def analyse(fn):
         "agg_E": float(agg_E), "agg_D": float(agg_D),
         "item_D_median": float(np.nanmedian(D)) if np.isfinite(D).any() else None,
         "item_frac_D_gt_half": float(np.nanmean(D > ABRUPT_D)) if np.isfinite(D).any() else None,
+        "item_frac_D_gt_075": float(np.nanmean(D > 0.75)) if np.isfinite(D).any() else None,
+        "item_n_D": int(np.isfinite(D).sum()),
         "agg_eps": float(agg_eps), "agg_alpha_pre_onset": float(agg_alpha),
         "agg_SEM_width": float(width(s, agg_sem)),
         "agg_greedyEM_width": float(width(s, agg_gem)),
@@ -128,7 +130,8 @@ def main():
     seedsum = {}
     for g, lst in groups.items():
         row = {"n_seeds": len(lst)}
-        for key in ["agg_D", "item_D_median", "item_frac_D_gt_half", "final_agg_sem", "final_agg_greedy_em", "item_E_median",
+        for key in ["agg_D", "item_D_median", "item_frac_D_gt_half", "item_frac_D_gt_075",
+                    "item_s50_iqr", "agg_ce_s50", "final_agg_sem", "final_agg_greedy_em", "item_E_median",
                     "item_abs_eps_median", "item_frac_eps_gt_ln2_or_inf", "agg_E", "agg_eps",
                     "aggregation_ratio", "dispersion_ratio", "agg_SEM_width", "agg_greedyEM_width",
                     "item_SEM_width_median", "frac_items_emerged", "agg_sem_s50"]:
@@ -140,7 +143,7 @@ def main():
         json.dump({"runs": res, "by_config": seedsum, "abrupt_threshold_D": ABRUPT_D}, f, indent=1)
     cols = ["file", "task", "d", "seed", "n_params", "final_agg_sem", "final_agg_greedy_em",
             "frac_items_emerged", "item_E_median", "item_abs_eps_median",
-            "item_frac_eps_gt_ln2_or_inf", "item_SEM_width_median", "item_s50_iqr", "item_D_median", "item_frac_D_gt_half", "agg_D", "agg_E",
+            "item_frac_eps_gt_ln2_or_inf", "item_SEM_width_median", "item_s50_iqr", "item_D_median", "item_frac_D_gt_half", "item_frac_D_gt_075", "agg_D", "agg_E",
             "agg_eps", "agg_SEM_width", "agg_greedyEM_width", "aggregation_ratio", "dispersion_ratio"]
     with open(os.path.join(RES, "table_runs.csv"), "w", newline="") as f:
         w = csv.writer(f)

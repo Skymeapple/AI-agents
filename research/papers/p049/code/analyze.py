@@ -9,7 +9,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 RES = os.path.join(os.path.dirname(__file__), "..", "results")
-runs = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(RES, "run_*.json")))]
+allruns = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(RES, "run_*.json")))]
+runs = [r for r in allruns if r.get("pstar", 0) == 0]
+controls = [r for r in allruns if r.get("pstar", 0) != 0]
 runs.sort(key=lambda r: (r["rho"], r["seed"]))
 C = ["seen", "unseen_same_trait", "unseen_trait"]
 COL = {"seen": "#1f77b4", "unseen_same_trait": "#ff7f0e", "unseen_trait": "#2ca02c"}
@@ -97,6 +99,25 @@ lines.append("\n== aggregate over seeds")
 for rho, a in agg.items():
     lines.append(f" rho={rho}: " + json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in a.items()
                                                 if not k.endswith("_values")}))
+# ---- control: post-training persona (+,-,+) --------------------------------
+S["control_pstar"] = []
+if controls:
+    lines.append("\n== control: post-training persona (+,-,+); seen classes report P(consistent with p*), "
+                 "unseen trait reports P(positive)")
+for r in sorted(controls, key=lambda r: (r["rho"], r["seed"])):
+    main = next((m for m in runs if m["rho"] == r["rho"] and m["seed"] == r["seed"]), None)
+    ent = {"rho": r["rho"], "seed": r["seed"], "pstar_traits": r["pstar_traits"],
+           "bayes_limit_unseen_trait": r["bayes_limit_unseen_trait"],
+           "steps": r["sft"]["steps"], "model": r["sft"]["model"], "neff": r["sft"]["neff"],
+           "bayes_at_neff": r["sft"]["bayes_at_neff"],
+           "main_pstar0_model": main["sft"]["model"] if main else None}
+    S["control_pstar"].append(ent)
+    lines.append(f" rho={r['rho']:g} seed={r['seed']} (Bayes limit unseen trait {r['bayes_limit_unseen_trait']:.3f})")
+    for i, s_ in enumerate(ent["steps"]):
+        m = ent["model"][i]
+        extra = (f" | main (+,+,+) unseen_trait {ent['main_pstar0_model'][i]['unseen_trait']:.3f}" if main else "")
+        lines.append(f"   sft {s_:4d}: seen {m['seen']:.3f} unseen_same {m['unseen_same_trait']:.3f} "
+                     f"unseen_trait {m['unseen_trait']:.3f} bayes_unseen_trait {ent['bayes_at_neff'][i]['unseen_trait']:.3f}{extra}")
 json.dump(S, open(os.path.join(RES, "summary.json"), "w"), indent=1)
 open(os.path.join(RES, "summary.txt"), "w").write("\n".join(lines) + "\n")
 print("\n".join(lines))

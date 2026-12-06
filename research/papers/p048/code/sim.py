@@ -71,6 +71,7 @@ def summarise(ce):
         "item_SEM_width_median": float(np.nanmedian(item_W)),
         "agg_E": float(agg_E), "agg_D": float(agg_D),
         "item_D_median": float(np.nanmedian(item_D)),
+        "item_frac_D_gt_075": float(np.nanmean(item_D > 0.75)),
         "agg_eps": float(agg_eps),
         "agg_SEM_width": float(width(s, agg_sem)),
         "aggregation_ratio": float(width(s, agg_sem) / np.nanmedian(item_W)),

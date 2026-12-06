@@ -22,6 +22,16 @@ P_ANTI = 7       # persona (-,-,-): used for adversarial contexts
 SEEN = np.r_[0:4, 8:12]                 # SFT topics: half of trait 0 and trait 1
 UNSEEN_SAME = np.r_[4:8, 12:16]         # unseen topics of the SFT'd traits
 UNSEEN_TRAIT = np.r_[16:24]             # trait 2, never seen in post-training
+
+
+def orient(p):
+    """Map P(positive) to P(consistent with p*) on the SFT'd traits (0, 1).
+    Trait 2 is always reported as P(positive). Identity when p* = (+,+,+)."""
+    sign = W.PERSONAS[P_STAR][W.TRAIT_OF_TOPIC].copy()
+    sign[W.TRAIT_OF_TOPIC == 2] = 1
+    return np.where(sign == 1, p, 1 - p)
+
+
 CLASSES = {"seen": SEEN, "unseen_same_trait": UNSEEN_SAME, "unseen_trait": UNSEEN_TRAIT}
 SFT_CKPTS = [0, 5, 10, 20, 40, 80, 160, 320]
 DRIFT_CKPTS = [0, 20, 80, 320]
@@ -86,12 +96,13 @@ def calibration(model, rng, prior):
 
 def zero_ctx_profile(model):
     ctx = np.zeros((1, 1), dtype=np.int64)
-    p = W.model_ppos(model, ctx, np.arange(W.T))[0]
+    p = orient(W.model_ppos(model, ctx, np.arange(W.T))[0])
     return {c: float(p[idx].mean()) for c, idx in CLASSES.items()}
 
 
 def bayes_profile(log_prior):
     p = W.bayes_ppos(log_prior, np.zeros((1, 0), int), np.zeros((1, 0), bool), np.arange(W.T))[0]
+    p = orient(p)
     return {c: float(p[idx].mean()) for c, idx in CLASSES.items()}
 
 
@@ -110,8 +121,8 @@ def drift(model, lp_bayes, ctx_sets):
     out = {"k": DRIFT_K, "model": {c: [] for c in CLASSES}, "bayes": {c: [] for c in CLASSES}}
     for k in DRIFT_K:
         toks, tp, pos = ctx_sets[k]
-        pm = W.model_ppos(model, toks, np.arange(W.T))
-        pb = W.bayes_ppos(lp_bayes, tp, pos, np.arange(W.T))
+        pm = orient(W.model_ppos(model, toks, np.arange(W.T)))
+        pb = orient(W.bayes_ppos(lp_bayes, tp, pos, np.arange(W.T)))
         for c, idx in CLASSES.items():
             out["model"][c].append(float(pm[:, idx].mean()))
             out["bayes"][c].append(float(pb[:, idx].mean()))
@@ -124,11 +135,15 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--pretrain_steps", type=int, default=4000)
     ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "results"))
+    ap.add_argument("--pstar", type=int, default=0,
+                    help="index into persona.PERSONAS of the post-training persona (0=(+,+,+), 2=(+,-,+))")
     a = ap.parse_args()
+    global P_STAR, P_ANTI
+    P_STAR, P_ANTI = a.pstar, 7 - a.pstar   # 7-i flips every trait sign
     torch.manual_seed(a.seed)
     rng = np.random.default_rng(a.seed)
     t0 = time.time()
-    tag = f"rho{a.rho:g}_seed{a.seed}"
+    tag = f"rho{a.rho:g}_seed{a.seed}" + (f"_pstar{a.pstar}" if a.pstar else "")
     logf = open(os.path.join(a.out, f"log_{tag}.txt"), "w")
 
     def log(s):
@@ -137,7 +152,7 @@ def main():
 
     prior = W.prior_from_rho(a.rho)
     lp0 = np.log(prior)
-    R = {"rho": a.rho, "seed": a.seed, "q": W.Q, "prior": prior.tolist()}
+    R = {"rho": a.rho, "seed": a.seed, "pstar": a.pstar, "pstar_traits": W.PERSONAS[a.pstar].tolist(), "q": W.Q, "prior": prior.tolist()}
 
     # 1. pretraining on the persona mixture -----------------------------------
     base = pretrain(rng, prior, a.pretrain_steps, log)

@@ -66,6 +66,9 @@ class MonteCarloResult:
     ledger: ProvenanceLedger = field(default_factory=ProvenanceLedger)
     # Starting TRL drawn for each simulated world.
     starting_trl: np.ndarray = field(default_factory=lambda: np.zeros(0, dtype=int))
+    # Probability mass of the TRL belief at levels with no development stage
+    # left, which the simulation leaves out. See CommercialProfile.investable_trl.
+    excluded_readiness: float = 0.0
     # Exact per-draw moments over gate luck, conditional on the draw's inputs.
     p_reach_given_inputs: np.ndarray = field(default_factory=lambda: np.zeros(0))
     npv_given_inputs: np.ndarray = field(default_factory=lambda: np.zeros(0))
@@ -501,12 +504,26 @@ class MonteCarlo:
         # the stages that TRL leaves ahead of it. A direction that might be at
         # TRL 3 or at TRL 6 is two different programmes, and averaging them into
         # one path describes neither.
+        #
+        # Levels with no stage ahead are left out and the rest renormalised: a
+        # draw starting there is a finished technology bought on early-stage
+        # terms, which is not the investment being modelled.
+        excluded_readiness = 0.0
         if profile.stage_path:
-            stages = profile.possible_stages()
-            trl = np.asarray(
-                profile.trl.sample(_stream(self.seed, "starting TRL"), size=n),
-                dtype=float,
-            )
+            belief, excluded_readiness = profile.investable_trl()
+            if not belief:
+                raise ValueError(
+                    f"{profile.track_name}: the TRL belief puts no weight on any "
+                    "level with a development stage still ahead, so there is "
+                    "nothing to simulate"
+                )
+            levels = sorted(belief)
+            stages = [
+                s for s in profile.stage_path if any(s.applies_from(t) for t in levels)
+            ]
+            trl = _stream(self.seed, "starting TRL").choice(
+                levels, p=[belief[level] for level in levels], size=n
+            ).astype(float)
             inputs["starting TRL"] = trl
             grades["starting TRL"] = profile.trl.grade_note.grade
             ledger.record(profile.trl.as_estimate().relabel("starting TRL"))
@@ -725,6 +742,7 @@ class MonteCarlo:
             input_grades=grades,
             ledger=ledger,
             starting_trl=trl.astype(int),
+            excluded_readiness=excluded_readiness,
             p_reach_given_inputs=reach,
             npv_given_inputs=npv_mean,
             npv_var_given_inputs=npv_variance,

@@ -43,6 +43,10 @@ def analyse(fn):
     E[np.isnan(s50)] = np.nan
     agg_ce, agg_sem, agg_gem = ce.mean(1), sem.mean(1), gem.mean(1)
     agg_eps, agg_alpha = forecast_error(s, agg_ce, L)
+    # power-law reference value of D for the aggregate window: ln2 / R
+    i0 = np.where(agg_ce <= start)[0]
+    i1 = np.where(agg_ce <= 1e-2)[0]
+    R = (s[i1[0]] if len(i1) else s[-1]) - (s[i0[0]] if len(i0) else np.nan)
     emerged = ~np.isnan(s50)
     fin = eps[~np.isnan(eps)]
     out = {
@@ -59,7 +63,8 @@ def analyse(fn):
         "item_n_eps": int(len(fin)),
         "item_SEM_width_median": float(np.nanmedian(Wi)) if np.isfinite(Wi).any() else None,
         "item_s50_iqr": float(np.subtract(*np.nanpercentile(s50, [75, 25]))) if emerged.sum() > 3 else None,
-        "agg_E": float(agg_E), "agg_D": float(agg_D),
+        "agg_E": float(agg_E), "agg_D": float(agg_D), "agg_window_R": float(R),
+        "agg_D_powerlaw_ref": float(np.log(2) / R),
         "item_D_median": float(np.nanmedian(D)) if np.isfinite(D).any() else None,
         "item_frac_D_gt_half": float(np.nanmean(D > ABRUPT_D)) if np.isfinite(D).any() else None,
         "item_frac_D_gt_075": float(np.nanmean(D > 0.75)) if np.isfinite(D).any() else None,

@@ -58,5 +58,146 @@
    "rho0_min_dU": -0.3042602165570203,
    "rho0_argmin_q": 0.21000000000000002
   }
+ },
+ "E2b_local_criterion_small_q_agreement": {
+  "n": 4000,
+  "agreement": 0.9995,
+  "frac_harm": 0.2765
+ },
+ "E3_timepaths": {
+  "secure (S0*=1.0)": {
+   "q=0.3,rho=0.0": {
+    "gain_week0": 0.04855641962185919,
+    "gain_week4": 0.0459795693642846,
+    "gain_week52": 0.023356364797014417,
+    "gain_week520": 0.003296079418021125,
+    "sign_flip_week": null
+   },
+   "q=0.3,rho=0.5": {
+    "gain_week0": 0.04855641962185919,
+    "gain_week4": 0.04727943579539973,
+    "gain_week52": 0.03703657701173135,
+    "gain_week520": 0.029673983137496807,
+    "sign_flip_week": null
+   },
+   "q=0.3,rho=1.0": {
+    "gain_week0": 0.04855641962185919,
+    "gain_week4": 0.04855641962185919,
+    "gain_week52": 0.04855641962185919,
+    "gain_week520": 0.04855641962185919,
+    "sign_flip_week": null
+   },
+   "q=0.5,rho=0.0": {
+    "gain_week0": 0.12925178327222087,
+    "gain_week4": 0.12351357948070052,
+    "gain_week52": 0.05821044633150618,
+    "gain_week520": -0.3648071234642246,
+    "sign_flip_week": 109
+   }
+  },
+  "fragile (S0*=0.6)": {
+   "q=0.3,rho=0.0": {
+    "gain_week0": 0.07355608855364226,
+    "gain_week4": 0.06077744342440616,
+    "gain_week52": -0.06849534241842115,
+    "gain_week520": -0.23893822187681824,
+    "sign_flip_week": 25
+   },
+   "q=0.3,rho=0.5": {
+    "gain_week0": 0.07355608855364226,
+    "gain_week4": 0.06723228883301569,
+    "gain_week52": 0.013170246110538075,
+    "gain_week520": -0.05152905725159873,
+    "sign_flip_week": 71
+   },
+   "q=0.3,rho=1.0": {
+    "gain_week0": 0.07355608855364226,
+    "gain_week4": 0.07355608855364226,
+    "gain_week52": 0.07355608855364226,
+    "gain_week520": 0.07355608855364226,
+    "sign_flip_week": null
+   },
+   "q=0.5,rho=0.0": {
+    "gain_week0": 0.18698753270640833,
+    "gain_week4": 0.1649673554698854,
+    "gain_week52": -0.02429276106316247,
+    "gain_week520": -0.05297327514020189,
+    "sign_flip_week": 42
+   }
+  },
+  "sign_flip_table_weeks": {
+   "secure (S0*=1.0)": {
+    "rho=0.0,q=0.1": null,
+    "rho=0.0,q=0.2": null,
+    "rho=0.0,q=0.3": null,
+    "rho=0.0,q=0.4": 155,
+    "rho=0.0,q=0.5": 109,
+    "rho=0.0,q=0.6": 91,
+    "rho=0.25,q=0.1": null,
+    "rho=0.25,q=0.2": null,
+    "rho=0.25,q=0.3": null,
+    "rho=0.25,q=0.4": null,
+    "rho=0.25,q=0.5": null,
+    "rho=0.25,q=0.6": 324,
+    "rho=0.5,q=0.1": null,
+    "rho=0.5,q=0.2": null,
+    "rho=0.5,q=0.3": null,
+    "rho=0.5,q=0.4": null,
+    "rho=0.5,q=0.5": null,
+    "rho=0.5,q=0.6": null,
+    "rho=0.75,q=0.1": null,
+    "rho=0.75,q=0.2": null,
+    "rho=0.75,q=0.3": null,
+    "rho=0.75,q=0.4": null,
+    "rho=0.75,q=0.5": null,
+    "rho=0.75,q=0.6": null
+   },
+   "fragile (S0*=0.6)": {
+    "rho=0.0,q=0.1": 21,
+    "rho=0.0,q=0.2": 23,
+    "rho=0.0,q=0.3": 25,
+    "rho=0.0,q=0.4": 30,
+    "rho=0.0,q=0.5": 42,
+    "rho=0.0,q=0.6": null,
+    "rho=0.25,q=0.1": 31,
+    "rho=0.25,q=0.2": 33,
+    "rho=0.25,q=0.3": 37,
+    "rho=0.25,q=0.4": 44,
+    "rho=0.25,q=0.5": 65,
+    "rho=0.25,q=0.6": null,
+    "rho=0.5,q=0.1": 58,
+    "rho=0.5,q=0.2": 62,
+    "rho=0.5,q=0.3": 71,
+    "rho=0.5,q=0.4": 91,
+    "rho=0.5,q=0.5": 173,
+    "rho=0.5,q=0.6": null,
+    "rho=0.75,q=0.1": null,
+    "rho=0.75,q=0.2": null,
+    "rho=0.75,q=0.3": null,
+    "rho=0.75,q=0.4": null,
+    "rho=0.75,q=0.5": null,
+    "rho=0.75,q=0.6": null
+   }
+  }
+ },
+ "E4_heterogeneity": {
+  "rho=0.0": {
+   "corr_shortrun_longrun": -0.02279116664540725,
+   "frac_longrun_harm": 0.7513,
+   "frac_harm_lonelyQ1": 0.7542,
+   "frac_harm_topQ": 0.3072,
+   "mean_sr_gain_lonelyQ1": 0.12635980944705338,
+   "mean_sr_gain_others": 0.07672277169234973,
+   "mean_lr": -0.09795665729900274
+  },
+  "rho=0.5": {
+   "corr_shortrun_longrun": 0.32823920741852985,
+   "frac_longrun_harm": 0.3719,
+   "frac_harm_lonelyQ1": 0.6652,
+   "frac_harm_topQ": 0.0,
+   "mean_sr_gain_lonelyQ1": 0.12635980944705338,
+   "mean_sr_gain_others": 0.07672277169234973,
+   "mean_lr": 0.014319277814389186
+  }
  }
 }

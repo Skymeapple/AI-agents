@@ -78,22 +78,31 @@ def logits_all(model, world):
     return model(e, c)
 
 
-def train(model, world, data, epochs, lr=0.5, wd=1e-4, bs=128, seed=0, ckpt_cb=None):
-    """Plain minibatch SGD on cross-entropy. data: int array (rows, 3)."""
+def train(model, world, data, epochs, lr=0.5, wd=1e-4, bs=128, seed=0, ckpt_cb=None,
+          schedule="linear"):
+    """Plain minibatch SGD on cross-entropy. data: int array (rows, 3).
+    schedule: 'linear' decays lr linearly to 0 over the run; 'const' keeps it fixed.
+    ckpt_cb(ep, model, lr_used_this_epoch) is called after every epoch."""
     opt = torch.optim.SGD(model.parameters(), lr=lr, weight_decay=wd)
+    steps_per_ep = math.ceil(len(data) / bs); total = epochs * steps_per_ep; step = 0
     rng = np.random.default_rng(seed)
     cl = torch.as_tensor(world["cluster"])
     E = torch.as_tensor(data[:, 0]); V = torch.as_tensor(data[:, 1])
     lossf = nn.CrossEntropyLoss()
     for ep in range(epochs):
         perm = torch.as_tensor(rng.permutation(len(data)))
+        lr_sum = 0.0
         for i in range(0, len(data), bs):
+            cur = lr * (1 - step / total) if schedule == "linear" else lr
+            for gp in opt.param_groups:
+                gp["lr"] = cur
+            lr_sum += cur; step += 1
             idx = perm[i:i + bs]
             e = E[idx]
             loss = lossf(model(e, cl[e]), V[idx])
             opt.zero_grad(); loss.backward(); opt.step()
         if ckpt_cb is not None:
-            ckpt_cb(ep, model)
+            ckpt_cb(ep, model, lr_sum / steps_per_ep)
     return model
 
 

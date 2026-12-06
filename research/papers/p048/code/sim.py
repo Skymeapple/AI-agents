@@ -41,7 +41,11 @@ def regime(name):
     elif name == "D_powerlaw_dispersed":
         a = rng.uniform(0.3, 0.8, n)[:, None]
         lce = np.log(V0) - a * s[None]
-    lce = np.minimum(lce, np.log(V0)) + rng.normal(0, noise, lce.shape)
+    elif name == "E_exponential_dispersed":
+        # per-item exponential convergence in compute, rates spread over 4 decades
+        k = 10 ** rng.uniform(-4.5, -0.5, n)[:, None]
+        lce = np.log(V0) - k * np.exp(s[None])
+    lce = np.maximum(np.minimum(lce, np.log(V0)), np.log(1e-8)) + rng.normal(0, noise, lce.shape)
     return np.exp(lce)
 
 
@@ -94,7 +98,8 @@ def main():
     res = {"settings": {"L": L, "n_items": n, "grid_points": len(s), "noise_sd_lnCE": noise},
            "prop1": prop1_check(), "regimes": {}}
     curves = {}
-    for name in ["A_powerlaw_homog", "B_step_homog", "C_step_dispersed", "D_powerlaw_dispersed"]:
+    for name in ["A_powerlaw_homog", "B_step_homog", "C_step_dispersed", "D_powerlaw_dispersed",
+                 "E_exponential_dispersed"]:
         ce = regime(name)
         res["regimes"][name] = summarise(ce)
         curves[name] = ce
@@ -105,10 +110,10 @@ def main():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(2, 4, figsize=(14, 6), sharex=True)
+    fig, ax = plt.subplots(2, 5, figsize=(17, 6), sharex=True)
     for j, (name, ce) in enumerate(curves.items()):
         for i in range(0, n, 40):
-            ax[0, j].plot(s, np.log(ce[i]), color="0.7", lw=0.7)
+            ax[0, j].plot(s, np.log(np.maximum(ce[i], 1e-8)), color="0.7", lw=0.7)
         ax[0, j].plot(s, np.log(ce.mean(0)), color="C0", lw=2, label="ln mean CE")
         ax[0, j].axhline(np.log(np.log(2) / L), ls="--", color="k", lw=0.8)
         ax[0, j].set_title(name.replace("_", " "), fontsize=9)

@@ -75,6 +75,8 @@ def analyse(fn):
         r = spearmanr(np.log(z["freq"])[emerged], s50[emerged])
         out["spearman_logfreq_vs_s50"] = float(r.correlation)
         out["spearman_p"] = float(r.pvalue)
+        lf = np.log(z["freq"])[emerged]
+        out["ols_slope_s50_on_lnfreq"] = float(np.polyfit(lf, s50[emerged], 1)[0])
     curves = dict(s=s, ce=ce, sem=sem, agg_ce=agg_ce, agg_sem=agg_sem, agg_gem=agg_gem,
                   tok=tok.mean(1), E=E, steps=z["steps"])
     return out, curves

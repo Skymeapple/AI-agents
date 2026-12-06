@@ -93,9 +93,10 @@ def run(net, a):
     return out.numpy(), c.numpy()
 
 
-def unit_similarity(U, V):
+def unit_similarity(U, V, thr=None):
     """Symmetric mean-max |Pearson r| between two sets of unit activation columns
-    evaluated on the same probe inputs. Dead units (zero variance) are dropped."""
+    evaluated on the same probe inputs. Dead units (zero variance) are dropped.
+    With thr: symmetric fraction of units that have a counterpart with |r| > thr."""
     def clean(X):
         X = X[:, X.std(0) > 1e-6]
         return (X - X.mean(0)) / X.std(0)
@@ -103,6 +104,8 @@ def unit_similarity(U, V):
     if U.shape[1] == 0 or V.shape[1] == 0:
         return float("nan")
     R = np.abs(U.T @ V) / U.shape[0]
+    if thr is not None:
+        return float(0.5 * ((R.max(1) > thr).mean() + (R.max(0) > thr).mean()))
     return float(0.5 * (R.max(1).mean() + R.max(0).mean()))
 
 

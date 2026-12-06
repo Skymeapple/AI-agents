@@ -1,2 +1,212 @@
 sum 0.0
 sum 0.9
+sum 1.0
+single 0.0
+single 0.9
+single 1.0
+{
+ "sae": {
+  "seed_only": {
+   "similarity": 0.8635406262344785,
+   "sd": 0.0971594036979891,
+   "n_pairs": 18,
+   "matched_fraction_r95": 0.5844907407407408,
+   "matched_fraction_r95_sd": 0.2988913593052709
+  },
+  "data_swap_0_vs_1": {
+   "similarity": 0.7583622270160251,
+   "sd": 0.017296838400969725,
+   "n_pairs": 18,
+   "sensitivity_above_seed_floor": 0.1051783992184534,
+   "matched_fraction_r95": 0.0,
+   "matched_fraction_r95_sd": 0.0
+  },
+  "data_swap_0_vs_0.9": {
+   "similarity": 0.8147897488541074,
+   "sd": 0.03138441718989316,
+   "n_pairs": 18,
+   "sensitivity_above_seed_floor": 0.048750877380371094,
+   "matched_fraction_r95": 0.2754629629629629,
+   "matched_fraction_r95_sd": 0.10313272874974752
+  },
+  "model_swap": {
+   "similarity": 0.8655443434362058,
+   "sd": 0.09693496091733181,
+   "n_pairs": 27,
+   "sensitivity_above_seed_floor": -0.0020037172017273175,
+   "matched_fraction_r95": 0.5941358024691357,
+   "matched_fraction_r95_sd": 0.29008446349465455
+  },
+  "data_swap_0_vs_1_reader_sum": {
+   "similarity": 0.767079148027632,
+   "sd": 0.015805056731787087,
+   "n_pairs": 9,
+   "matched_fraction_r95": 0.0,
+   "matched_fraction_r95_sd": 0.0
+  },
+  "data_swap_0_vs_1_reader_single": {
+   "similarity": 0.7496453060044183,
+   "sd": 0.014021126744963383,
+   "n_pairs": 9,
+   "matched_fraction_r95": 0.0,
+   "matched_fraction_r95_sd": 0.0
+  },
+  "seed_only_rho_0.0": {
+   "similarity": 0.9975791176160177,
+   "sd": 0.000681795147705973,
+   "n_pairs": 6,
+   "matched_fraction_r95": 1.0,
+   "matched_fraction_r95_sd": 0.0
+  },
+  "seed_only_rho_0.9": {
+   "similarity": 0.8113113244374593,
+   "sd": 0.022398595005380603,
+   "n_pairs": 6,
+   "matched_fraction_r95": 0.375,
+   "matched_fraction_r95_sd": 0.0481125224324688
+  },
+  "seed_only_rho_1.0": {
+   "similarity": 0.7817314366499583,
+   "sd": 0.020753954791531408,
+   "n_pairs": 6,
+   "matched_fraction_r95": 0.37847222222222227,
+   "matched_fraction_r95_sd": 0.08194738695281906
+  }
+ },
+ "transcoder": {
+  "seed_only": {
+   "similarity": 0.8829467627737257,
+   "sd": 0.057829777017464216,
+   "n_pairs": 18,
+   "matched_fraction_r95": 0.6381843800322062,
+   "matched_fraction_r95_sd": 0.15330026031906882
+  },
+  "data_swap_0_vs_1": {
+   "similarity": 0.7851116557916006,
+   "sd": 0.10045399690486992,
+   "n_pairs": 18,
+   "sensitivity_above_seed_floor": 0.09783510698212516,
+   "matched_fraction_r95": 0.2223731884057971,
+   "matched_fraction_r95_sd": 0.19752614146235156
+  },
+  "data_swap_0_vs_0.9": {
+   "similarity": 0.901733355389701,
+   "sd": 0.046896376133693914,
+   "n_pairs": 18,
+   "sensitivity_above_seed_floor": -0.01878659261597526,
+   "matched_fraction_r95": 0.6946960547504025,
+   "matched_fraction_r95_sd": 0.07030193666079167
+  },
+  "model_swap": {
+   "similarity": 0.807357684329704,
+   "sd": 0.03021732544077852,
+   "n_pairs": 27,
+   "sensitivity_above_seed_floor": 0.07558907844402174,
+   "matched_fraction_r95": 0.1899154589371981,
+   "matched_fraction_r95_sd": 0.23539496270412266
+  },
+  "data_swap_0_vs_1_reader_sum": {
+   "similarity": 0.8840644823180305,
+   "sd": 0.010331739986808234,
+   "n_pairs": 9,
+   "matched_fraction_r95": 0.41203703703703703,
+   "matched_fraction_r95_sd": 0.07066822927071179
+  },
+  "data_swap_0_vs_1_reader_single": {
+   "similarity": 0.6861588292651706,
+   "sd": 0.022179774165503912,
+   "n_pairs": 9,
+   "matched_fraction_r95": 0.032709339774557165,
+   "matched_fraction_r95_sd": 0.03308177048654094
+  },
+  "seed_only_rho_0.0": {
+   "similarity": 0.90557133158048,
+   "sd": 0.05302074369310836,
+   "n_pairs": 6,
+   "matched_fraction_r95": 0.7305253623188407,
+   "matched_fraction_r95_sd": 0.06415778623999344
+  },
+  "seed_only_rho_0.9": {
+   "similarity": 0.9069116910298666,
+   "sd": 0.03384679183876981,
+   "n_pairs": 6,
+   "matched_fraction_r95": 0.7083333333333334,
+   "matched_fraction_r95_sd": 0.05379143536399187
+  },
+  "seed_only_rho_1.0": {
+   "similarity": 0.8363572657108307,
+   "sd": 0.05309684184143684,
+   "n_pairs": 6,
+   "matched_fraction_r95": 0.4756944444444445,
+   "matched_fraction_r95_sd": 0.1537610404547537
+  }
+ },
+ "neurons": {
+  "seed_only": {
+   "similarity": 1.000000000000001,
+   "sd": 5.661048867003676e-16,
+   "n_pairs": 18,
+   "matched_fraction_r95": 1.0,
+   "matched_fraction_r95_sd": 0.0
+  },
+  "data_swap_0_vs_1": {
+   "similarity": 1.000000000000001,
+   "sd": 5.661048867003676e-16,
+   "n_pairs": 18,
+   "sensitivity_above_seed_floor": 0.0,
+   "matched_fraction_r95": 1.0,
+   "matched_fraction_r95_sd": 0.0
+  },
+  "data_swap_0_vs_0.9": {
+   "similarity": 1.000000000000001,
+   "sd": 5.661048867003676e-16,
+   "n_pairs": 18,
+   "sensitivity_above_seed_floor": 0.0,
+   "matched_fraction_r95": 1.0,
+   "matched_fraction_r95_sd": 0.0
+  },
+  "model_swap": {
+   "similarity": 0.8990519222876032,
+   "sd": 1.1102230246251565e-16,
+   "n_pairs": 27,
+   "sensitivity_above_seed_floor": 0.10094807771239789,
+   "matched_fraction_r95": 0.0,
+   "matched_fraction_r95_sd": 0.0
+  },
+  "data_swap_0_vs_1_reader_sum": {
+   "similarity": 1.0000000000000018,
+   "sd": 0.0,
+   "n_pairs": 9,
+   "matched_fraction_r95": 1.0,
+   "matched_fraction_r95_sd": 0.0
+  },
+  "data_swap_0_vs_1_reader_single": {
+   "similarity": 1.0000000000000007,
+   "sd": 0.0,
+   "n_pairs": 9,
+   "matched_fraction_r95": 1.0,
+   "matched_fraction_r95_sd": 0.0
+  },
+  "seed_only_rho_0.0": {
+   "similarity": 1.0000000000000013,
+   "sd": 5.661048867003676e-16,
+   "n_pairs": 6,
+   "matched_fraction_r95": 1.0,
+   "matched_fraction_r95_sd": 0.0
+  },
+  "seed_only_rho_0.9": {
+   "similarity": 1.0000000000000013,
+   "sd": 5.661048867003676e-16,
+   "n_pairs": 6,
+   "matched_fraction_r95": 1.0,
+   "matched_fraction_r95_sd": 0.0
+  },
+  "seed_only_rho_1.0": {
+   "similarity": 1.0000000000000013,
+   "sd": 5.661048867003676e-16,
+   "n_pairs": 6,
+   "matched_fraction_r95": 1.0,
+   "matched_fraction_r95_sd": 0.0
+  }
+ }
+}

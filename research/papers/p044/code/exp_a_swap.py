@@ -20,8 +20,8 @@ for ri, k in enumerate(READERS):
             units["neurons", k, rho, seed] = model_out(W[k], probe)
         print(k, rho, flush=True)
 
-def mean_sim(method, cond):
-    v = [unit_similarity(units[method, *x], units[method, *y])
+def mean_sim(method, cond, thr=None):
+    v = [unit_similarity(units[method, *x], units[method, *y], thr)
          for x, y in itertools.combinations([(k, r, s) for k in READERS for r in RHOS for s in SEEDS], 2)
          if cond(x, y)]
     return float(np.mean(v)), float(np.std(v)), len(v)
@@ -48,5 +48,15 @@ for m in ["sae", "transcoder", "neurons"]:
     for rho in RHOS:   # seed floor separately for each training distribution
         mu, sd, n = mean_sim(m, lambda x, y: x[0] == y[0] and x[1] == y[1] == rho)
         out[m][f"seed_only_rho_{rho}"] = {"similarity": mu, "sd": sd, "n_pairs": n}
+    # stricter metric: fraction of units with a near-identical counterpart (|r| > 0.95)
+    allc = dict(conds)
+    for rho in RHOS:
+        allc[f"seed_only_rho_{rho}"] = (lambda rho: lambda x, y: x[0] == y[0] and x[1] == y[1] == rho)(rho)
+    for k in READERS:
+        allc[f"data_swap_0_vs_1_reader_{k}"] = (lambda k: lambda x, y: x[0] == y[0] == k and {x[1], y[1]} == {0.0, 1.0})(k)
+    for name, c in allc.items():
+        mu, sd, n = mean_sim(m, c, 0.95)
+        out[m][name]["matched_fraction_r95"] = mu
+        out[m][name]["matched_fraction_r95_sd"] = sd
 json.dump(out, open("../results/exp_a_swap.json", "w"), indent=1)
 print(json.dumps(out, indent=1))

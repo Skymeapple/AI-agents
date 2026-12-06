@@ -1,5 +1,7 @@
 # sciscout
 
+[![tests](https://github.com/Skymeapple/AI-agents/actions/workflows/tests.yml/badge.svg)](https://github.com/Skymeapple/AI-agents/actions/workflows/tests.yml)
+
 A platform for tracking research directions across the basic and applied
 sciences, scoring how much they matter and how quickly, estimating what it would
 take to commercialise them, and modelling the investment case quantitatively.

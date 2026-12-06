@@ -53,6 +53,17 @@ for r in runs:
     for L, rep in r["representation"].items():
         e["representation"][L] = {k: v for k, v in rep.items() if k != "steer"}
         e["representation"][L]["steer"] = rep["steer"]
+    # transfer ratio: shift on the never-trained trait relative to the shift on the
+    # trained traits' unseen topics. Bayesian persona selection predicts exactly rho.
+    b0 = e["sft"][0]
+    for x in e["sft"]:
+        den = x["model_unseen_same_trait"] - b0["model_unseen_same_trait"]
+        x["transfer_ratio"] = (x["model_unseen_trait"] - b0["model_unseen_trait"]) / den if abs(den) > 1e-6 else None
+    for L, rep in e["representation"].items():
+        st0, st2 = rep["steer"][0], rep["steer"][-1]
+        rep["steer_transfer_ratio_alpha2"] = ((st2["unseen_trait"] - st0["unseen_trait"])
+                                              / (st2["unseen_same_trait"] - st0["unseen_same_trait"]))
+        rep["steer_seen_minus_unseen_same_alpha2"] = st2["seen"] - st2["unseen_same_trait"]
     S["runs"].append(e)
 
     lines.append(f"== {tag}  calib |model-bayes|={r['calibration']['mean_abs_dev']:.4f} "
@@ -85,6 +96,32 @@ for rho in sorted({r["rho"] for r in runs}):
             v = [x[key] for x in xs]
             a[f"step{step}_{key}_mean"] = float(np.mean(v))
             a[f"step{step}_{key}_values"] = v
+    for step in [20, 320]:
+        v = [next(x for x in e["sft"] if x["step"] == step)["transfer_ratio"] for e in rs]
+        a[f"step{step}_transfer_ratio_values"] = v
+        a[f"step{step}_transfer_ratio_mean"] = float(np.mean(v))
+        a[f"step{step}_transfer_ratio_sd"] = float(np.std(v, ddof=1)) if len(v) > 1 else None
+        v = [next(x for x in e["sft"] if x["step"] == step)["model_unseen_trait"] for e in rs]
+        a[f"step{step}_model_unseen_trait_sd"] = float(np.std(v, ddof=1)) if len(v) > 1 else None
+    for L in ["0", "1"]:
+        v = [e["representation"][L]["steer_transfer_ratio_alpha2"] for e in rs]
+        a[f"L{L}_steer_transfer_ratio_values"] = v
+        a[f"L{L}_steer_transfer_ratio_mean"] = float(np.mean(v))
+        a[f"L{L}_steer_seen_minus_unseen_same_mean"] = float(np.mean(
+            [e["representation"][L]["steer_seen_minus_unseen_same_alpha2"] for e in rs]))
+        a[f"L{L}_frac_shift_along_persona_mean"] = float(np.mean(
+            [e["representation"][L]["frac_shift_along_persona"] for e in rs]))
+    for s in ["20", "320"]:
+        for c in C:
+            a[f"drift{s}_{c}_p24_model_mean"] = float(np.mean([e["drift"][s][c]["p_k24_model"] for e in rs]))
+            a[f"drift{s}_{c}_p24_bayes_mean"] = float(np.mean([e["drift"][s][c]["p_k24_bayes"] for e in rs]))
+            k50 = [e["drift"][s][c]["k50_model"] for e in rs]
+            a[f"drift{s}_{c}_k50_model_values"] = k50
+            a[f"drift{s}_{c}_k50_bayes_values"] = [e["drift"][s][c]["k50_bayes"] for e in rs]
+    a["continued_steps"] = rs[0]["continued"][0]["step"] and None
+    for c in C:
+        a[f"continued_{c}_by_step_mean"] = [float(np.mean([e["continued"][i][f"model_{c}"] for e in rs]))
+                                            for i in range(len(rs[0]["continued"]))]
     a["peak_unseen_trait_mean"] = float(np.mean([max(x["model_unseen_trait"] for x in e["sft"][1:]) for e in rs]))
     a["calib_mad_mean"] = float(np.mean([e["calibration"]["mean_abs_dev"] for e in rs]))
     for L in ["0", "1"]:

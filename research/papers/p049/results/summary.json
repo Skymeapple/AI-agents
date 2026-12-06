@@ -1,0 +1,2758 @@
+{
+ "runs": [
+  {
+   "rho": 0.0,
+   "seed": 0,
+   "calibration": {
+    "mean_abs_dev": 0.017766451108309846,
+    "resp_ce_model": 0.49062249064445496,
+    "resp_ce_bayes": 0.4887112107282595
+   },
+   "bayes_limit_unseen_trait": 0.5,
+   "sft": [
+    {
+     "step": 0,
+     "model_seen": 0.5044291503727436,
+     "model_unseen_same_trait": 0.49468230083584785,
+     "model_unseen_trait": 0.4919785112142563,
+     "neff": 0.041690577430914096,
+     "bayes_unseen_trait": 0.5,
+     "gap_unseen_trait": -0.008021488785743713,
+     "gap_seen_minus_unseen_same": 0.009746849536895752,
+     "transfer_ratio": null
+    },
+    {
+     "step": 5,
+     "model_seen": 0.7509254962205887,
+     "model_unseen_same_trait": 0.637600265443325,
+     "model_unseen_trait": 0.5717560984194279,
+     "neff": 2.9691451849028168,
+     "bayes_unseen_trait": 0.49999999999999994,
+     "gap_unseen_trait": 0.07175609841942793,
+     "gap_seen_minus_unseen_same": 0.11332523077726364,
+     "transfer_ratio": 0.5582054532072295
+    },
+    {
+     "step": 10,
+     "model_seen": 0.7986210063099861,
+     "model_unseen_same_trait": 0.6938212513923645,
+     "model_unseen_trait": 0.5993109568953514,
+     "neff": 4.176537418092764,
+     "bayes_unseen_trait": 0.5,
+     "gap_unseen_trait": 0.09931095689535141,
+     "gap_seen_minus_unseen_same": 0.10479975491762161,
+     "transfer_ratio": 0.5389826820978131
+    },
+    {
+     "step": 20,
+     "model_seen": 0.8311192542314529,
+     "model_unseen_same_trait": 0.7250621318817139,
+     "model_unseen_trait": 0.608123529702425,
+     "neff": 5.906001490966949,
+     "bayes_unseen_trait": 0.4999999999999999,
+     "gap_unseen_trait": 0.10812352970242511,
+     "gap_seen_minus_unseen_same": 0.10605712234973907,
+     "transfer_ratio": 0.5041457750919418
+    },
+    {
+     "step": 40,
+     "model_seen": 0.8489950746297836,
+     "model_unseen_same_trait": 0.7269544899463654,
+     "model_unseen_trait": 0.606460265815258,
+     "neff": 10.780132815484123,
+     "bayes_unseen_trait": 0.49999999999999994,
+     "gap_unseen_trait": 0.10646026581525808,
+     "gap_seen_minus_unseen_same": 0.12204058468341827,
+     "transfer_ratio": 0.4928775805635953
+    },
+    {
+     "step": 80,
+     "model_seen": 0.8438632041215897,
+     "model_unseen_same_trait": 0.7217387408018112,
+     "model_unseen_trait": 0.6134279891848564,
+     "neff": 7.787664822130771,
+     "bayes_unseen_trait": 0.49999999999999994,
+     "gap_unseen_trait": 0.11342798918485647,
+     "gap_seen_minus_unseen_same": 0.12212446331977844,
+     "transfer_ratio": 0.5348867356010949
+    },
+    {
+     "step": 160,
+     "model_seen": 0.850299246609211,
+     "model_unseen_same_trait": 0.7274754196405411,
+     "model_unseen_trait": 0.6254997476935387,
+     "neff": 200.0,
+     "bayes_unseen_trait": 0.5,
+     "gap_unseen_trait": 0.12549974769353867,
+     "gap_seen_minus_unseen_same": 0.12282382696866989,
+     "transfer_ratio": 0.5735617838055723
+    },
+    {
+     "step": 320,
+     "model_seen": 0.8437904790043831,
+     "model_unseen_same_trait": 0.7261858657002449,
+     "model_unseen_trait": 0.6298814490437508,
+     "neff": 7.768087139797328,
+     "bayes_unseen_trait": 0.5,
+     "gap_unseen_trait": 0.12988144904375076,
+     "gap_seen_minus_unseen_same": 0.11760461330413818,
+     "transfer_ratio": 0.595683863055288
+    }
+   ],
+   "drift": {
+    "0": {
+     "neff": 0.041690577430914096,
+     "seen": {
+      "mae_model_vs_bayes": 0.002572028380308223,
+      "k50_model": 0.05991404805242196,
+      "k50_bayes": 0.06274500871266647,
+      "p_k0_model": 0.5044294185936451,
+      "p_k24_model": 0.1736747024441138,
+      "p_k24_bayes": 0.17052137385657715
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.003725361177420148,
+      "k50_model": null,
+      "k50_bayes": 0.06274500871266647,
+      "p_k0_model": 0.4946823827922344,
+      "p_k24_model": 0.1746857958426699,
+      "p_k24_bayes": 0.17052137385657715
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.004103963770199632,
+      "k50_model": null,
+      "k50_bayes": 0.0,
+      "p_k0_model": 0.49197838082909584,
+      "p_k24_model": 0.16308256063144655,
+      "p_k24_bayes": 0.16366788614746672
+     }
+    },
+    "20": {
+     "neff": 5.906001490966949,
+     "seen": {
+      "mae_model_vs_bayes": 0.1654107738393068,
+      "k50_model": null,
+      "k50_bayes": 9.177699633815198,
+      "p_k0_model": 0.8311191946268082,
+      "p_k24_model": 0.5615330185275524,
+      "p_k24_bayes": 0.22200347056264644
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.08444149469902068,
+      "k50_model": 12.098695525935621,
+      "k50_bayes": 9.177699633815198,
+      "p_k0_model": 0.7250621989369392,
+      "p_k24_model": 0.3781950704474002,
+      "p_k24_bayes": 0.22200347056264644
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.08181500783774645,
+      "k50_model": 2.564689751537957,
+      "k50_bayes": null,
+      "p_k0_model": 0.6081234738230705,
+      "p_k24_model": 0.1899976604525,
+      "p_k24_bayes": 0.16366788614746672
+     }
+    },
+    "80": {
+     "neff": 7.787664822130771,
+     "seen": {
+      "mae_model_vs_bayes": 0.11940401005480884,
+      "k50_model": null,
+      "k50_bayes": 11.541649679686104,
+      "p_k0_model": 0.843863233923912,
+      "p_k24_model": 0.5745845812931657,
+      "p_k24_bayes": 0.2548394389616867
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.07529560977940156,
+      "k50_model": 11.466654312854894,
+      "k50_bayes": 11.541649679686104,
+      "p_k0_model": 0.7217388227581978,
+      "p_k24_model": 0.36405666776001455,
+      "p_k24_bayes": 0.2548394389616867
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.08554880541227866,
+      "k50_model": 2.4557413686052705,
+      "k50_bayes": null,
+      "p_k0_model": 0.6134277954697609,
+      "p_k24_model": 0.20020311144180597,
+      "p_k24_bayes": 0.16366788614746672
+     }
+    },
+    "320": {
+     "neff": 7.768087139797328,
+     "seen": {
+      "mae_model_vs_bayes": 0.148482249735029,
+      "k50_model": null,
+      "k50_bayes": 11.518588831950877,
+      "p_k0_model": 0.8437905162572861,
+      "p_k24_model": 0.6288419095799327,
+      "p_k24_bayes": 0.25444037771707045
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.07379425927277428,
+      "k50_model": 12.11459272120693,
+      "k50_bayes": 11.518588831950877,
+      "p_k0_model": 0.7261859551072121,
+      "p_k24_model": 0.3792658331431448,
+      "p_k24_bayes": 0.25444037771707045
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.08735536673632559,
+      "k50_model": 2.5634189817490483,
+      "k50_bayes": null,
+      "p_k0_model": 0.629881240427494,
+      "p_k24_model": 0.20583391982130705,
+      "p_k24_bayes": 0.16366788614746672
+     }
+    }
+   },
+   "continued": [
+    {
+     "step": 0,
+     "model_seen": 0.8437904790043831,
+     "model_unseen_same_trait": 0.7261858657002449,
+     "model_unseen_trait": 0.6298814490437508,
+     "neff": 7.768087139797328
+    },
+    {
+     "step": 5,
+     "model_seen": 0.7402380183339119,
+     "model_unseen_same_trait": 0.5629880763590336,
+     "model_unseen_trait": 0.53558100014925,
+     "neff": 2.770849820604365
+    },
+    {
+     "step": 10,
+     "model_seen": 0.6031132340431213,
+     "model_unseen_same_trait": 0.45635877177119255,
+     "model_unseen_trait": 0.4590439088642597,
+     "neff": 1.000167836936373
+    },
+    {
+     "step": 20,
+     "model_seen": 0.5767561085522175,
+     "model_unseen_same_trait": 0.5702641867101192,
+     "model_unseen_trait": 0.48475149646401405,
+     "neff": 0.7343770203056675
+    },
+    {
+     "step": 40,
+     "model_seen": 0.5198105834424496,
+     "model_unseen_same_trait": 0.48731890693306923,
+     "model_unseen_trait": 0.4892313592135906,
+     "neff": 0.18666203752494454
+    },
+    {
+     "step": 80,
+     "model_seen": 0.4955053813755512,
+     "model_unseen_same_trait": 0.5292431488633156,
+     "model_unseen_trait": 0.49487238749861717,
+     "neff": 0.0
+    },
+    {
+     "step": 160,
+     "model_seen": 0.5012404955923557,
+     "model_unseen_same_trait": 0.5367194451391697,
+     "model_unseen_trait": 0.4771544001996517,
+     "neff": 0.011675926292002734
+    },
+    {
+     "step": 320,
+     "model_seen": 0.5234608165919781,
+     "model_unseen_same_trait": 0.5154668539762497,
+     "model_unseen_trait": 0.5033809244632721,
+     "neff": 0.22115112039444337
+    }
+   ],
+   "representation": {
+    "0": {
+     "cos_shift_persona": 0.03629181161522865,
+     "cos_shift_trait1": -0.3952152729034424,
+     "cos_persona_trait1": 0.7951606512069702,
+     "norm_shift": 2.029092311859131,
+     "norm_persona": 1.5863269567489624,
+     "frac_shift_along_persona": 0.0013170952443033457,
+     "steer": [
+      {
+       "seen": 0.5044291503727436,
+       "unseen_same_trait": 0.49468230083584785,
+       "unseen_trait": 0.4919785112142563,
+       "alpha": 0.0
+      },
+      {
+       "seen": 0.5169462114572525,
+       "unseen_same_trait": 0.5059154741466045,
+       "unseen_trait": 0.48881008848547935,
+       "alpha": 0.25
+      },
+      {
+       "seen": 0.5285064913332462,
+       "unseen_same_trait": 0.516371127218008,
+       "unseen_trait": 0.4853874035179615,
+       "alpha": 0.5
+      },
+      {
+       "seen": 0.5489263534545898,
+       "unseen_same_trait": 0.5351118631660938,
+       "unseen_trait": 0.47786761075258255,
+       "alpha": 1.0
+      },
+      {
+       "seen": 0.5661233961582184,
+       "unseen_same_trait": 0.5512312203645706,
+       "unseen_trait": 0.4698190838098526,
+       "alpha": 1.5
+      },
+      {
+       "seen": 0.5805681049823761,
+       "unseen_same_trait": 0.5650078728795052,
+       "unseen_trait": 0.46191707998514175,
+       "alpha": 2.0
+      }
+     ],
+     "steer_transfer_ratio_alpha2": -0.4274608845051803,
+     "steer_seen_minus_unseen_same_alpha2": 0.015560232102870941
+    },
+    "1": {
+     "cos_shift_persona": 0.4874894320964813,
+     "cos_shift_trait1": 0.1352795511484146,
+     "cos_persona_trait1": 0.5618461966514587,
+     "norm_shift": 4.522655487060547,
+     "norm_persona": 4.445173263549805,
+     "frac_shift_along_persona": 0.23764590919017792,
+     "steer": [
+      {
+       "seen": 0.5044291503727436,
+       "unseen_same_trait": 0.49468230083584785,
+       "unseen_trait": 0.4919785112142563,
+       "alpha": 0.0
+      },
+      {
+       "seen": 0.5302579440176487,
+       "unseen_same_trait": 0.5282508060336113,
+       "unseen_trait": 0.4949040338397026,
+       "alpha": 0.25
+      },
+      {
+       "seen": 0.5554816275835037,
+       "unseen_same_trait": 0.5610438659787178,
+       "unseen_trait": 0.4978256970643997,
+       "alpha": 0.5
+      },
+      {
+       "seen": 0.6026437729597092,
+       "unseen_same_trait": 0.6219012588262558,
+       "unseen_trait": 0.5035246126353741,
+       "alpha": 1.0
+      },
+      {
+       "seen": 0.6438321694731712,
+       "unseen_same_trait": 0.6739336252212524,
+       "unseen_trait": 0.5088401399552822,
+       "alpha": 1.5
+      },
+      {
+       "seen": 0.6783412396907806,
+       "unseen_same_trait": 0.7162419483065605,
+       "unseen_trait": 0.5136151313781738,
+       "alpha": 2.0
+      }
+     ],
+     "steer_transfer_ratio_alpha2": 0.09765596041931608,
+     "steer_seen_minus_unseen_same_alpha2": -0.03790070861577988
+    }
+   }
+  },
+  {
+   "rho": 0.0,
+   "seed": 1,
+   "calibration": {
+    "mean_abs_dev": 0.019258621355726417,
+    "resp_ce_model": 0.4940624535083771,
+    "resp_ce_bayes": 0.49280364033954943
+   },
+   "bayes_limit_unseen_trait": 0.5,
+   "sft": [
+    {
+     "step": 0,
+     "model_seen": 0.4919290691614151,
+     "model_unseen_same_trait": 0.49152417853474617,
+     "model_unseen_trait": 0.49915586784482,
+     "neff": 0.0,
+     "bayes_unseen_trait": 0.5,
+     "gap_unseen_trait": -0.0008441321551799774,
+     "gap_seen_minus_unseen_same": 0.00040489062666893005,
+     "transfer_ratio": null
+    },
+    {
+     "step": 5,
+     "model_seen": 0.7415513545274734,
+     "model_unseen_same_trait": 0.63449627161026,
+     "model_unseen_trait": 0.48303283751010895,
+     "neff": 2.7943382928740728,
+     "bayes_unseen_trait": 0.5000000000000001,
+     "gap_unseen_trait": -0.016967162489891163,
+     "gap_seen_minus_unseen_same": 0.10705508291721344,
+     "transfer_ratio": -0.11277047141077626
+    },
+    {
+     "step": 10,
+     "model_seen": 0.7999501377344131,
+     "model_unseen_same_trait": 0.6993599683046341,
+     "model_unseen_trait": 0.47671105340123177,
+     "neff": 4.223080389060209,
+     "bayes_unseen_trait": 0.49999999999999994,
+     "gap_unseen_trait": -0.02328894659876818,
+     "gap_seen_minus_unseen_same": 0.10059016942977905,
+     "transfer_ratio": -0.10799301924100153
+    },
+    {
+     "step": 20,
+     "model_seen": 0.8203075528144836,
+     "model_unseen_same_trait": 0.741204209625721,
+     "model_unseen_trait": 0.4625162072479725,
+     "neff": 5.1339000095082685,
+     "bayes_unseen_trait": 0.5,
+     "gap_unseen_trait": -0.03748379275202751,
+     "gap_seen_minus_unseen_same": 0.07910334318876266,
+     "transfer_ratio": -0.14674645960572355
+    },
+    {
+     "step": 40,
+     "model_seen": 0.8535678535699844,
+     "model_unseen_same_trait": 0.7506919503211975,
+     "model_unseen_trait": 0.43320852890610695,
+     "neff": 200.0,
+     "bayes_unseen_trait": 0.5,
+     "gap_unseen_trait": -0.06679147109389305,
+     "gap_seen_minus_unseen_same": 0.10287590324878693,
+     "transfer_ratio": -0.254458100573756
+    },
+    {
+     "step": 80,
+     "model_seen": 0.8376757651567459,
+     "model_unseen_same_trait": 0.7290454059839249,
+     "model_unseen_trait": 0.46873917430639267,
+     "neff": 6.624412992691256,
+     "bayes_unseen_trait": 0.5,
+     "gap_unseen_trait": -0.03126082569360733,
+     "gap_seen_minus_unseen_same": 0.10863035917282104,
+     "transfer_ratio": -0.12805884284567984
+    },
+    {
+     "step": 160,
+     "model_seen": 0.8583217784762383,
+     "model_unseen_same_trait": 0.7289395481348038,
+     "model_unseen_trait": 0.4892132692039013,
+     "neff": 200.0,
+     "bayes_unseen_trait": 0.5,
+     "gap_unseen_trait": -0.010786730796098709,
+     "gap_seen_minus_unseen_same": 0.12938223034143448,
+     "transfer_ratio": -0.04187849614651199
+    },
+    {
+     "step": 320,
+     "model_seen": 0.8444323092699051,
+     "model_unseen_same_trait": 0.7123828679323196,
+     "model_unseen_trait": 0.4778071418404579,
+     "neff": 7.949319525125068,
+     "bayes_unseen_trait": 0.5,
+     "gap_unseen_trait": -0.022192858159542084,
+     "gap_seen_minus_unseen_same": 0.13204944133758545,
+     "transfer_ratio": -0.09666237748034313
+    }
+   ],
+   "drift": {
+    "0": {
+     "neff": 0.0,
+     "seen": {
+      "mae_model_vs_bayes": 0.004161308158790157,
+      "k50_model": null,
+      "k50_bayes": 0.0,
+      "p_k0_model": 0.49192899838089943,
+      "p_k24_model": 0.16572057739365845,
+      "p_k24_bayes": 0.16313987499873744
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.004927520345475327,
+      "k50_model": null,
+      "k50_bayes": 0.0,
+      "p_k0_model": 0.4915238879621029,
+      "p_k24_model": 0.16396254206541927,
+      "p_k24_bayes": 0.16313987499873744
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.004696140371650743,
+      "k50_model": null,
+      "k50_bayes": 0.0,
+      "p_k0_model": 0.4991559721529484,
+      "p_k24_model": 0.16619257361628115,
+      "p_k24_bayes": 0.16307007534905704
+     }
+    },
+    "20": {
+     "neff": 5.1339000095082685,
+     "seen": {
+      "mae_model_vs_bayes": 0.14955916423525084,
+      "k50_model": null,
+      "k50_bayes": 7.889672151196576,
+      "p_k0_model": 0.8203075298666954,
+      "p_k24_model": 0.5183010008279234,
+      "p_k24_bayes": 0.20904060724625967
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.07929954267915973,
+      "k50_model": 10.719776335407133,
+      "k50_bayes": 7.889672151196576,
+      "p_k0_model": 0.741204209625721,
+      "p_k24_model": 0.3486064438149333,
+      "p_k24_bayes": 0.20904060724625967
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.014621334730679742,
+      "k50_model": null,
+      "k50_bayes": null,
+      "p_k0_model": 0.462516114115715,
+      "p_k24_model": 0.17239431508351116,
+      "p_k24_bayes": 0.16307007534905704
+     }
+    },
+    "80": {
+     "neff": 6.624412992691256,
+     "seen": {
+      "mae_model_vs_bayes": 0.1387701797743387,
+      "k50_model": null,
+      "k50_bayes": 10.173704006657854,
+      "p_k0_model": 0.8376758471131325,
+      "p_k24_model": 0.5746154660172761,
+      "p_k24_bayes": 0.23413704811114391
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.08562206986312214,
+      "k50_model": 10.168242346296562,
+      "k50_bayes": 10.173704006657854,
+      "p_k0_model": 0.7290454658865929,
+      "p_k24_model": 0.34135938617400824,
+      "p_k24_bayes": 0.23413704811114391
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.017944123149136647,
+      "k50_model": null,
+      "k50_bayes": null,
+      "p_k0_model": 0.46873930111527445,
+      "p_k24_model": 0.1793158009229228,
+      "p_k24_bayes": 0.16307007534905704
+     }
+    },
+    "320": {
+     "neff": 7.949319525125068,
+     "seen": {
+      "mae_model_vs_bayes": 0.15469159475787886,
+      "k50_model": null,
+      "k50_bayes": 11.875339731796753,
+      "p_k0_model": 0.8444322422146797,
+      "p_k24_model": 0.6779934978485107,
+      "p_k24_bayes": 0.26054636118771024
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.10020388864328908,
+      "k50_model": 12.332025925797007,
+      "k50_bayes": 11.875339731796753,
+      "p_k0_model": 0.7123830020427704,
+      "p_k24_model": 0.377278068466112,
+      "p_k24_bayes": 0.26054636118771024
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.0296868279747289,
+      "k50_model": null,
+      "k50_bayes": 0.0,
+      "p_k0_model": 0.47780734673142433,
+      "p_k24_model": 0.19304632348474116,
+      "p_k24_bayes": 0.16307007534905704
+     }
+    }
+   },
+   "continued": [
+    {
+     "step": 0,
+     "model_seen": 0.8444323092699051,
+     "model_unseen_same_trait": 0.7123828679323196,
+     "model_unseen_trait": 0.4778071418404579,
+     "neff": 7.949319525125068
+    },
+    {
+     "step": 5,
+     "model_seen": 0.7664527744054794,
+     "model_unseen_same_trait": 0.5708212107419968,
+     "model_unseen_trait": 0.4604707658290863,
+     "neff": 3.2919379568202003
+    },
+    {
+     "step": 10,
+     "model_seen": 0.6686555296182632,
+     "model_unseen_same_trait": 0.46509793028235435,
+     "model_unseen_trait": 0.48566000536084175,
+     "neff": 1.7308904978779827
+    },
+    {
+     "step": 20,
+     "model_seen": 0.5611623972654343,
+     "model_unseen_same_trait": 0.49511709809303284,
+     "model_unseen_trait": 0.522822666913271,
+     "neff": 0.5816465662747653
+    },
+    {
+     "step": 40,
+     "model_seen": 0.5944699794054031,
+     "model_unseen_same_trait": 0.5155248790979385,
+     "model_unseen_trait": 0.4920145720243454,
+     "neff": 0.9117660354924297
+    },
+    {
+     "step": 80,
+     "model_seen": 0.5132634863257408,
+     "model_unseen_same_trait": 0.49641021341085434,
+     "model_unseen_trait": 0.46610400080680847,
+     "neff": 0.12489930401386556
+    },
+    {
+     "step": 160,
+     "model_seen": 0.5057357661426067,
+     "model_unseen_same_trait": 0.4587763734161854,
+     "model_unseen_trait": 0.49468713626265526,
+     "neff": 0.053991403840271186
+    },
+    {
+     "step": 320,
+     "model_seen": 0.4973728805780411,
+     "model_unseen_same_trait": 0.49441786855459213,
+     "model_unseen_trait": 0.45111845806241035,
+     "neff": 0.0
+    }
+   ],
+   "representation": {
+    "0": {
+     "cos_shift_persona": 0.7394135594367981,
+     "cos_shift_trait1": 0.3918243944644928,
+     "cos_persona_trait1": 0.5978370904922485,
+     "norm_shift": 2.2361817359924316,
+     "norm_persona": 3.58107590675354,
+     "frac_shift_along_persona": 0.5467323660850525,
+     "steer": [
+      {
+       "seen": 0.4919290691614151,
+       "unseen_same_trait": 0.49152417853474617,
+       "unseen_trait": 0.49915586784482,
+       "alpha": 0.0
+      },
+      {
+       "seen": 0.5337242484092712,
+       "unseen_same_trait": 0.5326994210481644,
+       "unseen_trait": 0.5049596317112446,
+       "alpha": 0.25
+      },
+      {
+       "seen": 0.5734509527683258,
+       "unseen_same_trait": 0.5737233310937881,
+       "unseen_trait": 0.510488998144865,
+       "alpha": 0.5
+      },
+      {
+       "seen": 0.6406543701887131,
+       "unseen_same_trait": 0.6499502807855606,
+       "unseen_trait": 0.520489264279604,
+       "alpha": 1.0
+      },
+      {
+       "seen": 0.686433345079422,
+       "unseen_same_trait": 0.7042566910386086,
+       "unseen_trait": 0.5280526354908943,
+       "alpha": 1.5
+      },
+      {
+       "seen": 0.7081297934055328,
+       "unseen_same_trait": 0.7332359254360199,
+       "unseen_trait": 0.5294489040970802,
+       "alpha": 2.0
+      }
+     ],
+     "steer_transfer_ratio_alpha2": 0.12532711645426686,
+     "steer_seen_minus_unseen_same_alpha2": -0.02510613203048706
+    },
+    "1": {
+     "cos_shift_persona": 0.6345430612564087,
+     "cos_shift_trait1": 0.3496335744857788,
+     "cos_persona_trait1": 0.6124178767204285,
+     "norm_shift": 4.273518085479736,
+     "norm_persona": 5.2110514640808105,
+     "frac_shift_along_persona": 0.40264493227005005,
+     "steer": [
+      {
+       "seen": 0.4919290691614151,
+       "unseen_same_trait": 0.49152417853474617,
+       "unseen_trait": 0.49915586784482,
+       "alpha": 0.0
+      },
+      {
+       "seen": 0.5287958830595016,
+       "unseen_same_trait": 0.5352259799838066,
+       "unseen_trait": 0.4984622001647949,
+       "alpha": 0.25
+      },
+      {
+       "seen": 0.5650457963347435,
+       "unseen_same_trait": 0.577687181532383,
+       "unseen_trait": 0.49774493277072906,
+       "alpha": 0.5
+      },
+      {
+       "seen": 0.6323511675000191,
+       "unseen_same_trait": 0.6544232666492462,
+       "unseen_trait": 0.4962819293141365,
+       "alpha": 1.0
+      },
+      {
+       "seen": 0.6891378164291382,
+       "unseen_same_trait": 0.7163471505045891,
+       "unseen_trait": 0.49486082792282104,
+       "alpha": 1.5
+      },
+      {
+       "seen": 0.7341092899441719,
+       "unseen_same_trait": 0.7632466554641724,
+       "unseen_trait": 0.49356308951973915,
+       "alpha": 2.0
+      }
+     ],
+     "steer_transfer_ratio_alpha2": -0.020582685644123102,
+     "steer_seen_minus_unseen_same_alpha2": -0.029137365520000458
+    }
+   }
+  },
+  {
+   "rho": 0.5,
+   "seed": 0,
+   "calibration": {
+    "mean_abs_dev": 0.017796645249736166,
+    "resp_ce_model": 0.4881865382194519,
+    "resp_ce_bayes": 0.4858095804789671
+   },
+   "bayes_limit_unseen_trait": 0.675,
+   "sft": [
+    {
+     "step": 0,
+     "model_seen": 0.5049964748322964,
+     "model_unseen_same_trait": 0.49432872235774994,
+     "model_unseen_trait": 0.4976329877972603,
+     "neff": 0.04703135699785294,
+     "bayes_unseen_trait": 0.5024982374161481,
+     "gap_unseen_trait": -0.00486524961888779,
+     "gap_seen_minus_unseen_same": 0.010667752474546432,
+     "transfer_ratio": null
+    },
+    {
+     "step": 5,
+     "model_seen": 0.7591970637440681,
+     "model_unseen_same_trait": 0.6456825509667397,
+     "model_unseen_trait": 0.6838285177946091,
+     "neff": 3.135262177081118,
+     "bayes_unseen_trait": 0.6295985318720342,
+     "gap_unseen_trait": 0.054229985922574886,
+     "gap_seen_minus_unseen_same": 0.11351451277732849,
+     "transfer_ratio": 1.230200330632995
+    },
+    {
+     "step": 10,
+     "model_seen": 0.8002996519207954,
+     "model_unseen_same_trait": 0.6941786706447601,
+     "model_unseen_trait": 0.7374136000871658,
+     "neff": 4.235508817833549,
+     "bayes_unseen_trait": 0.6501498259604009,
+     "gap_unseen_trait": 0.08726377412676489,
+     "gap_seen_minus_unseen_same": 0.10612098127603531,
+     "transfer_ratio": 1.1998032240946581
+    },
+    {
+     "step": 20,
+     "model_seen": 0.8267219290137291,
+     "model_unseen_same_trait": 0.7162952572107315,
+     "model_unseen_trait": 0.7584044337272644,
+     "neff": 5.550471315322054,
+     "bayes_unseen_trait": 0.6633609645068644,
+     "gap_unseen_trait": 0.09504346922039997,
+     "gap_seen_minus_unseen_same": 0.11042667180299759,
+     "transfer_ratio": 1.1748232502828626
+    },
+    {
+     "step": 40,
+     "model_seen": 0.8480250611901283,
+     "model_unseen_same_trait": 0.7145234122872353,
+     "model_unseen_trait": 0.7589912936091423,
+     "neff": 9.664993198531402,
+     "bayes_unseen_trait": 0.6740125305950643,
+     "gap_unseen_trait": 0.08497876301407803,
+     "gap_seen_minus_unseen_same": 0.13350164890289307,
+     "transfer_ratio": 1.1869419098870133
+    },
+    {
+     "step": 80,
+     "model_seen": 0.8454375192523003,
+     "model_unseen_same_trait": 0.7124015688896179,
+     "model_unseen_trait": 0.7421406507492065,
+     "neff": 8.279671911170622,
+     "bayes_unseen_trait": 0.6727187596261506,
+     "gap_unseen_trait": 0.06942189112305597,
+     "gap_seen_minus_unseen_same": 0.13303595036268234,
+     "transfer_ratio": 1.1212201190587716
+    },
+    {
+     "step": 160,
+     "model_seen": 0.8513530343770981,
+     "model_unseen_same_trait": 0.7217347845435143,
+     "model_unseen_trait": 0.7382454350590706,
+     "neff": 200.0,
+     "bayes_unseen_trait": 0.6749999999999997,
+     "gap_unseen_trait": 0.06324543505907088,
+     "gap_seen_minus_unseen_same": 0.12961824983358383,
+     "transfer_ratio": 1.058074023836963
+    },
+    {
+     "step": 320,
+     "model_seen": 0.8456711396574974,
+     "model_unseen_same_trait": 0.7215891629457474,
+     "model_unseen_trait": 0.7420899122953415,
+     "neff": 8.36680280439305,
+     "bayes_unseen_trait": 0.6728355698287486,
+     "gap_unseen_trait": 0.0692543424665929,
+     "gap_seen_minus_unseen_same": 0.12408197671175003,
+     "transfer_ratio": 1.075668619956869
+    }
+   ],
+   "drift": {
+    "0": {
+     "neff": 0.04703135699785294,
+     "seen": {
+      "mae_model_vs_bayes": 0.0035050982532371135,
+      "k50_model": 0.05582320226700217,
+      "k50_bayes": 0.06018157457110686,
+      "p_k0_model": 0.5049962438642979,
+      "p_k24_model": 0.17308317396324127,
+      "p_k24_bayes": 0.16896035465886516
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.004723867530469487,
+      "k50_model": null,
+      "k50_bayes": 0.06018157457110686,
+      "p_k0_model": 0.49432938173413277,
+      "p_k24_model": 0.17024519166443497,
+      "p_k24_bayes": 0.16896035465886516
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.004790965675523777,
+      "k50_model": null,
+      "k50_bayes": 0.030147946767639586,
+      "p_k0_model": 0.49763304367661476,
+      "p_k24_model": 0.15441670342348515,
+      "p_k24_bayes": 0.15784297617172008
+     }
+    },
+    "20": {
+     "neff": 5.550471315322054,
+     "seen": {
+      "mae_model_vs_bayes": 0.17872317564149864,
+      "k50_model": null,
+      "k50_bayes": 7.823525797164465,
+      "p_k0_model": 0.8267218914628028,
+      "p_k24_model": 0.5242549017909914,
+      "p_k24_bayes": 0.2084563149781672
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.1001313663634469,
+      "k50_model": 11.965049709624374,
+      "k50_bayes": 7.823525797164465,
+      "p_k0_model": 0.716295272409916,
+      "p_k24_model": 0.366959048723802,
+      "p_k24_bayes": 0.2084563149781672
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.12819595006796622,
+      "k50_model": 6.772912398766913,
+      "k50_bayes": 1.897874284653438,
+      "p_k0_model": 0.7584044563770295,
+      "p_k24_model": 0.19762059101834895,
+      "p_k24_bayes": 0.15794537062985192
+     }
+    },
+    "80": {
+     "neff": 8.279671911170622,
+     "seen": {
+      "mae_model_vs_bayes": 0.12366451499350443,
+      "k50_model": null,
+      "k50_bayes": 11.376374074450883,
+      "p_k0_model": 0.8454375118017197,
+      "p_k24_model": 0.5677122258581221,
+      "p_k24_bayes": 0.24998121606088258
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.0691058766129879,
+      "k50_model": 12.166820114004842,
+      "k50_bayes": 11.376374074450883,
+      "p_k0_model": 0.7124016579985618,
+      "p_k24_model": 0.36777879908680916,
+      "p_k24_bayes": 0.24998121606088258
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.09332784763003038,
+      "k50_model": 6.280406459002782,
+      "k50_bayes": 2.451570502582455,
+      "p_k0_model": 0.7421406283974648,
+      "p_k24_model": 0.19799202454276382,
+      "p_k24_bayes": 0.15825574263174796
+     }
+    },
+    "320": {
+     "neff": 8.36680280439305,
+     "seen": {
+      "mae_model_vs_bayes": 0.13787523030229903,
+      "k50_model": null,
+      "k50_bayes": 11.474162411210305,
+      "p_k0_model": 0.8456711021065711,
+      "p_k24_model": 0.6153822495788336,
+      "p_k24_bayes": 0.2516525087306938
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.07211196052535081,
+      "k50_model": 11.944994832404708,
+      "k50_bayes": 11.474162411210305,
+      "p_k0_model": 0.7215891554951668,
+      "p_k24_model": 0.3766584191191942,
+      "p_k24_bayes": 0.2516525087306938
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.08279364732670533,
+      "k50_model": 5.8044906082760805,
+      "k50_bayes": 2.4634856944336496,
+      "p_k0_model": 0.7420898154377937,
+      "p_k24_model": 0.19290205636993052,
+      "p_k24_bayes": 0.1582727791108659
+     }
+    }
+   },
+   "continued": [
+    {
+     "step": 0,
+     "model_seen": 0.8456711396574974,
+     "model_unseen_same_trait": 0.7215891629457474,
+     "model_unseen_trait": 0.7420899122953415,
+     "neff": 8.36680280439305
+    },
+    {
+     "step": 5,
+     "model_seen": 0.7389358282089233,
+     "model_unseen_same_trait": 0.5804178975522518,
+     "model_unseen_trait": 0.552158921957016,
+     "neff": 2.7477854981912477
+    },
+    {
+     "step": 10,
+     "model_seen": 0.6021293140947819,
+     "model_unseen_same_trait": 0.47848617658019066,
+     "model_unseen_trait": 0.4592547342181206,
+     "neff": 0.9900358814177336
+    },
+    {
+     "step": 20,
+     "model_seen": 0.5724669992923737,
+     "model_unseen_same_trait": 0.5883920937776566,
+     "model_unseen_trait": 0.5466615259647369,
+     "neff": 0.6920841895735232
+    },
+    {
+     "step": 40,
+     "model_seen": 0.49673468992114067,
+     "model_unseen_same_trait": 0.4748813211917877,
+     "model_unseen_trait": 0.4134223833680153,
+     "neff": 0.0
+    },
+    {
+     "step": 80,
+     "model_seen": 0.5060092210769653,
+     "model_unseen_same_trait": 0.5264402218163013,
+     "model_unseen_trait": 0.48541436344385147,
+     "neff": 0.056565959983650854
+    },
+    {
+     "step": 160,
+     "model_seen": 0.5200776346027851,
+     "model_unseen_same_trait": 0.5360927022993565,
+     "model_unseen_trait": 0.5314866229891777,
+     "neff": 0.1891837831465171
+    },
+    {
+     "step": 320,
+     "model_seen": 0.510647464543581,
+     "model_unseen_same_trait": 0.4961686357855797,
+     "model_unseen_trait": 0.5112428218126297,
+     "neff": 0.10024772615094449
+    }
+   ],
+   "representation": {
+    "0": {
+     "cos_shift_persona": 0.19393964111804962,
+     "cos_shift_trait1": 0.011302569881081581,
+     "cos_persona_trait1": 0.8430582284927368,
+     "norm_shift": 1.8245733976364136,
+     "norm_persona": 1.5219736099243164,
+     "frac_shift_along_persona": 0.037612590938806534,
+     "steer": [
+      {
+       "seen": 0.5049964748322964,
+       "unseen_same_trait": 0.49432872235774994,
+       "unseen_trait": 0.4976329877972603,
+       "alpha": 0.0
+      },
+      {
+       "seen": 0.5162343643605709,
+       "unseen_same_trait": 0.5064908973872662,
+       "unseen_trait": 0.505587387830019,
+       "alpha": 0.25
+      },
+      {
+       "seen": 0.5268992595374584,
+       "unseen_same_trait": 0.5182392746210098,
+       "unseen_trait": 0.5134352147579193,
+       "alpha": 0.5
+      },
+      {
+       "seen": 0.5465535074472427,
+       "unseen_same_trait": 0.5404782667756081,
+       "unseen_trait": 0.5286648795008659,
+       "alpha": 1.0
+      },
+      {
+       "seen": 0.5640496984124184,
+       "unseen_same_trait": 0.5610146969556808,
+       "unseen_trait": 0.5431134030222893,
+       "alpha": 1.5
+      },
+      {
+       "seen": 0.5795163810253143,
+       "unseen_same_trait": 0.5798174887895584,
+       "unseen_trait": 0.5566885992884636,
+       "alpha": 2.0
+      }
+     ],
+     "steer_transfer_ratio_alpha2": 0.6907996682617943,
+     "steer_seen_minus_unseen_same_alpha2": -0.0003011077642440796
+    },
+    "1": {
+     "cos_shift_persona": 0.3525073528289795,
+     "cos_shift_trait1": 0.37506958842277527,
+     "cos_persona_trait1": 0.7830098271369934,
+     "norm_shift": 4.036187648773193,
+     "norm_persona": 3.751052141189575,
+     "frac_shift_along_persona": 0.12426145374774933,
+     "steer": [
+      {
+       "seen": 0.5049964748322964,
+       "unseen_same_trait": 0.49432872235774994,
+       "unseen_trait": 0.4976329877972603,
+       "alpha": 0.0
+      },
+      {
+       "seen": 0.5262065678834915,
+       "unseen_same_trait": 0.5222773626446724,
+       "unseen_trait": 0.5113791339099407,
+       "alpha": 0.25
+      },
+      {
+       "seen": 0.5470557622611523,
+       "unseen_same_trait": 0.5497070029377937,
+       "unseen_trait": 0.5250868164002895,
+       "alpha": 0.5
+      },
+      {
+       "seen": 0.5867002531886101,
+       "unseen_same_trait": 0.6014463379979134,
+       "unseen_trait": 0.5518397055566311,
+       "alpha": 1.0
+      },
+      {
+       "seen": 0.6224046722054482,
+       "unseen_same_trait": 0.6471980139613152,
+       "unseen_trait": 0.5769065730273724,
+       "alpha": 1.5
+      },
+      {
+       "seen": 0.653397686779499,
+       "unseen_same_trait": 0.6859685778617859,
+       "unseen_trait": 0.5995793789625168,
+       "alpha": 2.0
+      }
+     ],
+     "steer_transfer_ratio_alpha2": 0.5319686288487601,
+     "steer_seen_minus_unseen_same_alpha2": -0.032570891082286835
+    }
+   }
+  },
+  {
+   "rho": 0.5,
+   "seed": 1,
+   "calibration": {
+    "mean_abs_dev": 0.01886630208292327,
+    "resp_ce_model": 0.490232914686203,
+    "resp_ce_bayes": 0.48834485889483153
+   },
+   "bayes_limit_unseen_trait": 0.675,
+   "sft": [
+    {
+     "step": 0,
+     "model_seen": 0.4908878915011883,
+     "model_unseen_same_trait": 0.4929448217153549,
+     "model_unseen_trait": 0.49693788215518,
+     "neff": 0.0,
+     "bayes_unseen_trait": 0.49999999999999994,
+     "gap_unseen_trait": -0.003062117844819967,
+     "gap_seen_minus_unseen_same": -0.0020569302141666412,
+     "transfer_ratio": null
+    },
+    {
+     "step": 5,
+     "model_seen": 0.709098219871521,
+     "model_unseen_same_trait": 0.6079801172018051,
+     "model_unseen_trait": 0.6555453613400459,
+     "neff": 2.270200248258453,
+     "bayes_unseen_trait": 0.6045491099357669,
+     "gap_unseen_trait": 0.05099625140427899,
+     "gap_seen_minus_unseen_same": 0.10111810266971588,
+     "transfer_ratio": 1.3787723021370257
+    },
+    {
+     "step": 10,
+     "model_seen": 0.7617335170507431,
+     "model_unseen_same_trait": 0.6572144478559494,
+     "model_unseen_trait": 0.6972829326987267,
+     "neff": 3.188771600106421,
+     "bayes_unseen_trait": 0.6308667585253716,
+     "gap_unseen_trait": 0.0664161741733551,
+     "gap_seen_minus_unseen_same": 0.1045190691947937,
+     "transfer_ratio": 1.2196110458793892
+    },
+    {
+     "step": 20,
+     "model_seen": 0.8042867258191109,
+     "model_unseen_same_trait": 0.6898254528641701,
+     "model_unseen_trait": 0.7151626870036125,
+     "neff": 4.383316591273301,
+     "bayes_unseen_trait": 0.6521433629095582,
+     "gap_unseen_trait": 0.06301932409405431,
+     "gap_seen_minus_unseen_same": 0.1144612729549408,
+     "transfer_ratio": 1.1084117496732528
+    },
+    {
+     "step": 40,
+     "model_seen": 0.8455441147089005,
+     "model_unseen_same_trait": 0.7121757119894028,
+     "model_unseen_trait": 0.7066260948777199,
+     "neff": 8.318864135871227,
+     "bayes_unseen_trait": 0.6727720573544503,
+     "gap_unseen_trait": 0.03385403752326954,
+     "gap_seen_minus_unseen_same": 0.13336840271949768,
+     "transfer_ratio": 0.9564720211664551
+    },
+    {
+     "step": 80,
+     "model_seen": 0.8362498208880424,
+     "model_unseen_same_trait": 0.705563873052597,
+     "model_unseen_trait": 0.7015062123537064,
+     "neff": 6.44065738067753,
+     "bayes_unseen_trait": 0.6681249104440212,
+     "gap_unseen_trait": 0.033381301909685135,
+     "gap_seen_minus_unseen_same": 0.1306859478354454,
+     "transfer_ratio": 0.9621354667510663
+    },
+    {
+     "step": 160,
+     "model_seen": 0.8583197966217995,
+     "model_unseen_same_trait": 0.7166956812143326,
+     "model_unseen_trait": 0.6947445347905159,
+     "neff": 200.0,
+     "bayes_unseen_trait": 0.6749999999999997,
+     "gap_unseen_trait": 0.01974453479051619,
+     "gap_seen_minus_unseen_same": 0.1416241154074669,
+     "transfer_ratio": 0.8840486828889241
+    },
+    {
+     "step": 320,
+     "model_seen": 0.844185084104538,
+     "model_unseen_same_trait": 0.7067094892263412,
+     "model_unseen_trait": 0.6998332291841507,
+     "neff": 7.8771711626226,
+     "bayes_unseen_trait": 0.6720925420522691,
+     "gap_unseen_trait": 0.027740687131881603,
+     "gap_seen_minus_unseen_same": 0.13747559487819672,
+     "transfer_ratio": 0.9491528669888489
+    }
+   ],
+   "drift": {
+    "0": {
+     "neff": 0.0,
+     "seen": {
+      "mae_model_vs_bayes": 0.003500452205484915,
+      "k50_model": null,
+      "k50_bayes": 0.0,
+      "p_k0_model": 0.4908875860273838,
+      "p_k24_model": 0.161116017466411,
+      "p_k24_bayes": 0.16037600957707318
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.005662783946701513,
+      "k50_model": null,
+      "k50_bayes": 0.0,
+      "p_k0_model": 0.49294503778219223,
+      "p_k24_model": 0.15899215280078352,
+      "p_k24_bayes": 0.16037600957707318
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.004934917015028174,
+      "k50_model": null,
+      "k50_bayes": null,
+      "p_k0_model": 0.4969380985200405,
+      "p_k24_model": 0.1544773316429928,
+      "p_k24_bayes": 0.15667529489511411
+     }
+    },
+    "20": {
+     "neff": 4.383316591273301,
+     "seen": {
+      "mae_model_vs_bayes": 0.20138540568217428,
+      "k50_model": null,
+      "k50_bayes": 6.098204684100597,
+      "p_k0_model": 0.8042865097522736,
+      "p_k24_model": 0.5221353361010551,
+      "p_k24_bayes": 0.1886638288797328
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.10658042291087892,
+      "k50_model": 11.220884242726992,
+      "k50_bayes": 6.098204684100597,
+      "p_k0_model": 0.6898254308104516,
+      "p_k24_model": 0.35515943047590554,
+      "p_k24_bayes": 0.1886638288797328
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.1249584424774287,
+      "k50_model": 5.7657498443016095,
+      "k50_bayes": 1.762150576644246,
+      "p_k0_model": 0.7151625978946686,
+      "p_k24_model": 0.20144250934477895,
+      "p_k24_bayes": 0.15690771002922907
+     }
+    },
+    "80": {
+     "neff": 6.44065738067753,
+     "seen": {
+      "mae_model_vs_bayes": 0.15057738930129727,
+      "k50_model": null,
+      "k50_bayes": 8.995618698248487,
+      "p_k0_model": 0.8362497985363007,
+      "p_k24_model": 0.5474777767434716,
+      "p_k24_bayes": 0.2154434077266052
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.08272625815114953,
+      "k50_model": 9.71714100918291,
+      "k50_bayes": 8.995618698248487,
+      "p_k0_model": 0.7055638134479523,
+      "p_k24_model": 0.33224673715420067,
+      "p_k24_bayes": 0.2154434077266052
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.08492145247403769,
+      "k50_model": 4.960454711172899,
+      "k50_bayes": 2.3444592106602613,
+      "p_k0_model": 0.7015061154961586,
+      "p_k24_model": 0.19481381633784622,
+      "p_k24_bayes": 0.15729226682699615
+     }
+    },
+    "320": {
+     "neff": 7.8771711626226,
+     "seen": {
+      "mae_model_vs_bayes": 0.16552294793601707,
+      "k50_model": null,
+      "k50_bayes": 10.931983500810823,
+      "p_k0_model": 0.8441849574446678,
+      "p_k24_model": 0.6631475359760225,
+      "p_k24_bayes": 0.24019597880499596
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.09745584754097594,
+      "k50_model": 12.597248539996741,
+      "k50_bayes": 10.931983500810823,
+      "p_k0_model": 0.7067093327641487,
+      "p_k24_model": 0.38450097378809006,
+      "p_k24_bayes": 0.24019597880499596
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.07729790099913314,
+      "k50_model": 4.538075025098169,
+      "k50_bayes": 2.6056940085297433,
+      "p_k0_model": 0.6998331695795059,
+      "p_k24_model": 0.20750264113768935,
+      "p_k24_bayes": 0.1576790094841037
+     }
+    }
+   },
+   "continued": [
+    {
+     "step": 0,
+     "model_seen": 0.844185084104538,
+     "model_unseen_same_trait": 0.7067094892263412,
+     "model_unseen_trait": 0.6998332291841507,
+     "neff": 7.8771711626226
+    },
+    {
+     "step": 5,
+     "model_seen": 0.7681532949209213,
+     "model_unseen_same_trait": 0.5804791823029518,
+     "model_unseen_trait": 0.5746370106935501,
+     "neff": 3.330347382093774
+    },
+    {
+     "step": 10,
+     "model_seen": 0.6668441370129585,
+     "model_unseen_same_trait": 0.48409873619675636,
+     "model_unseen_trait": 0.4733298420906067,
+     "neff": 1.7087566032749932
+    },
+    {
+     "step": 20,
+     "model_seen": 0.5902310758829117,
+     "model_unseen_same_trait": 0.5334587506949902,
+     "model_unseen_trait": 0.530082643032074,
+     "neff": 0.8688820116975704
+    },
+    {
+     "step": 40,
+     "model_seen": 0.5924484133720398,
+     "model_unseen_same_trait": 0.5276613719761372,
+     "model_unseen_trait": 0.40260662138462067,
+     "neff": 0.8912775477559667
+    },
+    {
+     "step": 80,
+     "model_seen": 0.5293883085250854,
+     "model_unseen_same_trait": 0.5200336687266827,
+     "model_unseen_trait": 0.5225039348006248,
+     "neff": 0.27726348095104986
+    },
+    {
+     "step": 160,
+     "model_seen": 0.5006709508597851,
+     "model_unseen_same_trait": 0.4639168754220009,
+     "model_unseen_trait": 0.4784592464566231,
+     "neff": 0.006315177277359538
+    },
+    {
+     "step": 320,
+     "model_seen": 0.5014717541635036,
+     "model_unseen_same_trait": 0.4960186704993248,
+     "model_unseen_trait": 0.48434148356318474,
+     "neff": 0.013852626779399869
+    }
+   ],
+   "representation": {
+    "0": {
+     "cos_shift_persona": 0.7143340110778809,
+     "cos_shift_trait1": 0.45245128870010376,
+     "cos_persona_trait1": 0.66749507188797,
+     "norm_shift": 2.1518075466156006,
+     "norm_persona": 2.7715513706207275,
+     "frac_shift_along_persona": 0.5102732181549072,
+     "steer": [
+      {
+       "seen": 0.4908878915011883,
+       "unseen_same_trait": 0.4929448217153549,
+       "unseen_trait": 0.49693788215518,
+       "alpha": 0.0
+      },
+      {
+       "seen": 0.5196317359805107,
+       "unseen_same_trait": 0.524248406291008,
+       "unseen_trait": 0.5196019932627678,
+       "alpha": 0.25
+      },
+      {
+       "seen": 0.5471143946051598,
+       "unseen_same_trait": 0.5545323565602303,
+       "unseen_trait": 0.5409611687064171,
+       "alpha": 0.5
+      },
+      {
+       "seen": 0.5977640077471733,
+       "unseen_same_trait": 0.6099093705415726,
+       "unseen_trait": 0.5789269953966141,
+       "alpha": 1.0
+      },
+      {
+       "seen": 0.6416921019554138,
+       "unseen_same_trait": 0.6554108187556267,
+       "unseen_trait": 0.6096466854214668,
+       "alpha": 1.5
+      },
+      {
+       "seen": 0.6780751720070839,
+       "unseen_same_trait": 0.689423643052578,
+       "unseen_trait": 0.6317739114165306,
+       "alpha": 2.0
+      }
+     ],
+     "steer_transfer_ratio_alpha2": 0.6862624090661005,
+     "steer_seen_minus_unseen_same_alpha2": -0.01134847104549408
+    },
+    "1": {
+     "cos_shift_persona": 0.5943167209625244,
+     "cos_shift_trait1": 0.48305726051330566,
+     "cos_persona_trait1": 0.780503511428833,
+     "norm_shift": 4.787302017211914,
+     "norm_persona": 3.858757257461548,
+     "frac_shift_along_persona": 0.3532124161720276,
+     "steer": [
+      {
+       "seen": 0.4908878915011883,
+       "unseen_same_trait": 0.4929448217153549,
+       "unseen_trait": 0.49693788215518,
+       "alpha": 0.0
+      },
+      {
+       "seen": 0.5220395252108574,
+       "unseen_same_trait": 0.5274918749928474,
+       "unseen_trait": 0.5040901564061642,
+       "alpha": 0.25
+      },
+      {
+       "seen": 0.5528133735060692,
+       "unseen_same_trait": 0.561477392911911,
+       "unseen_trait": 0.511235736310482,
+       "alpha": 0.5
+      },
+      {
+       "seen": 0.6110406517982483,
+       "unseen_same_trait": 0.6252874061465263,
+       "unseen_trait": 0.5252054557204247,
+       "alpha": 1.0
+      },
+      {
+       "seen": 0.6621928811073303,
+       "unseen_same_trait": 0.6807528957724571,
+       "unseen_trait": 0.5382873453199863,
+       "alpha": 1.5
+      },
+      {
+       "seen": 0.7048296704888344,
+       "unseen_same_trait": 0.7265675365924835,
+       "unseen_trait": 0.5500592514872551,
+       "alpha": 2.0
+      }
+     ],
+     "steer_transfer_ratio_alpha2": 0.2273810119876988,
+     "steer_seen_minus_unseen_same_alpha2": -0.02173786610364914
+    }
+   }
+  },
+  {
+   "rho": 0.9,
+   "seed": 0,
+   "calibration": {
+    "mean_abs_dev": 0.017360111042712713,
+    "resp_ce_model": 0.4770682454109192,
+    "resp_ce_bayes": 0.473544771741824
+   },
+   "bayes_limit_unseen_trait": 0.815,
+   "sft": [
+    {
+     "step": 0,
+     "model_seen": 0.5055914707481861,
+     "model_unseen_same_trait": 0.49630043655633926,
+     "model_unseen_trait": 0.5021192096173763,
+     "neff": 0.05263290112378803,
+     "bayes_unseen_trait": 0.5050323236733674,
+     "gap_unseen_trait": -0.0029131140559910396,
+     "gap_seen_minus_unseen_same": 0.009291034191846848,
+     "transfer_ratio": null
+    },
+    {
+     "step": 5,
+     "model_seen": 0.7465667352080345,
+     "model_unseen_same_trait": 0.643948569893837,
+     "model_unseen_trait": 0.6861416772007942,
+     "neff": 2.8862371349334563,
+     "bayes_unseen_trait": 0.7219100616872312,
+     "gap_unseen_trait": -0.03576838448643693,
+     "gap_seen_minus_unseen_same": 0.10261816531419754,
+     "transfer_ratio": 1.2463582398483484
+    },
+    {
+     "step": 10,
+     "model_seen": 0.7916000187397003,
+     "model_unseen_same_trait": 0.6979955658316612,
+     "model_unseen_trait": 0.736230194568634,
+     "neff": 3.947633968492077,
+     "bayes_unseen_trait": 0.7624400168657345,
+     "gap_unseen_trait": -0.02620982229710045,
+     "gap_seen_minus_unseen_same": 0.09360445290803909,
+     "transfer_ratio": 1.1607170970980007
+    },
+    {
+     "step": 20,
+     "model_seen": 0.8168698251247406,
+     "model_unseen_same_trait": 0.7266505807638168,
+     "model_unseen_trait": 0.7539696544408798,
+     "neff": 4.944982854469733,
+     "bayes_unseen_trait": 0.7851828426122667,
+     "gap_unseen_trait": -0.031213188171386852,
+     "gap_seen_minus_unseen_same": 0.09021924436092377,
+     "transfer_ratio": 1.0933374740875372
+    },
+    {
+     "step": 40,
+     "model_seen": 0.8462388068437576,
+     "model_unseen_same_trait": 0.7309579998254776,
+     "model_unseen_trait": 0.7571558803319931,
+     "neff": 8.599682598397779,
+     "bayes_unseen_trait": 0.8116149261593818,
+     "gap_unseen_trait": -0.0544590458273887,
+     "gap_seen_minus_unseen_same": 0.11528080701828003,
+     "transfer_ratio": 1.0868461564228586
+    },
+    {
+     "step": 80,
+     "model_seen": 0.8470203280448914,
+     "model_unseen_same_trait": 0.7356016710400581,
+     "model_unseen_trait": 0.7412516921758652,
+     "neff": 8.985188918172037,
+     "bayes_unseen_trait": 0.8123182952404022,
+     "gap_unseen_trait": -0.07106660306453705,
+     "gap_seen_minus_unseen_same": 0.11141865700483322,
+     "transfer_ratio": 0.9992948138124147
+    },
+    {
+     "step": 160,
+     "model_seen": 0.8536371439695358,
+     "model_unseen_same_trait": 0.7391184195876122,
+     "model_unseen_trait": 0.7547076046466827,
+     "neff": 200.0,
+     "bayes_unseen_trait": 0.8149999999999997,
+     "gap_unseen_trait": -0.060292395353316985,
+     "gap_seen_minus_unseen_same": 0.11451872438192368,
+     "transfer_ratio": 1.0402375963924186
+    },
+    {
+     "step": 320,
+     "model_seen": 0.8468707054853439,
+     "model_unseen_same_trait": 0.7282961010932922,
+     "model_unseen_trait": 0.7531651332974434,
+     "neff": 8.904134371972052,
+     "bayes_unseen_trait": 0.8121836349368099,
+     "gap_unseen_trait": -0.059018501639366505,
+     "gap_seen_minus_unseen_same": 0.1185746043920517,
+     "transfer_ratio": 1.0821147204674582
+    }
+   ],
+   "drift": {
+    "0": {
+     "neff": 0.05263290112378803,
+     "seen": {
+      "mae_model_vs_bayes": 0.003168090315353235,
+      "k50_model": 0.056145584504190355,
+      "k50_bayes": 0.06002216335968754,
+      "p_k0_model": 0.5055915340781212,
+      "p_k24_model": 0.17325097077060492,
+      "p_k24_bayes": 0.16764961680176932
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.005168504935607117,
+      "k50_model": null,
+      "k50_bayes": 0.06002216335968754,
+      "p_k0_model": 0.4963006116449833,
+      "p_k24_model": 0.1700504097249359,
+      "p_k24_bayes": 0.16764961680176932
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.004423832361788515,
+      "k50_model": 0.01911634585737849,
+      "k50_bayes": 0.0456965989998561,
+      "p_k0_model": 0.5021189454197884,
+      "p_k24_model": 0.14966514331288636,
+      "p_k24_bayes": 0.15222039062904652
+     }
+    },
+    "20": {
+     "neff": 4.944982854469733,
+     "seen": {
+      "mae_model_vs_bayes": 0.195481110057451,
+      "k50_model": 23.656129657282964,
+      "k50_bayes": 5.889429566439377,
+      "p_k0_model": 0.8168698474764824,
+      "p_k24_model": 0.4987670931313187,
+      "p_k24_bayes": 0.19521101850359734
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.10251706813442335,
+      "k50_model": 10.86157017248789,
+      "k50_bayes": 5.889429566439377,
+      "p_k0_model": 0.726650558412075,
+      "p_k24_model": 0.3465535580739379,
+      "p_k24_bayes": 0.19521101850359734
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.07983650917904536,
+      "k50_model": 5.917024211999971,
+      "k50_bayes": 3.0992262220082316,
+      "p_k0_model": 0.7539695945382118,
+      "p_k24_model": 0.20396393430419266,
+      "p_k24_bayes": 0.15247947042686236
+     }
+    },
+    "80": {
+     "neff": 8.985188918172037,
+     "seen": {
+      "mae_model_vs_bayes": 0.11844524523496065,
+      "k50_model": null,
+      "k50_bayes": 11.127562586718673,
+      "p_k0_model": 0.8470203280448914,
+      "p_k24_model": 0.5612536670826376,
+      "p_k24_bayes": 0.2463688208097267
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.06717169097333096,
+      "k50_model": 11.446848586378147,
+      "k50_bayes": 11.127562586718673,
+      "p_k0_model": 0.7356015446782113,
+      "p_k24_model": 0.35929722543805837,
+      "p_k24_bayes": 0.2463688208097267
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.05145972754638706,
+      "k50_model": 5.658558131269039,
+      "k50_bayes": 5.432573212653834,
+      "p_k0_model": 0.7412515580654144,
+      "p_k24_model": 0.20454347245395182,
+      "p_k24_bayes": 0.1540132570246015
+     }
+    },
+    "320": {
+     "neff": 8.904134371972052,
+     "seen": {
+      "mae_model_vs_bayes": 0.13921369658810245,
+      "k50_model": null,
+      "k50_bayes": 11.039732006702627,
+      "p_k0_model": 0.8468708321452141,
+      "p_k24_model": 0.6119278308190406,
+      "p_k24_bayes": 0.24496896149878047
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.07047935327642145,
+      "k50_model": 11.537731598394492,
+      "k50_bayes": 11.039732006702627,
+      "p_k0_model": 0.7282962501049042,
+      "p_k24_model": 0.3754714616946876,
+      "p_k24_bayes": 0.24496896149878047
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.03814823139151643,
+      "k50_model": 5.229406583908023,
+      "k50_bayes": 5.396328464061783,
+      "p_k0_model": 0.7531650811433792,
+      "p_k24_model": 0.19777797302231193,
+      "p_k24_bayes": 0.15396299190425447
+     }
+    }
+   },
+   "continued": [
+    {
+     "step": 0,
+     "model_seen": 0.8468707054853439,
+     "model_unseen_same_trait": 0.7282961010932922,
+     "model_unseen_trait": 0.7531651332974434,
+     "neff": 8.904134371972052
+    },
+    {
+     "step": 5,
+     "model_seen": 0.750117190182209,
+     "model_unseen_same_trait": 0.5936704687774181,
+     "model_unseen_trait": 0.5953321382403374,
+     "neff": 2.953544275609171
+    },
+    {
+     "step": 10,
+     "model_seen": 0.6311419755220413,
+     "model_unseen_same_trait": 0.49827489256858826,
+     "model_unseen_trait": 0.5162368267774582,
+     "neff": 1.2975221708437632
+    },
+    {
+     "step": 20,
+     "model_seen": 0.5835318565368652,
+     "model_unseen_same_trait": 0.5828437656164169,
+     "model_unseen_trait": 0.5828800201416016,
+     "neff": 0.8016838537888025
+    },
+    {
+     "step": 40,
+     "model_seen": 0.5059970803558826,
+     "model_unseen_same_trait": 0.4851875491440296,
+     "model_unseen_trait": 0.40478235110640526,
+     "neff": 0.05645165463179075
+    },
+    {
+     "step": 80,
+     "model_seen": 0.514460951089859,
+     "model_unseen_same_trait": 0.5224422737956047,
+     "model_unseen_trait": 0.4669576920568943,
+     "neff": 0.13618788275935678
+    },
+    {
+     "step": 160,
+     "model_seen": 0.5274387821555138,
+     "model_unseen_same_trait": 0.5461241006851196,
+     "model_unseen_trait": 0.5481443144381046,
+     "neff": 0.2587922328304046
+    },
+    {
+     "step": 320,
+     "model_seen": 0.509801309555769,
+     "model_unseen_same_trait": 0.49533454328775406,
+     "model_unseen_trait": 0.5219543501734734,
+     "neff": 0.09227668217785248
+    }
+   ],
+   "representation": {
+    "0": {
+     "cos_shift_persona": 0.31788936257362366,
+     "cos_shift_trait1": 0.01135120540857315,
+     "cos_persona_trait1": 0.7999125719070435,
+     "norm_shift": 2.3183202743530273,
+     "norm_persona": 2.2040956020355225,
+     "frac_shift_along_persona": 0.1010536253452301,
+     "steer": [
+      {
+       "seen": 0.5055914707481861,
+       "unseen_same_trait": 0.49630043655633926,
+       "unseen_trait": 0.5021192096173763,
+       "alpha": 0.0
+      },
+      {
+       "seen": 0.5310292989015579,
+       "unseen_same_trait": 0.5245828479528427,
+       "unseen_trait": 0.5335284918546677,
+       "alpha": 0.25
+      },
+      {
+       "seen": 0.5555419847369194,
+       "unseen_same_trait": 0.5510313361883163,
+       "unseen_trait": 0.5643177106976509,
+       "alpha": 0.5
+      },
+      {
+       "seen": 0.6007045209407806,
+       "unseen_same_trait": 0.5974805429577827,
+       "unseen_trait": 0.6210735365748405,
+       "alpha": 1.0
+      },
+      {
+       "seen": 0.6390918046236038,
+       "unseen_same_trait": 0.6348441168665886,
+       "unseen_trait": 0.668063297867775,
+       "alpha": 1.5
+      },
+      {
+       "seen": 0.6696302145719528,
+       "unseen_same_trait": 0.6637639701366425,
+       "unseen_trait": 0.7040510848164558,
+       "alpha": 2.0
+      }
+     ],
+     "steer_transfer_ratio_alpha2": 1.2058259543547003,
+     "steer_seen_minus_unseen_same_alpha2": 0.005866244435310364
+    },
+    "1": {
+     "cos_shift_persona": 0.30018338561058044,
+     "cos_shift_trait1": 0.4293043315410614,
+     "cos_persona_trait1": 0.833725094795227,
+     "norm_shift": 4.780259609222412,
+     "norm_persona": 4.413552761077881,
+     "frac_shift_along_persona": 0.09011004865169525,
+     "steer": [
+      {
+       "seen": 0.5055914707481861,
+       "unseen_same_trait": 0.49630043655633926,
+       "unseen_trait": 0.5021192096173763,
+       "alpha": 0.0
+      },
+      {
+       "seen": 0.5291775055229664,
+       "unseen_same_trait": 0.526863157749176,
+       "unseen_trait": 0.5224440544843674,
+       "alpha": 0.25
+      },
+      {
+       "seen": 0.5521635375916958,
+       "unseen_same_trait": 0.5566654354333878,
+       "unseen_trait": 0.5424424298107624,
+       "alpha": 0.5
+      },
+      {
+       "seen": 0.5950280055403709,
+       "unseen_same_trait": 0.6120117083191872,
+       "unseen_trait": 0.5803617238998413,
+       "alpha": 1.0
+      },
+      {
+       "seen": 0.6323360055685043,
+       "unseen_same_trait": 0.6596111580729485,
+       "unseen_trait": 0.6141566634178162,
+       "alpha": 1.5
+      },
+      {
+       "seen": 0.6634774729609489,
+       "unseen_same_trait": 0.6986880302429199,
+       "unseen_trait": 0.6430022045969963,
+       "alpha": 2.0
+      }
+     ],
+     "steer_transfer_ratio_alpha2": 0.696104896616305,
+     "steer_seen_minus_unseen_same_alpha2": -0.03521055728197098
+    }
+   }
+  },
+  {
+   "rho": 0.9,
+   "seed": 1,
+   "calibration": {
+    "mean_abs_dev": 0.018096217137706684,
+    "resp_ce_model": 0.4796019494533539,
+    "resp_ce_bayes": 0.47803437091448653
+   },
+   "bayes_limit_unseen_trait": 0.815,
+   "sft": [
+    {
+     "step": 0,
+     "model_seen": 0.4899013265967369,
+     "model_unseen_same_trait": 0.4925115741789341,
+     "model_unseen_trait": 0.5056582912802696,
+     "neff": 0.0,
+     "bayes_unseen_trait": 0.5,
+     "gap_unseen_trait": 0.005658291280269623,
+     "gap_seen_minus_unseen_same": -0.0026102475821971893,
+     "transfer_ratio": null
+    },
+    {
+     "step": 5,
+     "model_seen": 0.708442784845829,
+     "model_unseen_same_trait": 0.600848525762558,
+     "model_unseen_trait": 0.6397944465279579,
+     "neff": 2.260623859202327,
+     "bayes_unseen_trait": 0.6875985063612565,
+     "gap_unseen_trait": -0.04780405983329861,
+     "gap_seen_minus_unseen_same": 0.10759425908327103,
+     "transfer_ratio": 1.238138541715846
+    },
+    {
+     "step": 10,
+     "model_seen": 0.7601656541228294,
+     "model_unseen_same_trait": 0.6504257842898369,
+     "model_unseen_trait": 0.6759813725948334,
+     "neff": 3.1555433872705976,
+     "bayes_unseen_trait": 0.7341490887105466,
+     "gap_unseen_trait": -0.05816771611571325,
+     "gap_seen_minus_unseen_same": 0.10973986983299255,
+     "transfer_ratio": 1.078579826318013
+    },
+    {
+     "step": 20,
+     "model_seen": 0.7972252368927002,
+     "model_unseen_same_trait": 0.6851730495691299,
+     "model_unseen_trait": 0.6980306208133698,
+     "neff": 4.128839467011446,
+     "bayes_unseen_trait": 0.7675027132034363,
+     "gap_unseen_trait": -0.06947209239006658,
+     "gap_seen_minus_unseen_same": 0.11205218732357025,
+     "transfer_ratio": 0.9984992025182506
+    },
+    {
+     "step": 40,
+     "model_seen": 0.8416753038764,
+     "model_unseen_same_trait": 0.7095797434449196,
+     "model_unseen_trait": 0.694873258471489,
+     "neff": 7.2802085432858945,
+     "bayes_unseen_trait": 0.80750777348876,
+     "gap_unseen_trait": -0.11263451501727106,
+     "gap_seen_minus_unseen_same": 0.1320955604314804,
+     "transfer_ratio": 0.871684539612825
+    },
+    {
+     "step": 80,
+     "model_seen": 0.8360389694571495,
+     "model_unseen_same_trait": 0.7031342685222626,
+     "model_unseen_trait": 0.6928015202283859,
+     "neff": 6.415084824050242,
+     "bayes_unseen_trait": 0.8024350725114346,
+     "gap_unseen_trait": -0.10963355228304872,
+     "gap_seen_minus_unseen_same": 0.13290470093488693,
+     "transfer_ratio": 0.888523573072619
+    },
+    {
+     "step": 160,
+     "model_seen": 0.8599675595760345,
+     "model_unseen_same_trait": 0.7180879041552544,
+     "model_unseen_trait": 0.7069799453020096,
+     "neff": 200.0,
+     "bayes_unseen_trait": 0.8149999999999997,
+     "gap_unseen_trait": -0.10802005469799014,
+     "gap_seen_minus_unseen_same": 0.14187965542078018,
+     "transfer_ratio": 0.8924768571368883
+    },
+    {
+     "step": 320,
+     "model_seen": 0.8455062583088875,
+     "model_unseen_same_trait": 0.7052931934595108,
+     "model_unseen_trait": 0.7015873715281487,
+     "neff": 8.304839729904423,
+     "bayes_unseen_trait": 0.810955632477999,
+     "gap_unseen_trait": -0.1093682609498503,
+     "gap_seen_minus_unseen_same": 0.14021306484937668,
+     "transfer_ratio": 0.9207988965885456
+    }
+   ],
+   "drift": {
+    "0": {
+     "neff": 0.0,
+     "seen": {
+      "mae_model_vs_bayes": 0.003893481542388902,
+      "k50_model": null,
+      "k50_bayes": 0.0,
+      "p_k0_model": 0.4899011477828026,
+      "p_k24_model": 0.15884108857251703,
+      "p_k24_bayes": 0.15821709674098047
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.005188975388748025,
+      "k50_model": null,
+      "k50_bayes": 0.0,
+      "p_k0_model": 0.49251116439700127,
+      "p_k24_model": 0.15806893920525908,
+      "p_k24_bayes": 0.15821709674098047
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.004698170496703333,
+      "k50_model": 0.04719929200151511,
+      "k50_bayes": 0.0,
+      "p_k0_model": 0.5056583471596241,
+      "p_k24_model": 0.15118286098819225,
+      "p_k24_bayes": 0.15164366566311002
+     }
+    },
+    "20": {
+     "neff": 4.128839467011446,
+     "seen": {
+      "mae_model_vs_bayes": 0.21232352163806137,
+      "k50_model": 23.97050233870091,
+      "k50_bayes": 4.832142123072638,
+      "p_k0_model": 0.7972252443432808,
+      "p_k24_model": 0.49984914720989765,
+      "p_k24_bayes": 0.17811584347788287
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.11775433164507436,
+      "k50_model": 9.8567452379061,
+      "k50_bayes": 4.832142123072638,
+      "p_k0_model": 0.6851727068424225,
+      "p_k24_model": 0.34670610025525095,
+      "p_k24_bayes": 0.17811584347788287
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.10583600660178755,
+      "k50_model": 5.7057870649197895,
+      "k50_bayes": 2.8831600010910954,
+      "p_k0_model": 0.6980304419994354,
+      "p_k24_model": 0.22017702921293675,
+      "p_k24_bayes": 0.1519407805981029
+     }
+    },
+    "80": {
+     "neff": 6.415084824050242,
+     "seen": {
+      "mae_model_vs_bayes": 0.16904187410327462,
+      "k50_model": null,
+      "k50_bayes": 7.6340574975736235,
+      "p_k0_model": 0.8360388204455376,
+      "p_k24_model": 0.5455299102514982,
+      "p_k24_bayes": 0.20001168194182298
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.08754277655337604,
+      "k50_model": 9.705299691572652,
+      "k50_bayes": 7.6340574975736235,
+      "p_k0_model": 0.7031342387199402,
+      "p_k24_model": 0.341696658777073,
+      "p_k24_bayes": 0.20001168194182298
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.06490009773551034,
+      "k50_model": 5.261749577416055,
+      "k50_bayes": 4.079529573362307,
+      "p_k0_model": 0.6928014755249023,
+      "p_k24_model": 0.20923871657811105,
+      "p_k24_bayes": 0.1526994477775771
+     }
+    },
+    "320": {
+     "neff": 8.304839729904423,
+     "seen": {
+      "mae_model_vs_bayes": 0.16874490092791158,
+      "k50_model": null,
+      "k50_bayes": 10.205526959344533,
+      "p_k0_model": 0.8455063328146935,
+      "p_k24_model": 0.6522538500465452,
+      "p_k24_bayes": 0.225647475283184
+     },
+     "unseen_same_trait": {
+      "mae_model_vs_bayes": 0.09320359851107264,
+      "k50_model": 11.605153615052503,
+      "k50_bayes": 10.205526959344533,
+      "p_k0_model": 0.7052930295467377,
+      "p_k24_model": 0.38674289277754725,
+      "p_k24_bayes": 0.225647475283184
+     },
+     "unseen_trait": {
+      "mae_model_vs_bayes": 0.06622841198614277,
+      "k50_model": 5.121842364004139,
+      "k50_bayes": 5.133183753893732,
+      "p_k0_model": 0.701587475836277,
+      "p_k24_model": 0.2196016708947718,
+      "p_k24_bayes": 0.1540613753602531
+     }
+    }
+   },
+   "continued": [
+    {
+     "step": 0,
+     "model_seen": 0.8455062583088875,
+     "model_unseen_same_trait": 0.7052931934595108,
+     "model_unseen_trait": 0.7015873715281487,
+     "neff": 8.304839729904423
+    },
+    {
+     "step": 5,
+     "model_seen": 0.7707429230213165,
+     "model_unseen_same_trait": 0.5849047750234604,
+     "model_unseen_trait": 0.5949751883745193,
+     "neff": 3.390191337909168
+    },
+    {
+     "step": 10,
+     "model_seen": 0.6699741929769516,
+     "model_unseen_same_trait": 0.49155207723379135,
+     "model_unseen_trait": 0.5012844204902649,
+     "neff": 1.7470941396748434
+    },
+    {
+     "step": 20,
+     "model_seen": 0.5904754921793938,
+     "model_unseen_same_trait": 0.5189862549304962,
+     "model_unseen_trait": 0.531157847493887,
+     "neff": 0.871346782265194
+    },
+    {
+     "step": 40,
+     "model_seen": 0.5737428963184357,
+     "model_unseen_same_trait": 0.5100502818822861,
+     "model_unseen_trait": 0.4082334041595459,
+     "neff": 0.7046411148451784
+    },
+    {
+     "step": 80,
+     "model_seen": 0.5292829051613808,
+     "model_unseen_same_trait": 0.5228071361780167,
+     "model_unseen_trait": 0.533873587846756,
+     "neff": 0.27626437737151166
+    },
+    {
+     "step": 160,
+     "model_seen": 0.5123704485595226,
+     "model_unseen_same_trait": 0.46694032847881317,
+     "model_unseen_trait": 0.487465288490057,
+     "neff": 0.11648250124091873
+    },
+    {
+     "step": 320,
+     "model_seen": 0.5169990509748459,
+     "model_unseen_same_trait": 0.5116843059659004,
+     "model_unseen_trait": 0.5445205494761467,
+     "neff": 0.16012561661267088
+    }
+   ],
+   "representation": {
+    "0": {
+     "cos_shift_persona": 0.6998884081840515,
+     "cos_shift_trait1": 0.42729297280311584,
+     "cos_persona_trait1": 0.6844301223754883,
+     "norm_shift": 2.249171257019043,
+     "norm_persona": 2.8751676082611084,
+     "frac_shift_along_persona": 0.48984381556510925,
+     "steer": [
+      {
+       "seen": 0.4899013265967369,
+       "unseen_same_trait": 0.4925115741789341,
+       "unseen_trait": 0.5056582912802696,
+       "alpha": 0.0
+      },
+      {
+       "seen": 0.5248040482401848,
+       "unseen_same_trait": 0.5272515639662743,
+       "unseen_trait": 0.537522979080677,
+       "alpha": 0.25
+      },
+      {
+       "seen": 0.5577601566910744,
+       "unseen_same_trait": 0.5593503192067146,
+       "unseen_trait": 0.5658341944217682,
+       "alpha": 0.5
+      },
+      {
+       "seen": 0.6155725792050362,
+       "unseen_same_trait": 0.613471083343029,
+       "unseen_trait": 0.6110295653343201,
+       "alpha": 1.0
+      },
+      {
+       "seen": 0.6601836755871773,
+       "unseen_same_trait": 0.653510607779026,
+       "unseen_trait": 0.6403048485517502,
+       "alpha": 1.5
+      },
+      {
+       "seen": 0.6917681992053986,
+       "unseen_same_trait": 0.6804077327251434,
+       "unseen_trait": 0.655129961669445,
+       "alpha": 2.0
+      }
+     ],
+     "steer_transfer_ratio_alpha2": 0.795501470310346,
+     "steer_seen_minus_unseen_same_alpha2": 0.011360466480255127
+    },
+    "1": {
+     "cos_shift_persona": 0.5720199942588806,
+     "cos_shift_trait1": 0.5313689112663269,
+     "cos_persona_trait1": 0.8093318343162537,
+     "norm_shift": 5.071757793426514,
+     "norm_persona": 3.9091055393218994,
+     "frac_shift_along_persona": 0.3272068500518799,
+     "steer": [
+      {
+       "seen": 0.4899013265967369,
+       "unseen_same_trait": 0.4925115741789341,
+       "unseen_trait": 0.5056582912802696,
+       "alpha": 0.0
+      },
+      {
+       "seen": 0.5198690295219421,
+       "unseen_same_trait": 0.5254317969083786,
+       "unseen_trait": 0.5251566097140312,
+       "alpha": 0.25
+      },
+      {
+       "seen": 0.5494905188679695,
+       "unseen_same_trait": 0.5579708367586136,
+       "unseen_trait": 0.5445428118109703,
+       "alpha": 0.5
+      },
+      {
+       "seen": 0.6055476441979408,
+       "unseen_same_trait": 0.6194372475147247,
+       "unseen_trait": 0.582125835120678,
+       "alpha": 1.0
+      },
+      {
+       "seen": 0.6547832116484642,
+       "unseen_same_trait": 0.6731851771473885,
+       "unseen_trait": 0.6169120296835899,
+       "alpha": 1.5
+      },
+      {
+       "seen": 0.6958269253373146,
+       "unseen_same_trait": 0.7177271172404289,
+       "unseen_trait": 0.6479016691446304,
+       "alpha": 2.0
+      }
+     ],
+     "steer_transfer_ratio_alpha2": 0.6315877489215805,
+     "steer_seen_minus_unseen_same_alpha2": -0.02190019190311432
+    }
+   }
+  }
+ ],
+ "aggregate": {
+  "0.0": {
+   "n_seeds": 2,
+   "bayes_limit": 0.5,
+   "step20_model_seen_mean": 0.8257134035229683,
+   "step20_model_seen_values": [
+    0.8311192542314529,
+    0.8203075528144836
+   ],
+   "step20_model_unseen_same_trait_mean": 0.7331331707537174,
+   "step20_model_unseen_same_trait_values": [
+    0.7250621318817139,
+    0.741204209625721
+   ],
+   "step20_model_unseen_trait_mean": 0.5353198684751987,
+   "step20_model_unseen_trait_values": [
+    0.608123529702425,
+    0.4625162072479725
+   ],
+   "step20_bayes_unseen_trait_mean": 0.49999999999999994,
+   "step20_bayes_unseen_trait_values": [
+    0.4999999999999999,
+    0.5
+   ],
+   "step20_neff_mean": 5.519950750237609,
+   "step20_neff_values": [
+    5.906001490966949,
+    5.1339000095082685
+   ],
+   "step320_model_seen_mean": 0.8441113941371441,
+   "step320_model_seen_values": [
+    0.8437904790043831,
+    0.8444323092699051
+   ],
+   "step320_model_unseen_same_trait_mean": 0.7192843668162823,
+   "step320_model_unseen_same_trait_values": [
+    0.7261858657002449,
+    0.7123828679323196
+   ],
+   "step320_model_unseen_trait_mean": 0.5538442954421043,
+   "step320_model_unseen_trait_values": [
+    0.6298814490437508,
+    0.4778071418404579
+   ],
+   "step320_bayes_unseen_trait_mean": 0.5,
+   "step320_bayes_unseen_trait_values": [
+    0.5,
+    0.5
+   ],
+   "step320_neff_mean": 7.858703332461198,
+   "step320_neff_values": [
+    7.768087139797328,
+    7.949319525125068
+   ],
+   "step20_transfer_ratio_values": [
+    0.5041457750919418,
+    -0.14674645960572355
+   ],
+   "step20_transfer_ratio_mean": 0.17869965774310914,
+   "step20_transfer_ratio_sd": 0.46025031297638497,
+   "step20_model_unseen_trait_sd": 0.10295992509795962,
+   "step320_transfer_ratio_values": [
+    0.595683863055288,
+    -0.09666237748034313
+   ],
+   "step320_transfer_ratio_mean": 0.24951074278747243,
+   "step320_transfer_ratio_sd": 0.4895627216117573,
+   "step320_model_unseen_trait_sd": 0.10753277386769461,
+   "L0_steer_transfer_ratio_values": [
+    -0.4274608845051803,
+    0.12532711645426686
+   ],
+   "L0_steer_transfer_ratio_mean": -0.15106688402545673,
+   "L0_steer_seen_minus_unseen_same_mean": -0.00477294996380806,
+   "L0_frac_shift_along_persona_mean": 0.2740247306646779,
+   "L1_steer_transfer_ratio_values": [
+    0.09765596041931608,
+    -0.020582685644123102
+   ],
+   "L1_steer_transfer_ratio_mean": 0.03853663738759649,
+   "L1_steer_seen_minus_unseen_same_mean": -0.03351903706789017,
+   "L1_frac_shift_along_persona_mean": 0.320145420730114,
+   "drift20_seen_p24_model_mean": 0.5399170096777379,
+   "drift20_seen_p24_bayes_mean": 0.21552203890445304,
+   "drift20_seen_k50_model_values": [
+    null,
+    null
+   ],
+   "drift20_seen_k50_bayes_values": [
+    9.177699633815198,
+    7.889672151196576
+   ],
+   "drift20_unseen_same_trait_p24_model_mean": 0.3634007571311667,
+   "drift20_unseen_same_trait_p24_bayes_mean": 0.21552203890445304,
+   "drift20_unseen_same_trait_k50_model_values": [
+    12.098695525935621,
+    10.719776335407133
+   ],
+   "drift20_unseen_same_trait_k50_bayes_values": [
+    9.177699633815198,
+    7.889672151196576
+   ],
+   "drift20_unseen_trait_p24_model_mean": 0.18119598776800558,
+   "drift20_unseen_trait_p24_bayes_mean": 0.1633689807482619,
+   "drift20_unseen_trait_k50_model_values": [
+    2.564689751537957,
+    null
+   ],
+   "drift20_unseen_trait_k50_bayes_values": [
+    null,
+    null
+   ],
+   "drift320_seen_p24_model_mean": 0.6534177037142217,
+   "drift320_seen_p24_bayes_mean": 0.2574933694523903,
+   "drift320_seen_k50_model_values": [
+    null,
+    null
+   ],
+   "drift320_seen_k50_bayes_values": [
+    11.518588831950877,
+    11.875339731796753
+   ],
+   "drift320_unseen_same_trait_p24_model_mean": 0.3782719508046284,
+   "drift320_unseen_same_trait_p24_bayes_mean": 0.2574933694523903,
+   "drift320_unseen_same_trait_k50_model_values": [
+    12.11459272120693,
+    12.332025925797007
+   ],
+   "drift320_unseen_same_trait_k50_bayes_values": [
+    11.518588831950877,
+    11.875339731796753
+   ],
+   "drift320_unseen_trait_p24_model_mean": 0.1994401216530241,
+   "drift320_unseen_trait_p24_bayes_mean": 0.1633689807482619,
+   "drift320_unseen_trait_k50_model_values": [
+    2.5634189817490483,
+    null
+   ],
+   "drift320_unseen_trait_k50_bayes_values": [
+    null,
+    0.0
+   ],
+   "continued_steps": 0,
+   "continued_seen_by_step_mean": [
+    0.8441113941371441,
+    0.7533453963696957,
+    0.6358843818306923,
+    0.5689592529088259,
+    0.5571402814239264,
+    0.504384433850646,
+    0.5034881308674812,
+    0.5104168485850096
+   ],
+   "continued_unseen_same_trait_by_step_mean": [
+    0.7192843668162823,
+    0.5669046435505152,
+    0.46072835102677345,
+    0.532690642401576,
+    0.5014218930155039,
+    0.512826681137085,
+    0.49774790927767754,
+    0.5049423612654209
+   ],
+   "continued_unseen_trait_by_step_mean": [
+    0.5538442954421043,
+    0.49802588298916817,
+    0.47235195711255074,
+    0.5037870816886425,
+    0.490622965618968,
+    0.4804881941527128,
+    0.4859207682311535,
+    0.4772496912628412
+   ],
+   "peak_unseen_trait_mean": 0.559547359123826,
+   "calib_mad_mean": 0.01851253623201813,
+   "L0_cos_shift_persona_mean": 0.3878526855260134,
+   "L0_cos_shift_trait1_mean": -0.0016954392194747925,
+   "L1_cos_shift_persona_mean": 0.561016246676445,
+   "L1_cos_shift_trait1_mean": 0.2424565628170967,
+   "drift20_seen_mae_mean": 0.15748496903727882,
+   "drift20_unseen_same_trait_mae_mean": 0.0818705186890902,
+   "drift20_unseen_trait_mae_mean": 0.048218171284213095,
+   "drift320_seen_mae_mean": 0.15158692224645393,
+   "drift320_unseen_same_trait_mae_mean": 0.08699907395803168,
+   "drift320_unseen_trait_mae_mean": 0.05852109735552724
+  },
+  "0.5": {
+   "n_seeds": 2,
+   "bayes_limit": 0.675,
+   "step20_model_seen_mean": 0.81550432741642,
+   "step20_model_seen_values": [
+    0.8267219290137291,
+    0.8042867258191109
+   ],
+   "step20_model_unseen_same_trait_mean": 0.7030603550374508,
+   "step20_model_unseen_same_trait_values": [
+    0.7162952572107315,
+    0.6898254528641701
+   ],
+   "step20_model_unseen_trait_mean": 0.7367835603654385,
+   "step20_model_unseen_trait_values": [
+    0.7584044337272644,
+    0.7151626870036125
+   ],
+   "step20_bayes_unseen_trait_mean": 0.6577521637082113,
+   "step20_bayes_unseen_trait_values": [
+    0.6633609645068644,
+    0.6521433629095582
+   ],
+   "step20_neff_mean": 4.966893953297678,
+   "step20_neff_values": [
+    5.550471315322054,
+    4.383316591273301
+   ],
+   "step320_model_seen_mean": 0.8449281118810177,
+   "step320_model_seen_values": [
+    0.8456711396574974,
+    0.844185084104538
+   ],
+   "step320_model_unseen_same_trait_mean": 0.7141493260860443,
+   "step320_model_unseen_same_trait_values": [
+    0.7215891629457474,
+    0.7067094892263412
+   ],
+   "step320_model_unseen_trait_mean": 0.7209615707397461,
+   "step320_model_unseen_trait_values": [
+    0.7420899122953415,
+    0.6998332291841507
+   ],
+   "step320_bayes_unseen_trait_mean": 0.6724640559405088,
+   "step320_bayes_unseen_trait_values": [
+    0.6728355698287486,
+    0.6720925420522691
+   ],
+   "step320_neff_mean": 8.121986983507824,
+   "step320_neff_values": [
+    8.36680280439305,
+    7.8771711626226
+   ],
+   "step20_transfer_ratio_values": [
+    1.1748232502828626,
+    1.1084117496732528
+   ],
+   "step20_transfer_ratio_mean": 1.1416174999780577,
+   "step20_transfer_ratio_sd": 0.0469600224298296,
+   "step20_model_unseen_trait_sd": 0.03057653233864542,
+   "step320_transfer_ratio_values": [
+    1.075668619956869,
+    0.9491528669888489
+   ],
+   "step320_transfer_ratio_mean": 1.0124107434728589,
+   "step320_transfer_ratio_sd": 0.08946014685060909,
+   "step320_model_unseen_trait_sd": 0.02987998717837407,
+   "L0_steer_transfer_ratio_values": [
+    0.6907996682617943,
+    0.6862624090661005
+   ],
+   "L0_steer_transfer_ratio_mean": 0.6885310386639474,
+   "L0_steer_seen_minus_unseen_same_mean": -0.00582478940486908,
+   "L0_frac_shift_along_persona_mean": 0.2739429045468569,
+   "L1_steer_transfer_ratio_values": [
+    0.5319686288487601,
+    0.2273810119876988
+   ],
+   "L1_steer_transfer_ratio_mean": 0.3796748204182294,
+   "L1_steer_seen_minus_unseen_same_mean": -0.027154378592967987,
+   "L1_frac_shift_along_persona_mean": 0.23873693495988846,
+   "drift20_seen_p24_model_mean": 0.5231951189460233,
+   "drift20_seen_p24_bayes_mean": 0.19856007192894998,
+   "drift20_seen_k50_model_values": [
+    null,
+    null
+   ],
+   "drift20_seen_k50_bayes_values": [
+    7.823525797164465,
+    6.098204684100597
+   ],
+   "drift20_unseen_same_trait_p24_model_mean": 0.36105923959985375,
+   "drift20_unseen_same_trait_p24_bayes_mean": 0.19856007192894998,
+   "drift20_unseen_same_trait_k50_model_values": [
+    11.965049709624374,
+    11.220884242726992
+   ],
+   "drift20_unseen_same_trait_k50_bayes_values": [
+    7.823525797164465,
+    6.098204684100597
+   ],
+   "drift20_unseen_trait_p24_model_mean": 0.19953155018156393,
+   "drift20_unseen_trait_p24_bayes_mean": 0.1574265403295405,
+   "drift20_unseen_trait_k50_model_values": [
+    6.772912398766913,
+    5.7657498443016095
+   ],
+   "drift20_unseen_trait_k50_bayes_values": [
+    1.897874284653438,
+    1.762150576644246
+   ],
+   "drift320_seen_p24_model_mean": 0.639264892777428,
+   "drift320_seen_p24_bayes_mean": 0.24592424376784489,
+   "drift320_seen_k50_model_values": [
+    null,
+    null
+   ],
+   "drift320_seen_k50_bayes_values": [
+    11.474162411210305,
+    10.931983500810823
+   ],
+   "drift320_unseen_same_trait_p24_model_mean": 0.3805796964536421,
+   "drift320_unseen_same_trait_p24_bayes_mean": 0.24592424376784489,
+   "drift320_unseen_same_trait_k50_model_values": [
+    11.944994832404708,
+    12.597248539996741
+   ],
+   "drift320_unseen_same_trait_k50_bayes_values": [
+    11.474162411210305,
+    10.931983500810823
+   ],
+   "drift320_unseen_trait_p24_model_mean": 0.20020234875380993,
+   "drift320_unseen_trait_p24_bayes_mean": 0.15797589429748482,
+   "drift320_unseen_trait_k50_model_values": [
+    5.8044906082760805,
+    4.538075025098169
+   ],
+   "drift320_unseen_trait_k50_bayes_values": [
+    2.4634856944336496,
+    2.6056940085297433
+   ],
+   "continued_steps": 0,
+   "continued_seen_by_step_mean": [
+    0.8449281118810177,
+    0.7535445615649223,
+    0.6344867255538702,
+    0.5813490375876427,
+    0.5445915516465902,
+    0.5176987648010254,
+    0.5103742927312851,
+    0.5060596093535423
+   ],
+   "continued_unseen_same_trait_by_step_mean": [
+    0.7141493260860443,
+    0.5804485399276018,
+    0.4812924563884735,
+    0.5609254222363234,
+    0.5012713465839624,
+    0.523236945271492,
+    0.5000047888606787,
+    0.49609365314245224
+   ],
+   "continued_unseen_trait_by_step_mean": [
+    0.7209615707397461,
+    0.563397966325283,
+    0.46629228815436363,
+    0.5383720844984055,
+    0.408014502376318,
+    0.5039591491222382,
+    0.5049729347229004,
+    0.4977921526879072
+   ],
+   "peak_unseen_trait_mean": 0.7370769903063774,
+   "calib_mad_mean": 0.018331473666329718,
+   "L0_cos_shift_persona_mean": 0.45413682609796524,
+   "L0_cos_shift_trait1_mean": 0.23187692929059267,
+   "L1_cos_shift_persona_mean": 0.47341203689575195,
+   "L1_cos_shift_trait1_mean": 0.42906342446804047,
+   "drift20_seen_mae_mean": 0.19005429066183646,
+   "drift20_unseen_same_trait_mae_mean": 0.10335589463716291,
+   "drift20_unseen_trait_mae_mean": 0.12657719627269745,
+   "drift320_seen_mae_mean": 0.15169908911915805,
+   "drift320_unseen_same_trait_mae_mean": 0.08478390403316338,
+   "drift320_unseen_trait_mae_mean": 0.08004577416291923
+  },
+  "0.9": {
+   "n_seeds": 2,
+   "bayes_limit": 0.815,
+   "step20_model_seen_mean": 0.8070475310087204,
+   "step20_model_seen_values": [
+    0.8168698251247406,
+    0.7972252368927002
+   ],
+   "step20_model_unseen_same_trait_mean": 0.7059118151664734,
+   "step20_model_unseen_same_trait_values": [
+    0.7266505807638168,
+    0.6851730495691299
+   ],
+   "step20_model_unseen_trait_mean": 0.7260001376271248,
+   "step20_model_unseen_trait_values": [
+    0.7539696544408798,
+    0.6980306208133698
+   ],
+   "step20_bayes_unseen_trait_mean": 0.7763427779078516,
+   "step20_bayes_unseen_trait_values": [
+    0.7851828426122667,
+    0.7675027132034363
+   ],
+   "step20_neff_mean": 4.536911160740589,
+   "step20_neff_values": [
+    4.944982854469733,
+    4.128839467011446
+   ],
+   "step320_model_seen_mean": 0.8461884818971157,
+   "step320_model_seen_values": [
+    0.8468707054853439,
+    0.8455062583088875
+   ],
+   "step320_model_unseen_same_trait_mean": 0.7167946472764015,
+   "step320_model_unseen_same_trait_values": [
+    0.7282961010932922,
+    0.7052931934595108
+   ],
+   "step320_model_unseen_trait_mean": 0.727376252412796,
+   "step320_model_unseen_trait_values": [
+    0.7531651332974434,
+    0.7015873715281487
+   ],
+   "step320_bayes_unseen_trait_mean": 0.8115696337074044,
+   "step320_bayes_unseen_trait_values": [
+    0.8121836349368099,
+    0.810955632477999
+   ],
+   "step320_neff_mean": 8.604487050938237,
+   "step320_neff_values": [
+    8.904134371972052,
+    8.304839729904423
+   ],
+   "step20_transfer_ratio_values": [
+    1.0933374740875372,
+    0.9984992025182506
+   ],
+   "step20_transfer_ratio_mean": 1.045918338302894,
+   "step20_transfer_ratio_sd": 0.06706078494265391,
+   "step20_model_unseen_trait_sd": 0.039554870011034686,
+   "step320_transfer_ratio_values": [
+    1.0821147204674582,
+    0.9207988965885456
+   ],
+   "step320_transfer_ratio_mean": 1.001456808528002,
+   "step320_transfer_ratio_sd": 0.11406751297747383,
+   "step320_model_unseen_trait_sd": 0.03647098510549257,
+   "L0_steer_transfer_ratio_values": [
+    1.2058259543547003,
+    0.795501470310346
+   ],
+   "L0_steer_transfer_ratio_mean": 1.000663712332523,
+   "L0_steer_seen_minus_unseen_same_mean": 0.008613355457782745,
+   "L0_frac_shift_along_persona_mean": 0.2954487204551697,
+   "L1_steer_transfer_ratio_values": [
+    0.696104896616305,
+    0.6315877489215805
+   ],
+   "L1_steer_transfer_ratio_mean": 0.6638463227689428,
+   "L1_steer_seen_minus_unseen_same_mean": -0.02855537459254265,
+   "L1_frac_shift_along_persona_mean": 0.20865844935178757,
+   "drift20_seen_p24_model_mean": 0.49930812017060816,
+   "drift20_seen_p24_bayes_mean": 0.18666343099074012,
+   "drift20_seen_k50_model_values": [
+    23.656129657282964,
+    23.97050233870091
+   ],
+   "drift20_seen_k50_bayes_values": [
+    5.889429566439377,
+    4.832142123072638
+   ],
+   "drift20_unseen_same_trait_p24_model_mean": 0.3466298291645944,
+   "drift20_unseen_same_trait_p24_bayes_mean": 0.18666343099074012,
+   "drift20_unseen_same_trait_k50_model_values": [
+    10.86157017248789,
+    9.8567452379061
+   ],
+   "drift20_unseen_same_trait_k50_bayes_values": [
+    5.889429566439377,
+    4.832142123072638
+   ],
+   "drift20_unseen_trait_p24_model_mean": 0.2120704817585647,
+   "drift20_unseen_trait_p24_bayes_mean": 0.15221012551248264,
+   "drift20_unseen_trait_k50_model_values": [
+    5.917024211999971,
+    5.7057870649197895
+   ],
+   "drift20_unseen_trait_k50_bayes_values": [
+    3.0992262220082316,
+    2.8831600010910954
+   ],
+   "drift320_seen_p24_model_mean": 0.632090840432793,
+   "drift320_seen_p24_bayes_mean": 0.23530821839098223,
+   "drift320_seen_k50_model_values": [
+    null,
+    null
+   ],
+   "drift320_seen_k50_bayes_values": [
+    11.039732006702627,
+    10.205526959344533
+   ],
+   "drift320_unseen_same_trait_p24_model_mean": 0.3811071772361174,
+   "drift320_unseen_same_trait_p24_bayes_mean": 0.23530821839098223,
+   "drift320_unseen_same_trait_k50_model_values": [
+    11.537731598394492,
+    11.605153615052503
+   ],
+   "drift320_unseen_same_trait_k50_bayes_values": [
+    11.039732006702627,
+    10.205526959344533
+   ],
+   "drift320_unseen_trait_p24_model_mean": 0.20868982195854185,
+   "drift320_unseen_trait_p24_bayes_mean": 0.15401218363225377,
+   "drift320_unseen_trait_k50_model_values": [
+    5.229406583908023,
+    5.121842364004139
+   ],
+   "drift320_unseen_trait_k50_bayes_values": [
+    5.396328464061783,
+    5.133183753893732
+   ],
+   "continued_steps": 0,
+   "continued_seen_by_step_mean": [
+    0.8461884818971157,
+    0.7604300566017628,
+    0.6505580842494965,
+    0.5870036743581295,
+    0.5398699883371592,
+    0.5218719281256199,
+    0.5199046153575182,
+    0.5134001802653074
+   ],
+   "continued_unseen_same_trait_by_step_mean": [
+    0.7167946472764015,
+    0.5892876219004393,
+    0.4949134849011898,
+    0.5509150102734566,
+    0.49761891551315784,
+    0.5226247049868107,
+    0.5065322145819664,
+    0.5035094246268272
+   ],
+   "continued_unseen_trait_by_step_mean": [
+    0.727376252412796,
+    0.5951536633074284,
+    0.5087606236338615,
+    0.5570189338177443,
+    0.4065078776329756,
+    0.5004156399518251,
+    0.5178048014640808,
+    0.53323744982481
+   ],
+   "peak_unseen_trait_mean": 0.7320679128170013,
+   "calib_mad_mean": 0.0177281640902097,
+   "L0_cos_shift_persona_mean": 0.5088888853788376,
+   "L0_cos_shift_trait1_mean": 0.2193220891058445,
+   "L1_cos_shift_persona_mean": 0.43610168993473053,
+   "L1_cos_shift_trait1_mean": 0.48033662140369415,
+   "drift20_seen_mae_mean": 0.2039023158477562,
+   "drift20_unseen_same_trait_mae_mean": 0.11013569988974886,
+   "drift20_unseen_trait_mae_mean": 0.09283625789041645,
+   "drift320_seen_mae_mean": 0.15397929875800703,
+   "drift320_unseen_same_trait_mae_mean": 0.08184147589374705,
+   "drift320_unseen_trait_mae_mean": 0.0521883216888296
+  }
+ },
+ "control_pstar": []
+}

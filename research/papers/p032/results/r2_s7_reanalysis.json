@@ -6,5 +6,103 @@
   "median_gain": 0.0006217465497699894,
   "max_graph": 0.6332749629391797,
   "max_chain_r": 0.8733561490886689
+ },
+ "r1_winners_nontrivial": {
+  "B=16,rho=0.0,rho_s=eq": {
+   "nontrivial": 27,
+   "chain": 0,
+   "chain-r": 20,
+   "graph": 7,
+   "hybrid": 0,
+   "cross_ge_chain_r": 7
+  },
+  "B=32,rho=0.0,rho_s=eq": {
+   "nontrivial": 28,
+   "chain": 0,
+   "chain-r": 4,
+   "graph": 9,
+   "hybrid": 15,
+   "cross_ge_chain_r": 24
+  },
+  "B=16,rho=0.0,rho_s=mid": {
+   "nontrivial": 25,
+   "chain": 0,
+   "chain-r": 5,
+   "graph": 15,
+   "hybrid": 5,
+   "cross_ge_chain_r": 20
+  },
+  "B=32,rho=0.0,rho_s=mid": {
+   "nontrivial": 27,
+   "chain": 0,
+   "chain-r": 0,
+   "graph": 15,
+   "hybrid": 12,
+   "cross_ge_chain_r": 27
+  },
+  "B=16,rho=0.5,rho_s=eq": {
+   "nontrivial": 25,
+   "chain": 0,
+   "chain-r": 5,
+   "graph": 15,
+   "hybrid": 5,
+   "cross_ge_chain_r": 20
+  },
+  "B=32,rho=0.5,rho_s=eq": {
+   "nontrivial": 27,
+   "chain": 0,
+   "chain-r": 4,
+   "graph": 9,
+   "hybrid": 14,
+   "cross_ge_chain_r": 23
+  },
+  "B=16,rho=0.5,rho_s=mid": {
+   "nontrivial": 23,
+   "chain": 0,
+   "chain-r": 3,
+   "graph": 20,
+   "hybrid": 0,
+   "cross_ge_chain_r": 20
+  },
+  "B=32,rho=0.5,rho_s=mid": {
+   "nontrivial": 26,
+   "chain": 0,
+   "chain-r": 0,
+   "graph": 23,
+   "hybrid": 3,
+   "cross_ge_chain_r": 26
+  },
+  "B=16,rho=0.9,rho_s=eq": {
+   "nontrivial": 23,
+   "chain": 0,
+   "chain-r": 3,
+   "graph": 20,
+   "hybrid": 0,
+   "cross_ge_chain_r": 20
+  },
+  "B=32,rho=0.9,rho_s=eq": {
+   "nontrivial": 24,
+   "chain": 0,
+   "chain-r": 1,
+   "graph": 23,
+   "hybrid": 0,
+   "cross_ge_chain_r": 23
+  },
+  "B=16,rho=0.9,rho_s=mid": {
+   "nontrivial": 23,
+   "chain": 0,
+   "chain-r": 1,
+   "graph": 22,
+   "hybrid": 0,
+   "cross_ge_chain_r": 22
+  },
+  "B=32,rho=0.9,rho_s=mid": {
+   "nontrivial": 24,
+   "chain": 0,
+   "chain-r": 0,
+   "graph": 24,
+   "hybrid": 0,
+   "cross_ge_chain_r": 24
+  }
  }
 }

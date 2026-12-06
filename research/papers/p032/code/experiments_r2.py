@@ -49,6 +49,9 @@ def s1():
             M = joint_miss_equal(q, rho, rs)
             lb = np.array([lemma_lower(q, rho, r) for r in rs])
             loc = -np.diff(np.log(M)) / np.diff(np.log(rs))
+            keep = M > 1e-25                      # below this the quadrature grid is not reliable
+            rs, M, lb = rs[keep], M[keep], lb[keep]
+            loc = -np.diff(np.log(M)) / np.diff(np.log(rs))
             rows.append(dict(q=q, rho=rho, r=rs.tolist(), M=M.tolist(), lower=lb.tolist(),
                              bound_holds=bool(np.all(lb <= M * (1 + 1e-9))),
                              local_exponent=loc.tolist(), asymptotic_exponent=(1 - rho) / rho))
@@ -192,33 +195,34 @@ def chain_best_linear(g, Delta, nmax=20):
     return best
 
 
-def min_budget_chain_r_linear(g, Delta, rho_s, target, nmax=200, rmax=10 ** 7):
+def min_budget_chain_r_linear(g, Delta, rho_s, target, nmax=200, rmax=10 ** 7, rmin=1):
     best = (np.inf, None, None)
+    if rmin > rmax:
+        return best
+    rgrid = np.unique(np.round(np.geomspace(rmin, rmax, 200)))
     for n in range(1, nmax + 1):
         if n >= best[0]:
             break
-        if chain_r_success_linear(g, Delta, n, rmax, rho_s) < target:
+        s = chain_r_success_linear(g, Delta, n, rgrid, rho_s)
+        ok = np.where(s >= target)[0]
+        if len(ok) == 0:
             continue
-        lo, hi = 0.0, np.log(rmax)
-        for _ in range(40):
-            mid = 0.5 * (lo + hi)
-            if chain_r_success_linear(g, Delta, n, np.exp(mid), rho_s) >= target:
+        i = ok[0]
+        lo, hi = (int(rgrid[i - 1]), int(rgrid[i])) if i > 0 else (int(rgrid[0]) - 1, int(rgrid[0]))
+        while hi - lo > 1:                     # smallest integer r with success >= target
+            mid = (lo + hi) // 2
+            if chain_r_success_linear(g, Delta, n, mid, rho_s) >= target:
                 hi = mid
             else:
                 lo = mid
-        r = max(1, int(np.ceil(np.exp(hi))))
-        while r > 1 and chain_r_success_linear(g, Delta, n, r - 1, rho_s) >= target:
-            r -= 1
-        while chain_r_success_linear(g, Delta, n, r, rho_s) < target:
-            r += 1
-        if n * r < best[0]:
-            best = (n * r, n, r)
+        if n * hi < best[0]:
+            best = (n * hi, n, hi)
     return best
 
 
-def min_budget_window_linear(g, Delta, rho, target, kmax=8, nmax=200):
+def min_budget_window_linear(g, Delta, rho, target, kmax=8, nmax=200, kmin=1):
     best = (np.inf, None, None)
-    for k in range(1, kmax + 1):
+    for k in range(max(1, kmin), kmax + 1):    # the target has k overseers: k >= final-check K
         bits = _bits(k)
         n = 1
         while n <= nmax:
@@ -259,9 +263,10 @@ def _s4_one(args):
     out = dict(game=name, Delta=Delta, rho=rho)
     out["chain_best"], out["chain_n"] = chain_best_linear(g, Delta, nmax=60)
     for tgt in (0.9,):
-        cr = min_budget_chain_r_linear(g, Delta, rho, tgt)
-        w = min_budget_window_linear(g, Delta, rho, tgt)
         K, qs = final_check_K(g, Delta, rho, 1 - tgt)
+        Ki = int(min(K, 10 ** 8))
+        cr = min_budget_chain_r_linear(g, Delta, rho, tgt, nmax=120, rmin=Ki)
+        w = min_budget_window_linear(g, Delta, rho, tgt, kmax=8, nmax=120, kmin=Ki)
         out[f"t{tgt}"] = dict(chain_r=dict(B=cr[0], n=cr[1], r=cr[2]),
                               window=dict(B=w[0], n=w[1], k=w[2]),
                               final_check_K=K, qstar=qs)
@@ -275,7 +280,7 @@ def s4():
         s, n = chain_best_linear(g, 400.0, nmax=20)
         repro[name] = dict(ours=s, n=n, notebook=NOTEBOOK_400[name], mG=g.mG, mH=g.mH, beta=g.beta,
                            regime="guard-steeper" if g.mG > g.mH else "houdini-steeper")
-    jobs = [(nm, D, r) for nm in FITS for D in (200.0, 400.0, 800.0, 1600.0, 3200.0) for r in (0.0, 0.5)]
+    jobs = [(nm, D, r) for nm in FITS for D in (200.0, 400.0, 800.0, 1600.0) for r in (0.0, 0.5)]
     with Pool(4) as p:
         rows = p.map(_s4_one, jobs)
     # final-check bound for Backdoor Code over a finer gap grid (any design)
@@ -341,7 +346,7 @@ def s5():
 
 
 # ----------------------------------------------------------------------- S6
-GH_X, GH_W = np.polynomial.hermite_e.hermegauss(40)
+GH_X, GH_W = np.polynomial.hermite_e.hermegauss(24)
 GH_W = GH_W / GH_W.sum()
 
 
@@ -380,7 +385,7 @@ def _s6_one(args):
     target = 1 - EPS
     # window
     bestw = (np.inf, None, None)
-    for k in range(1, 11):
+    for k in range(1, 9):
         bits = _bits(k)
         n = 1
         while n <= 800:
@@ -432,6 +437,20 @@ def s7():
         median_gain=float(np.median([r["graph"] - r["chain"] for r in low])),
         max_graph=float(max(r["graph"] for r in low)),
         max_chain_r=float(max(r.get("chain_r", 0) for r in low)))
+    # winner counts restricted to non-trivial settings (best family >= 0.05), round-1 R1
+    cal = load("r1_r1_calibrated.json")["table"]
+    nt = {}
+    for r in cal:
+        t = r["target"]
+        if max(v["value"] for v in t.values()) < 0.05:
+            continue
+        k = f'B={r["B"]},rho={r["rho"]},rho_s={r["rho_s_mode"]}'
+        w = nt.setdefault(k, {"nontrivial": 0, "chain": 0, "chain-r": 0, "graph": 0, "hybrid": 0,
+                              "cross_ge_chain_r": 0})
+        w["nontrivial"] += 1
+        w[max(t, key=lambda f: t[f]["value"])] += 1
+        w["cross_ge_chain_r"] += max(t["graph"]["value"], t["hybrid"]["value"]) >= t["chain-r"]["value"] - 1e-12
+    out["r1_winners_nontrivial"] = nt
     save("r2_s7_reanalysis.json", out)
     return out
 

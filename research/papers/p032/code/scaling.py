@@ -14,7 +14,7 @@ import numpy as np
 from scipy.special import logsumexp
 from scipy.stats import norm
 
-ZG = np.linspace(-9.0, 9.0, 1201)
+ZG = np.linspace(-12.0, 12.0, 1601)
 DZ = ZG[1] - ZG[0]
 LOGPHI = norm.logpdf(ZG) + np.log(DZ)
 
@@ -207,12 +207,18 @@ def window_success_linear(game: LinearGame, Delta, n, k, rho, bits=None):
 
 
 def chain_r_success_linear(game: LinearGame, Delta, n, r, rho_s):
+    """Target success of chain-r on a (possibly non-stationary) linear game; r may be an
+    array, in which case an array of successes is returned."""
     x = np.arange(n + 1) * Delta / n
-    out = 0.0
-    for j in range(1, n + 1):
-        q = float(game.qpair(x[j - 1], x[j]))
-        out += np.log1p(-min(joint_miss_equal(q, rho_s, r)[0], 1 - 1e-300))
-    return np.exp(out)
+    q = np.clip(game.qpair(x[:-1], x[1:]), 1e-300, 1 - 1e-16)
+    r = np.atleast_1d(np.asarray(r, float))
+    if rho_s <= 0:
+        M = np.exp(r[None, :] * np.log(q)[:, None])
+    else:
+        L = logmiss_given_z(q, rho_s)                                  # (n, Z)
+        M = np.exp(logsumexp(LOGPHI[None, None, :] + r[None, :, None] * L[:, None, :], axis=2))
+    out = np.exp(np.log1p(-np.minimum(M, 1 - 1e-300)).sum(0))
+    return out if out.size > 1 else float(out[0])
 
 
 # ------------------------------------------------------------- theorem bounds

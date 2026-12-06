@@ -42,6 +42,7 @@ def regimes():
 
 def run_cell(a, b, rule, k, alpha_user, alpha_explainer, seed):
     rng = np.random.default_rng(seed)
+    rng_sel = np.random.default_rng(seed + 1)  # separate stream: all rules see identical cases
     w_star = rng.normal(0, 1, D)
     corr = tot = over_num = over_den = harm_num = harm_den = 0
     ai_corr = 0
@@ -56,7 +57,7 @@ def run_cell(a, b, rule, k, alpha_user, alpha_explainer, seed):
         y = (mu + rng.normal(0, SIGMA_EPS, BLOCK)) > 0
         c = x * w_A
         m_A = c.sum(1)
-        S = select(rule, x, c, a, b, alpha_explainer, k, rng)
+        S = select(rule, x, c, a, b, alpha_explainer, k, rng_sel)
         S &= np.isfinite(b)[None, :]  # shown-but-unknown features are taken at face value
         m = m_A + (alpha_user * (u - w_A)[None, :] * x * S).sum(1)
         yhat = m > 0

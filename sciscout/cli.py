@@ -30,6 +30,7 @@ from .invest.model import DealTerms, MarketModel
 from .pipeline import Pipeline
 from .report import render_portfolio, render_track
 from .scenarios import ScenarioSet, render_comparison
+from .scoring.sensitivity import weight_sensitivity
 from .sources.base import dump_works
 from .classify import classify, coverage_report
 from .discovery import (
@@ -100,8 +101,15 @@ def cmd_harvest(args) -> int:
 
 def cmd_rank(args) -> int:
     """Score and rank research directions."""
+    if args.simultaneous and not args.resamples:
+        print("error: --simultaneous needs --resamples", file=sys.stderr)
+        return 2
     pipeline = Pipeline(
-        asof=args.asof, draws=args.draws, seed=args.seed, resamples=args.resamples
+        asof=args.asof,
+        draws=args.draws,
+        seed=args.seed,
+        resamples=args.resamples,
+        simultaneous_ranks=args.simultaneous,
     )
     _, tracks = _load_tracks(pipeline, Path(args.corpus), args.label_key)
     reports = pipeline.analyse(tracks, simulate=not args.no_simulate)
@@ -123,10 +131,72 @@ def cmd_rank(args) -> int:
             )
         print(line)
     if args.resamples:
+        scope = (
+            "Each rank set covers every direction's rank at once."
+            if args.simultaneous
+            else "Each rank set covers that direction's own rank; "
+            "use --simultaneous to read the table as a whole."
+        )
         print(
             f"\nIntervals from {args.resamples} resamples of each direction's works. "
-            "Directions whose rank intervals overlap are not separated by the evidence."
+            "Rank sets come from testing every pairwise difference in priority. "
+            "Directions whose rank sets overlap are not separated by the evidence. "
+            + scope
         )
+    return 0
+
+
+def cmd_sensitivity(args) -> int:
+    """How much the ranking moves when the assumed weights move."""
+    pipeline = Pipeline(asof=args.asof, seed=args.seed)
+    _, tracks = _load_tracks(pipeline, Path(args.corpus), args.label_key)
+    reports = pipeline.analyse(tracks, simulate=False)
+    try:
+        result = weight_sensitivity(
+            [r.assessment for r in reports],
+            pipeline.weights,
+            draws=args.weight_draws,
+            concentration=args.concentration,
+            top=args.top,
+            seed=args.seed,
+        )
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    pct = f"{result.coverage:.0%}"
+    width = max(len(t.track_name) for t in result.tracks)
+    print(
+        f"{'direction'.ljust(width)}  rank  rank {pct} over weights  in top {result.top}"
+    )
+    for t in result.tracks:
+        span = f"{t.rank_range[0]}-{t.rank_range[1]}"
+        print(f"{t.track_name.ljust(width)}  {t.rank:4d}  {span:>21}  {t.top_share:9.0%}")
+
+    print(
+        f"\n{result.draws} weight draws around the current weights "
+        f"(Dirichlet, concentration {result.concentration:g}; an assumption, "
+        "set with --concentration)."
+    )
+    print(
+        f"Kendall tau against the current order: median {result.tau_median:.2f}, "
+        f"{(1 - result.coverage) / 2:.0%} of draws below {result.tau_low:.2f}. "
+        f"The top {result.top} stays the same set in {result.same_top_share:.0%} of draws."
+    )
+
+    print("\nOne weight at a time, scaled by 0.5 and 1.5 (others keep their shares):")
+    name_width = max(len(e.weight) for e in result.effects)
+    print(f"{'weight'.ljust(name_width)}  value  tau x0.5  tau x1.5  moved x0.5  moved x1.5")
+    for e in result.effects:
+        print(
+            f"{e.weight.ljust(name_width)}  {e.value:5.2f}  {e.tau_low:8.2f}  "
+            f"{e.tau_high:8.2f}  {e.moved_low:10d}  {e.moved_high:10d}"
+        )
+    print(
+        "\nRank sets from `rank --resamples` measure sampling noise with the weights "
+        "fixed; this measures the weights with the corpus fixed. A direction that "
+        "is robust to both is the one to stand behind."
+    )
     return 0
 
 
@@ -369,9 +439,32 @@ def build_parser() -> argparse.ArgumentParser:
         "--resamples",
         type=int,
         default=0,
-        help="bootstrap resamples for priority and rank intervals (e.g. 200); 0 skips them",
+        help="bootstrap resamples for priority intervals and rank sets (e.g. 200); 0 skips them",
+    )
+    rank.add_argument(
+        "--simultaneous",
+        action="store_true",
+        help="rank sets that cover every direction's rank at once (wider)",
     )
     rank.set_defaults(func=cmd_rank)
+
+    sensitivity = sub.add_parser(
+        "sensitivity", help="how much the ranking depends on the assumed weights"
+    )
+    add_common(sensitivity)
+    sensitivity.add_argument(
+        "--weight-draws", type=int, default=1000, help="random weight draws (default 1000)"
+    )
+    sensitivity.add_argument(
+        "--concentration",
+        type=float,
+        default=50.0,
+        help="Dirichlet concentration: higher keeps draws closer to the current weights",
+    )
+    sensitivity.add_argument(
+        "--top", type=int, default=5, help="report how often each direction is in the top N"
+    )
+    sensitivity.set_defaults(func=cmd_sensitivity)
 
     model = sub.add_parser("model", help="run the investment simulation for one direction")
     add_common(model)

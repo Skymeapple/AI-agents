@@ -45,8 +45,10 @@ class Pipeline:
     asof: dt.date = field(default_factory=dt.date.today)
     draws: int = 20_000
     seed: int = 20260918
-    # Bootstrap resamples for priority and rank intervals; 0 skips them.
+    # Bootstrap resamples for priority intervals and rank sets; 0 skips them.
     resamples: int = 0
+    # Rank sets that hold for every track at once rather than one at a time.
+    simultaneous_ranks: bool = False
 
     def tracks_from_works(
         self, works: list[Work], label_key: str = "track"
@@ -114,7 +116,11 @@ class Pipeline:
 
         if self.resamples:
             scorer.add_intervals(
-                tracks, [r.assessment for r in reports], self.resamples, self.seed
+                tracks,
+                [r.assessment for r in reports],
+                self.resamples,
+                self.seed,
+                simultaneous=self.simultaneous_ranks,
             )
         reports.sort(key=lambda r: r.assessment.priority, reverse=True)
         return reports

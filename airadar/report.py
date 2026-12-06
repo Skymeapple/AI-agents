@@ -207,19 +207,31 @@ def render(analysis: Analysis) -> str:
             "the leaders. It is not comparable with October's rows, whose top N was the whole, much "
             "more varied pool (a narrow band of leaders is harder to order). *Lift* is the top-k hit "
             "rate over what random picks would get: the leader-picking figure comparable across pool "
-            "sizes. "
+            "sizes. *RBO* is rank-biased overlap (Webber, Moffat and Zobel 2010): the overlap of the "
+            "forecast's and the outcome's top-d lists at every depth, weighted so the top 25 carry 90% "
+            "of it, with ties counted at their expected overlap. It needs no cut-off. In brackets it is "
+            "rescaled so a random order scores 0 and a perfect one 1, which is the RBO figure "
+            "comparable across pool sizes. "
             "Each row is frozen the first day the daily run scores it, so later records (a repo move, "
             "a late reading) do not change a published score.",
             "",
-            "| Made on | Horizon | Apps compared | Spearman | Spearman, forecast top N | Precision@k | Lift |",
-            "| --- | --- | --- | --- | --- | --- | --- |",
+            "| Made on | Horizon | Apps compared | Spearman | Spearman, forecast top N | Precision@k | Lift "
+            "| RBO (over chance) |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- |",
         ]
-        for e in a.evaluations[-10:]:
+        shown = a.evaluations[-10:]
+        for e in shown:
             rho = f"{e.spearman:.2f}" if e.spearman is not None else "–"
             prec = f"{e.precision_at_k:.0%} (k={e.k})" if e.precision_at_k is not None else "–"
             top = f"{e.spearman_top:.2f} (N={e.top_n})" if e.spearman_top is not None else "–"
             lift = f"{e.lift:.0f}×" if e.lift is not None else "–"
-            lines.append(f"| {e.made_on} | {e.horizon_days}d | {e.apps} | {rho} | {top} | {prec} | {lift} |")
+            overlap = (f"{e.rbo:.2f} ({e.rbo_vs_chance:.2f}){'†' if e.rbo_backfilled else ''}"
+                       if e.rbo is not None and e.rbo_vs_chance is not None else "–")
+            lines.append(f"| {e.made_on} | {e.horizon_days}d | {e.apps} | {rho} | {top} | {prec} | {lift} "
+                         f"| {overlap} |")
+        if any(e.rbo_backfilled for e in shown):
+            lines += ["", "† Scored before RBO was added: its RBO is computed from the recorded forecast, "
+                          "and its other figures are the frozen ones."]
     else:
         lines.append(
             "_No forecast has matured yet. The first scorecard appears once a forecast is "

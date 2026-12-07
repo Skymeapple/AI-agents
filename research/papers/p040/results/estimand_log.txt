@@ -1,0 +1,40 @@
+A {'stable_in': 14, 'stable_out': 150, 'contested': 111} {'stable_in': 15, 'stable_out': 154, 'contested': 106} 0s
+cv {'auc': 0.8462714386612193, 'logloss_model': 0.3661107844991106, 'logloss_base_rate': 0.46335634697865546, 'auc_base_rate_only': 0.7137330121052117} 3s
+{
+ "N": 1002,
+ "M": 275,
+ "k": 58,
+ "median_m": 81.0,
+ "median_seen_fraction": 0.08083832335329341,
+ "fpc_sd_factor_median": 0.9587291988078316,
+ "superpop_bayes": {
+  "stable_in": 14,
+  "stable_out": 150,
+  "contested": 111
+ },
+ "realised_mcar": {
+  "stable_in": 15,
+  "stable_out": 154,
+  "contested": 106
+ },
+ "imputation_model_cv": {
+  "auc": 0.8462714386612193,
+  "logloss_model": 0.3661107844991106,
+  "logloss_base_rate": 0.46335634697865546,
+  "auc_base_rate_only": 0.7137330121052117
+ },
+ "realised_mar_model": {
+  "stable_in": 17,
+  "stable_out": 151,
+  "contested": 107,
+  "jaccard_top58_vs_avseen": 0.7313432835820896,
+  "draws": 200,
+  "mean_abs_shift_vs_avseen": 0.01966396127099876,
+  "spearman_shift_vs_seen": -0.3499241679903853
+ },
+ "eb_prior": [
+  8.312502712201923,
+  2.190024016503799
+ ],
+ "runtime_sec": 153.80452632904053
+}

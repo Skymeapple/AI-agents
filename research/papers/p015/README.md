@@ -1,4 +1,4 @@
-# p015 — Replicates buy hazard, not length (METR time-horizon replicate runs)
+# p015 — Heterogeneity transfers, length does not (METR time-horizon replicate runs)
 
 Code and outputs for `paper.md`.
 
@@ -7,7 +7,12 @@ Code and outputs for `paper.md`.
   The data are METR's; this repository only re-analyses them.
 * Run everything: `bash code/run_all.sh` (Python 3, numpy, scipy, pandas, matplotlib, pyyaml, torch, cvxpy+clarabel;
   about 3 hours on 4 CPU cores).
-* Main new outputs (round 2):
+* Main new outputs (round 3):
+  * `refit_boot_draws.csv`, `refit_boot_summary.txt` — full family bootstrap (60 draws) refitting every model; location/shape decomposition (Sec. 5.3–5.4)
+  * `transfer_sim.csv`, `design_compare.csv`, `transfer_design_summary.txt` — decomposition under known truths; single-run vs replicate designs (Sec. 5.4–5.5)
+  * `bounds_noswaa.csv` — 40 h bounds without SWAA (Sec. 5.6); `location_error_bands.csv`; `fig_transfer.png`
+  * `code/fastnp.py` — fast NPMLE used by the round-3 scripts
+* Round-2 outputs:
   * `duality_summary.txt`, `duality_npmle_k.csv`, `duality_moment_k.csv`, `duality_forecast.csv`, `duality_bounds.csv` — NPMLE-frailty elasticity, overidentification, short->long forecasts, LR bounds (Sec. 5.3–5.5)
   * `forecast_bootstrap.txt`, `forecast_task_preds.csv`, `forecast_subsets.txt` — task-level uncertainty and audit sensitivity of the forecast test (Sec. 5.4)
   * `hazard_map_summary.txt`, `hazard_map.csv`, `within_family.csv` — piecewise hazard-length map, within-family elasticity (Sec. 5.3–5.4)

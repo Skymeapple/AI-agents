@@ -11,7 +11,7 @@ R2  sensitivity sweep over (m_G, m_H, beta).
 R3  robustness of the design conclusions to imperfect correction c, threshold
     aggregation t, and a false-alarm cost / false-alarm constraint.
 R4  distance-dependent correlation and one-factor misspecification (Monte Carlo).
-R5  Theorem 3 bounds and the leading-order conjecture (quasi-stationary analysis).
+R5  Theorem 1 (numbered Theorem 3 before revision 2) bounds and the leading-order conjecture (quasi-stationary analysis).
 R6  regularity audit of the original E6 table (anchor choice, houdini-steeper gains).
 """
 import json
@@ -346,7 +346,7 @@ def r4_distance_corr():
     LOG["r4"] = out
 
 
-# ---------------------------------------------------- R5 Theorem 3 numerics
+# ---------------------------------------------------- R5 Theorem 1 numerics
 def qsd(M):
     w, V = np.linalg.eig(M.T)
     i = int(np.argmax(w.real))

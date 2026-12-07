@@ -29,9 +29,21 @@ def job(args):
             ep.append(float(powerlaw_passk(X[idx], n, [K])[0]) - tr)
         errs.append((b, np.mean(eb), np.mean(ep)))
     e = np.array(errs)
+    np.save(os.path.join(RES, f"llm_boot_reps_{mi}.npy"), e)
     return dict(model=m, err_BB=e[0, 1], BB_lo=np.percentile(e[1:, 1], 2.5), BB_hi=np.percentile(e[1:, 1], 97.5),
                 frac_BB_pos=float(np.mean(e[1:, 1] > 0)),
-                err_PL=e[0, 2], PL_lo=np.percentile(e[1:, 2], 2.5), PL_hi=np.percentile(e[1:, 2], 97.5))
+                err_PL=e[0, 2], PL_lo=np.percentile(e[1:, 2], 2.5), PL_hi=np.percentile(e[1:, 2], 97.5),
+                # r3 (reviewer m4): bootstrap mean and bias-corrected (BC) percentile interval
+                BB_bootmean=float(np.mean(e[1:, 1])), BB_bc_lo=bc(e[0, 1], e[1:, 1], 0.025),
+                BB_bc_hi=bc(e[0, 1], e[1:, 1], 0.975))
+
+
+def bc(theta0, reps, a):
+    """Efron's bias-corrected percentile: z0 = Phi^-1(P(rep < theta0))."""
+    from scipy.stats import norm
+    p0 = np.clip(np.mean(reps < theta0), 1 / (len(reps) + 1), len(reps) / (len(reps) + 1))
+    z0 = norm.ppf(p0)
+    return float(np.percentile(reps, 100 * norm.cdf(2 * z0 + norm.ppf(a))))
 
 
 if __name__ == "__main__":

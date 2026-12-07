@@ -1,0 +1,117 @@
+Full family-cluster bootstrap with refitting of every training model: 60 resamples of the 79 families (shared by all agents) + original data (draw 0). 95% percentile intervals. Errors are mean over agents of (pred - obs).
+
+train T < 1 h, target >= 1 h: target tasks (orig) 73, mean obs pass@1 0.239, mean obs pass^4 0.157, median window k 1.40 [+1.156, +1.910]
+   pass@1 forecast error  NPMLE +0.122 [-0.020, +0.257] | METR logistic +0.210 [+0.100, +0.295]
+   given observed pass@1: pass^2 error  G-transfer -0.010 [-0.020, +0.010] | beta(H_train) -0.004 [-0.040, +0.013] | homogeneous -0.096 [-0.108, -0.083]
+                          pass^4 error  G-transfer -0.021 [-0.041, +0.012] | beta(H_train) -0.009 [-0.065, +0.021] | homogeneous -0.136 [-0.159, -0.108]
+   per-agent MAE (orig): pass@1 NPMLE 0.148; pass^2 G 0.030, beta 0.018; pass^4 G 0.048, beta 0.027, homog 0.136
+   location error delta (median over agents with 0.05<pass@1<0.95): +1.41 [-0.20, +8.90]
+
+train T < 1 h, target >= 1 h, never-solved targets removed*: target tasks (orig) 58, mean obs pass@1 0.300, mean obs pass^4 0.197, median window k 1.40 [+1.156, +1.910]
+   pass@1 forecast error  NPMLE +0.067 [-0.071, +0.196] | METR logistic +0.153 [+0.060, +0.249]
+   given observed pass@1: pass^2 error  G-transfer +0.002 [-0.009, +0.026] | beta(H_train) +0.005 [-0.033, +0.023] | homogeneous -0.091 [-0.103, -0.079]
+                          pass^4 error  G-transfer -0.007 [-0.026, +0.037] | beta(H_train) +0.006 [-0.063, +0.038] | homogeneous -0.145 [-0.164, -0.121]
+   per-agent MAE (orig): pass@1 NPMLE 0.122; pass^2 G 0.030, beta 0.016; pass^4 G 0.050, beta 0.025, homog 0.145
+   location error delta (median over agents with 0.05<pass@1<0.95): +0.79 [-0.62, +8.13]
+
+train T < 1 h, target [1 h, 4 h): target tasks (orig) 18, mean obs pass@1 0.337, mean obs pass^4 0.238, median window k 1.40 [+1.156, +1.910]
+   pass@1 forecast error  NPMLE +0.152 [+0.027, +0.279] | METR logistic +0.197 [+0.086, +0.321]
+   given observed pass@1: pass^2 error  G-transfer -0.016 [-0.039, +0.022] | beta(H_train) +0.001 [-0.041, +0.025] | homogeneous -0.106 [-0.124, -0.060]
+                          pass^4 error  G-transfer -0.047 [-0.087, +0.025] | beta(H_train) -0.008 [-0.086, +0.034] | homogeneous -0.179 [-0.210, -0.101]
+   per-agent MAE (orig): pass@1 NPMLE 0.156; pass^2 G 0.044, beta 0.023; pass^4 G 0.081, beta 0.047, homog 0.179
+   location error delta (median over agents with 0.05<pass@1<0.95): +2.02 [+0.31, +9.27]
+
+train T < 1 h, target [1 h, 4 h), never-solved targets removed*: target tasks (orig) 16, mean obs pass@1 0.379, mean obs pass^4 0.267, median window k 1.40 [+1.156, +1.910]
+   pass@1 forecast error  NPMLE +0.115 [-0.021, +0.250] | METR logistic +0.158 [+0.044, +0.308]
+   given observed pass@1: pass^2 error  G-transfer -0.001 [-0.022, +0.030] | beta(H_train) +0.010 [-0.029, +0.034] | homogeneous -0.095 [-0.112, -0.052]
+                          pass^4 error  G-transfer -0.026 [-0.061, +0.037] | beta(H_train) +0.005 [-0.068, +0.055] | homogeneous -0.171 [-0.206, -0.079]
+   per-agent MAE (orig): pass@1 NPMLE 0.123; pass^2 G 0.043, beta 0.024; pass^4 G 0.080, beta 0.050, homog 0.172
+   location error delta (median over agents with 0.05<pass@1<0.95): +1.36 [-0.23, +8.87]
+
+train T < 1 h (SWAA excluded), target >= 1 h: target tasks (orig) 73, mean obs pass@1 0.239, mean obs pass^4 0.157, median window k 0.98 [+0.381, +1.779]
+   pass@1 forecast error  NPMLE +0.174 [+0.019, +0.294] | METR logistic +0.346 [+0.139, +0.431]
+   given observed pass@1: pass^2 error  G-transfer -0.016 [-0.025, +0.012] | beta(H_train) -0.006 [-0.044, +0.012] | homogeneous -0.096 [-0.108, -0.083]
+                          pass^4 error  G-transfer -0.029 [-0.041, +0.016] | beta(H_train) -0.010 [-0.071, +0.019] | homogeneous -0.136 [-0.159, -0.108]
+   per-agent MAE (orig): pass@1 NPMLE 0.221; pass^2 G 0.031, beta 0.014; pass^4 G 0.050, beta 0.022, homog 0.136
+   location error delta (median over agents with 0.05<pass@1<0.95): +2.03 [+0.48, +8.44]
+
+train T < 1 h (SWAA excluded), target >= 1 h, never-solved targets removed*: target tasks (orig) 58, mean obs pass@1 0.300, mean obs pass^4 0.197, median window k 0.98 [+0.381, +1.779]
+   pass@1 forecast error  NPMLE +0.119 [-0.037, +0.252] | METR logistic +0.287 [+0.088, +0.362]
+   given observed pass@1: pass^2 error  G-transfer -0.004 [-0.012, +0.028] | beta(H_train) +0.003 [-0.037, +0.022] | homogeneous -0.091 [-0.103, -0.079]
+                          pass^4 error  G-transfer -0.014 [-0.031, +0.043] | beta(H_train) +0.004 [-0.069, +0.038] | homogeneous -0.145 [-0.164, -0.121]
+   per-agent MAE (orig): pass@1 NPMLE 0.207; pass^2 G 0.031, beta 0.013; pass^4 G 0.053, beta 0.021, homog 0.145
+   location error delta (median over agents with 0.05<pass@1<0.95): +1.40 [-0.50, +7.65]
+
+train T < 1 h (SWAA excluded), target [1 h, 4 h): target tasks (orig) 18, mean obs pass@1 0.337, mean obs pass^4 0.238, median window k 0.98 [+0.381, +1.779]
+   pass@1 forecast error  NPMLE +0.211 [+0.020, +0.319] | METR logistic +0.291 [+0.127, +0.386]
+   given observed pass@1: pass^2 error  G-transfer -0.020 [-0.040, +0.027] | beta(H_train) -0.003 [-0.051, +0.023] | homogeneous -0.106 [-0.124, -0.060]
+                          pass^4 error  G-transfer -0.054 [-0.084, +0.036] | beta(H_train) -0.013 [-0.102, +0.030] | homogeneous -0.179 [-0.210, -0.101]
+   per-agent MAE (orig): pass@1 NPMLE 0.211; pass^2 G 0.047, beta 0.020; pass^4 G 0.091, beta 0.044, homog 0.179
+   location error delta (median over agents with 0.05<pass@1<0.95): +2.47 [+0.38, +8.99]
+
+train T < 1 h (SWAA excluded), target [1 h, 4 h), never-solved targets removed*: target tasks (orig) 16, mean obs pass@1 0.379, mean obs pass^4 0.267, median window k 0.98 [+0.381, +1.779]
+   pass@1 forecast error  NPMLE +0.173 [-0.013, +0.289] | METR logistic +0.251 [+0.098, +0.363]
+   given observed pass@1: pass^2 error  G-transfer -0.005 [-0.028, +0.031] | beta(H_train) +0.005 [-0.034, +0.030] | homogeneous -0.095 [-0.112, -0.052]
+                          pass^4 error  G-transfer -0.033 [-0.063, +0.042] | beta(H_train) -0.000 [-0.077, +0.049] | homogeneous -0.171 [-0.206, -0.079]
+   per-agent MAE (orig): pass@1 NPMLE 0.177; pass^2 G 0.045, beta 0.020; pass^4 G 0.087, beta 0.046, homog 0.172
+   location error delta (median over agents with 0.05<pass@1<0.95): +1.57 [-0.18, +7.40]
+
+train T < 2 h, target >= 2 h: target tasks (orig) 62, mean obs pass@1 0.193, mean obs pass^4 0.121, median window k 1.36 [+1.172, +1.901]
+   pass@1 forecast error  NPMLE +0.147 [+0.002, +0.270] | METR logistic +0.199 [+0.078, +0.323]
+   given observed pass@1: pass^2 error  G-transfer -0.007 [-0.030, +0.009] | beta(H_train) -0.003 [-0.029, +0.009] | homogeneous -0.084 [-0.093, -0.062]
+                          pass^4 error  G-transfer -0.012 [-0.055, +0.012] | beta(H_train) -0.005 [-0.046, +0.016] | homogeneous -0.109 [-0.135, -0.068]
+   per-agent MAE (orig): pass@1 NPMLE 0.153; pass^2 G 0.027, beta 0.017; pass^4 G 0.041, beta 0.024, homog 0.109
+   location error delta (median over agents with 0.05<pass@1<0.95): +1.70 [-0.17, +9.52]
+
+train T < 2 h, target >= 2 h, never-solved targets removed*: target tasks (orig) 47, mean obs pass@1 0.255, mean obs pass^4 0.159, median window k 1.36 [+1.172, +1.901]
+   pass@1 forecast error  NPMLE +0.085 [-0.060, +0.200] | METR logistic +0.137 [-0.006, +0.259]
+   given observed pass@1: pass^2 error  G-transfer -0.001 [-0.016, +0.027] | beta(H_train) +0.006 [-0.024, +0.021] | homogeneous -0.081 [-0.091, -0.065]
+                          pass^4 error  G-transfer -0.006 [-0.039, +0.041] | beta(H_train) +0.009 [-0.043, +0.036] | homogeneous -0.122 [-0.141, -0.087]
+   per-agent MAE (orig): pass@1 NPMLE 0.106; pass^2 G 0.031, beta 0.017; pass^4 G 0.052, beta 0.024, homog 0.122
+   location error delta (median over agents with 0.05<pass@1<0.95): +0.72 [-1.25, +8.22]
+
+train T < 2 h, target [2 h, 8 h): target tasks (orig) 31, mean obs pass@1 0.241, mean obs pass^4 0.159, median window k 1.36 [+1.172, +1.901]
+   pass@1 forecast error  NPMLE +0.140 [-0.026, +0.264] | METR logistic +0.188 [+0.059, +0.319]
+   given observed pass@1: pass^2 error  G-transfer -0.012 [-0.038, +0.010] | beta(H_train) -0.004 [-0.034, +0.011] | homogeneous -0.094 [-0.110, -0.066]
+                          pass^4 error  G-transfer -0.020 [-0.066, +0.020] | beta(H_train) -0.006 [-0.051, +0.020] | homogeneous -0.134 [-0.165, -0.073]
+   per-agent MAE (orig): pass@1 NPMLE 0.143; pass^2 G 0.039, beta 0.020; pass^4 G 0.067, beta 0.031, homog 0.134
+   location error delta (median over agents with 0.05<pass@1<0.95): +1.67 [-0.98, +9.31]
+
+train T < 2 h, target [2 h, 8 h), never-solved targets removed*: target tasks (orig) 24, mean obs pass@1 0.311, mean obs pass^4 0.206, median window k 1.36 [+1.172, +1.901]
+   pass@1 forecast error  NPMLE +0.065 [-0.092, +0.203] | METR logistic +0.113 [-0.034, +0.265]
+   given observed pass@1: pass^2 error  G-transfer +0.002 [-0.020, +0.030] | beta(H_train) +0.008 [-0.025, +0.023] | homogeneous -0.083 [-0.101, -0.060]
+                          pass^4 error  G-transfer -0.004 [-0.048, +0.052] | beta(H_train) +0.014 [-0.043, +0.044] | homogeneous -0.136 [-0.169, -0.085]
+   per-agent MAE (orig): pass@1 NPMLE 0.090; pass^2 G 0.037, beta 0.019; pass^4 G 0.071, beta 0.030, homog 0.136
+   location error delta (median over agents with 0.05<pass@1<0.95): +0.85 [-1.65, +7.63]
+
+train T < 4 h, target >= 4 h: target tasks (orig) 55, mean obs pass@1 0.206, mean obs pass^4 0.130, median window k 1.81 [+1.553, +2.315]
+   pass@1 forecast error  NPMLE +0.022 [-0.082, +0.178] | METR logistic +0.017 [-0.097, +0.128]
+   given observed pass@1: pass^2 error  G-transfer +0.007 [-0.016, +0.021] | beta(H_train) +0.008 [-0.005, +0.018] | homogeneous -0.087 [-0.097, -0.064]
+                          pass^4 error  G-transfer +0.008 [-0.031, +0.034] | beta(H_train) +0.014 [-0.008, +0.032] | homogeneous -0.116 [-0.143, -0.072]
+   per-agent MAE (orig): pass@1 NPMLE 0.094; pass^2 G 0.026, beta 0.015; pass^4 G 0.041, beta 0.023, homog 0.116
+   location error delta (median over agents with 0.05<pass@1<0.95): +4.43 [-2.21, +8.62]
+
+train T < 4 h, target >= 4 h, never-solved targets removed*: target tasks (orig) 42, mean obs pass@1 0.270, mean obs pass^4 0.171, median window k 1.81 [+1.553, +2.315]
+   pass@1 forecast error  NPMLE -0.042 [-0.152, +0.116] | METR logistic -0.047 [-0.166, +0.065]
+   given observed pass@1: pass^2 error  G-transfer +0.018 [-0.003, +0.032] | beta(H_train) +0.018 [+0.004, +0.033] | homogeneous -0.084 [-0.093, -0.067]
+                          pass^4 error  G-transfer +0.031 [-0.013, +0.055] | beta(H_train) +0.031 [+0.006, +0.056] | homogeneous -0.128 [-0.148, -0.091]
+   per-agent MAE (orig): pass@1 NPMLE 0.091; pass^2 G 0.033, beta 0.021; pass^4 G 0.057, beta 0.033, homog 0.128
+   location error delta (median over agents with 0.05<pass@1<0.95): -0.56 [-3.06, +6.71]
+
+train T < 4 h, target [4 h, 16 h): target tasks (orig) 50, mean obs pass@1 0.221, mean obs pass^4 0.142, median window k 1.81 [+1.553, +2.315]
+   pass@1 forecast error  NPMLE +0.009 [-0.096, +0.167] | METR logistic +0.010 [-0.110, +0.126]
+   given observed pass@1: pass^2 error  G-transfer +0.009 [-0.018, +0.020] | beta(H_train) +0.008 [-0.004, +0.019] | homogeneous -0.090 [-0.100, -0.069]
+                          pass^4 error  G-transfer +0.013 [-0.036, +0.036] | beta(H_train) +0.015 [-0.007, +0.033] | homogeneous -0.124 [-0.151, -0.080]
+   per-agent MAE (orig): pass@1 NPMLE 0.088; pass^2 G 0.030, beta 0.017; pass^4 G 0.050, beta 0.024, homog 0.124
+   location error delta (median over agents with 0.05<pass@1<0.95): +2.63 [-2.28, +8.57]
+
+train T < 4 h, target [4 h, 16 h), never-solved targets removed*: target tasks (orig) 39, mean obs pass@1 0.284, mean obs pass^4 0.183, median window k 1.81 [+1.553, +2.315]
+   pass@1 forecast error  NPMLE -0.054 [-0.163, +0.107] | METR logistic -0.054 [-0.176, +0.063]
+   given observed pass@1: pass^2 error  G-transfer +0.018 [-0.002, +0.030] | beta(H_train) +0.019 [+0.005, +0.034] | homogeneous -0.084 [-0.092, -0.067]
+                          pass^4 error  G-transfer +0.031 [-0.011, +0.054] | beta(H_train) +0.033 [+0.007, +0.059] | homogeneous -0.132 [-0.153, -0.098]
+   per-agent MAE (orig): pass@1 NPMLE 0.093; pass^2 G 0.035, beta 0.021; pass^4 G 0.061, beta 0.035, homog 0.132
+   location error delta (median over agents with 0.05<pass@1<0.95): -0.80 [-2.99, +6.62]
+
+Location error delta by target band, training on T < 1 h (point estimates; agents with 0.05 < pass@1 < 0.95 in BOTH [1h,4h) and [4h,16h)).  If the departure were a one-off step, delta would be equal across bands; if the slope stays steeper, delta grows with log T.
+  SWAA included in training: 14 agents; median delta [1h,4h) +2.33, [4h,16h) +1.22; extra local slope between the two bands (median) -0.43, positive for 6/14; median window k 1.47
+  SWAA excluded in training: 14 agents; median delta [1h,4h) +2.70, [4h,16h) +1.78; extra local slope between the two bands (median) -0.45, positive for 6/14; median window k 1.29

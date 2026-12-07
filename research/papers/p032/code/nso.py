@@ -386,7 +386,7 @@ def qs_hazard(qfun, k, rho, c=1.0):
 
 
 def R_k(q, rho):
-    """Lower-bound rate of Theorem 3: prod_i P(all trusted overseers at distances
+    """Lower-bound rate of Theorem 1 (propagation hazard): prod_i P(all trusted overseers at distances
     i..k miss) under the one-factor copula."""
     q = np.asarray(q, float); k = len(q)
     out = 1.0

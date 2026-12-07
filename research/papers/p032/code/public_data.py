@@ -9,12 +9,13 @@ numpy globals the file uses. TruthfulQA (stored as probabilities) is not used.
 Questions (Sec. 7 of the paper):
   Q1  Does a one-factor Gaussian copula fitted to PAIRS of models predict how fast the
       probability that ALL r models fail an item decays with r (the quantity that sets
-      the cost exponents of Theorems 5-7)?
+      the budget exponents of Theorems 2-4)?
   Q2  Are errors of same-lineage models (fine-tunes of one base model; a proxy for
       same-generation copies, rho_s) more correlated than errors of different-lineage
       models of the same accuracy (rho)?
   Q3  How does error correlation vary with the accuracy gap between two models?
-Usage: python3 public_data.py   (writes ../results/r2_public_*.json, fig_r2_public.png)
+Usage: python3 public_data.py            (writes ../results/r2_public_data.json, fig_r2_public.png)
+       python3 public_data.py drop 0.9   (robustness: drop items >= 90% of models fail)
 """
 from __future__ import annotations
 
@@ -110,7 +111,9 @@ def onefactor_Mr(qs, rho):
     return float(np.exp(logsumexp(LPHI + L)))
 
 
-def main():
+def main(drop_floor=None):
+    """drop_floor: if set (e.g. 0.9), items that at least this fraction of ALL models fail
+    are removed first (a robustness check against mislabeled or unanswerable items)."""
     D = np.load(DATA, allow_pickle=False)
     models = D["models"]
     lin = np.array([lineage(m) for m in models])
@@ -120,6 +123,9 @@ def main():
            "bench": {}}
     for b in BENCH:
         Y = D[b].astype(bool)                         # items x models, True = correct
+        n_raw = Y.shape[0]
+        if drop_floor is not None:
+            Y = Y[(~Y).mean(1) < drop_floor]
         E = ~Y
         acc = Y.mean(0)
         nI = Y.shape[0]
@@ -185,13 +191,15 @@ def main():
             return float(-(np.log(v[i2]) - np.log(v[i1])) / (np.log(r2) - np.log(r1)))
         rmax = rs[-1]
         res["bench"][b] = dict(
-            n_items=int(nI), band=[float(band_lo), float(band_hi)], n_band=int(len(band)),
+            n_items=int(nI), n_items_raw=int(n_raw), band=[float(band_lo), float(band_hi)], n_band=int(len(band)),
             mean_err_band=float(E[:, band].mean()), rho_hat_band=rho_hat,
             rho_band_iqr=[float(np.percentile(rho_pairs, 25)), float(np.percentile(rho_pairs, 75))],
             items_failed_by_95pct=floor_all,
             r=rs, M_emp=emp, M_onefactor=pred, M_indep=pred0,
             slope_emp_8_to_max=slope(8, rmax, emp), slope_pred_8_to_max=slope(8, rmax, pred),
             ratio_emp_over_pred_at_rmax=emp[-1] / pred[-1],
+            ratio_emp_over_indep_at_rmax=emp[-1] / pred0[-1],
+            asymptotic_exponent_onefactor=(1 - rho_hat) / rho_hat,
             same_lineage=dict(n=int(len(rs_same)), median=float(np.median(rs_same)) if len(rs_same) else None,
                               iqr=[float(np.percentile(rs_same, 25)), float(np.percentile(rs_same, 75))] if len(rs_same) else None),
             diff_lineage=dict(n=int(len(rs_diff)), median=float(np.median(rs_diff)) if len(rs_diff) else None,
@@ -213,8 +221,12 @@ def main():
                                                          float(np.percentile(boots, 97.5))]
         print(b, json.dumps({k: v for k, v in res["bench"][b].items()
                              if k not in ("M_emp", "M_onefactor", "M_indep", "r", "rho_by_acc_gap")}), flush=True)
-    with open(os.path.join(OUT, "r2_public_data.json"), "w") as f:
+    tag = "" if drop_floor is None else f"_drop{int(round(100 * drop_floor))}"
+    res["drop_floor"] = drop_floor
+    with open(os.path.join(OUT, f"r2_public_data{tag}.json"), "w") as f:
         json.dump(res, f, indent=1)
+    if drop_floor is not None:
+        return
     # figure
     import matplotlib
     matplotlib.use("Agg")
@@ -243,5 +255,7 @@ if __name__ == "__main__":
     import sys
     if len(sys.argv) > 2 and sys.argv[1] == "extract":
         extract(sys.argv[2])
+    elif len(sys.argv) > 2 and sys.argv[1] == "drop":
+        main(drop_floor=float(sys.argv[2]))
     else:
         main()

@@ -22,11 +22,16 @@ python3 certify_robust.py                 # exposure-law robustness, where desig
 python3 opendata_ratio_exposure.py        # designer/sample ratio vs n and m
 python3 run_exposure_rules.py             # exposure-normalised proportional rules
 python3 run_routing_sim.py                # uniform vs rank-aware vs cutoff-proximity routing
+python3 run_estimand.py                   # round 3: realised-electorate (conditional-on-participants) estimand, ~2.5 min
+python3 run_thinning.py                   # round 3: within-process thinning test of exposure vs headcount, ~1 min
+python3 validate_seat_test.py             # round 3: size of the IUT seat test at least-favourable configurations, ~25 min (1 thread)
 python3 make_figures.py; python3 make_figures_cert.py
 ```
 
 ## Files
 - `constlib.py`: loaders, opinion-group clustering, estimators, aggregation rules, designer multiverse, swap distances, JR audit.
+- Round 3: `certify.py` adds the Agresti-Coull variance floor/centre (`m=` argument), the intersection-union
+  seat test `seat_test`, and the exact oracle ceiling `np_ceiling` (Theorem 1). run_certify.py takes ~2.5 min on 4 cores.
 - `certify.py`: participant-bootstrap rank-confidence sets (pairwise differences, marginal/simultaneous; Mogstad et al. 2024),
   bootstrap stability, threshold certification.
 - Seeds: CCAI bootstrap 20261122; k-means seed fixed at 0 across bootstrap draws (decoupled from the draw index);

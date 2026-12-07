@@ -10,7 +10,7 @@ from scipy.stats import betabinom
 from scipy.optimize import minimize
 sys.path.insert(0, os.path.dirname(__file__))
 from constlib import load_ccai
-from certify import certify
+from certify import certify, seat_test
 HERE = os.path.dirname(os.path.abspath(__file__)); RES = os.path.join(HERE, '..', 'results')
 V, cm, _ = load_ccai(os.path.join(HERE, '..', 'data', 'ccai'))
 S = ~np.isnan(V); seen = S.sum(0); ag = (V == 1).sum(0)
@@ -27,15 +27,21 @@ BATCH = 2750
 def evaluate(a, m):
     ph = a / m
     T = rng.binomial(np.broadcast_to(m, (400, M)), np.broadcast_to(ph, (400, M))) / m
-    r = certify(None, None, K, T=T, full=ph, mode='marginal')
+    r = certify(None, None, K, T=T, full=ph, mode='marginal', m=m)    # round 3: Agresti-Coull floor
+    r0 = certify(None, None, K, T=T, full=ph, mode='marginal')        # round-2 procedure (no floor)
+    sb = seat_test(ph, T, K, m=m)
     return dict(cert_in=int(r['cin'].sum()), cert_in_wrong=int((r['cin'] & ~truth_in).sum()),
+                cert_in_nofloor=int(r0['cin'].sum()), cert_in_nofloor_wrong=int((r0['cin'] & ~truth_in).sum()),
+                cert_in_nofloor_boundary=int((r0['cin'] & (ph == 1)).sum()),
+                seat_in=int(sb['cin'].sum()), seat_in_wrong=int((sb['cin'] & ~truth_in).sum()),
+                seat_out=int(sb['cout'].sum()), seat_out_wrong=int((sb['cout'] & truth_in).sum()),
                 cert_out=int(r['cout'].sum()), cert_out_wrong=int((r['cout'] & truth_in).sum()),
                 stable_in=int((r['pi'] >= .95).sum()), contested=int(((r['pi'] > .05) & (r['pi'] < .95)).sum()))
 
 rows = []
 for mult in (1, 2, 4, 8):
     budget = BASE * mult
-    for rep in range(4):
+    for rep in range(int(os.environ.get('NREP', 10))):
         # uniform arm
         m = np.full(M, budget // M); a = rng.binomial(m, p)
         rows.append(dict(arm='uniform', mult=mult, rep=rep, budget=int(m.sum()), **evaluate(a, m)))
@@ -65,6 +71,7 @@ for mult in (1, 2, 4, 8):
         print(rows[-3:], flush=True)
 df = pd.DataFrame(rows); df.to_csv(os.path.join(RES, 'routing_sim.csv'), index=False)
 summ = df.groupby(['arm', 'mult']).mean(numeric_only=True).round(2).reset_index()
-json.dump(dict(eb_prior=[float(al), float(be)], base_budget=BASE, summary=summ.to_dict('records')),
+sd = df.groupby(['arm', 'mult']).std(numeric_only=True).round(2).reset_index()
+json.dump(dict(eb_prior=[float(al), float(be)], base_budget=BASE, summary=summ.to_dict('records'), sd=sd.to_dict('records')),
           open(os.path.join(RES, 'routing_sim.json'), 'w'), indent=1)
 print(summ.to_string())

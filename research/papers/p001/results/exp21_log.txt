@@ -1,0 +1,24 @@
+c4_original table1_protocol n=5 E=1.508 eta=0.1212 in-sample sd=0.0026
+    c4_original-open_lm_1b-1.0   C=2.49e+20 M=20 relerr=-0.78% logres=+0.0078 rho=0.428 P_hat=1.162 P(+-0.7%)=1.14/0.87
+    c4_original-open_lm_1b-4.0   C=9.95e+20 M=80 relerr=+1.50% logres=-0.0149 rho=0.399 P_hat=0.733 P(+-0.7%)=1.15/0.87
+    c4_original-open_lm_7b-1.0   C=5.70e+21 M=20 relerr=-4.30% logres=+0.0439 rho=0.338 P_hat=2.793 P(+-0.7%)=1.18/0.84
+c4_original all_small_runs n=31 E=1.028 eta=0.1001 in-sample sd=0.0272
+    c4_original-open_lm_1b-1.0   C=2.49e+20 M=20 relerr=-0.94% logres=+0.0094 rho=0.609 P_hat=1.167 P(+-0.7%)=1.12/0.89
+    c4_original-open_lm_1b-4.0   C=9.95e+20 M=80 relerr=-1.14% logres=+0.0114 rho=0.579 P_hat=1.217 P(+-0.7%)=1.13/0.89
+    c4_original-open_lm_7b-1.0   C=5.70e+21 M=20 relerr=-7.64% logres=+0.0795 rho=0.533 P_hat=4.226 P(+-0.7%)=1.14/0.88
+rpj table1_protocol n=5 E=1.837 eta=0.1364 in-sample sd=0.0026
+    rpj-open_lm_1b-1.0           C=2.49e+20 M=20 relerr=-0.11% logres=+0.0011 rho=0.336 P_hat=1.024 P(+-0.7%)=1.16/0.86
+    rpj-open_lm_1b-32.0          C=7.96e+21 M=640 relerr=+0.71% logres=-0.0071 rho=0.271 P_hat=0.824 P(+-0.7%)=1.21/0.83
+    rpj-open_lm_7b-1.0           C=5.70e+21 M=20 relerr=+0.73% logres=-0.0073 rho=0.248 P_hat=0.804 P(+-0.7%)=1.23/0.81
+rpj all_small_runs n=32 E=1.460 eta=0.1113 in-sample sd=0.0278
+    rpj-open_lm_1b-1.0           C=2.49e+20 M=20 relerr=+0.90% logres=-0.0090 rho=0.477 P_hat=0.844 P(+-0.7%)=1.14/0.88
+    rpj-open_lm_1b-32.0          C=7.96e+21 M=640 relerr=-2.75% logres=+0.0279 rho=0.400 P_hat=1.848 P(+-0.7%)=1.17/0.85
+    rpj-open_lm_7b-1.0           C=5.70e+21 M=20 relerr=-0.97% logres=+0.0098 rho=0.392 P_hat=1.249 P(+-0.7%)=1.17/0.85
+rw_original table1_protocol n=5 E=1.734 eta=0.1272 in-sample sd=0.0011
+    rw_original-open_lm_1b-1.0   C=2.49e+20 M=20 relerr=-0.56% logres=+0.0056 rho=0.369 P_hat=1.126 P(+-0.7%)=1.16/0.86
+    rw_original-open_lm_1b-16.0  C=3.98e+21 M=320 relerr=-0.01% logres=+0.0001 rho=0.315 P_hat=1.001 P(+-0.7%)=1.19/0.84
+    rw_original-open_lm_7b-1.0   C=5.70e+21 M=20 relerr=-1.62% logres=+0.0163 rho=0.282 P_hat=1.563 P(+-0.7%)=1.21/0.82
+rw_original all_small_runs n=32 E=1.563 eta=0.1141 in-sample sd=0.0249
+    rw_original-open_lm_1b-1.0   C=2.49e+20 M=20 relerr=+1.05% logres=-0.0104 rho=0.440 P_hat=0.811 P(+-0.7%)=1.15/0.87
+    rw_original-open_lm_1b-16.0  C=3.98e+21 M=320 relerr=-1.09% logres=+0.0109 rho=0.376 P_hat=1.288 P(+-0.7%)=1.18/0.85
+    rw_original-open_lm_7b-1.0   C=5.70e+21 M=20 relerr=-1.29% logres=+0.0130 rho=0.355 P_hat=1.373 P(+-0.7%)=1.19/0.84

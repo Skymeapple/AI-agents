@@ -45,3 +45,14 @@ All random seeds are fixed.
 | `exp20_translation_numbers.py` | Small analytic quantities quoted in the text. | <1 s |
 
 Exp. 12 is also run by `../results/run_logs/run_all_r1.sh` from revision 2 on (it was missing). Exp. 1 reproduces byte-identically (checked by the round-2 reviewer).
+
+## Revision 3 (run after Revision 2; `../results/run_logs/run_all_r3.sh`, about 10 min on 4 cores)
+
+| script | what it does | runtime |
+|---|---|---|
+| `exp21_gadre_own_law.py` | Gadre et al.'s own Eq. (4) fitted to their Table-1 five-run set (and to all small runs), C4 eval; forecasts of held-out 1.4B/6.9B runs, compute-equivalent penalties, value of a 0.7% error. | ~5 s |
+| `exp22_lecam_bound.py` | Theorem 2: exact two-point (Neyman-Pearson / Le Cam) bound on any test, Chinchilla design under four noise models, Gadre Table-1 and all-small-run designs; comparison with Theorem 1 at the Cramer-Rao s. Uses 4 processes. | ~7 min |
+| `exp23_ladder_gamma_transfer.py` | Size of the three-rung ladder under exponent mismatch; four-rung gamma-free test (Prop. 5): closed form vs Monte Carlo, delta_min, size robustness. | ~1 min |
+| `exp24_revision3_numbers.py` | Small derived numbers: Exp. 14 agreement on non-saturated cells, frontier-noise effect on C_dagger, compute value of 0.7% error, Table 6 Wilson intervals. | <1 s |
+| `exp25_highs_montecarlo.py` | Monte Carlo of the forecast check on the real 240-run design at noise 7.5e-3 (1,000 replicates). | ~30 s |
+| `fig11_minimax_and_ladders.py` | Fig. 11 from Exps. 22 and 23. | <5 s |

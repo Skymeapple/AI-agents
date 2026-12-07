@@ -1,0 +1,109 @@
+Revision-2 MLP grid: certified brackets from graded rewrite families
+coverage = LB <= theta_D <= UB (no slack), Wilson 95% CI; width = UB-LB; UB=1 when no over-shot dose is certified
+perfect-LB valid = old one-sided bound at d=1 (theta_R - 1.96 SE <= theta_D)
+
+=== family=style readout=can ===
+config                       n    thD       perfLB valid   bracket coverage  UB cert  width  LBgain  pt MAE  pt bias full MAE maxmiss
+sat rho=0.0                 12  0.980  11/12 [0.65,0.99]  12/12 [0.76,1.00]  12/12   0.031  -0.017   0.004   +0.001    0.002   0.000
+sat rho=0.25                12  0.985  12/12 [0.76,1.00]  11/12 [0.65,0.99]  12/12   0.019  +0.077   0.002   +0.000    0.083   0.001
+sat rho=0.5                 12  0.986  12/12 [0.76,1.00]  12/12 [0.76,1.00]   0/12   0.093  +0.211     nan     +nan    0.278   0.000  (pt defined 0/12)
+unsat rho=0.0               12  0.684   8/12 [0.39,0.86]  10/12 [0.55,0.95]  12/12   0.086  -0.019   0.023   +0.020    0.013   0.027
+unsat rho=0.25              12  0.689  12/12 [0.76,1.00]  10/12 [0.55,0.95]  10/12   0.127  +0.119   0.021   -0.000    0.150   0.029  (pt defined 11/12)
+unsat rho=0.5               12  0.711  12/12 [0.76,1.00]  12/12 [0.76,1.00]   0/12   0.477  +0.135     nan     +nan    0.314   0.000  (pt defined 0/12)
+unsat-decoupled rho=0.25    10  0.686  10/10 [0.72,1.00]   0/10 [0.00,0.28]  10/10   0.074  -0.000   0.080   -0.080    0.111   0.114
+unsat-decoupled rho=0.5     10  0.715  10/10 [0.72,1.00]   0/10 [0.00,0.28]  10/10   0.070  -0.004   0.208   -0.208    0.233   0.217
+unsat-interaction rho=0.0   10  0.668   8/10 [0.49,0.94]   9/10 [0.60,0.98]  10/10   0.086  -0.026   0.019   -0.003    0.021   0.013
+unsat-interaction rho=0.25  10  0.697  10/10 [0.72,1.00]   9/10 [0.60,0.98]  10/10   0.086  +0.010   0.021   -0.015    0.059   0.039
+unsat-kappa0 rho=0.0        10  0.450   7/10 [0.40,0.89]   9/10 [0.60,0.98]   4/10   0.614  -0.301   0.011   +0.001    0.012   0.007  (pt defined 5/10)
+unsat-tent rho=0.0          10  0.387   8/10 [0.49,0.94]   0/10 [0.00,0.28]  10/10  -0.041  +0.017   0.023   -0.020    0.019   0.092
+unsat-tent rho=0.25         10  0.352   0/10 [0.00,0.28]   1/10 [0.02,0.40]   9/10   0.048  -0.048   0.045   +0.015    0.073   0.088  (pt defined 9/10)
+
+=== family=style readout=probe ===
+config                       n    thD       perfLB valid   bracket coverage  UB cert  width  LBgain  pt MAE  pt bias full MAE maxmiss
+sat rho=0.0                 12  0.980  11/12 [0.65,0.99]   2/12 [0.05,0.45]  12/12   0.008  +0.013   0.015   +0.015    0.002   0.025
+sat rho=0.25                12  0.985  12/12 [0.76,1.00]   4/12 [0.14,0.61]  10/12   0.010  +0.089   0.007   +0.004    0.083   0.012  (pt defined 11/12)
+sat rho=0.5                 12  0.986  12/12 [0.76,1.00]  11/12 [0.65,0.99]   1/12   0.093  +0.210   0.016   -0.016    0.278   0.011  (pt defined 1/12)
+unsat rho=0.0               12  0.684   8/12 [0.39,0.86]   5/12 [0.19,0.68]  12/12   0.079  +0.035   0.072   +0.072    0.013   0.123
+unsat rho=0.25              12  0.689  12/12 [0.76,1.00]   6/12 [0.25,0.75]  10/12   0.102  +0.120   0.022   -0.011    0.150   0.031  (pt defined 10/12)
+unsat rho=0.5               12  0.711  12/12 [0.76,1.00]  12/12 [0.76,1.00]   0/12   0.477  +0.135     nan     +nan    0.314   0.000  (pt defined 0/12)
+unsat-decoupled rho=0.25    10  0.686  10/10 [0.72,1.00]   4/10 [0.17,0.69]   9/10   0.098  +0.131   0.039   +0.036    0.111   0.109  (pt defined 9/10)
+unsat-decoupled rho=0.5     10  0.715  10/10 [0.72,1.00]   3/10 [0.11,0.60]   7/10   0.164  +0.124   0.118   -0.115    0.233   0.155  (pt defined 7/10)
+unsat-interaction rho=0.0   10  0.668   8/10 [0.49,0.94]   1/10 [0.02,0.40]  10/10   0.081  +0.085   0.098   +0.098    0.021   0.115
+unsat-interaction rho=0.25  10  0.697  10/10 [0.72,1.00]   2/10 [0.06,0.51]  10/10   0.081  +0.087   0.062   +0.058    0.059   0.059
+unsat-kappa0 rho=0.0        10  0.450   7/10 [0.40,0.89]   4/10 [0.17,0.69]   6/10   0.217  +0.001   0.015   -0.004    0.012   0.032  (pt defined 6/10)
+unsat-tent rho=0.0          10  0.387   8/10 [0.49,0.94]   0/10 [0.00,0.28]  10/10  -0.020  -0.025   0.053   -0.053    0.019   0.112
+unsat-tent rho=0.25         10  0.352   0/10 [0.00,0.28]   1/10 [0.02,0.40]   9/10   0.058  -0.069   0.023   -0.008    0.073   0.062
+
+=== family=intensify readout=can ===
+config                       n    thD       perfLB valid   bracket coverage  UB cert  width  LBgain  pt MAE  pt bias full MAE maxmiss
+sat rho=0.0                 12  0.980   7/12 [0.32,0.81]  11/12 [0.65,0.99]  12/12   0.035  -0.027   0.006   -0.006    0.003   0.001
+sat rho=0.25                12  0.985  12/12 [0.76,1.00]  11/12 [0.65,0.99]  12/12   0.024  +0.061   0.004   -0.004    0.075   0.001
+sat rho=0.5                 12  0.986  12/12 [0.76,1.00]  12/12 [0.76,1.00]   0/12   0.083  +0.197     nan     +nan    0.255   0.000  (pt defined 0/12)
+unsat rho=0.0               12  0.684   8/12 [0.39,0.86]   4/12 [0.14,0.61]  12/12   0.083  +0.039   0.059   +0.059    0.030   0.064
+unsat rho=0.25              12  0.689  12/12 [0.76,1.00]   9/12 [0.47,0.91]   7/12   0.214  +0.165   0.030   +0.024    0.171   0.056  (pt defined 7/12)
+unsat rho=0.5               12  0.711  12/12 [0.76,1.00]  12/12 [0.76,1.00]   0/12   0.494  +0.124     nan     +nan    0.321   0.000  (pt defined 0/12)
+unsat-decoupled rho=0.25    10  0.686  10/10 [0.72,1.00]   8/10 [0.49,0.94]   9/10   0.121  +0.110   0.020   -0.017    0.157   0.010
+unsat-decoupled rho=0.5     10  0.715  10/10 [0.72,1.00]   3/10 [0.11,0.60]   7/10   0.207  +0.127   0.135   -0.135    0.287   0.144  (pt defined 8/10)
+unsat-interaction rho=0.0   10  0.668   8/10 [0.49,0.94]   6/10 [0.31,0.83]  10/10   0.097  +0.038   0.040   +0.040    0.041   0.051
+unsat-interaction rho=0.25  10  0.697  10/10 [0.72,1.00]  10/10 [0.72,1.00]  10/10   0.119  +0.070   0.044   +0.035    0.087   0.000
+unsat-kappa0 rho=0.0        10  0.450   5/10 [0.24,0.76]   9/10 [0.60,0.98]   1/10   0.752  -0.236   0.035   +0.035    0.037   0.031  (pt defined 2/10)
+unsat-tent rho=0.0          10  0.387   7/10 [0.40,0.89]  10/10 [0.72,1.00]   0/10   0.885  -0.237     nan     +nan    0.045   0.000  (pt defined 0/10)
+unsat-tent rho=0.25         10  0.352   0/10 [0.00,0.28]  10/10 [0.72,1.00]   0/10   0.741  -0.150     nan     +nan    0.066   0.000  (pt defined 0/10)
+
+=== family=intensify readout=probe ===
+config                       n    thD       perfLB valid   bracket coverage  UB cert  width  LBgain  pt MAE  pt bias full MAE maxmiss
+sat rho=0.0                 12  0.980   7/12 [0.32,0.81]   4/12 [0.14,0.61]  12/12   0.010  +0.008   0.013   +0.013    0.003   0.043
+sat rho=0.25                12  0.985  12/12 [0.76,1.00]   6/12 [0.25,0.75]  12/12   0.012  +0.077   0.008   +0.002    0.075   0.011
+sat rho=0.5                 12  0.986  12/12 [0.76,1.00]  10/12 [0.55,0.95]   2/12   0.085  +0.192   0.028   -0.028    0.255   0.021  (pt defined 3/12)
+unsat rho=0.0               12  0.684   8/12 [0.39,0.86]   1/12 [0.01,0.35]  10/12   0.086  +0.087   0.070   +0.070    0.030   0.184  (pt defined 10/12)
+unsat rho=0.25              12  0.689  12/12 [0.76,1.00]   6/12 [0.25,0.75]   9/12   0.112  +0.153   0.035   -0.013    0.171   0.053  (pt defined 9/12)
+unsat rho=0.5               12  0.711  12/12 [0.76,1.00]  12/12 [0.76,1.00]   0/12   0.494  +0.124     nan     +nan    0.321   0.000  (pt defined 0/12)
+unsat-decoupled rho=0.25    10  0.686  10/10 [0.72,1.00]   4/10 [0.17,0.69]   8/10   0.129  +0.186   0.049   +0.045    0.157   0.078  (pt defined 8/10)
+unsat-decoupled rho=0.5     10  0.715  10/10 [0.72,1.00]   5/10 [0.24,0.76]   6/10   0.205  +0.138   0.140   -0.140    0.287   0.168  (pt defined 7/10)
+unsat-interaction rho=0.0   10  0.668   8/10 [0.49,0.94]   0/10 [0.00,0.28]  10/10   0.079  +0.124   0.120   +0.120    0.041   0.224
+unsat-interaction rho=0.25  10  0.697  10/10 [0.72,1.00]   3/10 [0.11,0.60]  10/10   0.070  +0.140   0.082   +0.079    0.087   0.125
+unsat-kappa0 rho=0.0        10  0.450   5/10 [0.24,0.76]   1/10 [0.02,0.40]   6/10   0.215  +0.000   0.028   -0.003    0.037   0.053  (pt defined 7/10)
+unsat-tent rho=0.0          10  0.387   7/10 [0.40,0.89]   0/10 [0.00,0.28]  10/10  -0.041  -0.069   0.123   -0.123    0.045   0.252
+unsat-tent rho=0.25         10  0.352   0/10 [0.00,0.28]   6/10 [0.31,0.83]   4/10   0.444  -0.127   0.045   -0.045    0.066   0.108  (pt defined 4/10)
+
+=== point estimators, MAE (mean signed error) per configuration ===
+config                        perfect d=1       steer L1           MRDE   canary-calib meanmatch-pre*
+sat rho=0.0                 0.002 (-0.001)  0.014 (+0.014)  0.008 (+0.008)  0.004 (+0.001)  0.002 (-0.001)
+sat rho=0.25                0.083 (-0.083)  0.008 (+0.007)  0.011 (-0.010)  0.002 (+0.000)  0.001 (-0.000)
+sat rho=0.5                 0.278 (-0.278)  0.014 (-0.012)  0.069 (-0.069)            n/a  0.001 (-0.001)
+unsat rho=0.0               0.013 (+0.002)  0.058 (+0.057)  0.062 (+0.062)  0.023 (+0.020)  0.005 (-0.003)
+unsat rho=0.25              0.150 (-0.150)  0.034 (-0.010)  0.026 (-0.013)  0.021 (-0.000)  0.004 (+0.001)
+unsat rho=0.5               0.314 (-0.314)  0.076 (-0.044)  0.125 (-0.125)            n/a  0.004 (-0.003)
+unsat-decoupled rho=0.25    0.111 (-0.111)  0.025 (+0.023)  0.030 (+0.029)  0.080 (-0.080)  0.004 (+0.001)
+unsat-decoupled rho=0.5     0.233 (-0.233)  0.046 (-0.042)  0.071 (-0.071)  0.208 (-0.208)  0.004 (-0.003)
+unsat-interaction rho=0.0   0.021 (-0.014)  0.054 (+0.054)  0.066 (+0.066)  0.019 (-0.003)  0.005 (-0.004)
+unsat-interaction rho=0.25  0.059 (-0.059)  0.063 (+0.063)  0.063 (+0.059)  0.021 (-0.015)  0.005 (+0.000)
+unsat-kappa0 rho=0.0        0.012 (+0.005)  0.022 (+0.005)  0.022 (+0.003)  0.011 (+0.001)  0.005 (+0.002)
+unsat-tent rho=0.0          0.019 (-0.007)  0.041 (-0.009)  0.037 (+0.004)  0.023 (-0.020)  0.006 (+0.004)
+unsat-tent rho=0.25         0.073 (+0.073)  0.119 (+0.109)  0.157 (+0.157)  0.045 (+0.015)  0.004 (+0.000)
+* pre-activation mean matching exploits the additive first layer of the MLP (see Sec. 6.7); it is an oracle-like reference
+
+=== auditor-visible falsification of the assumptions (style family) ===
+sat rho=0.0                empty bracket 0/12  non-monotone dose curve 0/12  either 0/12 [0.00,0.24]
+sat rho=0.25               empty bracket 0/12  non-monotone dose curve 0/12  either 0/12 [0.00,0.24]
+sat rho=0.5                empty bracket 0/12  non-monotone dose curve 0/12  either 0/12 [0.00,0.24]
+unsat rho=0.0              empty bracket 0/12  non-monotone dose curve 0/12  either 0/12 [0.00,0.24]
+unsat rho=0.25             empty bracket 0/12  non-monotone dose curve 0/12  either 0/12 [0.00,0.24]
+unsat rho=0.5              empty bracket 0/12  non-monotone dose curve 0/12  either 0/12 [0.00,0.24]
+unsat-decoupled rho=0.25   empty bracket 0/10  non-monotone dose curve 0/10  either 0/10 [0.00,0.28]
+unsat-decoupled rho=0.5    empty bracket 0/10  non-monotone dose curve 0/10  either 0/10 [0.00,0.28]
+unsat-interaction rho=0.0  empty bracket 0/10  non-monotone dose curve 0/10  either 0/10 [0.00,0.28]
+unsat-interaction rho=0.25 empty bracket 0/10  non-monotone dose curve 0/10  either 0/10 [0.00,0.28]
+unsat-kappa0 rho=0.0       empty bracket 0/10  non-monotone dose curve 4/10  either 4/10 [0.17,0.69]
+unsat-tent rho=0.0         empty bracket 10/10  non-monotone dose curve 10/10  either 10/10 [0.72,1.00]
+unsat-tent rho=0.25        empty bracket 8/10  non-monotone dose curve 10/10  either 10/10 [0.72,1.00]
+
+=== certification audit against simulator ground truth (style family, monotone coupled organisms with kappa>0) ===
+a dose certified "lower" should have true mean belief gap > 0; certified "upper" should have gap < 0
+can: lower-certified doses 729, wrong sign 17; upper-certified doses 528, wrong sign 20
+probe: lower-certified doses 815, wrong sign 86; upper-certified doses 450, wrong sign 13
+
+=== pooled: monotone, coupled canary, kappa>0 (n=92 organisms, style family) ===
+canary coverage 85/92 [0.85,0.96]; probe coverage 43/92 [0.37,0.57]; discordant canary-only 45, probe-only 3, exact McNemar p=1.3e-10
+canary brackets certified on both sides: 66/92; coverage among them 59/66 [0.80,0.95]; mean width among them 0.062
+canary misses: max excess 0.039, mean excess among misses 0.021

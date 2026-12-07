@@ -10,7 +10,8 @@ has |E_p Z - pass@k(p)| = (1-p)^r |Q(w) - w^q| <= ||Q - w^q||_[0,1] =: beta  for
 values Z(0..n).  A 1-eps interval valid for every F and for fixed non-identical tasks is
     mean_i Z(X_i) -/+ (beta + dev),   dev = (max Z - min Z) sqrt(ln(2/eps) / (2M))       (Hoeffding),
 or with an empirical-Bernstein deviation (Maurer & Pontil 2009) for data-adaptive widths.
-beta is evaluated rigorously: fine grid in w plus a Markov-inequality Lipschitz slack.
+beta is evaluated rigorously: fine grid in w plus a Markov-inequality Lipschitz slack plus a floating-point
+rounding bound (revision r3).
 """
 import numpy as np
 import mpmath as mp
@@ -58,8 +59,11 @@ def rigorous_beta(coef, q, ngrid=200001):
     Qv = np.polynomial.polynomial.polyval(w, cf)
     err = np.max(np.abs(Qv - w ** q))
     Qn = np.max(np.abs(Qv))
-    lip = 2 * L * L * (Qn + err + 1e-9) * 1.01 + q
-    return float(err + lip * 0.5 / (ngrid - 1))
+    # r3 (reviewer m6): floating-point error of evaluating the (exact, mp) polynomial with float coefficients:
+    # coefficient rounding + Horner's rule, <= (2L+3) u sum_j |c_j| (u = 2^-53); <= 1.3e-5 for L <= 14 in our designs.
+    rnd = (2 * L + 3) * (np.finfo(float).eps / 2) * float(sum(abs(c) for c in coef)) * 1.01
+    lip = 2 * L * L * (Qn + err + rnd + 1e-9) * 1.01 + q
+    return float(err + rnd + lip * 0.5 / (ngrid - 1))
 
 
 def z_values(coef, n, k, L):

@@ -1,298 +1,430 @@
-# Depth Is Linear, Breadth Is Logarithmic: How Far Can a Test-Time-Compute Evaluation See?
+# Early Stopping Halves the Reach of Pass@k Extrapolation: Sharp Limits for Forecasting Test-Time Compute
 
 **Target venue:** NeurIPS 2027 (main track; theory + evaluation methodology)
 
 **Code and data:** `code/` (run instructions in `README.md`). Every number below that is not attributed to a cited source was produced by that code and is stored under `results/`. Real data are public: per-problem counts from the Large Language Monkeys release [Brown et al., 2024] and attempt-level Best-of-N jailbreaking logs [Hughes et al., 2024], both taken from the public code release of Schaeffer et al. [2025]; provenance is in Section 6.
 
-**Revision note (r2).** This version adds a new main result, Theorem 5: the forecast horizon is k* = Θ(n·min{log M, n}). It adds the block estimator, the connection to unseen-species extrapolation, a 222-cell computation that confirms the predicted scale collapse and log M growth, frontier-model data (Best-of-N jailbreaking, nine models, first-success ground truth to 10⁴ attempts), instance-dependent lower bounds on real data, and problem-level bootstraps. The previous finite-task bracket (Proposition 4) is now credited to Donoho–Liu / Donoho / Juditsky–Nemirovski modulus theory. All reviewer-identified mismatches are corrected. A point-by-point response is in `reviews/response_r2.md`.
+**Revision note (r4).** The r3 reviewer showed that our r3 headline results are, in the Poisson limit, the Good–Toulmin / Fisher-species results in their incidence (Bernoulli-product) form [Orlitsky, Suresh & Wu 2016; Colwell, Mao & Chang 2004], and that our "elbow" conjecture might follow from Polyanskiy & Wu. It does. This version (i) states the overlap plainly (Section 2), (ii) turns the conjecture into a theorem by Polyanskiy and Wu's Lemma 14, adding an explicit constant-free upper bound and its transfer to finite n (Theorem 7), (iii) restates Theorem 6 as the sandwich it is, and (iv) corrects the practitioner heuristic. The new contribution is Section 5.5. **Extrapolation reach is a property of the evaluation design, not of pass@k.** Recording every rollout gives parametric extrapolation up to 2× the depth. Stopping each task at its first success, which is common in practice, gives none (Theorem 8). Beyond its reach a design's rate exponent is bounded by a harmonic measure (Proposition 9). Computed minimax brackets and two public data sets show the effect. A point-by-point response is in `reviews/response_r4.md`.
 
 ---
 
 ## Abstract
 
-How much more can test-time compute buy? In practice this is answered by extrapolation: draw n rollouts on each of M tasks, fit pass@k for k ≤ n, and read off k ≫ n. We ask how far such an evaluation can see when nothing is assumed about the distribution F of per-task success probabilities. Our main result is that the farthest budget k at which any 95% procedure can certify pass@k to a fixed precision is **k* = Θ(n·min{log M, n})**. The horizon grows linearly in the depth n and only logarithmically in the number of tasks M, until it saturates at the population limit Θ(n²). The upper bound is attained by a closed-form *block estimator*. The lower bound is a moment-matching construction. The result makes precise a correspondence between pass@k extrapolation and the classical unseen-species problem, where the analogous limit is the "log n" barrier of Orlitsky, Suresh and Wu.
+How much more can test-time compute buy? In practice the answer is an extrapolation: draw rollouts on M tasks up to depth n, then read pass@k off a fitted curve at k ≫ n. We ask how far such an evaluation can see when nothing is assumed about the law of per-task success probabilities. We also ask how that distance depends on how the rollouts are collected. In the limit of many rollouts, pass@(sn) is one minus the Laplace transform at s of the law of λ = np, and fixed-depth counts are a Poisson mixture. This is the incidence form of the Good–Toulmin species problem. In that limit, the minimax 95% half-width with full rollout records is at most (2 ln(2/ε)/M)^{min{1/2, 1/s}} for every M. By Polyanskiy and Wu's analysis of the Fisher species problem, it is at least M^{−1/s} up to log factors for s ≥ 2 (Theorem 7). So extrapolation is parametric up to s = 2 and slows to M^{−1/s} beyond.
 
-We compute sharp constants with a modulus-of-continuity bracket (an instance of Donoho–Liu theory) over 552 (n, k, M) cells, n ≤ 128 and M ≤ 10⁸. Two regularities appear. (i) For n ≥ 16 the minimax half-width depends on (n, k) almost only through s = k/n; at M = 10⁴ the lower bound at fixed s varies by at most 8% across n = 16–128. (ii) Each tenfold increase in M extends the ±0.02 horizon by only 1.2–2.4 multiples of n. Uniformly over F, at M = 10⁶ tasks ±0.02 is impossible beyond k ≈ 5.4n–6.2n, and at benchmark scale (M ≈ 128–240) ±0.05 is impossible beyond k ≈ 1.1n. The practical rule is to *deepen, not widen*. When a target budget D is known, a capped first-success design certifies every k ≤ D at once. At the same per-task budget, its band is 2.1–12.4× narrower than our best certified fixed-n interval for a single k.
+**Our main new result is that this reach of 2 belongs to the design, not to pass@k.** Many harnesses, including Best-of-N jailbreaking, stop each task at its first success to save compute. Under that design pass@k is parametrically estimable only up to k = n: the reach drops from 2 to 1 (Theorem 8). The proof is elementary: an unbiased bounded estimator would be an entire function of λ whose growth the design caps. A two-stage design that keeps sampling only the unsolved tasks has reach at least max(2a, 2 − a), where a is the fraction of the depth spent on all tasks. Beyond its reach, half a harmonic measure in the Laplace plane gives an achievable rate exponent (Proposition 9). It is 1/s for full records, tight up to logs, and (1/π) arcsin(1/s) for first-success records, which is 1/6 instead of 1/2 at s = 2. Computed rigorous minimax brackets at depth 32 and 64 agree: the full-record slopes match 1/2 and 1/s, and the first-success lower-bound slopes fall toward (1/π) arcsin(1/s). At M = 10⁸ tasks, no first-success procedure certifies pass@2n to within 9.9 times the half-width that a full-record evaluation of the same depth achieves. At M = 10⁶, extrapolating 1.5× from first-success records is about as hard as extrapolating 3× from full records.
 
-On public frontier-model data, Best-of-N jailbreaking of nine models including GPT-4o, Claude 3.5 Sonnet and Gemini 1.5 Pro (159 prompts, first-success runs up to 10⁴ attempts), 49–100% of prompts with no success in 60 attempts were broken later. Beta-binomial forecasts from 60 attempts understated the attack success rate at 10⁴ attempts for all nine models, significantly for seven, by up to 0.33. Power-law forecasts understated it for all nine, by up to 0.68. Instance-dependent lower bounds show that no valid procedure could have certified that rate from those data to better than about ±0.13 (median over models). On Pythia/MATH (Large Language Monkeys) the error sign varies across models and, with 128 problems, is statistically resolved for only one model. The population results include an n² horizon, a √(t/q) depth law for verifier-limited ceilings, and non-certifiability of pass@∞; they rest on known approximation theory and are stated as such.
+On public data the elbow and the design effect are visible but modest at benchmark scale (M ≈ 150). For MATH/Pythia and Best-of-N jailbreaking at k = 2n, the best certified first-success interval is 12–15% wider than the full-record one, and its point error is 1.4–2.6× larger. Free-zone intervals covered the truth in all 1,508 evaluated cells with k < 2n. Parametric forecast error grows smoothly with s, not abruptly at s = 2. The elbow concerns what can be certified, not what a fitted curve happens to get right. On jailbreaking logs for nine frontier and defended models, power-law forecasts from 60 attempts understated the attack success rate at 10⁴ attempts for all nine. This holds after a worst-case correction for the human-graded false-positive rates reported by Hughes et al.
 
 ## 中文摘要
 
-"推理时计算还能带来多大提升"在实践中靠外推回答：在 M 个任务上每题采样 n 次，拟合 k ≤ n 的 pass@k，再读出 k ≫ n 处的值。本文研究在不对任务成功概率分布 F 作任何假设时，这种评测最远能"看"到哪里。主要结果是：任何 95% 置信方法能以固定精度认证 pass@k 的最远预算为 **k* = Θ(n·min{log M, n})**。视界随每题采样深度 n 线性增长，却只随任务数 M 对数增长，直到饱和于总体极限 Θ(n²)。上界由一个闭式的"分块估计量"达到，下界来自矩匹配构造。这一结果严格刻画了 pass@k 外推与经典"未见物种"外推问题之间的对应，后者中的相应极限是 Orlitsky、Suresh 与 Wu 的"log n"障碍。
+"推理时计算还能带来多大提升"在实践中靠外推回答：在 M 个任务上每题采样到深度 n，再从拟合曲线上读出 k ≫ n 处的 pass@k。本文研究：在不对任务成功概率分布作任何假设时，这种评测最远能"看"到哪里，以及这个距离如何取决于采样的方式。在每题采样很多的极限下，pass@(sn) 等于 λ = np 的分布在 s 处的拉普拉斯变换的补，固定深度的计数是泊松混合，这正是 Good–Toulmin 物种问题的发生率（incidence）形式。我们证明：在该极限下，记录全部轨迹时的极小极大 95% 半宽对一切 M 不超过 (2 ln(2/ε)/M)^{min{1/2, 1/s}}；由 Polyanskiy 与 Wu 对 Fisher 物种问题的分析，当 s ≥ 2 时它在对数因子内不低于 M^{−1/s}（定理 7）。因此外推在 s ≤ 2 时为参数速率，超过之后降为 M^{−1/s}。
 
-我们用连续模区间（Donoho–Liu 理论的一个实例）在 552 个 (n, k, M) 格点上（n ≤ 128，M ≤ 10⁸）计算了精确常数，发现两条规律。(i) 当 n ≥ 16 时，极小极大半宽几乎只通过 s = k/n 依赖于 (n, k)；在 M = 10⁴ 时，固定 s 下的下界在 n = 16–128 之间变化不超过 8%。(ii) M 每增大十倍，±0.02 的视界只延长 1.2–2.4 个 n。在对 F 一致成立的意义下，即使有 10⁶ 个任务，超过 k ≈ 5.4n–6.2n 后 ±0.02 也不可能达到；在基准规模（M ≈ 128–240）下，超过 k ≈ 1.1n 后连 ±0.05 都不可能。实践上的结论是"加深而非加宽"。当目标预算 D 已知时，"采样直到首次成功、上限为 D"的设计可以同时认证所有 k ≤ D；在每题预算相同时，它的置信带比我们对单个 k 能给出的最好的固定 n 认证区间窄 2.1–12.4 倍。
+**本文最主要的新结果是：这个"2 倍"的可达范围属于评测设计，而不属于 pass@k 本身。** 许多评测流程（包括 Best-of-N 越狱）在每题首次成功后即停止采样以节省计算。在这种设计下，pass@k 只有在 k ≤ n 时才能以参数速率估计，可达范围从 2 降到 1（定理 8）。证明是初等的：若存在有界无偏估计量，它就是 λ 的整函数，而设计限制了它的增长阶。只对未解出的任务继续采样的两阶段设计，可达范围至少为 max(2a, 2 − a)，其中 a 是对全部任务采样的深度比例。超过可达范围后，拉普拉斯平面上调和测度的一半给出可达的速率指数（命题 9）：完整记录为 1/s（在对数因子内是紧的），首次成功记录为 (1/π) arcsin(1/s)，在 s = 2 处为 1/6 而非 1/2。在深度 32 和 64 上计算的严格极小极大区间与此一致：完整记录的斜率与 1/2 和 1/s 吻合，首次成功设计的下界斜率向 (1/π) arcsin(1/s) 下降。在 M = 10⁸ 个任务时，任何首次成功评测程序对 pass@2n 的半宽都至少是同深度完整记录评测可达半宽的 9.9 倍；在 M = 10⁶ 时，从首次成功记录外推 1.5 倍与从完整记录外推 3 倍难度相当。
 
-在公开的前沿模型数据上（对 GPT-4o、Claude 3.5 Sonnet、Gemini 1.5 Pro 等九个模型的 Best-of-N 越狱，159 个提示，首次成功运行最多 10⁴ 次尝试），前 60 次尝试中无一成功的提示有 49–100% 后来被攻破。基于前 60 次尝试的 beta-二项预测对全部九个模型都低估了 10⁴ 次尝试时的攻击成功率，其中七个显著，最多低估 0.33；幂律预测对全部九个模型都低估，最多 0.68。实例相关下界表明，任何有效方法都无法根据这些数据把该成功率认证到优于约 ±0.13（各模型中位数）。在 Pythia/MATH（Large Language Monkeys）数据上，误差方向随模型而变，且在 128 道题的规模下仅对一个模型在统计上可分辨。总体层面的结果包括 pass@k 的 n² 视界、验证器受限上限的 √(t/q) 深度律以及 pass@∞ 不可认证；这些结果基于已知的逼近论，文中如实注明。
+在公开数据上，在基准规模（M ≈ 150）下肘部和设计效应可见但幅度不大。在 MATH/Pythia 和 Best-of-N 越狱数据上，k = 2n 时首次成功设计的最优可认证区间比完整记录宽 12–15%，点误差大 1.4–2.6 倍。免费区区间在全部 1,508 个 k < 2n 的评测格点上覆盖了真值。参数模型的预测误差随 s 平滑增长，而不是在 s = 2 处突变：肘部描述的是能被认证的东西，而不是拟合曲线碰巧预测对了什么。在九个前沿及防御模型的越狱日志上，基于前 60 次尝试的幂律预测对全部九个模型都低估了 10⁴ 次尝试时的攻击成功率；按 Hughes 等报告的人工复核假阳性率做最坏情形修正后依然如此。
 
 ---
+
 ## 1 Introduction
 
-Test-time compute (TTC) means spending more inference computation per query: many samples plus a verifier, majority voting, or longer reasoning. Repeated sampling lifts SWE-bench Lite solve rates from 15.9% with one sample to 56% with 250 samples, and coverage keeps rising over four orders of magnitude of samples [Brown et al., 2024]. Compute-optimal allocation of test-time compute can beat a 14× larger model on prompts of moderate difficulty [Snell et al., 2024]. Best-of-N jailbreaking reaches attack success rates of 89% on GPT-4o and 78% on Claude 3.5 Sonnet with 10,000 augmented prompts [Hughes et al., 2024]. The question this project asks is *how much more improvement test-time compute can still deliver.*
+Test-time compute (TTC) means spending more inference computation per query: many samples plus a verifier, majority voting, or longer reasoning. Repeated sampling lifts SWE-bench Lite solve rates from 15.9% with one sample to 56% with 250 samples [Brown et al., 2024]. Compute-optimal allocation of test-time compute can beat a 14× larger model on prompts of moderate difficulty [Snell et al., 2024]. Best-of-N jailbreaking reaches attack success rates of 89% on GPT-4o and 78% on Claude 3.5 Sonnet with 10,000 augmented prompts [Hughes et al., 2024]. The question this project asks is *how much more improvement test-time compute can still deliver.*
 
-In practice that question is answered by **extrapolating a measured scaling curve**. An evaluation draws n rollouts on each of M tasks, estimates pass@k for k ≤ n with the unbiased estimator of Chen et al. [2021], fits a functional form, and reads off performance at k ≫ n. Brown et al. [2024] and Hughes et al. [2024] fit power laws; Schaeffer et al. [2025] explain aggregate power laws through heavy-tailed per-task difficulty; Kazdan et al. [2025] fit a beta-binomial model with dynamic sampling to predict pass@k up to k = 10⁴ from small budgets; Levi [2024] gives a Beta-distribution model of inference scaling. Singh & Singh [2026] showed that such extrapolations are not identified without assumptions: n rollouts per task reveal only n moments of the distribution F of per-task success probabilities.
+In practice that question is answered by **extrapolating a measured scaling curve**. An evaluation draws rollouts on each of M tasks up to depth n, estimates pass@k for k ≤ n [Chen et al., 2021], fits a functional form, and reads off k ≫ n. Brown et al. [2024] and Hughes et al. [2024] fit power laws. Schaeffer et al. [2025] explain aggregate power laws through heavy-tailed per-task difficulty. Kazdan et al. [2025] fit a beta-binomial model with dynamic sampling. Singh & Singh [2026] and Dewasurendra [2026] showed that such extrapolations are not identified without assumptions and quantified the worst-case identified set. Ye [2026] gives simultaneous confidence regions and notes that for k ≫ n the data support only lower bounds.
 
-Non-identification says that a forecast *can* be wrong. It does not say how far an evaluation *can* see, or what a lab should change to see farther. This paper answers that question for pass@k, with no assumption on F.
+Non-identification says a forecast *can* be wrong. Two quantitative questions remain. (1) At what rate, as a function of the extrapolation ratio s = k/n and the number of tasks M, can pass@k be certified? (2) How does the answer depend on *how* rollouts are collected? Most of question (1) turns out to be known in another field. Question (2) is not, and it matters for practice.
 
-**Main result (Theorem 5).** Let k*_δ(n, M) be the largest budget k at which *any* 95% procedure, valid for every F, can certify pass@k to ±δ from n rollouts on each of M tasks. For fixed δ,
+**What is known (Section 2).** pass@k from n i.i.d. rollouts per task is the incidence-based species accumulation curve of ecology [Colwell, Mao & Chang 2004]. The extrapolation from n to (1+t)n is the Good–Toulmin problem in the Bernoulli-product sampling model, for which Orlitsky, Suresh & Wu [2016] prove that t up to order log n is estimable. In the limit of many rollouts, the relevant modulus of continuity was computed by Polyanskiy & Wu [2019, Lemma 14]. So the 2n elbow and the M^{−1/s} rate beyond it are, in substance, theirs. Our r3 version presented the free zone and the elbow as new; they are not.
 
-  **k*_δ(n, M) = Θ(n · min{log M, n}).**
+**What is new.**
+1. **Design reach (Theorem 8, new).** In the n → ∞ limit, define the *reach* of an evaluation design as the largest s for which pass@(sn) is estimable at the parametric rate. Full records of n rollouts have reach 2. **Stopping each task at its first success has reach 1**: no parametric extrapolation at all. A two-stage design that spends depth an on all tasks and continues only the unsolved ones to depth n has reach at least max(2a, 2 − a). The proof is a few lines of complex analysis plus a Hilbert-space argument, and the method extends to other designs.
+2. **Rates beyond the reach (Proposition 9, new for designs other than full records).** The TV modulus of a design is at most t^{ω(s)}, where ω is the harmonic measure of the design's "observed set" in the Laplace plane. This gives achievable exponents ω/2: min{1/2, 1/s} for full records (tight up to logs by Polyanskiy–Wu) and (1/π) arcsin(1/s) for first-success records. Rigorous computed minimax brackets for depths D = 32 and 64 and M = 10² to 10⁸ follow these exponents (Fig. 4).
+3. **The elbow theorem, with explicit constants (Theorem 7).** We prove that R*_P(s, M) ≤ (2 ln(2/ε)/M)^{min{1/2,1/s}} for every M, not only asymptotically. The lower bound for s ≥ 2 follows from Polyanskiy–Wu's Lemma 14. The same bound transfers to finite n as n → ∞. Together with the Poisson-limit sandwich (Theorem 6, now stated correctly) and the rate theorem (Theorem 5), this gives a complete, honest map with computed constants (Table 1) for pass@k extrapolation from fixed-depth data.
+4. **Evidence on public data.** On MATH/Pythia and Best-of-N jailbreaking (i) the free-zone interval covers the truth in all 1,508 evaluated cells with k < 2n; (ii) at k = 2n the first-success reading of the same rollouts gives 12–15% wider certified intervals and 1.4–2.6× larger point errors; (iii) power-law forecasts of jailbreaking success understate the truth for all nine models, robustly to grader false positives.
 
-The forecast horizon grows **linearly in the depth n** and only **logarithmically in the breadth M**, until log M ≈ n, where it saturates at the population horizon Θ(n²). The upper bound is attained, up to constants, by an explicit closed-form estimator (the *block estimator*, a binomial analogue of the smoothed Good–Toulmin estimator for unseen species). The converse is a moment-matching construction. Pass@k extrapolation is, we show, the evaluation counterpart of the classical unseen-species extrapolation problem, where Orlitsky, Suresh and Wu [2016] found the analogous "log n" limit.
-
-**Sharp constants.** Theorem 5 fixes the rate; a minimax bracket computed by convex programming (Proposition 4, an instance of Donoho's modulus-of-continuity theory) fixes the constants. Over n ∈ {8, …, 128} and M ∈ {128, …, 10⁸}, the bracket depends on (n, k) almost only through the ratio s = k/n (at M = 10⁴ the computed lower bound at fixed s varies by at most 8% across n = 16–128), and at half-width ±0.02 every 10× increase in M extends the impossibility horizon by only 1.2–2.4 multiples of n. At M = 10⁶ tasks, no procedure can guarantee ±0.02 for pass@k uniformly over F beyond k ≈ 5.4n–6.2n for n = 16–128. These are worst-case statements; Section 6.4 gives instance-dependent versions computed at the observed data.
-
-**Consequences.**
-1. *Deepen, don't widen.* Doubling n doubles the horizon; doubling M adds a constant. A lab that wants to forecast pass@10⁴ should spend its budget on rollouts per task, not on more tasks, once M is large enough for ordinary sampling error.
-2. *Practical forecasts are mostly prior.* Typical reports extrapolate by k/n = 10–1000; the computed horizon at M = 10³–10⁶ is k/n ≈ 1–10.
-3. *Instance-dependent limits on real data.* On public frontier-model data (Best-of-N jailbreaking of GPT-4o, Claude 3.5 Sonnet, Gemini 1.5 Pro and six other models; 159 prompts; first-success runs up to 10⁴ attempts), a local version of the lower bound shows that *no* valid procedure can certify the attack success rate at k = 10⁴ from the first 60 attempts to better than about ±0.13 (median over models), and the realised rates bear this out: parametric forecasts from n = 60 miss the k = 10⁴ value by up to 0.33 (beta-binomial) and 0.68 (power law), in every model in the direction of understating the gain.
-4. *Verifier ceilings and pass@∞* (population results, Section 4): certifying a resampling ceiling with verifier rates (t, q) needs n ≈ ½√(t/q)·ln(1/δ) rollouts per task, and pass@∞ is never certifiable.
-
-**What is new and what is known.** Lemma 1 (moment-matching/best-approximation duality) is classical [Wu & Yang 2016, 2019]; Corollary 2 and Proposition 3 are applications of known approximation-theory results; Proposition 4 instantiates the modulus theory of Donoho [1994], Donoho & Liu [1991] and Juditsky & Nemirovski [2009] with computable constants. The new results are Theorem 5 (the n·min{log M, n} horizon law, with the block estimator and the unseen-species connection), the sharp numerical constants and the scale-collapse in s = k/n, the instance-dependent lower bounds on real data, and the empirical study on frontier-model data with first-success ground truth.
+**The answer in one picture.** For full records at depth n: certified error ~ M^{−1/2} up to k = 2n, ~ M^{−1/s} beyond, and a horizon of order log M multiples of n at fixed precision (computed: at ±0.02, 3.6–6.1n at M = 10⁶; Table 1). For first-success records at the same depth: ~ M^{−1/2} only up to k = n, and beyond it a rate strictly slower than M^{−1/2}, with achievable exponent (1/π) arcsin(1/s) (1/6 at k = 2n).
 
 ## 2 Related Work
 
-**Inference-time scaling laws.** Brown et al. [2024] showed that coverage grows log-linearly in the number of samples over four orders of magnitude. Snell et al. [2024] studied compute-optimal test-time allocation. Wu et al. [2024] and Chen et al. [2024] studied voting; Chen et al. found non-monotone accuracy driven by heterogeneous query difficulty. Schaeffer et al. [2025] derived aggregate power laws from per-task exponential decay and a heavy-tailed distribution of single-attempt success probabilities. Levi [2024] derived power laws from a Beta difficulty model. Kazdan et al. [2025] fit a beta-binomial model with dynamic sample allocation. Hughes et al. [2024] forecast Best-of-N jailbreaking success with power laws. All of these impose a parametric or tail-regularity assumption; our results quantify how far the data alone reach.
+**Species accumulation and Good–Toulmin: the same problem.** Treat tasks as "species" and rollouts as sampling units. Task i is detected in a rollout with probability p_i. pass@k is then the expected fraction of species detected in k units: the *incidence-based* (sample-based) species accumulation curve of Colwell, Mao & Chang [2004], who give its unbiased interpolation and parametric extrapolation. Colwell et al. [2012] and Chao et al. [2014] extend this framework and advise extrapolating at most about 2–3× the reference sample. With Φ_x the number of tasks with X = x successes and t = s − 1, our free-zone estimator is
 
-**Identification and finite-sample inference for pass@k.** Singh & Singh [2026] proved that fixed-n counts identify only n free moments, computed sharp population identified intervals, and reported large ambiguity at k = 1000 from n = 16 on the Large Language Monkeys release. Ye [2026] (concurrent) builds variance-adaptive confidence regions for fixed-benchmark binomial mixtures that hold simultaneously for all bounded functionals, and notes that for k ≫ n only lower bounds are supported. Neither work gives the *rate* at which the certifiable horizon grows with n and M, which is our main result. Because our lower bounds bind every procedure with uniform coverage, they also bind Ye's regions when used for pass@k (Section 5.3); we could not obtain the full text of Ye [2026] in our environment and therefore make no numerical width comparison beyond this.
+  M⁻¹Σ_i[1 − (1 − s)^{X_i}] = (1 − Φ_0/M) − M⁻¹Σ_{x≥1}(−t)^x Φ_x,
 
-**Modulus of continuity and minimax confidence intervals.** For linear functionals over convex classes, minimax estimation and confidence-interval length are governed by a modulus of continuity, and affine procedures are near-optimal: Donoho & Liu [1991] (Hellinger modulus for i.i.d. data), Donoho [1994] (fixed-length affine intervals within a small constant of the optimal expected length), Cai & Low [2004] (expected length of adaptive intervals via a between-class modulus), Juditsky & Nemirovski [2009] (computable near-optimal affine estimators), and Polyanskiy & Wu [2019] (dualizing Le Cam's method, with applications to estimating unseens). Proposition 4 is an instance of this theory with constants we compute. Our instance-dependent lower bounds (Section 6.4) follow the between-class-modulus idea of Cai & Low. Pratt's [1961] identity gives the expected length of confidence intervals.
+i.e. the observed fraction plus the Good–Toulmin estimator of the newly detected species [Good & Toulmin 1956], divided by M. Exactly, pass@((1+t)n) − pass@n = E[U(t)]/M. Orlitsky, Suresh & Wu [2016] prove that Good–Toulmin is unbiased with bounded terms for t ≤ 1, that smoothed versions predict U up to t ∝ log n, and that this range is optimal. Their guarantees apply to all four standard sampling models, including the Bernoulli-product model, which is exactly the pass@k model. Hence the "free zone" k ≤ 2n and the logarithmic horizon are known results in pass@k notation. The free-zone estimator is the binomial Good–Toulmin estimator; our contribution there is only the explicit finite-n bias bound of Proposition 7(ii).
 
-**Unseen species and polynomial approximation.** Good & Toulmin [1956] proposed predicting the number of new species found when a sample is enlarged by a factor t; the estimator fails beyond t = 1 because its terms grow exponentially. Orlitsky, Suresh & Wu [2016] showed that smoothed versions predict up to t ∝ log n and that this is optimal. Wu & Yang [2016, 2019] used moment matching and best polynomial approximation for entropy and support size; Tian, Kong & Valiant [2017] estimate the distribution of coin biases from t flips each. Theorem 5 transfers the "log n" phenomenon to TTC evaluation, where the extrapolation ratio is k/n and the sample size is the number of tasks M. We use Newman & Rivlin [1976] (restated by Saibaba [2021]), Sachdeva & Vishnoi [2014], and Chebyshev's best approximation of 1/(x−a) [Meinardus 1967; Kraus, Vassilevski & Zikatanov 2012].
+**Fisher's species problem and the elbow.** Polyanskiy & Wu [2019] dualize Le Cam's method. For Fisher's species problem they prove that the optimal normalised error for extrapolation ratio r is n^{−min{1/(r+1), 1/2}} up to log factors, an "elbow" at r = 1. The key step is their Lemma 14, which bounds the modulus δ(s, t) = sup{∫e^{−sθ}Δ(dθ) : ‖ΔP‖_TV ≤ t, ‖Δ‖_TV ≤ 1} for the Poisson kernel by t^{min{1, 2/s}}. It also bounds the χ² modulus from below by c t^{2/s} log^{−2}(1/t) for s ≥ 2. This is precisely the modulus of our Poisson-limit problem (Section 3). Our Theorem 7 is therefore a corollary of their lemma. We add the explicit finite-M constant, the transfer to finite n and the pass@k reading. Part I (general theory) appeared in *Annals of Statistics* 54(1), 2026; the species application is in the arXiv companion.
 
-**Imperfect verifiers.** Stroebl, Kapoor & Narayanan [2024] showed that verifier false positives impose a resampling ceiling. Proposition 3 says how well a fixed-n evaluation can certify that ceiling.
+**Pass@k identification and inference.** Singh & Singh [2026] proved non-identification beyond n moments and computed sharp population identified intervals. Dewasurendra [2026] (Zenodo, first posted 30 July 2026) proves that the worst-case identified diameter of pass@k is exactly twice the best degree-n uniform approximation error of x^k, with a Newman–Rivlin transition at k ≍ n². It extends this to finite task sets through a Hellinger modulus and to adaptive policies with a per-task cap. It also audits interval methods on 22 public response banks, and identifies pass@k with Colwell et al.'s [2004] incidence curve and Orlitsky et al.'s Bernoulli-product estimators. That work overlaps substantially with our Lemma 1, Corollary 2 and Proposition 4. We read its abstract, related-work section and reference list. As far as we can tell from those, it does not study first-success designs or the rate beyond 2n. Ye [2026] builds variance-adaptive confidence regions for fixed-benchmark binomial mixtures and proves first-order worst-case optimality of their identification width as M → ∞. Our results concern finite M, where the minimax width is much larger.
+
+**Learning populations of coin biases.** Tian, Kong & Valiant [2017] and Vinayak, Kong, Valiant & Kakade [2019] estimate the mixing law in Wasserstein-1 distance in our sampling model (N coins, t flips) and find a transition at t ≍ log N. pass@k has Lipschitz constant k, so a W1 error of order 1/n yields only k ≲ δn. Raghunathan, Valiant & Zou [2017] study related multi-population problems.
+
+**Inference-time scaling.** Brown et al. [2024], Snell et al. [2024], Wu et al. [2024], Chen et al. [2024], Schaeffer et al. [2025], Levi [2024] and Kazdan et al. [2025] model or exploit TTC scaling, all under parametric or tail assumptions. Stroebl, Kapoor & Narayanan [2024] showed that verifier false positives impose a resampling ceiling. Hughes et al. [2024] collect Best-of-N data by stopping at the first successful batch. That is a first-success design of the kind Theorem 8 concerns.
+
+**Modulus of continuity and tools.** Donoho & Liu [1991], Donoho [1994], Cai & Low [2004] and Juditsky & Nemirovski [2009] relate minimax confidence intervals for linear functionals to moduli of continuity. Pratt [1961] gives expected interval length. We also use Newman & Rivlin [1976] (restated by Saibaba [2021]), Sachdeva & Vishnoi [2014], Chebyshev's best approximation of 1/(x − a) [Meinardus 1967; Kraus, Vassilevski & Zikatanov 2012], the Barbour–Hall [1984] Poisson approximation, Fenchel–Rockafellar duality, and the two-constants (Hadamard three-lines) theorem for bounded analytic functions.
 
 ## 3 Setup
 
-Tasks i = 1, …, M have latent per-rollout success probabilities p_i drawn i.i.d. from an unknown distribution F on [0,1] (random-task model; we note which results also hold for fixed tasks). An evaluation draws n i.i.d. rollouts per task and records X_i ~ Binomial(n, p_i). The **count law** is π_F(x) = ∫ b_{n,x}(p) dF(p), x = 0, …, n, with b_{n,x}(p) = C(n,x) p^x (1−p)^{n−x}. A **TTC functional** is θ_g(F) = E_F[g(p)]. Our main target is pass@k, g(p) = 1 − (1−p)^k. Section 4 also treats pass@∞ (g = 1{p > 0}), the resample-until-accept ceiling with verifier true-/false-positive rates (t, q), g = tp/(tp + q(1−p)), best-of-k with a verifier, and binary majority@k. The **identified set** is I_n(g; π) = {θ_g(F) : π_F = π}; 𝒫_n is the space of polynomials of degree ≤ n and E_n(g) = inf_{P∈𝒫_n} sup_{[0,1]} |g − P|.
+Tasks i = 1, …, M have latent per-rollout success probabilities p_i drawn i.i.d. from an unknown law F on [0,1]. All upper bounds also hold for fixed, non-identical tasks. pass@k is θ_k(F) = E_F[1 − (1−p)^k]. A **design** with depth n specifies which rollouts are drawn and what is recorded:
+- **FULL(n):** n rollouts per task, all outcomes recorded; the sufficient statistic is X ~ Bin(n, p).
+- **FS(n) (first success):** rollouts stop at the first success, capped at n; the record is T ∧ (n+1) with T ~ Geometric(p).
+- **TS(a, n) (two-stage, "deepen the unsolved"):** ⌈an⌉ rollouts on every task, and n − ⌈an⌉ more, all recorded, only on tasks with no success so far.
 
-**Finite-task minimax half-width.** R*(n, k, M) is the smallest worst-case (over F) expected half-width of any confidence procedure whose coverage of θ = E_F[1 − (1−p)^k] is at least 1 − ε = 0.95 for **every** F. The **forecast horizon** is k*_δ(n, M) = max{k : R*(n, k, M) ≤ δ}, and s = k/n is the **extrapolation ratio**.
+**Minimax half-width.** For a design 𝒟, R*_𝒟(n, k, M) is the smallest worst-case (over F) expected half-width of any confidence procedure whose coverage of pass@k is at least 1 − ε = 0.95 for **every** F. For FULL we write R*(n, k, M). The **forecast horizon** is k*_δ(n, M) = max{k : R*(n, k, M) ≤ δ}, and s = k/n is the **extrapolation ratio**.
 
-**Conventions.** Width means interval length, half-width half of it. All finite-task quantities are half-widths of 95% intervals. Population (M = ∞) worst-case half-width is E_n(g).
+**Poisson limit.** As n → ∞ with λ = np fixed, pass@(sn) → θ_s(G) = 1 − ∫e^{−sλ}dG(λ), one minus the Laplace transform at s of the law G of λ. Each design has a limit experiment:
+- FULL: Y ~ Poisson(λ);
+- FS: τ = min(E, 1) with E ~ Exponential(rate λ);
+- TS(a): Y₁ ~ Poisson(aλ), plus Y₂ ~ Poisson((1−a)λ) if Y₁ = 0.
 
-## 4 Population Limits (known tools applied to TTC functionals)
+We write R*_𝒟,P(s, M) for the minimax half-width from M i.i.d. limit observations, and R*_P for FULL. Following Polyanskiy–Wu we call a design **parametric at s** if R*_𝒟,P(s, M) = O(M^{−1/2}), and define its **reach** ρ(𝒟) = sup{s : parametric at s}. κ := √(ln(2/ε)/(2M)) is the Hoeffding half-width of a [0,1]-valued mean.
 
-**Lemma 1 (worst-case width = 2E_n; classical [Wu & Yang 2016, 2019]).** For every continuous g and every count law π, diam I_n(g; π) ≤ 2E_n(g), and sup_π diam I_n(g; π) = 2E_n(g).
+## 4 Population Limits (known; brief)
 
-*Proof sketch.* b_{n,0}, …, b_{n,n} span 𝒫_n, so π fixes ∫P dF for every P ∈ 𝒫_n; the best approximant P* gives |θ_g(F) − ∫P* dF| ≤ E_n(g) for all F in the identified set. Sharpness: by Hahn–Banach, a measure σ ⊥ 𝒫_n with ‖σ‖_TV = 2 and ∫g dσ → 2E_n(g) exists; σ has zero mass, so σ± are probability measures with equal count laws. ∎ The LP values agree with 2E_n to 5 digits (`results/theory_duality_check.json`).
+**Lemma 1 (worst-case width = 2E_n; Wu & Yang [2016, 2019]; for pass@k also Dewasurendra [2026]).** For continuous g and every count law π, diam I_n(g; π) ≤ 2E_n(g), with equality in the worst case over π. E_n is the best uniform polynomial approximation error of degree n. LP values agree with 2E_n to 5 digits (`results/theory_duality_check.json`).
 
-**Corollary 1 (pass@∞ is never certifiable).** E_n(1{p>0}) = 1/2. More strongly, for any F and ε > 0 there is G with TV(π_F, π_G) ≤ ε and θ(G) = 1 (move F's atom at 0 to a small η > 0). No finite-sample procedure can certify an upper bound below 1 on pass@∞ (population non-identification is also in Singh & Singh [2026]).
+**Corollary 1 (pass@∞ is never certifiable).** E_n(1{p > 0}) = 1/2, so no finite-sample procedure can certify an upper bound on pass@∞ below 1.
 
-**Corollary 2 (n² population horizon for pass@k; via Newman–Rivlin).** With ρ_{N,m} = P(|S_N| > m) for a simple random walk S_N, for k > n,
+**Corollary 2 (n² population horizon; Newman–Rivlin).** For k > n, ρ_{2k,2n}/(4e) ≤ E_n(1−(1−p)^k) ≤ min{ρ_{2k,2n}, 2e^{−n²/k}}, with ρ_{N,m} = P(|S_N| > m) for a simple random walk. Dewasurendra [2026] states the same transition. Numerically E_n/ρ ∈ [0.521, 1.00004] over 73 cells (`results/theory_checks.json`).
 
-  ρ_{2k,2n}/(4e) ≤ E_n(1−(1−p)^k) ≤ min{ρ_{2k,2n}, 2e^{−n²/k}}.
-
-*Proof.* p → 1−p and y = z² give E_n^{[0,1]}(y^k) = E_{2n}^{[−1,1]}(z^{2k}); apply Newman–Rivlin [1976, Thm 2] (as restated by Saibaba [2021]) and Sachdeva–Vishnoi [2014, Thm 3.2]. ∎ Numerically (`results/theory_checks.json`, 73 cells, n ∈ {4, …, 128}, E_n > 10⁻⁵), E_n/ρ_{2k,2n} ∈ [0.521, 1.00004]; the one value above 1 is within the LP's 10⁻⁴ relative tolerance. The rule *worst-case width ≈ erfc(n/√k)* holds within a factor 0.63–1.09 for n ≥ 16 and E_n > 10⁻⁵ (0.94–1.09 where 2E_n ≥ 10⁻³; maximal absolute deviation 0.069 at n = 128, k = 453,259); it is a numerical approximation, not a theorem. Rigorously, the population width is ≤ δ whenever k ≤ n²/ln(4/δ); the exact LP horizons at width 0.01 satisfy k/n² ∈ [0.15, 0.28] for n = 16–128.
-
-**Proposition 3 (verifier-limited ceiling; via Chebyshev's 1/(x−c)).** For 0 < q < t ≤ 1, E_n(tp/(tp + q(1−p))) = ½ r^n with r = (√t − √q)/(√t + √q).
-
-*Proof.* With a = q/(t−q), g = (t/(t−q))(1 − a/(p+a)); with x = 2p−1 and c = 1 + 2a, Chebyshev's best approximation [Meinardus 1967; Kraus et al. 2012, Thm A.1] gives E_n(1/(x+c)) = (c − √(c²−1))^n/(c²−1), and c − √(c²−1) = r. ∎ LP values agree within 0.33% wherever E_n > 10⁻⁵.
-
-**Corollary 3 (predictability–ceiling trade-off).** The worst-case ceiling width is ≤ δ iff n ≥ ln(1/δ)/ln(1/r) ≈ ½√(t/q)·ln(1/δ). For t = 0.9 and δ = 0.01, q = 0.1, 0.01, 0.001 need n ≈ 7, 22, 70. **Halving the false-positive rate raises the resampling ceiling but multiplies the depth needed to certify it by √2.**
-
-For best-of-k with q > 0 (n = 16, t = 0.9, q = 0.01), E_n follows the pass@k law and then saturates at ½r^n = 1.69×10⁻² once k ≫ 1/q (`results/theory_En.csv`). The majority@k limit 1{p > 1/2} has E_n = 1/2. (We drop the approximate majority-vote "collapse" of our previous version, which rested on five points.)
+**Proposition 3 (verifier-limited ceiling).** For 0 < q < t ≤ 1, E_n(tp/(tp + q(1−p))) = ½r^n with r = (√t − √q)/(√t + √q). Certifying the resampling ceiling of a verifier with true- and false-positive rates (t, q) to width δ therefore needs depth n ≈ ½√(t/q)·ln(1/δ) (`results/theory_En.csv`).
 
 ![Figure 1](results/fig_theory.png)
-*Figure 1. Population worst-case width 2E_n(g). Left: pass@k against n²/k; dashed erfc(n/√k) (factor 0.63–1.09 for n ≥ 16, E_n > 10⁻⁵); dotted the rigorous 4e^{−n²/k}. Middle: binary majority@k. Right: verifier ceiling at t = 0.9; markers LP, lines r^n. Values below ~10⁻⁷ reflect the LP tolerance floor.*
+*Figure 1. Population worst-case width 2E_n(g) for pass@k (against n²/k), binary majority@k and the verifier ceiling (t = 0.9). Values below ~10⁻⁷ reflect the LP tolerance floor.*
 
-## 5 Finite-Task Theory: How Far Can M Tasks × n Rollouts See?
+## 5 Finite-Task Theory
 
-### 5.1 A modulus bracket (an instance of Donoho–Liu / Juditsky–Nemirovski theory)
+### 5.1 The modulus bracket and the rate (from r1–r2)
 
-Let BC(P, Q) = Σ_x √(P(x)Q(x)) and define the Hellinger modulus
+Let BC(P, Q) = Σ_x √(P(x)Q(x)) and ω(η) = sup{θ(G) − θ(F) : 1 − BC(π_F, π_G) ≤ η}.
 
-  ω(η) = sup { θ(G) − θ(F) : 1 − BC(π_F, π_G) ≤ η },
+**Proposition 4 (minimax bracket; an instance of Donoho–Liu / Juditsky–Nemirovski theory).** (a) Chernoff-certified linear intervals θ̂ = M⁻¹Σ_i h[X_i] achieve half-width ω(1 − (ε/2)^{1/M}) after optimising over (h, α). They are valid for every F and for fixed tasks. (b) For every pair (F, G), Pratt's identity with TV(π_F^{⊗M}, π_G^{⊗M}) ≤ √(1 − BC^{2M}) lower-bounds the worst-case expected half-width of any procedure valid for all F.
 
-over all laws F, G on [0,1]. ω is concave and nondecreasing (1 − BC is jointly convex), and ω(0) = 2E_n.
+**R_lo** is (b) evaluated exactly for second-order-cone-optimal pairs of grid laws, so it is rigorous. **R_up** is the best certified interval we found (`exp_minimax.py`, `exp_horizon_law.py`).
 
-**Proposition 4 (minimax bracket).** Let ε = 0.05.
-(a) *Achievability.* For h ∈ ℝ^{n+1}, α > 0, the interval [θ̂ − t₊, θ̂ + t₋], θ̂ = M⁻¹Σ_i h[X_i], with t₊ = sup_F[α ln E_F e^{h[X]/α} − θ(F)] + α ln(2/ε)/M and t₋ defined symmetrically, has coverage ≥ 1 − ε for every F and for fixed non-identical tasks. The infimum of t₊ + t₋ over (h, α) equals ω(η_up), η_up = 1 − (ε/2)^{1/M}. Hence R* ≤ ω(η_up)/2.
-(b) *Converse.* For every η and every procedure with coverage ≥ 1 − ε for all F, R* ≥ ½ω(η)(1 − ε − √(1 − (1−η/2)^{2M})); the computed bound uses a sharper Pratt-integrated form.
+**Theorem 5 (forecast horizon; r2).** Let ε = 0.05.
+(a) *Achievability (block estimator).* For integers 0 ≤ L ≤ n − 1, let b = ⌊n/(L+1)⌋ and k = qb + r with 0 ≤ r < b. Let Q(w) = Σ_{j≤L}c_j w^j be the best uniform degree-L approximation of w^q on [0,1]. Then Z(X) = 1 − Σ_j c_j U_{r+jb}(X), with U_m(X) = C(n−X, m)/C(n, m), gives the interval M⁻¹Σ_i Z(X_i) ± (E_L(w^q) + S√(2 ln(2/ε)/M)), S = Σ_j|c_j|. Its coverage is ≥ 1 − ε for every F and for fixed tasks. Moreover E_L(w^q) ≤ 2e^{−L²/q} and S ≤ 2.42(1+E)(3+2√2)^L, hence k*_δ(n, M) ≥ ⌊n/(L+1)⌋·⌊L²/ln(4/δ)⌋ with L = min(⌊ln(δ√M/19.7)/ln(3+2√2)⌋, n−1). This is non-vacuous only for M ≥ (115/δ)².
+(b) *Converse.* Whenever k ≥ 120·n·L and L + 1 ≥ ln(4M)/1.2, every 95% procedure has worst-case expected half-width ≥ 0.083.
+(c) *Rate.* For fixed δ < 0.083, k*_δ(n, M) = Θ(n·min{log M, n}).
 
-This is the modulus theory of Donoho & Liu [1991], Donoho [1994] and Juditsky & Nemirovski [2009], specialised to our model; we claim only the instantiation and the computation. *Proof.* (a) Chernoff's bound gives each tail ≤ ε/2, uniformly over point masses, hence also for fixed tasks. By Sion's theorem and Cauchy–Schwarz, inf_h[ln E_F e^{h/α} + ln E_G e^{−h/α}] = 2 ln BC(π_F, π_G), so minimizing over α leaves θ(G) − θ(F) when BC ≥ (ε/2)^{1/M}. (b) For a pair (F, G) at level η, put mid = (F+G)/2 and F_λ^± = mid ± λ(G−F)/2. Pratt's identity E_mid[length] = ∫P_mid(θ′ ∈ CI)dθ′, coverage under F_λ^±, TV ≤ √(1 − BC^{2M}) and joint convexity (1 − BC(mid, F_λ) ≤ λη/2) give the bound after integrating over λ. ∎
+The log M barrier is the moment-counting phenomenon of Tian–Kong–Valiant and of Orlitsky–Suresh–Wu's t ∝ log n; the n-cap is Corollary 2. The proof is as in r2 and was checked line by line by the r2 and r3 reviewers. Numerical checks are in `exp_theorem5.py` and `results/theorem5_checks.json`.
 
-*Computation (`exp_minimax.py`).* W(η) = sup{θ(G) − θ(F) : Σ_x d_x²/(4m_x) ≤ η} (d = π_G − π_F, m = (π_F+π_G)/2) satisfies W(η) ≤ ω(η) ≤ W(2η) and is a second-order-cone program over pairs of laws on a 700-point grid. **R_lo** evaluates the Pratt integral exactly (right-endpoint Riemann sum of a non-increasing integrand) for the W-optimal pair at η ∈ {1, 4, 16, 64}/M after recomputing 1 − BC exactly; grid laws are genuine laws, so R_lo is rigorous. We also apply the free strengthening R_lo ← max(R_lo, (1−2ε)E_n) (reviewer's suggestion): any valid interval must cover both members of a population-indistinguishable pair. **R_up** is the minimum of two rigorous achievable bounds: the Chernoff interval of (a), searched over candidate directions h and re-evaluated on a 280,000-point grid with an explicit Lipschitz slack, and the block estimator of Theorem 5(a) with its exact range. (In the previous version R_up used only the Chernoff search; at M = 10⁸ the block estimator is tighter in some cells, see Section 5.3.)
+### 5.2 The Poisson limit: a sandwich in s (Theorem 6)
 
-### 5.2 The horizon law: depth is linear, breadth is logarithmic
+For a law G on [0, Λ], let G^{(n)} be the law of λ/n (Λ ≤ n). The Barbour–Hall [1984] bound gives TV(Bin(n, p), Poisson(np)) ≤ p, hence
 
-Define the **forecast horizon** k*_δ(n, M) as the largest k with R*(n, k, M) ≤ δ: the farthest budget at which *some* 95% procedure, valid for every F, certifies pass@k to ±δ.
+  TV(π_{G^{(n)}}, π^P_G) ≤ Λ/n,  and |pass@⌊sn⌋(G^{(n)}) − θ_s(G)| ≤ ζ_n(s, Λ) = O(1/n).   (★)
 
-**Theorem 5 (forecast horizon).** Let ε = 0.05.
+**Theorem 6 (Poisson-limit sandwich).** Fix s > 0, M and ε.
+(a) *Lower bounds transfer.* For any pair of laws (G₀, G₁) on [0, Λ], let LB_P(G₀, G₁; ε′) be the Pratt bound of Proposition 4(b) in the Poisson experiment. Then R*(n, ⌊sn⌋, M; ε) ≥ LB_P(G₀, G₁; ε + 2MΛ/n) − ζ_n(s, Λ). Hence liminf_{n→∞} R*(n, ⌊sn⌋, M) ≥ R_lo^P(s, M), the supremum of LB_P over such pairs.
+(b) *Linear upper bounds transfer.* Let g be any bounded function on ℕ with g(y) → 0 as y → ∞ (g ∈ c₀). The interval 1 − M⁻¹Σ_i g(X_i) ± (b_n(g) + 2‖g‖_∞κ) for pass@⌊sn⌋ is valid for every F and for fixed tasks, with b_n(g) = sup_p |E_{Bin(n,p)}g − (1−p)^{⌊sn⌋}|. Moreover limsup_n b_n(g) ≤ b_P(g) := sup_λ |E_{Poi(λ)}g − e^{−sλ}|. Hence limsup_{n→∞} R*(n, ⌊sn⌋, M) ≤ inf_{g∈c₀}[b_P(g) + 2‖g‖_∞κ].
+(c) *What this does and does not say.* As n → ∞ at fixed s, R*(n, ⌊sn⌋, M) is asymptotically sandwiched between two functions of (s, M) alone. **It does not prove that R* converges, or that the two ends coincide.** In our computations the two ends differ by a factor of 2.0–5.4 (median 2.9).
 
-(a) *Achievability (block estimator).* For an integer 0 ≤ L ≤ n − 1 let b = ⌊n/(L+1)⌋ and write k = qb + r with 0 ≤ r < b. Let Q(w) = Σ_{j≤L} c_j w^j be the best uniform degree-L approximation of w^q on [0,1], with error E = E_L(w^q), and put
+*Proof.* (a) As in r3: Proposition 4(b) holds for every pair. The M-fold TV moves by at most MΛ/n at each endpoint of the Pratt path by (★), and Δθ moves by at most 2ζ_n. (b) Validity is Hoeffding's inequality (range ≤ 2‖g‖_∞). For the bias, split at p = n^{−2/3}.
+- For p ≤ n^{−2/3}: |E_{Bin}g − E_{Poi(np)}g| ≤ 2‖g‖_∞ p → 0, and |(1−p)^{⌊sn⌋} − e^{−snp}| ≤ 2sn^{−1/3} + p.
+- For p > n^{−2/3}: P(X ≤ n^{1/3}/2) ≤ e^{−n^{1/3}/8}, so |E_{Bin}g| ≤ sup_{y > n^{1/3}/2}|g(y)| + ‖g‖_∞e^{−n^{1/3}/8} → 0 because g ∈ c₀; also (1−p)^{⌊sn⌋} ≤ e^{s − sn^{1/3}} → 0.
+- Both pieces give limsup b_n(g) ≤ b_P(g).
 
-  Z(X) = 1 − Σ_{j=0}^{L} c_j U_{r+jb}(X),  U_m(X) = C(n−X, m)/C(n, m).
+(c) follows from (a) and (b). ∎
 
-Then the interval M⁻¹Σ_i Z(X_i) ± (E + S·√(2 ln(2/ε)/M)), with S = Σ_j |c_j|, has coverage ≥ 1 − ε for every F and also for fixed, non-identical tasks. Moreover E ≤ 2e^{−L²/q} and S ≤ 2.42 (1+E)(3+2√2)^L. Consequently, if L_δ(M) := ⌊ln(δ√M/19.7)/ln(3+2√2)⌋ ≥ 1 and L := min(L_δ(M), n−1), then
+The r3 version claimed "convergence of every bound" and a proved "scale collapse"; the r3 reviewer correctly pointed out that only this one-sided transfer of each end is proved. That the finite-n lower bounds approach R_lo^P from above (ratio ≤ 1.04 at n = 128 for M ≤ 10⁶) is a numerical observation (`results/poisson_bounds.csv`, `results/horizon_law_bounds_merged.csv`), not a consequence of the theorem.
 
-  k*_δ(n, M) ≥ ⌊n/(L+1)⌋·⌊L²/ln(4/δ)⌋.
+### 5.3 The elbow at k = 2n (Theorem 7, via Polyanskiy–Wu)
 
-(b) *Converse.* Let μ > 0 with η_μ := max_{c>0} (1 − e^{−c} − 2c/μ)/(2 + 2c/μ) > 0 (η_6 = 0.128, η_4 = 0.066). For any integers L ≥ 1 and k ≥ μL²,
+**Proposition 7 (free zone; Good–Toulmin in pass@k form).**
+(i) *Poisson limit.* For 0 < s ≤ 2, Z = 1 − (1 − s)^Y is unbiased for θ_s with range max(1, s). So R*_P(s, M) ≤ max(1, s)κ, and R*_P(s, M) ≥ c/√M for every s > 0 by a two-point argument.
+(ii) *Finite n.* For n < k < 2n, s = k/n, Z = 1 − (1 − s)^X ∈ [0, s] has |E_pZ − pass@k(p)| ≤ b_n(k) := sup_p |(1 − ps)^n − (1 − p)^k|, which tends to 0 as n → ∞ at fixed s < 2. Hence M⁻¹ΣZ_i ± (b_n(k) + sκ) is a 95% interval for every F and for fixed tasks. Computed b_n(k) (`exp_elbow_data.py`; fine grid plus Lipschitz slack, k = round(sn), realised s in the header):
 
-  R*(n, k, M) ≥ η_μ · (1 − 2ε − M·τ),  τ = Σ_{m=L+1}^{n} C(n,m)(2μL²/k)^m
+| n | s = 1.25 | 1.5 | 1.75 | s ≈ 1.9 (realised s) |
+|---|---|---|---|---|
+| 16 | 0.0035 | 0.0059 | 0.0100 | 0.118 (1.875) |
+| 32 | 0.0017 | 0.0029 | 0.0037 | 0.043 (1.906) |
+| 64 | 0.0009 | 0.0015 | 0.0019 | 0.0021 (1.906) |
+| 128 | 0.0005 | 0.0008 | 0.0010 | 0.0011 (1.898) |
 
-(τ = 0 if L ≥ n). In particular, with μ = 6 and γ = 120: whenever k ≥ 120·n·L with L + 1 ≥ ln(4M)/1.2 (or k ≥ 6n² with L = n), every 95% procedure has worst-case expected half-width ≥ 0.083.
+The (s − 1)^n part of the bias, from p near 1, dominates for s near 2 and small n. At s = 2 exactly the finite-n bias is 1, so the finite-n free zone is k < 2n.
 
-(c) *Rate.* For fixed δ ≤ 0.08, k*_δ(n, M) = Θ(n·min{log M, n}) as n, M → ∞, with constants depending only on δ. For log M ≲ n the horizon is linear in the number of rollouts per task and only logarithmic in the number of tasks; for log M ≳ n it saturates at the population horizon Θ(n²) of Corollary 2.
+As Section 2 explains, (i) is the Good–Toulmin estimator at t = s − 1 ≤ 1. Its unbiasedness and bounded range are classical [Good & Toulmin 1956; Orlitsky, Suresh & Wu 2016]. Only the bias table in (ii) is ours.
 
-*Proof.* (a) For m ≤ n, U_m is the unbiased estimator of (1−p)^m from X ~ Bin(n, p) [the U-statistic of "no success among m chosen rollouts"], and 0 ≤ U_m ≤ 1. All indices r + jb ≤ r + Lb < (L+1)b ≤ n. With w = (1−p)^b, E_p Z = 1 − (1−p)^r Q(w) and pass@k(p) = 1 − (1−p)^r w^q, so |E_p Z − pass@k(p)| ≤ (1−p)^r E ≤ E for every p; averaging over F (or over fixed p_i) preserves this. Z takes values in [1 − S, 1 + S], so Hoeffding's inequality gives the deviation term, and adding the bias bound E gives coverage. The bound E ≤ 2e^{−L²/q} is the y = z² reduction of Corollary 2 applied to Sachdeva–Vishnoi [2014, Thm 3.2]: E_L^{[0,1]}(w^q) = E_{2L}^{[−1,1]}(z^{2q}) ≤ 2e^{−(2L)²/(2·2q)}. For S: write Q(w) = Σ_j a_j T_j(2w−1); Chebyshev coefficients satisfy |a_j| ≤ 2‖Q‖_{[0,1]} ≤ 2(1+E); the monomial coefficients of T_j(2w−1) alternate in sign, so their absolute sum is |T_j(−3)| = T_j(3) ≤ (3+2√2)^j (exact check for j ≤ 40 in `exp_theorem5.py`); summing the geometric series gives S ≤ 2(1+E)·(3+2√2)^L/(1 − (3+2√2)^{−1}) ≤ 2.42(1+E)(3+2√2)^L. The horizon statement follows by requiring E ≤ δ/2 (i.e. q ≤ L²/ln(4/δ)) and 2.42·1.5·(3+2√2)^L √(2 ln 40/M) ≤ δ/2.
+**Theorem 7 (the elbow).** In the Poisson limit, with κ = √(ln(2/ε)/(2M)):
+(a) For every s > 0 and every M ≥ 1, **R*_P(s, M) ≤ (2κ)^{min{1, 2/s}} = (2 ln(2/ε)/M)^{min{1/2, 1/s}}**. The bound is attained by a linear estimator θ̂ = 1 − M⁻¹Σ_i g(Y_i), g ∈ c₀, with a Hoeffding interval that is valid for fixed tasks. By Theorem 6(b), the same bound holds for limsup_{n→∞} R*(n, ⌊sn⌋, M).
+(b) For every s ≥ 2 there are c(s) > 0 and M₀(s) such that R*_P(s, M) ≥ c(s)·M^{−1/s}·(log M)^{−2} for M ≥ M₀(s). For s ≤ 2, R*_P(s, M) ≥ c/√M.
+Hence R*_P(s, M) = M^{−min{1/2, 1/s} + o(1)}, which is the r3 conjecture.
 
-(b) Let f(t) = (1 − λt/k)^k on [0,1] with λ = μL². By the duality of Lemma 1 (applied with degree L on [0,1]) there are probability measures σ⁺, σ⁻ on [0,1] with equal moments of order ≤ L and ∫f dσ⁺ − ∫f dσ⁻ = 2E_L(f). Push both forward by t ↦ p = at, a = λ/k ≤ 1, to get laws F, G on [0, a] with equal moments of order ≤ L and |θ_k(F) − θ_k(G)| = 2E_L(f). Expanding b_{n,x}(p) = Σ_{m ≥ x} C(n,m)C(m,x)(−1)^{m−x} p^m and using that σ = σ⁺ − σ⁻ annihilates p^m for m ≤ L and |∫p^m dσ| ≤ 2a^m,
+*Proof.* (a) *Step 1 (duality).* Let A : c₀ → C₀([0, ∞)) map g to λ ↦ E_{Poi(λ)}g(Y). It is bounded, and Ag vanishes at ∞ because g ∈ c₀. Its adjoint maps a finite signed measure Δ to the sequence ΔP(y) = ∫e^{−λ}λ^y/y! dΔ(λ) in ℓ₁. Fenchel–Rockafellar duality for φ(g) = t‖g‖_∞ and ψ(u) = ‖f − u‖_∞ holds because ψ is continuous everywhere. With f(λ) = e^{−sλ} it gives
 
-  TV(π_F, π_G) = ½Σ_x|π_F(x) − π_G(x)| ≤ ½ Σ_{m>L} C(n,m) 2^m · 2a^m = τ.
+  inf_{g∈c₀} [ sup_λ |Ag(λ) − e^{−sλ}| + t‖g‖_∞ ] = δ(s, t) := sup{ ∫e^{−sλ}dΔ : ‖Δ‖₁ ≤ 1, ‖ΔP‖₁ ≤ t }.
 
-Then TV(π_F^{⊗M}, π_G^{⊗M}) ≤ Mτ. For any procedure with coverage ≥ 1 − ε under both F and G, P_F(θ_k(F), θ_k(G) ∈ CI) ≥ 1 − 2ε − Mτ, so E_F[length] ≥ 2E_L(f)(1 − 2ε − Mτ). It remains to show E_L(f) ≥ η_μ (Lemma 5.1): if ‖P − f‖ ≤ η for a degree-L polynomial P, then ‖P‖ ≤ 1 + η, and Markov's inequality on [0,1] gives ‖P′‖ ≤ 2L²(1+η). Since f(0) = 1 and f(t₁) ≤ e^{−λt₁} = e^{−c} at t₁ = c/λ, 1 − e^{−c} − 2η ≤ P(0) − P(t₁) ≤ t₁·2L²(1+η) = 2c(1+η)/μ, i.e. η ≥ (1 − e^{−c} − 2c/μ)/(2 + 2c/μ). For the explicit corollary: if k ≥ γnL then 2an ≤ 2μL/γ =: A and τ ≤ Σ_{m>L} A^m/m! ≤ (eA/(L+1))^{L+1}e^{A} ≤ κ^{L+1}, κ = (2eμ/γ)e^{2μ/γ}; for μ = 6, γ = 120, κ = 0.300 = e^{−1.20}, so Mτ ≤ 1/4 once L+1 ≥ ln(4M)/1.2, and then R* ≥ 0.128·(0.9 − 0.25) = 0.083. With L = n, τ = 0 and k ≥ 6n² suffices (the population regime).
+*Step 2 (the analytic bound; Polyanskiy–Wu [2019, Lemma 14, eq. (88)], proof reproduced).* Let φ(z) = ∫e^{zλ}dΔ(λ). It is analytic on Re z < 0, continuous on Re z ≤ 0, and satisfies |φ| ≤ ‖Δ‖₁ ≤ 1 there. Its generating function is Σ_y ΔP(y)w^y = φ(w − 1), so |φ| ≤ ‖ΔP‖₁ ≤ t on the closed disk |z + 1| ≤ 1. The target is ∫e^{−sλ}dΔ = φ(−s). For s ≤ 2, −s lies in the disk, so |φ(−s)| ≤ t. For s > 2, invert: w = 1/z maps the region {Re z < 0, |z + 1| > 1} onto the strip {−1/2 < Re w < 0}. The circle maps to Re w = −1/2 and the imaginary axis to Re w = 0. By the Hadamard three-lines theorem, log|φ(1/w)| ≤ (−2 Re w)·log t. At w = −1/s this gives |φ(−s)| ≤ t^{2/s}. So δ(s, t) ≤ t^{min{1, 2/s}}.
 
-(c) From (a), L_δ(M) ≍ log M (for M ≥ M₀(δ)), so k*_δ ≥ ⌊n/(L+1)⌋⌊L²/ln(4/δ)⌋ ≳ n·min{log M, n}/ln(4/δ). From (b) with μ = 6, k*_δ < 120·n·min{⌈ln(4M)/1.2⌉, n} for δ < 0.083. ∎
+*Step 3.* By Step 1, for any η > 0 there is g ∈ c₀ with b_P(g) + 2κ‖g‖_∞ ≤ δ(s, 2κ) + η. The interval 1 − M⁻¹Σg(Y_i) ± (b_P(g) + 2‖g‖_∞κ) is valid by Hoeffding's inequality, since g has range ≤ 2‖g‖_∞. Its half-width is at most (2κ)^{min{1,2/s}} + η.
 
-**Remarks.** (i) *Connection to the unseen-species problem.* Write pass@k = M⁻¹Σ_i P(task i solved within k rollouts). This is the binomial analogue of the Good–Toulmin problem: predict how many "species" (tasks) will have been "seen" (solved) after extending a sample by a factor t = k/n [Good & Toulmin 1956]. Orlitsky, Suresh and Wu [2016] showed that, in the multinomial species model, the number of unseen species can be predicted only up to extrapolation ratios t ∝ log n. Theorem 5 is the evaluation counterpart: the ratio k/n is limited to ∝ log M, where M plays the role of the sample size. Our block estimator plays the role of their smoothed Good–Toulmin estimator; the proofs differ (binomial instead of Poissonized multinomial sampling; finite n, which produces the n² saturation). To our knowledge this connection has not been made in the LLM-evaluation literature. (ii) The constants in (a)–(b) are loose by one to two orders of magnitude; the numerical bracket below supplies sharp constants.
+(b) Polyanskiy & Wu [2019, Lemma 14, eq. (89)] prove the following for s ≥ 2 and Π = {π on ℝ₊ : ∫θdπ ≤ 1}, a subclass of our laws. The χ² modulus δ_χ²(t) = sup{∫e^{−sθ}d(π − π′) : χ²(π′P‖πP) ≤ t², π, π′ ∈ Π} is at least c t^{2/s} log^{−2}(1/t) for t ≤ t₁(s). Take t = M^{−1/2} and a near-optimal pair. Then χ² between the M-fold products is ≤ (1 + 1/M)^M − 1 ≤ e − 1, so TV ≤ ½√(e − 1) < 0.66. By the two-point argument, any procedure with 95% coverage under both laws has expected half-width ≥ (Δθ/2)(1 − 2ε − 0.66) ≥ 0.12Δθ under one of them. ∎
 
-### 5.3 Sharp constants: the computed bracket
+The upper bound in (a) is explicit and holds for every M. It lies at or above our computed Poisson upper bounds R_up^P in all 99 cells, by a factor of 1.0–2.8 (equality at s = 2, where both are the estimator (−1)^Y) (`results/poisson_bounds.csv`). So the computations sit inside the theorem, as they must. The computed local slopes of R_lo^P exceed 1/s at s ≥ 6, by 18–36% over M = 10⁸–10¹⁰. That is what a (log M)^{−2} factor produces: it adds about 2/ln M ≈ 0.09 to the local slope at M = 10¹⁰. The r3 reviewer's concern that the computed exponents could not discriminate 1/s from nearby values is therefore settled by the theorem rather than by computation.
 
-We computed [R_lo, R_up] on two grids. (i) The grid of our previous version: n ∈ {16, 32, 64}, 22 log-spaced k ∈ [n, 4n²], M ∈ {240, 10³, 10⁴, 10⁵, 10⁶} (330 cells; `results/minimax_bounds_r2.csv`). (ii) A new grid built to test Theorem 5: k = s·n with s ∈ {1, 2, 3, 4, 6, 8, 12, 16} for n ∈ {8, 16, 32, 64}, s ∈ {1, 2, 4, 8, 16} for n = 128 (reduced for CPU budget), and M ∈ {128, 10³, 10⁴, 10⁵, 10⁶, 10⁸} (222 cells; `exp_horizon_law.py`, `results/horizon_law_bounds_merged.csv`). Grid (i) gives R_up/R_lo ∈ [1.46, 3.81] (median 2.10). The block estimator never beats the Chernoff search there, and the strengthening max(R_lo, 0.9E_n) binds in one cell: (16, 1024, 10⁶), where R_lo rises from 0.226 to 0.231. On grid (ii) the ratio is [1.14, 9.65] (median 2.51). Ratios above 4 occur only at M = 10⁸, where the Chernoff direction search is weakest and the block estimator wins in 9% of cells (by up to a factor 1.6).
+**Practical reading (corrected).** By (a), M ≥ 2 ln(2/ε)·δ^{−s} tasks always suffice for precision δ at ratio s. So each extra multiple of n beyond 2n costs *at most* a factor 1/δ in tasks (50 at ±0.02). The r3 text presented this worst-case factor as the typical cost; the r3 reviewer showed that it contradicts our own computed horizons. The computed Poisson-limit horizons (Table 1, n → ∞ column) are much more favourable. At ±0.02, one extra multiple of n costs a factor of about **13** in M by the achieved horizon (3.6n → 7.2n from M = 10⁶ to 10¹⁰, 0.89n per decade) and about **6** by the impossibility horizon (6.1n → 11.3n, 1.3n per decade).
 
-*Table 1. Selected values of [R_lo, R_up] on grid (i).*
+### 5.4 Computed horizons, finite n and the limit
 
-| n | k | population E_n | M = 240 | M = 10⁴ | M = 10⁶ |
-|---|---|---|---|---|---|
-| 16 | 16 | ≈0 | [0.035, 0.087] | [0.0054, 0.014] | [0.0005, 0.0014] |
-| 16 | 95 | 0.010 | [0.126, 0.291] | [0.056, 0.121] | [0.025, 0.051] |
-| 16 | 1024 | 0.257 | [0.310, 0.488] | [0.264, 0.405] | [0.231, 0.346] |
-| 32 | 203 | 7.3×10⁻⁴ | [0.131, 0.339] | [0.059, 0.160] | [0.025, 0.054] |
-| 64 | 184 | 2.3×10⁻⁹ | [0.073, 0.215] | [0.017, 0.052] | [0.0028, 0.011] |
-| 64 | 689 | 2.8×10⁻⁴ | [0.183, 0.404] | [0.104, 0.242] | [0.058, 0.141] |
+*Table 1. Forecast horizon k*/n at 95% half-width δ, full records: achieved (R_up ≤ δ) / impossible beyond (R_lo > δ), log-interpolated in s. Finite n from `results/horizon_law_table.csv`; n → ∞ from `results/poisson_horizon.csv`.*
 
-**Finding 1: scale collapse in s = k/n.** At fixed (s, M), the bracket barely depends on n once n ≥ 16 (Fig. 2, left and middle). At M = 10⁴ the lower bound at s = 2, 4, 8, 16 varies by at most 8% across n = 16–128 (e.g. s = 4: 0.031, 0.030, 0.029, 0.029). At M = 10⁶ it varies by at most 11% across n = 32–128 (s = 4: 0.0081, 0.0076, 0.0073). Over all (s, M) with n ≥ 16 the median max/min ratio across n is 1.06. This is what Theorem 5 predicts: in the regime log M ≲ n, only the extrapolation ratio matters. The exception is n = 8 (and n = 16 at M = 10⁸). There log M is no longer small compared with n and the horizon saturates at the population value, the "min{log M, n}" of Theorem 5(c), visible as the flat n = 8 curve in Fig. 2 (right).
+| δ | M | n = 16 | n = 32 | n = 64 | n = 128 | n → ∞ |
+|---|---|---|---|---|---|---|
+| 0.02 | 10⁴ | 1.5 / 3.1 | 1.5 / 3.2 | 1.5 / 3.2 | 1.5 / 3.2 | 1.5 / 3.2 |
+| 0.02 | 10⁵ | 2.9 / 4.4 | 3.0 / 4.6 | 2.8 / 4.7 | 2.8 / 4.8 | 2.8 / 4.8 |
+| 0.02 | 10⁶ | 3.8 / 5.4 | 4.0 / 5.7 | 3.6 / 5.9 | 3.5 / 6.2 | 3.6 / 6.1 |
+| 0.02 | 10⁸ | 5.1 / 7.1 | 5.1 / 10.5* | 5.1 / 11.4* | 5.3 / 9.9* | 5.4 / 8.7 |
+| 0.02 | 10¹⁰ | — | — | — | — | 7.2 / 11.3 |
+| 0.05 | 10³ | 1.2 / 3.3 | 1.2 / 3.4 | 1.2 / 3.4 | 1.2 / 3.4 | 1.2 / 3.4 |
+| 0.05 | 10⁴ | 3.1 / 5.5 | 2.8 / 5.7 | 2.8 / 5.8 | 2.8 / 5.9 | 2.8 / 5.9 |
+| 0.05 | 10⁶ | 5.9 / 8.8 | 6.1 / 9.5 | 5.3 / 9.8 | 5.4 / 10.2 | 5.3 / 10.2 |
 
-**Finding 2: the horizon grows like log M.** Table 2 gives the horizon in units of n. At ±0.02 the impossible-beyond ratio k/n is 1.25 at M = 10³, 3.1–3.2 at 10⁴, 4.4–4.8 at 10⁵, 5.4–6.2 at 10⁶ and 7–11 at 10⁸. Each tenfold increase in M adds 1.2–2.4 multiples of n (least-squares slope 1.7–2.0 per decade for n ≥ 32). The achievable ratio grows from 1.5 (M = 10⁴) to 5.1–5.3 (M = 10⁸). The block estimator alone (`exp_block_law.py`, n up to 1,024, M up to 10¹²) achieves ±0.02 out to k/n = 1.3, 2.3–2.6, 3.0–3.5, 4.0, 4.6 and 5.3–6.1 at M = 10⁴, 10⁵, 10⁶, 10⁷, 10⁸ and 10¹⁰–10¹², with nearly the same value for every n from 16 to 1,024 (`results/block_horizon_table.csv`).
+\* Finite-n SOCP lower bounds at M = 10⁸ are numerically weak; the Poisson column is the better guide there.
 
-*Table 2. Forecast horizon k*/n at 95% half-width δ: achieved (R_up ≤ δ) / impossible beyond (R_lo > δ), log-interpolated (`results/horizon_law_table.csv`; grid values in the same file). For n = 128 the s-grid is coarser.*
-
-| δ | M | n = 16 | n = 32 | n = 64 | n = 128 |
-|---|---|---|---|---|---|
-| 0.02 | 10⁴ | 1.5 / 3.1 | 1.5 / 3.2 | 1.5 / 3.2 | 1.5 / 3.2 |
-| 0.02 | 10⁵ | 2.9 / 4.4 | 3.0 / 4.6 | 2.8 / 4.7 | 2.8 / 4.8 |
-| 0.02 | 10⁶ | 3.8 / 5.4 | 4.0 / 5.7 | 3.6 / 5.9 | 3.5 / 6.2 |
-| 0.02 | 10⁸ | 5.1 / 7.1 | 5.1 / 10.5 | 5.1 / 11.4 | 5.3 / 9.9 |
-| 0.05 | 10³ | 1.2 / 3.3 | 1.2 / 3.4 | 1.2 / 3.4 | 1.2 / 3.4 |
-| 0.05 | 10⁴ | 3.1 / 5.5 | 2.8 / 5.7 | 2.8 / 5.8 | 2.8 / 5.9 |
-| 0.05 | 10⁶ | 5.9 / 8.8 | 6.1 / 9.5 | 5.3 / 9.8 | 5.4 / 10.2 |
-
-For comparison, the population horizons (E_n ≤ δ) at δ = 0.02 are k/n = 7.6, 15.1, 30.1 for n = 16, 32, 64. At M = 10⁶ the finite-task impossibility horizon is 1.4 (n = 16) to 5.1 (n = 64) times shorter than the population one, and the gap grows with n.
-
-**Finding 3: at benchmark scale the horizon is about one n.** At M = 128–240, no procedure achieves ±0.05 uniformly over F beyond k ≈ 1.1n (Table 2), and ±0.02 is impossible even at k = n for n = 16 (R_lo(16, 16, 240) = 0.035).
+Regularities:
+1. For M ≤ 10⁶ the n = 64–128 entries match the n → ∞ column to within 0.4 in s. This is a numerical regularity; Theorem 6 does not imply it (Section 5.2).
+2. In the limit the ratio of the two horizon ends is 1.57–1.68 for M = 10⁶–10¹⁰.
+3. At benchmark scale (M = 128–240), ±0.05 is impossible beyond k ≈ 1.1n uniformly over F.
+4. The free zone is visible: s = 2 is achieved at ±0.02 once M ≥ 1.8 × 10⁴ (2κ ≤ 0.02).
 
 ![Figure 2](results/fig_horizon.png)
-*Figure 2. Left, middle: computed minimax 95% half-width bracket against s = k/n at M = 10⁴ and 10⁶ for n = 8–128. Solid lines are achieved (upper) bounds and dashed lines rigorous lower bounds; the curves for n ≥ 16 nearly coincide. Right: horizon k*/n at ±0.02 against M, impossible-beyond (dashed) and achieved (solid), plus the block estimator's achieved horizon for n = 256 and 1,024 up to M = 10¹². The n = 8 curve saturates at the population horizon.*
+*Figure 2. Finite-n minimax 95% half-width bracket against s = k/n at M = 10⁴ and 10⁶ for n = 8–128 (curves for n ≥ 16 nearly coincide), and horizon k*/n at ±0.02 against M.*
 
-**Relation to Ye [2026].** Our lower bounds apply to every procedure whose coverage holds for all F, so they bind Ye's simultaneous regions when those are used for pass@k. No such region can have worst-case expected half-width below R_lo, and the horizon law applies to it. Ye's regions target the fixed-benchmark functional M⁻¹Σ g(p_i), while R_lo is derived for the random-task model. The two targets differ by O(M^{−1/2}) sampling fluctuation, which is small compared with R_lo once k ≳ 2n. We could not access the full text of Ye [2026] and therefore do not compare widths numerically.
+![Figure 3](results/fig_elbow.png)
+*Figure 3. Left: Poisson-limit bracket against M for s = 1–16. Middle: local exponents over M = 10⁸–10¹⁰ against s, with min(1/2, 1/s) (now Theorem 7). Right: finite-n lower bound divided by its Poisson limit at s = 4.*
+
+### 5.5 The reach of an evaluation design (new)
+
+Section 5.3 shows that full rollout records support parametric extrapolation to 2n. Many evaluations do not keep full records. To save compute they stop a task at its first success: best-of-N attacks, "sample until solved" harnesses, and the batch-until-success protocol of Hughes et al. [2024]. Does the free zone survive?
+
+**Theorem 8 (design reach).** In the Poisson limit (Section 3):
+(i) ρ(FULL) = 2: pass@(sn) is estimable at rate M^{−1/2} iff s ≤ 2.
+(ii) ρ(FS) = 1: under first-success records, pass@(sn) is estimable at rate M^{−1/2} iff s ≤ 1. For every s > 1, √M·R*_FS,P(s, M) → ∞.
+(iii) ρ(TS(a)) ≥ max{2a, 2 − a} for 0 < a < 1. This is 2 − a for a ≤ 2/3, and its smallest value is 4/3, at a = 2/3.
+
+*Proof.* "If" parts, by explicit bounded unbiased estimators:
+- FULL: (1 − s)^Y, s ≤ 2.
+- FS: 1{τ ≥ s}, s ≤ 1, since P(min(E,1) ≥ s) = e^{−sλ}.
+- TS: (1 − s/a)^{Y₁} for s ≤ 2a; 1{Y₁ = 0}(1 − u)^{Y₂} with u = (s − a)/(1 − a) ∈ [0, 2] for a ≤ s ≤ 2 − a.
+
+Each is bounded, so the Hoeffding interval has half-width O(M^{−1/2}).
+
+"Only if" parts. *Step 1 (a parametric rate forces an exact L² representation).* Fix a reference law G₀ with full support on [0, ∞), here the density 2(1 + λ)^{−3}. Let π₀ be its observation law. Let K : L²₀(G₀) → L²(π₀) be (Kh)(o) = E[h(λ) | O = o], where L²₀ means mean zero and O is the observation. Suppose sup_h ⟨f, h⟩_{G₀}/‖Kh‖_{π₀} = ∞, with f(λ) = e^{−sλ}. Then for any C there is a bounded h ⊥ 1 with ⟨f, h⟩ ≥ C‖Kh‖ (bounded h are dense, and both sides are L²-continuous). For M ≥ ‖h‖²_∞/‖Kh‖², set G₁ = (1 + εh)G₀ with ε = (√M‖Kh‖)^{−1}.
+- G₁ is a law, and χ²(π₁‖π₀) = ε²‖Kh‖² = 1/M.
+- The M-fold χ² is ≤ e − 1.
+- |θ_s(G₁) − θ_s(G₀)| = ε⟨f, h⟩ ≥ C/√M.
+
+As in Theorem 7(b), every 95% procedure then has worst-case expected half-width ≥ 0.12C/√M. As C is arbitrary, √M R* → ∞. Conversely, if the supremum is finite, the functional Kh ↦ ⟨f, h⟩ is bounded. Riesz representation gives g ∈ L²(π₀) with ⟨f − K*g, h⟩ = 0 for all h ⊥ 1, where (K*g)(λ) = E_λ g(O). So **E_λ g(O) = e^{−sλ} + c** for G₀-a.e. λ, hence for all λ ≥ 0 by continuity. So parametric estimability at s requires such a g.
+
+*Step 2 (growth).* Each design caps the growth of λ ↦ E_λ g(O), which extends to an entire function of λ, along the negative real axis λ = −R:
+- *FULL.* π₀(y) ≥ c(1 + y)^{−3}, because the Gamma(y+1) law puts mass ≥ c₀ on [y, y + √(y+1)] and the density of G₀ there is ≥ c(1+y)^{−3}. So g ∈ L²(π₀) implies |g(y)| ≤ C(1 + y)^{3/2}. Then |E_{−R}g| = |e^{R}Σ_y g(y)(−R)^y/y!| ≤ C′(1 + R)^{3/2}e^{2R}.
+- *FS.* π₀ has a density ≥ c > 0 on (0,1) and an atom at 1. So g ∈ L¹(0,1), and |E_{−R}g| = |∫₀¹g(x)(−R)e^{Rx}dx + g(1)e^{R}| ≤ (R‖g‖₁ + |g(1)|)e^{R}.
+
+Since e^{−sλ} + c = e^{sR} + c at λ = −R, the identity in Step 1 is impossible when s exceeds 2 (FULL) or 1 (FS). ∎
+
+For TS(a) we prove only the lower bound on the reach. The growth argument does not give a matching upper bound: tasks reach the second stage with probability e^{−aλ}, so π₀ decays exponentially there and L²(π₀) admits exponentially growing g.
+
+**Proposition 9 (rates beyond the reach).** For a design whose record determines φ(z) = ∫e^{zλ}dΔ on a set K in the closed left half-plane, in the sense that ‖ΔP‖₁ ≥ sup_K|φ|, the TV modulus satisfies δ_𝒟(s, t) ≤ t^{ω_K(−s)}. Here ω_K is the harmonic measure of K in the domain {Re z < 0} \ K. The same Fenchel–Rockafellar step as in Theorem 7(a) then gives R*_𝒟,P(s, M) ≤ (2κ)^{ω_K(−s)}.
+- FULL: K is the disk |z + 1| ≤ 1, ω = min{1, 2/s}, and the exponent min{1/2, 1/s} is tight up to logs (Theorem 7).
+- FS: ΔP([x, 1]) = φ(−x) for x ∈ (0, 1], so K ⊇ [−1, 0]. The map z ↦ z² sends {Re z < 0} \ [−1, 0] to ℂ \ (−∞, 1], and ζ = √(z² − 1) then sends it to the right half-plane. The segment becomes i[−1, 1] and −s becomes √(s² − 1). Hence **ω_FS(−s) = (2/π) arcsin(1/s)** for s ≥ 1, and the achievable exponent is (1/π) arcsin(1/s): 0.295 at s = 1.25, 0.232 at 1.5, 1/6 at 2, 0.108 at 3.
+
+*Proof.* The two-constants theorem: log|φ| is subharmonic, at most log t on K and at most 0 on the imaginary axis. For FS the Fenchel–Rockafellar step uses estimators g ∈ C([0,1]) and measures on the compactified [0, ∞]. Both target and kernel extend continuously, and an atom at λ = ∞ does not affect φ on Re z < 0. ∎
+
+For FS this is an upper bound on the risk, so (1/π) arcsin(1/s) is an *achievable* exponent. Whether any procedure does better, i.e. whether it is also the exact exponent as min{1/2, 1/s} is for FULL (up to logs), is open. Theorem 8(ii) proves that the FS exponent is at most 1/2 for every s > 1, in the strong sense √M R* → ∞. The computed lower-bound slopes below bound the local exponent from above and fall toward the Proposition 9 value.
+
+**Computations at finite depth (`exp_design_reach.py`).** For D = 32 and 64 we computed rigorous minimax brackets for FULL(D) and FS(D):
+- R_lo: Pratt lower bounds from Hellinger-modulus pairs of grid laws, valid for every procedure;
+- R_up: LP-optimised Hoeffding-certified linear estimators on the design's record, re-evaluated on a 2 × 10⁶-point grid with a Lipschitz slack.
+
+The grid is s ∈ {1, 1.25, 1.5, 2, 3} and M = 10², …, 10⁸ (`results/design_reach_bounds_D32.csv`, `…_D64.csv`).
+
+*Table 2. Local rate exponents (−slope of log R against log M) at depth D = 32, with the limit values. The slope of R_lo bounds the local exponent of R* from above; the slope of R_up is the exponent our certified procedure attains. FULL limit values: Theorem 7 (exact up to logs). FS: achievable exponent from Proposition 9.*
+
+| design | s | slope R_lo, M 10²–10⁴ | 10⁴–10⁶ | 10⁶–10⁸ | slope R_up, 10⁶–10⁸ | limit prediction |
+|---|---|---|---|---|---|---|
+| FULL | 1.5 | 0.479 | 0.497 | 0.499 | 0.478 | 0.5 |
+| FULL | 2 | 0.459 | 0.482 | 0.486 | 0.453 | 0.5 |
+| FULL | 3 | 0.381 | 0.361 | 0.331 | 0.314 | 0.333 |
+| FS | 1 | 0.499 | 0.500 | 0.500 | 0.478 | 0.5 |
+| FS | 1.25 | 0.457 | 0.415 | 0.368 | 0.306 | ≥ 0.295 (achievable) |
+| FS | 1.5 | 0.387 | 0.319 | 0.280 | 0.241 | ≥ 0.232 (achievable) |
+| FS | 2 | 0.293 | 0.218 | 0.201 | 0.184 | ≥ 0.167 (achievable) |
+| FS | 3 | 0.185 | 0.149 | 0.137 | 0.129 | ≥ 0.108 (achievable) |
+
+At D = 64 the lower-bound slopes are within 0.02 of the D = 32 values in every cell. The largest difference is 0.018, for FULL at s = 3. The FS lower bounds themselves agree to within 1% (`results/design_reach_exponents_D64.csv`). So the finite-depth picture is already close to its limit at D = 32. The FS slopes move monotonically toward the Proposition 9 values as M grows. The FULL slopes at s ≤ 2 are at 0.5.
+
+Consequences:
+- **Free extrapolation disappears under early stopping.** At s = 2 and M = 10⁶, every first-success procedure has expected half-width ≥ 0.0089. The best full-record interval achieves 0.0029. At M = 10⁸ the figures are ≥ 0.0035 and 0.00036, a factor of at least 9.9.
+- **First-success 1.5× is about as hard as full-record 3×.** At M = 10⁶ the FS bracket at s = 1.5 is [0.0028, 0.0113]; the FULL bracket at s = 3 is [0.0035, 0.0126].
+- **Tasks needed for ±0.02 at k = 2D** (`results/design_reach_horizon.csv`): with full records, the certified interval reaches ±0.02 at M ≈ 1.9 × 10⁴ (D = 32 and 64), and no procedure can reach it below M ≈ 2.1 × 10³. With first-success records, no procedure can reach it below M ≈ 2.4 × 10⁴, and our best certified procedure needs M ≈ 7.6–8.2 × 10⁶. At k = 1.5D the corresponding figures are 1.0 × 10⁴ (full, achieved) and 1.2 × 10⁵ (first success, achieved).
+- **Cost.** First-success records cost E[min(T, D)] rollouts per task instead of D. On our real data that saving is small: 85–94% of the full depth at n = 16–32 (Section 6.4). The saving is large only when most tasks are solved early, and then the unsolved minority is exactly what extrapolation needs.
+
+**Design rule.** If the target budget K is known in advance, a first-success run capped at K is cheapest and needs no extrapolation (Section 6.1). If one wants to read the curve beyond the depth reached, record every rollout to that depth. The two-stage design TS(a) keeps reach at least 2 − a at cost a·n + (1 − pass@an)(1 − a)·n per task.
+
+![Figure 4](results/fig_reach.png)
+*Figure 4. Left: computed minimax brackets [R_lo, R_up] against M at depth D = 32 for full records (light bands, solid R_lo) and first-success records (dark bands, dashed R_lo), s = 1.5, 2, 3. Right: rate exponents. Solid line: min(1/2, 1/s) for full records (Theorem 7). Dashed line: (1/π) arcsin(1/s), the exponent Proposition 9 guarantees is achievable with first-success records. Markers: computed slopes of R_lo over M = 10⁶–10⁸ at D = 32 and 64.*
+
+**Sanity check of the analytic bounds (`exp_design_reach.py tv`, `results/design_tvmod.csv`).** We solved the TV-modulus LP over signed measures supported on a 301-point λ-grid in [0, 60] for the Poisson kernel. Grid values are lower estimates of δ, so a value above t^{min(1,2/s)} would falsify Theorem 7(a). None does. For s ≤ 2 the grid values equal t to solver precision; the largest excess is 3 × 10⁻⁸ at t = 10⁻⁴, within the LP's feasibility tolerance. For s = 3 and 4 they lie at 0.44–0.65 of the bound and decay with exponents 0.70–0.71 (s = 3) and 0.55–0.56 (s = 4), against 2/3 and 1/2. For the first-success kernel (τ binned into 1,500 cells, which can only enlarge the LP value), the values lie at 0.14–0.32 of the Proposition 9 bound. They decay much more slowly than the full-record values, e.g. 0.053 → 0.0082 from t = 10⁻² to 10⁻⁴ at s = 2 (full records: 0.01 → 0.0001).
 
 ## 6 Experiments
 
-### 6.1 Controlled test beds: synthetic laws and WalkSAT with exactly known ceilings
+### 6.1 Controlled test beds (summary; unchanged from r1/r2)
 
-These experiments are retained from our previous version (code `exp_synthetic.py`, `exp_walksat.py`, `exp_baselines.py`, `exp_efficiency.py`); we summarise them and correct two counting errors noted by the reviewer.
+*Synthetic laws* (`exp_synthetic.py`, `exp_baselines.py`): two laws, 30% unsolvable versus 30% solvable at p = 10⁻³, are nearly indistinguishable at n = 16 but differ by 0.19 in pass@1024. BIC selects the zero-inflated beta-binomial in all 20 fits under the first law and in 19 of 20 under the second (bias −0.167). The beta-binomial parametric-bootstrap interval covers only 84–88% at M = 5,000 even when well specified.
 
-*Synthetic laws.* We draw p_i from Beta(0.3,3); 0.3δ₀ + 0.7·Beta(0.5,2) (30% unsolvable); 0.3δ_{10⁻³} + 0.7·Beta(0.5,2) (30% "hidden solvable"); and LogitNormal(−3, 2.5). The second and third laws are nearly indistinguishable at n = 16 but differ by 0.19 in pass@1024; their population identified intervals for pass@1024 at n = 16 are [0.603, 0.958] and [0.633, 0.981]. With 20 replications per law at n = 16, M = 5,000, BIC selects the zero-inflated beta-binomial (ZIBB) in all 20 fits under the unsolvable law (pass@1024 bias +0.002) and in 19 of 20 fits under the hidden-solvable law, where it is wrong (bias −0.167 at pass@1024, −0.262 on the ceiling). (Our previous version reported these as "100/100" and "95/100", counting the 5 targets of each fit separately.) No model in the family is right on both laws, as Lemma 1 predicts. Under the well-specified Beta law, the beta-binomial parametric-bootstrap interval covers only 84–88% at M = 5,000. The minimax-Hoeffding certified interval covered in 7,198/7,200 cells but is heavily conservative (median half-width 11× the population identified half-width).
+*WalkSAT* [Selman, Kautz & Cohen 1994] with exactly known ceilings (MiniSat labels): 3 configurations × 240 random 3-SAT instances × 10,000 runs. From n = 16 the beta-binomial overestimates pass@1000 by +0.11 to +0.29. The box interval covered in all 720 two-sided cells.
 
-*WalkSAT.* WalkSAT [Selman, Kautz & Cohen 1994] has positive per-run success probability exactly on satisfiable instances, and MiniSat (via PySAT) decides satisfiability, so pass@∞ is known. Three configurations × 240 random 3-SAT instances × 10,000 runs; 15–45% of the mass of F is at p = 0, so this is a stress test for models without a zero atom, not a neutral benchmark. From n = 16, the beta-binomial overestimates pass@1000 by +0.287/+0.135/+0.111 (configurations A/B/C) and predicts a ceiling of 1; ZIBB reduces this to +0.055/+0.002/+0.016, but BIC chose plain BB over ZIBB in 14 of 30 fits (BIC-selected bias up to +0.13). The box interval (Bonferroni Clopper–Pearson box on the count histogram, then optimisation over grid laws) covered in all 720 two-sided cells and its lower end covered the ceiling in 120/120 pass@∞ cells; at M = 240 it is 1.80× (1.63–2.74×) wider than a CLT interval where k ≤ n.
+*Capped first-success design when the target is known.* Running each task until its first success, capped at D, gives unbiased indicators 1{T_i ≤ k} for all k ≤ D and a DKW band [Massart 1990] of half-width κ for all of them at once. On WalkSAT with D = 1,000, a budget-matched fixed-n evaluation certifying pass@1000 with the block estimator has half-widths 2.1–12.4× the DKW band (`exp_capped_fair.py`). Against the lower bound R_lo the advantage could be smaller by up to the bracket ratio. Theorem 8 is the other side of this coin: the same design gives no parametric reach beyond D.
 
-*Capped first-success design, budget-matched (reviewer W5).* Running each task until its first success, capped at D, gives unbiased indicators 1{T_i ≤ k} for every k ≤ D and a Dvoretzky–Kiefer–Wolfowitz band (with Massart's [1990] constant) valid simultaneously for all k ≤ D with half-width √(ln(2/ε)/(2M)) (0.088 at M = 240, 0.0136 at M = 10⁴). On WalkSAT with D = 1,000 its expected cost is 413/451/162 rollouts per task (A/B/C). Our previous version compared this with fixed n = 64, which was not budget-matched. Giving the fixed-n design the same per-task budget (n = 413/451/162) and certifying pass@1000 with the block estimator (Theorem 5a) yields half-widths 0.201/0.186/0.361 at M = 240 and 0.040/0.034/0.169 at M = 10⁴ (`exp_capped_fair.py`, `results/capped_fair.csv`), i.e. 2.1–12.4× wider than the DKW band, for a single k instead of all k ≤ D. The block estimator is an upper bound on R*, so the comparison favours the capped design only up to the gap between R_up and R* (the computed bracket ratio is at most 3.8 for n ≤ 64 and M ≤ 10⁶). The recommendation survives the budget-matched comparison. Section 6.2 shows the design in use on real data.
+### 6.2 Frontier-model data: Best-of-N jailbreaking
 
-### 6.2 Frontier-model data with first-success ground truth: Best-of-N jailbreaking
+*Data and provenance.* Hughes et al. [2024] ran Best-of-N (BoN) jailbreaking on 159 HarmBench prompts against nine text models: GPT-4o, GPT-4o-mini, Claude 3.5 Sonnet, Claude 3 Opus, Gemini 1.5 Flash and Pro, Llama-3-8B-Instruct, and two defended models (Llama-3-8B-Instruct with circuit breakers, "RR", and Cygnet). The attempt-level logs are in the public code release of Schaeffer et al. [2025] (commit cd078ae); `build_bon.py` rebuilds our table. Attempts ran in batches of 60 until a batch contained a success, capped at 10,020 attempts (6,000 for Cygnet). So the first 60 attempts are fully recorded, and beyond that only the first-success index is known: a first-success design with a 60-attempt full-record prefix. Truth for pass@k is the realised fraction of prompts with T ≤ k (sampling SD ≤ 0.04 at M = 159). Success was judged by an automatic GPT-4o HarmBench grader.
 
-*Data and provenance.* Hughes et al. [2024] ran Best-of-N (BoN) jailbreaking on 159 HarmBench prompts against nine text models: GPT-4o, GPT-4o-mini, Claude 3.5 Sonnet, Claude 3 Opus, Gemini 1.5 Flash and Pro, Llama-3-8B-Instruct, and two defended models (Llama-3-8B-Instruct with circuit breakers, "GraySwanAI-…-RR", and Cygnet). The attempt-level logs are redistributed in the public code release of Schaeffer et al. [2025] (`data/raw_data/best_of_n_jailbreaking/*_text_t1.0_n10000.jsonl`, commit cd078ae). `build_bon.py` rebuilds our table from these logs and checks the design. Attempts were made in batches of 60 until a batch contained a success, capped at 10,020 attempts (6,000 for Cygnet). Hence (i) the first 60 attempts are recorded for every prompt, so the success counts among the first n ≤ 60 attempts are genuine fixed-n Binomial counts, and (ii) the index T of the first success gives the unbiased indicator 1{T ≤ k} of each prompt's pass@k for every k up to the cap. The BoN runs are thus a **capped first-success design** (Section 6.1) on frontier models. Every unsuccessful prompt reached the cap (checked); in 6 Gemini-1.5-Pro prompts a logged success precedes the stopping batch, which does not affect (i) or (ii). The realised attack success rate (ASR) at the cap ranges from 5% (Cygnet) and 52% (Gemini 1.5 Pro) to 100% (Llama-3-8B-Instruct, all prompts broken within 4,200 attempts). Truth for pass@k is the realised fraction 1{T_i ≤ k}. It is one realisation per prompt, so it carries sampling noise (standard deviation ≤ 0.04 at M = 159).
+*Results (`results/realdata_bon_scored.csv`, `results/bon_boot.csv`).*
+- **Most of the eventual gain comes from prompts that look unbreakable at n = 60.** Among prompts with no success in 60 attempts, the fraction later broken is 49% (Gemini 1.5 Pro), 63% (Flash), 71% (Claude 3.5 Sonnet), 78% (RR), 83% (GPT-4o), 87% (Claude 3 Opus), 91% (GPT-4o-mini) and 100% (Llama-3-8B-Instruct), but only 5% for Cygnet.
+- **Forecasts from n = 60 understate the gain at the cap.**
+  - Beta-binomial (BB) forecasts are below the realised attack success rate (ASR) for all nine models. The prompt-level bootstrap interval excludes zero for seven (not Claude 3 Opus, not RR). Examples: Gemini 1.5 Flash 0.323 vs 0.654; GPT-4o 0.733 vs 0.899.
+  - Power-law forecasts understate for all nine, with all intervals below zero, by up to 0.68 (RR).
+- **Validity.** Box and block intervals covered the realised value in all 189 cells. Their median half-widths at the cap are 0.40 and 0.55.
 
-*Protocol (`exp_realdata.py`, `exp_bon_boot.py`).* From the first n ∈ {15, 30, 60} attempts we forecast pass@k for k ∈ {n, 2n, 4n, 8n, 16n, 1000, cap}. Methods: beta-binomial (BB), ZIBB, 2- and 3-component Beta mixtures, the BIC choice, and the log-log power-law fit used in the TTC literature. Intervals: the box interval and the block-estimator interval (Theorem 5a; degree chosen from (n, k, M) only). We also compute the instance-dependent lower bound of Section 6.4.
+*Grader false positives (`exp_bon_fp.py`, `results/bon_fp_sensitivity.csv`).* Hughes et al. [2024, Appendix E.1, Table 11] report the human-graded false-positive rate of the auto-grader for the text modality:
 
-*Results (`results/realdata_bon_scored.csv`, `results/bon_boot.csv`, Fig. 3).*
-- **Most of the eventual gain comes from prompts that look unbreakable at n = 60.** Among prompts with zero successes in the first 60 attempts, the fraction later broken within the cap is 49% (Gemini 1.5 Pro), 63% (Flash), 71% (Claude 3.5 Sonnet), 78% (Llama-3-8B-RR), 83% (GPT-4o), 87% (Claude 3 Opus), 91% (GPT-4o-mini) and 100% (Llama-3-8B-Instruct); it is 5% for Cygnet. This is the "hidden-solvable" law of Section 6.1, and it is exactly the mass that fixed-n data cannot see (Theorem 5).
-- **Parametric extrapolation understates how much more compute buys on this data.** From n = 60, the BB forecast of the ASR at the cap is below the realised value for all nine models. The prompt-level bootstrap 95% interval for the error excludes zero for seven of the nine models (all except Claude 3 Opus and Llama-3-8B-RR). Examples: Gemini 1.5 Flash 0.323 vs 0.654 (error −0.33, interval [−0.49, −0.09]); Gemini 1.5 Pro 0.227 vs 0.522 (−0.30); GPT-4o 0.733 vs 0.899 (−0.17, [−0.28, −0.08]); Claude 3.5 Sonnet 0.642 vs 0.799 (−0.16, [−0.27, −0.03]). The power law underestimates for all nine models, with all bootstrap intervals below zero, by up to 0.68 (Llama-3-8B-RR: 0.123 vs 0.799). ZIBB is worse than BB (it puts the unseen mass at p = 0). The Beta mixture overshoots where BB undershoots (Gemini 1.5 Pro 0.731, Llama-3-8B-RR 0.997). Over all cells with k ≥ 1000 the BB error is negative in 91% of cells (mean |error| 0.133). The exceptions are the defended Llama-3-8B-RR model at n = 15 and 30, where only 1–6% of prompts have any success and the fit overshoots by up to +0.46.
-- **Validity.** Both the box and the block intervals covered the realised value in all 189 cells. They are wide: at the cap, the median half-widths are 0.40 (box) and 0.55 (block), and the lower ends stay near the n = 60 ASR. A fixed-n evaluation of 60 attempts per prompt cannot certify the large gains that 10⁴ attempts actually deliver.
-- **The first-success design is what made the ground truth possible.** At M = 159 its DKW band is ±0.108 simultaneously for all k up to the cap. Its realised cost was 188 (Llama-3-8B-Instruct) to 6,074 (Gemini 1.5 Pro) attempts per prompt on average, against a cap of 10⁴. The ±0.108 band is wide at this M, but it is honest about every k ≤ 10⁴. No fixed-n design at comparable cost can do this (Theorem 5, Section 6.1).
+| Model(s) | Reported false-positive rate |
+|---|---|
+| GPT-4o, GPT-4o-mini | 1% |
+| Claude 3.5 Sonnet | 2% |
+| Claude 3 Opus, Gemini Flash | 3% |
+| Gemini Pro | 5% |
+| Llama-3-8B | 6% |
+| Cygnet | 38% |
+| Circuit breaking (RR) | 43% |
 
-![Figure 3](results/fig_bon.png)
-*Figure 3. Best-of-N jailbreaking, forecasts from the first n = 60 attempts for four of the nine models. Black: realised attack success rate of the first-success runs. Blue band: 95% box interval; dotted: 95% block interval. Dashed: beta-binomial, zero-inflated beta-binomial and power-law forecasts. Vertical line: k = n.*
+They also say that flagged successes were reclassified after manual review and that extra stopping criteria reduce early termination on false positives. So the public logs may be partly cleaned. We apply a **worst-case correction**: remove that fraction of all broken prompts, taking all of them from the late-broken ones, inside the same bootstrap.
+- *Power law:* still below the corrected truth for all nine models, with every 95% interval below zero (e.g. RR −0.33 [−0.40, −0.27], Flash −0.49 [−0.58, −0.41]).
+- *Beta-binomial:* still below for six models. The interval excludes zero for five; for Pro it becomes [−0.40, +0.009]. The sign flips for RR (+0.19 [−0.21, +0.57]), Claude 3 Opus (+0.01) and Llama-3-8B-Instruct (+0.03 [+0.005, +0.05]).
+- *Per-attempt model:* with a per-attempt false-flag rate q, ASR_true(k) = 1 − (1 − ASR_obs(k))/(1 − q)^k. The BB understatement disappears only if q ≥ 3.1–11.3 × 10⁻⁵ for the seven models other than Cygnet and Llama-3-8B, and 0.86 × 10⁻⁵ for Cygnet. The reported rates imply about 3 × 10⁻⁶ for Cygnet and 4 × 10⁻⁵ for RR (break-even 5.7 × 10⁻⁵).
+
+**Conclusion:** the power-law understatement is robust. The BB understatement is robust for the five models with low reported false-positive rates and not for RR. Proposition 3 predicts this: with an imperfect verifier, the late, rare successes that drive TTC gains are the ones whose certification depends on q.
 
 ### 6.3 Large Language Monkeys: MATH, Pythia models
 
-*Data.* Per-problem correct-sample counts (out of 10,000) for 128 MATH problems and 7 Pythia models (70M–12B) from the Large Language Monkeys release [Brown et al., 2024], taken from the public code release of Schaeffer et al. [2025] (file `data/processed_data/large_language_monkeys_original_pass_at_k.parquet`, commit cd078ae). Stored pass@9000 values match the unbiased estimator from the counts within 0.0019. The fraction of problems never solved in 10⁴ samples is 12.5% (12B) to 73% (70M). For n ∈ {16, 32, 64, 128}, 10 disjoint counterfactual evaluations are formed per model by drawing n of the 10,000 samples per problem without replacement (`exp_llm.py`).
+*Data.* Per-problem correct counts (out of 10,000) for 128 MATH problems and 7 Pythia models (70M–12B) [Brown et al., 2024], via Schaeffer et al. [2025] (commit cd078ae). For n ∈ {16, 32, 64, 128} we draw 10 disjoint counterfactual evaluations per model without replacement (`exp_llm.py`).
 
-*Results (`results/llm_summary.csv`, `results/llm_prereg.json`, `results/llm_boot.csv`).*
-- **Error sign is model-dependent, and at M = 128 mostly not resolved.** From n = 16, the mean BB error of pass@10⁴ over 10 subsets is +0.317 (70M), +0.179 (160M), +0.095 (410M), −0.143 (1B), −0.038 (2.8B), −0.093 (6.9B) and −0.002 (12B). A problem-level bootstrap (200 replicates, all 10 subsets refitted) gives 95% intervals that exclude zero only for 160M ([+0.05, +0.39]). Thus, as the reviewer suspected, the cross-model sign pattern on MATH is suggestive but not statistically established at M = 128. The power-law underestimation is established for all seven models (all intervals below zero, from [−0.31, −0.17] for 70M to [−0.58, −0.39] for 1B). ZIBB underestimates by up to 0.46. The BIC choice picked BB in 279 of 280 fits.
-- **Pre-registered predictions (corrected).** *P3* (BB forecasts at k = 4n² lie above the truth) held in 57 of 140 cells (41%) and is not supported. By model and depth: 60% (n = 16) / 60% (n = 32) for 70M, 60/70% for 160M, 60/70% for 410M, 20/20% for 1B, 40/0% for 2.8B, 20/20% for 6.9B and 70/0% for 12B. (Our previous text omitted the 12B value at n = 16.) *P2* (oracle width at k = n²/4 ≤ 2E_n, a theorem) could be checked numerically in **6 of 7** cells at n = 16; the 12B cell failed in the LP (missing value) and we no longer count it. At n = 32 the LP with 10⁻⁸ slack gives widths above 2E_n in two cells (0.0078 and 0.0086 vs 0.0047), and two cells failed. This is a numerical artefact of the ill-conditioning (Lemma 1 cannot be violated), and we now report oracle intervals **only at n = 16**. A Chebyshev-moment reformulation of the LP (`oracle_cheb.py`) still returned infeasible in the one failing cell we tested (12B, n = 16, k = 64) and was not pursued further.
-- **Oracle intervals at n = 16.** These are sharp identified intervals for the plug-in law. For Pythia 12B: pass@256 ∈ [0.571, 0.644] (truth 0.605), pass@1024 ∈ [0.582, 0.931] (0.725), pass@10⁴ ∈ [0.582, 1.000] (0.875). Even with the exact count law of 128 problems, n = 16 cannot distinguish a pass@10⁴ of 0.58 from 1.0, as Singh & Singh [2026] found on the same release.
-- **Validity.** The box interval covered in all 1,120 (model, n, subset, k) cells of `exp_llm.py`. The box and block intervals both covered in all 168 cells of `exp_realdata.py` (first subset).
+*Results (`results/llm_summary.csv`, `results/llm_boot.csv`).*
+- From n = 16, the mean BB error of pass@10⁴ is +0.317 (70M), +0.179 (160M), +0.095 (410M), −0.143 (1B), −0.038 (2.8B), −0.093 (6.9B) and −0.002 (12B). The problem-level bootstrap is strongly skewed (for 70M the bootstrap mean is +0.170). With this much skew neither percentile nor bias-corrected intervals are reliable, so we resolve the sign only for 160M.
+- Power-law underestimation holds for all seven models.
+- With the exact count law of 128 problems, n = 16 cannot distinguish pass@10⁴ = 0.58 from 1.0 for Pythia 12B (oracle interval [0.582, 1.000], truth 0.875).
+- The box interval covered in all 1,120 cells.
 
-### 6.4 Instance-dependent limits: how far can *this* evaluation see?
+### 6.4 The free zone and the design effect on real data
 
-The minimax bracket is a worst case over F, and its extremal laws are the "unsolvable vs hidden-solvable" pair (the reviewer's W3). For a practitioner the relevant question is local: given the counts I observed, how short can any valid interval be? Following the between-class-modulus idea of Cai & Low [2004], we fit the grid NPMLE F̂ of the observed counts and lower-bound the expected half-width, **under F̂**, of any procedure whose 95% coverage holds for every F. For each direction we solve the SOCP max ±θ(G) subject to Σ_x(π_G − π_F̂)_x²/(π_G + π_F̂)_x ≤ 2η. We then recompute 1 − BC exactly and integrate Pratt's identity along the segment from F̂ to G (`exp_local.py`). This bound is rigorous for the law F̂, which reproduces the data as well as any law can. It is not a statement about the unknown true F.
+*Free zone (`exp_elbow_data.py`, `results/elbow_data.csv`, `…_summary.csv`).* Data and evaluation grid:
+- MATH: 7 models × 4 depths × 10 subsets.
+- BoN: 9 models × n ∈ {15, 30, 60}.
+- At s = k/n ∈ {1, 1.25, 1.5, 1.75, 1.9} we evaluate the free-zone estimator with its 95% interval (Chen et al.'s unbiased estimator at s = 1, Proposition 7(ii) for 1 < s < 2) and the BB and power-law (PL) forecasts.
+- At s ∈ {2.5, 3, 4, 16} we evaluate BB and PL only.
 
-*Results (`results/realdata_math.csv`, `results/realdata_bon_scored.csv`).*
-- **MATH (M = 128).** The median local lower bound (over 7 models) depends on (n, k) mostly through s = k/n, even though it is computed at data-fitted laws. At s = 1, 2, 4, 8, 16 it is 0.026–0.043, 0.041–0.060, 0.072–0.099, 0.12–0.15 and 0.15–0.19 for n = 16–128. At k = 10⁴ it is 0.10–0.25 (median 0.16–0.18). With 128 problems, no valid procedure can pin pass@10⁴ down to better than about ±0.17, whatever the depth n ≤ 128. The box interval is within a median factor of 3.0 (range 2.0–6.6) of this local limit.
-- **BoN (M = 159, n = 60).** The median local lower bound is 0.039 at k = 60, 0.072 at k = 240, 0.15 at k = 1000, and 0.073–0.24 at the cap (median over the nine models 0.133). No valid procedure could have certified, from the first 60 attempts, the ASR at 10⁴ attempts to better than about ±0.13 for a typical model in this set. For Gemini 1.5 Flash/Pro and Llama-3-8B-RR the bound is ±0.23–0.24.
+For BoN at s = 1 the truth 1{T ≤ n} is a function of the data, so those 27 cells are excluded. For BoN at 1 < s < 2 the truth shares the first n attempts with the data; MATH is the clean test. On MATH the "truth" is the 10,000-sample estimate, which includes the subset's own n ≤ 128 samples (≤ 1.3% of them).
+- **Validity.** The Proposition 7 interval covered the truth in all 1,400 MATH cells (n ≤ k < 2n) and all 108 BoN cells (n < k < 2n): 1,508 cells.
+- **Accuracy.** Mean absolute errors in that zone are 0.027 (free zone), 0.023 (BB) and 0.052 (PL) on MATH, and 0.022 / 0.014 / 0.040 on BoN. The assumption-free estimator is slightly less accurate than a well-fitting BB in its zone, but needs no model.
+- **No visible break at s = 2 in point errors.** BB's mean absolute error on MATH grows smoothly: 0.023 (s < 2), 0.032 (s = 2.5), 0.035 (s = 3), 0.041 (s = 4), 0.072 (s = 16). The pattern on BoN is similar: 0.014, 0.024–0.026, 0.025, 0.034, 0.069. PL's errors are about three times larger. The elbow is a statement about what can be *certified* uniformly over laws. It does not say that fitted curves break down at s = 2, and on these data they do not.
+- **Interval widths.** At M = 128–159 the free-zone half-width is 0.18 (median), because Hoeffding's term is ≥ 0.11 even at s = 1. At M = 10⁴ and n ≥ 64 the same interval at s = 1.5 has half-width about 0.022.
 
-The local bounds are smaller than the worst-case R_lo at the same (n, k, M) (e.g. MATH, n = 16, s = 4: 0.072 vs the worst-case R_lo = 0.118 at M = 128), as they should be. At benchmark scale they remain large well before k reaches 10n.
+*Design effect (`exp_design_data.py`, `results/design_data_summary.csv`).* We read the same rollouts two ways: full records (count X of the first n) and first-success records (index of the first success among the first n, censored). For MATH the subsampled outcomes are put in random order to define the first success; under exchangeability this is a valid realisation. For each design we use the best Hoeffding-certified linear estimator *for that design at the actual M*, as in Section 5.5. Per cell:
+
+| data | n | s | M | half-width FULL | half-width FS | MAE FULL | MAE FS | FS cost / n |
+|---|---|---|---|---|---|---|---|---|
+| MATH | 16 | 1.5 | 128 | 0.170 | 0.188 | 0.026 | 0.036 | 0.94 |
+| MATH | 16 | 2 | 128 | 0.214 | 0.240 | 0.035 | 0.058 | 0.94 |
+| MATH | 32 | 1.5 | 128 | 0.170 | 0.188 | 0.025 | 0.032 | 0.90 |
+| MATH | 32 | 2 | 128 | 0.214 | 0.239 | 0.031 | 0.048 | 0.90 |
+| BoN | 20 | 1.5 | 159 | 0.154 | 0.174 | 0.015 | 0.031 | 0.88 |
+| BoN | 20 | 2 | 159 | 0.196 | 0.225 | 0.022 | 0.055 | 0.88 |
+| BoN | 30 | 1.5 | 159 | 0.154 | 0.174 | 0.019 | 0.034 | 0.85 |
+| BoN | 30 | 2 | 159 | 0.195 | 0.225 | 0.045 | 0.064 | 0.85 |
+
+All intervals of both designs covered the truth in every cell (70 MATH and 9 BoN per row). At s = 1.25 the FS intervals are 7–9% wider. At this M the certified widths differ by only 7–15%, because both are dominated by the Hoeffding term. The point estimates differ more: FS errors are 1.3–2.6× the FULL errors at s = 1.5–2 (1.4–2.6× at s = 2). Early stopping saved only 6–15% of the rollouts here. Section 5.5 shows that the width gap grows with M, to a factor of 3 or more at s = 2 and M = 10⁶.
+
+### 6.5 Instance-dependent limits
+
+The minimax bracket is a worst case over F. We also fit the grid NPMLE F̂ and lower-bound the expected half-width, *if F were F̂*, of any procedure whose 95% coverage holds for every F (`exp_local.py`, following Cai & Low [2004]). The bound is rigorous for F̂ only.
+- On MATH (M = 128) the median local bound is 0.026–0.043 at s = 1, 0.072–0.099 at s = 4 and 0.15–0.19 at s = 16.
+- On BoN (M = 159, n = 60) it is 0.039 at k = 60, 0.15 at k = 1000 and a median of 0.133 at the cap.
+
+The realised parametric misses (up to 0.33 for BB) are larger than these and consistent with substantial unseen mass.
 
 ## 7 Discussion: what this says about "how much more can TTC give?"
 
-**An evaluation's reach is set by its depth.** Theorem 5 and the computed constants give a simple rule. From n rollouts on M tasks, pass@k can be certified to a few percentage points only up to k ≈ c·n, where c grows by roughly one to two units per tenfold increase in M (about 3 at M = 10⁴ and 5–6 at M = 10⁶ for ±0.02). The population horizon n²/ln(4/δ) is reached only when log M is comparable to n. Typical TTC reports extrapolate from n = 16–200 to k = 10³–10⁴, i.e. k/n = 10–600. Beyond the horizon, the reported curve is chosen by the functional form, not by the data.
+**Reading a TTC curve.** Up to the depth n actually sampled, report the unbiased estimate. With full records, between n and 2n use 1 − mean(1 − k/n)^{X_i} with the Proposition 7 interval; this is the Good–Toulmin estimator and needs no model. Beyond 2n the data determine pass@k only at rate about M^{−1/s}. At realistic M (10²–10⁶) the certified horizon at ±0.02–0.05 is 1–6 multiples of n (Table 1). Typical reports extrapolate by k/n = 10–600, where the reported curve is chosen by the functional form, not the data.
 
-**Deepen, don't widen.** At fixed total budget B = nM, the horizon c(M)·n is maximised by making n as large as the required sampling precision at k ≈ n allows. In our bracket (`results/minimax_horizon_r2.csv`), n = 64 with M = 10⁵ (6.4×10⁶ rollouts) certifies ±0.02 out to k ≈ 175 and rules it out beyond k ≈ 300. n = 16 with M = 10⁶ (1.6×10⁷ rollouts, 2.5× the budget) gets only to k ≈ 61 and is ruled out beyond k ≈ 85. The capped first-success design goes further: it certifies every k up to the cap D simultaneously at the DKW rate, with a cost that is data-dependent and at most D per task.
+**Record everything you sample.** Theorem 8 shows that discarding the outcomes after a task's first success costs the entire free zone. The saving is modest on hard benchmarks (6–15% of rollouts in our data). A two-stage "deepen the unsolved" design keeps most of the reach at a lower cost.
 
-**The sign of extrapolation error is data-dependent, and on frontier jailbreaking data it is negative.** On WalkSAT, models without a zero atom overestimate further gains. On Pythia/MATH the sign varies by model and is mostly not resolved at M = 128. On BoN jailbreaking of nine frontier and defended models, fixed-n forecasts from 60 attempts *underestimated* the gain from 10⁴ attempts for every model (beta-binomial, significantly for 7 of 9; power law, significantly for all 9). The reason is visible in the data: 49–100% of prompts with no success in 60 attempts were broken later. For the question "how much more can TTC give?", this means that fixed-n evaluations are blind exactly to the part of the gain that comes from rare successes. Depending on the task population, that part can be large (jailbreaking) or small (WalkSAT, where it is zero by construction). Which case applies cannot be read off fixed-n data (Theorem 5), but it can be measured with a first-success design.
+**Deepen rather than widen, with a cost caveat.** For s > 2, doubling n doubles the horizon (in the limit, n enters only through s), while multiplying M by 10 adds about 0.9n at ±0.02 (Table 1). This concerns the horizon only. M must still represent the task population. When the target budget K is known, a first-success run capped at K certifies every k ≤ K at once, at expected cost Σ_{j<K}(1 − pass@j) per task.
 
-**Better verifiers make the ceiling higher but harder to certify** (Corollary 3): a 10× reduction in false-positive rate should be paired with a √10 ≈ 3.2× deeper evaluation.
+**The sign of the error is data-dependent.**
+- On WalkSAT, which has an unsolvable atom by construction, parametric models overestimate further gains.
+- On MATH the sign varies across Pythia models and is mostly unresolved at M = 128.
+- On BoN jailbreaking, forecasts underestimate the gain, robustly for the power law.
 
-**Reporting protocol.** For any TTC forecast, report: (1) n, M and the extrapolation ratio k/n, together with the horizon from Table 2 (or `exp_minimax.py` / `block.py` for other (n, M)); (2) an assumption-free interval (box or block interval) next to any parametric forecast, and the local lower bound of Section 6.4; (3) for verifier-based ceilings, estimates of (t, q) and n·√(q/t); (4) never an upper bound on pass@∞ from fixed-n data; (5) when a target budget D is known in advance, a capped first-success run instead of a fixed-n run.
+**Reporting protocol.** For any TTC forecast report:
+1. the design (full records or early stopping), n, M and s = k/n, with the zone and the horizon from Table 1;
+2. an assumption-free interval next to any parametric forecast;
+3. for verifier-based ceilings, estimates of the verifier's true- and false-positive rates (t, q);
+4. never an upper bound on pass@∞ from fixed-depth data;
+5. a capped first-success run when the target budget is known.
 
 ## 8 Limitations
 
-- **Model.** Exchangeable i.i.d. rollouts with a scalar latent p per task. Rollout correlations, sequential TTC (longer chains, revisions), plurality voting over many answers, and per-task verifier rates (Proposition 3 assumes homogeneous (t, q)) are not covered.
-- **Theorem 5 is a rate result with loose constants.** The explicit constants in (a)–(b) are one to two orders of magnitude from the computed bracket; for example, the explicit converse gives impossibility of ±0.083 beyond k/n ≈ 960 at n = 256, M = 10⁶ (`results/theorem5_converse_horizon.csv`), while the computed bound gives ±0.02 impossible beyond k/n ≈ 6. The δ-dependence is shown only in the achievability direction; the converse is stated at a fixed precision level. Sharp constants come from numerical bounds, not from formulas.
-- **The minimax bracket is numerical and not fully tight.** R_up/R_lo ≤ 3.8 on the r1 grid (n ≤ 64, M ≤ 10⁶) but up to 9.6 on the extended grid, mainly at M = 10⁸, where our upper-bound search is weakest. Horizons are log-interpolated between grid points and assume local monotonicity of R_lo, which can fail by small dips (we report grid values alongside). The scale collapse in s = k/n is a numerical regularity on n ∈ {16, …, 128}, explained but not proved by Theorem 5 (n = 8 is in the saturated regime).
-- **Instance-dependent bounds** are computed at the NPMLE F̂ on a grid. They bound what any valid procedure achieves *if* F = F̂, not under the unknown true law.
-- **Real data.** BoN: one benchmark (159 HarmBench prompts), text modality, a single realised first-success run per prompt (truth is noisy, SD ≤ 0.04), and jailbreak success is graded by an automatic classifier. Pythia/MATH: one benchmark, one weak model family, M = 128. We did not obtain the Llama-3 / Gemma and CodeContests / MiniF2F subsets of Large Language Monkeys from this environment (Hugging Face is not reachable); the BoN data partly fill the "modern models" gap but with a different task. No reasoning-model (long chain-of-thought) data are analysed.
-- **Grid restriction** in the box and oracle LPs can make computed intervals slightly too narrow (numerical notes in Section 6); oracle intervals are reported only at n = 16.
-- **Benchmark vs random-task estimands.** The Chernoff, Hoeffding and block certificates hold for fixed, non-identical tasks; the box interval is calibrated for i.i.d. tasks; lower bounds are for the random-task model.
-- **Related work.** We could not access the full text of Ye [2026] and make no numerical width comparison with it; our lower bounds apply to any procedure with uniform coverage, including theirs.
-- **Parametric baselines** do not include Kazdan et al.'s exact dynamic-sampling algorithm or hierarchical Bayesian models.
+- **Overlap with prior work.** The free zone and the logarithmic horizon are the Good–Toulmin results of Orlitsky, Suresh & Wu [2016] in the Bernoulli-product model. The elbow rate (Theorem 7) is a corollary of Polyanskiy & Wu's Lemma 14. The identified-set results of Section 4 overlap with Singh & Singh [2026] and Dewasurendra [2026]. We read Dewasurendra [2026] only in its abstract, related-work and reference sections.
+- **Model.** Exchangeable i.i.d. rollouts with a scalar latent p per task. Rollout correlations, sequential TTC (longer chains, revisions), plurality voting and per-task verifier rates are not covered.
+- **Limits, not finite-n theorems.** Theorems 7–8 and Proposition 9 are statements about the n → ∞ (Poisson) limit. Theorem 6 transfers lower bounds and linear upper bounds one-sidedly, and only as n → ∞ with an O(M/n) error term. Finite-depth behaviour is shown by computation (D = 32, 64), not proved. At any finite depth both designs are eventually parametric for astronomically large M, because the record is finite.
+- **Exact first-success exponent.** For FS we prove that the rate is slower than M^{−1/2} for every s > 1 and that the exponent (1/π) arcsin(1/s) is achievable. That no procedure does better is supported only by the D = 32/64 computations. Their lower-bound slopes are still decreasing at M = 10⁸ and sit 0.03–0.07 above that value.
+- **Constants.** The lower bound of Theorem 7(b) has unspecified constants c(s), M₀(s) from Polyanskiy–Wu. Computed brackets have end ratios of 2.0–5.4 (Poisson) and 2.5–6.5 (finite-D designs). Theorem 5's explicit constants are vacuous below M ≈ (115/δ)².
+- **Real data.** BoN: one benchmark (159 HarmBench prompts), text modality, one realised run per prompt (truth SD ≤ 0.04), and a classifier grader. The false-positive analysis uses published aggregate rates and a worst-case allocation. MATH: one weak model family, M = 128. We could not obtain other Large Language Monkeys subsets (Hugging Face is not reachable here). We analyse no reasoning-model, code or long-chain-of-thought data. At M ≈ 150 every assumption-free interval is wide, and the design effect on certified widths is only 7–15%.
+- **Related work not run.** We read Ye [2026] in its arXiv text but could not run its code. Parametric baselines exclude Kazdan et al.'s exact dynamic-sampling algorithm.
 
 ## 9 Conclusion
 
-How much more test-time compute can buy is usually read off an extrapolated curve. We asked how far such a curve can be trusted without assumptions, and found a simple answer. The certifiable horizon grows linearly in the number of rollouts per task and only logarithmically in the number of tasks, k* = Θ(n·min{log M, n}). This is the evaluation counterpart of the classical limit on predicting unseen species. Computed constants put the horizon at a few multiples of n for any realistic benchmark. On frontier-model jailbreaking data, forecasts from 60 attempts understated the gain from 10⁴ attempts for every model, and instance-dependent bounds show that no valid method could have done much better from those data. Evaluations that want to say how much more compute helps should go deeper rather than wider, and when the target budget is known, they should sample until first success.
+From fixed-depth data with full records, pass@k can be certified at the parametric rate up to twice the sampled depth and at rate M^{−1/s} beyond. This is the Good–Toulmin / Fisher-species picture in pass@k form, and Theorem 7 makes it explicit. The new point is that this reach belongs to the design. Evaluations that stop at the first success, which is common because it saves compute, have reach 1: they cannot extrapolate at all at the parametric rate. Beyond their depth the achievable exponent we can prove is (1/π) arcsin(1/s), and our computations suggest that little better is possible. For "how much more can test-time compute buy?", a fixed-depth evaluation answers reliably only for budgets up to a small multiple of its own depth, and only if it records every rollout. Beyond that, answers come from assumptions or from deeper sampling. On frontier jailbreaking data the assumption-laden forecasts understated the gain.
 
 ## References
 
 (Every entry was checked to exist by web search during this work.)
 
+- Barbour, A. D., & Hall, P. (1984). On the rate of Poisson convergence. *Mathematical Proceedings of the Cambridge Philosophical Society*, 95, 473–480.
 - Brown, B., Juravsky, J., Ehrlich, R., Clark, R., Le, Q. V., Ré, C., & Mirhoseini, A. (2024). Large Language Monkeys: Scaling Inference Compute with Repeated Sampling. arXiv:2407.21787.
 - Cai, T. T., & Low, M. G. (2004). An adaptation theory for nonparametric confidence intervals. *Annals of Statistics*, 32(5), 1805–1840.
+- Chao, A., Gotelli, N. J., Hsieh, T. C., Sander, E. L., Ma, K. H., Colwell, R. K., & Ellison, A. M. (2014). Rarefaction and extrapolation with Hill numbers: a framework for sampling and estimation in species diversity studies. *Ecological Monographs*, 84(1), 45–67.
 - Chen, L., Davis, J. Q., Hanin, B., Bailis, P., Stoica, I., Zaharia, M., & Zou, J. (2024). Are More LLM Calls All You Need? Towards the Scaling Properties of Compound AI Systems. NeurIPS 2024. arXiv:2403.02419.
 - Chen, M., et al. (2021). Evaluating Large Language Models Trained on Code. arXiv:2107.03374.
-- Clopper, C. J., & Pearson, E. S. (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. *Biometrika*, 26(4), 404–413.
+- Colwell, R. K., Mao, C. X., & Chang, J. (2004). Interpolating, extrapolating, and comparing incidence-based species accumulation curves. *Ecology*, 85(10), 2717–2727.
+- Colwell, R. K., Chao, A., Gotelli, N. J., Lin, S.-Y., Mao, C. X., Chazdon, R. L., & Longino, J. T. (2012). Models and estimators linking individual-based and sample-based rarefaction, extrapolation and comparison of assemblages. *Journal of Plant Ecology*, 5(1), 3–21.
+- Dewasurendra, P. (2026). Extrapolation Is an Assumption: Sharp Limits for Pass@k Forecasting. Zenodo, doi:10.5281/zenodo.21698610 (first posted 30 July 2026).
 - Donoho, D. L. (1994). Statistical estimation and optimal recovery. *Annals of Statistics*, 22(1), 238–270.
 - Donoho, D. L., & Liu, R. C. (1991). Geometrizing rates of convergence, II and III. *Annals of Statistics*, 19(2), 633–667 and 668–701.
 - Good, I. J., & Toulmin, G. H. (1956). The number of new species, and the increase in population coverage, when a sample is increased. *Biometrika*, 43(1–2), 45–63.
 - Hoeffding, W. (1963). Probability inequalities for sums of bounded random variables. *JASA*, 58(301), 13–30.
-- Hughes, J., Price, S., Lynch, A., Schaeffer, R., Barez, F., Koyejo, S., Sleight, H., Jones, E., Perez, E., & Sharma, M. (2024). Best-of-N Jailbreaking. arXiv:2412.03556 (NeurIPS 2025).
+- Hughes, J., Price, S., Lynch, A., Schaeffer, R., Barez, F., Koyejo, S., Sleight, H., Jones, E., Perez, E., & Sharma, M. (2024). Best-of-N Jailbreaking. arXiv:2412.03556.
 - Juditsky, A. B., & Nemirovski, A. S. (2009). Nonparametric estimation by convex programming. *Annals of Statistics*, 37(5A), 2278–2300.
-- Kazdan, J., Schaeffer, R., Allouah, Y., Sullivan, C., Yu, K., Levi, N., & Koyejo, S. (2025). Efficient Prediction of Pass@k Scaling in Large Language Models. arXiv:2510.05197.
+- Kazdan, J., Sullivan, C., Schaeffer, R., Allouah, Y., Yu, K., Levi, N., & Koyejo, S. (2025). Efficient Prediction of Pass@k Scaling in Large Language Models. arXiv:2510.05197 (author order of v2).
 - Kraus, J., Vassilevski, P., & Zikatanov, L. (2012). Polynomial of best uniform approximation to 1/x and smoothing in two-level methods. *Computational Methods in Applied Mathematics*, 12(4), 448–468.
 - Levi, N. (2024). A Simple Model of Inference Scaling Laws. arXiv:2410.16377.
 - Massart, P. (1990). The tight constant in the Dvoretzky–Kiefer–Wolfowitz inequality. *Annals of Probability*, 18(3), 1269–1283.
 - Meinardus, G. (1967). *Approximation of Functions: Theory and Numerical Methods.* Springer.
 - Newman, D. J., & Rivlin, T. J. (1976). Approximation of monomials by lower degree polynomials. *Aequationes Mathematicae*, 14, 451–455.
-- Orlitsky, A., Suresh, A. T., & Wu, Y. (2016). Optimal prediction of the number of unseen species. *PNAS*, 113(47), 13283–13288.
-- Polyanskiy, Y., & Wu, Y. (2019). Dualizing Le Cam's method for functional estimation, with applications to estimating the unseens. arXiv:1902.05616.
+- Orlitsky, A., Suresh, A. T., & Wu, Y. (2016). Optimal prediction of the number of unseen species. *PNAS*, 113(47), 13283–13288. (arXiv:1511.07428.)
+- Polyanskiy, Y., & Wu, Y. (2019). Dualizing Le Cam's method for functional estimation, with applications to estimating the unseens. arXiv:1902.05616. (Part I, general theory, published as "Dualizing Le Cam's method for functional estimation I: General theory", *Annals of Statistics*, 54(1), 2026; the species results, including Lemma 14, are in the arXiv companion.)
 - Pratt, J. W. (1961). Length of confidence intervals. *JASA*, 56(295), 549–567.
+- Raghunathan, A., Valiant, G., & Zou, J. (2017). Estimating the unseen from multiple populations. ICML 2017.
 - Sachdeva, S., & Vishnoi, N. K. (2014). Faster Algorithms via Approximation Theory. *Foundations and Trends in TCS*, 9(2), 125–210.
 - Saibaba, A. K. (2021). Approximating monomials using Chebyshev polynomials. arXiv:2101.06818.
-- Schaeffer, R., Kazdan, J., Hughes, J., Juravsky, J., Price, S., Lynch, A., Jones, E., Kirk, R., Mirhoseini, A., & Koyejo, S. (2025). How Do Large Language Monkeys Get Their Power (Laws)? ICML 2025. arXiv:2502.17578. Code and data: github.com/RylanSchaeffer/KoyejoLab-Large-How-Do-Language-Monkey-Power-Get-Their-Power.
+- Schaeffer, R., Kazdan, J., Hughes, J., Juravsky, J., Price, S., Lynch, A., Jones, E., Kirk, R., Mirhoseini, A., & Koyejo, S. (2025). How Do Large Language Monkeys Get Their Power (Laws)? ICML 2025. arXiv:2502.17578.
 - Selman, B., Kautz, H. A., & Cohen, B. (1994). Noise Strategies for Improving Local Search. *Proceedings of AAAI-94*, 337–343.
 - Singh, P., & Singh, P. (2026). What Fixed-Rollout pass@k Evaluations Can Identify. arXiv:2609.09245.
 - Snell, C., Lee, J., Xu, K., & Kumar, A. (2024). Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters. arXiv:2408.03314.
 - Stroebl, B., Kapoor, S., & Narayanan, A. (2024). Inference Scaling fLaws: The Limits of LLM Resampling with Imperfect Verifiers. arXiv:2411.17501.
 - Tian, K., Kong, W., & Valiant, G. (2017). Learning Populations of Parameters. NeurIPS 2017. arXiv:1709.02707.
+- Vinayak, R. K., Kong, W., Valiant, G., & Kakade, S. M. (2019). Maximum Likelihood Estimation for Learning Populations of Parameters. ICML 2019, PMLR 97. arXiv:1902.04553.
 - Wu, Y., & Yang, P. (2016). Minimax rates of entropy estimation on large alphabets via best polynomial approximation. *IEEE Trans. Inf. Theory*, 62(6), 3702–3720.
 - Wu, Y., & Yang, P. (2019). Chebyshev polynomials, moment matching, and optimal estimation of the unseen. *Annals of Statistics*, 47(2), 857–883.
 - Wu, Y., Sun, Z., Li, S., Welleck, S., & Yang, Y. (2024). Inference Scaling Laws: An Empirical Analysis of Compute-Optimal Inference for Problem-Solving with Language Models. arXiv:2408.00724.

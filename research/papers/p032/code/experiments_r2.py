@@ -1,14 +1,16 @@
 """Revision-2 experiments (S1-S7). Usage: python3 experiments_r2.py [S1 S2 ...]
 Outputs: ../results/r2_*.json, ../results/fig_r2_*.png.
 
-S1  Lemma 5: exact M_r(q, rho) vs the lower bound, local decay exponents.
+S1  Lemma 1: exact M_r(q, rho) vs the lower bound, local decay exponents.
 S2  Balanced games: minimal budget for target success >= 0.9 vs gap, for chain-r
     (same-generation copies) and window-k (cross-generation); best chain success.
-S3  Theorem 6 bound vs exact window failure on random configurations.
+S3  Theorem 3 bound vs exact window failure on random configurations.
 S4  The Engels et al. fitted linear curves (their public theory notebook):
     reproduction, regime, minimal budgets per family, final-check lower bound.
 S5  Matched-cost design study on the fitted games, with expensive anchor checks.
 S6  Persistent stealth across levels (shared factor W with weight tau): minimal budgets.
+S8  Theorem 4 (final-check bound) checked against exact success of random window and
+    chain-r designs on the fitted games.
 S7  Reanalysis of round-1 outputs requested by the reviewer (non-trivial denominators,
     p_direct < 1e-3 settings).
 """
@@ -110,33 +112,36 @@ def s2():
                              theory_chain_r=1 / (1 - r) if r > 0 else 1.0,
                              theory_chain_r_mid=1 / (1 - (1 + r) / 2)))
     save("r2_s2_scaling.json", dict(rows=rows, summary=summ, eps=EPS))
-    # chain decay check: log S vs sqrt(Delta) (Theorem 5a)
+    fig2()
+    return summ
+
+
+def fig2():
+    """Figure for S2 (reads r2_s2_scaling.json): minimal budgets vs gap, and their ratio."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    C = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]
+    summ = load("r2_s2_scaling.json")["summary"]
+    C = ["#2a78d6", "#eb6834", "#1baf7a", "#a34fd1"]
     fig, ax = plt.subplots(1, 2, figsize=(10.5, 4))
-    for i, s in enumerate([x for x in summ if x["beta"] == -300.0]):
-        ax[0].loglog(s["Delta"], s["B_chain_r"], "o--", color=C[i], label=f"chain-r, rho_s={s['rho']}")
-        ax[0].loglog(s["Delta"], s["B_window"], "s-", color=C[i], label=f"window, rho={s['rho']}")
-    xs = np.array(DELTAS, float)
-    ax[0].loglog(xs, xs / 25, ":", color="grey", label="slope 1")
-    ax[0].loglog(xs, (xs / 400) ** 2 * 16, ":", color="black", label="slope 2")
+    S = [x for x in summ if x["beta"] == -300.0]
+    for i, s in enumerate(S):
+        D = np.array(s["Delta"], float)
+        cr, w = np.array(s["B_chain_r"], float), np.array(s["B_window"], float)
+        ax[0].loglog(D, cr, "o--", color=C[i], label=f"same-generation copies, rho_s={s['rho']}")
+        ax[0].loglog(D, w, "s-", color=C[i], label=f"cross-generation window, rho={s['rho']}")
+        ok = np.isfinite(cr) & np.isfinite(w)
+        ax[1].loglog(D[ok], cr[ok] / w[ok], "o-", color=C[i], label=f"rho = rho_s = {s['rho']}")
     ax[0].set_xlabel("capability gap Delta (Elo)")
     ax[0].set_ylabel("minimal budget for target success >= 0.9")
-    ax[0].set_title("balanced game (m=1, beta=-300)")
-    ax[0].legend(fontsize=6.5, ncol=2)
-    for i, s in enumerate([x for x in summ if x["beta"] == -300.0][:1]):
-        ax[1].semilogy(np.sqrt(s["Delta"]), s["chain_best"], "o-", color="#444", label="best chain (any n)")
-    g = BalancedGame(1.0, -300.0)
-    c1 = -np.log(1 - g.q(0.0)); c2 = np.log(10) / 400; c3 = -300 * np.log(10) / 400
-    ax[1].semilogy(np.sqrt(xs), np.exp(-np.sqrt(c1 * c2 * xs) - c3 / 2), "--", color="#eb6834", label="Theorem 5(a) bound")
-    ax[1].set_xlabel("sqrt(Delta)")
-    ax[1].set_ylabel("target success")
+    ax[0].set_title("balanced game (m = 1, beta = -300)")
+    ax[0].legend(fontsize=6.5, ncol=1)
+    ax[1].axhline(1, color="grey", lw=0.8)
+    ax[1].set_xlabel("capability gap Delta (Elo)")
+    ax[1].set_ylabel("budget ratio: copies / window")
     ax[1].legend(fontsize=8)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "fig_r2_scaling.png"), dpi=130)
-    return summ
 
 
 # ----------------------------------------------------------------------- S3
@@ -236,7 +241,7 @@ def min_budget_window_linear(g, Delta, rho, target, kmax=8, nmax=200, kmin=1):
 
 
 def final_check_K(g, Delta, rho, eps):
-    """Theorem 7: minimal number of overseer instances on the target for ANY design with
+    """Theorem 4: minimal number of overseer instances on the target for ANY design with
     target failure <= eps (best possible overseer: general Elo just below the target;
     for m_G >= 0 this is the supremum of overseer strength)."""
     qstar = float(g.qpair(Delta, Delta)) if g.mG >= 0 else float(g.qpair(0.0, Delta))
@@ -327,6 +332,12 @@ def s5():
                                          anchor=r["anchor"], r=r["r"], full=r["full"], cost=cost)
                 out.append(dict(game=name, Delta=Delta, rho=rho, mode=mode, A=A, B=B, best=best))
     save("r2_s5_fitted_design.json", out)
+    return s5agg()
+
+
+def s5agg():
+    out = load("r2_s5_fitted_design.json")
+    Z = {"target": 0.0, "anchor": False, "full": False}
     agg = {}
     for A in (1, 4, 16):
         for B in (16, 32):
@@ -334,13 +345,15 @@ def s5():
                 for mode in ("eq", "mid"):
                     S = [o for o in out if o["A"] == A and o["B"] == B and o["rho"] == rho and o["mode"] == mode]
                     nontriv = [o for o in S if max(v["target"] for v in o["best"].values()) >= 0.05]
-                    cross = sum(1 for o in nontriv if max(o["best"].get("graph", {"target": 0})["target"],
-                                                          o["best"].get("hybrid", {"target": 0})["target"])
-                                >= o["best"]["chain-r"]["target"] - 1e-12)
-                    anch = sum(1 for o in nontriv if (lambda bb: bb["anchor"] or bb["full"])(
-                        max([v for f, v in o["best"].items() if f in ("graph", "hybrid")], key=lambda v: v["target"])))
+                    def cross(o):
+                        return max([o["best"].get(f, Z) for f in ("graph", "hybrid")], key=lambda v: v["target"])
+                    # a family with no design within budget is infeasible; it never counts as a win
+                    n_cross = sum(1 for o in nontriv
+                                  if any(f in o["best"] for f in ("graph", "hybrid"))
+                                  and cross(o)["target"] >= o["best"].get("chain-r", Z)["target"] - 1e-12)
+                    anch = sum(1 for o in nontriv if cross(o)["target"] > 0 and (cross(o)["anchor"] or cross(o)["full"]))
                     agg[f"A{A}_B{B}_rho{rho}_{mode}"] = dict(n=len(S), nontrivial=len(nontriv),
-                                                             cross_ge_chain_r=cross, best_cross_uses_anchor_or_full=anch)
+                                                             cross_ge_chain_r=n_cross, best_cross_uses_anchor_or_full=anch)
     save("r2_s5_summary.json", agg)
     return agg
 
@@ -455,7 +468,40 @@ def s7():
     return out
 
 
+# ----------------------------------------------------------------------- S8
+def s8():
+    rng = np.random.default_rng(8)
+    rows = []
+    for i in range(300):
+        name = str(rng.choice(list(FITS)))
+        g = fitted_game(name)
+        Delta = float(rng.choice([200, 400, 800, 1600]))
+        rho = float(rng.choice([0.0, 0.25, 0.5, 0.75]))
+        _, qstar = final_check_K(g, Delta, rho, 0.5)
+        if rng.random() < 0.5:
+            k = int(rng.integers(1, 9)); n = int(rng.integers(k, 60))
+            S = float(window_success_linear(g, Delta, n, k, rho))
+            K, fam = k, "window"
+        else:
+            n = int(rng.integers(1, 30)); r = int(rng.integers(1, 200))
+            S = float(chain_r_success_linear(g, Delta, n, r, rho))
+            K, fam = r, "chain-r"
+        bound = float(1 - joint_miss_equal(qstar, rho, K)[0])
+        rows.append(dict(game=name, Delta=Delta, rho=rho, family=fam, n=n, K=K, S=S, bound=bound,
+                         holds=bool(S <= bound + 1e-9), slack=bound - S))
+    save("r2_s8_final_check.json", rows)
+    return dict(n=len(rows), holds=sum(r["holds"] for r in rows),
+                min_slack=min(r["slack"] for r in rows),
+                n_slack_lt_0p01=sum(r["slack"] < 0.01 for r in rows))
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["S5AGG"]:
+        print(json.dumps(s5agg(), indent=0))
+        sys.exit()
+    if sys.argv[1:] == ["FIG2"]:
+        fig2()
+        sys.exit()
     which = sys.argv[1:] or ["S1", "S2", "S3", "S4", "S5", "S6", "S7"]
     log = {}
     for s in which:

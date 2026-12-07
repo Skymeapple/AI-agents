@@ -1,6 +1,4 @@
-# Replicates Buy Hazard, Not Length: What Repeated Runs Can and Cannot Tell Us About AI Agents on Multi-Day Tasks
-
-**Target venue:** ICLR 2027 (main track, evaluation methodology / datasets and benchmarks area)
+# Heterogeneity Transfers, Length Does Not: What Replicate Runs Can Forecast About AI Agents on Multi-Day Tasks
 
 **Code and data:** `code/` (run `bash code/run_all.sh`); all outputs are in `results/`. Every number in this paper comes either from that code, run on METR's public run logs, or from a cited source. Each use says which.
 
@@ -8,201 +6,366 @@
 
 ## Abstract
 
-Can AI agents complete tasks that take a human days or weeks? The usual evidence is METR's *time horizon*: a curve of agent success against human task length, fitted to a pool of tasks and extrapolated. Whether that extrapolation is safe depends on how failure risk grows with length. Pooled curves cannot answer this, because a flattening curve can come from a hazard that declines within tasks or from tasks of equal length that differ in difficulty ("frailty"). Others have made this second point before us. We ask a sharper question: what do the *replicate runs* in public agent logs identify, and is that enough to forecast success on longer tasks?
+Can AI agents complete tasks that take a human days or weeks? The main public evidence is METR's *time horizon*: a curve of agent success against human task length, fitted to a suite of tasks and extrapolated. METR's logs also contain *replicate runs*, a median of four attempts per agent and task. Several recent analyses, including concurrent work, use replicates to separate between-task heterogeneity ("frailty") from how difficulty grows with length. We ask a forecasting question instead. When a model calibrated on short tasks fails on longer ones, *what* fails, and what does that imply for how long tasks should be measured?
 
-**Theory.** (i) Outcome data cannot identify how risk accumulates *within* a task, even with infinitely many replicates. They identify only the distribution of per-task success at each length. Any claim about hazard shape, ours included, therefore rests on an invariance assumption: that the law of frailty does not change with length. (ii) Under that assumption we prove a **replicate–length duality**. The probability of succeeding in all *j* runs of tasks of length *T* (τ-bench's pass^*j*) equals single-run success on tasks whose cumulative hazard is *j* times larger. Mathematically this is the diagonal of the Archimedean copula that a shared frailty induces (Oakes, 1989). It has three uses. It identifies the hazard-length map without any assumption about the frailty distribution. It turns heterogeneity models into falsifiable forecasts with likelihood-ratio bounds. And it shows that replicates extend what is identified in *hazard*, but not in *length*. (iii) A closed-form, sharp bracket on best-of-*m* success, given the heterogeneity index *H*.
+**Theory.** We build on two classical facts. Outcome data identify only the law of per-task success at each length (Elbers and Ridder, 1982; Heckman and Singer, 1984; Honoré, 1993). Under a shared frailty, pass^*j* at one length equals pass@1 at a length with *j* times the cumulative hazard (the diagonal of the Oakes, 1989, copula). Our new result is a **decomposition**. Suppose the *shape* of the difficulty distribution is the same at every length, while its location may move arbitrarily with length. This covers any hazard-length map and any drift of difficulty with length. Then the whole distribution of per-task success at a length, and hence every pass^*j* and pass@*m*, is a fixed function of pass@1 at that length (Proposition 4). Any length-forecast error therefore splits into two parts:
 
-**Evidence.** We analyse 23,235 runs by 20 agents on 228 tasks (METR Time Horizon 1.1).
+- a one-dimensional *location* error, which no data at shorter lengths can detect;
+- a *shape* error, which replicates at the target length can detect.
 
-- Heterogeneity is large and mostly task-intrinsic. Median *H* = 0.61 within length strata. About 80% of between-task log-hazard variance is shared across agents.
-- The hazard-length elasticity is above 1 with the frailty law left unrestricted. Its median is 1.77, and 17 of 20 agents have a profile CI above 1.
-- **The decisive test fails, and it fails at a specific place.** Models calibrated on tasks under 1 h, or under 2 h, overpredict success on longer tasks. This holds for every model, the nonparametric frailty model included: +0.15 on 1–4 h tasks, with family-bootstrap 95% CI [+0.05, +0.26]. The observed rate lies outside the model's 95% bounds for 6 of 20 agents. A quarter to a half of the bias comes from never-solved tasks whose lengths are mostly estimated. With those removed, the bias is +0.11 on 1–4 h tasks (CI [+0.00, +0.23]) and +0.07 on all tasks ≥ 1 h (CI [+0.01, +0.13]). Calibrated on tasks under 4 h, the same models predict 4–30 h tasks without bias: +0.01, CI [−0.06, +0.08]. Across all 20 agents, a piecewise hazard map is preferred, with a steep segment between 1 and 4 h (joint p = 2×10⁻⁶). In simulation, the forecast test returns errors of −0.09 to +0.02 when invariance holds. A kink in the hazard-length map reproduces the observed +0.12.
-- On TH1.1, then, the binding obstacle to extrapolation is not between-task heterogeneity, which replicates measure, but a change in how difficulty scales with length, which only data at the target lengths can reveal.
-- Where invariance does hold (4–30 h), 95% bounds on the four strongest agents' success on a random 40-hour task lie within [0.02, 0.42]. At 160 hours every lower bound is ≤ 0.007.
+A corollary is a design rule. Once the shape is known, a fixed budget of new long-task runs is best spent on single runs of distinct tasks.
+
+**Evidence** (23,235 runs by 20 agents on 228 tasks, METR Time Horizon 1.1).
+
+- *Location fails.* Calibrated below 1 h, the nonparametric frailty model overpredicts pass@1 on 1–4 h tasks by +0.15. A full family bootstrap that refits every model gives a 95% CI of [+0.03, +0.28] (60 resamples). METR's logistic form overpredicts by +0.20 [+0.09, +0.32]. Removing the 66 sub-minute SWAA tasks from training makes the error larger (+0.21), not smaller. Calibrated below 4 h, forecasts of 4–30 h tasks show no detectable bias (+0.02 [−0.08, +0.18]).
+- *Shape transfers.* Given the observed pass@1 at the target lengths, the heterogeneity law learned below 1 h predicts pass^2 and pass^4 on 1–30 h tasks to within −0.01 and −0.02 on average (CIs include 0). Ignoring heterogeneity misses by −0.10 and −0.14. In simulation the same decomposition flags a change of spread (pass^4 error +0.11) but not a change of location (+0.01).
+- *Design.* On the real ≥ 4 h runs of 12 agents, a budget of 32 new runs spent as one run on each of 32 tasks gives about half the RMSE of eight tasks × four runs. This holds for pass@1 (0.058 vs 0.127), pass^4 (0.060 vs 0.120) and pass@4 (0.078 vs 0.156).
+- *Long lengths.* Under invariance beyond 4 h, the 95% bounds on frontier agents' success on a random 40-hour suite task have upper limits of 0.21–0.42. With SWAA tasks excluded from the suite, the upper limits are 0.16–0.36. Success at 160 h is not identified.
+
+So on TH1.1 the obstacle to forecasting multi-day performance is a single number per length: where the difficulty distribution sits. Replicates on short tasks measure everything else.
 
 ## 中文摘要
 
-AI 智能体能否完成人类需要数天乃至数周的任务？目前的主要证据是 METR 的"时间跨度"（time horizon）：在一个任务池上拟合智能体成功率随人类完成时长变化的曲线，再向更长任务外推。外推是否可靠，取决于失败风险如何随任务时长增长。仅凭合并曲线无法回答这个问题：曲线变平，既可能是因为单个任务内部的风险率在下降，也可能是因为同样时长的任务难度不同（生存分析中称为 frailty，即异质性）。后一点前人已经指出。本文提出一个更尖锐的问题：公开日志中的**重复运行**到底能识别什么？这些信息是否足以预测更长任务上的成功率？
+AI 智能体能否完成人类需要数天乃至数周的任务？目前主要的公开证据是 METR 的"时间跨度"（time horizon）：在一组任务上拟合智能体成功率随人类完成时长变化的曲线，再向更长任务外推。METR 的日志还包含**重复运行**（每个智能体—任务对中位数 4 次）。已有工作（包括同期工作）利用重复运行区分任务间异质性（frailty）与难度随时长的增长。本文提出一个预测问题：当用短任务校准的模型在长任务上失败时，*究竟是什么*失败了？这对长任务应如何测量意味着什么？
 
-**理论。**（i）只用结果数据，即使重复次数无限，也无法识别单个任务*内部*的风险累积方式，能识别的只是各时长下"每个任务成功概率"的分布。因此，任何关于风险形状的结论（包括本文的结论）都依赖一个不变性假设：异质性的分布不随时长改变。（ii）在这一假设下，我们证明了**"重复—时长对偶"**：长度为 *T* 的任务上 *j* 次运行全部成功的概率（即 τ-bench 的 pass^*j*），等于累积风险为其 *j* 倍的任务上的单次成功率。数学上，这是共享 frailty 所诱导的阿基米德 copula 的对角线（Oakes，1989）。它有三个用途：不对异质性分布作任何假设即可识别"风险—时长映射"；把异质性模型变成可证伪的预测，并给出似然比界；并且表明重复运行扩展的是可识别的*风险*范围，而不是*时长*范围。（iii）给定异质性指数 *H*，我们给出 best-of-*m* 成功率的闭式锐界。
+**理论。** 我们建立在两条经典结论之上：仅凭结果数据只能识别各时长下"每任务成功概率"的分布（Elbers 和 Ridder，1982；Heckman 和 Singer，1984；Honoré，1993）；在共享 frailty 下，某一时长的 pass^*j* 等于累积风险为其 *j* 倍的时长上的 pass@1（Oakes 1989 copula 的对角线）。我们的新结果是一个**分解**：只要难度分布的*形状*不随时长改变，而其*位置*可以随时长任意移动（这涵盖任意的风险—时长映射和任意的难度漂移），那么某一时长上每任务成功率的完整分布，从而所有 pass^*j* 与 pass@*m*，都是该时长 pass@1 的固定函数（命题 4）。因此，任何时长外推误差都可以分解为两部分：一是一维的*位置*误差，较短任务上的数据无法检测；二是*形状*误差，可由目标时长上的重复运行检验。由此得到一条设计规则：一旦形状已知，新增的长任务运行预算应当用于在不同任务上各跑一次。
 
-**证据。** 我们分析了 METR Time Horizon 1.1 中 20 个智能体在 228 个任务上的 23,235 次运行。
+**证据**（METR Time Horizon 1.1：20 个智能体、228 个任务、23,235 次运行）。
 
-- 异质性很大，且主要是任务本身的属性：按时长分层后 *H* 的中位数为 0.61；任务间对数风险方差中约 80% 为各智能体共有。
-- 在不限定异质性分布的情况下，风险—时长弹性大于 1：中位数 1.77，20 个智能体中 17 个的轮廓置信区间完全在 1 以上。
-- **决定性检验没有通过，而且失败在一个明确的位置。** 用 1 小时（或 2 小时）以内任务校准的所有模型，包括非参数 frailty 模型，都高估更长任务的成功率：在 1–4 小时任务上高估 0.15（任务族 bootstrap 95% 区间 [0.05, 0.26]），20 个智能体中有 6 个的观测值落在模型 95% 界之外。四分之一到一半的偏差来自从未被解决、且时长多为估计值的任务；去掉这些任务后，1–4 小时任务上的偏差为 0.11（区间 [0.00, 0.23]），全部 1 小时以上任务上为 0.07（区间 [0.01, 0.13]）。用 4 小时以内任务校准时，对 4–30 小时任务的预测没有偏差：+0.01，区间 [−0.06, 0.08]。对全部 20 个智能体而言，分段风险映射更受支持，其中 1–4 小时之间有一段陡升（联合 p = 2×10⁻⁶）。模拟显示：当不变性成立时，该检验的预测误差在 −0.09 到 +0.02 之间；风险—时长映射中的一个拐折则能复现观测到的 +0.12。
-- 因此，在 TH1.1 上，阻碍外推的主要不是任务间异质性（重复运行可以测量它），而是难度随时长的标度方式发生了变化，这只有在目标时长上的数据才能揭示。
-- 在不变性成立的区间（4–30 小时）内，最强的四个智能体在随机 40 小时任务上成功率的 95% 界都落在 [0.02, 0.42] 之内；到 160 小时，所有智能体的下界都不超过 0.007。
+- *位置外推失败。* 以 1 小时以内任务校准的非参数 frailty 模型，对 1–4 小时任务的 pass@1 高估 0.15；对所有模型重新拟合的完整任务族 bootstrap 给出 95% 区间 [0.03, 0.28]（60 次重抽样）。METR 的 logistic 形式高估 0.20，区间 [0.09, 0.32]。从训练集中去掉 66 个一分钟以内的 SWAA 任务后，误差变大（0.21）而不是变小。以 4 小时以内任务校准时，对 4–30 小时任务的预测没有可检测的偏差（+0.02，区间 [−0.08, 0.18]）。
+- *形状可以迁移。* 给定目标时长上观测到的 pass@1，由 1 小时以内任务学到的异质性分布对 1–30 小时任务 pass^2 与 pass^4 的预测平均偏差仅为 −0.01 与 −0.02（区间包含 0）；忽略异质性则分别偏差 −0.10 与 −0.14。模拟中，同一分解能识别分布离散度的变化（pass^4 误差 +0.11），但不会把位置变化误判为形状变化（+0.01）。
+- *设计。* 在 12 个智能体的真实 ≥4 小时运行数据上，同样 32 次新运行，在 32 个不同任务上各跑一次，其均方根误差约为"8 个任务各跑 4 次"的一半：pass@1 为 0.058 对 0.127，pass^4 为 0.060 对 0.120，pass@4 为 0.078 对 0.156。
+- *更长时长。* 在 4 小时以上不变性成立的假设下，前沿智能体在随机 40 小时套件任务上成功率的 95% 界上限为 0.21–0.42；若从套件中去掉 SWAA 任务，上限为 0.16–0.36。160 小时的成功率无法识别。
+
+因此，在 TH1.1 上，预测数天级任务表现的障碍归结为每个时长上的一个数：难度分布所处的位置。短任务上的重复运行可以测出其余的一切。
 
 ---
 
 ## 1 Introduction
 
-METR's time-horizon methodology is the most widely used quantitative evidence on whether AI agents can do long work (Kwa et al., 2025; METR, 2026). Agents attempt software, ML-engineering and cybersecurity tasks whose length is calibrated by human completion time (Rein et al., 2025; Wijk et al., 2024). A logistic curve in log human time is fitted per agent, and the *50% time horizon* is where predicted success is one half. The horizon has grown exponentially for six years. Extrapolating the trend is how one gets to agents that "independently complete a large fraction of software tasks that currently take humans days or weeks" (Kwa et al., 2025). METR itself warns that horizons above 16 h are unreliable on the current suite (METR, 2026), and that reasonable modelling alternatives move recent horizons substantially (METR, 2026b).
+METR's time-horizon methodology is the most widely used quantitative evidence on whether AI agents can do long work (Kwa et al., 2025; METR, 2026). Agents attempt software, ML-engineering and cybersecurity tasks whose length is calibrated by human completion time (Rein et al., 2025; Wijk et al., 2024). A logistic curve in log human time is fitted per agent, and the *50% time horizon* is where predicted success is one half. Extrapolating its exponential growth is how one gets to agents that complete tasks "that currently take humans days or weeks" (Kwa et al., 2025). METR warns that horizons above 16 h are unreliable on the current suite (METR, 2026) and that reasonable modelling alternatives move recent horizons substantially (METR, 2026b).
 
-How far an extrapolation can be trusted depends on the *shape* of the success-versus-length relation. Ord (2025) proposed a constant hazard: a fixed chance of failing per minute, so that the 50% horizon is a half-life. A Weibull analysis by Gus Hamilton, reported by Ord (2026), found shape *k* ≈ 0.6 < 1 for every agent. It was read as a hazard that "declines as a task goes on". That reading is optimistic for multi-day tasks. Several public analyses have since pointed out the classical objection (Vaupel, Manton and Stallard, 1979; Proschan, 1963). A pooled curve also flattens if tasks of equal length differ in difficulty, because the hard ones drop out early. A LessWrong analysis simulated per-task constant hazards with spread difficulty and reproduced a pooled shape near 0.57 (LessWrong, 2026a). Item-response analyses showed that tasks of the same length are solved by the frontier months apart (LessWrong, 2026a; Nguyen and Fithian, 2026). An essay argued that the time-horizon curve "cannot tell a half-life from recovery" (Reasoning Under Uncertainty, 2026). A preprint frames rising, flat and cliff-shaped hazards as all compatible with one pooled curve (Mahendrakar, 2026). The round-1 version of this paper re-derived the frailty explanation and measured it with replicate runs. We now treat the frailty critique of the Lindy reading as **known**, and do not claim it.
+Whether such an extrapolation is safe depends on how difficulty grows with length. A recent line of work asks this through hazards:
 
-This paper asks the next question. METR's public logs contain **replicate runs**: a median of 4 independent attempts per agent-task pair, and at least 2 for 99.96% of pairs. *Exactly what do replicates identify, and is it enough to forecast success on tasks longer than any in the suite?* The question decides whether "days or weeks" can be answered from today's data, or only from new data at those lengths.
+- Ord (2025) proposed a constant per-minute hazard.
+- A Weibull fit by Gus Hamilton, reported by Ord (2026), found a pooled shape near 0.6. It was read as a hazard that declines within a task.
+- Public analyses then pointed out the classical frailty objection: a pooled curve flattens whenever tasks of equal length differ in difficulty (LessWrong, 2026a; Reasoning Under Uncertainty, 2026; Mahendrakar, 2026; Vaupel et al., 1979).
+- Merlet (2026) and Zhao (2026) used METR's replicate runs. Merlet measured how strongly attempts are correlated within tasks (intraclass correlation 0.68–0.87). Zhao identified the within-task Weibull shape from the shift between the pass^2 and pass@1 curves, and asked what additional data would test the assumption behind that reading.
+
+We take these points as known.
+
+This paper asks a different question, about *forecasting*. Suppose a model of success versus length is calibrated on the tasks a suite has, and is then asked about longer tasks. If it fails, does it fail because heterogeneity was mis-modelled, or because of how difficulty scales with length? Replicates can measure the first but not the second. The question matters for the research question ("can agents complete multi-day tasks?") and for evaluation design: METR-style suites are expensive to extend to long tasks, and each new long task is costly to run several times.
 
 **Contributions.**
 
-1. **What is and is not identified (Sec. 3).**
-   - *Theorem 1.* Even with infinite replicates, outcome data identify only the law of per-task success *p* given length *T*. Within-task hazard shape is identified only under an *invariance* assumption (frailty law independent of *T*). Under a location drift of frailty with log *T*, only the sum of elasticity and drift is identified. This sets an honest ceiling on what we, or anyone, can claim from outcome logs.
-   - *Theorem 2 (replicate–length duality).* Under invariance, pass^*j* at length *T* equals pass@1 at the length whose cumulative hazard is *j* times larger. As a consequence, the hazard-length map is identified with the frailty law left completely unrestricted, a single elasticity must fit every *j* (an overidentifying restriction), and *n* replicates extend the identified range by a factor *n* in hazard. Converting that to length requires the hazard-length map beyond the data, which replicates cannot supply. The identity is the diagonal section of the Archimedean copula of a shared-frailty model (Oakes, 1989). We claim its use for identification and forecasting in agent evaluation, not the identity itself.
-   - *Proposition 3.* A closed-form sharp bracket for best-of-*m* success given *S̄* and *H*, for every *m*. This answers a gap in the round-1 version.
-2. **A falsifiable forecasting method (Sec. 4).** It combines a nonparametric-maximum-likelihood (NPMLE) frailty model with a profiled elasticity, likelihood-ratio bounds on long-task success computed as convex programs, and an out-of-window test that trains on short tasks and predicts longer ones.
-3. **Findings on METR TH1.1 (Sec. 5).**
-   - (a) Heterogeneity is large (*H* ≈ 0.61) and mostly shared across agents.
-   - (b) The elasticity is > 1 with an unrestricted frailty law, with a median of 1.77.
-   - (c) **Invariance fails between about 1 and 4 hours.** Every model trained below 1–2 h overpredicts longer tasks by 0.12–0.31. The nonparametric model is the least biased of them, yet its bounds are violated for 6–7 of 20 agents. The over-prediction shrinks, but persists, when never-solved tasks are removed. Simulations show that the test is unbiased under invariance and reproduces the observed bias under a kinked hazard map. Trained below 4 h, the models are unbiased on 4–30 h tasks.
-   - (d) Under invariance beyond 4 h, 40-hour success is bounded to intervals about 0.3 wide for frontier agents, and 160-hour success is essentially unidentified.
-4. **Design rule (Sec. 6).** To identify success at length *T*\* from tasks no longer than *T*_max under invariance, one needs *n* ≥ (*T*\*/*T*_max)^*k* replicates. With *k* ≈ 1.8, that is about 5 runs of 16-hour tasks for 40-hour claims. But invariance must itself be checked at the target lengths, because Sec. 5.4 shows that it can break.
+1. **A forecast-error decomposition (Sec. 3, Proposition 4).** Suppose the shape of the difficulty distribution is length-invariant, while its location moves arbitrarily with length. This covers any hazard-length map and any drift of difficulty with length, i.e. exactly the directions Theorem 1 shows to be unidentified. Then the full law of per-task success at a length is a known function of pass@1 there. A length-forecast error therefore splits uniquely into a *location* error and a *shape* error. The location error is undetectable from shorter tasks but measurable with single runs at the target length. The shape error is testable from replicates. This corrects our own earlier statement (round 2) that length invariance of the frailty law "cannot be checked": its shape component can be checked, and only its location component cannot. We review the classical identification results and the replicate–length duality as background (Theorems 1–2), credit them, and keep our sharp retry bracket (Proposition 3).
+2. **A forecast test with honest uncertainty (Sec. 5.3).** We train on tasks below 1, 2 or 4 h and predict longer ones. Uncertainty comes from a family bootstrap that resamples families jointly for all agents and refits every model. The test is also run with the sub-minute SWAA tasks removed from training.
+3. **The decomposition on TH1.1 (Sec. 5.4).** The forecast failure between 1 and 4 h is essentially all location. Given pass@1 at the target, the short-task heterogeneity law predicts pass^2 and pass^4 without detectable bias. The same holds with SWAA excluded. A simulation shows that the decomposition separates location from spread changes. It is blind to one kind of composition change: adding impossible tasks.
+4. **A design result on real data (Sec. 5.5).** At a fixed budget of new long-task runs, single runs on distinct tasks plus a transferred heterogeneity law estimate pass@1, pass^4 and pass@4 with roughly half the RMSE of a replicate design. This is the Kish (1965) design effect, made operational for pass^*k* by Proposition 4.
+5. **Bounds at 40 h, stated for an explicit task population (Sec. 5.6),** with and without the sub-minute SWAA items.
 
 All empirical results are re-analyses of METR's public run logs. We ran no agents.
 
 ## 2 Related Work
 
-**Time horizons and their statistics.** Kwa et al. (2025) introduced the 50% time horizon on HCAST (Rein et al., 2025), RE-Bench (Wijk et al., 2024) and SWAA tasks. Time Horizon 1.1 expanded the suite to 228 tasks (METR, 2026). METR has also measured horizons across domains (METR, 2025) and has studied the sensitivity of horizons to modelling assumptions (METR, 2026b). BRIDGE (Liu et al., 2026) fits a two-parameter IRT model across benchmarks and finds latent difficulty roughly linear in log human time. Nguyen and Fithian (2026) relax linearity with splines and IRT, report better cross-validated scores, and recommend diagnostic plots, especially as suites grow to include longer tasks. Our finding of a steep segment between 1 and 4 h (Sec. 5.4) is the kind of non-linearity their spline model allows. We add a *forecasting* test of it, and a decomposition into heterogeneity versus the hazard-length map.
+**Time horizons and their statistics.**
 
-**Frailty critiques of pooled hazard shapes.** These were made publicly before this paper.
+- Kwa et al. (2025) introduced the 50% time horizon on HCAST (Rein et al., 2025), RE-Bench (Wijk et al., 2024) and SWAA. Time Horizon 1.1 expanded the suite to 228 tasks (METR, 2026).
+- METR (2026b) shows that the logistic fit is sensitive to easy-task performance.
+- BRIDGE (Liu et al., 2026) fits an IRT model in which latent difficulty is roughly linear in log human time.
+- Nguyen and Fithian (2026) relax linearity with splines and IRT, and recommend diagnostic plots.
 
-- *LessWrong (2026a)* simulates per-task constant hazards with spread difficulty and reproduces a pooled shape near METR's. It also documents that same-length tasks are solved months apart.
-- *LessWrong (2026b)* contrasts typical-task and marginal horizons under Bayesian IRT.
-- *Reasoning Under Uncertainty (2026)* argues that pooled curves cannot separate decay from recovery.
-- *Mahendrakar (2026)* frames three hazard shapes under one horizon.
+Our out-of-window test is a forecasting diagnostic of the same non-linearity. Our decomposition says which part of the model such a diagnostic is about.
 
-We could read the two LessWrong posts in full. For the essay and the preprint we had only search-engine abstracts, because their hosts were unreachable from our environment, so we cite them only for the framing visible there. None of these uses replicate runs to identify anything, and none tests a forecast out of window. That is the scope of our contribution.
+**Frailty and hazard shape on METR data.**
 
-**Repeated sampling and reliability.** τ-bench (Yao et al., 2024) introduced pass^*k*, the probability that all *k* trials succeed, as a reliability metric. Chen et al. (2021) gave the unbiased pass@*k* estimator. Schaeffer et al. (2025) showed that power-law scaling of pass@*k* in the number of attempts arises from a heavy left tail of per-problem success probabilities. Our duality links pass^*j* to task length, and our Prop. 3 bounds pass@*m* through the second moment, which is the quantity replicates identify.
+- LessWrong (2026a) simulated per-task constant hazards with spread difficulty and reproduced a pooled shape near METR's. It also documented that same-length tasks are solved months apart.
+- LessWrong (2026b) contrasts typical-task and marginal horizons.
+- Reasoning Under Uncertainty (2026) argues that pooled curves cannot separate decay from recovery.
+- Mahendrakar (2026) argues that constant-hazard, degrading-step and log-logistic accounts describe different levels of the same data, and that high-reliability forecasts depend on which is right. Our round-2 text said that this work does not use replicate runs. We could not read it in full, and search abstracts indicate that it draws on METR's run-level releases, so we withdraw that statement.
+- **Zhao (2026)** is closest to us. It proves that log-logistic horizon curves with slope ≤ 1 are mixtures of constant hazards. It also shows that under conditionally independent runs the pass^2 curve is the pass@1 curve shifted by 1/*k* on the log₂ axis (the *j* = 2 Weibull case of our Theorem 2), and estimates 1/*k* on TH1.0 and TH1.1. Its second version adds theory on what end-of-task and checkpoint data can and cannot test about a *prefix* assumption, under which *k* reads as a within-task hazard, together with preregistered experiments on generated tasks. As we read it, Zhao's "end-of-task data can rule out the assumption only in special cases" concerns that within-task reading. Our Proposition 4 concerns a different target: the length-invariance of the *shape* of the difficulty law, which is what forecasting to longer tasks requires. It gives an operational test of that shape on existing data. Zhao (2026) and our work were developed concurrently. We read Zhao's paper only in part (abstract and the extracts our tools could reach).
+- **Merlet (2026)** estimates reliability-adjusted (pass^*k*) horizons on the same data. It reports intraclass correlations of 0.68–0.87, consistent with our *H* ≈ 0.6–0.7, and a geometric-mean ratio of 2.39 between the capability and reliability horizons on TH1.1. It does not model length forecasting.
 
-**Long-horizon execution.** Sinha et al. (2025) isolate execution and find *self-conditioning*: models err more once their own errors are in context. That is an increasing within-run hazard, which Theorem 1 says outcome logs cannot confirm. Vending-Bench (Backlund and Petersson, 2025) and TheAgentCompany (Xu et al., 2024) document derailment and low success on long, multi-step work. PlanBench (Valmeekam et al., 2023) and LLM-Modulo (Kambhampati et al., 2024) concern planning with and without verifiers.
+**Classical identification.**
 
-**Frailty, copulas and marginal versus conditional models.** Vaupel et al. (1979) and Proschan (1963) are the classical sources on frailty-induced hazard decline. Oakes (1989) showed that shared frailties induce Archimedean copulas whose generator is the frailty Laplace transform. Our Theorem 2 is the diagonal of that structure, read along the length axis. Zeger, Liang and Albert (1988) formalised marginal-versus-conditional attenuation. The Kiefer–Wolfowitz NPMLE of a mixing distribution (Kiefer and Wolfowitz, 1956) underlies our frailty estimator.
+- Elbers and Ridder (1982) and Heckman and Singer (1984b) established when the mixed proportional hazards model separates duration dependence from heterogeneity.
+- Heckman and Singer (1984a) introduced the nonparametric maximum-likelihood treatment of the heterogeneity distribution.
+- Honoré (1993) showed that multiple spells per unit give strong identification. Replicate runs are multiple spells of the same task.
+- Kiefer and Wolfowitz (1956) underlie the NPMLE.
+- Oakes (1989) showed that shared frailties induce Archimedean copulas whose generator is the frailty Laplace transform.
+- Vaupel et al. (1979) and Proschan (1963) are the classical sources on frailty-induced hazard decline.
+- Zeger, Liang and Albert (1988) formalised marginal-versus-conditional attenuation.
+- Kish (1965) gives the design effect 1 + (*m* − 1)ρ for clustered samples, which underlies our design result.
+
+**Repeated sampling.** τ-bench (Yao et al., 2024) introduced pass^*k*. Chen et al. (2021) gave the unbiased pass@*k* estimator. Schaeffer et al. (2025) related power-law pass@*k* scaling to the left tail of per-problem success probabilities.
+
+**Long-horizon execution.** Sinha et al. (2025) find *self-conditioning*: models err more once their own errors are in context. Vending-Bench (Backlund and Petersson, 2025) and TheAgentCompany (Xu et al., 2024) document derailment on long work. PlanBench (Valmeekam et al., 2023) and LLM-Modulo (Kambhampati et al., 2024) concern planning with and without verifiers.
 
 ## 3 Theory
 
-**Setup.** Fix an agent. Task *i* has human length *T*ᵢ and success probability *p*ᵢ ∈ [0, 1]. Runs are conditionally i.i.d. Bernoulli(*p*ᵢ) given the task. Write *p*ᵢ = exp(−Λᵢ), where Λᵢ ≥ 0 is the task's cumulative hazard. Define the pooled curve *S̄*(*T*) = E[*p* | *T*] and the replicate moments *M*ⱼ(*T*) = E[*p*^*j* | *T*]. *M*ⱼ is the population value of τ-bench's pass^*j*. A **multiplicative frailty model** is Λᵢ = *Z*ᵢ Λ₀(*T*ᵢ), with Λ₀ continuous, strictly increasing and Λ₀(0) = 0. **Invariance** means *Z* ⟂ *T* with law *G*. The Weibull case is Λ₀(*T*) = *cT^k*. We call *k* the *hazard-length elasticity*: the growth of log cumulative hazard per unit of log length at fixed frailty.
+**Setup.** Fix an agent. Task *i* has human length *T*ᵢ and success probability *p*ᵢ = exp(−Λᵢ) ∈ [0, 1]. Runs are conditionally i.i.d. Bernoulli(*p*ᵢ) given the task. Write
 
-**Background facts (classical, stated for reference).**
+- *S̄*(*T*) = E[*p* | *T*] (pass@1);
+- *M*ⱼ(*T*) = E[*p*^*j* | *T*] (the population pass^*j*);
+- pass@*m*(*T*) = 1 − E[(1 − *p*)^*m* | *T*].
 
-- (F1) Pooled curves generated by tasks that each have a constant hazard are exactly the completely monotone survival functions. Every Weibull curve with *k* ≤ 1 is one of them (Bernstein; Feller, 1971, Ch. XIII; Proschan, 1963).
-- (F2) Under invariance with non-degenerate *G*, the local pooled shape d log(−log *S̄*)/d log *T* is strictly below *k*. The reason is that *g*(*x*) = −log E e^(−*Zx*) is strictly concave with *g*(0) = 0, so *x g*′(*x*) < *g*(*x*). This is the survival form of the attenuation in Zeger et al. (1988).
-- (F3) With ≥ 2 replicates, *s*(*s* − 1)/(*n*(*n* − 1)) is unbiased for *p*², so *H*(*T*) = Var(*p* | *T*)/[*S̄*(1 − *S̄*)] (the intraclass correlation of runs within tasks) is identified. Ratio estimators of it are consistent, not unbiased.
+A **multiplicative frailty model** is Λᵢ = *Z*ᵢ Λ₀(*T*ᵢ), with Λ₀ increasing. **Invariance** means *Z* ⟂ *T* with law *G*. In the Weibull case Λ₀ = *cT^k*, and *k* is the *hazard-length elasticity*.
 
-F1 and F2 are why the pooled *k* ≈ 0.6 says nothing about within-task dynamics. That point is not new (Sec. 2).
+**Background (classical).**
 
-**Theorem 1 (what outcome data identify).**
+- (F1) Pooled curves generated by per-task constant hazards are exactly the completely monotone survival functions (Bernstein; Feller, 1971; Proschan, 1963).
+- (F2) Under invariance with non-degenerate *G*, the local pooled shape d log(−log *S̄*)/d log *T* is strictly below *k*. This is the survival form of the Zeger et al. (1988) attenuation.
+- (F3) With ≥ 2 replicates, *H*(*T*) = Var(*p* | *T*)/[*S̄*(1 − *S̄*)] is identified. It is the intraclass correlation of runs within tasks.
 
-- (a) The distribution of all run outcomes, for any number of replicates per task, depends on the task population only through the joint law of (*T*, *p*).
-- (b) For any joint law of (*T*, *p*) with *p* ∈ (0, 1], and *any* strictly increasing Λ₀ (constant, declining or increasing hazard), the dependent frailty *Z* := −log *p* / Λ₀(*T*) reproduces it exactly.
-- (c) If log *Z* | *T* = δ log *T* + ε, with ε ⟂ *T*, and Λ₀ = *cT^k*, then the law of the data depends on (*k*, δ) only through *k* + δ.
+**Theorem 1 (what outcome data identify; classical).**
 
-*Proof.* (a) Given *p*, runs are i.i.d. Bernoulli(*p*), so the joint law of any number of runs is a mixture over the law of (*T*, *p*). (b) By construction *Z*Λ₀(*T*) = −log *p*. (c) log Λ = log *c* + (*k* + δ) log *T* + ε. ∎
+- (a) For any number of replicates, the law of the run outcomes depends on the task population only through the law of (*T*, *p*).
+- (b) For any law of (*T*, *p*) with *p* ∈ (0, 1] and any increasing Λ₀, the dependent frailty *Z* := −log *p* / Λ₀(*T*) reproduces it. Never-solved tasks (*p̂* = 0) are covered only as the limit *Z* → ∞.
+- (c) If log *Z* | *T* = δ log *T* + ε with ε ⟂ *T*, and Λ₀ = *cT^k*, the data depend on (*k*, δ) only through *k* + δ.
 
-So "within-task hazard" claims, Lindy or fatigue alike, are claims about Λ₀ that outcome data reach only through invariance. Without invariance, *k* is the *across-suite* elasticity of difficulty with length. That quantity is still what matters for extrapolating to longer tasks drawn from the same kind of suite, but it is not a within-run hazard. We use *k* in that sense from now on. Theorem 1(c) is also why the drift scenario in our misspecification simulation inflates the estimated *k* (Sec. 5.6).
+*Proof.* (a) Given *p*, runs are i.i.d. Bernoulli(*p*). (b) By construction. (c) log Λ = log *c* + (*k* + δ) log *T* + ε. ∎
 
-**Theorem 2 (replicate–length duality).** Under invariance, for every *T* and every integer *j* ≥ 1,
+These are single-spell non-identification statements of the kind made by Elbers and Ridder (1982) and Heckman and Singer (1984b). Replicates are multiple spells with a shared frailty, and Honoré (1993) is the classical reference for the identification power they add. In what follows, *k* is an *across-suite* elasticity of difficulty with length. It is a within-run hazard only under further assumptions (Zhao, 2026, gives one).
 
-  *M*ⱼ(*T*) = *S̄*( Λ₀⁻¹( *j* Λ₀(*T*) ) ).
+**Theorem 2 (replicate–length duality; Oakes, 1989).** Under invariance, *M*ⱼ(*T*) = 𝓛_G(*j*Λ₀(*T*)) and *S̄*(*T*′) = 𝓛_G(Λ₀(*T*′)). Hence *M*ⱼ(*T*) = *S̄*(Λ₀⁻¹(*j*Λ₀(*T*))) wherever *j*Λ₀(*T*) lies in the observed range of Λ₀. Its consequences are:
 
-Its consequences are:
+- (i) The map φⱼ(*T*) = *S̄*⁻¹(*M*ⱼ(*T*)) = Λ₀⁻¹(*j*Λ₀(*T*)) is identified with *G* left free. In the Weibull case φⱼ(*T*) = *j*^(1/*k*)*T*. Constancy across *j* is an overidentifying restriction. The *j* = 2 Weibull case is also in Zhao (2026).
+- (ii) With *n* replicates on tasks up to *T*_max, 𝓛_G is identified on [0, *n*Λ₀(*T*_max)] for a given scale of Λ₀. Λ₀ is identified only up to a scale absorbed by *G*. Which *length* corresponds to a given hazard level depends on Λ₀ beyond *T*_max. Replicates extend identification in hazard, not in length.
 
-- (i) *G-free identification of the hazard-length map.* If *S̄* is strictly decreasing, the map φⱼ(*T*) := *S̄*⁻¹(*M*ⱼ(*T*)) = Λ₀⁻¹(*j*Λ₀(*T*)) is identified from (*S̄*, *M*ⱼ) alone, with *G* arbitrary. In the Weibull case φⱼ(*T*) = *j*^(1/*k*) *T*, so *k* = log *j* / log(φⱼ(*T*)/*T*) at every *T* and *j*. Constancy across *T* and *j* is an overidentifying restriction.
-- (ii) *Replicates extend identification in hazard, not in length.* With *n* replicates on tasks up to *T*_max, the law of *p* is identified at every cumulative-hazard level up to *n*Λ₀(*T*_max). Which *length* that level corresponds to depends on Λ₀ beyond *T*_max. Data on tasks ≤ *T*_max do not identify that unless Λ₀ is assumed to keep its form. In the Weibull case, pooled success is identified up to *n*^(1/*k*) *T*_max.
-- (iii) *Falsifiability.* Calibrated on tasks shorter than *C*, the model predicts the whole law of *p* on longer tasks with no free parameters left. Under invariance and a correct Λ₀ form, success on longer tasks must lie within the likelihood-ratio bounds of Sec. 4. A violation means that invariance or the Λ₀ form fails beyond *C*.
+The identity is the diagonal of the Archimedean copula 𝓛_G(𝓛_G⁻¹(*u*) + 𝓛_G⁻¹(*v*)) (Oakes, 1989). We claim neither the identity nor its *j* = 2 Weibull use.
 
-*Proof.* *M*ⱼ(*T*) = E[e^(−*jZ*Λ₀(*T*))] = 𝓛_G(*j*Λ₀(*T*)), where 𝓛_G is the Laplace transform of *G*. Likewise *S̄*(*T*′) = 𝓛_G(Λ₀(*T*′)). Put *T*′ = Λ₀⁻¹(*j*Λ₀(*T*)). For (i), 𝓛_G is strictly decreasing when *G* ≠ δ₀, so *S̄* is invertible on its range. (ii) follows because 𝓛_G is identified on [0, *n*Λ₀(*T*_max)] by (*M*₁, …, *M*ₙ) at *T* ≤ *T*_max. ∎
+**Proposition 3 (sharp retry bracket).** Let *S̄* = E *p*, *Q* = 1 − *S̄*, *H* as in F3, all at fixed *T*, and *r* = *S̄* + *HQ*. For every *m* ≥ 1,
+
+  (*S̄*/*r*)[1 − (1 − *r*)^*m*]  ≤  pass@*m*  ≤  1 − *Q*(*Q* + *H S̄*)^(*m*−1).
+
+The bounds are attained by two-point laws of *p*: the lower one on {0, *r*}, the upper one on {1 − *Q* − *H S̄*, 1}. For *m* = 2 they coincide.
+
+*Proof.* Let *q* = 1 − *p* and *f*(*q*) = *q^m*, so *f*‴ ≥ 0. The mean *Q* and the second moment E *q*² = *Q*² + *H S̄ Q* are fixed.
+
+- *Lower bound on E f*, which gives the upper bound on pass@*m*. Put *b* = E *q*²/*Q* = *Q* + *H S̄*. Let *h* be the quadratic interpolating *f* at 0 and doubly at *b*. Then *f* − *h* = *f*‴(ξ)*q*(*q* − *b*)²/6 ≥ 0, so E *f* ≥ E *h* = *Q b*^(*m*−1). Equality holds for the law on {0, *b*}.
+- *Upper bound on E f.* Put *a* = 1 − *r* = *Q*(1 − *H*). Let *h* interpolate *f* doubly at *a* and simply at 1. Then *f* − *h* = *f*‴(ξ)(*q* − *a*)²(*q* − 1)/6 ≤ 0. This is attained by *q* on {*a*, 1}, i.e. *p* on {0, *r*}, which gives pass@*m* = (*S̄*/*r*)(1 − (1 − *r*)^*m*). ∎
+
+For *m* = 2 the retry gain is exactly *S̄Q*(1 − *H*). For *m* > 2 large *H* narrows the bracket, and the gain shrinks toward *S̄Q*(1 − *H*) times a factor bounded by the bracket.
+
+### 3.1 The decomposition: what a length forecast can get wrong
+
+Theorem 1(c) says that location drift of difficulty with length cannot be separated from the hazard-length map. For forecasting to longer tasks the two need not be separated, because both act the same way: they move the difficulty distribution along the log-hazard axis. What *can* be checked is whether anything else changes.
+
+**Assumption SI (shape invariance).** There exist a law of a random variable *V* and a function *a*(·) such that log Λ | *T* has the law of *a*(*T*) + *V*, with *V* ⟂ *T*.
+
+SI contains invariance with any Λ₀ (*a* = log Λ₀) and the location drift of Theorem 1(c) (*a* = log *c* + (*k* + δ) log *T*). It excludes changes with length in the *spread* or *shape* of log-difficulty, for example the arrival of a block of impossible tasks or a narrower range of difficulty among long tasks. Write 𝓛(*x*) = E exp(−*x* e^*V*), which is strictly decreasing unless *V* is degenerate.
+
+**Proposition 4 (location–shape decomposition).** Under SI:
+
+- (a) For every *T*, the law of *p* | *T* is the law of exp(−*s* e^*V*) with *s* = e^(*a*(*T*)) = 𝓛⁻¹(*S̄*(*T*)). It is therefore determined by pass@1 at *T*. In particular *M*ⱼ(*T*) = ψⱼ(*S̄*(*T*)), with ψⱼ(*x*) = 𝓛(*j* 𝓛⁻¹(*x*)), and pass@*m*(*T*) = Σ_{*l*=1}^{*m*} (−1)^(*l*+1) C(*m*, *l*) ψ_*l*(*S̄*(*T*)). Two lengths, or two task groups satisfying SI jointly, with equal pass@1 have equal pass^*j* and pass@*m* for every *j* and *m*.
+- (b) Outcome data on lengths in a set 𝒯 are unchanged if *a*(·) is altered outside 𝒯. So *a*(*T*\*) for *T*\* ∉ 𝒯 is not identified by them. Given the law of *V*, *a*(*T*\*) is identified by *S̄*(*T*\*) alone, which needs no replicates at *T*\*.
+- (c) Let a forecast use a fitted law *V̂* and a fitted location *â*(*T*\*). Its predicted law of *p* at *T*\* is correct if and only if *â*(*T*\*) = *a*(*T*\*) (location) and *V̂* has the law of *V* on the relevant range (shape). The location part is invisible to data below *T*\*. The shape part is testable at *T*\* from replicates: by (a), observed pass^*j* at *T*\* must equal ψ̂ⱼ(observed pass@1 at *T*\*).
+- (d) *Design.* Suppose the law of *V* is known (for example from replicate-rich shorter tasks). Then pass@1 at *T*\* is a sufficient summary for every pass^*j* and pass@*m* at *T*\*. Estimating it from *N* tasks with *m* runs each has variance *S̄*(1 − *S̄*)[1 + (*m* − 1)*H*]/(*Nm*) (Kish, 1965). At a fixed budget *Nm* this is minimised by *m* = 1 whenever *H* > 0.
+
+*Proof.* (a) Under SI, Λ = e^(*a*(*T*)) e^*V*, so *M*ⱼ(*T*) = 𝓛(*j*e^(*a*(*T*))). Since 𝓛 is strictly decreasing, e^(*a*(*T*)) = 𝓛⁻¹(*S̄*(*T*)) is determined by *S̄*(*T*), and with it the whole law of *p*. The pass@*m* formula expands (1 − *p*)^*m*. (b) The likelihood of outcomes at *T* ∈ 𝒯 involves *a* only through its values on 𝒯. The second claim is (a). (c) follows from (a)–(b). (d) The run outcomes of a task are exchangeable with within-task correlation *H*. ∎
 
 *Remarks.*
 
-- With *k* = 1 (Ord's constant hazard at the task level), "pass^4 on 2-hour tasks equals pass@1 on 8-hour tasks". With *k* ≈ 1.8 (Sec. 5.3), it equals pass@1 on about 4.3-hour tasks.
-- The identity is the diagonal of the Archimedean copula *C*(*u*, *v*) = 𝓛_G(𝓛_G⁻¹(*u*) + 𝓛_G⁻¹(*v*)) induced by a shared frailty (Oakes, 1989). Its use here is new to our knowledge: replicate runs at one length are mapped onto single runs at another length.
-- Because 𝓛_G is analytic, exact knowledge of it on any interval would determine it everywhere. Analytic continuation is severely ill-posed, though, and with finite data the bounds of Sec. 4 are the operational content of (ii).
-
-**Proposition 3 (sharp retry bracket).** Let *S̄* = E *p*, *Q* = 1 − *S̄* and *H* as in F3, all at fixed *T*. For every *m* ≥ 1,
-
-  (*S̄*/*r*) [1 − (1 − *r*)^*m*]  ≤  pass@*m* := 1 − E(1 − *p*)^*m*  ≤  1 − *Q* (*Q* + *H S̄*)^(*m*−1),  with *r* = *S̄* + *H Q*.
-
-Both bounds are attained, by two-point laws of *p* on {0, *r*} and on {1 − *Q* − *H S̄*, 1} respectively. For *m* = 2 they coincide: pass@2 = 1 − *Q*² − *H S̄ Q*.
-
-*Proof.* Let *q* = 1 − *p* ∈ [0, 1] and *f*(*q*) = *q^m*, so that *f*‴ ≥ 0. The mean *Q* and the second moment E*q*² = *Q*² + *H S̄ Q* are fixed.
-
-- *Lower bound on E f*, which gives the upper bound on pass@*m*. Take *b* = E*q*²/*Q* = *Q* + *H S̄*. Let *h* be the quadratic that interpolates *f* at 0 and has a double contact at *b*. Then *f*(*q*) − *h*(*q*) = *f*‴(ξ) *q* (*q* − *b*)²/6 ≥ 0. Hence E *f* ≥ E *h*. E *h* depends only on the first two moments and equals E *f* under the two-point law on {0, *b*}, which gives *Q b*^(*m*−1).
-- *Upper bound on E f.* Use the double contact at *a* and the simple contact at 1: *f* − *h* = *f*‴(ξ)(*q* − *a*)²(*q* − 1)/6 ≤ 0. The extremal law puts *p* on {0, *r*}, and pass@*m* = (*S̄*/*r*)(1 − (1 − *r*)^*m*). ∎
-
-Under homogeneity (*H* = 0) the upper bound is 1 − *Q^m*. Large *H* compresses both bounds toward the gain of a single retry, multiplied by (1 − *H*).
+- Proposition 4 is elementary once stated. Its value is that it sorts every reason a length forecast can fail into two bins. One bin (location) is exactly the unidentified direction of Theorem 1. The other (shape) is checkable on existing data. Without SI the law of *p* at *T*\* could change arbitrarily (Theorem 1b), and no forecast is possible.
+- The test in (c) needs replicates at *T*\* but no assumption about how *a* behaves between the training lengths and *T*\*.
+- In practice tasks in a target band have different lengths. We apply (a) task by task: each target task gets location *â*(*T*ᵢ) + Δ, with one shift Δ per band chosen to match the band's observed pass@1.
+- The test has blind spots, which we quantify in Sec. 5.4. Adding a block of never-solvable tasks to an already wide difficulty law changes pass@1 a lot and pass^*j*-given-pass@1 very little.
 
 ## 4 Method
 
 **Data.** We use METR's public Time Horizon 1.1 run logs (`reports/time-horizon-1-1/data/raw/runs.jsonl` at commit `52cb829` of `METR/eval-analysis-public`), excluding human-baseline rows. This gives:
 
-- 23,235 runs by 20 agents, from GPT-4 0314 to Claude Opus 4.6 and GPT-5.3-Codex, on 228 tasks in 79 families;
+- 23,235 runs by 20 agents on 228 tasks in 79 families;
+- by source: 66 SWAA (all ≤ 1 min, 59 of them solved in every run by every agent), 157 HCAST and 5 RE-Bench;
 - lengths from 0.02 to 1,800 min, with 55 tasks ≥ 4 h and 5 tasks ≥ 16 h;
-- 162 tasks timed by human baselines, the rest estimated;
-- a median of 4 runs per pair (≥ 2 for 99.96%, ≥ 4 for 98.3%).
+- 162 tasks timed by human baselines;
+- a median of 4 runs per agent–task pair.
 
-Usage-limit terminations (4.3% of runs) are kept, as METR does. Robustness to dropping them was checked in round 1, and the results did not change. [Counts: our code.]
+Usage-limit terminations (4.3% of runs) are kept, as METR does.
 
-**NPMLE frailty model.** For each agent, P(success | task *i*) = exp(−exp(*k* log(*T*ᵢ/60) + *u*ᵢ)), with *u*ᵢ ~ *G* and *G* unrestricted. We approximate *G* by free weights on a 105-point grid of *u* ∈ [−16, 10] (step 0.25), estimated by EM (Kiefer–Wolfowitz NPMLE). We profile *k* over [0.3, 3.0] in steps of 0.05 and refine. 95% CIs are profile-likelihood intervals (deviance ≤ 3.84). By Theorem 2(i), *k* is identified without any form for *G*.
+**NPMLE frailty model.** P(success | task *i*) = exp(−exp(*k* log(*T*ᵢ/60) + *u*ᵢ)), with *u*ᵢ ~ *G* unrestricted. *G* lives on a 105-point grid on [−16, 10] and is fitted by EM (Kiefer–Wolfowitz; Heckman–Singer). *k* is profiled. Full-data fits (Table 1) use the round-2 profile grid on [0.3, 3.0] in steps of 0.05. Bootstrap refits use a faster search (coarse grid on [0.3, 4.0], then bounded refinement; `code/fastnp.py`). On the full data it agrees with the profile fits to within 0.02 in *k* and 0.003 in 40 h success for the 7 agents we checked.
 
-**Model-free moment matching.** For *j* = 2, 3, 4 we smooth the U-statistics of *M*ⱼ and of *S̄* in log *T* (local-linear, Gaussian kernel, bandwidth 0.7). We then choose *k*ⱼ so that *M*ⱼ(*T*) ≈ *S̄*(*j*^(1/*k*)*T*) over *T* ∈ [4 min, 16 h/*j*^(1/*k*)]. Agreement of *k*₂, *k*₃ and *k*₄ is the overidentification check of Theorem 2(i).
+**Out-of-window test.** Per agent, models are fitted on tasks with *T* < *C*, *C* ∈ {1 h, 2 h, 4 h}. For *C* = 1 h we also fit with SWAA removed from training. Each model predicts the equal-task-weight mean pass@1 on target tasks in [*C*, 4*C*) and on all tasks ≥ *C*. We report two models: the NPMLE frailty model, and METR's pooled logistic in log *T*. Round 2 also reported Weibull, completely monotone mixture, Gaussian frailty and *k* = 1 variants. Those remain in `results/duality_summary.txt` (target-only uncertainty) and are summarised in Sec. 5.3.
 
-**Likelihood-ratio bounds.** For fixed *k*, success at *T*\* is linear in the weights of *G*, and the log-likelihood is concave in them. The minimum and maximum of *S̄*(*T*\*) over {*G* : ℓ(*k*, *G*) ≥ ℓ̂ − 1.92} are therefore convex programs, which we solve with Clarabel via CVXPY. We take the union over *k* in its profile CI on a 0.1 grid. These are 95% profile-LR bounds for a scalar functional, conservative in *k*.
+**Full family bootstrap (`code/18_refit_bootstrap.py`).** Each draw resamples the 79 families with replacement. The *same* resample is used for all 20 agents, which preserves the crossed agent × task dependence. Every training model is refitted on the resampled training tasks and scored on the resampled targets. We use 60 draws. That was the most we could fit in our CPU budget, at about 45 CPU-seconds per draw, and it gives coarse percentile intervals. The previous target-only bootstrap is superseded.
 
-**Out-of-window test.** Per agent, all models are fitted on tasks with *T* < *C*, for *C* ∈ {1 h, 2 h, 4 h}. They predict the equal-task-weight mean success on tasks in [*C*, 4*C*) and on all tasks ≥ *C*. The models are:
+**Decomposition test (Prop. 4c).** For each agent, band and draw, we find the shift Δ in log cumulative hazard that makes the training-window NPMLE reproduce the band's observed pass@1. We then predict pass^2 and pass^4 (U-statistics over tasks with ≥ 2 or ≥ 4 runs). We compare three predictors, each given the observed pass@1:
 
-- pooled log-logistic (METR's form);
-- pooled Weibull;
-- the completely monotone mixture (constant-hazard frailty, NPMLE);
-- Gaussian frailty GLMM;
-- NPMLE frailty;
-- NPMLE frailty with *k* fixed at 1.
+- **G-transfer:** the shifted training-window NPMLE law;
+- **beta(*H*):** a beta law of *p* with the training window's intraclass correlation;
+- **homogeneous:** every task has *p* = observed pass@1.
 
-Uncertainty accounts for the fact that all agents share the target tasks. We use a family-cluster bootstrap (2,000 draws) of the mean-over-agents error, plus leave-one-family-out.
+The first two embody "shape transfers". The third ignores heterogeneity.
 
-**Hazard-length map.** To locate the failure, we replace *k* log *T* by a continuous piecewise-linear function of log *T*, with knots at 1 h and 4 h and slopes *k*₁, *k*₂, *k*₃, keeping the NPMLE *G*. We test against a single *k* by LR (2 df per agent), and summarise over agents by summing the LR statistics. As an alternative identification, we estimate a *within-family* elasticity. This uses a cloglog model with family fixed effects (ridge 0.01) and Gaussian task frailty, on the 155 tasks in the 28 families that contain tasks differing in length by at least a factor 2.
+**Design comparison (`code/19_transfer_design.py`).** For each of the 12 agents with 0.1 < pass@1 < 0.9 on tasks ≥ 4 h, we take the full-data pass@1, pass^4 and pass@4 on those tasks as truth. We compare two ways of spending *R* ∈ {16, 32, 48} new runs:
 
-**Crossed model, task audit, retry baselines.** These address review r1.
+- **design A:** *R* distinct tasks × 1 run, with pass^4 and pass@4 predicted by transferring the law fitted on the < 4 h tasks (Prop. 4d);
+- **design B:** *R*/4 tasks × 4 runs, using plug-in estimates.
 
-- A joint cloglog model with crossed effects: η_ai = μ_a + *k*_a log *T*ᵢ + λ_a *u*ᵢ + τ_a *w*_ai. Here *u*ᵢ is shared task difficulty, either Gaussian or discrete with free weights, and *w*_ai is the agent-specific task effect. An optional latent class of "invalid" tasks has *p* = 0 for all agents.
-- A task-validity audit of tasks never solved by any agent.
-- Held-out pass@*m* against beta-binomial, IRT-style and latent-class baselines, with folds shared across agents.
-- Profile-likelihood CIs for the Gaussian model.
-- A misspecification simulation, now extended to the NPMLE estimator and to the out-of-window test (Sec. 5.6).
+Runs are drawn without replacement from each task's observed runs, with 1,000 subsamples per agent and budget.
+
+**Other analyses carried over from rounds 1–2.**
+
+- Heterogeneity index *H*, crossed agent × task model and task audit (`02`, `08`).
+- Held-out retry baselines and Prop. 3 coverage (`10`).
+- Within-family elasticity (`13`).
+- Misspecification simulations (`09`, `16`).
+- LR bounds on long-task success (`12`, and `20` without SWAA).
 
 ## 5 Results
 
-### 5.1 Heterogeneity is large, and mostly a property of the task
+### 5.1 Heterogeneity is large and mostly a property of the task
 
 [Source: `results/heterogeneity_summary.txt`, `results/crossed_summary.txt`.]
 
-Across the 89 eligible agent × length strata, the median *H* is **0.61** (IQR 0.49–0.75), and the bootstrap CI excludes 0 for 81% of strata. The stratum medians are 0.67 (1–4 min), 0.72 (4–15 min), 0.47 (15–60 min), 0.68 (1–4 h) and 0.67 (4–16 h). Length differences within a stratum explain at most 0.027 of variance on average.
+Across 89 eligible agent × length strata, the median *H* is **0.61** (IQR 0.49–0.75). The stratum medians are 0.67 (1–4 min), 0.72 (4–15 min), 0.47 (15–60 min), 0.68 (1–4 h) and 0.67 (4–16 h). That *H* does not trend with length is the first hint that the heterogeneity law has a stable shape.
 
-The crossed agent × task model separates heterogeneity that is shared across agents (scale λ_a) from heterogeneity that is agent-specific (τ_a). The median agent-specific share τ²/(τ² + λ²) is **0.19** (Gaussian *u*), and 0.16 with a discrete *u*. Roughly four-fifths of the between-task spread in log hazard at fixed length is therefore task-intrinsic, ordering tasks the same way for all 20 agents. The model's latent "invalid task" class receives weight 0.011 (Gaussian) or 0.006 (discrete), so the data give little support to a block of broken tasks.
+In the crossed agent × task model, the median agent-specific share of between-task log-hazard variance is 0.19 (Gaussian shared effect) or 0.16 (discrete shared effect). About four-fifths of the heterogeneity orders tasks the same way for all agents. A latent "invalid task" class receives weight 0.011 or less.
 
-**Task audit.** 17 tasks are never solved by any agent, all HCAST and 13 of them ≥ 4 h, and 16 of the 17 have *estimated* lengths. That is far above the base rate of 66/228. In 6 of them some run reached a continuous score ≥ 0.8, so they are near the binarisation threshold. In 5 every run scored ≤ 0.02. These tasks are candidates for mis-timing or mis-scoring, and every result below is reported with and without them. 59 tasks, all SWAA and under 1 min, are solved in every run by every agent.
+**Task audit.**
 
-### 5.2 Retries: what *H* buys and what it does not
+- 17 tasks are never solved by any agent. All are HCAST, 13 are ≥ 4 h, and 16 of the 17 have estimated lengths.
+- In 6 of them some run reached a continuous score ≥ 0.8.
+- 59 tasks, all SWAA and under 1 min, are solved in every run.
+
+Results are reported with and without never-solved targets.
+
+### 5.2 Retries: what *H* buys
 
 [Source: `results/passk_baselines_summary.txt`, `results/passk_H_brackets.csv`.]
 
-Proposition 3's bracket contains the observed pass@3 in 98.9% of the 89 agent-strata and pass@4 in 96.6% (tolerance ±0.02). The mean bracket widths are 0.033 and 0.065. The homogeneous prediction lies a mean 0.13 above the upper bracket.
+- Proposition 3's bracket contains the observed pass@3 in 98.9% of agent-strata and pass@4 in 96.6% (tolerance ±0.02). The mean widths are 0.033 and 0.065.
+- On held-out task folds, every overdispersed model predicts pass@*m* to within a mean absolute error of 0.004–0.009. The homogeneous curve misses by 0.067–0.104.
 
-On held-out tasks (5 task folds shared by all agents), pass@*m* is predicted to within a mean absolute agent-level error of 0.004–0.009 at *m* = 2–4 by every overdispersed model:
+Retry gains are governed by overdispersion, which any overdispersed model captures, and not by a particular survival structure.
 
-- beta-binomial with logit mean linear in log *T*: 0.0059 / 0.0040 / 0.0037;
-- Gaussian frailty: 0.0090 / 0.0066 / 0.0078;
-- logit-normal frailty: 0.0072 / 0.0054 / 0.0066.
+### 5.3 The forecast test, with every model refitted
 
-The homogeneous pooled curve misses by 0.067–0.104. On held-out tasks ≥ 4 h, pass@4 is 0.30 observed, 0.31 under Gaussian frailty, 0.32 under the beta-binomial and 0.47 under homogeneity.
+[Source: `results/refit_boot_summary.txt` (60-draw full family bootstrap); round-2 point estimates for further models in `results/duality_summary.txt`.]
 
-We draw a narrower conclusion than in round 1. *Retry gains are governed by overdispersion (H), which any overdispersed model captures.* They are not evidence for a particular survival structure. The frailty model underpredicts the gain at *m* = 4 by about 12% (0.065 against 0.074).
+**Table 1.** Out-of-window forecast error of mean pass@1, as the mean over 20 agents of (predicted − observed). The 95% intervals come from the full family bootstrap with refitting. Rows marked * remove never-solved target tasks, which is an outcome-selected filter.
 
-### 5.3 The hazard-length elasticity without assumptions on the frailty law
+| Train on | Target (tasks) | Observed | NPMLE frailty | METR logistic | Median window *k* [CI] |
+|---|---|---|---|---|---|
+| < 1 h | [1 h, 4 h) (18) | 0.337 | **+0.152** [+0.027, +0.279] | +0.197 [+0.086, +0.321] | 1.40 [1.16, 1.91] |
+| < 1 h | ≥ 1 h (73) | 0.239 | +0.122 [−0.020, +0.257] | +0.210 [+0.100, +0.295] | 1.40 |
+| < 1 h, SWAA excluded | [1 h, 4 h) | 0.337 | **+0.211** [+0.020, +0.319] | +0.291 [+0.127, +0.386] | 0.98 [0.38, 1.78] |
+| < 1 h, SWAA excluded | ≥ 1 h | 0.239 | +0.174 [+0.019, +0.294] | +0.346 [+0.139, +0.431] | 0.98 |
+| < 2 h | [2 h, 8 h) (31) | 0.241 | +0.140 [−0.026, +0.264] | +0.188 [+0.059, +0.319] | 1.36 [1.17, 1.90] |
+| < 2 h | ≥ 2 h (62) | 0.193 | +0.147 [+0.002, +0.270] | +0.199 [+0.078, +0.323] | 1.36 |
+| < 4 h | [4 h, 16 h) (50) | 0.221 | **+0.009** [−0.096, +0.167] | +0.010 [−0.110, +0.126] | 1.81 [1.55, 2.32] |
+| < 4 h | ≥ 4 h (55) | 0.206 | +0.022 [−0.082, +0.178] | +0.017 [−0.097, +0.128] | 1.81 |
+| < 1 h | [1 h, 4 h)* (16) | 0.379 | +0.115 [−0.021, +0.250] | +0.158 [+0.044, +0.308] | 1.40 |
+| < 1 h | ≥ 1 h* (58) | 0.300 | +0.067 [−0.071, +0.196] | +0.153 [+0.060, +0.249] | 1.40 |
+| < 2 h | ≥ 2 h* (47) | 0.255 | +0.085 [−0.060, +0.200] | +0.137 [−0.006, +0.259] | 1.36 |
 
-[Source: `results/duality_summary.txt` (A, B), `results/profile_ci_summary.txt`, `results/crossed_summary.txt`, `results/fig_duality.png`a.]
+What the full bootstrap changes, and what it does not:
 
-**Table 1.** Elasticity *k* under increasingly weak assumptions about heterogeneity. Medians over 20 agents. "CI > 1" counts agents whose 95% profile CI lies entirely above 1. Rows marked * use outcome-selected filters and are diagnostics only.
+- **Calibrated below 1–2 h, both models overpredict longer tasks.** All 11 point errors are positive. For the logistic, every interval excludes 0 except one with never-solved targets removed (lower limit −0.006). For the NPMLE, refitting widens the intervals. The 1–4 h interval moves from [+0.05, +0.26] (target-only, round 2) to [+0.03, +0.28] and still excludes 0. So do the intervals for ≥ 2 h and for both SWAA-excluded rows. The intervals for ≥ 1 h ([−0.02, +0.26]) and for 2–8 h ([−0.03, +0.26]) now include 0, as do all intervals with never-solved targets removed. The NPMLE over-prediction is therefore clear in the 1–4 h band and borderline over wider bands. On the subset without the suspect tasks it is only suggestive. The round-2 phrase "statistically established" overstated this.
+- **SWAA is not the cause.** The reviewer of round 2 suggested that the training-window elasticity is identified mainly by the contrast between trivial SWAA items and HCAST tasks, and that the 1–4 h "kink" is therefore a composition artefact. The first half is right: without SWAA the window elasticity falls from 1.40 to 0.98. Within sub-hour HCAST tasks, difficulty grows roughly in proportion to length, in line with the flat region reported by Nguyen and Fithian (2026). But the forecast error then *rises*, to +0.21 for the NPMLE and +0.29 for the logistic. Whatever composition does at the short end, removing it makes longer tasks look *more* surprising, not less.
+- **Calibrated below 4 h, forecasts of 4–30 h tasks show no detectable bias** for either model. The point errors are +0.01 to +0.02. The intervals are wide (about −0.10 to +0.17), so this is absence of evidence of bias, not evidence of its absence.
+- *Round-2 models not refitted here.* With target-only uncertainty (`duality_summary.txt`) the pooled Weibull, completely monotone mixture, Gaussian frailty and *k* = 1 models also overpredict at *C* = 1–2 h (+0.15 to +0.31). At *C* = 4 h the Weibull and completely monotone mixture *under*predict (−0.07 to −0.10), and *k* = 1 overpredicts at every cut (+0.17 to +0.23).
+
+We no longer report counts of agents outside the LR bounds as evidence. The bounds cover the expected success under the fitted model, not the finite-sample mean of 18 heterogeneous target tasks, so the count has no calibrated null. In round 2 it was 6/20 at *C* = 1 h and 4/20 at *C* = 4 h, which does not separate the two regimes. We have also dropped the summed piecewise LR test (94.8 on 40 df), because it treated agents that share tasks as independent.
+
+**Is the departure a step or a persistent steepening?** [Source: `results/location_error_bands.csv`, end of `refit_boot_summary.txt`.] By Prop. 4 the location error has a direct estimate. It is the shift Δ that a model trained below 1 h needs in order to match pass@1 in each later band. Consider the 14 agents with pass@1 in (0.05, 0.95) in both [1 h, 4 h) and [4 h, 16 h):
+
+- The median Δ is +2.33 in [1 h, 4 h) and +1.22 in [4 h, 16 h).
+- The extra local slope between the two bands is positive for only 6 of the 14 agents (median −0.43).
+- Without SWAA the corresponding medians are +2.70 and +1.78, again with 6 of 14 positive.
+
+So the data do not show a steepening that persists beyond 4 h. They fit better with an excess concentrated in 1–4 h, consistent with forecasts from < 4 h showing no detectable bias. Individual Δ values are noisy, though. The NPMLE law is discrete, so the matched shift can jump, and its bootstrap intervals are wide (for example [+0.3, +9.3] for the 1–4 h median). We therefore do not claim to have located a "kink". This replaces the round-2 piecewise-map claim, which the reviewer rightly found under-identified.
+
+### 5.4 The decomposition: shape transfers, location does not
+
+[Source: `results/refit_boot_summary.txt`, `results/transfer_sim.csv`, `results/transfer_design_summary.txt` (a), `results/fig_transfer.png`.]
+
+**Table 2.** Error in pass^2 and pass^4 predicted *given the observed pass@1* of the target band, as the mean over 20 agents of (predicted − observed), with full-bootstrap 95% intervals. The last column repeats the pass@1 forecast error, the quantity that is *not* given.
+
+| Train → target | Obs. pass^4 | pass^2: G-transfer | pass^2: beta(*H*) | pass^2: homogeneous | pass^4: G-transfer | pass^4: beta(*H*) | pass^4: homogeneous | pass@1 forecast error (NPMLE) |
+|---|---|---|---|---|---|---|---|---|
+| < 1 h → [1 h, 4 h) | 0.238 | −0.016 [−0.039, +0.022] | +0.001 [−0.041, +0.025] | −0.106 | −0.047 [−0.087, +0.025] | −0.008 [−0.086, +0.034] | −0.179 | +0.152 |
+| < 1 h → ≥ 1 h | 0.157 | −0.010 [−0.020, +0.010] | −0.004 [−0.040, +0.013] | −0.096 | −0.021 [−0.041, +0.012] | −0.009 [−0.065, +0.021] | −0.136 | +0.122 |
+| < 1 h, no SWAA → ≥ 1 h | 0.157 | −0.016 [−0.025, +0.012] | −0.006 [−0.044, +0.012] | −0.096 | −0.029 [−0.041, +0.016] | −0.010 [−0.071, +0.019] | −0.136 | +0.174 |
+| < 2 h → ≥ 2 h | 0.121 | −0.007 [−0.030, +0.009] | −0.003 [−0.029, +0.009] | −0.084 | −0.012 [−0.055, +0.012] | −0.005 [−0.046, +0.016] | −0.109 | +0.147 |
+| < 4 h → ≥ 4 h | 0.130 | +0.007 [−0.016, +0.021] | +0.008 [−0.005, +0.018] | −0.087 | +0.008 [−0.031, +0.034] | +0.014 [−0.008, +0.032] | −0.116 | +0.022 |
+
+The homogeneous intervals all exclude 0. Their upper limits lie between −0.06 and −0.11.
+
+The reading is direct:
+
+- Where the pass@1 forecast fails (*C* = 1–2 h), the replicate structure of the longer tasks is still predicted by the short-task heterogeneity law, once pass@1 is known. Mean errors are −0.02 to +0.01 for pass^2 and −0.05 to −0.01 for pass^4, and every interval includes 0.
+- Ignoring heterogeneity misses pass^4 by −0.11 to −0.18.
+- Per agent, the mean absolute pass^4 error given pass@1 is 0.02–0.05 for the beta transfer and 0.04–0.09 for the G-transfer. The per-agent pass@1 forecast error of the NPMLE is 0.15–0.22 in the same bands.
+- The forecast failure on TH1.1 is therefore a *location* failure: a single number per length. No detectable part of it lies in the shape of heterogeneity. This holds with and without SWAA in training.
+
+The G-transfer is slightly worse than the beta(*H*) transfer and has a small negative pass^4 error at 1–4 h (−0.047, interval [−0.087, +0.025]). Two explanations fit: the discreteness of the NPMLE law, which makes the matched shift coarse, or a mild widening of the difficulty spread with length. The data do not separate them. In the outcome-selected variants with never-solved targets removed, one small shape error is detectable: trained below 4 h, the beta transfer overpredicts pass^4 on ≥ 4 h tasks by +0.031 [+0.006, +0.056] (`refit_boot_summary.txt`). Removing tasks with *p* ≈ 0 from the target makes its heterogeneity narrower than the training law's, so this is the expected direction.
+
+**What the decomposition can and cannot detect.** We simulated Claude 4 Opus's TH1.1 design (30 replicates per scenario), training below 1 h and predicting 1–4 h tasks. Truth is log Λ = *a*(*T*) + σ(*T*)*z* with *z* standard normal.
+
+**Table 3.** Simulated errors (mean ± s.d. over replicates, single agent, target [1 h, 4 h)).
+
+| Truth | pass@1 forecast error | pass^4 error given pass@1 |
+|---|---|---|
+| S0: shape-invariant, power-law location (*k* = 1.5, σ = 2.5) | −0.09 ± 0.14 | −0.01 ± 0.08 |
+| K: shape-invariant, kinked location (slope 1, then 3 on 1–4 h, then 1) | +0.11 ± 0.14 | +0.01 ± 0.06 |
+| D−: spread falls to σ = 1.0 above 1 h | −0.01 ± 0.12 | **+0.11 ± 0.07** |
+| D+: spread rises to σ = 4.0 above 1 h | −0.06 ± 0.15 | −0.06 ± 0.06 |
+| Mix: 30% of tasks above 1 h impossible | +0.07 ± 0.14 | +0.00 ± 0.07 |
+
+- A location break (K) shows up only in pass@1.
+- A change of spread (D−, D+) shows up in pass^4-given-pass@1, even when the pass@1 forecast happens to be nearly right (D−).
+- A block of impossible tasks (Mix) is *not* detected. Against a wide difficulty law, such a block behaves almost like a location shift.
+
+So "shape transfers" on TH1.1 excludes changes of spread of the size simulated here. It does not exclude a growing share of impossible or mis-scored long tasks. The task audit (Sec. 5.1) makes that alternative concrete, and removing the never-solved targets roughly halves the ≥ 1 h pass@1 error (Table 1).
+
+### 5.5 Design: spend long-task runs on new tasks
+
+[Source: `results/transfer_design_summary.txt` (b), `results/design_compare.csv`, `results/fig_transfer.png`c.]
+
+**Table 4.** RMSE against the full-data value on tasks ≥ 4 h, as the mean over 12 agents (bias in brackets), for budget *R* of new runs. A = *R* tasks × 1 run, with pass^4 and pass@4 from the beta(*H*) transfer of the < 4 h law (G-transfer in parentheses). B = *R*/4 tasks × 4 runs, plug-in.
+
+| *R* | pass@1 A | pass@1 B | pass^4 A | pass^4 B | pass@4 A | pass@4 B |
+|---|---|---|---|---|---|---|
+| 16 | **0.099** | 0.187 | **0.092** (0.112) [+0.02] | 0.176 | **0.119** (0.122) [−0.01] | 0.230 |
+| 32 | **0.058** | 0.127 | **0.060** (0.085) [+0.02] | 0.120 | **0.078** (0.089) [−0.01] | 0.156 |
+| 48 | **0.037** | 0.100 | **0.045** (0.072) [+0.02] | 0.093 | **0.059** (0.076) [−0.01] | 0.122 |
+
+At every budget, the single-run design roughly halves the RMSE, for pass@1 and for the replicate metrics pass^4 and pass@4 alike. In variance terms this is a factor of about 4, i.e. about four times the budget.
+
+- For pass@1 this is the Kish design effect at *H* ≈ 0.6, and B gains nothing from its replicates.
+- For pass^4 and pass@4 it is Prop. 4(d) at work. With the shape transferred from shorter tasks, the replicate metrics no longer need replicates at the target length. The transfer costs a small bias (+0.02 for pass^4), well below the variance saved.
+- At *R* = 48, design A draws 48 of the 55 available long tasks, so part of its advantage at that budget comes from nearly exhausting a finite pool. At *R* = 16 and 32 it does not.
+
+The implication for suites that aim at multi-day tasks: run each new long task once, spend replicates on shorter tasks where they are cheap, and check the shape transfer on a small replicated subset at the target length (Prop. 4c).
+
+### 5.6 What the data allow at day and week lengths
+
+[Source: `results/duality_bounds.csv` (with SWAA), `results/bounds_noswaa.csv` (HCAST + RE-Bench only).]
+
+These bounds assume invariance and a power-law location beyond 4 h. Sec. 5.3 is consistent with it from 4 to 30 h on 55 tasks (no detectable bias, wide intervals). Nothing supports it beyond. They refer to an explicit population: *a random task drawn from the suite's fitted difficulty law, placed at length T\**. With SWAA included, about a quarter of that law consists of sub-minute items that every agent solves. Excluding SWAA removes them and changes the population.
+
+**Table 5.** 95% LR bounds (union over *k* in its profile CI) on success on a random suite task at *T*\*. "No SWAA" refits on 162 HCAST and RE-Bench tasks, with the *k* grid extended to 4.0.
+
+| Agent | 8 h, with SWAA | 40 h, with SWAA | 8 h, no SWAA | 40 h, no SWAA | *k*, no SWAA [CI] |
+|---|---|---|---|---|---|
+| Claude Opus 4.6 | [0.46, 0.66] | [0.09, 0.42] | [0.44, 0.64] | [0.03, 0.36] | 2.45 [2.05, 2.75] |
+| Claude Opus 4.5 | [0.33, 0.55] | [0.04, 0.35] | [0.29, 0.52] | [0.01, 0.30] | 3.23 [1.90, 3.95] |
+| GPT-5.2 | [0.36, 0.58] | [0.06, 0.38] | [0.33, 0.56] | [0.01, 0.35] | 3.28 [1.70, 3.75] |
+| GPT-5.3-Codex | [0.35, 0.56] | [0.02, 0.31] | [0.33, 0.55] | [0.01, 0.26] | 2.73 [2.10, 2.95] |
+| GPT-5.1-Codex-Max | [0.25, 0.46] | [0.00, 0.28] | [0.25, 0.46] | [0.00, 0.28] | 2.14 [1.45, 3.80] |
+| Gemini 3 Pro | [0.23, 0.44] | [0.03, 0.21] | [0.20, 0.41] | [0.00, 0.16] | 2.95 [2.00, 4.00] |
+| GPT-5 | [0.24, 0.45] | [0.00, 0.30] | [0.24, 0.45] | [0.00, 0.30] | 2.15 [1.35, 3.30] |
+
+- **At 8 h**, inside the data, success is identified to about ±0.1, and excluding SWAA barely moves it.
+- **At 40 h**, success is bounded above by 0.21–0.42 with SWAA, and by 0.16–0.36 without. The lower limits are close to 0 for most agents. Excluding SWAA lowers both limits and raises the elasticity (median 2.7). For Gemini 3 Pro the CI reaches the grid edge at 4.0, so its bound is truncated.
+- **At 160 h**, every lower bound is ≤ 0.007 and every upper bound is ≤ 0.40 (`duality_bounds.csv`). Success is not identified. We no longer report point values there. They are driven by atoms of the frailty law near the grid floor: moving the floor from −16 to −8 changed Claude Opus 4.6's 160 h point value from 0.19 to 0.005 (round-2 review). We have also dropped the round-2 claim that success at multi-day lengths is "bimodal", which reflected the same extrapolated near-trivial atoms.
+
+### 5.7 Elasticity estimates (context for Sec. 5.6)
+
+[Source: `results/duality_summary.txt`, `results/crossed_summary.txt`, `results/hazard_map_summary.txt`.]
+
+**Table 6.** Hazard-length elasticity *k*, as medians over 20 agents. Rows marked * use outcome-selected filters and are diagnostics only. CI counts use per-agent profile intervals, which ignore that agents share tasks and undercover in simulation (6–10 of 10). They are descriptive.
 
 | Estimator | *k* median (IQR) | *k* > 1 | CI > 1 | CI < 1 |
 |---|---|---|---|---|
@@ -213,193 +376,99 @@ We draw a narrower conclusion than in round 1. *Retry gains are governed by over
 | **NPMLE frailty, G unrestricted** | **1.77 (1.45–2.09)** | **20** | **17** | **0** |
 | NPMLE, baseline-timed tasks only | 1.79 (1.53–1.89) | 20 | 18 | 0 |
 | NPMLE, RE-Bench removed | 1.78 (1.45–2.10) | 20 | 17 | 0 |
-| NPMLE, never-solved tasks removed* | 1.60 (1.35–1.87) | 20 | 15 | 0 |
+| NPMLE, never-solved removed* | 1.60 (1.35–1.87) | 20 | 15 | 0 |
 | NPMLE, never- and always-solved removed* | 1.49 (1.10–1.86) | 17 | 10 | 1 |
 | crossed Gaussian, never-solved removed* | 1.72 (1.53–1.96) | 20 | 19 (Wald) | 0 |
+| crossed Gaussian, never- and always-solved removed* | 1.17 (0.98–1.34) | 14 | 4 (Wald) | 2 |
+| NPMLE, SWAA removed (7 frontier agents only) | 2.73 (range 2.14–3.28) | 7/7 | 7/7 | 0 |
 
-Removing the 17 never-solved tasks lowers the NPMLE median from 1.77 to 1.60. This answers the reviewer's concern that the frontier estimates rest on those tasks: Claude Opus 4.6 goes from 1.92 to 1.85, GPT-5.2 from 2.00 to 1.81, and GPT-5.3-Codex from 2.29 to 2.00. The large drops the reviewer found came from the single-agent Gaussian model, whose tail is forced. The NPMLE absorbs never-solved tasks with atoms instead of a forced Gaussian tail. Also removing the 59 always-solved sub-minute tasks takes away most short-length leverage, and leaves a median of 1.49. A common *k* in the crossed model is 1.42 (profile CI 1.39–1.56), but the free-*k* model fits better (LR 49.6 on 19 df).
+The double filter removes both the never-solved tasks and the 59 always-solved SWAA tasks. It takes away most of the short-length leverage, and with it the estimate falls to 1.17 in the crossed Gaussian model (Claude Opus 4.6: 0.76). This row was omitted in round 2, and its omission made our text wrong: the large drops are *not* specific to the single-agent Gaussian model. Combined with the SWAA-removed row and the within-family estimate below, the picture is consistent with Sec. 5.3. The level of *k* depends strongly on which tasks anchor the short end. That is one more reason why the forecast, not *k*, is the object to test.
 
-**Overidentification.** The model-free moment estimates *k*₂, *k*₃ and *k*₄ agree within agents: the median within-agent range is 0.08, and the medians are 2.10, 2.19 and 2.17. This is the restriction that Theorem 2(i) imposes along the *j* direction, and it holds.
-
-The *level* of the kernel estimator is imprecise. It hits the grid edge of 3.0 for 4 agents, and falls below 1 for the five weakest agents. For those agents, success is near zero beyond 1 h, so the matching is dominated by sub-hour tasks. Its ranking of agents agrees with the NPMLE (Spearman ρ = 0.82, p = 9×10⁻⁶), so we use it only as a check.
-
-Fig. `fig_duality.png`a shows the NPMLE reproducing pass@1, pass^2 and pass^4 jointly for two agents.
-
-**Within-family elasticity.** [Source: `results/hazard_map_summary.txt` (b).] Using only length contrasts within the same family, the median *k* is 1.42. It is above 1 for 14 of 20 agents, with the CI above 1 for 5 and below 1 for none. The intervals are wide (155 tasks in 28 families), but they do not suggest a declining hazard even when family composition is held fixed.
-
-*Reading.* At fixed frailty, the cumulative hazard of the suite's tasks grows faster than proportionally with length. Doubling length multiplies it by 2^1.77 ≈ 3.4, against 2^0.63 ≈ 1.55 for the pooled fit. By Theorem 1 this is an across-suite elasticity, and a within-run "fatigue" only under invariance. It agrees with the self-conditioning mechanism of Sinha et al. (2025), but it does not establish it.
-
-### 5.4 The decisive test: short-to-long forecasts fail at one to four hours
-
-[Source: `results/duality_summary.txt` (C), `results/forecast_bootstrap.txt`, `results/hazard_map_summary.txt` (a), `results/fig_duality.png`b.]
-
-**Table 2.** Out-of-window forecasts of mean success on longer tasks. Mean over 20 agents of (predicted − observed). The family-bootstrap CI and the coverage of the NPMLE's 95% LR bounds are given for the target band [*C*, 4*C*).
-
-| Train on | Target | Observed | log-logistic (METR) | Weibull | CM mixture | Gaussian frailty | **NPMLE frailty** [95% family-bootstrap CI] | NPMLE, *k* = 1 | Observed inside NPMLE LR bounds |
-|---|---|---|---|---|---|---|---|---|---|
-| < 1 h | [1 h, 4 h), 18 tasks | 0.337 | +0.197 | +0.177 | +0.279 | +0.148 | **+0.151** [+0.050, +0.261] | +0.211 | 14/20 |
-| < 1 h | ≥ 1 h, 73 tasks | 0.239 | +0.210 | +0.176 | +0.314 | +0.152 | **+0.120** [+0.063, +0.179] | +0.226 | 18/20 |
-| < 2 h | [2 h, 8 h), 31 tasks | 0.241 | +0.188 | +0.152 | +0.175 | +0.158 | **+0.142** [+0.038, +0.237] | +0.213 | 13/20 |
-| < 4 h | [4 h, 16 h), 50 tasks | 0.221 | +0.010 | −0.076 | −0.101 | +0.029 | **+0.008** [−0.061, +0.079] | +0.167 | 16/20 |
-| < 4 h | ≥ 4 h, 55 tasks | 0.206 | +0.017 | −0.068 | −0.095 | +0.036 | **+0.021** [−0.053, +0.091] | +0.178 | 17/20 |
-
-Point errors are means over agents of agent-level means, from `duality_summary.txt`. The CIs come from `forecast_bootstrap.txt`, which averages per task over agents. The two differ by at most 0.002, because one agent lacks some tasks.
-
-Four facts stand out.
-
-- **(1) Calibrated below one or two hours, every model overpredicts longer tasks, the nonparametric frailty model included.** The NPMLE is the least biased (+0.12 to +0.15), yet its bias is large and its family-bootstrap CIs exclude 0. Leave-one-family-out ranges stay between +0.11 and +0.19, so no single family drives it. Eighteen of 20 agents err in the same direction. Because the agents share tasks, we rely on the task-level bootstrap and not on that count. The observed value falls outside the 95% LR bounds for 6 of 20 agents in the 1–4 h band and 7 of 20 in the 2–8 h band. Under invariance with a power-law Λ₀ the nominal expectation is about 1. Our simulation shows that profile intervals undercover (Sec. 5.6), so this count is suggestive, and the bootstrap carries the inference.
-- **(2) The failure is not about heterogeneity.** Modelling heterogeneity reduces the bias (+0.20 for the logistic, +0.15 for the NPMLE), but cannot remove it. The NPMLE leaves *G* free, and in simulation non-Gaussian frailty does not bias its forecasts upward (Sec. 5.6). By Theorem 2(iii), what fails is invariance or the form of Λ₀ beyond 1–2 h.
-- **(3) Calibrated below four hours, forecasts of 4–30 h tasks are unbiased** for the logistic, the Gaussian and the NPMLE models (+0.01 to +0.04, CIs covering 0). Pooled Weibull and CM curves now *under*predict. Coverage of the LR bounds rises to 16–17 of 20.
-- **(4) Fixing *k* = 1 (task-level constant hazard) overpredicts by 0.17–0.23 at every cut.** Long tasks are harder than a constant per-minute hazard allows, even after heterogeneity is accounted for.
-
-**Where the map bends.** A piecewise hazard-length map with knots at 1 h and 4 h beats a single *k* jointly across agents: summed LR = 94.8 on 40 df, p = 2.4×10⁻⁶. Individually, 6 of 20 agents reach p < 0.05. The median local elasticities are *k*₁ = 1.41 below 1 h, ***k*₂ = 2.91 between 1 and 4 h**, and *k*₃ = 1.80 above 4 h. The segment estimates are noisy. For the weakest agents, whose success is near zero beyond 1 h, *k*₂ and *k*₃ are unidentified, and the fits place them at extreme values (Table in `hazard_map_summary.txt`). The medians are robust to this.
-
-So in the TH1.1 suite, failure risk at fixed frailty rises steeply between about one and four human-hours. Below and above that range it rises more slowly. This is visible as a shoulder in the pass^*j* curves of Fig. `fig_duality.png`a. It shows up as a regime change that short-task calibration cannot anticipate.
-
-Two caveats limit how far this can be read.
-
-- The [1 h, 4 h) band contains only 18 tasks in 14 families. The [*C*, 4*C*) bootstrap intervals are wide for this reason.
-- By Theorem 1(c), "steeper Λ₀" and "harder tasks in this length range" cannot be told apart. 6 of these 18 lengths are estimates, and 2 of the 18 tasks are never solved. Suspect target tasks account for part of the effect [Source: `results/forecast_subsets.txt`]. Removing the never-solved target tasks is an outcome-selected filter, so it biases the comparison *against* finding over-prediction. Even so, the NPMLE bias in the 1–4 h band falls from +0.151 to +0.114 (CI [+0.004, +0.227]), and on all tasks ≥ 1 h from +0.122 to +0.065 (CI [+0.008, +0.126]). Restricting targets to baseline-timed tasks gives +0.090 (CI [−0.018, +0.212]) and +0.076 (CI [−0.002, +0.151]). In every variant, calibrating below 4 h gives no significant bias. So the over-prediction survives the audit. About 40–50% of its size in the ≥ 1 h bands is attributable to never-solved tasks with mostly estimated lengths, and on baselined tasks alone it is borderline.
-
-METR (2026b) notes that the logistic fit is highly sensitive to performance on very easy tasks, which flattens the fitted slope. That explains part of the logistic's bias here. It cannot explain the NPMLE's, which leaves the frailty law free and so has no such sensitivity.
-
-Either way the forecasting conclusion is the same. *Short-task data, with or without replicates and with or without a heterogeneity model, did not predict success on the next factor of four in length on this suite.*
-
-### 5.5 What the data allow at day, week and month lengths
-
-[Source: `results/duality_bounds.csv`, `results/fig_duality.png`c.]
-
-These numbers assume invariance and a power-law Λ₀ beyond the data. Sec. 5.4(3) supports that assumption within 4–30 h, and nothing supports it beyond.
-
-**Table 3.** 95% LR bounds (union over *k* in its CI) on success on a random task of length *T*\* drawn from a TH1.1-like population, for frontier agents. The point value is the NPMLE fit.
-
-| Agent | 8 h: point [bounds] | 40 h: point [bounds] | 160 h: point [bounds] |
-|---|---|---|---|
-| Claude Opus 4.6 | 0.56 [0.46, 0.66] | 0.24 [0.09, 0.42] | 0.19 [0.007, 0.40] |
-| Claude Opus 4.5 | 0.44 [0.33, 0.55] | 0.17 [0.04, 0.35] | 0.00 [0.00, 0.24] |
-| GPT-5.2 | 0.47 [0.36, 0.58] | 0.19 [0.06, 0.38] | 0.00 [0.00, 0.25] |
-| GPT-5.3-Codex | 0.46 [0.35, 0.56] | 0.11 [0.02, 0.31] | 0.04 [0.00, 0.29] |
-| GPT-5.1-Codex-Max | 0.35 [0.25, 0.46] | 0.11 [0.00, 0.28] | 0.10 [0.00, 0.28] |
-| Gemini 3 Pro | 0.33 [0.23, 0.44] | 0.06 [0.03, 0.21] | 0.00 [0.00, 0.19] |
-| GPT-5 | 0.34 [0.24, 0.45] | 0.13 [0.00, 0.30] | 0.11 [0.00, 0.29] |
-
-What these bounds show:
-
-- **At 8 h, inside the data, the answer is identified to about ±0.1.**
-- **At 40 h, the bounds narrow the round-1 range but do not close it.** The earlier range of model-dependent projections, 0.01–0.76 for Claude Opus 4.6, came from different parametric frailty families. The exponential (0.03) and the three-class model (0.76) both fall outside the bounds [0.09, 0.42]. Those were artefacts of parametric tails, as round 1 suspected.
-- **At 160 h, the lower bound is ≤ 0.007 for every agent.** Week-to-month success is not identified even under invariance. That is Theorem 2(ii) in practice: with *n* ≤ 8 replicates and *k* ≈ 1.8, the identified range ends near 8^(1/1.8) × 30 h ≈ 95 h, and only for the few tasks with 8 runs.
-- **Every frailty fit makes success at multi-day lengths bimodal.** For Claude Opus 4.6 at 40 h, the NPMLE puts 20% of tasks at *p* ≥ 0.8 and 48% at *p* ≤ 0.05. Whatever success exists sits in a minority of tasks that are easy for their length.
-
-For 12 of the 20 agents, all of them released before Claude Opus 4.5, the upper bound at 40 h is below 0.12.
-
-### 5.6 Simulations: what the estimators recover and what the forecast test detects
-
-[Sources: `results/misspec_summary.txt`, `results/npmle_sim_summary.txt`. Both use Claude 4 Opus's TH1.1 design: 228 tasks, 1,368 runs.]
-
-*Gaussian GLMM under misspecification* (20 replicates per scenario). With a declining true hazard (*k* = 0.63) and non-Gaussian frailty, the Gaussian GLMM reports:
-
-- 0.83 for two-point frailty, with 10% of replicates above 1;
-- 0.63 for *t*₃ frailty;
-- 0.57 for skewed three-point frailty;
-- 0.61 with 10% impossible tasks;
-- 0.74 with 30% impossible long tasks.
-
-So it does not manufacture *k* > 1 from a declining hazard under these forms. Label noise of s.d. 0.7 in log *T* barely moves it. The exception is the one Theorem 1(c) predicts. A frailty location drift of +0.8 per log *T* with true *k* = 0.63 yields *k̂* = 1.44, above 1 in every replicate. Drift is unidentifiable, and we do not claim to exclude it. The mechanical-correlation check (true σ and *k* fixed, capability varied) gives corr(log *ĥ*₅₀, log σ̂) = 0.05. So the round-1 correlation of 0.87 between capability and frailty spread across agents is not a fitting artefact. It remains descriptive and confounded with release date.
-
-*NPMLE and the forecast test* (10 replicates per scenario). The NPMLE recovers a declining hazard under non-Gaussian frailty: *k̂* = 0.65 (homogeneous), 0.65 (two-point), 0.72 (skewed three-point) and 0.67 (10% impossible tasks), all for true *k* = 0.63. In a Gaussian truth with *k* = 1.5 it gives 1.66 ± 0.24, a small upward bias. Its profile CIs undercover: they contain the truth in 6–10 of 10 replicates depending on scenario. This is one reason we report agent-level CIs only as descriptive and rely on task-level bootstraps for the forecast test. With location drift (M7), *k̂* = 1.51, as Theorem 1(c) says it must be.
-
-The out-of-window test (train < 1 h, predict the true mean *p* on 1–4 h tasks) separates the scenarios:
-
-- When invariance and a power-law Λ₀ hold, its mean error is −0.03 to −0.09, and +0.02 in one scenario. It never shows the large positive bias seen in the data.
-- *Smooth drift* (M7) also gives a negative error (−0.06), because a window fit absorbs drift into *k*.
-- An *invariant frailty with a kinked hazard-length map* (*k* = 1, then 3 on 1–4 h, then 1) gives **+0.12 ± 0.11**, the magnitude observed in the data.
-
-The test therefore detects exactly the departure that Sec. 5.4 reports: a change of regime in length, not misspecified heterogeneity and not smooth drift.
+- **Within-family elasticity.** It uses only length contrasts within the same family (155 tasks in 28 families). The median is 1.42. It is above 1 for 14 of 20 agents, and the CI is above 1 for 5 and below 1 for none. The CIs are grid-based and asymmetric.
+- **Model-free moment matching.** Matching *k*ⱼ in *M*ⱼ(*T*) = *S̄*(*j*^(1/*k*)*T*) gives medians *k*₂, *k*₃, *k*₄ = 2.10, 2.19, 2.17. Five agents hit the grid edge of 3.0 for at least one *j*. Excluding them, the medians are 1.72, 1.70 and 1.66, and the median within-agent range is 0.10.
 
 ## 6 Discussion
 
 **What can be said today about tasks spanning days and weeks.**
 
-- *On TH1.1-type tasks, heterogeneity is not the main obstacle to extrapolation.* Replicate runs measure it, nonparametrically. Whatever success agents have on long tasks is concentrated in a minority of tasks.
-- *The obstacle is the hazard-length map.* Between 1 and 4 h it steepens in a way that no model trained on shorter tasks anticipated. Nothing in outcome data can rule out a similar break between 30 h and 300 h.
-- *Within the range where the map is stable (4–30 h), it supports useful bounds.* For frontier agents, success on a random 40-hour task is between about 0.05 and 0.4. Month-scale success is not identified.
+- *Heterogeneity is not the obstacle.* Replicates on short tasks measure it, and on TH1.1 its shape carries over to 1–30 h tasks. Given pass@1 at a length, the whole retry and reliability profile there (pass^*j*, pass@*m*) follows.
+- *Location is the obstacle.* The one number per length that sets where the difficulty distribution sits was mis-forecast between 1 and 4 h by every model calibrated on shorter tasks. Calibrated below 4 h, it was forecast without detectable bias from 4 to 30 h, though with wide intervals. By Theorem 1(c) and Prop. 4(b), no data on shorter tasks can say whether it will be mis-forecast again between 30 h and 300 h.
+- *Within the range where location was stable,* success on a random 40-hour suite task is bounded above by about 0.2–0.4 for frontier agents. Month-scale success is not identified.
 
-A statement such as "the 50% horizon will reach a work-week by year *X*" is therefore an extrapolation of an *across-length* relation that has already bent once inside the observed range. It should be read as such.
+A statement such as "the 50% horizon will reach a work-week by year *X*" extrapolates the location curve, and that curve has already bent once inside the observed range.
 
-**Why the duality matters beyond this suite.** Theorem 2 converts a cheap measurement, more runs of existing tasks, into information about higher cumulative hazard. It also makes precise what that measurement cannot buy: length. That yields a *design rule*. To identify, under invariance, success at length *T*\* from tasks no longer than *T*_max, one needs *n* ≥ (*T*\*/*T*_max)^*k* replicates per task. With *k* ≈ 1.8, this is 5.2 runs of 16-hour tasks, or 18 runs of 8-hour tasks, to reach 40 h. Sec. 5.4 shows that invariance itself needs checking at the target length, so the economical design is a *few* tasks at the target length to test invariance, plus *many* replicates on somewhat shorter tasks to pin down the frailty tail.
+**How to measure long tasks.** Prop. 4 and Sec. 5.5 give a concrete protocol for suites that aim at multi-day tasks:
 
-**Recommendations for horizon reporting.**
+- (1) Spend new long-task runs on *distinct* tasks, one run each.
+- (2) Get pass^*j* and pass@*m* there by transferring the heterogeneity law from replicate-rich shorter tasks.
+- (3) Check the transfer on a small replicated subset at the target length (Prop. 4c).
+- (4) Report out-of-window pass@1 errors as a routine diagnostic.
 
-- (1) Report the out-of-window forecast error, i.e. train on tasks below *C* and predict tasks above it, as a routine diagnostic. This complements the diagnostic plots recommended by Nguyen and Fithian (2026).
-- (2) Report *H*, or pass^*j* by length, next to the horizon.
-- (3) Do not translate a pooled *k* into per-minute reliability (F2), or a conditional *k* into within-run fatigue (Theorem 1).
-- (4) Report retry gains through *H*, which bounds them (Prop. 3).
+On TH1.1, step (1) halves the RMSE of every quantity we examined at a fixed budget. The round-2 design rule *n* ≥ (*T*\*/*T*_max)^*k* (replicates on shorter tasks reaching a longer length) remains correct under invariance. Prop. 4 shows why it is the wrong economy: it buys *hazard*, and the binding unknown is *location*.
 
-**Implications for agent design.** When *H* is large, re-running the same agent on the same long task buys little. Prop. 3 bounds the gain, and about four-fifths of the heterogeneity is task-intrinsic. Interventions that change the agent-task interaction should be worth more than resampling: decomposition into verified sub-goals, external verifiers (Kambhampati et al., 2024), and memory or hand-off across sessions. If the 1–4 h steepening reflects within-run error accumulation, as self-conditioning would predict (Sinha et al., 2025), then checkpointing and context resets around that scale are where to look. Testing this requires time-stamped trajectory data. Outcome logs cannot test it (Theorem 1).
+**Prospective predictions for a suite with 16–80 h tasks.** If METR or others add ≥ 40 such tasks with ≥ 6 runs each, we predict the following from TH1.1.
 
-**A protocol, with predictions stated in advance.** This is not a registered protocol. It is a proposal with predictions written before any data exist.
+- (i) pass^4 and pass@4 at the new lengths are within 0.05 of the beta(*H*) transfer from ≤ 16 h tasks, given the new pass@1. Shape transfers.
+- (ii) *H* in the new stratum is ≥ 0.5 whenever pass@1 is in (0.1, 0.9).
+- (iii) Whether pass@1 falls inside the 40 h bounds of Table 5 is the open question that the new tasks exist to answer.
 
-- (P1) Build ≥ 40 tasks of 16–80 human hours in ≥ 10 families, sampled to span difficulty.
-- (P2) Run each frontier agent ≥ 6 times per task.
-- (P3) Fit the NPMLE frailty model to the existing suite, *without* the new tasks, and publish its LR bounds for the new tasks before scoring them.
-
-Our predictions from TH1.1:
-
-- (i) *H* in the new stratum ≥ 0.5 whenever stratum success lies in (0.1, 0.9);
-- (ii) observed success inside the published 95% bounds for at least 15 of 20 agents if invariance holds from 4 h to 80 h, and systematically below them if a second steepening exists;
-- (iii) observed pass@4 − pass@1 within Prop. 3's bracket computed from the new stratum's *H*;
-- (iv) a bimodal distribution of per-task success, with more than a third of tasks never solved in 6 runs whenever stratum success is below 0.5.
+**Implications for agent design.** When *H* is large, re-running the same agent on the same long task buys little (Prop. 3), and about four-fifths of the heterogeneity is shared across agents. Interventions that change the agent–task interaction should be worth more than resampling: verified sub-goals, external verifiers (Kambhampati et al., 2024) and memory or hand-off across sessions. Whether the 1–4 h location excess reflects within-run error accumulation (Sinha et al., 2025) or a change in what tasks of that length demand cannot be decided from outcome logs (Theorem 1). Checkpoint data of the kind Zhao (2026) proposes could decide it.
 
 ## 7 Limitations
 
-- **Invariance is assumed, and partly rejected.** All statements about *k* as a within-task hazard, and all bounds at 40 and 160 h, assume invariance and a power-law Λ₀ beyond the data. Sec. 5.4 shows that this fails across 1–4 h on this suite. Our support for invariance beyond 4 h rests on 55 tasks (37 families) and only 5 tasks ≥ 16 h.
-- **Drift is unidentifiable (Theorem 1c).** The elasticity estimates cannot separate "longer tasks accumulate hazard faster" from "the suite's longer tasks are intrinsically harder". The within-family estimate (median 1.42) is the closest we can get, and it is imprecise.
-- **Few long tasks; estimated lengths.** 40 of the 55 tasks ≥ 4 h, and 16 of the 17 never-solved tasks, have estimated rather than baselined lengths. Restricting to baselined tasks leaves *k* unchanged (1.79), but it also removes most long tasks.
-- **The 1–4 h band is small.** Its 18 tasks in 14 families make the band-specific CI wide. The piecewise slopes are unidentified for weak agents, and the fits put them at extreme values. The knots at 1 h and 4 h were chosen once and not tuned, but other knots could locate the bend differently.
-- **Shared tasks.** All agents share the tasks, so agent counts are not independent evidence. We report task-level (family-cluster) uncertainty for the forecast test. Per-agent profile CIs in Table 1 do not account for this dependence.
-- **Likelihood bounds.** The LR bounds are 95% profile-likelihood bounds on a 105-point frailty grid with a union over a *k* grid. They are not exact finite-sample confidence sets. The grid also caps *k* at 3.0, and for a few agents the CI reaches that cap.
-- **Moment-matching estimator.** It is a crude kernel method. We use it only for its internal consistency across *j* and its rank agreement with the NPMLE.
-- **Replicate independence.** Shared infrastructure failures (4.3% usage-limit runs) or scaffold changes could inflate within-task correlation. Dropping usage-limit runs did not change the round-1 results.
-- **Scope.** The data are METR's automatically scored software, ML and cybersecurity tasks. Real multi-day work involves interruptions, coordination and changing specifications. We ran no agents, and every empirical claim is a re-analysis of public logs.
-- **Prior work we could not read in full.** Two related pieces (Reasoning Under Uncertainty, 2026; Mahendrakar, 2026) were reachable only through search snippets. They may contain points we have not credited.
+- **Shape invariance is tested only against the alternatives it can see.** Table 3 shows that the decomposition detects changes of spread but not a growing block of impossible tasks. On TH1.1 the never-solved, mostly estimated-length long tasks are such a block. Removing them halves the ≥ 1 h pass@1 error and makes the NPMLE intervals include 0 (Table 1). So part of what we call "location failure" may be task validity at the long end.
+- **Bootstrap size.** The full refit bootstrap has 60 draws, so its percentile intervals are coarse. Limits near 0 (for example +0.002, +0.019 and −0.020) should not be read finely, and whether the NPMLE error over the wider ≥ 1 h and 2–8 h bands excludes 0 is not settled. A longer run would sharpen the intervals.
+- **Location error estimates are noisy.** Δ is computed from a discrete NPMLE law, so matched shifts can jump. We use Δ only qualitatively (step versus persistent slope), and even that rests on 6 of 14 agents.
+- **Few long tasks.** There are 55 tasks ≥ 4 h, 40 of them with estimated lengths, and only 5 ≥ 16 h. The 1–4 h band has 18 tasks in 14 families.
+- **Shared tasks.** All agents share the tasks. The family bootstrap respects this. Per-agent counts in Table 6 do not.
+- **Design comparison.** It uses the observed runs as the population, so it is a resampling experiment, not new data. At *R* = 48 the single-run design nearly exhausts the 55 long tasks.
+- **Likelihood bounds** are profile-LR bounds on a 105-point frailty grid with a union over a *k* grid. They are not exact finite-sample confidence sets. Without SWAA, one agent's *k* interval reaches the grid edge.
+- **Replicate independence.** Shared infrastructure failures could inflate within-task correlation. Dropping usage-limit runs did not change the round-1 results.
+- **Scope.** The data are METR's automatically scored software, ML and cybersecurity tasks. Real multi-day work involves interruptions, coordination and changing specifications. We ran no agents.
+- **Prior work read only in part.** We read Zhao (2026), Mahendrakar (2026) and Reasoning Under Uncertainty (2026) only through abstracts and extracts. They may contain points we have not credited.
 
 ## 8 Conclusion
 
-The flattening of pooled success-versus-length curves has been read as agents "settling in" to long tasks. That reading was already known to be confounded with heterogeneity. We showed what replicate runs add. Even with infinite replicates they cannot reveal within-task hazard dynamics without an invariance assumption. Under that assumption, through the replicate–length duality, they identify the hazard-length map without any model of heterogeneity, and they turn heterogeneity models into falsifiable forecasts.
+Short-task calibration did not predict how often agents succeed on tasks of one to four human-hours in METR's suite. This holds with a nonparametric heterogeneity model, with full refitting uncertainty and with the trivial sub-minute tasks removed. Everything *else* about those longer tasks was predicted. Once their pass@1 was known, the replicate structure followed from short tasks. Proposition 4 explains why: under a length-invariant shape, every length-forecast error is one number per length, and that number is exactly what outcome data on shorter tasks cannot reveal.
 
-On METR's Time Horizon 1.1 data, the forecasts fail in a specific place. Tasks between one and four human-hours are harder than any model calibrated on shorter tasks predicts. Beyond four hours the models recover, and they bound frontier agents' success on a random 40-hour task to roughly 0.05–0.4. They leave month-long success unidentified.
-
-For the question this paper started from, the answer is that today's public data cannot say whether agents will complete tasks spanning weeks. The suite has already shown one change of regime with length, and only replicate-rich measurements at the target lengths can rule out another.
+For the question this paper started from, the answer is that today's public data bound frontier agents' success on a random 40-hour suite task above by about 0.2–0.4, and cannot speak to weeks. Learning more requires measuring pass@1 at the target lengths. That is cheap when done the right way: one run each on many new long tasks, with replicates on shorter tasks supplying the heterogeneity.
 
 ## References
 
-All references were checked to exist via web search in November 2026. For the two items whose hosts were unreachable from our environment, the content was confirmed only through search snippets, and we cite them only for what those show.
+All references were checked to exist by web search in November–December 2026. For items we could read only in part, the text says so.
 
 - Backlund, A. and Petersson, L. (2025). Vending-Bench: A Benchmark for Long-Term Coherence of Autonomous Agents. arXiv:2502.15840.
 - Chen, M., et al. (2021). Evaluating Large Language Models Trained on Code. arXiv:2107.03374.
+- Elbers, C. and Ridder, G. (1982). True and spurious duration dependence: the identifiability of the proportional hazard model. *Review of Economic Studies*, 49(3), 403–409.
 - Feller, W. (1971). *An Introduction to Probability Theory and Its Applications, Vol. II* (2nd ed.). Wiley.
+- Heckman, J. J. and Singer, B. (1984a). A method for minimizing the impact of distributional assumptions in econometric models for duration data. *Econometrica*, 52(2), 271–320.
+- Heckman, J. J. and Singer, B. (1984b). The identifiability of the proportional hazard model. *Review of Economic Studies*, 51(2), 231–241.
+- Honoré, B. E. (1993). Identification results for duration models with multiple spells. *Review of Economic Studies*, 60(1), 241–246.
 - Kambhampati, S., Valmeekam, K., Guan, L., Verma, M., Stechly, K., Bhambri, S., Saldyt, L. and Murthy, A. (2024). Position: LLMs Can't Plan, But Can Help Planning in LLM-Modulo Frameworks. *ICML 2024*, PMLR 235:22895–22907. arXiv:2402.01817.
 - Kiefer, J. and Wolfowitz, J. (1956). Consistency of the maximum likelihood estimator in the presence of infinitely many incidental parameters. *Annals of Mathematical Statistics*, 27(4), 887–906.
+- Kish, L. (1965). *Survey Sampling*. Wiley.
 - Kwa, T., West, B., Becker, J., Deng, A., Garcia, K., Hasin, M., Jawhar, S., Kinniment, M., Rush, N., Von Arx, S., et al. (2025). Measuring AI Ability to Complete Long Tasks. arXiv:2503.14499 (NeurIPS 2025).
-- LessWrong (2026a). "A(nother) look at METR's time horizon: tasks of the same duration get solved months apart." https://www.lesswrong.com/posts/qHztdHtoXixCWAr7z/ (author not shown in our sources).
-- LessWrong (2026b). "(Updated) METR's data can't distinguish between trajectories (and 80% horizons are an order of magnitude off)." https://www.lesswrong.com/posts/sBEzomgnYJmYHki9T/ (author not shown in our sources).
+- LessWrong (2026a). "A(nother) look at METR's time horizon: tasks of the same duration get solved months apart." https://www.lesswrong.com/posts/qHztdHtoXixCWAr7z/
+- LessWrong (2026b). "(Updated) METR's data can't distinguish between trajectories (and 80% horizons are an order of magnitude off)." https://www.lesswrong.com/posts/sBEzomgnYJmYHki9T/
 - Liu, F., Gala, J., Nilaksh, Bahdanau, D., Reddy, S. and Larochelle, H. (2026). BRIDGE: Predicting Human Task Completion Time From Model Performance. arXiv:2602.07267.
-- Mahendrakar, P. (2026). Three Hazards Under One Horizon. Preprint, 8 October 2026, Zenodo DOI 10.5281/zenodo.23240102. (Content known to us only from search snippets.)
+- Mahendrakar, P. (2026). Three Hazards Under One Horizon. Preprint, Zenodo, 8 October 2026, doi:10.5281/zenodo.23240102. (Read only through abstracts.)
+- Merlet, A. (2026). The Reliability Gap: Repeated-Trial Consistency and the Deployable Autonomy Horizon of Frontier AI Agents. Preprint, Research Square, doi:10.21203/rs.3.rs-11447587/v1.
 - METR (2025). How Does Time Horizon Vary Across Domains? Blog post, 14 July 2025. https://metr.org/blog/2025-07-14-how-does-time-horizon-vary-across-domains/
-- METR (2026). Time Horizon 1.1. Blog post, 29 January 2026. https://metr.org/blog/2026-01-29-time-horizon-1-1/ ; data and code: https://github.com/METR/eval-analysis-public (commit 52cb829c7a2efb2d659285c4b1768d191d97f8d2).
+- METR (2026). Time Horizon 1.1. Blog post, 29 January 2026. https://metr.org/blog/2026-01-29-time-horizon-1-1/ ; data: https://github.com/METR/eval-analysis-public (commit 52cb829c7a2efb2d659285c4b1768d191d97f8d2).
 - METR (2026b). Impact of modelling assumptions on time horizon results. Note, 20 March 2026. https://metr.org/notes/2026-03-20-impact-of-modelling-assumptions-on-time-horizon-results/
 - Nguyen, D. T. and Fithian, W. (2026). On the estimation and validity of AI time horizons—a statistical look at the METR plot. arXiv:2610.12466 (NeurIPS 2026).
 - Oakes, D. (1989). Bivariate survival models induced by frailties. *Journal of the American Statistical Association*, 84(406), 487–493.
 - Ord, T. (2025). Is there a half-life for the success rates of AI agents? arXiv:2505.05115.
-- Ord, T. (2026). Hazard Rates for AI Agents Decline as a Task Goes On. Blog post, 4 February 2026, reporting analysis by Gus Hamilton. https://www.tobyord.com/writing/hazard-rates-for-ai-agents-decline
+- Ord, T. (2026). Hazard Rates for AI Agents Decline as a Task Goes On. Blog post, 4 February 2026 (analysis by Gus Hamilton). https://www.tobyord.com/writing/hazard-rates-for-ai-agents-decline
 - Proschan, F. (1963). Theoretical explanation of observed decreasing failure rate. *Technometrics*, 5(3), 375–383.
-- Reasoning Under Uncertainty (2026). "The time-horizon curve cannot tell a half-life from recovery." Substack essay. https://reasoningunderuncertainty.substack.com/p/the-time-horizon-curve-cannot-tell (author and date not verified; content known to us only from search snippets).
+- Reasoning Under Uncertainty (2026). "The time-horizon curve cannot tell a half-life from recovery." Substack. https://reasoningunderuncertainty.substack.com/p/the-time-horizon-curve-cannot-tell (read only through search snippets).
 - Rein, D., Becker, J., Deng, A., Nix, S., Canal, C., O'Connell, D., Arnott, P., Bloom, R., Broadley, T., Garcia, K., et al. (2025). HCAST: Human-Calibrated Autonomy Software Tasks. arXiv:2503.17354.
-- Schaeffer, R., et al. (2025). How Do Large Language Monkeys Get Their Power (Laws)? *ICML 2025*, PMLR 267. arXiv:2502.17578.
-- Sinha, A., Arun, A., Goel, S., Staab, S. and Geiping, J. (2025). The Illusion of Diminishing Returns: Measuring Long Horizon Execution in LLMs. arXiv:2509.09677 (ICLR 2026).
-- Valmeekam, K., Marquez, M., Olmo, A., Sreedharan, S. and Kambhampati, S. (2023). PlanBench: An Extensible Benchmark for Evaluating Large Language Models on Planning and Reasoning about Change. *NeurIPS 2023 Datasets and Benchmarks*. arXiv:2206.10498.
+- Schaeffer, R., et al. (2025). How Do Large Language Monkeys Get Their Power (Laws)? *ICML 2025*. arXiv:2502.17578.
+- Sinha, A., Arun, A., Goel, S., Staab, S. and Geiping, J. (2025). The Illusion of Diminishing Returns: Measuring Long Horizon Execution in LLMs. arXiv:2509.09677.
+- Valmeekam, K., Marquez, M., Olmo, A., Sreedharan, S. and Kambhampati, S. (2023). PlanBench. *NeurIPS 2023 Datasets and Benchmarks*. arXiv:2206.10498.
 - Vaupel, J. W., Manton, K. G. and Stallard, E. (1979). The impact of heterogeneity in individual frailty on the dynamics of mortality. *Demography*, 16(3), 439–454.
-- Wijk, H., et al. (2024). RE-Bench: Evaluating frontier AI R&D capabilities of language model agents against human experts. arXiv:2411.15114 (ICML 2025).
+- Wijk, H., et al. (2024). RE-Bench: Evaluating frontier AI R&D capabilities of language model agents against human experts. arXiv:2411.15114.
 - Xu, F. F., et al. (2024). TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks. arXiv:2412.14161.
-- Yao, S., Shinn, N., Razavi, P. and Narasimhan, K. (2024). τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. arXiv:2406.12045 (ICLR 2025).
+- Yao, S., Shinn, N., Razavi, P. and Narasimhan, K. (2024). τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. arXiv:2406.12045.
 - Zeger, S. L., Liang, K.-Y. and Albert, P. S. (1988). Models for longitudinal data: a generalized estimating equation approach. *Biometrics*, 44(4), 1049–1060.
+- Zhao, R. (2026). Within-task hazards of AI agents: what time-horizon curves, repeated runs and step-level outcomes can identify. arXiv:2611.32415 (v1 title: "…unidentified by time-horizon curves, identified by repeated runs"). (Read only through the abstract and extracts.)

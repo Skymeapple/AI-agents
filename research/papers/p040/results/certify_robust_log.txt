@@ -166,3 +166,141 @@
  "stable_in_av_included_by_all_consensus": 7,
  "stable_in_av_excluded_by_some_design": 10
 }
+{
+ "round3_exposure_law": {
+  "all18_hc3": {
+   "coef": {
+    "const": 1.6186,
+    "n": 0.079,
+    "m_median": -0.4135
+   },
+   "t": {
+    "const": 3.55,
+    "n": 1.13,
+    "m_median": -4.31
+   },
+   "t_hc3": {
+    "const": 2.29,
+    "n": 1.22,
+    "m_median": -3.04
+   },
+   "n": 18,
+   "max_leverage": {
+    "american-assembly.bowling-green": 0.09,
+    "austria-climate.2vkxcncppn.2022-07-07": 0.124,
+    "austria-climate.5twd2jsnkf.2022-08-08": 0.09,
+    "austria-climate.5tzfrp5eaa.2022-07-07": 0.202,
+    "austria-climate.7z7ejpbmv5.2022-08-08": 0.101,
+    "austria-climate.9xnndurbfm.2022-07-07": 0.245,
+    "brexit-consensus": 0.136,
+    "canadian-electoral-reform": 0.116,
+    "football-concussions": 0.078,
+    "march-on.operation-marchin-orders": 0.651,
+    "scoop-hivemind.affordable-housing": 0.1,
+    "scoop-hivemind.biodiversity": 0.071,
+    "scoop-hivemind.freshwater": 0.235,
+    "scoop-hivemind.taxes": 0.135,
+    "scoop-hivemind.ubi": 0.165,
+    "ssis.land-bank-farmland.2rumnecbeh.2021-08-01": 0.093,
+    "vtaiwan.uberx": 0.178,
+    "CCAI": 0.19
+   },
+   "cooks_d": {
+    "american-assembly.bowling-green": 0.01,
+    "austria-climate.2vkxcncppn.2022-07-07": 0.002,
+    "austria-climate.5twd2jsnkf.2022-08-08": 0.004,
+    "austria-climate.5tzfrp5eaa.2022-07-07": 0.001,
+    "austria-climate.7z7ejpbmv5.2022-08-08": 0.0,
+    "austria-climate.9xnndurbfm.2022-07-07": 0.001,
+    "brexit-consensus": 0.033,
+    "canadian-electoral-reform": 0.023,
+    "football-concussions": 0.013,
+    "march-on.operation-marchin-orders": 0.714,
+    "scoop-hivemind.affordable-housing": 0.196,
+    "scoop-hivemind.biodiversity": 0.004,
+    "scoop-hivemind.freshwater": 0.003,
+    "scoop-hivemind.taxes": 0.015,
+    "scoop-hivemind.ubi": 0.243,
+    "ssis.land-bank-farmland.2rumnecbeh.2021-08-01": 0.057,
+    "vtaiwan.uberx": 0.145,
+    "CCAI": 0.127
+   }
+  },
+  "drop_ccai_and_marchon": {
+   "ols": {
+    "coef": {
+     "const": 0.7204,
+     "n": 0.051,
+     "m_median": -0.2043
+    },
+    "t": {
+     "const": 1.06,
+     "n": 0.75,
+     "m_median": -1.42
+    },
+    "t_hc3": {
+     "const": 0.94,
+     "n": 0.85,
+     "m_median": -1.43
+    },
+    "n": 16,
+    "max_leverage": {
+     "american-assembly.bowling-green": 0.158,
+     "austria-climate.2vkxcncppn.2022-07-07": 0.149,
+     "austria-climate.5twd2jsnkf.2022-08-08": 0.116,
+     "austria-climate.5tzfrp5eaa.2022-07-07": 0.237,
+     "austria-climate.7z7ejpbmv5.2022-08-08": 0.12,
+     "austria-climate.9xnndurbfm.2022-07-07": 0.289,
+     "brexit-consensus": 0.155,
+     "canadian-electoral-reform": 0.188,
+     "football-concussions": 0.13,
+     "scoop-hivemind.affordable-housing": 0.14,
+     "scoop-hivemind.biodiversity": 0.081,
+     "scoop-hivemind.freshwater": 0.29,
+     "scoop-hivemind.taxes": 0.173,
+     "scoop-hivemind.ubi": 0.165,
+     "ssis.land-bank-farmland.2rumnecbeh.2021-08-01": 0.108,
+     "vtaiwan.uberx": 0.502
+    },
+    "cooks_d": {
+     "american-assembly.bowling-green": 0.051,
+     "austria-climate.2vkxcncppn.2022-07-07": 0.014,
+     "austria-climate.5twd2jsnkf.2022-08-08": 0.0,
+     "austria-climate.5tzfrp5eaa.2022-07-07": 0.001,
+     "austria-climate.7z7ejpbmv5.2022-08-08": 0.001,
+     "austria-climate.9xnndurbfm.2022-07-07": 0.03,
+     "brexit-consensus": 0.021,
+     "canadian-electoral-reform": 0.147,
+     "football-concussions": 0.008,
+     "scoop-hivemind.affordable-housing": 0.238,
+     "scoop-hivemind.biodiversity": 0.01,
+     "scoop-hivemind.freshwater": 0.009,
+     "scoop-hivemind.taxes": 0.003,
+     "scoop-hivemind.ubi": 0.267,
+     "ssis.land-bank-farmland.2rumnecbeh.2021-08-01": 0.102,
+     "vtaiwan.uberx": 0.13
+    }
+   },
+   "spearman_m": [
+    -0.3920422255474741,
+    0.13313620410805996
+   ],
+   "spearman_n": [
+    0.05158450336150975,
+    0.8495242810942988
+   ]
+  },
+  "all18_with_kM": {
+   "coef": {
+    "const": 1.6989,
+    "n": 0.0997,
+    "m_median": -0.4308,
+    "kM": 0.0696
+   },
+   "t": {
+    "const": 3.12,
+    "n": 0.99,
+    "m_median": -3.74,
+    "kM": 0.29
+   },
+   "t_hc3":

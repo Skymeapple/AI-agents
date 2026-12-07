@@ -37,22 +37,34 @@ is_seed = (auth == 0) & (ts < ts[auth != 0].min())
 scores = {'av|seen': make_score('av', 'seen'), 'av|decided': make_score('av', 'decided'),
           'consmin|realigned|seen': make_score('consmin', 'seen', realigned),
           'consmin|released|seen': make_score('consmin', 'seen', released)}
+decided = ((V == 1) | (V == -1)).sum(0)
+def min_group_seen(g):
+    return np.vstack([S[g == h].sum(0) for h in np.unique(g)]).min(0)
+mcount = {'av|seen': seen, 'av|decided': decided, 'consmin|realigned|seen': min_group_seen(realigned),
+          'consmin|released|seen': min_group_seen(released)}
 cc = {}
 stmt_rows = {}
 for name, f in scores.items():
     full, T = bootstrap_scores(V, f, BB, np.random.default_rng(11))
     res = {}
+    for calib in ('bonf', 'boot'):
+        st_ = seat_test(full, T, K, m=mcount[name], calib=calib)
+        res[f'seat_test_{calib}'] = dict(cert_in=int(st_['cin'].sum()), cert_out=int(st_['cout'].sum()),
+                                         crit_in_median=float(np.median(st_['crit_in'])),
+                                         crit_out_median=float(np.median(st_['crit_out'])))
     for mode in ('marginal', 'simultaneous'):
-        r = certify(V, None, K, T=T, full=full, mode=mode)
+        r = certify(V, None, K, T=T, full=full, mode=mode, m=mcount[name])
         res[mode] = summarize(r, K)
         if mode == 'marginal':
             rm = r
     # seat-count curve over k (marginal)
     res['k_curve'] = {}
     for kk in (10, 20, 30, 58, 100, 150):
-        r = certify(V, None, kk, T=T, full=full, mode='marginal')
+        r = certify(V, None, kk, T=T, full=full, mode='marginal', m=mcount[name])
         res['k_curve'][kk] = summarize(r, kk)
+        res['k_curve'][kk]['seat_test_bonf_in'] = int(seat_test(full, T, kk, m=mcount[name])['cin'].sum())
     th = certify_threshold(full, T, 0.72)
+    res['top_statement'] = dict(rate=float(full.max()), rank_ci=[int(rm['rlo'][np.argmax(full)]), int(rm['rhi'][np.argmax(full)])])
     res['threshold_072'] = dict(point_above=int((full > 0.72).sum()), cert_above=int(th['above'].sum()),
                                 cert_below=int(th['below'].sum()),
                                 uncertain=int(((~th['above']) & (~th['below'])).sum()), crit=float(th['crit']))
@@ -136,6 +148,22 @@ def lb_band(p_true, m_s, k, alpha=0.05, beta=0.2):
 for lab_, pt in (('eb', p_eb), ('raw', ag / seen)):
     cnt, q = lb_band(pt, seen, K)
     out[f'ccai_theorem1_uncertifiable_seats_{lab_}'] = dict(count=cnt, q=q)
+    pw = np_ceiling(pt, seen, K)
+    out[f'ccai_theorem2_ceiling_{lab_}'] = dict(expected_certifiable=float(pw.sum()),
+                                               n_power_ge_80=int((pw >= 0.8).sum()), n_power_ge_50=int((pw >= 0.5).sum()))
+# posterior uncertainty over the truth (round 3, reviewer r2 m1): p_s ~ Beta(a_s+al, m_s-a_s+be)
+rngp = np.random.default_rng(13)
+post = []
+for r_ in range(500):
+    pt = rngp.beta(ag + al, seen - ag + be)
+    pw = np_ceiling(pt, seen, K)
+    post.append((lb_band(pt, seen, K)[0], pw.sum(), (pw >= 0.8).sum()))
+post = np.array(post, float)
+out['ccai_truth_posterior'] = dict(draws=500,
+    theorem1_uncertifiable_q05_q50_q95=np.quantile(post[:, 0], [.05, .5, .95]).tolist(),
+    ceiling_expected_q05_q50_q95=np.quantile(post[:, 1], [.05, .5, .95]).tolist(),
+    ceiling_power80_q05_q50_q95=np.quantile(post[:, 2], [.05, .5, .95]).tolist())
+print('posterior', out['ccai_truth_posterior'], flush=True)
 
 # ------------------------------------------------ planning simulation: votes per statement needed
 plan = []
@@ -143,19 +171,28 @@ rng = np.random.default_rng(5)
 v_pp = S.sum(1).mean()
 for truth_name, pt in (('eb', p_eb), ('raw', ag / seen)):
     for m_s in (100, 200, 400, 800, 1600, 3200, 6400):
-        for rep in range(3):
+        lb, _ = lb_band(pt, np.full(M, m_s), K)
+        ceil_ = float(np_ceiling(pt, np.full(M, m_s), K).sum())
+        tin = np.zeros(M, bool); tin[np.argsort(-pt)[:K]] = True
+        for rep in range(10):
             a_ = rng.binomial(m_s, pt)
             ph = a_ / m_s
             T = rng.binomial(m_s, np.broadcast_to(ph, (400, M))) / m_s   # parametric bootstrap
-            r = certify(None, None, K, T=T, full=ph, mode='marginal')
-            lb, _ = lb_band(pt, np.full(M, m_s), K)
+            mm = np.full(M, m_s)
+            r = certify(None, None, K, T=T, full=ph, mode='marginal', m=mm)
+            sb = seat_test(ph, T, K, m=mm, calib='bonf'); sbt = seat_test(ph, T, K, m=mm, calib='boot')
             plan.append(dict(truth=truth_name, m=m_s, rep=rep, n_equiv=m_s * M / v_pp,
-                             cert_in=int(r['cin'].sum()), stable_in=int((r['pi'] >= .95).sum()),
+                             cert_in=int(r['cin'].sum()), cert_in_false=int((r['cin'] & ~tin).sum()),
+                             seat_bonf_in=int(sb['cin'].sum()), seat_bonf_false=int((sb['cin'] & ~tin).sum()),
+                             seat_boot_in=int(sbt['cin'].sum()), seat_boot_false=int((sbt['cin'] & ~tin).sum()),
+                             ceiling_expected=ceil_,
+                             stable_in=int((r['pi'] >= .95).sum()),
                              contested=int(((r['pi'] > .05) & (r['pi'] < .95)).sum()),
                              theorem1_uncertifiable=lb))
 pl = pd.DataFrame(plan)
 pl.to_csv(os.path.join(RES, 'certify_planning.csv'), index=False)
 out['planning'] = pl.groupby(['truth', 'm']).mean(numeric_only=True).round(2).reset_index().to_dict('records')
+out['planning_sd'] = pl.groupby(['truth', 'm']).std(numeric_only=True).round(2).reset_index().to_dict('records')
 print('planning done', f'{time.time()-t0:.0f}s', flush=True)
 
 # ======================================================================= openData
@@ -171,9 +208,12 @@ for d in sorted(glob.glob(os.path.join(DATA, 'openData', '*'))):
     k = int(np.clip(round(0.2 * Md), 10, 58))
     Sd = ~np.isnan(Vd)
     full, T = bootstrap_scores(Vd, make_score('av', 'seen'), BB, np.random.default_rng(12))
-    rm = certify(Vd, None, k, T=T, full=full, mode='marginal')
-    rs = certify(Vd, None, k, T=T, full=full, mode='simultaneous')
     sd_ = Sd.sum(0)
+    rm = certify(Vd, None, k, T=T, full=full, mode='marginal', m=sd_)
+    rs = certify(Vd, None, k, T=T, full=full, mode='simultaneous', m=sd_)
+    rm0 = certify(Vd, None, k, T=T, full=full, mode='marginal')       # round-2 (no floor), for comparison
+    sbd = seat_test(full, T, k, m=sd_, calib='bonf')
+    sbtd = seat_test(full, T, k, m=sd_, calib='boot')
     q = np.sort(full)[::-1][k]
     try:
         fq = float(gaussian_kde(full)(q)[0])
@@ -188,6 +228,11 @@ for d in sorted(glob.glob(os.path.join(DATA, 'openData', '*'))):
                      agree_share=float((Vd == 1).sum() / Sd.sum()), cutoff=float(q), density_at_cutoff=fq,
                      cert_in_marginal=int(rm['cin'].sum()), cert_in_simult=int(rs['cin'].sum()),
                      cert_out_marginal=int(rm['cout'].sum()),
+                     cert_in_marginal_nofloor=int(rm0['cin'].sum()),
+                     cert_in_nofloor_boundary=int((rm0['cin'] & ((full == 1) | (full == 0))).sum()),
+                     min_viewers_cert_in=int(sd_[rm['cin']].min()) if rm['cin'].any() else -1,
+                     seat_bonf_in=int(sbd['cin'].sum()), seat_boot_in=int(sbtd['cin'].sum()),
+                     ceiling_eb=float(np_ceiling(peb, sd_, k).sum()),
                      stable_in=int((rm['pi'] >= .95).sum()), contested=int(((rm['pi'] > .05) & (rm['pi'] < .95)).sum()),
                      theorem1_uncertifiable=lb))
     print(rows[-1], f'{time.time()-t0:.0f}s', flush=True)
@@ -201,6 +246,9 @@ rows.append(dict(conversation='CCAI', n=n, M=M, k=K, votes=int(S.sum()), m_mean=
                  density_at_cutoff=float(gaussian_kde(rc['full'])(q)[0]),
                  cert_in_marginal=int(rc['cin'].sum()), cert_in_simult=cc['av|seen']['simultaneous']['cert_in'],
                  cert_out_marginal=int(rc['cout'].sum()),
+                 cert_in_marginal_nofloor=0, cert_in_nofloor_boundary=0, min_viewers_cert_in=-1,
+                 seat_bonf_in=cc['av|seen']['seat_test_bonf']['cert_in'], seat_boot_in=cc['av|seen']['seat_test_boot']['cert_in'],
+                 ceiling_eb=out['ccai_theorem2_ceiling_eb']['expected_certifiable'],
                  stable_in=int((rc['pi'] >= .95).sum()), contested=int(((rc['pi'] > .05) & (rc['pi'] < .95)).sum()),
                  theorem1_uncertifiable=lbc))
 od = pd.DataFrame(rows)
@@ -214,7 +262,9 @@ lg = np.log
 law['loglog_M_on_n'] = np.polyfit(lg(od.n), lg(od.M), 1).tolist()
 law['loglog_mmedian_on_n'] = np.polyfit(lg(od.n), lg(od.m_median), 1).tolist()
 law['spearman_n_mmedian'] = list(map(float, spearmanr(od.n, od.m_median)))
-for y in ('stable_share', 'cert_share', 'contested_per_seat'):
+od['seat_share'] = od.seat_bonf_in / od.k
+od['ceiling_share'] = od.ceiling_eb / od.k
+for y in ('stable_share', 'cert_share', 'contested_per_seat', 'seat_share', 'ceiling_share'):
     for x in ('n', 'm_median', 'kappa'):
         law[f'spearman_{y}_vs_{x}'] = list(map(float, spearmanr(od[x], od[y])))
 # OLS: logit-ish stable share on log n and log m
@@ -231,4 +281,4 @@ out['opendata_law'] = law
 out['runtime_sec'] = time.time() - t0
 json.dump(out, open(os.path.join(RES, 'certify_ccai.json'), 'w'), indent=1, default=float)
 print(json.dumps(law, indent=1))
-print(od[['conversation', 'n', 'M', 'k', 'm_median', 'stable_in', 'contested', 'cert_in_marginal', 'theorem1_uncertifiable', 'kappa']].to_string())
+print(od[['conversation', 'n', 'M', 'k', 'm_median', 'stable_in', 'contested', 'cert_in_marginal', 'cert_in_marginal_nofloor', 'cert_in_nofloor_boundary', 'seat_bonf_in', 'seat_boot_in', 'ceiling_eb', 'theorem1_uncertifiable']].to_string())

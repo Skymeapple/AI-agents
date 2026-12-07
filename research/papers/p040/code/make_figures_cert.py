@@ -20,7 +20,13 @@ ax.legend([Line2D([0], [0], c=c) for c in ('#1b7837', '#d95f02', '#999999')],
 fig.tight_layout(); fig.savefig(os.path.join(RES, 'fig_cert1_ccai_rank_ci.png'), dpi=150)
 
 od = pd.read_csv(os.path.join(RES, 'certify_opendata.csv'))
-fig, axs = plt.subplots(1, 2, figsize=(8, 3.3), sharey=True)
+fig, axs = plt.subplots(1, 3, figsize=(11, 3.3), sharey=True)
+th = pd.read_csv(os.path.join(RES, 'thinning.csv'))
+for (proc, des), h in th.groupby(['process', 'design']):
+    h = pd.concat([h, th[(th.process == proc) & (th.f == 1.0)]]).groupby('f').mean(numeric_only=True)
+    axs[2].plot(h.m_median, h.contested_per_seat, '-' if des == 'votes' else ':', c='#d95f02' if proc == 'CCAI' else '#777777', lw=.8)
+axs[2].set_xscale('log'); axs[2].set_yscale('log'); axs[2].set_xlabel('median votes per statement m')
+axs[2].set_title('within-process thinning\n(solid: votes, dotted: participants)', fontsize=9)
 for ax, xv, lab in ((axs[0], 'n', 'participants n'), (axs[1], 'm_median', 'median votes per statement m')):
     c = ['#d95f02' if v == 'CCAI' else ('#7570b3' if v.startswith('austria') else '#1b9e77') for v in od.conversation]
     ax.scatter(od[xv], od.contested_per_seat, c=c, s=22)
@@ -34,7 +40,8 @@ rs = pd.read_csv(os.path.join(RES, 'routing_sim.csv')).groupby(['arm', 'mult']).
 fig, axs = plt.subplots(1, 2, figsize=(8, 3.3))
 ax = axs[0]
 ax.plot(pl.index, pl.cert_in, 'o-', label='certified in (rank CI)'); ax.plot(pl.index, pl.stable_in, 's-', label='stable in (boot >= .95)')
-ax.plot(pl.index, 58 - pl.theorem1_uncertifiable, '^--', label='Thm 1 upper bound on certifiable')
+ax.plot(pl.index, pl.seat_bonf_in, 'D-', label='certified in (IUT seat test)')
+ax.plot(pl.index, pl.ceiling_expected, '^--', label='Thm 2 oracle ceiling (expected)')
 ax.axhline(58, c='k', lw=.6); ax.axvline(81, c='grey', ls=':', lw=.8)
 ax.set_xscale('log'); ax.set_xlabel('votes per statement m (uniform)'); ax.set_ylabel('seats of 58'); ax.legend(fontsize=7)
 ax.set_title('CCAI-calibrated simulation')

@@ -1,0 +1,20 @@
+S6 513s [{"tau": 0.0, "rho": 0.5, "Delta": 400.0, "window": {"B": 18, "n": 6, "k": 4}, "chain_r": {"B": 16, "n": 2, "r": 8}}, {"tau": 0.0, "rho": 0.5, "Delta": 1600.0, "window": {"B": 102, "n": 27, "k": 4}, "chain_r": {"B": 198, "n": 9, "r": 22}}, {"tau": 0.0, "rho": 0.5, "Delta": 6400.0, "window": {"B": 520, "n": 106, "k": 5}, "chain_r": {"B": 2394, "n": 38, "r": 63}}, {"tau": 0.3, "rho": 0.5, "Delta": 400.0, "window": {"B": 21, "n": 6, "k": 6}, "chain_r": {"B": 16, "n": 2, "r": 8}}, {"tau": 0.3, "rho": 0.5, "Delta": 1600.0, "window": {"B": 135, "n": 29, "k": 5}, "chain_r": {"B": 176, "n": 8, "r": 22}}, {"tau": 0.3, "rho": 0.5, "Delta": 6400.0, "window": {"B": 747, "n": 127, "k": 6}, "chain_r": {"B": 1935, "n": 43, "r": 45}}, {"tau": 0.6, "rho": 0.5, "Delta": 400.0, "window": {"B": 27, "n": 7, "k": 6}, "chain_r": {"B": 14, "n": 2, "r": 7}}, {"tau": 0.6, "rho": 0.5, "Delta": 1600.0, "window": {"B": 165, "n": 35, "k": 5}, "chain_r": {"B": 144, "n": 8, "r": 18}}, {"tau": 0.6, "rho": 0.5, "Delta": 6400.0, "window": {"B": 939, "n": 159, "k": 6}, "chain_r": {"B": 1280, "n": 40, "r": 32}}]
+Traceback (most recent call last):
+  File "/home/user/AI-agents/research/papers/p032/code/experiments_r2.py", line 492, in <module>
+    fig2()
+        ^^
+  File "/home/user/AI-agents/research/papers/p032/code/experiments_r2.py", line 339, in s5
+    for mode in ("eq", "mid"):
+                ^^^^^^^^^^^^^^
+        S = [o for o in out if o["A"] == A and o["B"] == B and o["rho"] == rho and o["mode"] == mode]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        nontriv = [o for o in S if max(v["target"] for v in o["best"].values()) >= 0.05]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/AI-agents/research/papers/p032/code/experiments_r2.py", line 341, in <genexpr>
+    nontriv = [o for o in S if max(v["target"] for v in o["best"].values()) >= 0.05]
+                   ^^^^^^^^^^^^^^^^^^^^
+KeyError: 'chain-r'
+
+real	9m8.722s
+user	18m28.214s
+sys	1m19.703s

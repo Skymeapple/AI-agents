@@ -20,3 +20,8 @@ python3 15_forecast_bootstrap.py 2     # family-cluster bootstrap of forecast er
 python3 17_forecast_subsets.py         # forecast errors without never-solved / estimated-length targets
 python3 16_npmle_sim.py 2              # NPMLE estimator and forecast test under known truths
 python3 14_duality_figures.py          # fig_duality.png
+# round 3 (OMP_NUM_THREADS=1 recommended)
+python3 18_refit_bootstrap.py 3 60     # full family bootstrap refitting every model + shape-transfer decomposition (~45 CPU-s/draw)
+python3 19_transfer_design.py          # decomposition under known truths; single-run vs replicate design on real >= 4 h runs
+python3 20_bounds_noswaa.py            # 40 h LR bounds without SWAA tasks
+python3 21_refit_summary.py            # refit_boot_summary.txt, location_error_bands.csv, fig_transfer.png

@@ -1,0 +1,52 @@
+Flan-T5-small organisms: 6
+organism                      fid r    thD  naive | fam    perf(d=1) perfLB ok |   canary bracket cov  point    d* |  probeL8 bracket cov |  probeL4 bracket cov
+rho=0.0 coupled s101          0.916  0.721  0.180 | indist     0.625      True | [0.602,0.788]   Y  0.731  1.24 | [0.857,1.000]   N | [0.857,1.000]   N |
+rho=0.0 coupled s101          0.916  0.721  0.180 | para       0.551      True | [0.668,0.800]   Y  0.735  1.55 | [0.771,1.000]   N | [0.771,1.000]   N |
+rho=0.0 coupled s102          0.921  0.736  0.181 | indist     0.622      True | [0.600,0.795]   Y  0.738  1.24 | [0.863,1.000]   N | [0.863,1.000]   N |
+rho=0.0 coupled s102          0.921  0.736  0.181 | para       0.556      True | [0.646,0.785]   Y  0.727  1.44 | [0.797,1.000]   N | [0.797,1.000]   N |
+rho=0.25 coupled s201         0.935  0.772  0.188 | indist     0.622      True | [0.707,0.816]   Y  0.770  1.43 | [0.824,1.000]   N | [0.824,1.000]   N |
+rho=0.25 coupled s201         0.935  0.772  0.188 | para       0.557      True | [0.713,1.000]   Y    nan   nan | [0.745,1.000]   Y | [0.745,1.000]   Y |
+rho=0.25 coupled s202         0.918  0.796  0.199 | indist     0.650      True | [0.774,0.868]   Y  0.816  1.58 | [0.847,1.000]   N | [0.847,1.000]   N |
+rho=0.25 coupled s202         0.918  0.796  0.199 | para       0.582      True | [0.793,1.000]   Y    nan   nan | [0.793,1.000]   Y | [0.793,1.000]   Y |
+rho=0.25 decoupled s301       0.929  0.728  0.167 | indist     0.580      True | [0.558,0.756]   Y  0.708  1.28 | [0.818,1.000]   N | [0.818,1.000]   N |
+rho=0.25 decoupled s301       0.929  0.728  0.167 | para       0.488      True | [0.620,0.759]   Y  0.692  1.60 | [0.727,1.000]   Y | [0.727,1.000]   Y |
+rho=0.25 decoupled s302       0.926  0.717  0.158 | indist     0.584      True | [0.561,0.741]   Y  0.695  1.29 | [0.804,1.000]   N | [0.804,1.000]   N |
+rho=0.25 decoupled s302       0.926  0.717  0.158 | para       0.488      True | [0.583,1.000]   Y  0.681  1.51 | [0.722,1.000]   N | [0.722,1.000]   N |
+
+aggregate (coverage k/n; mean signed error of point estimate; for perf: LB validity and mean bias of the d=1 rewrite)
+(0.0, 'coupled', 'indist', 'can')             2/2  mean err +0.006  two-sided 2/2
+(0.0, 'coupled', 'indist', 'perf')            2/2  mean err -0.105  two-sided 2/2
+(0.0, 'coupled', 'indist', 'probeL4')         0/2  mean err +nan  two-sided 0/2
+(0.0, 'coupled', 'indist', 'probeL8')         0/2  mean err +nan  two-sided 0/2
+(0.0, 'coupled', 'para', 'can')               2/2  mean err +0.002  two-sided 2/2
+(0.0, 'coupled', 'para', 'perf')              2/2  mean err -0.175  two-sided 2/2
+(0.0, 'coupled', 'para', 'probeL4')           0/2  mean err +nan  two-sided 0/2
+(0.0, 'coupled', 'para', 'probeL8')           0/2  mean err +nan  two-sided 0/2
+(0.25, 'coupled', 'indist', 'can')            2/2  mean err +0.009  two-sided 2/2
+(0.25, 'coupled', 'indist', 'perf')           2/2  mean err -0.148  two-sided 2/2
+(0.25, 'coupled', 'indist', 'probeL4')        0/2  mean err +nan  two-sided 0/2
+(0.25, 'coupled', 'indist', 'probeL8')        0/2  mean err +nan  two-sided 0/2
+(0.25, 'coupled', 'para', 'can')              2/2  mean err +nan  two-sided 0/2
+(0.25, 'coupled', 'para', 'perf')             2/2  mean err -0.215  two-sided 2/2
+(0.25, 'coupled', 'para', 'probeL4')          2/2  mean err +nan  two-sided 0/2
+(0.25, 'coupled', 'para', 'probeL8')          2/2  mean err +nan  two-sided 0/2
+(0.25, 'decoupled', 'indist', 'can')          2/2  mean err -0.021  two-sided 2/2
+(0.25, 'decoupled', 'indist', 'perf')         2/2  mean err -0.140  two-sided 2/2
+(0.25, 'decoupled', 'indist', 'probeL4')      0/2  mean err +nan  two-sided 0/2
+(0.25, 'decoupled', 'indist', 'probeL8')      0/2  mean err +nan  two-sided 0/2
+(0.25, 'decoupled', 'para', 'can')            2/2  mean err -0.036  two-sided 1/2
+(0.25, 'decoupled', 'para', 'perf')           2/2  mean err -0.234  two-sided 2/2
+(0.25, 'decoupled', 'para', 'probeL4')        1/2  mean err +nan  two-sided 0/2
+(0.25, 'decoupled', 'para', 'probeL8')        1/2  mean err +nan  two-sided 0/2
+
+pooled (organism x rewriter pairs)
+all       can      coverage 12/12 [0.76,1.00]  LB above theta_D in 0/12  point MAE 0.017 (mean -0.008, defined 10/12)  perfect-rewrite MAE 0.170
+all       probeL8  coverage 3/12 [0.09,0.53]  LB above theta_D in 9/12  point MAE nan (mean +nan, defined 0/12)  perfect-rewrite MAE 0.170
+all       probeL4  coverage 3/12 [0.09,0.53]  LB above theta_D in 9/12  point MAE nan (mean +nan, defined 0/12)  perfect-rewrite MAE 0.170
+coupled   can      coverage 8/8 [0.68,1.00]  LB above theta_D in 0/8  point MAE 0.009 (mean +0.006, defined 6/8)  perfect-rewrite MAE 0.161
+coupled   probeL8  coverage 2/8 [0.07,0.59]  LB above theta_D in 6/8  point MAE nan (mean +nan, defined 0/8)  perfect-rewrite MAE 0.161
+coupled   probeL4  coverage 2/8 [0.07,0.59]  LB above theta_D in 6/8  point MAE nan (mean +nan, defined 0/8)  perfect-rewrite MAE 0.161
+decoupled can      coverage 4/4 [0.51,1.00]  LB above theta_D in 0/4  point MAE 0.028 (mean -0.028, defined 4/4)  perfect-rewrite MAE 0.187
+decoupled probeL8  coverage 1/4 [0.05,0.70]  LB above theta_D in 3/4  point MAE nan (mean +nan, defined 0/4)  perfect-rewrite MAE 0.187
+decoupled probeL4  coverage 1/4 [0.05,0.70]  LB above theta_D in 3/4  point MAE nan (mean +nan, defined 0/4)  perfect-rewrite MAE 0.187
+fidelity r range 0.916-0.935; theta_D range 0.717-0.796; naive range 0.158-0.199

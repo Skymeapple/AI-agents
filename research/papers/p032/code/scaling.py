@@ -223,7 +223,7 @@ def chain_r_success_linear(game: LinearGame, Delta, n, r, rho_s):
 
 # ------------------------------------------------------------- theorem bounds
 def lemma_lower(q, rho, r):
-    """Lemma 5 lower bound: M_r >= (1 - 1/r)^r * Phi_bar(z_r), z_r = (theta + sqrt(1-rho) s_r)/sqrt(rho),
+    """Lemma 1 lower bound: M_r >= (1 - 1/r)^r * Phi_bar(z_r), z_r = (theta + sqrt(1-rho) s_r)/sqrt(rho),
     s_r = Phi_bar^{-1}(1/r)."""
     th = norm.isf(q)
     s = norm.isf(1.0 / r)
@@ -232,7 +232,7 @@ def lemma_lower(q, rho, r):
 
 
 def window_upper_bound(qbar, rho, n, k, f):
-    """Theorem 6 bound on 1 - S_target for window-k: n qbar^k + P(Bin(k,qbar) >= k - ceil(f k) + 1)
+    """Theorem 3 bound on 1 - S_target for window-k: n qbar^k + P(Bin(k,qbar) >= k - ceil(f k) + 1)
     + M_{ceil(f k)}(qbar, rho)."""
     from scipy.stats import binom
     K = int(np.ceil(f * k))

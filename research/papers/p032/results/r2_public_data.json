@@ -13,6 +13,7 @@
  "bench": {
   "mmlu": {
    "n_items": 14042,
+   "n_items_raw": 14042,
    "band": [
     0.5538099985757015,
     0.612690499928785
@@ -84,6 +85,8 @@
    "slope_emp_8_to_max": 0.6704784514473096,
    "slope_pred_8_to_max": 0.5433281292233384,
    "ratio_emp_over_pred_at_rmax": 0.7555283460801937,
+   "ratio_emp_over_indep_at_rmax": 4.895678671801319e+22,
+   "asymptotic_exponent_onefactor": 0.41883257460155243,
    "same_lineage": {
     "n": 510,
     "median": 0.8370840574497802,
@@ -150,6 +153,7 @@
   },
   "arc": {
    "n_items": 1172,
+   "n_items_raw": 1172,
    "band": [
     0.592320819112628,
     0.624061433447099
@@ -221,6 +225,8 @@
    "slope_emp_8_to_max": 0.2880131032187141,
    "slope_pred_8_to_max": 0.25207571813714963,
    "ratio_emp_over_pred_at_rmax": 0.9472577944498183,
+   "ratio_emp_over_indep_at_rmax": 1.457755110981766e+25,
+   "asymptotic_exponent_onefactor": 0.13834643070596891,
    "same_lineage": {
     "n": 323,
     "median": 0.9279185473260718,
@@ -287,6 +293,7 @@
   },
   "hellaswag": {
    "n_items": 10042,
+   "n_items_raw": 10042,
    "band": [
     0.8197769368651663,
     0.8380203146783509
@@ -358,6 +365,8 @@
    "slope_emp_8_to_max": 0.32996128373867173,
    "slope_pred_8_to_max": 0.25031464765879835,
    "ratio_emp_over_pred_at_rmax": 0.8577033625178434,
+   "ratio_emp_over_indep_at_rmax": 4.444755335139811e+47,
+   "asymptotic_exponent_onefactor": 0.07996875247564723,
    "same_lineage": {
     "n": 543,
     "median": 0.9658800508345591,
@@ -424,6 +433,7 @@
   },
   "winogrande": {
    "n_items": 1267,
+   "n_items_raw": 1267,
    "band": [
     0.7565903709550118,
     0.7790055248618785
@@ -495,6 +505,8 @@
    "slope_emp_8_to_max": 0.6847965150271975,
    "slope_pred_8_to_max": 0.6256764318007245,
    "ratio_emp_over_pred_at_rmax": 0.9641119941612177,
+   "ratio_emp_over_indep_at_rmax": 5.98195848866599e+38,
+   "asymptotic_exponent_onefactor": 0.3500456115933492,
    "same_lineage": {
     "n": 564,
     "median": 0.8718892904123572,
@@ -561,6 +573,7 @@
   },
   "gsm8k": {
    "n_items": 1319,
+   "n_items_raw": 1319,
    "band": [
     0.12206216830932524,
     0.287338893100834
@@ -632,6 +645,8 @@
    "slope_emp_8_to_max": 0.6416115585248326,
    "slope_pred_8_to_max": 0.7583358946063924,
    "ratio_emp_over_pred_at_rmax": 1.357348284617864,
+   "ratio_emp_over_indep_at_rmax": 90586.05760289828,
+   "asymptotic_exponent_onefactor": 1.6131398237099766,
    "same_lineage": {
     "n": 156,
     "median": 0.7023979822221306,
@@ -696,5 +711,6 @@
     0.3705302745533378
    ]
   }
- }
+ },
+ "drop_floor": null
 }

@@ -1,4 +1,4 @@
-# p002 — Depth is linear, breadth is logarithmic: how far can a test-time-compute evaluation see?
+# p002 — Early stopping halves the reach of pass@k extrapolation: sharp limits for forecasting test-time compute
 
 Paper: `paper.md`.  All numbers in the paper come from the scripts below; outputs are in `results/`.
 
@@ -33,6 +33,22 @@ Python 3 with numpy, scipy, pandas, matplotlib, plus `python-sat` (exact SAT lab
     python3 exp_bon_boot.py; python3 exp_llm_boot.py           # prompt/problem-level bootstraps
     python3 exp_capped_fair.py     # budget-matched capped-design comparison
     python3 analyze_r2.py          # summaries (r2_summary.json, horizon_law_table.csv, ...) and fig_horizon/fig_bon
+
+    # revision r3 (set OMP_NUM_THREADS=1):
+    python3 exp_poisson.py         # Poisson (n -> inf) limit bracket, exponents (Theorem 6, Prop. 7, elbow); ~10 min on 2 cores
+    python3 exp_elbow_data.py      # free zone k < 2n on MATH/Pythia and BoN (Prop. 7(ii)); ~5 min
+    python3 exp_bon_fp.py          # BoN grader false-positive sensitivity (Hughes et al. Table 11 rates)
+    python3 fig_elbow.py           # Figure 4 and poisson_horizon.csv (needs poisson_bounds.csv, poisson_exponents.csv)
+    # also rerun in r3: exp_theorem5.py (SV_bound fix), exp_llm_boot.py (bootstrap mean + BC interval),
+    # exp_capped_fair.py and exp_block_law.py (block.py now adds a floating-point rounding term to the bias)
+
+    # revision r4 (set OMP_NUM_THREADS=1):
+    DDEPTH=32 python3 exp_design_reach.py   # FULL vs first-success designs at depth 32: minimax brackets, M = 1e2..1e8 (~5 min, 4 cores)
+    DDEPTH=64 python3 exp_design_reach.py   # same at depth 64 (~10 min)
+    python3 exp_design_reach.py tv          # TV-modulus LP check of Theorem 7(a) / Proposition 9 (~10 min)
+    python3 fig_reach.py                    # Figure 5 and design_reach_horizon.csv
+    python3 exp_design_data.py              # design effect on MATH/Pythia and BoN (~3 min)
+    python3 exp_elbow_data.py               # rerun: adds s = 2.5, 3; excludes BoN cells at s = 1 (truth = data)
 
 BoN data: `data/bon_text_first_success.csv` is built by `build_bon.py` from
 `data/raw_data/best_of_n_jailbreaking/*_text_t1.0_n10000.jsonl` of the same Schaeffer et al. repository (commit cd078ae),

@@ -164,5 +164,377 @@
  "union_consensus_in_contested": 103,
  "stable_in_av": 15,
  "stable_in_av_included_by_all_consensus": 7,
- "stable_in_av_excluded_by_some_design": 10
+ "stable_in_av_excluded_by_some_design": 10,
+ "round3_exposure_law": {
+  "all18_hc3": {
+   "coef": {
+    "const": 1.6186,
+    "n": 0.079,
+    "m_median": -0.4135
+   },
+   "t": {
+    "const": 3.55,
+    "n": 1.13,
+    "m_median": -4.31
+   },
+   "t_hc3": {
+    "const": 2.29,
+    "n": 1.22,
+    "m_median": -3.04
+   },
+   "n": 18,
+   "max_leverage": {
+    "american-assembly.bowling-green": 0.09,
+    "austria-climate.2vkxcncppn.2022-07-07": 0.124,
+    "austria-climate.5twd2jsnkf.2022-08-08": 0.09,
+    "austria-climate.5tzfrp5eaa.2022-07-07": 0.202,
+    "austria-climate.7z7ejpbmv5.2022-08-08": 0.101,
+    "austria-climate.9xnndurbfm.2022-07-07": 0.245,
+    "brexit-consensus": 0.136,
+    "canadian-electoral-reform": 0.116,
+    "football-concussions": 0.078,
+    "march-on.operation-marchin-orders": 0.651,
+    "scoop-hivemind.affordable-housing": 0.1,
+    "scoop-hivemind.biodiversity": 0.071,
+    "scoop-hivemind.freshwater": 0.235,
+    "scoop-hivemind.taxes": 0.135,
+    "scoop-hivemind.ubi": 0.165,
+    "ssis.land-bank-farmland.2rumnecbeh.2021-08-01": 0.093,
+    "vtaiwan.uberx": 0.178,
+    "CCAI": 0.19
+   },
+   "cooks_d": {
+    "american-assembly.bowling-green": 0.01,
+    "austria-climate.2vkxcncppn.2022-07-07": 0.002,
+    "austria-climate.5twd2jsnkf.2022-08-08": 0.004,
+    "austria-climate.5tzfrp5eaa.2022-07-07": 0.001,
+    "austria-climate.7z7ejpbmv5.2022-08-08": 0.0,
+    "austria-climate.9xnndurbfm.2022-07-07": 0.001,
+    "brexit-consensus": 0.033,
+    "canadian-electoral-reform": 0.023,
+    "football-concussions": 0.013,
+    "march-on.operation-marchin-orders": 0.714,
+    "scoop-hivemind.affordable-housing": 0.196,
+    "scoop-hivemind.biodiversity": 0.004,
+    "scoop-hivemind.freshwater": 0.003,
+    "scoop-hivemind.taxes": 0.015,
+    "scoop-hivemind.ubi": 0.243,
+    "ssis.land-bank-farmland.2rumnecbeh.2021-08-01": 0.057,
+    "vtaiwan.uberx": 0.145,
+    "CCAI": 0.127
+   }
+  },
+  "drop_ccai_and_marchon": {
+   "ols": {
+    "coef": {
+     "const": 0.7204,
+     "n": 0.051,
+     "m_median": -0.2043
+    },
+    "t": {
+     "const": 1.06,
+     "n": 0.75,
+     "m_median": -1.42
+    },
+    "t_hc3": {
+     "const": 0.94,
+     "n": 0.85,
+     "m_median": -1.43
+    },
+    "n": 16,
+    "max_leverage": {
+     "american-assembly.bowling-green": 0.158,
+     "austria-climate.2vkxcncppn.2022-07-07": 0.149,
+     "austria-climate.5twd2jsnkf.2022-08-08": 0.116,
+     "austria-climate.5tzfrp5eaa.2022-07-07": 0.237,
+     "austria-climate.7z7ejpbmv5.2022-08-08": 0.12,
+     "austria-climate.9xnndurbfm.2022-07-07": 0.289,
+     "brexit-consensus": 0.155,
+     "canadian-electoral-reform": 0.188,
+     "football-concussions": 0.13,
+     "scoop-hivemind.affordable-housing": 0.14,
+     "scoop-hivemind.biodiversity": 0.081,
+     "scoop-hivemind.freshwater": 0.29,
+     "scoop-hivemind.taxes": 0.173,
+     "scoop-hivemind.ubi": 0.165,
+     "ssis.land-bank-farmland.2rumnecbeh.2021-08-01": 0.108,
+     "vtaiwan.uberx": 0.502
+    },
+    "cooks_d": {
+     "american-assembly.bowling-green": 0.051,
+     "austria-climate.2vkxcncppn.2022-07-07": 0.014,
+     "austria-climate.5twd2jsnkf.2022-08-08": 0.0,
+     "austria-climate.5tzfrp5eaa.2022-07-07": 0.001,
+     "austria-climate.7z7ejpbmv5.2022-08-08": 0.001,
+     "austria-climate.9xnndurbfm.2022-07-07": 0.03,
+     "brexit-consensus": 0.021,
+     "canadian-electoral-reform": 0.147,
+     "football-concussions": 0.008,
+     "scoop-hivemind.affordable-housing": 0.238,
+     "scoop-hivemind.biodiversity": 0.01,
+     "scoop-hivemind.freshwater": 0.009,
+     "scoop-hivemind.taxes": 0.003,
+     "scoop-hivemind.ubi": 0.267,
+     "ssis.land-bank-farmland.2rumnecbeh.2021-08-01": 0.102,
+     "vtaiwan.uberx": 0.13
+    }
+   },
+   "spearman_m": [
+    -0.3920422255474741,
+    0.13313620410805996
+   ],
+   "spearman_n": [
+    0.05158450336150975,
+    0.8495242810942988
+   ]
+  },
+  "all18_with_kM": {
+   "coef": {
+    "const": 1.6989,
+    "n": 0.0997,
+    "m_median": -0.4308,
+    "kM": 0.0696
+   },
+   "t": {
+    "const": 3.12,
+    "n": 0.99,
+    "m_median": -3.74,
+    "kM": 0.29
+   },
+   "t_hc3": {
+    "const": 2.16,
+    "n": 0.77,
+    "m_median": -2.47,
+    "kM": 0.28
+   },
+   "n": 18,
+   "max_leverage": {
+    "american-assembly.bowling-green": 0.21,
+    "austria-climate.2vkxcncppn.2022-07-07": 0.131,
+    "austria-climate.5twd2jsnkf.2022-08-08": 0.187,
+    "austria-climate.5tzfrp5eaa.2022-07-07": 0.404,
+    "austria-climate.7z7ejpbmv5.2022-08-08": 0.187,
+    "austria-climate.9xnndurbfm.2022-07-07": 0.332,
+    "brexit-consensus": 0.137,
+    "canadian-electoral-reform": 0.126,
+    "football-concussions": 0.105,
+    "march-on.operation-marchin-orders": 0.676,
+    "scoop-hivemind.affordable-housing": 0.108,
+    "scoop-hivemind.biodiversity": 0.073,
+    "scoop-hivemind.freshwater": 0.27,
+    "scoop-hivemind.taxes": 0.149,
+    "scoop-hivemind.ubi": 0.199,
+    "ssis.land-bank-farmland.2rumnecbeh.2021-08-01": 0.094,
+    "vtaiwan.uberx": 0.185,
+    "CCAI": 0.427
+   },
+   "cooks_d": {
+    "american-assembly.bowling-green": 0.013,
+    "austria-climate.2vkxcncppn.2022-07-07": 0.002,
+    "austria-climate.5twd2jsnkf.2022-08-08": 0.011,
+    "austria-climate.5tzfrp5eaa.2022-07-07": 0.0,
+    "austria-climate.7z7ejpbmv5.2022-08-08": 0.001,
+    "austria-climate.9xnndurbfm.2022-07-07": 0.006,
+    "brexit-consensus": 0.023,
+    "canadian-electoral-reform": 0.016,
+    "football-concussions": 0.012,
+    "march-on.operation-marchin-orders": 0.703,
+    "scoop-hivemind.affordable-housing": 0.155,
+    "scoop-hivemind.biodiversity": 0.003,
+    "scoop-hivemind.freshwater": 0.001,
+    "scoop-hivemind.taxes": 0.014,
+    "scoop-hivemind.ubi": 0.239,
+    "ssis.land-bank-farmland.2rumnecbeh.2021-08-01": 0.04,
+    "vtaiwan.uberx": 0.103,
+    "CCAI": 0.305
+   }
+  },
+  "all18_with_kM_and_disagree": {
+   "coef": {
+    "const": 1.0491,
+    "n": 0.0195,
+    "m_median": -0.3609,
+    "kM": -0.1294,
+    "dis": -0.507
+   },
+   "t": {
+    "const": 1.58,
+    "n": 0.18,
+    "m_median": -3.05,
+    "kM": -0.5,
+    "dis": -1.56
+   },
+   "t_hc3": {
+    "const": 0.76,
+    "n": 0.15,
+    "m_median": -1.55,
+    "kM": -0.47,
+    "dis": -1.12
+   },
+   "n": 18,
+   "max_leverage": {
+    "american-assembly.bowling-green": 0.222,
+    "austria-climate.2vkxcncppn.2022-07-07": 0.142,
+    "austria-climate.5twd2jsnkf.2022-08-08": 0.198,
+    "austria-climate.5tzfrp5eaa.2022-07-07": 0.406,
+    "austria-climate.7z7ejpbmv5.2022-08-08": 0.307,
+    "austria-climate.9xnndurbfm.2022-07-07": 0.362,
+    "brexit-consensus": 0.166,
+    "canadian-electoral-reform": 0.126,
+    "football-concussions": 0.285,
+    "march-on.operation-marchin-orders": 0.713,
+    "scoop-hivemind.affordable-housing": 0.141,
+    "scoop-hivemind.biodiversity": 0.111,
+    "scoop-hivemind.freshwater": 0.347,
+    "scoop-hivemind.taxes": 0.168,
+    "scoop-hivemind.ubi": 0.312,
+    "ssis.land-bank-farmland.2rumnecbeh.2021-08-01": 0.119,
+    "vtaiwan.uberx": 0.196,
+    "CCAI": 0.679
+   },
+   "cooks_d": {
+    "american-assembly.bowling-green": 0.004,
+    "austria-climate.2vkxcncppn.2022-07-07": 0.005,
+    "austria-climate.5twd2jsnkf.2022-08-08": 0.004,
+    "austria-climate.5tzfrp5eaa.2022-07-07": 0.002,
+    "austria-climate.7z7ejpbmv5.2022-08-08": 0.022,
+    "austria-climate.9xnndurbfm.2022-07-07": 0.001,
+    "brexit-consensus": 0.011,
+    "canadian-electoral-reform": 0.014,
+    "football-concussions": 0.183,
+    "march-on.operation-marchin-orders": 1.694,
+    "scoop-hivemind.affordable-housing": 0.147,
+    "scoop-hivemind.biodiversity": 0.015,
+    "scoop-hivemind.freshwater": 0.046,
+    "scoop-hivemind.taxes": 0.028,
+    "scoop-hivemind.ubi": 0.23,
+    "ssis.land-bank-farmland.2rumnecbeh.2021-08-01": 0.03,
+    "vtaiwan.uberx": 0.075,
+    "CCAI": 0.073
+   }
+  },
+  "leave_one_out_t_log_m": {
+   "min": -5.44,
+   "max": -2.2,
+   "detail": [
+    [
+     "american-assembly.bowling-green",
+     -4.19,
+     -0.4125
+    ],
+    [
+     "austria-climate.2vkxcncppn.2022-07-07",
+     -4.03,
+     -0.4096
+    ],
+    [
+     "austria-climate.5twd2jsnkf.2022-08-08",
+     -4.17,
+     -0.4194
+    ],
+    [
+     "austria-climate.5tzfrp5eaa.2022-07-07",
+     -4.05,
+     -0.4164
+    ],
+    [
+     "austria-climate.7z7ejpbmv5.2022-08-08",
+     -4.11,
+     -0.4142
+    ],
+    [
+     "austria-climate.9xnndurbfm.2022-07-07",
+     -3.91,
+     -0.4101
+    ],
+    [
+     "brexit-consensus",
+     -4.25,
+     -0.4134
+    ],
+    [
+     "canadian-electoral-reform",
+     -4.07,
+     -0.4024
+    ],
+    [
+     "football-concussions",
+     -4.28,
+     -0.4235
+    ],
+    [
+     "march-on.operation-marchin-orders",
+     -2.2,
+     -0.3052
+    ],
+    [
+     "scoop-hivemind.affordable-housing",
+     -5.44,
+     -0.4374
+    ],
+    [
+     "scoop-hivemind.biodiversity",
+     -4.14,
+     -0.4104
+    ],
+    [
+     "scoop-hivemind.freshwater",
+     -4.16,
+     -0.4133
+    ],
+    [
+     "scoop-hivemind.taxes",
+     -4.21,
+     -0.4253
+    ],
+    [
+     "scoop-hivemind.ubi",
+     -5.06,
+     -0.4412
+    ],
+    [
+     "ssis.land-bank-farmland.2rumnecbeh.2021-08-01",
+     -4.2,
+     -0.3969
+    ],
+    [
+     "vtaiwan.uberx",
+     -4.7,
+     -0.4624
+    ],
+    [
+     "CCAI",
+     -3.62,
+     -0.3651
+    ]
+   ]
+  },
+  "kM_range": [
+   0.06423034330011074,
+   0.22727272727272727
+  ],
+  "spearman_contested_vs_kappa": [
+   0.7255822673910263,
+   0.0006538883812985904
+  ],
+  "spearman_contested_vs_kappa_drop_both": [
+   0.608697139665815,
+   0.012338247980846116
+  ]
+ },
+ "round3_disagreement_baselines": {
+  "observed_consensus": {
+   "share_on_contested": 0.8942868709961659,
+   "share_on_stable_in": 0.03961563192112596,
+   "share_on_stable_out": 0.06609749708270818
+  },
+  "rank_window_pm10_contested_share": 0.8702379015082368,
+  "noise_matched": {
+   "sigma": 0.022500000000000003,
+   "jaccard_distance": 0.427953469040421,
+   "target_designer_distance": 0.4314096250667296,
+   "share_on_contested": 0.9549481737413623,
+   "share_on_stable_in": 0.018028134254689042
+  }
+ }
 }

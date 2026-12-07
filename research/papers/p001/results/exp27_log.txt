@@ -1,0 +1,27 @@
+(a) seed-to-seed SD of ln(final val loss), 7 seeds each
+  owt2  width   96 depth   3 (~  0.3M non-emb) steps   2520 mean L 4.9698  sd(ln L) 2.48e-03  95% CI [1.6e-03, 5.5e-03]
+  owt2  width  128 depth   4 (~  0.8M non-emb) steps   2600 mean L 4.5982  sd(ln L) 7.46e-03  95% CI [4.8e-03, 1.6e-02]
+  owt2  width  160 depth   5 (~  1.5M non-emb) steps   2980 mean L 4.3696  sd(ln L) 4.44e-03  95% CI [2.9e-03, 9.8e-03]
+  owt2  width  224 depth   6 (~  3.6M non-emb) steps  34600 mean L 3.7987  sd(ln L) 1.23e-03  95% CI [7.9e-04, 2.7e-03]
+  owt2  width  320 depth   9 (~ 11.1M non-emb) steps  43740 mean L 3.5038  sd(ln L) 8.76e-04  95% CI [5.6e-04, 1.9e-03]
+  owt2  width  480 depth  12 (~ 33.2M non-emb) steps  53880 mean L 3.2520  sd(ln L) 8.44e-04  95% CI [5.4e-04, 1.9e-03]
+  rw    width   96 depth   3 (~  0.3M non-emb) steps   2520 mean L 5.1573  sd(ln L) 1.20e-02  95% CI [7.7e-03, 2.6e-02]
+  rw    width  128 depth   4 (~  0.8M non-emb) steps   2600 mean L 4.7867  sd(ln L) 2.51e-03  95% CI [1.6e-03, 5.5e-03]
+  rw    width  160 depth   5 (~  1.5M non-emb) steps   2980 mean L 4.5956  sd(ln L) 1.12e-03  95% CI [7.2e-04, 2.5e-03]
+  rw    width  224 depth   6 (~  3.6M non-emb) steps  34600 mean L 4.0915  sd(ln L) 1.21e-03  95% CI [7.8e-04, 2.7e-03]
+  rw    width  320 depth   9 (~ 11.1M non-emb) steps  43740 mean L 3.8111  sd(ln L) 8.86e-04  95% CI [5.7e-04, 2.0e-03]
+  rw    width  480 depth  12 (~ 33.2M non-emb) steps  53880 mean L 3.5636  sd(ln L) 5.41e-04  95% CI [3.5e-04, 1.2e-03]
+(b) ladders: M0 vs M1 (exponent drift d per decade), E-free and gamma-free
+  rw:base:long:kaplan:kaplan:train         n=11 E0=2.24 g0=0.136 | d=-0.0080 CI[-0.013,+0.023] F=0.62 pF=0.46 pboot=0.33 sdM1=2.6e-03 corr(E,d)=+1.000 infl=327.3 | drop2: d=-0.0072 CI[-0.014,+0.057] pboot=0.48 [158s]
+      V(C0=1.25e+16) = +0.154; z at sigma=sdM1: +1.50
+      V(C0=2.50e+16) = +0.026; z at sigma=sdM1: +0.24
+  rw:base:long:kaplan:standard:val         n=10 E0=2.83 g0=0.317 | d=-0.0428 CI[-0.070,+0.047] F=1.84 pF=0.22 pboot=0.17 sdM1=6.9e-03 corr(E,d)=+1.000 infl=74.0 | drop2: d=-0.0267 CI[-0.044,+0.057] pboot=0.22 [300s]
+      V(C0=5.00e+16) = +0.319; z at sigma=sdM1: +1.41
+  rw:base:short:kaplan:standard:val        n=12 E0=2.73 g0=0.237 | d=-0.0239 CI[-0.037,+0.017] F=2.26 pF=0.17 pboot=0.11 sdM1=6.5e-03 corr(E,d)=+1.000 infl=92.9 | drop2: d=-0.0145 CI[-0.022,+0.026] pboot=0.21 [420s]
+      V(C0=1.25e+16) = +0.261; z at sigma=sdM1: +1.22
+      V(C0=2.50e+16) = +0.196; z at sigma=sdM1: +0.84
+      V(C0=5.00e+16) = +0.119; z at sigma=sdM1: +0.46
+  rw:base:short:chinchilla:standard:val    n=12 E0=2.53 g0=0.227 | d=-0.0219 CI[-0.037,+0.029] F=1.41 pF=0.27 pboot=0.18 sdM1=8.9e-03 corr(E,d)=+1.000 infl=104.0 | drop2: d=-0.0115 CI[-0.018,+0.025] pboot=0.17 [536s]
+      V(C0=1.25e+16) = +0.329; z at sigma=sdM1: +1.23
+      V(C0=2.50e+16) = +0.359; z at sigma=sdM1: +1.24
+      V(C0=5.00e+16) = +0.106; z at sigma=sdM1: +0.34

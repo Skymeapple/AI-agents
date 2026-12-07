@@ -1,0 +1,21 @@
+T3 0s {"all_consistent": true, "n": 56}
+T4 0s {"all_upper_hold": true, "n": 62}
+T6 40s {"0.0": 1.788952125894764, "0.01": 1.043220621137245, "0.1": 1.0000000000000004}
+/home/user/AI-agents/research/papers/p032/code/scaling.py:59: RuntimeWarning: overflow encountered in scalar power
+  return 1.0 - 1.0 / (1.0 + 10.0 ** ((self.m * d + self.beta) / 400.0))
+/home/user/AI-agents/research/papers/p032/code/scaling.py:59: RuntimeWarning: overflow encountered in scalar power
+  return 1.0 - 1.0 / (1.0 + 10.0 ** ((self.m * d + self.beta) / 400.0))
+/home/user/AI-agents/research/papers/p032/code/scaling.py:59: RuntimeWarning: overflow encountered in scalar power
+  return 1.0 - 1.0 / (1.0 + 10.0 ** ((self.m * d + self.beta) / 400.0))
+T1 679s [{"tau": 0.0, "rho": 0.5, "rho_c": 0.5, "Delta_window": [400, 800, 1600, 3200, 6400, 12800, 25600], "B_window": [18, 45, 102, 230, 500, 1090, 2420], "k_window": [4, 5, 4, 5, 5, 5, 5], "Delta_panel": [400, 800, 1600, 3200, 6400, 12800, 25600, 51200, 102400, 204800, 409600], "B_panel": [16, 56, 198, 684, 2378, 8256, 28272, 97364, 334512, 1152540, 3977848], "ratio": [0.8888888888888888, 1.2444444444444445, 1.9411764705882353, 2.973913043478261, 4.756, 7.574311926605505, 11.682644628099174], "slope_window_4largest": 1.131023197865496, "slope_panel_4largest_to25600": 1.7903395684674765, "slope_panel_4largest_to409600": 1.7842054650279473, "theory_panel": 2.0, "theory_window": 1.0, "theory_separation": 1.0}, {"tau": 0.3, "rho": 0.5, "rho_c": 0.4117647058823529, "Delta_window": [400, 800, 1600, 3200, 6400, 12800, 25600], "B_window": [21, 55, 135, 310, 723, 1617, 3633], "k_window": [6, 5, 5, 5, 6, 6, 6], "Delta_panel": [400, 800, 1600, 3200, 6400, 12800, 25600, 51200, 102400, 204800, 409600], "B_panel": [16, 52, 176, 589, 1927, 6278, 20274, 64640, 205448, 652095, 2062718], "ratio": [0.7619047619047619, 0.9454545454545454, 1.3037037037037038, 1.9, 2.665283540802213, 3.8824984539270253, 5.5805119735755575], "slope_window_4largest": 1.1813715861946295, "slope_panel_4largest_to25600": 1.7019606393449909, "slope_panel_4largest_to409600": 1.6654235646022153, "theory_panel": 1.7, "theory_window": 1.0, "theory_separation": 0.7}, {"tau": 0.6, "rho": 0.5, "rho_c": 0.28571428571428575, "Delta_window": [400, 800, 1600, 3200, 6400, 12800, 25600], "B_window": [27, 70, 165, 393, 903, 2073, 4676], "k_window": [6, 5, 5, 6, 6, 6, 7], "Delta_panel": [400, 800, 1600, 3200, 6400, 12800, 25600, 51200, 102400, 204800, 409600], "B_panel": [14, 48, 144, 432, 1271, 3649, 10416, 29274, 81480, 225790, 620816], "ratio": [0.5185185185185185, 0.6857142857142857, 0.8727272727272727, 1.099236641221374, 1.4075304540420819, 1.7602508441871683, 2.2275449101796405], "slope_window_4largest": 1.1916943360447723, "slope_panel_4largest_to25600": 1.5296415813586035, "slope_panel_4largest_to409600": 1.4689885543765921, "theory_panel": 1.4000000000000001, "theory_window": 1.0, "theory_separation": 0.4}, {"tau": 0.9, "rho": 0.5, "rho_c": 0.09090909090909088, "Delta_window": [400, 800, 1600, 3200, 6400, 12800, 25600], "B_window": [33, 80, 201, 471, 1101, 2577, 5691], "k_window": [6, 5, 6, 6, 6, 6, 7], "Delta_panel": [400, 800, 1600, 3200, 6400, 12800, 25600, 51200, 102400, 204800, 409600], "B_panel": [14, 40, 104, 270, 697, 1720, 4234, 10112, 24045, 56334, 130578], "ratio": [0.42424242424242425, 0.5, 0.5174129353233831, 0.5732484076433121, 0.6330608537693007, 0.6674427629026, 0.7439817255315411], "slope_window_4largest": 1.2011527711854801, "slope_panel_4largest_to25600": 1.3216147874591324, "slope_panel_4largest_to409600": 1.2300583715501279, "theory_panel": 1.0999999999999999, "theory_window": 1.0, "theory_separation": 0.09999999999999998}]
+Traceback (most recent call last):
+  File "/home/user/AI-agents/research/papers/p032/code/experiments_r3.py", line 420, in <module>
+    def t6():
+    
+  File "/home/user/AI-agents/research/papers/p032/code/experiments_r3.py", line 282, in t2
+    r[f"false_flags_f{f}"] = false_flags(r["fam"], R["n"], kr, r["t"], f)
+                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/AI-agents/research/papers/p032/code/experiments_r3.py", line 267, in false_flags
+    for j in range(1, n + 1):
+                      ~~^~~
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'

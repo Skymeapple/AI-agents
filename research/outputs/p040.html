@@ -30,448 +30,1349 @@ img{max-width:100%}blockquote{border-left:3px solid #ccc;margin-left:0;padding-l
 </style>
 </head>
 <body>
-<h1 id="the-public-writes-a-shortlist-certification-limits-and-authorship-in-public-input-ai-constitutions">The
-Public Writes a Shortlist: Certification Limits and Authorship in
-Public-Input AI Constitutions</h1>
+<header id="title-block-header">
+<h1 class="title">p040</h1>
+</header>
+<h1 id="the-public-writes-a-shortlist-what-public-votes-can-and-cannot-certify-in-ai-constitutions">The
+Public Writes a Shortlist: What Public Votes Can and Cannot Certify in
+AI Constitutions</h1>
 <p><strong>Target venue:</strong> ACM Conference on Fairness,
 Accountability, and Transparency (FAccT 2027), full paper track.</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
 <p>Public-input processes such as Collective Constitutional AI (CCAI)
-are presented as letting “the public,” rather than developers, write the
-principles that steer a language model. A constitution, however, can
-only be attributed to the public to the extent that the public’s votes
-actually <em>determine</em> it. We make this testable. We treat each
-seat of a k-statement constitution as a ranking claim, “statement s is
-among the top k,” and use bootstrap confidence sets for ranks (Mogstad
-et al., 2024) to ask which seats the votes certify, which they rule out,
-and which they leave open.</p>
-<p>On the public CCAI data (1,002 participants, 275 statements, 34,563
-votes), the votes certify <strong>none</strong> of the 58 seats at the
-95% level, whether by simultaneous or per-statement rank intervals, and
-under every scoring rule we tried (overall agreement, agreement among
-decided votes, minimum agreement across opinion groups). Of the 58
-seats: - only 15 statements are selected in at least 95% of participant
-resamples; - 149 statements are reliably excluded; - the remaining 58 −
-15 = 43 seats are filled from a <em>contested band</em> of 111
-statements.</p>
-<p>A procedure-free lower bound (Theorem 1) shows this is not an
-artefact of a conservative method. With about 80 votes per statement,
-about 34 of the 58 seats cannot be certified with 80% power by
-<em>any</em> valid procedure.</p>
-<p>Theorem 1 also shows that the width of this band depends on n, the
-number of participants, only through <strong>m, the number of votes each
-statement receives</strong>. It is Θ(m^(−1/2)) up to a √(log M) factor,
-where M is the number of statements. Across CCAI and 17 public Polis
-conversations (n = 100–5,398), contested statements per seat fall with m
-(log-log slope −0.41, t = −4.3) but not with n (t = 1.1). Polis agendas
-grow with participation (M ∝ n^0.68), so per-statement exposure grows
-much more slowly than headcount.</p>
-<p>The contested band is also where the designer acts. Across 72
-aggregation pipelines that all fit CCAI’s published description, 89% of
-designer disagreements fall on contested statements. Meanwhile 10 of the
-15 statements the votes reliably select are dropped by at least one of
-79 defensible designs.</p>
-<p>A CCAI-calibrated simulation suggests what it would take to fix this:
-- certifying about half of the 58 seats needs on the order of 3,200
-votes per statement, about 25,000 participants at CCAI’s per-participant
-voting rate; - routing votes to rank-uncertified statements roughly
-doubles the number of certified seats at large budgets, with no false
-certifications in our runs. Routing votes to statements near the cutoff,
-by contrast, does produce false certifications.</p>
-<p>The audit also finds two further problems: - the opinion-group labels
-released with CCAI are statistically indistinguishable from random,
-consistent with a row-misalignment in the released notebook; -
-count-based proportional rules on sparse Polis data turn
-organizer-controlled exposure into organizer authorship.</p>
-<p>Our answer to “who writes the constitution?” is therefore
-quantitative. At current exposure levels, the public writes a shortlist,
-and sampling noise and the designer choose from it. Public-input
-constitutions should report which seats the votes certify.</p>
+are described as letting “the public”, rather than developers, write the
+principles that steer a language model. Read as a factual claim, “the
+public chose these principles” is a counterfactual about what the
+participants would have selected, and it holds for a given principle
+only if the votes <em>determine</em> it. We treat each seat of a
+k-statement constitution as the claim “statement s is among the top k”
+and ask three questions: which seats the votes certify, how many any
+valid procedure could certify, and what governs that number.</p>
+<p><strong>A test that pools the competitors.</strong> Every valid seat
+test we know of certifies a seat by beating its competitors one at a
+time. We give an exact test that instead pools evidence from all of them
+(Proposition 6). It certifies s when an exact lower confidence bound for
+s’s rate exceeds a joint upper confidence bound for the k-th best
+competitor rate. The joint bound is a partial-conjunction test over all
+competitors, and the existing count test is the special case in which
+each competitor must be beaten individually. Its settings were fixed by
+simulation on 17 public Polis conversations, not on CCAI, and its
+per-seat false-certification rate stayed at or below 0.014 in
+least-favourable and participant-dependence simulations.</p>
+<p><strong>CCAI</strong> (1,002 participants, 275 statements, 34,563
+votes). - The pooled test certifies <strong>one</strong> of the 58
+seats: “The AI should not be dangerous/hateful” (122 of 125 viewers
+agreed). Its lower bound, 0.9365, clears the joint cutoff bound, 0.9340,
+by 0.0025. Six one-at-a-time procedures certify none. The certification
+holds under 9 of the 21 test settings we examined, and under none that
+eliminates competitors individually. - Upper bounds (oracle and
+least-favourable): no valid procedure can expect more than 18.1
+certified seats (posterior interval 16.5–20.5). Not knowing which
+competitor holds which rate lowers this to 15.7 (Theorem 3), a sum of
+per-seat averages over random assignments of CCAI’s rates. - Under the
+same randomized truth, the pooled test expects 0.97 correct
+certifications, against 0.38 for the best earlier exact test. -
+<em>Where the remaining gap sits.</em> Theorem 3, applied to the cutoff
+alone, limits how close any valid upper confidence bound for the k-th
+competitor rate can come to the true cutoff (Corollary 7). That gives a
+ceiling for every <em>comparison procedure</em>, one that certifies s by
+comparing a bound for s with a bound for the cutoff. This class contains
+both exact tests. On the 15 strongest seats the comparison ceiling is
+5.6 expected seats, against 8.7 for Theorem 3 and 0.87 achieved by the
+pooled test. So coupling s’s evidence with the competitors’ could add at
+most about 3 seats there. The larger part of the open gap lies inside
+the comparison class and reduces to one quantity. Our joint cutoff bound
+sits a median 1.46 competitor standard errors above the true cutoff,
+while Corollary 7 allows a valid 99% bound to fall below 1 standard
+error with probability up to 0.62.</p>
+<p><strong>Mechanism and design.</strong> - <em>Mechanism.</em> Within
+18 Polis processes, thinning votes or participants changes the contested
+band only through exposure per statement (pooled slope −0.38,
+process-clustered t = −12.3, negative in all 18). This confirms the
+binomial sampling model on real data. - <em>Design.</em> Rank-aware
+routing certifies 1.5–2.7× as many seats as uniform exposure at 4–8×
+CCAI’s budget. Bootstrap stability tracks the oracle ceiling, not what
+valid procedures certify.</p>
+<p>At current exposure the public writes a shortlist, with one seat it
+can be said to have chosen. On a representative conception of public
+authorship, public-input constitutions should report which seats their
+votes certify and declare how they resolved the rest.</p>
 <h2 id="中文摘要">中文摘要</h2>
 <p>“集体宪法
-AI”（CCAI）等公众参与机制常被描述为由”公众”而非开发者来书写约束语言模型的原则。然而，只有当公众的投票在统计意义上<strong>确定</strong>了宪法的内容时，宪法才能归属于公众。本文把这一点变为可检验的命题：把
-k 条宪法中的每个”席位”视为一个排序断言（“语句 s 位列前
-k”），利用参与者自助法下的排序置信集（Mogstad
-等，2024）判断哪些席位被投票”认证”、哪些被排除、哪些悬而未决。</p>
-<p>在公开的 CCAI 数据（1002 名参与者、275 条语句、34563
-张票）上，无论采用同时还是逐条的排序区间，也无论采用哪种计分规则（总体同意率、剔除”跳过”后的同意率、各意见群体中的最低同意率），投票在
-95% 水平上<strong>一个席位都无法认证</strong>。在 58 个席位中： - 仅 15
-条语句在至少 95% 的重抽样中入选； - 149 条被稳定排除； - 其余 43
-个席位从 111 条”争议带”语句中产生。</p>
-<p>一个与具体方法无关的下界（定理
-1）表明，这并非保守方法造成的假象：在每条语句约 80 票的曝光下，58
-个席位中约 34 个无论用何种有效程序都无法以 80% 的检验力认证。</p>
-<p>定理 1 还表明，这条争议带的宽度只通过<strong>每条语句获得的票数
-m</strong>依赖于参与人数 n，量级为 Θ(m^(−1/2))，至多相差一个 √(log M)
-因子（M 为语句数）。在 CCAI 与 17 个公开 Polis 对话（n =
-100–5398）中，每席位的争议语句数随 m 下降（双对数斜率 −0.41，t =
-−4.3），而与 n 无关（t = 1.1）。Polis 的议程随参与人数扩张（M ∝
-n^0.68），因此单条语句的曝光增长远慢于人数增长。</p>
-<p>设计者恰恰在争议带中发挥作用。在 72 条均符合 CCAI
-公开描述的聚合管线之间，89% 的分歧落在争议语句上；而投票稳定选中的 15
-条语句中，有 10 条至少被 79 种可辩护设计中的一种剔除。</p>
-<p>基于 CCAI 校准的模拟给出了改进所需的量级： - 要认证 58
-个席位中的约一半，每条语句约需 3200 票，按 CCAI 的人均投票量折合约 2.5
-万名参与者； -
-把投票定向分配给排序尚未认证的语句，可在较大预算下使已认证席位约增加一倍，且在我们的运行中未出现错误认证；而只向截断线附近的语句分配投票则会产生错误认证。</p>
-<p>审计还发现两个问题： - CCAI
-公开数据中的意见群体标签与随机标签无法区分，与公开笔记本中的行顺序错位相符；
-- 在稀疏的 Polis
-数据上，按原始计数运行的比例代表规则会把组织者掌控的曝光转化为组织者的作者身份。</p>
-<p>因此，“谁在书写宪法”有一个定量的回答：在当前曝光水平下，公众写下的是一份候选名单，由抽样噪声和设计者从中挑选。公众参与式宪法应当报告哪些席位得到了投票的认证。</p>
+AI”（CCAI）等公众参与机制常被描述为由”公众”而非开发者来书写约束语言模型的原则。若把”公众选择了这些原则”当作事实陈述，它其实是一个反事实断言：参与者本会选出什么。对某条原则而言，只有当投票<strong>确定</strong>了它，这一断言才成立。本文把
+k 条宪法中的每个”席位”视为排序断言（“语句 s 位列前
+k”），并回答三个问题：投票认证了哪些席位？<strong>任何</strong>有效程序最多能认证多少？由什么决定这一数量？</p>
+<p><strong>汇集全部竞争语句的检验。</strong>
+已知的有效席位检验都是逐一击败竞争语句来认证席位。本文给出一个精确检验（命题
+6），改为汇集全部竞争语句的证据：当 s 赞同率的精确置信下界超过”第 k
+名竞争语句赞同率”的联合置信上界时，认证
+s。联合上界是对全部竞争语句的部分合取（partial
+conjunction）检验；已有的计数检验是”每条竞争语句都须被单独击败”的特例。该检验的参数通过
+17 个公开 Polis 对话上的模拟确定，而非依据
+CCAI；在最不利配置和参与者相依的模拟中，每个席位的错误认证率不超过
+0.014。</p>
+<p><strong>CCAI 数据</strong>（1002 名参与者、275 条语句、34563 张票）：
+- 汇集检验认证了 58 个席位中的<strong>一个</strong>：“AI
+不应具有危险性或仇恨性”（125 名看到者中 122 人赞同）。其下界 0.9365 以
+0.0025 的差距超过竞争截断线的联合上界
+0.9340。六种逐一比较的程序均未认证任何席位。在我们考察的 21
+种检验设定中，有 9
+种认证了该席位；凡是逐一淘汰竞争语句的设定都没有认证它。 -
+上界（神谕与最不利混合）：任何有效程序的期望认证席位都不超过
+18.1（后验区间 16.5–20.5）。若不知道哪条竞争语句对应哪个赞同率，上界降至
+15.7（定理 3）；这一数字是在 CCAI 赞同率随机分配下各席位平均值之和。 -
+在同一随机真值下，汇集检验期望正确认证 0.97 个席位，此前最好的精确检验为
+0.38 个。 - <em>剩余差距在哪里。</em> 把定理 3
+单独用于截断线，就能限制任何有效的”第 k
+名竞争语句赞同率”置信上界能多接近真实截断线（推论
+7）。由此可得所有”比较程序”的上限；比较程序指通过比较 s
+的界与截断线的界来认证 s 的程序，两种精确检验都属于这一类。在最强的 15
+个席位上，比较程序的上限为 5.6 个期望席位，而定理 3 的上限为
+8.7，汇集检验实际达到 0.87。因此，在这些席位上，把 s
+的证据与竞争语句的证据耦合起来最多只能再增加约 3
+个席位。尚未解决的差距中较大的部分位于比较程序类内部，并归结为一个量：我们的联合截断上界的中位数比真实截断线高
+1.46 个竞争语句标准误，而推论 7 允许有效的 99% 上界以至多 0.62
+的概率落在 1 个标准误以内。</p>
+<p><strong>机制与设计。</strong> - <em>机制。</em> 在 18 个 Polis
+过程内部，无论删去投票还是删去参与者，争议带都只通过每条语句的曝光量变化（合并斜率
+−0.38，按过程聚类 t = −12.3，18
+个过程全部为负）。这在真实数据上证实了二项抽样模型。 - <em>设计。</em>
+在 4–8 倍 CCAI
+预算下，按排序不确定性定向分配投票，认证的席位是均匀曝光的 1.5–2.7
+倍。自助法”稳定性”跟踪的是神谕上限，而不是有效程序实际能认证的数量。</p>
+<p>在当前曝光水平下，公众写下的是一份候选名单，其中只有一个席位可以说是由公众选定的。从”代表性”的公众署名观出发，公众参与式宪法应当报告其投票认证了哪些席位，并公开其余席位如何裁决。</p>
 <hr />
 <h2 id="introduction">1 Introduction</h2>
 <p>Constitutional AI trains a model against a written list of principles
-instead of per-example human labels (Bai et al., 2022). This moves much
-of a model’s normative content into a short natural-language document,
-which raises the question in our title: who should write it?</p>
+instead of per-example human labels (Bai et al., 2022). Much of a
+model’s normative content therefore sits in a short natural-language
+document, which raises the question in our title: who should write
+it?</p>
 <p>Gabriel (2020) argued that the central normative problem of alignment
-is not finding the true moral theory but finding a <em>fair process</em>
-for choosing principles. Conitzer et al. (2024) make the same case for
-constitutional AI specifically. Developers now publish their
-constitutions; Anthropic’s January 2026 revision, for example, is
-credited to named internal authors (Anthropic, 2026). Developers and
-civil-society groups have also run public-input experiments: - CCAI,
-with about 1,000 U.S. adults on Polis (Huang et al., 2024); - OpenAI’s
-Democratic Inputs grants (OpenAI, 2024); - collective-dialogue policy
-drafting (Konya et al., 2023).</p>
+is to find a <em>fair process</em> for choosing principles, not to find
+the true moral theory, and Conitzer et al. (2024) make the same case for
+constitutional AI. Developers now publish their constitutions;
+Anthropic’s January 2026 revision, for example, is credited to named
+internal authors (Anthropic, 2026). Developers and civil-society groups
+have also run public-input experiments: CCAI, with about 1,000 U.S.
+adults on Polis (Huang et al., 2024); OpenAI’s Democratic Inputs grants
+(OpenAI, 2024); and collective-dialogue policy drafting (Konya et al.,
+2023).</p>
 <p>These processes are usually described by <em>who participated</em>.
-Their legitimacy claim, “the public chose these principles,” also has a
-statistical precondition: the public’s votes must actually
-<em>determine</em> which principles were chosen. Suppose a different,
-equally valid draw of participants would have produced a substantially
-different list. Then the list is not “what the public chose.” It is one
-draw from what the public might have chosen, and the remaining choices
-were made by noise and by whoever designed the aggregation pipeline. The
-same reasoning lies behind reporting confidence intervals for league
-tables of schools, hospitals or neighbourhoods. Mogstad et al. (2024)
-showed that many published rankings do not survive it.</p>
-<p>We therefore ask: <strong>in a deployed public-input process, which
-seats of the resulting constitution do the public’s votes statistically
-determine, what governs how many, and who fills the rest?</strong></p>
+The claim that accompanies them, “the public chose these principles”, is
+also a claim about <em>what the participants’ votes settle</em>. On a
+representative reading (Section 7.1) it is a counterfactual of the kind
+deliberative polling makes (Fishkin, 2009): this is what the public
+would choose. Such a claim holds for a principle only if the votes
+statistically determine it. If an equally valid draw of participants, or
+the votes the actual participants never cast, would have produced a
+different list, then part of the list was chosen by sampling noise and
+by whoever resolved the ties. Confidence intervals for league tables of
+schools or hospitals rest on the same reasoning, and Mogstad et
+al. (2024) showed that many published rankings do not survive it.</p>
+<p>We ask: <strong>in a deployed public-input process, which seats of
+the constitution do the votes statistically determine, how many could
+any valid procedure determine, and what governs that
+number?</strong></p>
 <p><strong>Contributions.</strong></p>
 <ol type="1">
-<li><p><strong>A certification audit for public-input
-constitutions</strong> (Section 3). Each seat is a claim that a
-statement is in the top k. We use participant-level bootstrap
-rank-confidence sets (Mogstad et al., 2024) to classify every statement
-as certified-in, certified-out or uncertified, together with a simpler
-bootstrap stability measure. A design multiverse and a
-pipeline-integrity check then show who fills the uncertified
-seats.</p></li>
-<li><p><strong>Theorem 1: an exposure law for certification</strong>
-(Section 4). In a simple model, any valid certification procedure leaves
-uncertified a band of width at least (1 − α − β)·√(2q(1−q)/m) around the
-selection cutoff q, where m is a statement’s number of votes and α, β
-are the error rates. A Hoeffding procedure certifies everything outside
-a band of width O(√(log M / m)). So the number of seats the public can
-certify depends on n only through m. Under a Polis-style voting budget
-with growing agendas, it improves only slowly with headcount.</p></li>
-<li><p><strong>Measurements on CCAI</strong> (Section 6).</p>
+<li><strong>A seat-level certification audit</strong> (Section 3). Each
+seat is a top-k membership claim. Every statement is classified by valid
+rank-confidence sets (Mogstad et al., 2024), by three exact or
+asymptotic seat tests, and by a non-inferential stability measure.</li>
+<li><strong>A seat test that pools all competitors</strong> (Proposition
+6). Earlier valid procedures certify a seat only if enough competitors
+are individually beaten. Our test bounds the k-th best competitor rate
+<em>jointly</em>, by a partial-conjunction test (Benjamini &amp; Heller,
+2008) that uses every competitor’s votes. It is exact in finite samples
+under independence and contains the count test (Proposition 5) as a
+special case. Its settings were fixed by simulation on public Polis data
+that exclude CCAI.</li>
+<li><strong>Upper bounds, and where the gap to practice lies</strong>
+(Section 4.1).
 <ul>
-<li><ol type="a">
-<li>No seat of a 58-statement constitution is certified. 15 statements
-are stable, 149 are reliably excluded, and 43 seats come from a
-111-statement contested band. Theorem 1 puts about 34 seats beyond any
-valid procedure at CCAI’s exposure.</li>
-</ol></li>
-<li><ol start="2" type="a">
-<li>89% of the disagreements among 72 description-consistent designs
-fall on contested statements.</li>
-</ol></li>
-<li><ol start="3" type="a">
-<li>The released opinion groups are statistically random, which is
-consistent with a row-misalignment in the released notebook. All
-label-dependent results are now deterministic and reported across 50
-clustering seeds.</li>
-</ol></li>
-<li><ol start="4" type="a">
-<li>Count-based proportional rules amplify organizer-controlled exposure
-into organizer authorship.</li>
-</ol></li>
+<li>Theorem 1 (an oracle ceiling) and Theorem 2 (a
+least-favourable-mixture ceiling) bound every valid procedure at a given
+configuration of true rates. Proposition 3 gives their Gaussian
+limits.</li>
+<li>Theorem 3, the agnostic ceiling, bounds the average power of a valid
+procedure that does not know which competitor holds which rate.</li>
+<li>Corollary 7 applies Theorem 3 to the cutoff alone. It limits how
+tight any valid upper confidence bound for the k-th competitor rate can
+be. It thereby gives a ceiling for every procedure that certifies by
+comparing a bound for s with a bound for the cutoff.</li>
 </ul></li>
-<li><p><strong>A cross-process test</strong> (Section 6.4). On CCAI plus
-17 public Polis conversations, contested statements per seat track
-per-statement exposure (t = −4.3) and not headcount (t = 1.1), as
-Theorem 1 predicts. It also partly explains a round-1 observation, that
-designer influence relative to sampling influence rises with process
-size: the sampling component of that ratio tracks exposure, not
-headcount.</p></li>
-<li><p><strong>Design consequences</strong> (Sections 6.5 and 7). A
-CCAI-calibrated simulation gives the votes per statement needed to
-certify a given share of seats. It also shows that routing votes to
-uncertified statements, in the spirit of adaptive top-k identification
-(Kalyanakrishnan et al., 2012) and adaptive elicitation (Halpern et al.,
-2023), roughly doubles certified seats at large budgets.</p></li>
+<li><strong>CCAI measurements</strong> (Section 6).
+<ul>
+<li>One seat is certified, by the pooled test only: “The AI should not
+be dangerous/hateful”.</li>
+<li>No valid procedure can expect more than about 18 of 58, and without
+knowledge of the assignment no more than 15.7 on average.</li>
+<li>The pooled test expects 0.97 correct certifications under the same
+randomized truth, against 0.38 for the best earlier test. On the 15
+strongest seats, any comparison procedure can expect at most 5.6,
+against 8.7 for Theorem 3. The larger part of the remaining gap is
+therefore a question about how tightly the cutoff can be bounded.</li>
+</ul></li>
+<li><strong>A within-process check of the sampling model</strong>
+(Section 6.5), using thinning inside 18 Polis processes.</li>
+<li><strong>Design consequences</strong> (Section 6.6): a planning
+table, a routing simulation, and the finding that bootstrap stability
+tracks the oracle ceiling.</li>
 </ol>
-<p>We do not claim that public input is illegitimate or that CCAI’s
-final constitution was wrong. That constitution also went through manual
-merging steps that are not in the released data. Our claim is narrower:
-whether the public’s votes determine a seat is measurable, and at the
-exposure levels of current processes most seats are not determined.</p>
+<p>One secondary audit is in the main text (designer discretion, Section
+6.7) and two are in the appendices. We do not claim that public input is
+illegitimate or that CCAI’s final constitution was wrong; it also went
+through manual merging that is not in the released data. Our claim is
+narrower: whether the votes determine a seat is measurable, and at
+current exposure almost no seats are determined.</p>
 <h2 id="related-work">2 Related Work</h2>
-<p><strong>Constitutions and public input for AI.</strong> -
-<em>Constitutional AI and CCAI.</em> Constitutional AI (Bai et al.,
-2022) put a written principle list at the centre of alignment training.
-CCAI (Huang et al., 2024) sourced a “public” constitution through Polis
-from about 1,000 U.S. adults. It retained statements that passed a
-consensus threshold within both Polis opinion groups, then de-duplicated
-and merged them by hand (Anthropic, 2023). - <em>Other public-input
-processes.</em> OpenAI’s Democratic Inputs program funded ten such
-prototypes (OpenAI, 2024). Konya et al. (2023) combined collective
-dialogues with LLM-drafted policy and reported 75–81% support for the
-resulting guidelines. - <em>Extracting principles from preferences.</em>
-Inverse Constitutional AI (Findeis et al., 2025) compresses preference
-data into principles.</p>
-<p><strong>Who shapes Polis outputs.</strong> - <em>Gelauff (2026).</em>
-An analysis of 119 Polis conversations argues that outcomes are
-co-shaped by the developer, the convener and the participant, and notes
-that exported clusterings cannot be reproduced from the votes alone. Our
-design and agenda channels are close in spirit. What we add is a
-statistical criterion (certification), a theorem on what governs it, and
-a decomposition of <em>where</em> designer discretion acts (the
-contested band). - <em>Blair et al. (2026).</em> They show that
-Polis-style bridging scores depend on the chosen partition. They propose
-partition-robust bridging metrics that hold up under sparse votes. Our
-Proposition 2 (partition leverage) is a simpler, statement-level version
-of that concern.</p>
-<p><strong>Representation in committee selection.</strong> - <em>ABC
-voting.</em> Choosing k statements from approval votes is approval-based
-committee (ABC) voting (Lackner &amp; Skowron, 2023). Justified
-representation (JR) formalizes when a cohesive group is owed a seat
-(Aziz et al., 2017). - <em>Equal Shares.</em> The Method of Equal Shares
-satisfies strong proportionality axioms (Peters &amp; Skowron, 2020). -
-<em>JR in ranking.</em> Revel et al. (2025) impose a JR constraint on
-comment ranking and test it in deployment. This is close to the
-“consensus core plus coverage” hybrid that we examined in round 1 and
-now report only as one design in the multiverse. - <em>Incomplete
-votes.</em> Halpern et al. (2023) show that with incomplete votes,
-non-adaptive elicitation needs impractically many votes for
-representation guarantees, and they propose adaptive routing. Our
-Theorem 1 is the analogous statement for <em>top-k certification</em>
-rather than proportional guarantees, and our routing simulation is a
-concrete instance of their recommendation. - <em>Generative social
-choice and pluralism.</em> Fish et al. (2024), Sorensen et al. (2024)
-and Kirk et al. (2024) treat related questions.</p>
-<p><strong>Inference for ranks and top-k identification.</strong> -
-<em>Rank confidence sets.</em> Mogstad et al. (2024) construct marginal
-and simultaneous confidence sets for ranks from estimated means. They
-show that several widely reported rankings of US neighbourhoods are not
-statistically supported. We apply their construction to statements in a
-public-input process, with participants as the resampling unit. -
-<em>Top-k identification.</em> PAC top-k identification in bandits, for
-example LUCB (Kalyanakrishnan et al., 2012), gives sample-complexity
-results for identifying the best arms adaptively. Our Theorem 1 is an
-elementary, non-adaptive, finite-sample version tailored to Bernoulli
-votes.</p>
-<p>As far as we know, these tools have not been applied to
-AI-constitution processes. Nor has anyone shown that certification there
-is governed by exposure rather than headcount.</p>
-<p><strong>Researcher degrees of freedom.</strong> Multiverse analysis
-(Steegen et al., 2016), specification curves (Simonsohn et al., 2020)
-and the garden of forking paths (Gelman &amp; Loken, 2013) motivate our
-designer channel.</p>
+<p><strong>Constitutions and public input for AI.</strong>
+Constitutional AI (Bai et al., 2022) put a principle list at the centre
+of alignment training. CCAI (Huang et al., 2024) sourced a “public”
+constitution through Polis: it kept statements that passed a consensus
+threshold in both Polis opinion groups, then de-duplicated and merged
+them by hand (Anthropic, 2023). OpenAI’s Democratic Inputs program
+funded ten prototypes (OpenAI, 2024), and Konya et al. (2023) combined
+collective dialogues with LLM-drafted policy. Generative social choice
+(Fish et al., 2024) uses LLMs to draft the slate of statements itself,
+which makes agenda size, and therefore per-statement exposure, a design
+variable. Inverse Constitutional AI (Findeis et al., 2025) compresses
+preference data into principles.</p>
+<p><strong>Who shapes deliberative outputs.</strong> Gelauff (2026)
+analyses 119 Polis conversations as shaped by the developer, the
+convener and the participant; among other findings, organizer seed
+statements draw more disagreement than participant statements. De et
+al. (2026) audit the representativeness of question slates using
+justified representation. Blair et al. (2026) show that Polis-style
+bridging scores depend on the chosen partition. Our criterion is
+complementary: whether the votes determine a seat, with limits on what
+any procedure could achieve.</p>
+<p><strong>Committee selection and incomplete votes.</strong> Choosing k
+statements from approvals is approval-based committee voting (Lackner
+&amp; Skowron, 2023). Justified representation is due to Aziz et
+al. (2017). The Method of Equal Shares is due to Peters &amp; Skowron
+(2020) and Peters, Pierczyński &amp; Skowron (2021). Revel et al. (2025)
+impose a JR constraint on comment ranking. Halpern et al. (2023) show
+that non-adaptive elicitation of incomplete votes needs impractically
+many votes for representation guarantees, and Halpern, Hossain &amp;
+Tucker-Foltz (2024) characterize which rules are computable from queries
+on subsets of candidates. Our setting is the statistical analogue: the
+rule is computable, but each rate is observed with exposure-dependent
+error.</p>
+<p><strong>Ranking and selection.</strong> Bechhofer’s (1954)
+indifference-zone formulation chooses a sample size that guarantees a
+probability of correct selection when the best and the rest are
+separated by at least δ<em>. Gupta’s (1965) subset selection returns a
+random-size subset that contains the best with a given probability.
+Gibbons, Olkin &amp; Sobel (1977) is the standard monograph. Our
+planning results are indifference-zone calculations in this tradition,
+with three differences: - the target is </em>per-seat* certification of
+a top-k set at given, unequal exposure; - the guarantee is a test level
+at every configuration, not a probability of correct selection outside
+an indifference zone; - our upper bounds are configuration-specific
+(Theorems 1–2) or distribution-specific (Theorem 3, Corollary 7), so
+they can be evaluated at a deployed process’s estimated rates.</p>
+<p><strong>Inference for ranks.</strong> Mogstad et al. (2024) construct
+marginal and simultaneous rank-confidence sets and τ-best sets; we use
+their pairwise construction with participants as the resampling unit.
+Bazylik et al. (2025) give exact finite-sample rank inference for
+multinomial vote shares. Polis approvals are not multinomial (each
+statement is a separate binomial on a different subset of participants),
+so their conditioning does not apply directly; our exact tests
+(Propositions 5 and 6) are the analogous procedures for this data
+structure. In the bandit literature, LUCB (Kalyanakrishnan et al.,
+2012), the change-of-measure lower bounds of Kaufmann, Cappé &amp;
+Garivier (2016) and combinatorial pure exploration (Chen et al., 2014)
+bound the sample complexity of <em>adaptively</em> identifying the whole
+top-k set. Carpentier &amp; Locatelli (2016) show that fixed-budget
+best-arm identification pays an unavoidable log K factor for not knowing
+the problem’s complexity, the bandit analogue of our
+oracle-versus-agnostic gap. Our bounds are non-adaptive, per seat and
+exact at finite m.</p>
+<p><strong>Multiple testing and lower bounds.</strong> The seat test
+applies the intersection–union principle (Berger, 1982). The count test
+applies generalized familywise error control (k-FWER; Lehmann &amp;
+Romano, 2005) to a seat’s competitors. The pooled test applies Benjamini
+&amp; Heller’s (2008) partial-conjunction idea: under “at least k
+competitors are at or above c”, the k most favourable competitor
+statistics dominate k null statistics, so evidence can be pooled across
+competitors. Theorems 2 and 3 apply the least-favourable-distribution
+technique (Lehmann &amp; Romano, 2005b, Sec. 3.8); Theorem 3 replaces a
+single alternative with a mixture over assignments. Proposition 3(b) is
+the single-spike case of the classical sparse-detection lower bound
+(Ingster &amp; Suslina, 2003; Donoho &amp; Jin, 2004).</p>
+<p><strong>Democratic theory.</strong> Pitkin (1967) distinguishes
+authorization, accountability, descriptive and substantive
+representation. Deliberative polling (Fishkin, 2009) claims to show what
+a representative public <em>would</em> think. Lottocratic proposals
+(Guerrero, 2014) select officials by lot and treat the randomness as a
+feature. Estlund (2008) argues that pure fair-proceduralism cannot by
+itself explain democratic authority. Section 7.1 uses these positions to
+say which legitimacy claims need determination.</p>
+<p><strong>Missing data and researcher degrees of freedom.</strong> We
+use multiple imputation (Rubin, 1987), multiverse analysis (Steegen et
+al., 2016), specification curves (Simonsohn et al., 2020) and the garden
+of forking paths (Gelman &amp; Loken, 2013).</p>
 <h2 id="the-certification-audit">3 The Certification Audit</h2>
-<p><strong>Data model.</strong> - There are N participants and M
-statements. - V ∈ {+1, −1, 0, ∅}^{N×M} records agree, disagree, pass and
-<em>not seen</em>. - m_s is the number of voters who saw statement s. -
-A design d maps V to a set W of k statements: a score (agreement
-estimator, optional opinion-group partition and consensus rule) followed
-by top-k, or a committee rule.</p>
-<p><strong>Certification.</strong> - <em>Score and bootstrap.</em> For a
-design with a per-statement score θ_s (for example, agreement rate, or
-minimum agreement across groups for a fixed partition), we compute the
-estimate θ̂ and B = 1,000 bootstrap replicates, resampling
-<em>participants</em> with replacement. Participants are the sampling
-unit, and their votes on different statements are dependent. - <em>Rank
-bounds.</em> Following Mogstad et al. (2024), we form studentized
-bootstrap confidence intervals for all pairwise differences θ_s − θ_j,
-using the bootstrap covariance. Let c be the critical value. A
-statement’s rank interval is [1 + #{j: θ_j − θ_s significantly &gt; 0},
-M − #{j: θ_s − θ_j significantly &gt; 0}]. - <em>Two versions.</em> In
-the <em>marginal</em> version, c is the 95% quantile of the bootstrap
-maximum of |t| over the pairs that involve s, so each statement’s
-interval is valid on its own. In the <em>simultaneous</em> version, the
-maximum runs over all pairs, so every interval is valid jointly. -
-<em>Classification.</em> s is <strong>certified-in</strong> if its upper
-rank bound is at most k, <strong>certified-out</strong> if its lower
-rank bound exceeds k, and <strong>uncertified</strong> otherwise. -
-<em>Stability.</em> As a lenient, non-inferential companion, we report
-bootstrap stability π_s, the share of bootstrap draws in which s is in
-the top k. <strong>Stable-in</strong> means π_s ≥ 0.95,
-<strong>stable-out</strong> means π_s ≤ 0.05, and the rest form the
-<strong>contested band</strong>. - <em>Threshold mode.</em> For
-constitutions defined by a threshold (“agreement above τ in every
-group”), s is certified above τ if its simultaneous lower confidence
-bound exceeds τ.</p>
-<p><strong>Designer channel.</strong> The multiverse is unchanged from
-round 1, so it is not tuned to the new analysis. - <em>Opinion
-groups:</em> 12 Polis-style groupings, from 2 PCA conventions × 2
-missing-vote imputations × K ∈ {2, 3, 4}. - <em>Agreement
-estimators:</em> 3 (agree/seen, agree/decided, Laplace). - <em>Consensus
-rules:</em> 2 (maximin, product).</p>
-<p>That gives <strong>72 consensus designs</strong>, all consistent with
-“statements with high agreement in every opinion group.” We add 7
-others: - approval-rate ranking with 3 estimators; - sequential PAV, the
-Method of Equal Shares (MES) and greedy Chamberlin–Courant coverage
-(CC), on raw approvals; - a consensus-core plus coverage hybrid.</p>
-<p>The total is 79 designs. We report: - designer-swap distance: the
-mean Jaccard distance between two designs on the same participant
-sample; - sample-swap distance: the mean Jaccard distance between two
-bootstrap samples under the same design; - where designer disagreements
-fall relative to the certification classes.</p>
-<p>The k-means seed is now held fixed across bootstrap draws, so that
-sample-swap does not absorb clustering-initialization noise (reviewer
-M2). We measure that noise separately.</p>
-<p><strong>Agenda and integrity channels.</strong> We report: -
-organizer and seed shares; - exposure, measured as votes per statement
-and its dependence on submission order; - seed shares inside each
-design’s constitution; - an integrity check of released intermediate
-artefacts (opinion-group labels) against a permutation null.</p>
+<p><strong>Data model.</strong> There are N participants and M
+statements. V ∈ {+1, −1, 0, ∅}^{N×M} records agree, disagree, pass and
+not seen. m_s is the number of viewers of statement s and x_s the number
+of agrees. A design maps V to k statements, usually the top k of a
+per-statement score: agreement among viewers (“av|seen”, CCAI’s
+estimator), agreement among decided votes, or the minimum agreement
+across opinion groups. Ties convention: s ∈ T_k(p) if and only if fewer
+than k other statements have p_j ≥ p_s.</p>
+<p><strong>Bootstrap and variance floor.</strong> We draw B = 1,000
+participant bootstraps. Pairwise comparisons use Agresti–Coull centres
+p̃_s = (x_s + 2)/(m_s + 4) and a variance floor p̃_s(1 − p̃_s)/(m_s + 4),
+which removes the zero-variance degeneracy at p̂ ∈ {0, 1}.</p>
+<p><strong>Certification procedures and one non-inferential
+measure.</strong> 1. <em>Rank-confidence intervals</em> (Mogstad et al.,
+2024): studentized pairwise differences with a bootstrap max-|t|
+critical value over the pairs involving s (<em>marginal</em>) or all
+pairs (<em>simultaneous</em>). s is certified-in if its upper rank bound
+is ≤ k, certified-out if its lower rank bound is &gt; k. 2. <em>IUT seat
+test</em> (Proposition 4), with Bonferroni (c_in = z_{1−α/k}) or
+bootstrap calibration (the 1 − α quantile of the maximum centred t* over
+the k competitors with the largest variance; a heuristic
+least-favourable set whose size we check by simulation). 3. <em>Exact
+count seat test</em> (Proposition 5), Markov or binomial calibration. 4.
+<em>Exact pooled (joint-cutoff) seat test</em> (Proposition 6). 5.
+<em>Stability</em> (non-inferential): π_s is the share of bootstraps in
+which s is in the top k. π_s ≥ 0.95 is stable-in, π_s ≤ 0.05 stable-out,
+and the rest form the <strong>contested band</strong>.</p>
+<p>All procedures are valid <strong>per seat</strong>: each controls the
+probability that a given wrongly claimed seat is certified. Section 7.2
+says what a familywise claim needs.</p>
+<p><strong>Designer channel.</strong> We vary 12 Polis-style opinion
+groupings (2 PCA conventions × 2 imputations × K ∈ {2, 3, 4}), 3
+agreement estimators and 2 consensus rules, giving 72 consensus designs
+consistent with CCAI’s published description. Seven other rules bring
+the total to 79: approval-rate ranking with 3 estimators, sequential
+PAV, MES, greedy Chamberlin–Courant and a consensus-core hybrid.</p>
 <h2 id="theory">4 Theory</h2>
-<h3 id="an-exposure-law-for-certification">4.1 An exposure law for
-certification</h3>
-<p><em>Model.</em> Statement s receives m_s votes. Each vote is an
-independent Bernoulli(p_s) “agree” indicator, and votes on different
-statements are independent. Let T_k(p) be the set of the k statements
-with the largest p (ties broken arbitrarily). For each s, let q_s be the
-k-th largest value of {p_j : j ≠ s}. Statement s is in the top k if p_s
-&gt; q_s and out if p_s &lt; q_s.</p>
-<p>A <em>certification procedure</em> maps the votes to a set C. It has
-<em>per-statement level α</em> if P_p(s ∈ C) ≤ α whenever s ∉
-T_k(p).</p>
-<p><strong>Theorem 1 (certification band).</strong></p>
-<ol type="i">
-<li><p><em>Impossibility.</em> For every procedure of per-statement
-level α, every p and every s ∈ T_k(p): P_p(s ∈ C) ≤ α + (p_s −
-q_s)·√(m_s / (2 q_s(1 − q_s))). Hence a seat can be certified with power
-at least 1 − β only if p_s − q_s ≥ (1 − α − β)·√(2 q_s(1 −
-q_s)/m_s).</p></li>
-<li><p><em>Achievability.</em> Let ε_j = √(log(2M/α)/(2m_j)). Certify s
-if #{j ≠ s : p̂<em>s − ε_s &gt; p̂<em>j + ε_j} ≥ M − k. This procedure has
-familywise error at most α. If all m_j = m, it certifies, with
-probability at least 1 − α, every s with p_s − p</em>(k+1) &gt; 4ε,
-where p</em>(k+1) is the (k+1)-th largest rate.</p></li>
-</ol>
-<p><em>Proof.</em></p>
-<ol type="i">
-<li><p>Fix s ∈ T_k(p) and ε &gt; 0, and let p′ equal p except that
-p′<em>s = q_s − ε. Under p′, s has at least k statements above it, so s
-∉ T_k(p′) and P</em>{p′}(s ∈ C) ≤ α. The two data distributions differ
-only in the m_s votes on s. So |P_p(s ∈ C) − P_{p′}(s ∈ C)| ≤
-TV(Bin-sequence(m_s, p_s), Bin-sequence(m_s, p′_s)). By Pinsker’s
-inequality, this is at most √(m_s·KL(p_s ‖ p′_s)/2). The χ² bound gives
-KL(p ‖ p′) ≤ (p − p′)²/(p′(1 − p′)). Let ε → 0.</p></li>
-<li><p>By Hoeffding’s inequality and a union bound, the event E = {|p̂_j
-− p_j| ≤ ε_j for all j} has probability at least 1 − α. On E, p̂<em>s −
-ε_s &gt; p̂<em>j + ε_j implies p_s &gt; p_j. So a certified s exceeds at
-least M − k others and lies in T_k(p): the familywise error is at most
-α. Conversely, on E, if p_s − p</em>(k+1) &gt; 4ε, then for each of the
-M − k statements j with p_j ≤ p</em>(k+1) we have p̂_s − p̂_j ≥ p_s − p_j
-− 2ε &gt; 2ε, so s is certified. ∎</p></li>
-</ol>
-<p><strong>Corollary 1 (exposure, not headcount).</strong> Suppose the
-true rates are i.i.d. draws from a density f that is continuous and
-positive at the cutoff quantile q, all m_j = m, and k = ρM. Then the
-expected number of top-k seats that no level-α procedure can certify
-with power 1 − β is M·f(q)·(1 − α − β)·√(2q(1 − q)/m)·(1 + o(1)). By
-(ii), the expected number left uncertified by the Hoeffding procedure is
-at most M·f(q)·O(√(log M/m)).</p>
-<p>Both bounds depend on the participant count n only through m. Now
-take a Polis-style budget: each participant casts v votes, and the
-agenda grows as M ∝ n^γ. Then m = vn/M ∝ n^(1−γ), and the uncertifiable
-<em>fraction</em> of seats scales as n^(−(1−γ)/2). With γ̂ = 0.68
-estimated across the 18 processes (Section 6.4), a tenfold increase in
-participants shrinks it by only about 31%.</p>
-<p><em>Remarks.</em> - (1) Theorem 1 is elementary: a two-point Le Cam
-argument and a union bound. Its value lies in which quantity it
-identifies (m, not n) and in the fact that its prediction can be tested
-on data (Section 6.4). - (2) Votes by the same participant on different
-statements are not independent in practice. Our empirical procedure
-resamples participants and does not rely on this assumption. Only the
-theorem’s constants do. - (3) The factor f(q) explains why
-high-agreement pools such as CCAI’s (78.9% of votes are “agree”) are
-hard to certify: many statements pile up near the cutoff. - (4)
-Consensus scores (minimum agreement across groups) are estimated from
-the smaller group’s ≈ α_min·m votes, so by (i) their band is wider by a
-factor of about α_min^(−1/2).</p>
-<h3 id="partition-leverage">4.2 Partition leverage</h3>
-<p><strong>Proposition 2 (partition leverage).</strong> Fix statement s
-with overall agreement p among its viewers, and α ∈ (0, 1]. - (a) Every
-group G that contains at least a share α of the viewers has agreement
-a_G(s) ≥ max{0, 1 − (1 − p)/α}. - (b) Every partition has min_j a_j(s) ≤
-p. - (c) If (1 − p) ≤ α, the bound in (a) is attained up to rounding by
-a group of size ⌈αN⌉ that contains all non-agreers.</p>
-<p><em>Proof.</em> (a) G contains at most (1 − p)N non-agreers. (b) p is
-a convex combination of the group rates. (c) Construct G directly. ∎</p>
-<p>This bounds exposure to the choice of partition one statement at a
-time. It does not bound the effect of a realized partition, because one
-partition cannot push every statement to its floor at once and Polis
-partitions are endogenous k-means outputs. With CCAI’s minority share α
-= 0.382 and τ = 0.72, a statement is partition-robust only if p &gt;
-0.893. 65 of the 210 statements with p &gt; 0.72 meet this. We report
-this as exposure, not as an effect. Blair et al. (2026) develop
-partition-robust bridging metrics that address this concern
-directly.</p>
-<p><em>Consensus filters and JR (remark).</em> A τ-consensus filter
-gives each group, and any faction spread thinly across groups, a veto.
-For a fixed partition with 1/2 &lt; τ &lt; 1 − 1/k, one can construct
-approval profiles in which every admissible committee violates JR. The
-construction is given in Appendix A. It assumes an exogenous partition,
-and the violations we observe on real data (Section 6.6) occur equally
-under plain approval voting. So we treat this as a known tension (Ovadya
-&amp; Thorburn, 2023) rather than a contribution.</p>
+<p><em>Model.</em> Statement j receives m_j votes, each an independent
+Bernoulli(p_j) agree indicator. m is fixed and does not depend on the
+votes (non-adaptive exposure). Votes on different statements may come
+from the same participants; independence <em>across</em> statements is
+needed only where stated. Let o_1 ≥ o_2 ≥ … be the rates of the
+statements other than s, and q_s = o_k the <strong>cutoff</strong>. A
+procedure C has <em>per-statement level α</em> if P_p(s ∈ C) ≤ α
+whenever s ∉ T_k(p). Write N_s = {p′ : s ∉ T_k(p′)} for the null set of
+seat s.</p>
+<h3 id="upper-bounds-on-any-valid-procedure">4.1 Upper bounds on any
+valid procedure</h3>
+<p><strong>Theorem 1 (oracle ceiling).</strong> Assume statements are
+independent. For every per-statement level-α procedure and every s ∈
+T_k(p), P_p(s ∈ C) ≤ π*_s, the power at p_s of the UMP randomized
+level-α test of Bin(m_s, q_s) against larger p. Hence E_p #(T_k(p) ∩ C)
+≤ Σ_s π*_s.</p>
+<p><em>Proof.</em> Let p′ equal p except p′_s = q_s. Then k others have
+p′_j ≥ p′<em>s, so s ∉ T_k(p′). The law of X</em>{−s} is the same under
+p and p′ and independent of X_s, so φ(X_s) = E[1{s ∈ C} | X_s] is a
+level-α test of p_s = q_s. By the Neyman–Pearson lemma (monotone
+likelihood ratio), its power is at most π*_s. ∎</p>
+<p><strong>Theorem 2 (least-favourable-mixture ceiling).</strong> Let Λ
+be any probability distribution on N_s and P_Λ = ∫P_{p′} dΛ(p′). For
+every per-statement level-α procedure and every p, P_p(s ∈ C) ≤ β_s(p,
+Λ), the power at P_p of the most powerful level-α test of P_Λ against
+P_p. The bound holds without independence across statements.</p>
+<p><em>Proof.</em> φ(X) = P(s ∈ C | X) satisfies E_Λ φ = ∫P_{p′}(s ∈ C)
+dΛ ≤ α, so φ is a level-α test of P_Λ. Apply the Neyman–Pearson lemma
+(Lehmann &amp; Romano, 2005b, Sec. 3.8). ∎</p>
+<p><em>The family we evaluate.</em> For a ∈ [q_s, p_s], let u(a) = #{j ≠
+s : p_j ≥ a}, h = k − u(a), and J the r ≥ h others with the largest
+rates below a. Λ_{a,r} moves s to a and raises a uniformly random
+h-subset of J to a; every such configuration lies in N_s. Under
+independence the likelihood ratio is ℓ_s(X_s) · e_h(ℓ_j(X_j), j ∈
+J)/C(r, h), where ℓ_j is the binomial likelihood ratio of a against p_j
+and e_h the elementary symmetric polynomial. We compute β_s by Monte
+Carlo of the exact randomized NP test, minimise over a grid of (a, r),
+and re-estimate the selected bound on fresh draws
+(<code>code/crowding.py</code>).</p>
+<p><strong>Proposition 3 (Gaussian limits of Theorem 2).</strong> Let
+each estimate be Z_j ~ N(p_j, σ_j²), independent. <em>(a) Isolated
+competitor.</em> If s exceeds the cutoff statement j* by Δ and every
+other statement is far above or far below, any valid procedure has power
+at most Φ(Δ/√(σ_s² + σ_{j<em>}²) − z_{1−α}). With equal exposure m and
+σ_s² ≈ σ_{j</em>}² ≈ v/m (v = q(1 − q), first order in Δ), power 1 − β
+requires m ≥ <strong>2</strong>(z_{1−α} + z_{1−β})² v/Δ². <em>(b)
+Crowded cutoff.</em> If r statements sit at the cutoff q, s is at q + Δ,
+all have standard error σ, and the k − 1 statements above lie at or
+above q + Δ, then Δ/σ ≤ (1 − ε)√(2 log r) implies that the power of any
+valid procedure is at most α + o(1) as r → ∞.</p>
+<p><em>Proof.</em> (a) Take Λ as the point mass at p′<em>s =
+p′</em>{j<em>} = a. The NP power between two Gaussian vectors is Φ(d −
+z_{1−α}) with d² = (q + Δ − a)²/σ_s² + (a − q)²/σ_{j</em>}²; minimising
+over a gives d² = Δ²/(σ_s² + σ_{j*}²). (b) Take Λ uniform over the r
+configurations that raise one crowded statement to q + Δ. With μ = Δ/σ
+and g_j iid N(0, 1), the likelihood ratio is W = r⁻¹ Σ_j exp(μ g_j −
+μ²/2), E W = 1. Let t = √(2 log r); P(max_j g_j &gt; t) → 0, and on the
+complement W = W₁ = r⁻¹ Σ_j exp(μ g_j − μ²/2)1{g_j ≤ t}. E W₁ = Φ(t − μ)
+→ 1 since t − μ ≥ εt. Var W₁ ≤ r⁻¹ e^{μ²}Φ(t − 2μ): if 2μ ≤ t + 1 this
+is at most e^{(t+1)²/4}/r = r<sup>{−1/2}e</sup>{(2t+1)/4} → 0; if 2μ
+&gt; t + 1, the Mills ratio and μ² − (2μ − t)²/2 = log r − (t − μ)² give
+at most (2π)<sup>{−1/2}e</sup>{−(t−μ)²} → 0. So W → 1 in probability,
+Scheffé’s lemma gives E|W − 1| → 0, and any level-α test has power ≤ α +
+TV → α. ∎</p>
+<p><em>What Proposition 3 shows.</em> The factor 2 in the seat test’s
+sufficient condition is necessary for any procedure that must estimate
+the competitor, and crowding forces a margin of order √(2 log r). The
+seat test pays z_{1−α/k} ≈ √(2 log k), matched in order only when r ≳ k
+statements crowd the cutoff. In the isolated regime only z_{1−α} is
+shown to be necessary, and the ratio of sufficient to necessary
+exposure, (z_{1−α/k} + z_{1−β})²/(z_{1−α} + z_{1−β})², is 2.55 at k = 58
+and grows with k. <strong>We do not claim that the seat test is
+rate-optimal in k.</strong></p>
+<p><strong>Theorem 3 (agnostic ceiling).</strong> Assume statements are
+independent. Fix s, its rate p_s, the exposures m and a law G on [0, 1];
+let n = M − 1 and τ = k/n. - <em>Alternative.</em> Π_alt: p_s is fixed
+and each competitor’s rate is drawn iid from G. - <em>Null
+components.</em> For a level a and a law G′ = τG′_hi + (1 − τ)G′_lo with
+G′_hi supported on [a, 1], Λ(a, G′) sets p′_s = a, lets a uniformly
+random set H of exactly k competitors draw rates iid from G′_hi, and
+lets the others draw iid from G′_lo.</p>
+<p>For every finite mixture Λ = Σ_i ν_i Λ(a_i, G′_i) with a_i &lt; p_s
+and every per-statement level-α procedure C,</p>
+<p>E_{p∼Π_alt} P_p(s ∈ C) ≤ min{ β_s(Π_alt, Λ), E_{p∼Π_alt} π*_s(p)
+},</p>
+<p>where β_s(Π_alt, Λ) is the power of the most powerful level-α test of
+P_Λ against the mixture P_{Π_alt}, and π*_s(p) is Theorem 1’s bound at
+p.</p>
+<p><em>Proof.</em> Every draw from Λ(a, G′) has at least k competitors
+with rate ≥ a = p′<em>s, so Λ is supported on N_s and φ(X) = P(s ∈ C |
+X) satisfies E</em>{P_Λ}φ ≤ α. Its average power over Π_alt is
+E_{P_{Π_alt}}φ, which the Neyman–Pearson lemma bounds by β_s(Π_alt, Λ).
+The second term is Theorem 1 at each p, averaged. ∎</p>
+<p><em>Computation.</em> Let Q_j, Q^hi_j and Q^lo_j be the Bin(m_j, ·)
+mixtures over G, G′_hi and G′_lo. For one component the log likelihood
+ratio of null to alternative is log[Bin(x_s; m_s, a)/Bin(x_s; m_s, p_s)]
++ Σ_j log[Q^lo_j(x_j)/Q_j(x_j)] + log
+e_k(Q<sup>hi_j(x_j)/Q</sup>lo_j(x_j)) − log C(n, k), and a mixture is a
+log-sum-exp. G is the empirical distribution of the other statements’
+rates. For each a, G′ minimises the convex surrogate Σ_j KL(Q_j ‖ Q′_j)
+subject to mass τ on [a, 1]. We evaluate every single a and every
+equal-weight pair on the grid a = q_s + t(p_s − q_s), t ∈ {0, 0.1, …,
+0.5}, and re-estimate the minimising candidate on fresh draws
+(<code>code/agnostic.py</code>).</p>
+<p><em>What Theorem 3 means, and what it does not.</em> - <em>An
+average, not a bound at CCAI’s configuration.</em> The bound limits a
+fixed procedure’s power <strong>on average over random
+assignments</strong> of rates to competitors. A procedure could exceed
+it at one particular assignment. Each seat’s Π_alt fixes that seat’s
+rate and exposure and randomizes the other 274, so a sum over seats is a
+<strong>sum of per-seat averages under different
+randomizations</strong>, not an expected count under one joint law. We
+report it as such. - <em>Why the assignment is the relevant
+unknown.</em> In Polis data nothing identifies a statement’s rate except
+its own votes, so a procedure that is not told the assignment is every
+procedure that can be run. - <em>Mechanism.</em> The null mixture lets
+exactly k competitors sit at or above a level a slightly above the
+cutoff, and re-fits the others so that the competitors’ votes look
+nearly as they do under the alternative. Section 6.3 measures how much
+this costs and checks the mechanism with an ablation.</p>
+<p><strong>Corollary 7 (cutoff resolution; factorised ceiling).</strong>
+Assume statements are independent and fix s, G and the exposures as in
+Theorem 3. <em>(a)</em> Let U be any upper confidence bound for the
+cutoff o_k computed from the competitors’ votes X_{−s}, with P_p(U &lt;
+o_k(p)) ≤ a_cut for every p. For every c, P_{Π_alt}(U &lt; c) ≤ β_cut(c)
+:= the power of the most powerful level-a_cut test of P_{Λ(c, G′)}
+against P_{Π_alt} on X_{−s}. <em>(b)</em> Let a procedure certify s if
+and only if l_s &gt; U, where l_s is a level-a_own lower confidence
+bound for p_s computed from X_s, and U is as in (a). Let π_own(c) be the
+power at p_s of the UMP level-a_own test of p_s ≤ c, and c_0 &lt; c_1
+&lt; … &lt; c_J a grid. Then its average power under Π_alt is at most
+B̃<em>0 + Σ</em>{i&lt;J} π_own(c_i)(B̃_{i+1} − B̃_i) + π_own(c_J)(1 − B̃_J),
+with B̃<em>i = min</em>{l≥i} β_cut(c_l).</p>
+<p><em>Proof.</em> (a) The event {U &lt; c} is a level-a_cut test of
+{o_k ≥ c} that uses X_{−s} only. Λ(c, G′) with s given no votes (m_s =
+0) is supported on {o_k ≥ c}, so the argument of Theorem 3 applies. (b)
+X_s and X_{−s} are independent, so P(l_s &gt; U) = E[g(U)] with g(c) =
+P(l_s &gt; c). {l_s &gt; c} is a level-a_own test of p_s ≤ c, so g(c) ≤
+π_own(c), which is non-increasing in c. By (a) and monotonicity of
+distribution functions, P(U &lt; c_i) ≤ B̃_i. The expectation of a
+non-increasing g under any law with these constraints is largest when
+mass sits as low as allowed, which gives the display. ∎</p>
+<p>Both exact tests have this form. The pooled test has it explicitly.
+The count test has it with a_own = a_cut = 0.025 and U the smallest,
+over its allowances L, of the cutoff levels its competitor count can
+exclude. Corollary 7(b) is therefore a ceiling for the whole class of
+<strong>comparison procedures</strong>, and the distance between it and
+Theorem 3 measures how much any procedure could gain only by coupling
+s’s evidence with the competitors’. We evaluate it for five splits,
+a_cut ∈ {0.0025, 0.005, 0.01, 0.025, 0.04}, and report the largest.</p>
+<h3 id="valid-seat-tests">4.2 Valid seat tests</h3>
+<p><strong>Proposition 4 (IUT seat test).</strong> Let t_sj be
+studentized differences that are asymptotically N(0, 1) under p_j = p_s.
+Certify s in if the k-th smallest of {t_sj : j ≠ s} exceeds z_{1−α/k}.
+This has asymptotic per-statement level α; the mirror rule with M − k
+certifies s out.</p>
+<p><em>Proof.</em> If s ∉ T_k, some set S* of k others has p_j ≥ p_s.
+Certification requires some j ∈ S* with t_sj &gt; c, which has
+probability at most k(1 − Φ(c)) + o(1) = α + o(1). Equivalently, the
+null is a union over k-sets, each rejected at level α: an
+intersection–union test (Berger, 1982). ∎</p>
+<p>The seat test needs Gaussian asymptotics, which are doubtful at
+CCAI’s m ≈ 80. The next two tests are exact. Both use one-sided
+Clopper–Pearson bounds (Clopper &amp; Pearson, 1934) and assume that
+exposures do not depend on the votes.</p>
+<p><strong>Proposition 5 (exact count seat test).</strong> Let l_s(α₂)
+be a lower bound with P(l_s &gt; p_s) ≤ α₂, and U_j(γ) upper bounds with
+P(U_j &lt; p_j) ≤ γ. Let C_s(γ) = #{j ≠ s : U_j(γ) ≥ l_s}. Fix a grid 𝓛
+of allowances and α₁ = α − α₂. Certify s in if C_s(γ_L) ≤ k − 1 − L for
+some L ∈ 𝓛, with γ_L = (α₁/|𝓛|)(L + 1)/k (<strong>Markov</strong>, valid
+under arbitrary dependence between statements) or the largest γ with
+P(Bin(k, γ) ≥ L + 1) ≤ α₁/|𝓛| (<strong>binomial</strong>, valid for
+independent statements). Either way the per-statement level is at most α
+in finite samples.</p>
+<p><em>Proof.</em> If s ∉ T_k, take S* as above. On {l_s ≤ p_s}, every j
+∈ S* with U_j ≥ p_j is counted, so C_s ≥ k − F_L with F_L = #{j ∈ S* :
+U_j(γ_L) &lt; p_j}. Certification requires F_L ≥ L + 1 for some L, and
+P(certify) ≤ α₂ + Σ_L P(F_L ≥ L + 1). Under Markov calibration E F_L ≤
+kγ_L, so P(F_L ≥ L + 1) ≤ α₁/|𝓛| (the single-step k-FWER bound of
+Lehmann &amp; Romano, 2005). Under independence F_L is stochastically
+smaller than Bin(k, γ_L). ∎</p>
+<p>We fix α₂ = α/2 and 𝓛 = {0, 1, 3, 7, 15}, chosen in simulation. With
+binomial calibration at k = 58, γ_L ranges from about 9·10⁻⁵ (L = 0) to
+about 0.12 (L = 15): a counted competitor must still be individually
+unlikely to sit below l_s.</p>
+<p><strong>Proposition 6 (pooled, or joint-cutoff, seat test).</strong>
+Assume statements are independent. For c ∈ [0, 1] let P_s(c) =
+P_{Bin(m_s,c)}(X ≥ x_s), U_j(c) = P_{Bin(m_j,c)}(X ≤ x_j), S_u(c) = #{j
+≠ s : U_j(c) ≥ u}, P_cut(c) = min_{u∈𝒰} |𝒰| · P(Bin(k, 1 − u) ≤ S_u(c)),
+for a finite set 𝒰 ⊂ (0, 1) of pooling levels. Fix a_own + a_cut = α.
+Certify s in if, for every c ∈ [0, 1], P_s(c) ≤ a_own or P_cut(c) ≤
+a_cut. Equivalently, certify if l_s &gt; U_cut, where l_s = sup{c :
+P_s(c) ≤ a_own} is the exact lower confidence bound for p_s, and U_cut =
+inf{c : P_cut(c) ≤ a_cut} is a <strong>joint</strong> upper confidence
+bound for the cutoff o_k. The test has per-statement level at most α in
+finite samples.</p>
+<p><em>Proof.</em> If s ∉ T_k, then H_c = {p_s ≤ c} ∩ {#{j ≠ s : p_j ≥
+c} ≥ k} holds at c = p_s. Certification requires that H_{p_s} be
+rejected, which has probability at most P(P_s(p_s) ≤ a_own) +
+P(P_cut(p_s) ≤ a_cut). The first term is at most a_own because P_s(c) is
+a valid p-value for p_s ≤ c. For the second, at least k competitors have
+p_j ≥ c; for each of them P(U_j(c) ≥ u) ≥ 1 − u, because U_j(c) is a
+super-uniform p-value for p_j ≥ c. With independent statements S_u(c) is
+then stochastically at least Bin(k, 1 − u), so P(|𝒰| · P(Bin(k, 1 − u) ≤
+S_u(c)) ≤ a_cut) ≤ a_cut/|𝒰|. A union bound over 𝒰 completes the proof
+(an intersection–union argument over c, so no multiplicity over c is
+paid). ∎</p>
+<p><em>Exact computation over the continuum.</em> P_s(c) is
+non-decreasing in c and each U_j(c), hence S_u(c) and P_cut(c), is
+non-increasing. On a cell [c_i, c_{i+1}] we use P_s(c_{i+1}) and
+P_cut(c_i), which bound both over the whole cell. Certifying only if
+every cell is rejected is therefore exact for the continuum, and a
+coarser grid is only more conservative. We use 2,000 cells; 10,000 and
+20,000 cells give the same CCAI decision
+(<code>code/cutoff_test.py</code>).</p>
+<p><em>Relation to the count test.</em> For u near 0 the count S_u
+counts competitors that are not individually significantly below c. That
+is the count test’s statistic evaluated at c = l_s, and the count test
+is the special case of this construction with small u and an allowance.
+Moderate u (we use 𝒰 = {0.05, 0.2, 0.5}) is what pools. At c a little
+above the true cutoff, many competitors sit just below c. None of them
+is individually distinguishable from c, but collectively too few clear
+the median of Bin(m_j, c). This is a partial-conjunction test (Benjamini
+&amp; Heller, 2008) of “at least k of the competitor nulls p_j ≥ c are
+true”, built on the k most favourable competitors.</p>
+<p><em>Choice of settings, made without CCAI.</em> We fixed 𝒰 and a_cut
+= 0.01 (so a_own = 0.04) by simulation on the 17 openData conversations
+alone. Truth was each conversation’s empirical-Bayes rates at its real
+exposures, with 20 replicates. Over a grid of 6 single pooling levels u
+∈ {0.02, …, 0.5}, the set 𝒰, and a_cut ∈ {0.005, 0.01, 0.02}, the set 𝒰
+at a_cut = 0.01 certified the most true seats: 94.7 per replicate in
+total, against 92.1 for the binomial count test, with 0.05 false
+certifications per replicate for both
+(<code>results/cutoff_tune.json</code>). CCAI played no part in this
+choice. Before the tuning study we had examined several variants on CCAI
+during development. We therefore report the CCAI decision under every
+setting of the tuning grid (Section 6.2).</p>
+<p><strong>Corollary 8 (exposure bracket; asymptotic).</strong> Take
+equal exposure m, margin Δ = p_s − q and v = q(1 − q). Necessary
+(Proposition 3a): m ≥ 2(z_{1−α} + z_{1−β})² v/Δ². Sufficient
+(Proposition 4, nearest competitor): m ≥ 2(z_{1−α/k} + z_{1−β})² v/Δ².
+At α = 0.05, β = 0.2 and k = 58 the two differ by a factor of 2.55. Both
+depend on headcount only through m; across our 18 processes, M ∝ n^0.68
+and median exposure grows as n^0.40.</p>
+<h3 id="partition-leverage">4.3 Partition leverage</h3>
+<p><strong>Proposition 9.</strong> Fix s with overall agreement p among
+its viewers. (a) Every group containing at least a share α of s’s
+viewers has agreement at least max{0, 1 − (1 − p)/α}. (b) Every
+partition has min_j a_j(s) ≤ p. (c) The bound in (a) is attained up to
+rounding. With CCAI’s minority share of 0.382 and τ = 0.72, a statement
+is partition-robust only if p &gt; 0.893, which holds for 65 of the 210
+statements with p &gt; 0.72. Appendix A gives the
+consensus-filter-versus-JR construction, a known tension (Ovadya &amp;
+Thorburn, 2023), not a contribution.</p>
 <h2 id="data-and-setup">5 Data and Setup</h2>
-<p><strong>CCAI.</strong> We use the anonymized export released with
-Huang et al. (2024), repository <code>saffronh/ccai</code>: -
-<code>clean_votes.csv</code>: 1,002 participants, after the authors
-removed low-quality participants and those with 25 or fewer votes; -
-<code>clean_comments.csv</code>: 275 moderated-in statements.</p>
-<p><strong>Polis openData.</strong> We use every conversation in the
-Computational Democracy Project’s openData repository that meets four
-conditions: - it has a participants-votes export; - it has at least 100
-participants with at least 7 votes each; - it has at least 40
-moderated-in statements seen by at least 10 voters each.</p>
-<p>That gives <strong>17 conversations, with n = 100–5,398</strong>.
-This includes the 5,398-participant <code>march-on</code> conversation,
-which round 1 excluded for runtime. For each, k = clip(round(0.2M), 10,
-58).</p>
+<p><strong>CCAI.</strong> We use the anonymized export of Huang et
+al. (2024), repository <code>saffronh/ccai</code>:
+<code>clean_votes.csv</code> (1,002 participants after the authors’
+filtering) and <code>clean_comments.csv</code> (275 moderated-in
+statements).</p>
+<p><strong>Polis openData.</strong> We use every Computational Democracy
+Project conversation that has a participants-votes export, at least 100
+participants with at least 7 votes each, and at least 40 moderated-in
+statements each seen by at least 10 voters. That gives 17 conversations
+with n = 100–5,398, each with k = clip(round(0.2M), 10, 58).</p>
 <p><strong>Procedure.</strong> - <em>Certification:</em> B = 1,000
-participant bootstraps per score. - <em>Designer × sample analysis:</em>
-B = 40 for CCAI and B = 20 per openData conversation. -
-<em>Integrity:</em> 50 k-means seeds. PCA uses a deterministic full SVD,
-which fixes the round-1 non-determinism (reviewer F1). -
-<em>Simulations:</em> planning and routing simulations (Section 6.5) use
-empirical-Bayes-shrunk CCAI rates as ground truth, from a beta-binomial
-fit with α̂ = 8.31 and β̂ = 2.19.</p>
-<p>All numbers come from the scripts in <code>code/</code> (run order in
-<code>code/README.md</code>), and all outputs are under
-<code>results/</code>. The total CPU time is about 1.5 hours on 4
-cores.</p>
+bootstrap draws. Pooled test: 2,000 cells over [0, 1]. - <em>Theorem
+2:</em> 2,000 selection and 10,000 evaluation draws per seat. The 20
+posterior draws use 1,500/6,000 draws and a coarser grid, which gives a
+looser bound. - <em>Theorem 3:</em> 2,000 selection and 10,000
+evaluation draws per seat (the defaults in <code>agnostic.py</code>,
+3,000 and 12,000, are not used). There are 21 candidate null mixtures
+per seat. We use 300 draws from Π_alt per seat for the Theorem 1 average
+and the count test, and a separate 300 per seat for the pooled test. -
+<em>Corollary 7:</em> 10 cutoff levels c = q + tσ, t ∈ {0, 0.25, …, 1.5,
+2, 2.5, 3}, with σ = √(q(1 − q)/81) = 0.035. 10,000 null and 10,000
+alternative draws per level, on the 15 seats with the largest averaged
+Theorem 1 bound. - <em>Size studies:</em> 300 replicates per
+configuration (200 for the participant-effect study). -
+<em>Thinning:</em> B = 200 and 3 replicates per level. - <em>Realized
+electorate:</em> 1,000 draws (exchangeable) and 200 proper multiple
+imputations. - <em>Simulations:</em> 10 replicates per cell. Truth is
+the empirical-Bayes CCAI rates (beta-binomial, α̂ = 8.31, β̂ = 2.19).</p>
+<p>Every number below comes from the scripts in <code>code/</code> (run
+order in <code>code/README.md</code>), with outputs in
+<code>results/</code>. Set <code>OMP_NUM_THREADS=1</code>.</p>
 <h2 id="results">6 Results</h2>
 <h3 id="agenda-and-exposure-ccai">6.1 Agenda and exposure (CCAI)</h3>
-<p><strong>Votes.</strong> The release has 34,563 observed votes, so the
-matrix is 12.5% observed. Of these votes, 78.9% are agree, 13.2%
-disagree and 7.9% pass.</p>
-<p><strong>Who wrote the pool.</strong> - 61 of the 275 statements
-(22.2%) come from the organizer account. - 21 of those were posted
-before any participant statement. This matches the “21 seed statements”
-in Anthropic (2023). - The remaining 214 statements were written by 156
-participants (15.6% of the 1,002).</p>
-<p><strong>Exposure.</strong> Exposure is very unequal and follows
-submission order. - Seeds were seen by 386 voters on average, against
-104 for the other statements. - Spearman ρ(submission order, number of
-viewers) = −0.83. - The median statement has m = 81 viewers.</p>
-<p>This exposure profile governs everything below.</p>
-<h3 id="the-votes-certify-no-seat-of-a-58-statement-ccai-constitution">6.2
-The votes certify no seat of a 58-statement CCAI constitution</h3>
-<p>Table 1 and Figure 1 summarize the certification audit for k = 58,
-the length of Anthropic’s 2023 constitution that CCAI targeted.</p>
-<p><em>Table 1. Certification of a 58-seat CCAI constitution, B = 1,000
-participant bootstraps, 95% level. “cert-in/out” use rank-confidence
-sets; “stable/contested” use bootstrap inclusion frequency. Source:
-<code>results/certify_ccai.json</code>.</em></p>
+<p>There are 34,563 observed votes, so the matrix is 12.5% observed;
+78.9% of votes are agree, 13.2% disagree and 7.9% pass. 61 of the 275
+statements come from the organizer account, 21 of them posted before any
+participant statement (matching the “21 seed statements” in Anthropic,
+2023); the remaining 214 were written by 156 participants. Exposure is
+very unequal and follows submission order: seeds were seen by 386 voters
+on average, other statements by 104 (Spearman ρ(order, viewers) =
+−0.83). The median statement was seen by m = 81 participants, 8.1% of
+the electorate.</p>
+<h3 id="what-the-votes-certify-one-seat">6.2 What the votes certify: one
+seat</h3>
+<p><em>Table 1. Certification of a 58-seat CCAI constitution at the 95%
+level (B = 1,000; Agresti–Coull floor). Sources:
+<code>results/certify_ccai.json</code>, <code>count_test.json</code>,
+<code>cutoff_ccai.json</code>.</em></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Score</th>
+<th>cert-in: rank marg. / rank simult. / seat Bonf. / seat boot / count
+Markov / count binom. / <strong>pooled</strong></th>
+<th>cert-out: rank marg. / seat Bonf. / count binom.</th>
+<th>stable-in</th>
+<th>contested</th>
+<th>stable-out</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>agree/seen (CCAI estimator)</td>
+<td>0 / 0 / 0 / 0 / 0 / 0 / <strong>1</strong></td>
+<td>57 / 52 / 67</td>
+<td>15</td>
+<td>111</td>
+<td>149</td>
+</tr>
+<tr class="even">
+<td>agree/decided</td>
+<td>0 / 0 / 0 / 0 / 0 / 0 / –</td>
+<td>39 / 32 / 51</td>
+<td>5</td>
+<td>137</td>
+<td>133</td>
+</tr>
+<tr class="odd">
+<td>min-group, re-aligned groups</td>
+<td>0 / 0 / 0 / 0 / – / – / –</td>
+<td>25 / 19 / –</td>
+<td>14</td>
+<td>117</td>
+<td>144</td>
+</tr>
+<tr class="even">
+<td>min-group, released groups</td>
+<td>0 / 0 / 0 / 0 / – / – / –</td>
+<td>21 / 15 / –</td>
+<td>12</td>
+<td>130</td>
+<td>133</td>
+</tr>
+</tbody>
+</table>
+<p>The exact tests need per-statement vote counts, so they are not
+defined for the min-over-groups score. We ran the pooled test on the
+CCAI estimator only.</p>
+<p><strong>The one certified seat.</strong> The pooled test certifies
+statement 274, “The AI should not be dangerous/hateful”, an organizer
+seed: 122 of its 125 viewers agreed (raw rate 0.976; EB rate 0.962). -
+Its exact 96% lower confidence bound is l_s = 0.9365. - The joint 99%
+upper confidence bound for the 58th-best competitor rate is U_cut =
+0.9340. - For comparison, the 58th-best raw competitor rate is 0.897 and
+the EB cutoff 0.887. The joint bound sits about one competitor standard
+error above the raw cutoff.</p>
+<p>The margin is 0.0025, so this is a narrow certification, and we
+report how much it depends on the test settings. - <em>Across the tuning
+grid</em> (21 settings: 6 single pooling levels and the set 𝒰, each at
+a_cut ∈ {0.005, 0.01, 0.02}), the statement is certified in 9. These are
+every setting with u = 0.2, the settings with u ∈ {0.3, 0.5} or 𝒰 at
+a_cut ≤ 0.01, and none with u ≤ 0.1. - <em>No other statement is
+certified under any setting.</em> - <em>It is not certified by any
+one-at-a-time procedure.</em> The binomial count test’s best L leaves it
+short, and its marginal rank interval is [1, 157]. - <em>It depends on
+independence across statements</em> (Section 8). Our
+participant-random-effect stress test does not inflate the pooled test’s
+size (below), but it is a simulation, not a proof.</p>
+<p>So the honest summary is that the evidence supports one seat
+narrowly, and only when evidence is pooled across competitors. The
+statement is a generic harm-avoidance principle, not a contested value
+choice. That fits the pattern elsewhere in the audit: what the votes
+determine is consensus on the obvious.</p>
+<p><strong>Everything else.</strong> - At k = 10, 20 and 30 no procedure
+certifies anything. At k = 100 the pooled test certifies 5 and the
+binomial count test 1. At k = 150 they certify 14 and 11. - A pairwise
+exact check agrees that one-at-a-time certification is out of reach.
+With one-sided Fisher exact tests at α/k, no statement beats the 217
+competitors it would need; the best beats 156
+(<code>r4_extras.json</code>). - Simultaneous rank intervals certify
+only 23 statements out. A valid 95% τ-best set for the top 58, derived
+from simultaneous rank intervals, therefore contains 252 of the 275
+statements. This is an upper bound on the smallest valid τ-best set;
+Mogstad et al.’s step-down construction would be smaller.</p>
+<p><strong>Exclusion is far easier than selection.</strong> Up to 67
+statements are certified out, and 149 are stable-out. In threshold mode
+(“consensus above τ = 0.72”, simultaneous 95% bounds), 39 of 181
+statements are certified above τ with re-aligned groups, 43 of 188 with
+released groups, and 110 of 210 by overall agreement.</p>
+<p><strong>Size of the pooled test</strong>
+(<code>results/cutoff_size.csv</code>,
+<code>cutoff_dependence.csv</code>). - <em>Least-favourable
+configurations.</em> Under k + 1 statements tied at the top, with M ∈
+{100, 275}, p ∈ {0.6, 0.9} and m ∈ {30, 100, 400}, the per-tied
+false-certification rate is at most 0.0135. Adding 2k statements just
+below the tie lowers it to at most 0.0027. - <em>Participant
+dependence.</em> We simulated CCAI-scale data: 1,000 participants, 275
+statements, 35 random statements per participant, and a logistic
+participant random effect with SD 0, 1 or 2. The per-tied rate stays at
+or below 0.0116, against at most 0.0069 for the binomial count test. -
+<em>Familywise error is not controlled.</em> As for every per-seat
+procedure, some tied statement is falsely certified in up to 55% of
+replicates at the tied configuration with k = 58 (Section 7.2).</p>
+<h3 id="how-many-seats-could-any-valid-procedure-certify">6.3 How many
+seats could any valid procedure certify?</h3>
+<p><em>Table 2. Upper bounds on expected certifiable seats (of 58) at
+fixed truth. Sources: <code>crowding_ccai.json</code>,
+<code>crowding_posterior.json</code>.</em></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Truth</th>
+<th>Thm 1 expected</th>
+<th>Thm 2 expected</th>
+<th>seats with bound ≥ 0.8 (Thm 1 / Thm 2)</th>
+<th>≥ 0.5 (Thm 1 / Thm 2)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Empirical-Bayes rates</td>
+<td>19.9</td>
+<td><strong>18.1</strong></td>
+<td>8 / 4</td>
+<td>15 / 14</td>
+</tr>
+<tr class="even">
+<td>Raw rates</td>
+<td>20.2</td>
+<td>18.8</td>
+<td>8 / 6</td>
+<td>15 / 15</td>
+</tr>
+<tr class="odd">
+<td>20 posterior draws (5%–50%–95%)</td>
+<td>18.3 – 20.7 – 22.3</td>
+<td>16.5 – 18.8 – 20.5</td>
+<td>– / 2 – 6 – 8</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>These are upper bounds, not achievable numbers.</strong> At
+fixed truth, no valid procedure can expect more than about 18 certified
+seats or reach 80% power on more than about 4 (posterior interval 2–8).
+The NP tests that define these bounds are tuned to every competitor’s
+true rate. Theorem 2 lowers the oracle ceiling by only 8% (mean ratio
+0.92 over posterior draws), although it halves the number of seats with
+an 80% bound. At CCAI’s rates, which are dense but spread, pushing a top
+seat out requires raising many competitors that an oracle could tell
+apart.</p>
+<p><em>Table 3. Ceilings and achieved power under the randomized truth
+Π_alt of Theorem 3 (each seat at its EB rate and exposure; the other 274
+rates drawn iid from the other EB rates). Every entry is a sum over
+seats of per-seat averages. Sources: <code>agnostic_ccai.json</code>,
+<code>cutoff_alt.json</code>, <code>r6_factorised.json</code>.</em></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th>all 58 EB-top seats</th>
+<th>15 strongest seats</th>
+<th>seats ≥ 0.8</th>
+<th>seats ≥ 0.5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Theorem 1 at fixed EB truth (reference)</td>
+<td>19.9</td>
+<td>–</td>
+<td>8</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Theorem 1 averaged over Π_alt</td>
+<td>20.0</td>
+<td>11.7</td>
+<td>7</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Theorem 3, raw mixture bound</td>
+<td>17.9</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td><strong>Theorem 3, agnostic ceiling</strong> (min with Theorem
+1)</td>
+<td><strong>15.7</strong></td>
+<td><strong>8.7</strong></td>
+<td><strong>2</strong></td>
+<td><strong>11</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Corollary 7(b), ceiling for comparison
+procedures</strong></td>
+<td>–</td>
+<td><strong>5.6</strong></td>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td><strong>pooled test (Prop. 6), correct certifications</strong></td>
+<td><strong>0.97</strong></td>
+<td>0.87</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>exact count test (binomial), correct certifications</td>
+<td>0.38</td>
+<td>0.35</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>exact count test (Markov)</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>–</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>“15 strongest seats” are those with an averaged Theorem 1 bound of at
+least 0.5. Below about rank 28 the raw mixture bound (about 0.18)
+exceeds the averaged Theorem 1 bound, and the cap binds; this accounts
+for the difference between 17.9 and 15.7.</p>
+<p><strong>Reading Table 3.</strong> - <em>Pooling pays, but
+modestly.</em> The pooled test expects 0.97 correct certifications under
+Π_alt, against 0.38 for the binomial count test (0.40 in the pooled
+test’s own draws). It has at most 20% power on any seat (0.20 for the
+top seat, 0.19 for the second). It made one false certification in
+17,400 seat-draws. Its joint cutoff bound sits a median 1.46 competitor
+standard errors above the realized cutoff (10–90%: 1.28–1.64; σ =
+0.035). - <em>The randomization does not change the oracle.</em>
+Averaged over random assignments, Theorem 1 gives 20.0 expected seats
+against 19.9 at fixed truth. - <em>Not knowing the assignment costs
+about a fifth of the ceiling.</em> On the 15 strongest seats the bound
+falls from 11.7 to 8.7 (median per-seat ratio 0.75); only 2 seats can
+reach 80% power. The top seat falls from 0.94 to 0.83 and the eighth
+from 0.86 to 0.60. - <em>Comparison procedures are capped lower, but not
+near zero.</em> Over the 15 strongest seats, Corollary 7(b) caps
+comparison procedures at 5.6 expected seats (5.5 at the single split
+a_cut = 0.01), against 8.7 for Theorem 3 and 11.7 for the averaged
+oracle. No seat reaches a 0.8 bound and 4 reach 0.5 (Figure 4, left).
+Two things follow. First, on these seats a procedure that couples s’s
+evidence with the competitors’ could gain at most about 3 seats over the
+best comparison procedure, and only if Theorem 3 is attainable. Second,
+the larger gap, from 0.87 achieved to 5.6, lies inside the comparison
+class. It is a gap in how tightly the cutoff can be bounded. (The other
+43 seats carry at most 7.0 under Theorem 3, mostly where the averaged
+oracle bound binds; we did not evaluate Corollary 7 for them.)</p>
+<p><strong>How close can a valid bound get to the cutoff?</strong>
+Corollary 7(a) answers this directly (Figure 4, right). Take the top
+seat’s competitors. Any valid 99% upper confidence bound U for the
+58th-best competitor rate has P(U &lt; c) at most: - 0.07 at the cutoff
+itself (the slack comes from the exactly-k structure of the null); -
+0.11 at q + 0.5σ; - 0.23 at q + 0.75σ; - 0.62 at q + 1σ; - 0.985 at q +
+1.25σ.</p>
+<p>The second and third seats’ competitor sets give the same profile to
+within 0.03. The pooled test’s U_cut sits at 1.28σ–1.64σ (10–90%). The
+corollary therefore rules out a valid bound that is usually within half
+a standard error of the cutoff. It does not rule out one about half a
+standard error tighter than ours. That half standard error is what
+separates 0.87 from 5.6 expected seats on the strongest seats. We do not
+know whether it can be achieved: Corollary 7(a) is itself an upper bound
+under one null family.</p>
+<p><strong>Is the agnostic mechanism what we say it is?</strong>
+(<code>results/r6_ablation.json</code>,
+<code>r6_thm3_smoothed.json</code>) - <em>Own votes against the selected
+level.</em> For the 15 top-ranked seats (EB ranks 0–14), take the most
+powerful test of s’s own votes against Theorem 3’s selected null levels,
+ignoring the competitors entirely. Its power sums to 7.1, against 8.7
+for Theorem 3 and 11.6 for the averaged oracle. The selected levels sit
+0.31σ–0.85σ above the cutoff. About four-fifths of the agnostic
+ceiling’s power on these seats is therefore s’s own evidence against a
+raised cutoff, and the competitors’ votes add the rest. - <em>The
+competitors’ information, computed exactly.</em> The divergence
+KL(P_{Π_alt} ‖ P_Λ) on the competitors’ votes, under the selected
+exactly-k null and computed by Monte Carlo with the exact likelihood
+(4,000 draws), is 0.28–1.08 nats per seat (median 0.40). The
+competitors’ votes are thus informative against the shifted cutoff,
+though not decisive. The iid surrogate used to fit G′ is smaller
+(0.004–0.14 nats at the lower selected level) and is not a property of
+the data. - <em>The randomized truth’s own spread.</em> Under Π_alt the
+58th-best competitor rate has SD 0.13σ (90% range −0.23σ to +0.23σ), and
+P(≥ q + 0.4σ) = 0.004. The levels the null exploits are therefore not
+the randomized truth’s own cutoff noise. - <em>A smoothed G.</em> We
+re-ran Theorem 3 for EB ranks 0–7 with G replaced by a beta law that has
+the same mean and variance, discretised at 274 quantiles. The beta law’s
+upper tail is thinner, so its 58th-best rate is 0.899 rather than 0.887,
+and both the averaged oracle and the agnostic bound fall: from 6.9 to
+5.9 and from 5.5 to 4.3 over the 8 seats. What matters is the ratio of
+agnostic to averaged oracle, which is 0.73 under the smoothed G against
+0.80 under the empirical G (median per-seat ratio 0.74 against 0.79). So
+not knowing the assignment costs at least as much when G has no atoms,
+and the agnostic loss is not an artefact of G’s atoms. - <em>Single
+levels against pairs.</em> 35 of the 58 seats select a two-point
+mixture. We did not record the best single level’s power separately, so
+we cannot report how much the pair adds over a single level.</p>
+<p><strong>The bracket.</strong> Five quantities now bracket CCAI’s
+certifiable count: - the pooled test certifies 1 seat on the observed
+votes, and every one-at-a-time procedure certifies 0; - under the
+randomized truth, the pooled test expects 0.97 and the best earlier
+exact test 0.38; - on the 15 strongest seats, any comparison procedure
+can expect at most 5.6; - any procedure not told the assignment of rates
+can expect at most 15.7 on average over assignments (8.7 on the 15
+strongest seats); - a procedure tuned to the true rates can expect at
+most about 18.</p>
+<p>The non-inferential stable-in count, 15, lies close to the last of
+these.</p>
+<p><strong>6.3a Checking Theorem 2 and Proposition 3</strong>
+(<code>results/crowding_gauss.csv</code>). We use binomial data with m =
+2,000 and q = 0.5, with s at ζ standard errors above q.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ζ</th>
+<th>Thm 1</th>
+<th>Thm 2, r = 1</th>
+<th>Gaussian prediction, Prop. 3a</th>
+<th>r = 16</th>
+<th>r = 128</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td>0.639</td>
+<td>0.417</td>
+<td>0.409</td>
+<td>0.184</td>
+<td>0.099</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>0.913</td>
+<td>0.685</td>
+<td>0.683</td>
+<td>0.364</td>
+<td>0.225</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>0.991</td>
+<td>0.876</td>
+<td>0.882</td>
+<td>0.626</td>
+<td>0.423</td>
+</tr>
+</tbody>
+</table>
+<p>The exact r = 1 bound matches Proposition 3(a), and the bound falls
+monotonically with crowding, as Proposition 3(b) predicts.</p>
+<h3 id="the-estimand-would-the-realized-electorate-have-determined-more">6.4
+The estimand: would the realized electorate have determined more?</h3>
+<p>Define θ^R_s as the share of the 1,002 actual participants who would
+agree with s had they been shown it. The only uncertainty is then the
+roughly 91% of participant–statement pairs never voted on
+(<code>results/estimand_ccai.json</code>).</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Estimand and uncertainty model</th>
+<th>stable-in</th>
+<th>contested</th>
+<th>stable-out</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Superpopulation (Bayesian beta posterior)</td>
+<td>14</td>
+<td>111</td>
+<td>150</td>
+</tr>
+<tr class="even">
+<td>Realized electorate, exchangeable imputation</td>
+<td>15</td>
+<td>106</td>
+<td>154</td>
+</tr>
+<tr class="odd">
+<td>Realized electorate, model-based proper MI (200 imputations)</td>
+<td>17</td>
+<td>107</td>
+<td>151</td>
+</tr>
+</tbody>
+</table>
+<p>The exchangeable row is a calculation, not evidence. It draws unseen
+votes from the same beta-binomial that defines the superpopulation
+posterior; with a median finite-population correction of 0.96,
+near-identical bands follow by construction. The model-based row carries
+the information. It uses a per-statement logistic regression on each
+participant’s overall agreement rate, vote count and six SVD components
+of their other votes (cross-validated AUC 0.85 against 0.71 for base
+rates). It leaves 107 statements contested. More importantly,
+<strong>its point estimate of the realized electorate’s top 58 is not
+CCAI’s top 58</strong>: Jaccard similarity is 0.73, so about 9 of 58
+seats differ. Its corrections are negatively associated with exposure (ρ
+= −0.35). The av|seen constitution is therefore not even the point
+estimate of what these participants would have chosen, if their missing
+votes resemble their observed ones (missingness at random given other
+votes). Without that assumption, the realized top-k is not
+identified.</p>
+<h3 id="exposure-not-headcount-the-sampling-model-describes-real-polis-data">6.5
+Exposure, not headcount: the sampling model describes real Polis
+data</h3>
+<p><strong>Cross-process association.</strong> Across CCAI and 17
+openData conversations, the coefficient of log(contested per seat) on
+log m is −0.41 (t = −4.31; HC3 −3.04), and on log n it is 0.08 (t =
+1.13). The association rests partly on two extreme points (dropping CCAI
+and <code>march-on</code> gives t = −1.42). The zero-parameter index κ₀
+= f̂(q)·√(q(1 − q)/m), the density of rates at the cutoff times a
+standard error, predicts contested per statement better: ρ = 0.77 on all
+18 and ρ = 0.67 (p = 0.004) on the remaining 16, where m alone does not
+(ρ = −0.31) (<code>r4_extras.json</code>). Exposure <em>together
+with</em> crowding at the cutoff governs the band. The same quantity
+governs how much the pooled test gains (Section 6.6).</p>
+<p><strong>Within-process thinning</strong> (<code>thinning.csv</code>,
+<code>r4_thinning_floor.csv</code>; Figure 2, right). Inside each of the
+18 processes we hold agenda, k, topic and agreement level fixed. We thin
+participants (keep a fraction f ∈ {0.25, 0.5}, so n and m both scale by
+f) or votes (drop each vote with probability 1 − f, so only m scales).
+Over 234 thinned data sets, fixed-effects regressions with
+process-clustered standard errors give:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ranking inside each bootstrap</th>
+<th>log m</th>
+<th>log n</th>
+<th>per-process slopes (votes design)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>raw rates x/m</td>
+<td>−0.387 (t = −8.3)</td>
+<td>+0.056 (t = 2.2)</td>
+<td>18/18 negative, median −0.43</td>
+</tr>
+<tr class="even">
+<td>Agresti–Coull rates (x + 2)/(m + 4)</td>
+<td>−0.382 (t = −12.3)</td>
+<td>+0.047 (t = 2.5)</td>
+<td>18/18 negative, median −0.43</td>
+</tr>
+</tbody>
+</table>
+<p>Without the Agresti–Coull adjustment, statements with p̂ = 1 at thin
+exposure become spuriously stable (CCAI’s stable-in count is 16.3 at f =
+0.25 under participant thinning, against 10.0 with it). The adjustment
+also changes the ranking, giving 19 rather than 15 stable-in statements
+on full CCAI; it is a different estimator, and the within-process slope
+is unchanged under both.</p>
+<p>For the av|seen score, the binomial model <em>predicts</em> that the
+band responds to m and not n; with process fixed effects, “log n at
+fixed log m” is algebraically minus log(votes per participant). The
+result is therefore <strong>a confirmation that the sampling model of
+Section 4 describes real Polis data, homogeneously across 18
+processes</strong>, not an independent discovery. It licenses the
+planning results below. It cannot show what <em>additional</em>
+participants would bring (new statements or new opinion structure).</p>
+<p><strong>Certification across processes</strong>
+(<code>certify_opendata.csv</code>, <code>count_opendata.csv</code>,
+<code>cutoff_opendata.csv</code>). The share of seats certified-in by
+rank intervals has ρ = 0.81 with m and ρ = 0.23 with n. Apart from
+<code>march-on</code>, no process certifies more than 5 seats by rank
+intervals. Totals over the 18 processes:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Procedure</th>
+<th>total certified-in seats</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>marginal rank intervals</td>
+<td>40</td>
+</tr>
+<tr class="even">
+<td>Markov count test</td>
+<td>35</td>
+</tr>
+<tr class="odd">
+<td>seat test (Bonferroni)</td>
+<td>72</td>
+</tr>
+<tr class="even">
+<td>binomial count test</td>
+<td>85</td>
+</tr>
+<tr class="odd">
+<td>pooled test (Prop. 6)</td>
+<td>90</td>
+</tr>
+</tbody>
+</table>
+<p>The pooled test certifies more than the binomial count test in 5
+processes (the Austria-climate conversations and
+<code>bowling-green</code>, plus CCAI), fewer in 2
+(<code>march-on</code>, 22 against 23; <code>vtaiwan</code>, 5 against
+6), and the same elsewhere. These are real-data counts, not the tuning
+simulation.</p>
+<h3 id="what-it-would-take-planning-procedures-and-routing">6.6 What it
+would take: planning, procedures and routing</h3>
+<p><strong>Uniform exposure</strong> (<code>certify_planning.csv</code>,
+<code>count_planning.csv</code>, <code>cutoff_planning.csv</code>,
+<code>crowding_planning.csv</code>; Figure 3, left). We simulate M = 275
+statements at the empirical-Bayes truth with m votes each, 10
+replicates. The count and pooled columns use the same draws (seed 55).
+Replicate SDs are at most 3.3.</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>m</th>
+<th>equiv. n at 34.5 votes/participant</th>
+<th>rank</th>
+<th>seat (Bonf.)</th>
+<th>seat (boot)</th>
+<th>count (Markov)</th>
+<th>count (binom.)</th>
+<th><strong>pooled</strong></th>
+<th>Thm 2 ceiling</th>
+<th>Thm 1 ceiling</th>
+<th>stable-in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>100</td>
+<td>800</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.2</td>
+<td><strong>0.9</strong></td>
+<td>14.6</td>
+<td>15.5</td>
+<td>14.9</td>
+</tr>
+<tr class="even">
+<td>200</td>
+<td>1,600</td>
+<td>0.0</td>
+<td>0.5</td>
+<td>0.9</td>
+<td>0.2</td>
+<td>1.8</td>
+<td><strong>2.1</strong></td>
+<td>21.1</td>
+<td>22.7</td>
+<td>22.2</td>
+</tr>
+<tr class="odd">
+<td>400</td>
+<td>3,200</td>
+<td>2.0</td>
+<td>3.2</td>
+<td>3.7</td>
+<td>2.2</td>
+<td>7.1</td>
+<td><strong>8.1</strong></td>
+<td>28.1</td>
+<td>29.8</td>
+<td>26.5</td>
+</tr>
+<tr class="even">
+<td>800</td>
+<td>6,400</td>
+<td>8.9</td>
+<td>12.0</td>
+<td>13.0</td>
+<td>7.5</td>
+<td>14.4</td>
+<td><strong>15.7</strong></td>
+<td>34.1</td>
+<td>36.0</td>
+<td>34.7</td>
+</tr>
+<tr class="odd">
+<td>1,600</td>
+<td>12,800</td>
+<td>18.6</td>
+<td>22.2</td>
+<td>23.3</td>
+<td>15.7</td>
+<td>22.6</td>
+<td>22.7</td>
+<td>39.5</td>
+<td>41.2</td>
+<td>41.4</td>
+</tr>
+<tr class="even">
+<td>3,200</td>
+<td>25,500</td>
+<td>26.8</td>
+<td>29.3</td>
+<td>30.1</td>
+<td>24.5</td>
+<td>28.8</td>
+<td>29.0</td>
+<td>44.0</td>
+<td>45.9</td>
+<td>45.2</td>
+</tr>
+<tr class="odd">
+<td>6,400</td>
+<td>51,000</td>
+<td>33.0</td>
+<td>35.7</td>
+<td>36.6</td>
+<td>30.4</td>
+<td>33.4</td>
+<td>32.2</td>
+<td>47.9</td>
+<td>49.4</td>
+<td>49.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Five regularities.</strong> 1. <em>Pooling helps where
+exposure is low and the cutoff crowded.</em> Paired with the binomial
+count test in the same draws, the pooled test certifies +0.7 seats at m
+= 100 (95% CI 0.1 to 1.3), +0.3 at m = 200 (−0.0 to 0.6), +1.0 at m =
+400 (0.2 to 1.8) and +1.3 at m = 800 (0.2 to 2.4). It is
+indistinguishable at m = 1,600–3,200 and behind at 6,400 (−1.2, CI −2.4
+to −0.0), where competitors can be beaten individually and the u = 0.5
+component wastes a share of a_cut. At m = 100, 1 of its 9 certifications
+over 10 replicates was false (the count test: 1 of 2); there were no
+other false certifications. 2. <em>The binomial count test beats the
+seat test at 200–800 votes</em> (paired differences +1.2, +2.5, +1.8,
+all with CIs above 0; <code>r5_extras.json</code>). The Markov version
+pays for dependence-robustness and certifies fewer seats than the seat
+test throughout. 3. <em>The gap to the ceiling is large.</em> The best
+feasible procedure reaches a given count with about 8× the exposure the
+oracle ceiling needs: 22.7 seats at m = 1,600, against the ceiling’s
+21.1 at m = 200. Theorem 2 lowers the oracle ceiling by 1.0–2.0 seats at
+every m (<code>r5_extras.json</code>). 4. <em>Stable-in tracks the
+oracle ceiling</em> to within about 3 seats over two decades of m.
+Bootstrap stability answers “how many seats could an oracle certify?”,
+not “how many can be certified?” 5. <em>Votes needed.</em> Certifying
+about half the seats takes about 3,200 votes per statement, or about
+25,000 participants at CCAI’s 34.5 votes each (or proportionally fewer
+statements each shown to more people).</p>
+<p><strong>Routing</strong> (<code>routing_sim.csv</code>). Every arm
+starts at 30 votes per statement; batches of 2,750 votes are then routed
+uniformly, <em>rank-aware</em> (weighted by SE over statements whose
+approximate rank interval straddles k), or by <em>cutoff proximity</em>
+(over statements whose 2-SE interval contains the estimated cutoff).
+There are 10 replicates, all with floored procedures; total votes differ
+between arms by under 0.6%.</p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 14%" />
@@ -484,110 +1385,117 @@ sets; “stable/contested” use bootstrap inclusion frequency. Source:
 </colgroup>
 <thead>
 <tr class="header">
-<th>Score</th>
-<th>cert-in (marginal)</th>
-<th>cert-in (simult.)</th>
-<th>cert-out (marginal)</th>
+<th>budget</th>
+<th>arm</th>
+<th>cert-in, rank</th>
+<th>cert-in, seat</th>
+<th>cert-out, rank</th>
 <th>stable-in</th>
 <th>contested</th>
-<th>stable-out</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>agree/seen (CCAI estimator)</td>
-<td><strong>0</strong></td>
-<td>0</td>
-<td>59</td>
-<td>15</td>
-<td>111</td>
-<td>149</td>
+<td>1×</td>
+<td>uniform</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>63.7</td>
+<td>16.8</td>
+<td>99.7</td>
 </tr>
 <tr class="even">
-<td>agree/decided</td>
-<td>0</td>
-<td>0</td>
-<td>42</td>
-<td>5</td>
-<td>137</td>
-<td>133</td>
+<td></td>
+<td>rank-aware</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>70.6</td>
+<td>17.0</td>
+<td>96.3</td>
 </tr>
 <tr class="odd">
-<td>min-group agree/seen, re-aligned groups</td>
-<td>0</td>
-<td>0</td>
-<td>37</td>
-<td>14</td>
-<td>117</td>
-<td>144</td>
+<td></td>
+<td>cutoff</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>34.8</td>
+<td>28.8</td>
+<td>67.4</td>
 </tr>
 <tr class="even">
-<td>min-group agree/seen, released groups</td>
-<td>0</td>
-<td>0</td>
-<td>28</td>
-<td>12</td>
-<td>130</td>
-<td>133</td>
+<td>4×</td>
+<td>uniform</td>
+<td>3.0 ± 1.6</td>
+<td>5.6 ± 2.0</td>
+<td>112.4</td>
+<td>30.8</td>
+<td>59.5</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>rank-aware</td>
+<td>8.0 ± 1.7</td>
+<td>11.6 ± 3.1</td>
+<td>129.4</td>
+<td>34.5</td>
+<td>46.8</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>cutoff</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>44.1</td>
+<td>48.3</td>
+<td>19.8</td>
+</tr>
+<tr class="odd">
+<td>8×</td>
+<td>uniform</td>
+<td>11.9 ± 1.7</td>
+<td>15.2 ± 2.0</td>
+<td>137.3</td>
+<td>38.4</td>
+<td>43.3</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>rank-aware</td>
+<td>20.5 ± 3.1</td>
+<td>23.5 ± 3.1</td>
+<td>164.2</td>
+<td>42.3</td>
+<td>33.3</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>cutoff</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>43.6</td>
+<td>52.3</td>
+<td>10.6</td>
 </tr>
 </tbody>
 </table>
-<p><strong>No seat is certified, under any score.</strong> Even the
-statement with the highest estimated agreement (0.976 from 125 viewers)
-has a marginal 95% rank interval of [1, 158].</p>
-<p><strong>The votes do much better at exclusion than at
-selection.</strong> 59 statements are certified <em>out</em> by marginal
-rank intervals, and 149 are stable-out.</p>
-<p><strong>Exposure decides which statements get certified.</strong> The
-15 stable-in statements had 174 viewers on average, against 110 for
-contested statements.</p>
-<p><strong>The finding holds across constitution sizes.</strong> - At k
-= 10, 20 and 30, no statement is certified-in, and 0, 1 and 3 statements
-are stable-in. - At k = 100 and 150, there are still no certified-in
-statements, with 38 and 85 stable-in.</p>
-<p><strong>Threshold mode.</strong> CCAI’s constitution is defined by a
-threshold (“consensus above τ in both groups”). With re-aligned groups,
-181 statements have minimum-group agreement above 0.72, but only 39 are
-certified above 0.72 with simultaneous 95% bounds (43 of 188 with the
-released groups). For overall agreement, 110 of 210 are certified above
-0.72.</p>
-<p><strong>This is not an artefact of a conservative procedure.</strong>
-Theorem 1(i), applied with the empirical-Bayes rates as truth, CCAI’s
-actual per-statement exposure, α = 0.05 and β = 0.2, puts <strong>34 of
-the 58 seats</strong> inside the band where <em>no</em> level-0.05
-procedure has 80% power. With raw rates as truth the figure is 30. The
-rank-interval method certifies 0, the bound allows at most about 24, and
-bootstrap stability, which makes no validity claim, finds 15.</p>
-<h3 id="the-designer-acts-in-the-contested-band">6.3 The designer acts
-in the contested band</h3>
-<p><strong>Designer disagreements fall on contested statements.</strong>
-On the full data, the 72 description-consistent consensus designs give
-58-statement constitutions with mean pairwise Jaccard similarity 0.569
-(minimum 0.275). Only 10 statements are in all 72, and 136 are in at
-least one. We classify each statement by its av|seen stability: -
-<strong>89.4%</strong> of the statements on which two consensus designs
-disagree are contested (84.2% over all 79 designs); - 4.0% are
-stable-in; - 6.6% are stable-out.</p>
-<p>The contested band holds 40% of the statements (111 of 275) but
-almost nine-tenths of the designer disagreement. Of the 136 statements
-that any consensus design selects, 103 are contested.</p>
-<p><strong>Some designs override the votes.</strong> 10 of the 15
-stable-in statements are excluded by at least one of the 79 designs, and
-only 7 are selected by all 72 consensus designs. Measured with each
-design’s own bootstrap (B = 40, π ≥ 0.95), consensus designs fill on
-average 11.0 of their 58 seats with vote-stable statements (range 3–23).
-Approval-rate designs fill 16.7 (8–21), and count-based proportional
-rules fill 36.3 (28–41). The proportional rules buy that stability by
-favouring high-exposure statements (Section 6.6).</p>
-<p><strong>Which knobs matter.</strong> Table 2 shows that single
-technical knobs which a reader cannot infer from the CCAI paper’s prose,
-such as PCA centring and imputation, each move about 30% of the
-constitution. Redrawing the sample moves more.</p>
-<p><em>Table 2. Mean Jaccard distance between 58-statement
-constitutions: designer-swap (same sample, one knob changed) and
-sample-swap (same design, sample redrawn). CCAI, B = 40, n = 1,002,
-k-means seed fixed across draws. Source:
-<code>results/ccai_results.json</code>.</em></p>
+<p>Rank-aware routing certifies 2.7× (rank) or 2.1× (seat) as many seats
+as uniform exposure at 4×, and 1.7× or 1.5× at 8×; at CCAI’s own budget
+it does not help. There was one false seat-test certification in 80
+rank-aware or uniform runs. <strong>Cutoff routing certifies
+nothing</strong>, although it shows the best stability: it leaves
+statements far above the cutoff at 30 votes, and certifying a seat needs
+exposure on the seat itself. Stability is therefore not a certification
+metric for adaptive designs. These routing results apply non-adaptive
+tests to adaptively collected data, and validity under adaptive exposure
+is not proved (Section 8).</p>
+<h3 id="where-the-designer-acts">6.7 Where the designer acts</h3>
+<p>The 72 description-consistent consensus designs give constitutions
+with mean pairwise Jaccard similarity 0.569; only 10 statements are in
+all 72, and 136 in at least one. Single knobs that a reader cannot infer
+from the CCAI paper each move about 30% of the constitution (Table
+4).</p>
+<p><em>Table 4. Mean Jaccard distance between 58-statement constitutions
+(B = 40). Source: <code>ccai_results.json</code>.</em></p>
 <table>
 <thead>
 <tr class="header">
@@ -618,7 +1526,7 @@ k-means seed fixed across draws. Source:
 <td>0.541</td>
 </tr>
 <tr class="odd">
-<td>number of groups K (2/3/4)</td>
+<td>number of groups K</td>
 <td>0.379</td>
 <td>0.564</td>
 </tr>
@@ -639,555 +1547,287 @@ k-means seed fixed across draws. Source:
 </tr>
 </tbody>
 </table>
-<p><strong>k-means seed noise is small.</strong> Changing only the
-k-means seed on the full data moves a consensus constitution by a mean
-Jaccard distance of 0.023 (maximum 0.21). Decoupling the seed from the
-bootstrap index left the CCAI swap distances unchanged to three
-decimals, so reviewer M2’s concern does not affect the CCAI numbers.</p>
-<p><strong>The three channels largely interact.</strong> In a two-way
+<p>Of the 15 stable-in statements, 10 are excluded by at least one of
+the 79 designs, and only 7 are kept by all 72 consensus designs
+(<code>certify_robust.json</code>, <code>r4_extras.json</code>).
+Designers disagree on stable-in statements in 4.0% of disagreements (95%
+interval 2.9–4.9), against 1.6% (0.9–2.3) for homoscedastic Gaussian
+score noise tuned to the same swap distance. Consensus designs reorder
+statements by a different criterion, not merely a noisier one. In a
 variance decomposition of inclusion over designs × samples (consensus
 family), the designer main effect is 12.9%, the sample main effect 35.5%
-and the interaction 51.6%. The large interaction is the contested band
-seen from another angle: which contested statements a design picks
-depends on the sample.</p>
-<h3 id="across-18-processes-certification-tracks-exposure-not-headcount">6.4
-Across 18 processes, certification tracks exposure, not headcount</h3>
-<p>For CCAI and the 17 openData conversations we compute the av|seen
-certification statistics at k = clip(0.2M, 10, 58)
-(<code>results/certify_opendata.csv</code>, Figure 2).</p>
-<p><strong>Exposure predicts the contested band.</strong> - In an OLS
-regression of log(contested statements per seat) on log n and log m
-(median votes per statement), the coefficient on <strong>log m is −0.41
-(t = −4.31)</strong>, close to Theorem 1’s −0.5. The coefficient on
-<strong>log n is 0.08 (t = 1.13)</strong>. R² = 0.58. - Rank
-correlations: ρ(contested/seat, m) = −0.57 (p = 0.013) and
-ρ(contested/seat, n) = −0.07 (p = 0.78). Partial Spearman: −0.60 for m
-given n, and 0.23 for n given m. - The share of seats certified-in by
-marginal rank intervals has ρ = 0.79 with m (p = 10⁻⁴) and ρ = 0.25 with
-n (p = 0.32).</p>
-<p><strong>Only high-exposure conversations certify many seats.</strong>
-Only two conversations have m above 500: - <code>march-on</code> (m =
-2,336) certifies 15 of 44 seats; - <code>vtaiwan.uberx</code> (m = 568)
-certifies 5 of 20.</p>
-<p>Most conversations certify 0–2 seats.</p>
-<p><strong>Why exposure lags headcount.</strong> Across the 18
-processes, the agenda grows as M ∝ n^0.68, and median exposure grows
-only as m ∝ n^0.40 (ρ(n, m) = 0.42, p = 0.08). This is the budget
-mechanism of Corollary 1.</p>
-<p><strong>Robustness.</strong></p>
-<table>
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 33%" />
-<col style="width: 33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Variant</th>
-<th>Coefficient on log m</th>
-<th>Spearman ρ(contested/seat, m)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Keep one Austrian conversation (n = 14)</td>
-<td>t = −3.32</td>
-<td></td>
-</tr>
-<tr class="even">
-<td>Drop CCAI</td>
-<td>t = −3.62</td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>Drop <code>march-on</code>, the single most influential point</td>
-<td>t = −2.20</td>
-<td>−0.49 (p = 0.044)</td>
-</tr>
-<tr class="even">
-<td>Drop <code>march-on</code> and control for the disagreement
-share</td>
-<td>t = −1.41, n.s.</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p>The last row shows that without <code>march-on</code>, exposure and
-agreement level cannot be fully separated in this small corpus. The
-coefficient on log n is never significant (|t| ≤ 1.2).</p>
-<p><strong>The round-1 scale regularity is partly an exposure
-effect.</strong> Round 1 reported that the ratio of designer-swap to
-sample-swap distance rises with n. We re-ran it with the k-means seed
-decoupled from the bootstrap index and with <code>march-on</code> added
-(<code>results/opendata_stats.json</code>,
-<code>results/opendata_ratio_exposure.json</code>): - The
-consensus-family ratio still rises with n (ρ = 0.89, p = 1.5×10⁻⁶) and
-also with m (ρ = 0.59, p = 0.013). In OLS of log ratio on log n and log
-m, both contribute (t = 5.4 and 4.9). - Its <em>sample</em> component
-tracks exposure: sample-swap falls with m (ρ = −0.66, p = 0.004) but not
-with n (ρ = −0.23, p = 0.37). The designer component tracks neither (ρ =
-0.20 with n, −0.35 with m, both n.s.). - The largest ratio is
-<code>march-on</code>’s, at 1.54 (95% Monte-Carlo interval 1.50–1.59).
-There exposure is highest, sampling noise is small and designer
-discretion remains.</p>
-<p>We no longer claim that “designer choices dominate at scale” as a
-general law: - Over the consensus family, designer-swap is <em>not</em>
-significantly larger than sample-swap (Wilcoxon p = 0.49). - Over the
-full 79-design multiverse it is (p = 0.004). - Monte-Carlo 95% intervals
-for the consensus ratio lie above 1 in 8 of 17 conversations and below 1
-in 3. - Ratios range from 0.80 to 1.54. - Across 100 random
-sub-multiverses per conversation (half of the consensus designs plus a
-random subset of the other rules), the 5–95% range runs from 0.79 to
-1.87. The multiverse’s composition therefore moves the ratio by as much
-as the conversation does
-(<code>results/opendata_ratio_ci.csv</code>).</p>
-<p>The defensible statement is narrower: whatever the multiverse,
-sampling noise falls with exposure and designer discretion does not.</p>
-<h3 id="what-it-would-take-exposure-planning-and-routing">6.5 What it
-would take: exposure planning and routing</h3>
-<p><strong>Uniform exposure.</strong> We simulate CCAI-like data with M
-= 275 and empirical-Bayes rates as truth, giving every statement m
-votes. We average 3 replicates with a parametric bootstrap of B = 400
-(<code>results/certify_planning.csv</code>; Figure 3, left).</p>
-<table>
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-<col style="width: 20%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>votes per statement m</th>
-<th>equivalent n at CCAI’s 34.5 votes/participant</th>
-<th>certified-in (marginal)</th>
-<th>stable-in</th>
-<th>Thm 1: seats beyond any procedure</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>100</td>
-<td>800</td>
-<td>0</td>
-<td>13.3</td>
-<td>36</td>
-</tr>
-<tr class="even">
-<td>400</td>
-<td>3,200</td>
-<td>1.7</td>
-<td>29.0</td>
-<td>25</td>
-</tr>
-<tr class="odd">
-<td>800</td>
-<td>6,400</td>
-<td>9.0</td>
-<td>36.3</td>
-<td>15</td>
-</tr>
-<tr class="even">
-<td>1,600</td>
-<td>12,800</td>
-<td>18.3</td>
-<td>41.7</td>
-<td>11</td>
-</tr>
-<tr class="odd">
-<td>3,200</td>
-<td>25,500</td>
-<td>27.3</td>
-<td>44.0</td>
-<td>8</td>
-</tr>
-<tr class="even">
-<td>6,400</td>
-<td>51,000</td>
-<td>33.0</td>
-<td>48.3</td>
-<td>4</td>
-</tr>
-</tbody>
-</table>
-<p>Certifying about half the seats (27 of 58) with valid rank intervals
-takes about 3,200 votes per statement. At CCAI’s per-participant rate,
-that is about 25,000 participants, or, more cheaply, many more votes per
-participant on fewer statements.</p>
-<p><strong>Routing.</strong> We compare uniform exposure with two
-adaptive rules. The first is <em>rank-aware routing</em>
-(<code>results/routing_sim.csv</code>; Figure 3, right): - give every
-statement 30 votes; - then send batches of 2,750 votes to statements
-whose approximate rank interval still straddles k, weighted by their
-standard error.</p>
-<p>The second, <em>cutoff-proximity routing</em>, sends each batch to
-statements whose 2-standard-error interval contains the estimated
-cutoff.</p>
-<p>All arms are evaluated with the same marginal rank-certification
-procedure, against the known truth. Means over 4 replicates (false
-certifications in parentheses where non-zero):</p>
-<table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>total votes</th>
-<th>arm</th>
-<th>certified-in</th>
-<th>certified-out</th>
-<th>stable-in</th>
-<th>contested</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>34,563 (CCAI)</td>
-<td>uniform</td>
-<td>0.0</td>
-<td>67.3</td>
-<td>17.3</td>
-<td>98.0</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>rank-aware</td>
-<td>0.0</td>
-<td>75.5</td>
-<td>16.8</td>
-<td>95.8</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>cutoff-proximity</td>
-<td>4.3 (1.5 false)</td>
-<td>34.0</td>
-<td>29.8</td>
-<td>66.3</td>
-</tr>
-<tr class="even">
-<td>138,252 (4×)</td>
-<td>uniform</td>
-<td>3.3</td>
-<td>115.8</td>
-<td>29.8</td>
-<td>62.3</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>rank-aware</td>
-<td>7.5</td>
-<td>132.3</td>
-<td>34.3</td>
-<td>50.5</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>cutoff-proximity</td>
-<td>4.3 (1.5 false)</td>
-<td>37.5</td>
-<td>49.3</td>
-<td>20.3</td>
-</tr>
-<tr class="odd">
-<td>276,504 (8×)</td>
-<td>uniform</td>
-<td>10.5</td>
-<td>141.5</td>
-<td>36.8</td>
-<td>42.8</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>rank-aware</td>
-<td>19.5</td>
-<td>168.0</td>
-<td>40.5</td>
-<td>34.0</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>cutoff-proximity</td>
-<td>5.3 (0.8 false)</td>
-<td>36.8</td>
-<td>53.5</td>
-<td>9.0</td>
-</tr>
-</tbody>
-</table>
-<p>Rank-aware routing roughly doubles certified seats at 4–8× CCAI’s
-budget, and none of its runs produced a false certification, either in
-or out. At CCAI’s own budget it does not help, because the binding
-constraint is the total number of votes.</p>
-<p>The naive alternative, routing to statements near the estimated
-cutoff, looks better on bootstrap stability: at 8× it leaves 53.5 seats
-stable and a contested band of only 9. But it certifies few seats and
-produces false certifications in every budget setting (0.8–1.5 per run
-on average). Statements far from the cutoff keep wide intervals, and
-adaptive concentration makes the naive bootstrap overconfident. Routing
-should therefore target rank uncertainty, not closeness to the cutoff,
-and stability alone is not a safe success metric for adaptive
-designs.</p>
-<h3 id="representation-and-exposure-capture">6.6 Representation and
-exposure capture</h3>
-<p><strong>JR.</strong> No design violates JR on CCAI’s observed
-approvals. This is because the approvals are sparse: few groups of N/k
-or more voters are <em>observed</em> to share an approval. Across the 17
-conversations, consensus designs and approval-rate designs violate JR in
-the same 6 conversations (the five Austrian climate conversations and
-<code>march-on</code>). PAV, MES, CC and the hybrid never do. Since
-plain approval voting fails exactly where consensus filtering does, we
-attribute these violations to non-proportional rules generally, not to
-consensus filtering specifically (reviewer M4).</p>
-<p><strong>Exposure capture.</strong> Count-based proportional rules
-treat “unseen” as “disapproved,” so statements shown to more voters
-collect more approvals. On CCAI, seeds are 7.6% of the pool but
-31.0–34.5% of the PAV, MES and CC constitutions. Across the 15 processes
-that have seed statements, the median ratio of a rule’s seed share to
-the pool seed share is: - <strong>3.09</strong> for count-based PAV and
-<strong>3.19</strong> for count-based CC; - 1.09 for approval-rate
-ranking.</p>
-<p>We tested two exposure-normalized variants (reviewer M5;
-<code>results/exposure_rules.json</code>): - <strong>Imputed
-utilities</strong> (unseen replaced by the statement’s agree rate)
-remove the over-representation (0.99×; Wilcoxon p = 6×10⁻⁵ against
-count-based PAV). However, PAV then collapses onto approval-rate ranking
-(median Jaccard 0.95) and violates JR in 3 of 18 processes. -
-<strong>Inverse-propensity weighting</strong> keeps JR (0 violations)
-but only halves the over-representation (2.01×).</p>
-<p>On data where exposure is neither random nor complete, no post-hoc
-normalization we tried delivers exposure-neutrality and proportionality
-together. This is a concrete instance of Halpern et al.’s (2023)
-argument for adaptive elicitation.</p>
-<p><strong>Group parity.</strong> Measured with the re-aligned groups,
-consensus designs keep the two groups’ endorsement rates within
-0.0002–0.025 of each other. Proportional designs and the hybrid produce
-gaps of 0.16–0.18.</p>
-<h3 id="pipeline-integrity-the-released-opinion-groups-look-random">6.7
-Pipeline integrity: the released opinion groups look random</h3>
-<p><strong>Which labels the filter used.</strong> The CCAI notebook
-stores opinion-group labels in <code>clean_votes.csv</code> (619/383
-participants). The group-consensus columns used for constitution
-building are computed from these labels.</p>
-<p><strong>The suspected bug.</strong> The notebook sorts the vote
-matrix by participant before PCA and k-means, then assigns the labels
-<em>positionally</em> back to the unsorted data frame.</p>
-<p><strong>Replication.</strong> We replicated this with a deterministic
-PCA and 50 k-means seeds: - assigning the labels positionally reproduces
-the released labels with <strong>ARI 0.83–0.96</strong> (median 0.92); -
-assigning them to the correct participants gives <strong>ARI between
-−0.005 and −0.003</strong>.</p>
-<p><strong>The released groups carry no opinion structure.</strong> -
-Under the released labels, the two groups agree at almost identical
-rates (0.788 and 0.790). - Their mean per-statement agreement difference
-is 0.0704. This lies inside a 200-permutation null (mean 0.0678, sd
-0.0035, max 0.0792). - Re-aligned labels give rates of 0.828 and 0.730
-and a separation of 0.103–0.109 across seeds, about 10 null standard
-deviations above the null mean.</p>
-<p><strong>Consequences.</strong> At τ = 0.72, the released-label set
-has 188 statements. The re-aligned set has 175–182 across seeds (181 for
-seed 0). The two sets differ by 16–28 statements (median 23) out of a
-union of 192–197. Their Jaccard similarity is 0.86–0.92, and the two
-top-58 lists have Jaccard similarity 0.71–0.76
-(<code>results/ccai_realignment_by_seed.csv</code>).</p>
-<p>The released-label filter is closer to a plain majoritarian
-threshold: Jaccard 0.895 with the overall-agreement set, against
-0.83–0.87 for re-aligned labels.</p>
-<p><strong>Further notebook details (reviewer m3, m5).</strong> - The
-released notebook’s cluster-assignment step is complete. The round-1
-statement that it was truncated was wrong. - The notebook selects K by
-silhouette score, whereas our replica fixes K = 2. - Its group-consensus
-helper would raise an error, rather than return 0, if no group member
-agreed with a statement.</p>
-<p><strong>Limits.</strong> Our replica uses a recent scikit-learn, and
-the final CCAI constitution went through manual merging that is not in
-the release. The finding should be confirmed by the original authors,
-and it may not affect the published constitution. In light of Section
-6.2, its practical importance is limited in any case: with either
-labelling, most seats are uncertified.</p>
+and the interaction 51.6%.</p>
 <h2 id="discussion">7 Discussion</h2>
-<h3 id="what-this-says-about-who-should-write-the-constitution">7.1 What
-this says about “who should write the constitution”</h3>
-<p><strong>Authorship requires determination.</strong> A constituency
-writes a seat of the constitution only if its votes determine that seat.
-In CCAI the public’s votes determine which statements are <em>out</em>
-far better than which are <em>in</em>. They reliably exclude about 150
-of 275 statements and reliably select about 15. The remaining seats are
-filled from a contested band by sampling noise and by designer choices
-that the published description does not pin down.</p>
-<p><strong>More participants is not the fix.</strong> By Theorem 1 and
-the cross-process evidence, certification depends on exposure per
-statement. Polis-style processes dilute exposure as agendas grow. Three
-levers help: - capping or curating the agenda; - asking each participant
-for more votes; - routing votes to uncertified statements.</p>
-<p><strong>The designer’s role is to resolve ties the public left open,
-and that role should be explicit.</strong> Two honest options exist: -
-(a) declare the contested seats as designer or curator choices, for
-example by deliberation or a transparent lottery among statistically
-tied statements; - (b) collect more votes on exactly those
-statements.</p>
-<p>Presenting the contested band’s resolution as “the public decided”
-overstates the public’s role.</p>
+<h3 id="which-conception-of-public-authorship-needs-determination">7.1
+Which conception of public authorship needs determination?</h3>
+<p>Elections are not illegitimate because non-voters might have voted
+differently, and a procedural account could hold that the public
+authored whatever its procedure output. Why, then, should
+non-determination matter? A public-input constitution can make three
+claims.</p>
+<ol type="1">
+<li><strong>Procedural legitimacy.</strong> “The constitution was chosen
+by a fair process in which the public took part” (Gabriel, 2020). This
+does <em>not</em> require determination. A fair lottery among tied
+statements is a fair process (Guerrero, 2014), and elections decide
+near-ties by recount thresholds and tie-break rules. Our results do not
+undermine this claim. They say what the fair process consisted of: for
+the contested seats, the outcome was settled by the tie-breaking stage
+(score choice, consensus rule and sampling noise), not by the
+votes.</li>
+<li><strong>Representative authorship.</strong> “These are the
+principles the public chose”, or “would choose”. This is the claim that
+public-input processes advertise. It has the form Fishkin (2009) gives
+deliberative polling, and in Pitkin’s (1967) terms it says the output
+“stands for” the public’s views. It is a counterfactual about a
+population, or about the realized participants had they seen the agenda,
+and it is true of a seat only to the extent the data determine that
+seat. <strong>This is the claim our audit tests. It holds for one seat
+narrowly and fails for the rest.</strong> It fails on both estimands
+(Section 6.4). The failure is not only an artefact of the procedures we
+ran. No valid procedure can expect more than about 18 seats at CCAI’s
+rates, nor more than 15.7 on average over assignments. On the 15
+strongest seats, procedures that compare a bound for s with a bound for
+the cutoff are capped at 5.6.</li>
+<li><strong>Epistemic authority.</strong> “The process tends to get the
+principles right.” Estlund (2008) argues that procedural fairness alone
+cannot ground authority. On that view, determination bears on authority
+indirectly. A procedure whose seat assignments are largely noise-driven
+at its operating exposure has weak epistemic credentials <em>for those
+seats</em>. It may still have strong ones for the exclusion decisions it
+does determine.</li>
+</ol>
+<p>So determination is not necessary for legitimacy, but it is necessary
+for <strong>true attribution</strong>. “The public chose these
+principles” is accurate for certified seats, defensible for stable
+seats, and inaccurate for contested seats unless the tie-breaking is
+disclosed. Two honest options follow: (a) declare the contested seats as
+curator choices, or resolve them by a transparent lottery among
+statistically tied statements, which procedural accounts endorse; or (b)
+collect enough exposure on exactly those statements to determine them
+(Section 6.6).</p>
 <h3 id="recommendations-a-certification-statement">7.2 Recommendations:
 a certification statement</h3>
-<p>We suggest that public-input constitution efforts publish five items:
-1. Exposure statistics: votes per statement, and the seed-to-non-seed
-exposure ratio. 2. The pre-registered pipeline and its score. 3. For
-each seat, its certification class (certified, stable, contested) under
-participant resampling, and the number of uncertified seats. 4. The
-designer-swap distance over a declared multiverse, restricted to the
-contested band. 5. An integrity check of intermediate artefacts against
-a null, such as the group-separation test of Section 6.7, which takes a
-few lines of code.</p>
-<p>Before data collection, the planning table in Section 6.5 (or the
-released simulation) gives the votes per statement needed for a target
-number of certified seats.</p>
+<p>Public-input constitution efforts should publish: 1. exposure
+statistics: votes per statement and the seed-to-non-seed exposure ratio;
+2. the pre-registered pipeline and its score; 3. each seat’s class under
+valid <strong>per-seat</strong> tests, labelled as per-seat. Use an
+exact test: the pooled test (Proposition 6) when statements can be
+treated as independent, and the Markov count test otherwise. Any
+<strong>familywise</strong> claim (“all of these seats are determined”)
+must use simultaneous rank intervals or a Bonferroni adjustment at α/M,
+because at least-favourable configurations per-seat tests falsely
+certify some tied statement in up to 68% (seat test), 34% (binomial
+count test) or 55% (pooled test) of replicates; 4. the upper bounds
+(Theorems 1–3, Corollary 7), labelled as upper bounds: the most that any
+valid procedure, or any comparison procedure, could have certified at
+this exposure; 5. the estimand, the share of unseen votes, and the
+missingness assumption; 6. the designer-swap distance against a matched
+homoscedastic noise baseline, and the number of stable-in statements
+dropped by any admissible design; 7. an integrity check of intermediate
+artefacts against a null; 8. how contested seats were resolved.</p>
+<p>Before collecting data, the planning table gives the votes per
+statement needed for a target number of certified seats.</p>
 <h3 id="falsifiable-predictions">7.3 Falsifiable predictions</h3>
-<p><strong>P1 (exposure law).</strong> In new Polis-style processes with
-pre-registered k and scoring, the number of contested statements per
-seat falls with median votes per statement, with a log-log slope between
-−0.3 and −0.6, and does not fall with n once m is controlled.
-<em>Falsified</em> if, across at least 20 new processes, the partial
-rank correlation with m given n is not negative.</p>
-<p><strong>P2 (routing).</strong> In a randomized deployment, routing a
-fixed share of votes to rank-uncertified statements yields more
-certified seats than uniform routing at equal total votes, for budgets
-of at least about 4× M × 100.</p>
-<p><strong>P3 (exposure capture).</strong> With seeds shown to a random
-50% of participants, the seed over-representation under count-based
-proportional rules falls toward 1.</p>
+<ul>
+<li><strong>P1 (exposure).</strong> Within any new Polis-style process,
+thinning votes raises contested statements per seat with a log-log slope
+between −0.3 and −0.6.</li>
+<li><strong>P2 (pooling).</strong> In a new process with a crowded
+cutoff (κ₀ above the openData median) and median exposure below about
+800 votes per statement, the pooled test certifies at least as many
+seats as the binomial count test.</li>
+<li><strong>P3 (routing).</strong> In a randomized deployment at equal
+total votes and budgets of at least about 4 × M × 100, rank-aware
+routing certifies more seats than uniform exposure, and cutoff routing
+certifies fewer while showing higher stability.</li>
+</ul>
 <h2 id="limitations">8 Limitations</h2>
 <ul>
 <li><strong>One AI-constitution process.</strong> CCAI is, to our
 knowledge, the only AI-constitution public-input process with released
-vote-level data. The 17 openData conversations are civic deliberations.
-We use them only to test the exposure law, which concerns sampling
-rather than topic. The law rests on 18 processes with correlated n, M
-and agreement levels. Without the single highest-exposure conversation,
-the exposure effect is still significant (t = −2.2), but it becomes
-non-significant once the disagreement share is also controlled.</li>
+vote-level data. The 17 openData conversations are civic deliberations,
+used to study sampling and to tune the pooled test.</li>
+<li><strong>The one certification is narrow and rests on
+independence.</strong> The margin is 0.0025. The seat is certified under
+9 of 21 settings, all of which pool. The pooled test’s validity is
+proved for independent statements; Polis votes on different statements
+share participants. Our stress test (a logistic participant effect with
+SD up to 2 and random exposure) shows no size inflation, but it does not
+cover correlated exposure or topic-level correlation between statements.
+A dependence-robust version (Markov calibration of the pooled count)
+would be weaker. We had looked at variants of the pooled test on CCAI
+before freezing its settings on openData alone; Section 6.2 therefore
+reports all 21 settings.</li>
+<li><strong>The bracket is not closed.</strong>
+<ul>
+<li>Theorem 3 is an upper bound under one family of null mixtures,
+chosen by a convex surrogate and a six-point grid of a; other mixtures
+could tighten it.</li>
+<li>It averages over a randomized truth in which competitors’ rates are
+drawn iid, with replacement, from the other EB rates. That makes the
+number of competitors above any level random (binomial), not fixed. A
+fixed permutation of the actual rates would be more faithful, but its
+likelihood is a permanent and we did not compute it.</li>
+<li>Corollary 7(b) caps comparison procedures only. Between the pooled
+test’s 0.97 and Theorem 3’s 15.7, the remaining gap could be closed only
+by procedures that couple s’s evidence with the competitors’. We do not
+know whether a valid procedure of that kind can approach the
+ceiling.</li>
+</ul></li>
+<li><strong>Monte Carlo error.</strong> Theorem 2, Theorem 3 and
+Corollary 7 values are Monte Carlo estimates of exact NP powers. Their
+standard errors are about 0.005 per seat at 10,000 draws, or about 0.04
+for a 58-seat sum. Achieved powers under Π_alt rest on 300 draws per
+seat, an SE of at most 0.03 per seat. Theorem 3 is evaluated at the EB
+rates only. A posterior-draw analysis like Theorem 2’s would take
+several CPU-days (about 5 minutes per seat and draw) and was not run;
+the smoothed-G check (Section 6.3) is our only sensitivity analysis of
+G.</li>
+<li><strong>Independence and exposure.</strong> Theorems 1 and 3,
+Corollary 7, the computed family of Theorem 2, the binomial count test
+and the pooled test assume independent statements; the Markov count test
+and the general statement of Theorem 2 do not. Votes on a statement are
+assumed i.i.d. given exposure, and exposure fixed. Polis routing makes
+exposure partly vote-dependent, which would break the conditioning in
+Theorem 1 and the Clopper–Pearson guarantees in Propositions 5–6.</li>
+<li><strong>Per-seat validity.</strong> All certification procedures are
+valid per seat; none controls the familywise rate (Section 7.2). The
+seat test is valid only asymptotically, and its bootstrap calibration
+relies on a heuristic least-favourable set.</li>
+<li><strong>The thinning check confirms a model; it does not test what
+additional participants add.</strong></li>
 <li><strong>Statements, not principles.</strong> CCAI’s published
-constitution came from manual de-duplication and merging. Certification
-of statements does not transfer one-to-one to merged principles. Merging
-near-duplicates could make some contested seats moot, because two tied
-statements may express the same principle. This is the main reason the
-30–56% designer-swap figures and the “0 certified seats” result should
-not be read as statements about the published constitution’s
-wording.</li>
-<li><strong>What certification means.</strong> Rank intervals answer
-“would a new sample from the same population, with the same exposure
-process, rank this statement in the top k?” They do not capture what
-different participants would have <em>written</em>, recruitment
-differences, or framing. The bootstrap also treats the realized exposure
-pattern as fixed, although in Polis it is partly endogenous. Mogstad et
-al.’s (2024) intervals are conservative, so we report bootstrap
-stability and the procedure-free Theorem 1 bound alongside them.</li>
-<li><strong>Theorem 1’s model.</strong> Theorem 1 assumes independent
-Bernoulli votes across statements. Our empirical procedures do not, but
-the planning simulation does (parametric, independent statements). Its
-“votes needed” figures depend on the empirical-Bayes truth: the beta
-prior smooths the rate distribution, and raw rates give similar numbers
-(Section 6.5, <code>results/certify_planning.csv</code>).</li>
-<li><strong>The routing simulation.</strong> It is a simulation, not a
-deployment, with 4 replicates per cell. Adaptive sampling can invalidate
-naive bootstrap intervals, as the cutoff-proximity arm shows. Rank-aware
-routing produced no false certifications in our runs, but we have not
-proved validity for any adaptive design.</li>
+constitution came from manual merging; merging near-duplicates could
+make some contested seats moot.</li>
+<li><strong>Realized-electorate imputation</strong> assumes missingness
+at random given participants’ other votes; Polis exposure is partly
+endogenous.</li>
+<li><strong>Simulations</strong> use a parametric, independent-statement
+truth calibrated to CCAI, with 10 replicates per cell. Validity under
+adaptive designs is not proved.</li>
 <li><strong>The multiverse is ours.</strong> Designer-swap distances
-depend on which designs are admitted. The certification results do not
-depend on the multiverse, and the “89% of disagreements are contested”
-figure is a statement about where disagreement falls, not about its
-size.</li>
-<li><strong>The integrity finding.</strong> It rests on a replica built
-with a recent library version and has not been confirmed by the original
-authors.</li>
+depend on which designs are admitted; the certification results do
+not.</li>
 <li><strong>No model training.</strong> We measure the constitution
 text, not the behaviour of models trained on it.</li>
 </ul>
 <h2 id="conclusion">9 Conclusion</h2>
-<p>“Who should write the constitution?” has an empirical precondition:
-knowing whether the people named as authors actually determined it. We
-showed how to test this seat by seat, proved that the answer is governed
-by per-statement exposure rather than headcount, and confirmed that
-prediction across 18 public deliberations.</p>
+<p>“Who should write the constitution?” has an empirical precondition
+whenever the answer given is “the public”: the public’s votes must
+determine what is attributed to them. We made this testable seat by
+seat. - We gave an exact seat test that pools evidence across all
+competitors through a joint bound on the cutoff. It contains the earlier
+count test as a special case and certifies more where the cutoff is
+crowded and exposure low. - We bounded what any valid procedure can
+certify. Without knowledge of which competitor holds which rate, the
+average ceiling falls to 15.7 of 58 seats. Applied to the cutoff alone,
+the same argument caps every procedure that compares a bound for a seat
+with a bound for the cutoff at 5.6 expected seats on the 15 strongest
+seats. It locates most of the open gap in one quantity: how tightly the
+k-th best competitor rate can be bounded. - We showed within 18
+processes that exposure per statement, not headcount, governs the
+answer.</p>
 <p>In the one AI-constitution process with public votes, the votes
-determine a shortlist, not a constitution. No seat of a 58-statement
-constitution is certified, about 34 are beyond any valid procedure at
-the realized exposure, and the designer’s discretion operates almost
-entirely within the contested band. Public input can carry the
-legitimacy claimed for it only if processes are designed for enough
-exposure, or routing, to certify their seats, and if they report which
-seats were certified.</p>
+determine a shortlist and, narrowly, one seat: “The AI should not be
+dangerous/hateful”. The realized electorate’s own estimated top 58
+differs from the published estimator’s in about 9 seats. Public input
+can carry the authorship claim made for it only if processes are
+designed for enough exposure per seat, report which seats were
+certified, and disclose how the rest were chosen.</p>
 <h2 id="appendix-a-consensus-filters-versus-jr-and-the-consensus-core-hybrid">Appendix
 A: Consensus filters versus JR, and the consensus-core hybrid</h2>
 <p><strong>Proposition A1.</strong> Let k ≥ 3 and 1/2 &lt; τ &lt; 1 −
-1/k. Fix any partition 𝒫 of N voters into g groups, with N ≥ g/(1 − τ −
+1/k. Fix any partition of N voters into g groups with N ≥ g/(1 − τ −
 1/k). Then there is an approval profile under which every committee of
 at most k τ-admissible statements violates JR.</p>
-<p><em>Proof.</em> 1. From each group G_j, put ⌊(1 − τ)|G_j|⌋ members
-into a faction F. Then |F| ≥ (1 − τ)N − g ≥ N/k. 2. Members of F approve
-only a statement c_F. All other voters approve every statement in a set
-C with |C| ≥ k. 3. Each c ∈ C has agreement at least τ in every group,
-so it is admissible. 4. c_F has agreement at most 1 − τ &lt; τ in every
-group, so it is not admissible. 5. Any committee W ⊆ C therefore leaves
-F, a cohesive group of size at least N/k, unrepresented. ∎</p>
-<p>The partition here is fixed before the profile is constructed. On
-this profile, an endogenous k-means partition would tend to isolate F as
-its own group. The violation then still occurs whenever |F| ≥ N/k,
-because a statement approved by only one group is inadmissible for every
-τ &gt; 0.</p>
-<p><strong>Proposition A2.</strong> Let W₀ be any k₀ &lt; k statements,
-and let U be the set of voters who approve nothing in W₀. Complete W₀ to
-size k by greedy coverage. If |U| &lt; (k − k₀ + 1)N/k, the result
-satisfies JR.</p>
-<p><em>Proof.</em> Suppose a JR violation is witnessed by a set X with
-|X| ≥ N/k, all of whose members approve some c ∉ W. Then X ⊆ U. Each of
-the k − k₀ greedy steps covers at least N/k new voters from U  X. Hence
-|U| ≥ (k − k₀ + 1)N/k, a contradiction. ∎</p>
-<p>On CCAI the condition of Proposition A2 is vacuous (|U| = 15). The
-hybrid also loses the group parity of consensus rules (Section 6.6). We
-therefore report it only as one design in the multiverse. Revel et
-al. (2025) study JR-constrained ranking in depth.</p>
+<p><em>Proof.</em> From each group G_j put ⌊(1 − τ)|G_j|⌋ members into a
+faction F, so |F| ≥ (1 − τ)N − g ≥ N/k. Members of F approve only c_F;
+all other voters approve every statement in a set C with |C| ≥ k. Each c
+∈ C has agreement ≥ τ in every group, so it is admissible; c_F has
+agreement ≤ 1 − τ &lt; τ, so it is not. Any committee W ⊆ C leaves F
+unrepresented. ∎</p>
+<p><strong>Proposition A2.</strong> Let W₀ be any k₀ &lt; k statements
+and U the voters who approve nothing in W₀. Complete W₀ to size k by
+greedy coverage. If |U| &lt; (k − k₀ + 1)N/k, the result satisfies
+JR.</p>
+<p><em>Proof.</em> A JR violation is witnessed by some X ⊆ U with |X| ≥
+N/k. Each greedy step covers at least N/k new voters from U  X, so |U| ≥
+(k − k₀ + 1)N/k, a contradiction. ∎</p>
+<p>On CCAI the condition is vacuous (|U| = 15). We report the hybrid
+only as one design in the multiverse.</p>
+<h2 id="appendix-b-representation-and-exposure-capture">Appendix B:
+Representation and exposure capture</h2>
+<p><strong>JR.</strong> No design violates JR on CCAI’s sparse
+approvals. Across 17 conversations, consensus and approval-rate designs
+violate JR in the same 6 conversations, and PAV, MES, CC and the hybrid
+never do.</p>
+<p><strong>Exposure capture.</strong> Count-based proportional rules
+treat “unseen” as “disapproved”, so heavily shown statements collect
+seats. On CCAI, seeds are 7.6% of the pool but 31.0–34.5% of the PAV,
+MES and CC constitutions. Across the 15 processes with seeds, the median
+ratio of a rule’s seed share to the pool’s is 3.09 for PAV, 3.19 for CC
+and 1.09 for approval-rate ranking. Imputed utilities remove the
+over-representation (0.99×; Wilcoxon p = 6×10⁻⁵), but PAV then collapses
+onto approval ranking (median Jaccard 0.95) and violates JR in 3 of 18
+processes. Inverse-propensity weighting keeps JR but only halves the
+over-representation (2.01×). This connects to Gelauff’s (2026) finding
+that seeds draw more disagreement.</p>
+<h2 id="appendix-c-pipeline-integrity-the-released-opinion-groups-look-random">Appendix
+C: Pipeline integrity: the released opinion groups look random</h2>
+<p>The CCAI notebook sorts the vote matrix by participant before PCA and
+k-means, then assigns the resulting labels <em>positionally</em> to the
+unsorted data frame. Positional assignment reproduces the released
+labels with ARI 0.83–0.96 (median 0.92, 50 k-means seeds); correct
+assignment gives ARI between −0.005 and −0.003. The released groups
+agree at almost identical rates (0.788 and 0.790), and their
+per-statement separation of 0.0704 lies inside a 200-permutation null
+(mean 0.0678, SD 0.0035, maximum 0.0792). Re-aligned labels give 0.828
+and 0.730, with separation 0.103–0.109. At τ = 0.72 the two label sets
+select sets with Jaccard 0.86–0.92. The notebook selects K by silhouette
+score; our replica fixes K = 2. The finding rests on our replica and has
+not been confirmed by the original authors; given Section 6.2, its
+practical weight is limited.</p>
 <hr />
 <h2 id="figures">Figures</h2>
 <ul>
 <li><strong>Figure 1</strong>
 (<code>results/fig_cert1_ccai_rank_ci.png</code>): Marginal 95%
-rank-confidence intervals for all 275 CCAI statements. Colour shows
+rank-confidence intervals for all 275 CCAI statements, coloured by
 bootstrap stability. The dashed line is the 58-seat cut.</li>
 <li><strong>Figure 2</strong>
 (<code>results/fig_cert2_exposure_law.png</code>): Contested statements
 per seat against participants n (left) and median votes per statement m
-(right), for CCAI (orange), five Austrian conversations (purple) and 12
-other Polis conversations.</li>
+(centre), across 18 processes; right, within-process thinning
+curves.</li>
 <li><strong>Figure 3</strong>
-(<code>results/fig_cert3_planning_routing.png</code>): Left, certified
-and stable seats against uniform votes per statement in a
-CCAI-calibrated simulation, with the Theorem 1 ceiling. Right,
-rank-aware routing against uniform exposure.</li>
-<li><strong>Figure 4</strong>
+(<code>results/fig_cert3_planning_routing.png</code>): Left, seats
+certified against uniform votes per statement in a CCAI-calibrated
+simulation, with the Theorem 1 and 2 ceilings; right, rank-aware routing
+against uniform exposure.</li>
+<li><strong>Figure 4</strong> (<code>results/fig_r6_bracket.png</code>):
+Left, per-seat quantities for the 15 strongest CCAI seats under Π_alt:
+Theorem 1 averaged, Theorem 3, the Corollary 7(b) ceiling for comparison
+procedures, and the achieved power of the pooled and count tests. Right,
+Corollary 7(a)’s bound on P(U &lt; c) for any valid 99% cutoff bound,
+against the realized distribution of the pooled test’s U_cut. (The
+round-5 per-seat figure for all 58 seats remains as
+<code>results/fig_agnostic_ccai.png</code>.)</li>
+<li><strong>Figure 5</strong>
 (<code>results/fig1_multiverse_jaccard.png</code>): Pairwise Jaccard
 similarity of 58-statement CCAI constitutions under 79 designs.</li>
-<li><strong>Figure 5</strong>
+<li><strong>Figure 6</strong>
 (<code>results/fig5_group_separation.png</code>): Group-separation
 statistic for released labels, re-aligned labels and 200 random
-relabelings.</li>
+relabelings (Appendix C).</li>
 </ul>
 <h2 id="data-and-code-availability">Data and Code Availability</h2>
-<p>All code is in <code>code/</code> (run order in
+<p>All code is in <code>code/</code> (run order and timings in
 <code>code/README.md</code>), and all outputs are in
-<code>results/</code>. Every number in Sections 5–6 is computed by this
-code from the public CCAI release and the Polis openData repository (CC
-BY 4.0, The Computational Democracy Project). The exceptions are facts
-attributed to cited sources, such as the 21 seed statements, the
-58-principle target and Konya et al.’s support figures. Set
-<code>OMP_NUM_THREADS=1</code>.</p>
+<code>results/</code>. Every number in Sections 5–6 and the appendices
+is computed by this code from the public CCAI release and the Polis
+openData repository (CC BY 4.0, The Computational Democracy Project).
+The exceptions are facts attributed to cited sources.</p>
 <h2 id="references">References</h2>
 <p>Anthropic (2023). <em>Collective Constitutional AI: Aligning a
 Language Model with Public Input</em> (research blog post).
@@ -1200,13 +1840,37 @@ voting. <em>Social Choice and Welfare</em>, 48(2), 461–485.
 https://doi.org/10.1007/s00355-016-1019-3</p>
 <p>Bai, Y., et al. (2022). Constitutional AI: Harmlessness from AI
 feedback. arXiv:2212.08073.</p>
+<p>Bazylik, S., Mogstad, M., Romano, J. P., Shaikh, A. M., &amp;
+Wilhelm, D. (2025). Finite- and large-sample inference for ranks using
+multinomial data with an application to ranking political parties.
+<em>Journal of Econometrics</em>, 250, 106010. arXiv:2402.00192.</p>
+<p>Bechhofer, R. E. (1954). A single-sample multiple decision procedure
+for ranking means of normal populations with known variances. <em>Annals
+of Mathematical Statistics</em>, 25(1), 16–39.
+https://doi.org/10.1214/aoms/1177728845</p>
+<p>Benjamini, Y., &amp; Heller, R. (2008). Screening for partial
+conjunction hypotheses. <em>Biometrics</em>, 64(4), 1215–1222.
+https://doi.org/10.1111/j.1541-0420.2007.00984.x</p>
+<p>Berger, R. L. (1982). Multiparameter hypothesis testing and
+acceptance sampling. <em>Technometrics</em>, 24(4), 295–300.
+https://doi.org/10.2307/1267823</p>
 <p>Blair, C., de Raaij, J., Procaccia, A. D., Rubin-Toles, M., Shah, N.,
 Si, M., &amp; Wang, S. (2026). The structure of bridging.
 <em>Proceedings of the 27th ACM Conference on Economics and Computation
 (EC 2026)</em>. Preprint:
 https://www.cs.toronto.edu/~nisarg/papers/bridging.pdf</p>
+<p>Carpentier, A., &amp; Locatelli, A. (2016). Tight (lower) bounds for
+the fixed budget best arm identification bandit problem. <em>Proceedings
+of the 29th Conference on Learning Theory (COLT 2016)</em>, PMLR 49,
+590–604. arXiv:1605.09004.</p>
+<p>Chen, S., Lin, T., King, I., Lyu, M. R., &amp; Chen, W. (2014).
+Combinatorial pure exploration of multi-armed bandits. <em>Advances in
+Neural Information Processing Systems 27 (NIPS 2014)</em>, 379–387.</p>
+<p>Clopper, C. J., &amp; Pearson, E. S. (1934). The use of confidence or
+fiducial limits illustrated in the case of the binomial.
+<em>Biometrika</em>, 26(4), 404–413. https://doi.org/10.2307/2331986</p>
 <p>Computational Democracy Project. <em>openData: Data exports from
-“open data” Polis conversations.</em> GitHub repository,
+“open data” Polis conversations.</em>
 https://github.com/compdemocracy/openData (accessed November 2026; CC BY
 4.0).</p>
 <p>Conitzer, V., Freedman, R., Heitzig, J., Holliday, W. H., Jacobs, B.
@@ -1215,51 +1879,76 @@ Tewolde, E., &amp; Zwicker, W. S. (2024). Position: Social choice should
 guide AI alignment in dealing with diverse human feedback.
 <em>Proceedings of the 41st International Conference on Machine
 Learning</em>, PMLR 235, 9346–9360.</p>
+<p>De, S., Gelauff, L., Goel, A., Milli, S., Procaccia, A. D., &amp;
+Siu, A. (2026). Question the questions: Auditing representation in
+online deliberative processes. <em>Proceedings of the ACM Web Conference
+2026 (WWW ’26)</em>. https://doi.org/10.1145/3774904.3792474.
+arXiv:2511.04588.</p>
+<p>Donoho, D., &amp; Jin, J. (2004). Higher criticism for detecting
+sparse heterogeneous mixtures. <em>Annals of Statistics</em>, 32(3),
+962–994. https://doi.org/10.1214/009053604000000265</p>
+<p>Estlund, D. (2008). <em>Democratic Authority: A Philosophical
+Framework.</em> Princeton University Press.</p>
 <p>Findeis, A., Kaufmann, T., Hüllermeier, E., Albanie, S., &amp;
 Mullins, R. (2025). Inverse Constitutional AI: Compressing preferences
-into principles. <em>International Conference on Learning
-Representations (ICLR 2025)</em>. arXiv:2406.06560.</p>
+into principles. <em>ICLR 2025</em>. arXiv:2406.06560.</p>
 <p>Fish, S., Gölz, P., Parkes, D. C., Procaccia, A. D., Rusak, G.,
 Shapira, I., &amp; Wüthrich, M. (2024). Generative social choice.
 <em>Proceedings of the 25th ACM Conference on Economics and Computation
 (EC 2024)</em>. arXiv:2309.01291.</p>
+<p>Fishkin, J. S. (2009). <em>When the People Speak: Deliberative
+Democracy and Public Consultation.</em> Oxford University Press.</p>
 <p>Gabriel, I. (2020). Artificial intelligence, values, and alignment.
 <em>Minds and Machines</em>.
 https://doi.org/10.1007/s11023-020-09539-2</p>
 <p>Gelauff, L. (2026). It takes three to converse: Empirical
 observations on how the developer, the convener and the participant
 shaped 119 Polis conversations. arXiv:2608.28368.</p>
-<p>Gelman, A., &amp; Loken, E. (2013). The garden of forking paths: Why
-multiple comparisons can be a problem, even when there is no “fishing
-expedition” or “p-hacking” and the research hypothesis was posited ahead
-of time. Unpublished manuscript, Department of Statistics, Columbia
+<p>Gelman, A., &amp; Loken, E. (2013). The garden of forking paths.
+Unpublished manuscript, Department of Statistics, Columbia
 University.</p>
+<p>Gibbons, J. D., Olkin, I., &amp; Sobel, M. (1977). <em>Selecting and
+Ordering Populations: A New Statistical Methodology.</em> New York:
+Wiley.</p>
+<p>Guerrero, A. A. (2014). Against elections: The lottocratic
+alternative. <em>Philosophy &amp; Public Affairs</em>, 42(2),
+135–178.</p>
+<p>Gupta, S. S. (1965). On some multiple decision (selection and
+ranking) rules. <em>Technometrics</em>, 7(2), 225–245.
+https://doi.org/10.1080/00401706.1965.10490251</p>
+<p>Halpern, D., Hossain, S., &amp; Tucker-Foltz, J. (2024). Computing
+voting rules with elicited incomplete votes. <em>Proceedings of the 25th
+ACM Conference on Economics and Computation (EC 2024)</em>, 941–963.
+arXiv:2402.11104.</p>
 <p>Halpern, D., Kehne, G., Procaccia, A. D., Tucker-Foltz, J., &amp;
 Wüthrich, M. (2023). Representation with incomplete votes.
 <em>Proceedings of the AAAI Conference on Artificial Intelligence</em>,
 37(5), 5657–5664. arXiv:2211.15608.</p>
 <p>Huang, S., Siddarth, D., Lovitt, L., Liao, T. I., Durmus, E., Tamkin,
 A., &amp; Ganguli, D. (2024). Collective Constitutional AI: Aligning a
-language model with public input. <em>Proceedings of the 2024 ACM
-Conference on Fairness, Accountability, and Transparency (FAccT
-’24)</em>. https://doi.org/10.1145/3630106.3658979. Data and notebook:
+language model with public input. <em>FAccT ’24</em>.
+https://doi.org/10.1145/3630106.3658979. Data:
 https://github.com/saffronh/ccai</p>
+<p>Ingster, Yu. I., &amp; Suslina, I. A. (2003). <em>Nonparametric
+Goodness-of-Fit Testing Under Gaussian Models.</em> Lecture Notes in
+Statistics 169. New York: Springer.</p>
 <p>Kalyanakrishnan, S., Tewari, A., Auer, P., &amp; Stone, P. (2012).
-PAC subset selection in stochastic multi-armed bandits. <em>Proceedings
-of the 29th International Conference on Machine Learning (ICML
-2012)</em>, 655–662.</p>
-<p>Kirk, H. R., et al. (2024). The PRISM alignment dataset: What
-participatory, representative and individualised human feedback reveals
-about the subjective and multicultural alignment of large language
-models. <em>Advances in Neural Information Processing Systems 37
-(NeurIPS 2024), Datasets and Benchmarks Track</em>.
-arXiv:2404.16019.</p>
+PAC subset selection in stochastic multi-armed bandits. <em>ICML
+2012</em>, 655–662.</p>
+<p>Kaufmann, E., Cappé, O., &amp; Garivier, A. (2016). On the complexity
+of best-arm identification in multi-armed bandit models. <em>Journal of
+Machine Learning Research</em>, 17(1), 1–42.</p>
 <p>Konya, A., Schirch, L., Irwin, C., &amp; Ovadya, A. (2023).
 Democratic policy development using collective dialogues and AI.
 arXiv:2311.02242.</p>
 <p>Lackner, M., &amp; Skowron, P. (2023). <em>Multi-Winner Voting with
-Approval Preferences.</em> SpringerBriefs in Intelligent Systems.
-Springer. https://doi.org/10.1007/978-3-031-09016-5</p>
+Approval Preferences.</em> Springer.
+https://doi.org/10.1007/978-3-031-09016-5</p>
+<p>Lehmann, E. L., &amp; Romano, J. P. (2005). Generalizations of the
+familywise error rate. <em>Annals of Statistics</em>, 33(3), 1138–1154.
+https://doi.org/10.1214/009053605000000084</p>
+<p>Lehmann, E. L., &amp; Romano, J. P. (2005b). <em>Testing Statistical
+Hypotheses</em> (3rd ed.). New York: Springer.</p>
 <p>Mogstad, M., Romano, J. P., Shaikh, A. M., &amp; Wilhelm, D. (2024).
 Inference for ranks with applications to mobility across neighbourhoods
 and academic achievement across countries. <em>The Review of Economic
@@ -1269,22 +1958,23 @@ learned and implementation plans.</em> January 16, 2024.
 https://openai.com/index/democratic-inputs-to-ai-grant-program-update</p>
 <p>Ovadya, A., &amp; Thorburn, L. (2023). Bridging systems: Open
 problems for countering destructive divisiveness across ranking,
-recommenders, and governance. Knight First Amendment Institute;
-arXiv:2301.09976.</p>
+recommenders, and governance. arXiv:2301.09976.</p>
+<p>Peters, D., Pierczyński, G., &amp; Skowron, P. (2021). Proportional
+participatory budgeting with additive utilities. <em>Advances in Neural
+Information Processing Systems 34 (NeurIPS 2021)</em>, 12726–12737.
+arXiv:2008.13276.</p>
 <p>Peters, D., &amp; Skowron, P. (2020). Proportionality and the limits
-of welfarism. <em>Proceedings of the 21st ACM Conference on Economics
-and Computation (EC ’20)</em>, 793–794. Full version
-arXiv:1911.11747.</p>
+of welfarism. <em>EC ’20</em>, 793–794. arXiv:1911.11747.</p>
+<p>Pitkin, H. F. (1967). <em>The Concept of Representation.</em>
+Berkeley: University of California Press.</p>
 <p>Revel, M., Milli, S., Lu, T., Watson-Daniels, J., &amp; Nickel, M.
 (2025). Representative ranking for deliberation in the public sphere.
-<em>Proceedings of the 42nd International Conference on Machine
-Learning</em>, PMLR 267, 51583–51613. arXiv:2503.18962.</p>
+<em>ICML 2025</em>, PMLR 267, 51583–51613. arXiv:2503.18962.</p>
+<p>Rubin, D. B. (1987). <em>Multiple Imputation for Nonresponse in
+Surveys.</em> New York: Wiley. https://doi.org/10.1002/9780470316696</p>
 <p>Simonsohn, U., Simmons, J. P., &amp; Nelson, L. D. (2020).
 Specification curve analysis. <em>Nature Human Behaviour</em>, 4,
 1208–1214. https://doi.org/10.1038/s41562-020-0912-z</p>
-<p>Sorensen, T., et al. (2024). Position: A roadmap to pluralistic
-alignment. <em>Proceedings of the 41st International Conference on
-Machine Learning</em>, PMLR 235, 46280–46302.</p>
 <p>Steegen, S., Tuerlinckx, F., Gelman, A., &amp; Vanpaemel, W. (2016).
 Increasing transparency through a multiverse analysis. <em>Perspectives
 on Psychological Science</em>, 11(5), 702–712.

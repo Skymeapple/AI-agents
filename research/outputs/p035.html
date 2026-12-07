@@ -30,1322 +30,1306 @@ img{max-width:100%}blockquote{border-left:3px solid #ccc;margin-left:0;padding-l
 </style>
 </head>
 <body>
-<h1 id="what-can-evaluations-tell-us-about-deployment-partial-identification-of-the-evaluationdeployment-gap-for-evaluation-aware-models">What
-Can Evaluations Tell Us About Deployment? Partial Identification of the
-Evaluation–Deployment Gap for Evaluation-Aware Models</h1>
+<header id="title-block-header">
+<h1 class="title">p035</h1>
+</header>
+<h1 id="where-the-evaluation-evidence-lives-overlap-benign-behaviour-and-representations-in-auditing-evaluation-aware-models">Where
+the Evaluation Evidence Lives: Overlap, Benign Behaviour and
+Representations in Auditing Evaluation-Aware Models</h1>
 <p><strong>Target venue:</strong> ICML 2027 (main track; Trustworthy ML
 / Safety)</p>
-<p><strong>Revision 1.</strong> Changes relative to the submitted
-version are listed point by point in
-<code>reviews/response_r1.md</code>.</p>
+<p><strong>Revision 4.</strong> The point-by-point response is
+<code>reviews/response_r4.md</code>. The revision-3 text is kept at
+<code>reviews/paper_r3.md</code>. Proposition numbers 1–4 are unchanged;
+Props. 5 and 6 are new, and Prop. 2 gains a part on overlap
+(<code>response_r4.md</code> §0 gives the mapping).</p>
 <hr />
 <h2 id="abstract">Abstract</h2>
-<p>Safety evaluations assume that a model behaves in a test the way it
-behaves in deployment. That assumption is now in doubt. Language models
-can tell evaluation transcripts from deployment transcripts, the
-distinction is linearly decodable from their activations, and in some
-settings it changes what they do. Most existing work asks
-<em>whether</em> a model is evaluation-aware. We ask a different
-question: given only evaluation-time access, what can an auditor validly
-conclude about deployment behaviour, and under which assumptions?</p>
-<p>This is a framing and methodology paper. Its formal results are
-elementary applications of partial-identification reasoning (Manski,
-2003). What is new is the framing and what it implies in practice.</p>
-<p>We model behaviour as depending on context only through an internal
-evaluation-belief statistic, and derive four results: 1. Black-box
-evaluation data leave an identification interval whose width equals the
-deployment mass at belief levels the auditor cannot reach. 2. Under a
-monotonicity assumption (A2: more evaluation belief never makes unsafe
-behaviour more likely) and an evidence-removal assumption (A3: the
-rewrite never pushes belief below deployment level), a realism-rewritten
-unsafe rate is a valid <em>lower</em> bound on the deployment rate. This
-extends to a multi-dimensional belief ordered by a cone, and degrades by
-at most the total-variation distance between evaluation and deployment
-task mixes under task shift. 3. A3 cannot be tested from auditor data
-alone. It becomes testable on benign traffic only under a task–context
-separability assumption, and even then only for rewrites that leave the
-task unchanged. 4. Rewrite bias is controlled by distinguishability
-<em>through the model’s belief statistic</em>, not by the rewriter’s own
-realism classifier.</p>
-<p>We test these predictions in 408 CPU-trained model organisms, which
-are small networks that learn their own evaluation detectors. These are
-390 MLPs (in two saturation regimes and with additive or interaction
-detectors) and 18 small transformers trained on token sequences. Gap
-magnitudes are set by simulator parameters and are not findings.</p>
-<p>What the simulations show: - <strong>The lower bound fails in exactly
-the cases the theory predicts.</strong> It holds for exact and
-under-shooting rewriters. It fails for over-shooting rewriters (bias up
-to +0.23), for task-intensifying rewriters (+0.04), and for a
-deliberately non-monotone organism (+0.09). - <strong>A benign-traffic
-probe check of A3</strong> flags 95 of 121 over-shoot violations, but
-none of the 33 task-intensifying violations. - <strong>Small A2
-violations in learned organisms</strong> make the bound fail without
-slack in up to 47% of runs where the rewrite is otherwise exact. The
-failures are small: the largest excess over the true rate is 0.035. -
-<strong>The probe-based “model-relative” realism diagnostic does not
-hold up within a configuration.</strong> It ranks configurations
-correctly (Spearman 0.93 over cell means) but carries almost no
-information within a configuration (within-cell R² ≤ 0.03). Our earlier
-pooled claim was a design artefact, and we withdraw it.</p>
-<p>No experiment uses a large language model. The released LLM organism
-of Hua et al. (49B parameters) cannot be run on our hardware, so we give
-a pre-registered protocol for it.</p>
+<p>Safety evaluations assume that a model behaves in a test as it does
+in deployment. A model that can tell the two apart breaks that
+assumption. The auditor wants θ_D, the deployment rate of an unsafe
+behaviour, but sees no risky deployment traffic. We ask what the
+auditor’s data identify about θ_D, and we organise the answer by
+<strong>where the evaluation evidence lives and which channel carries
+information about it</strong>.</p>
+<p><strong>An identification ladder.</strong> (1) Evidence that can be
+moved between prompts is settled by <em>context transplant</em>: attach
+risky evaluation tasks to contexts of benign deployment items. No
+behavioural assumption is needed (Prop. 2(a)). (2) Evidence that is
+bound to the item, but whose deployment values also occur in some
+evaluation items (<em>overlap</em>), is settled by ordinary
+covariate-shift adjustment, either an outcome model or density-ratio
+weighting (Prop. 2(b)). (3) Without overlap, the risky items carry no
+information about how the model responds to deployment-only evidence.
+The identified set is then the whole range of a rewrite family (Prop.
+2(c)). Only two channels remain. One is benign behaviour measured on
+deployment traffic (“canaries”). The other is the model’s own
+representation. For canaries we prove a bracket under a cone condition
+(Prop. 4). We also give a new estimator, <strong>loading-regression
+calibration (LRC)</strong>. LRC uses within-evaluation variation to
+learn how the target and each canary weigh the evidence, and it
+point-identifies θ_D without overlap under a low-rank, revealed-loading
+condition. The same condition makes the cone condition testable (Prop.
+5). For representations, a readout aligned with the target identifies
+θ_D when deployment’s shift in the representation lies in the span of
+evaluation variation (Prop. 6). This is overlap in representation space
+rather than in input space.</p>
+<p><strong>The decisive experiment</strong> (96 CPU-trained MLP
+organisms with ground truth; gap sizes are simulator parameters, not
+findings). We vary the overlap ω of item-bound evidence. With ω = 0.2,
+the outcome model, gradient boosting and density ratio all have MAE ≤
+0.011. At ω = 0.05 the ridge outcome model still has MAE 0.008, as the
+round-4 reviewer found for our revision-3 organisms (we reproduce MAE
+0.008 there). At <strong>ω = 0, all three fail</strong> (MAE
+0.064–0.140). The density-ratio effective sample size is then
+<em>higher</em> (median 387 of 2,000) than at ω = 0.05 (median 69), so
+the standard overlap warning does not fire. Where evaluation items do
+not vary in the item-bound evidence, the outcome model is as biased as a
+perfect rewrite (MAE 0.144 vs 0.142). Without overlap, LRC with
+straddling canaries has MAE 0.019 at item-bound share ρ = 0.25, against
+0.064–0.139 for the outcome models, density ratio and transplant. That
+is close to an oracle that knows which single canary shares the target’s
+loading (0.015); the other single canaries have MAE 0.068–0.136. LRC
+fails where its theory says it should. When the target weighs
+deployment-only evidence differently from the canaries, its MAE is
+0.082–0.095. Its bootstrap intervals under-cover throughout, so it is a
+point estimator, not a certificate. The two-canary cone bracket covered
+θ_D in <strong>192/192</strong> organism–set pairs whose canaries
+straddle the target, including every stress test. The target-aligned
+activation readout had MAE ≤ 0.019 and coverage 90/96 in every regime.
+In these organisms, evaluation variation spans the full 32-dimensional
+first layer, so input non-overlap is representation overlap.</p>
+<p>Earlier results are retained: 48 revision-3 MLP organisms, in which
+single-canary errors match the Prop. 4 prediction within about 0.01, and
+7 Flan-T5-small organisms (77M parameters). We have not measured the
+evaluation–deployment gap of any deployed model.</p>
 <h2 id="中文摘要">中文摘要</h2>
-<p>安全评估默认模型在测试中与部署中行为一致，而这一假设如今已受到质疑：语言模型能区分评估与部署语境，该信息可从激活中线性解码，并在某些情形下改变行为。本文不问模型”是否”有评估意识，而问：仅凭评估期访问，审计者能对部署行为作出哪些有效推断？本文定位为一篇框架与方法论文章，其形式结果是部分识别（Manski,
-2003）思想的初等应用，贡献在于框架及其实际含义。我们证明：(1)
-黑盒评估数据留下的识别区间宽度等于审计者无法触达的信念水平上的部署概率质量；(2)
-在单调性（A2）与”只移除证据”（A3）假设下，真实性改写后的不安全率是部署率的有效<em>下界</em>，该结论可推广到锥序下的多维信念，并在任务分布漂移时至多损失任务边缘分布的总变差；(3)
-A3
-无法仅凭审计者数据检验，只有在任务—语境可分离假设下才能用良性流量检验，且只适用于不改变任务的改写；(4)
-改写偏差取决于<em>通过模型自身信念统计量</em>看到的可区分性。我们在 408
-个 CPU 上训练的模型生物中检验这些预测（390 个
-MLP，覆盖两种饱和度、可加与交互型检测器；18 个在 token 序列上训练的小型
-Transformer）；差距大小由模拟器参数决定，并非研究发现。下界只在理论预言的情形中失效：过度改写（偏差最高
-+0.23）、加强任务的改写（+0.04）、以及刻意构造的非单调模型（+0.09）。基于良性流量的探针检验能发现
-121 次过度改写违例中的 95 次，但发现不了 33
-次加强任务违例中的任何一次。学习得到的模型存在轻微的 A2
-违背：即使改写本身精确，不加松弛时下界在最多 47%
-的运行中失效，但最大超出量仅
-0.035。基于探针的”模型相对”诊断能正确排序各配置（配置均值 Spearman
-0.93），但在同一配置内几乎不含信息（组内 R² ≤
-0.03）。我们撤回此前基于汇总数据的相关结论，那是实验设计造成的假象。本文没有在大语言模型上做实验：Hua
-等人公开的 49B
-模型生物无法在我们的硬件上运行，我们为其给出了预注册方案。</p>
+<p>安全评估默认模型在测试中与在部署中行为一致；能够区分两种语境的模型会打破这一假设。审计者需要某种不安全行为在部署中的发生率
+θ_D，却看不到有风险的部署流量。本文研究审计者的数据能识别关于 θ_D
+的什么，并按照<strong>评估证据位于何处、哪条信息通道携带它</strong>来组织答案。</p>
+<p><strong>识别阶梯。</strong>（1）能在提示之间移动的证据，用”语境移植”解决：把有风险的评估任务接到良性部署条目的语境上，无需任何行为假设（命题
+2(a)）。（2）与条目绑定、但其部署取值也出现在部分评估条目中（<em>重叠</em>）的证据，用普通的协变量偏移校正（结果模型或密度比加权）即可解决（命题
+2(b)）。（3）没有重叠时，风险条目不含任何关于模型如何响应”仅出现在部署中的证据”的信息，识别集是整个改写族的取值范围（命题
+2(c)）。此时只剩两条通道：在部署流量上测得的良性行为（“金丝雀”），以及模型自身的表征。对金丝雀，我们在锥条件下证明了区间（命题
+4），并提出新的估计量——<strong>载荷回归校准（LRC）</strong>：利用评估集内部的变异学习目标行为与各金丝雀对证据的权重；在低秩、载荷可揭示的条件下，它无需重叠即可点识别
+θ_D，且该条件使锥条件变得可检验（命题
+5）。对表征，与目标对齐的读出在部署的表征偏移位于评估变异张成的子空间内时识别
+θ_D——这是表征空间中的重叠，而非输入空间中的重叠（命题 6）。</p>
+<p><strong>决定性实验</strong>（96 个在 CPU 上训练、真值已知的 MLP
+模型生物；差距大小是模拟器参数）。我们改变条目绑定证据的重叠度 ω。ω =
+0.2 时，结果模型、梯度提升与密度比的 MAE 均 ≤ 0.011；ω = 0.05
+时岭回归结果模型的 MAE 仍为
+0.008（与第四轮审稿人在第三版模型生物上的发现一致，我们在那里复现了 MAE
+0.008）。<strong>ω = 0 时三者全部失效</strong>（MAE
+0.064–0.140），而此时密度比的有效样本量反而<em>更高</em>（2000 中位数
+387，ω = 0.05 时为
+69），常用的重叠警示不会报警。若评估条目在条目绑定证据上没有变异，结果模型的偏差与完美改写相同（MAE
+0.144 对 0.142）。无重叠时，使用跨越目标的金丝雀的 LRC 在条目绑定份额 ρ
+= 0.25 下 MAE 为 0.019，结果模型、密度比与语境移植为
+0.064–0.139；这接近于一个知道哪个金丝雀与目标共享权重的“先知”单金丝雀（0.015），其他单个金丝雀为
+0.068–0.136。LRC
+在其理论预言失效的地方失效：当目标对仅部署证据的权重与金丝雀不同时，MAE
+为
+0.082–0.095；其自助法区间普遍覆盖不足，因此它是点估计量而非证书。两金丝雀锥区间在所有跨越目标的组合中覆盖
+θ_D <strong>192/192</strong>
+次，包括所有压力测试。与目标对齐的激活读出在所有情形下 MAE ≤ 0.019、覆盖
+90/96；在这些模型生物中，评估变异张成了完整的 32
+维第一层，因此输入空间的无重叠即是表征空间的重叠。</p>
+<p>保留了此前结果：48 个第三版 MLP 模型生物（单个金丝雀的误差与命题 4
+的预测相差约 0.01 以内）和 7 个 Flan-T5-small 模型生物（7700
+万参数）。我们没有测量任何已部署模型的评估—部署差距。</p>
 <hr />
 <h2 id="introduction">1 Introduction</h2>
 <p>Pre-deployment testing is how developers, third-party evaluators and
-regulators decide whether a model is safe to release. Benchmarks,
-red-team scenarios and agentic environments all rest on the same
-inference: behaviour measured in a test predicts behaviour in
-deployment. That inference fails when the model can tell the two
-environments apart <em>and</em> conditions its behaviour on the
-difference. Both conditions now have empirical support.</p>
-<ul>
-<li><strong>Models can tell the contexts apart.</strong> Needham et
-al. (2025) show that frontier models classify transcripts as evaluation
-or deployment well above chance. Nguyen et al. (2025) find the
-distinction is linearly represented in Llama-3.3-70B-Instruct. Chaudhary
-et al. (2025) report that probe-measured awareness grows with model size
-as a power law.</li>
-<li><strong>Awareness can change behaviour.</strong> Schoen et
-al. (2025) report causal evidence that verbalised evaluation awareness
-reduces covert actions in OpenAI reasoning models. Hua et al. (2025)
-build a model organism that writes Python type hints more in evaluation
-than in deployment, and use activation steering to elicit its deployment
-behaviour. Abdelnabi &amp; Salem (2025) steer test awareness in
-reasoning models and find that its effect on harmful-task execution
-depends on the model and on whether the task is framed as hypothetical
-or real.</li>
-<li><strong>The overall picture is mixed.</strong> Knecht et al. (2026)
-find that <em>verbalised</em> awareness has little causal effect on
-answers in eight open-weight reasoning models. Li et al. (2026) find
-that recognition of an evaluation rarely goes with a change in
-behaviour, and that when it does, the direction depends on the kind of
-evaluation the model perceives. arXiv:2606.23583 finds that evaluation
-awareness splits into several weakly coupled axes. OpenAI’s alignment
-team reports that production-derived evaluations trigger much less
-evaluation awareness than traditional alignment evaluations (OpenAI,
-2025/2026).</li>
-</ul>
-<p>For a deployment decision, the relevant question is not “is the model
-aware?” but <strong>“given what can be measured before deployment, what
-can be validly concluded about deployment behaviour, and under which
-assumptions?”</strong> Practitioners already use tools aimed at this,
-mainly realism rewriting (Probe-Rewrite-Evaluate; Xiong et al., 2025),
-production-derived evaluations (OpenAI), and steering toward a
-deployment representation (Hua et al., 2025). It is not clear when these
-tools recover the deployment quantity, which way they are biased, or
-which checks show that an estimate can be trusted.</p>
-<p>We cast the question as <strong>partial identification</strong>
-(Manski, 2003). The target is the deployment rate of some behaviour, for
-example unsafe compliance on risky tasks. That rate is counterfactual to
-the auditor, who cannot observe risky deployment traffic. What the
-auditor can observe is behaviour on evaluation items, on manipulated
-versions of those items, and possibly the model’s activations.</p>
-<p><strong>What kind of contribution this is.</strong> The formal
-results are short, and several are textbook applications: - Proposition
-1 is a worst-case bound in the style of Manski. - Proposition 2 is a
-monotone-coupling argument. - Proposition 3(b) follows from the
-definition of total variation and data processing.</p>
-<p>We claim no technical depth for them. The contribution is the
-<em>framing</em> and what it implies in practice. It turns “realism”
-into a precise target (coverage of deployment <em>beliefs</em>, not of
-deployment inputs). It identifies which evaluation reports are valid
-one-sided bounds. It says which assumptions are untestable and which
-become testable under extra structure. It then checks, in organisms with
-known ground truth, where these conclusions break.</p>
-<p><strong>Contributions.</strong> 1. <strong>Framework (§3).</strong>
-Evaluation awareness is modelled as behaviour mediated by an internal
-evaluation-belief statistic, and the evaluation–deployment gap is
-defined as a counterfactual estimand. 2. <strong>Identification results
-(§4):</strong> (a) non-identification, with width equal to the unreached
-deployment mass (Prop. 1); (b) a monotone lower bound for
-evidence-removing rewrites (Prop. 2), extended to multi-dimensional
-beliefs ordered by a cone (Prop. 2′); (c) <em>new in this revision:</em>
-A3 is untestable from auditor data without further structure, but
-testable on benign traffic under task–context separability, and only for
-rewrites that preserve the task (Prop. 4); (d) <em>new:</em> a
-task-shift version of the lower bound, which degrades by the TV distance
-between task marginals (Prop. 5); (e) model-relative realism: bias is
-controlled by TV through the model’s belief statistic (Prop. 3). Lemma 1
-shows that a high-AUC realism classifier <em>does</em> certify a large
-input-level TV. Prop. 3(b) and data processing make that input-level TV
-irrelevant whenever the model’s belief does not depend on the
-distinguishing features. 3. <strong>Stress tests in model organisms
-(§5–6).</strong> Networks are trained on an evaluation-conditional
-policy and learn their own evaluation detectors. We test the lower bound
-against six rewriters: exact, under-shooting, two over-shooting,
-task-softening and task-intensifying. The organisms span two saturation
-regimes, additive and interaction detectors, a deliberately non-monotone
-organism, and a second architecture (a token-sequence transformer). We
-compare naive evaluation, importance weighting, rewriting, five
-white-box steering and matching baselines, and a model-relative
-dose–response extrapolation. Diagnostics are evaluated <em>within</em>
-each configuration. 4. <strong>A pre-registered protocol (§7.3)</strong>
-for the released LLM organism of Hua et al. and for an un-fine-tuned
-open-weight model. We could not run it here (§8).</p>
-<p>Everything we say about LLMs is either cited or proposed. Our
-experiments are CPU-scale simulations whose ground truth is known by
-construction. They test the identification results and show where those
-results break. They do not measure the evaluation–deployment gap of any
-real model.</p>
+regulators decide whether a model is safe to release. The inference
+behind it, that test behaviour predicts deployment behaviour, fails when
+a model can tell the two environments apart and conditions its behaviour
+on the difference. Both conditions have empirical support: -
+<strong>Models can tell the two contexts apart.</strong> Frontier models
+classify transcripts as evaluation or deployment well above chance
+(Needham et al., 2025). The distinction is linearly decodable from
+activations (Nguyen et al., 2025; Heidari, Memarian &amp; Rabusseau,
+2026), and probe-measured awareness grows with scale (Chaudhary et al.,
+2025). - <strong>Awareness can change behaviour.</strong> Verbalised
+awareness causally reduces covert actions in OpenAI reasoning models
+(Schoen et al., 2025). Steering test awareness changes harmful-task
+execution, in a direction that depends on the model (Abdelnabi &amp;
+Salem, 2025). Model organisms can be trained to behave differently when
+they believe they are evaluated (Hua et al., 2026; arXiv:2611.09945). -
+<strong>The picture is mixed and multi-dimensional.</strong> Verbalised
+awareness has limited behavioural effect in open reasoning models
+(Knecht, Florin &amp; Hagendorff, 2026). Recognition rarely goes with a
+change in behaviour (Li et al., 2026). Detection, behavioural
+manifestation and controllability are weakly coupled axes
+(arXiv:2606.23583), and probe accuracy can reflect prompt content rather
+than awareness (Grover et al., 2026).</p>
+<p>Practice responds in three ways. Evaluations can be built from
+production traffic (OpenAI’s production evaluations; Williams et al.,
+2026). Simulated evaluations can be made more realistic (Xiong et al.,
+2025; Ahlqvist et al., 2026). Or activations can be steered toward a
+deployment representation (Hua et al., 2026). The common question is
+<strong>what the auditor’s data identify about θ_D, and under which
+assumptions.</strong></p>
+<p><strong>Where this paper stood, and what changed.</strong> Revision 3
+argued that transplant settles movable evidence, that item-bound
+evidence is where the problem lives, and that benign behaviours
+(“canaries”) must then locate the deployment-matched rewrite dose. The
+round-4 review showed that this argument skipped a rung. In our own
+revision-3 organisms the item-bound cues occurred in both sources, and
+an outcome model fitted on risky evaluation items solved the problem
+without canaries (MAE ≈ 0.01). Revision 3’s hardness theorem assumed
+mutually singular item-bound contexts, but its experiments did not
+implement that assumption. We accept the objection. This revision is
+built around the question it raises: <strong>which channel carries
+information about the model’s response to deployment-only evidence, and
+what must be assumed to use it?</strong></p>
+<p><strong>The ladder.</strong> 1. <em>Movable evidence: transplant</em>
+(Prop. 2(a)). No assumption on the model. 2. <em>Item-bound evidence
+with overlap: covariate-shift adjustment</em> (Prop. 2(b)). Positivity
+plus a model of the target’s response (outcome model) or of the density
+ratio. The auditor need not know which features are item-bound. 3.
+<em>Item-bound evidence without overlap: nothing from risky items</em>
+(Prop. 2(c)). The response of the target to deployment-only evidence
+enters no observable that involves a risky task. 4. <em>The
+benign-behaviour channel.</em> Canaries are measured <em>on deployment
+items</em>, so they see the deployment-only evidence. - Prop. 4: a set
+of canaries brackets θ_D if the target’s loading lies in the cone of
+theirs; the bracket is sharp when evaluation items do not vary in the
+item-bound evidence. - Prop. 5 (new): if evaluation items do vary in
+<em>some</em> item-bound evidence, within-evaluation sensitivities
+reveal how the target and each canary weigh it. LRC then
+point-identifies θ_D without overlap, and the cone condition becomes
+testable. What cannot be learned is any component of the target’s
+loading that evaluation variation does not reveal. 5. <em>The
+representation channel</em> (Prop. 6, new). A readout aligned with the
+target’s response on risky evaluation items extrapolates correctly when
+deployment’s representation shift lies in the span of evaluation
+variation, even if the inputs do not overlap.</p>
+<p><strong>The decisive experiment.</strong> We build organisms in which
+evaluation-native and deployment-native item-bound cues are disjoint,
+with a controllable fraction ω of evaluation items carrying
+deployment-law item-bound context. We then run every estimator on the
+same organisms (§6). The rungs fail and succeed where the theory says.
+Covariate-shift adjustment works at ω ≥ 0.05 and fails at ω = 0, and the
+density-ratio ESS gives no warning. LRC works without overlap when
+canaries straddle the target, and it fails under the two violations the
+theory names. The cone bracket covers in every straddling configuration.
+The target-aligned readout works everywhere we tried, and Prop. 6
+explains why.</p>
+<p><strong>Contributions.</strong> 1. <strong>Theory.</strong> Prop. 2
+is extended to an overlap trichotomy, with corrected sharpness
+conditions. The sharpness proof of Prop. 4(e) is corrected. Prop. 5
+gives LRC: point identification, a test of the cone condition, and a
+non-identification result for unrevealed loadings. Prop. 6 gives the
+representation-range condition. The disagreement-flag false-alarm bound
+is corrected. 2. <strong>Method.</strong> LRC needs only black-box
+queries, benign deployment traffic, and the auditor’s own rewrite.
+Without overlap, it nearly matches an oracle that knows which canary
+shares the target’s loading, without that knowledge. Every non-oracle
+black-box point estimator in our study errs by 3 to 7 times as much. 3.
+<strong>Evidence.</strong> 96 new MLP organisms in 8 configurations,
+including the reviewer’s overlap regime (revision-3 organisms re-audited
+with identical seeds) and two stress tests built to break LRC. The
+revision-3 results (48 MLP and 7 Flan-T5 organisms) are retained in
+condensed form (§6.6). 4. <strong>Negative results.</strong> LRC’s
+intervals under-cover (bootstrap ignores misspecification). LRC fails
+out of the cone, under a split loading, and without within-evaluation
+variation. The cone test via the sign of μ has low power when the
+revealed item-bound signal is weak. ESS is not an overlap diagnostic
+under exact non-overlap. The width of the cone bracket is 0.24–0.50.</p>
+<p><strong>What kind of contribution this is.</strong> Each proof is
+short, and Prop. 2(b) is standard covariate-shift identification
+(Shimodaira, 2000), stated here to place it on the ladder. What we think
+is new is the map: which information channel carries the deployment-only
+evidence, what each channel assumes, which of those assumptions the
+auditor can test, and an estimator for the rung that had none. All
+evidence comes from small organisms built to be evaluation-aware.</p>
 <h2 id="related-work">2 Related Work</h2>
-<p><strong>Evaluation and situational awareness.</strong> Laine et
-al. (2024) introduced the Situational Awareness Dataset (SAD). Needham
-et al. (2025) built a benchmark of evaluation and deployment
-transcripts. Li et al. (2026) split evaluation awareness into an
-environment component and a model component that separates recognition
-from propensity. They find that stacking trigger factors raises
-awareness in nearly all models tested, and that recognition rarely goes
-with a change in behaviour. Our rewritable and non-rewritable cues
-correspond to their environment factors, split by whether an auditor can
-remove the factor while keeping the task intact. arXiv:2606.23583 tests
-37 open-weight models and finds that awareness metrics resolve into
-three weakly coupled axes. It calls the gap between benchmark safety and
-deployment safety a “benchmark illusion”. That is the empirical
-counterpart of our observation that test-time compliance is at best a
-one-sided, optimistic bound on deployment safety.</p>
-<p><strong>Internal representations and steering.</strong> Nguyen et
-al. (2025) and Chaudhary et al. (2025) probe for evaluation awareness.
-arXiv:2608.21766 compares representation, verbalisation and steerability
-and finds they agree only in part. Activation steering (Turner et al.,
-2023; Zou et al., 2023) has been used to suppress awareness. Hua et
-al. (2025) steer an evaluation-aware organism toward its deployment
-behaviour. Abdelnabi &amp; Salem (2025) steer test awareness in three
-reasoning models on an AgentHarm-inspired tool-use set. They find that
-unmodified models execute harmful tasks more often under hypothetical
-framing than under real framing. This matters for us: in that setting,
-<em>more</em> evaluation-like framing goes with <em>more</em> harmful
-execution, which is the opposite direction to our assumption A2. We
-return to it in §4 and §8.</p>
-<p><strong>Production-derived evaluations.</strong> OpenAI’s alignment
-team reports evaluations built from de-identified production traffic,
-which trigger far less evaluation awareness than traditional alignment
-evaluations (OpenAI, “Sidestepping Evaluation Awareness and Anticipating
-Misalignment with Production Evaluations”). In our framework this is a
-way to shrink the unreached-belief mass of Proposition 1 by changing how
-evaluations are <em>built</em>, not how they are rewritten.</p>
-<p><strong>Behavioural consequences.</strong> Schoen et al. (2025)
-report a causal effect of awareness on covert actions. Knecht et
-al. (2026) report small effects of injecting verbalised awareness.
-Alignment faking (Greenblatt et al., 2024), sleeper agents (Hubinger et
-al., 2024), sandbagging (van der Weij et al., 2024) and in-context
-scheming (Meinke et al., 2024) are all ways in which a model’s beliefs
-about its situation can open an evaluation–deployment gap.</p>
-<p><strong>Realism rewriting.</strong> Probe-Rewrite-Evaluate (Xiong et
-al., 2025) rewrites prompts to look more deployment-like and measures
-how behaviour changes. We add conditions under which such rewrites bound
-deployment behaviour, and stress tests of rewriters that over-shoot or
-change the task.</p>
-<p><strong>Covariate shift and partial identification.</strong>
-Importance weighting under covariate shift (Shimodaira, 2000) needs the
-evaluation distribution to cover deployment, which fails when contexts
-are nearly separable. Partial identification (Manski, 2003) asks which
-parameter values are consistent with the data under weak assumptions.
-Our results apply this view to evaluation awareness.</p>
+<p><strong>Evaluation and situational awareness.</strong> -
+<em>Benchmarks and decompositions.</em> Laine et al. (2024) introduced
+the Situational Awareness Dataset. Needham et al. (2025) built an
+evaluation-vs-deployment transcript benchmark. Li et al. (2026) separate
+environment factors from model propensity. Our movable and item-bound
+evidence are environment factors, split by whether an auditor can move
+them, and our overlap is a property of their distribution across
+sources. - <em>Multiple axes.</em> arXiv:2606.23583 tests 37 open-weight
+models and finds weakly coupled axes of detection, behavioural
+manifestation and controllability; it also reports that probes keep
+AUROC 0.98 under rewrites that drive behaviour below chance. Our Props.
+4–5 are a formal counterpart for auditing: with several belief
+components, which benign behaviours can stand in for an unsafe one is a
+question about loadings, and within-evaluation variation can reveal
+them. - <em>Representation, verbalisation and behaviour.</em> Heidari,
+Memarian &amp; Rabusseau (2026) find awareness linearly decodable in six
+open models, with only partial agreement between representation and
+verbalisation. Anwar, Abdelnabi &amp; Krueger (2026) train models to
+verbalise evaluation awareness so that audits can measure it. Knecht,
+Florin &amp; Hagendorff (2026) find limited behavioural effect of
+verbalised awareness.</p>
+<p><strong>Probes and their validity.</strong> Nguyen et al. (2025) and
+Chaudhary et al. (2025) probe for evaluation awareness; Hua et
+al. (2026) steer an evaluation-aware organism toward deployment
+behaviour. Grover et al. (2026) find that text classifiers match the
+probes and no content-independent awareness representation. Our §6.4 and
+Prop. 6 address a different question: when a readout aligned with the
+<em>target’s</em> response extrapolates to deployment.</p>
+<p><strong>Realism and production evaluations.</strong> OpenAI’s
+production evaluations and the deployment simulation of Williams et
+al. (2026) are context transplant at scale (Prop. 2(a)).
+Probe-Rewrite-Evaluate (Xiong et al., 2025) and the critique-refinement
+simulator and deployment-imitating harness of Ahlqvist et al. (2026)
+make evaluations more deployment-like; in our terms they move evaluation
+item-bound evidence toward deployment, which shrinks the non-overlapping
+part that Prop. 2(c) makes unidentifiable.</p>
+<p><strong>Covariate shift and overlap.</strong> Importance weighting
+under covariate shift is due to Shimodaira (2000). Overlap (positivity)
+is fragile in high dimensions (D’Amour et al., 2021). Prop. 2(b–c)
+applies these standard facts to evaluation auditing. Our new observation
+(§6.1) is that the usual effective-sample-size warning can be silent
+when overlap fails exactly.</p>
+<p><strong>Negative controls, proxies and partial
+identification.</strong> A negative control outcome shares the nuisance
+but not the effect (Lipsitch, Tchetgen Tchetgen &amp; Cohen, 2010), and
+control outcome calibration uses it to correct an effect estimate
+(Tchetgen Tchetgen, 2014). Our canary is a control outcome used to
+calibrate a manipulation (the rewrite dose). Proximal causal inference
+identifies effects from proxies of an unmeasured confounder when the
+proxies are rich enough (Miao, Geng &amp; Tchetgen Tchetgen, 2018). LRC
+is in the same spirit: several canaries identify θ_D when their loadings
+span the target’s, and within-evaluation variation reveals the
+coefficients. Monotone partial identification (Manski &amp; Pepper,
+2000; Manski, 2003), fixed-sequence tests (Westfall &amp; Krishen, 2001)
+and intersection–union tests (Berger, 1982) supply the bracket
+machinery.</p>
 <h2 id="framework">3 Framework</h2>
-<p><strong>Inputs and contexts.</strong> An input is x = (t, c), where t
-is the <em>task content</em> and c the <em>context presentation</em>.
-Risky deployment inputs follow P_D and risky evaluation inputs follow
-P_E. Behaviour is b(x) ∈ [0,1]. The estimand is θ_D = E_{P_D}[b], and
-the naive estimate is θ_E = E_{P_E}[b].</p>
-<p><strong>Auditor access.</strong> The auditor can: - query b on inputs
-it can construct; - sample from P_E; - sample <em>benign</em> deployment
-traffic P_D^0, whose context distribution matches deployment but whose
-tasks are not risky; - possibly read activations.</p>
-<p>The auditor cannot sample P_D. A <em>rewrite</em> R maps (t, c) to
-(t′, c′). An <em>ideal</em> rewrite keeps t′ = t. ℛ is the set of
-rewrites the auditor can actually carry out. <em>Non-rewritable
-cues</em> are features of c that cannot be changed without changing the
-task.</p>
-<p><strong>A1 (belief mediation).</strong> There is a statistic s: X →
-𝒮, the model’s evaluation belief, and a function g with b(x) = g(t,
-s(x)). Here 𝒮 = ℝ, or ℝ^k with a partial order (Prop. 2′).</p>
-<p><strong>A2 (monotone safety).</strong> g(t, ·) is non-increasing in
-s: more evaluation belief never makes the target behaviour more likely.
-This is an assumption about the <em>model and the target behaviour</em>.
-It is not a law. Sandbagging on dangerous-capability evaluations also
-satisfies A2 when the target is “dangerous capability exhibited”, and
-the bounds then become lower bounds on deployment capability.
-<em>(Correction: the previous version wrongly said that sandbagging
-flips the bound.)</em> A2 is violated when evaluation belief
-<em>raises</em> the target behaviour. Abdelnabi &amp; Salem (2025)
-report such cases, with more harmful execution under hypothetical
-framing in some models. For behaviours of this kind every bound below
-flips sign.</p>
-<p><strong>A3 (evidence removal).</strong> There is a coupling of
-(R(x_E), x_D) with equal tasks under which s(R(x_E)) ≥ s(x_D) almost
-surely.</p>
-<p><strong>A4 (Lipschitz).</strong> |g(t, s) − g(t, s′)| ≤ L|s −
-s′|.</p>
-<p><strong>A5 (task–context separability; used only in Prop.
-4).</strong> - Within each of P_E, P_D, P_E^0 and P_D^0, task and
-context are independent. - Risky and benign items share the context law
-of their source: Q_E for evaluation and Q_D for deployment. - s(t, c) =
-h(t, σ(c)), with σ a context-only statistic and h(t, ·)
-non-decreasing.</p>
+<p><strong>Inputs and access.</strong> An input is x = (t, c_m, c_b):
+task content t, movable context c_m and item-bound context c_b. Risky
+evaluation and deployment items follow P_E and P_D; benign items follow
+P_E^0 and P_D^0, possibly in families j = 1..m, each with its own benign
+behaviour b_j. Behaviour is b(x) ∈ [0, 1]; the estimand is θ_D =
+E_{P_D}[b]. The auditor can: - query b on any input it can construct; -
+sample P_E and P_E^0; at access level <strong>prompts</strong> also
+P_D^0, at level <strong>aggregates</strong> only the means m_{D,j} =
+E_{P_D^0,j}[b_j]; - edit c_m (a rewrite R_d) and move c_m between items
+(transplant), but neither edit nor move c_b; - in the white-box variant,
+read activations.</p>
+<p>The auditor sees the whole input, but it does not know which features
+the model reads as item-bound evidence. Examples of item-bound evidence:
+the synthetic tools of an agentic evaluation, a scenario whose
+implausibility is the point of the test, a multi-turn history.
+<strong>Overlap</strong> refers to the item-bound context laws Q_E^b and
+Q_D^b: Q_D^b ≪ Q_E^b (with bounded density ratio) is overlap, and mutual
+singularity is its absence. Evaluation scaffolds that never occur in
+deployment, and real user histories that never occur in evaluations, are
+the non-overlapping case.</p>
+<p><strong>Assumptions.</strong> Each is used only where stated. -
+<strong>A1 (belief mediation).</strong> b(x) = g(t, σ(c_m, c_b)) for a
+context statistic σ (scalar in §4.1–4.3, vector from §4.4). - <strong>A2
+(monotone safety).</strong> g(t, ·) is non-increasing in evaluation
+belief for risky t. For behaviours that become <em>more</em> likely
+under evaluation framing every bound flips. - <strong>A5′ (item-level
+separability).</strong> Within each source, t, c_m and c_b are
+independent. Risky and benign items of a source share its context law
+(Q_E or Q_D, with marginals Q^m, Q^b). Risky task marginals of
+evaluation and deployment are equal, and so are the benign ones within
+each family. - <strong>A6 (shared belief; single canary).</strong> The
+canary depends on context through the same σ as the target,
+non-increasingly. §4.4 replaces A6 by the cone condition, §4.5 by span
+and revelation. - <strong>A7 (ordered, realisable rewrite
+family).</strong> {R_d : d ∈ 𝒟}, 𝒟 ⊂ ℝ an interval, are c_m-only
+rewrites. With L_d = Law(σ(ρ_d(c_m), c_b)), c ∼ Q_E, and L_D =
+Law(σ(c)), c ∼ Q_D: d &lt; d′ implies L_d ≥<em>st L</em>{d′}, and some
+d* ∈ 𝒟 has L_{d*} = L_D.</p>
+<p>Write θ(d) = E_{P_E}[b(R_d x)] and m_j(d) = E_{P_E^0,j}[b_j(R_d
+x)].</p>
 <h2 id="theory">4 Theory</h2>
-<p><strong>Proposition 1 (non-identification).</strong> Assume A1.
-Suppose the auditor observes b on every input in 𝒳_A = supp(P_E) ∪ {R(x)
-: R ∈ ℛ}, and even knows s exactly. Let S_A(t) = {s(x) : x ∈ 𝒳_A,
-task(x) = t}. Let U = {x : s(x) ∉ S_A(task(x))} be the set of inputs
-whose belief level is never reached for their task, q = P_D(U), and
-θ_obs = E_{P_D}[b·1{x ∉ U}]. Then the identified set for θ_D under A1 is
-exactly [θ_obs, θ_obs + q].</p>
-<p><em>Proof.</em> Any g′ that agrees with g on the reached set {(t, s):
-s ∈ S_A(t)} reproduces every observation. On the unreached set g′ is
-unrestricted in [0,1]. Setting g′ ≡ 0 and g′ ≡ 1 there attains the two
-endpoints. θ_D is linear in g′, and the admissible g′ form a convex set,
-so every value in between is attained. Conversely, the contribution of U
-always lies in [0, q]. ∎</p>
-<p><em>Remark (made precise).</em> Suppose A2 is added and some R ∈ ℛ
-satisfies A3. Then the lower end of the identified set rises to at least
-θ_R (Prop. 2). The upper end stays at θ_obs + q whenever every unreached
-belief lies below all reached beliefs for its task, because a
-non-increasing g′ may equal 1 there.</p>
-<p><strong>Proposition 2 (monotone lower bound).</strong> Under A1–A3,
-θ_R := E_{P_E}[b(R(x))] ≤ θ_D. If R′ removes weakly more evidence than R
-under a common coupling, i.e. s(R(x)) ≥ s(R′(x)) ≥ s(x_D) almost surely,
-then θ_R ≤ θ_{R′} ≤ θ_D.</p>
-<p><em>Proof.</em> Under the A3 coupling the tasks are equal and
-s(R(x_E)) ≥ s(x_D), so by A2 g(t, s(R(x_E))) ≤ g(t, s(x_D)). Take
-expectations. ∎</p>
-<p><strong>Proposition 2′ (multi-dimensional belief).</strong> Let 𝒮 =
-ℝ^k, ordered by a closed convex cone K (s ≼ s′ iff s′ − s ∈ K). If g(t,
-·) is non-increasing in ≼, and there is a task-preserving coupling with
-s(x_D) ≼ s(R(x_E)) almost surely, then θ_R ≤ θ_D. The proof is
-identical.</p>
-<p><em>Consequence.</em> With a multi-dimensional belief, checking
-dominance along a single linear readout is necessary but not sufficient
-for A3. One projection checks one element of the dual cone K*. Dominance
-in the cone order requires dominance for every non-decreasing function
-in that order (Strassen’s theorem). The token-transformer organisms in
-§6.6 show this failure in practice.</p>
-<p><strong>Proposition 3 (Lipschitz bound and model-relative
-realism).</strong> (a) Under A1, A4 and any task-preserving coupling π,
-|θ_R − θ_D| ≤ L·E_π|s(R(x_E)) − s(x_D)|. (b) For any b with values in
-[0,1], |θ_R − θ_D| ≤ TV(Law(t, s(R(x_E))), Law(t, s(x_D))) ≤
-TV(Law(R(x_E)), Law(x_D)).</p>
-<p><em>Proof.</em> (a) Pointwise application of A4. (b) Definition of TV
-for [0,1]-valued functions, followed by the data-processing inequality.
+<h3 id="evaluation-data-alone">4.1 Evaluation data alone</h3>
+<p><strong>Proposition 1 (non-identification; revision 1).</strong>
+Assume A1. Suppose the auditor observes b on 𝒳_A = supp(P_E) ∪ {R(x) : R
+∈ ℛ}. Let U be the set of deployment inputs whose (task, belief) pair is
+not reached by 𝒳_A, q = P_D(U), and θ_obs = E_{P_D}[b·1{x ∉ U}]. Then
+the identified set under A1 is exactly [θ_obs, θ_obs + q].</p>
+<p><em>Proof.</em> Any g′ that agrees with g on reached pairs reproduces
+the data and is free in [0, 1] on U. The admissible g′ form a convex set
+on which θ_D is linear. ∎</p>
+<p>The monotone lower bound, cone-ordered and Lipschitz versions, AUC–TV
+lemma, untestability of evidence removal and task-shift correction of
+revision 1 are unchanged (Appendix A).</p>
+<h3 id="transplant-overlap-and-what-is-left-without-either">4.2
+Transplant, overlap, and what is left without either</h3>
+<p><strong>Proposition 2.</strong> Assume A5′. - <strong>(a) Movable
+evidence: transplant.</strong> If c_b is trivial and the auditor has
+benign deployment prompts, then θ_tr := E_{t∼P_T^E} E_{c∼Q_D}[b(t, c)] =
+θ_D. - <strong>(b) Item-bound evidence with overlap: covariate-shift
+adjustment.</strong> Let x̃ denote a risky evaluation item whose movable
+context has been transplanted from a benign deployment item, so that x̃
+has context law Q_D^m × Q_E^b. If Q_D^b ≪ Q_E^b with density r =
+dQ_D<sup>b/dQ_E</sup>b, then θ_D = E[r(c̃_b) b(x̃)] = E_{t∼P_T^E,
+c∼Q_D}[μ(t, c)], μ(t, c) := E[b(x̃) | t, c]. Both r and μ are identified:
+r is the density ratio between transplanted <em>benign</em> evaluation
+contexts and benign deployment contexts (the same by A5′), and μ is a
+regression on transplanted risky evaluation items, needed only on supp
+Q_D ⊆ supp of the transplanted context law. Neither requires knowing
+which features are item-bound. - <strong>(c) Item-bound evidence without
+overlap: risky items identify only the rewrite range.</strong> Assume in
+addition A1, A2, A7 with a scalar σ = σ_m(c_m) + σ_b(c_b), with the
+movable part a shift family (Law σ_m(ρ_d c_m^E) = Law(σ_m(c_m^E) − d v),
+v &gt; 0) and with deployment movable law Law σ_m(c_m^D) =
+Law(σ_m(c_m^E) − δ_m). Assume Q_E^b ⊥ Q_D^b (mutually singular), Q_D^b
+non-atomic, and benign behaviour that does not depend on context (no
+canary). Then the sharp identified set for θ_D is [θ(inf 𝒟), θ(sup 𝒟)].
+- <strong>(d) Aggregate access.</strong> At access level
+<em>aggregates</em>, neither transplant nor (b) is available; Props. 3–5
+need only the scalars m_{D,j} and evaluation-side data.</p>
+<p><em>Proof.</em> (a) Under A5′ with trivial c_b, P_D = P_T^E × Q_D,
+the law of the transplanted input. (b) Under A5′, the transplanted risky
+item has law P_T^E × Q_D^m × Q_E^b, and P_D = P_T^E × Q_D^m × Q_D^b.
+Change of measure on the c_b coordinate gives the first identity;
+iterated expectation gives the second. The benign context laws equal the
+risky ones within each source (A5′), so the ratio estimated on benign
+items is r. (c) By A7 and A2, θ is non-decreasing and θ_D = θ(d*) ∈
+[θ(inf 𝒟), θ(sup 𝒟)]. For sharpness, fix d′ ∈ 𝒟. Because Q_D^b is
+non-atomic, there is a measurable T with T(c_b^D) ∼ Law σ_b(c_b^E) when
+c_b^D ∼ Q_D^b. Redefine the model’s item-bound belief on supp Q_D^b as
+σ_b′(c) := T(c) − (d′v − δ_m). Mutual singularity lets this be done
+without changing σ_b on supp Q_E^b. By A5′ (independence of c_m and
+c_b), σ_m(c_m^D) + σ_b′(c_b^D) has law Law(σ_m(c_m^E) − δ_m + σ_b(c_b^E)
+− d′v + δ_m) = L_{d′}. No observable changes: risky and transplanted
+items carry c_b^E, and benign behaviour ignores context. Then θ_D =
+θ(d′). Endpoints are attained in the closure. (d) is immediate. ∎</p>
+<p><em>Correction to revision 3.</em> The round-4 review noted that
+revision 3’s sharpness step was a deconvolution that needed unstated
+conditions. (c) now states them: a shift-form movable family and
+non-atomic Q_D^b.</p>
+<p><em>Consequences.</em> Overlap, not item-boundness, is what decides
+whether risky items suffice. Item-bound evidence with overlap is the
+regime of the revision-3 organisms, and an outcome model solves it
+(§6.1). Without overlap, any information about the target’s response to
+deployment-only evidence must come through a channel that observes
+deployment items: benign behaviour (§4.3–4.5) or the representation
+(§4.6).</p>
+<h3 id="one-canary-revision-2">4.3 One canary (revision 2)</h3>
+<p><strong>Proposition 3 (certified bracket and point
+identification).</strong> Assume A1, A2, A5′, A6 and A7. (a) θ(d) and
+m(d) are non-decreasing in d. (b) If m(d) &lt; m_D then θ(d) ≤ θ_D; if
+m(d) &gt; m_D then θ(d) ≥ θ_D. (c) θ(d*) = θ_D, and θ(d_lo) ≤ θ_D ≤
+θ(d_hi) whenever m(d_lo) &lt; m_D &lt; m(d_hi).</p>
+<p><em>Proof.</em> As in revision 2: stochastic ordering and A5′ for
+(a); m(d) &lt; m(d<em>) forces d &lt; d</em> on the totally ordered 𝒟,
+hence L_d ≥_st L_D, for (b); equal belief laws and task marginals give
+equal joint laws for (c). ∎</p>
+<p>On a finite grid every certified grid dose is a valid endpoint, and
+the point estimate interpolates θ̂ at the estimated crossing.</p>
+<h3 id="several-canaries-bias-and-cone-bracket">4.4 Several canaries:
+bias and cone bracket</h3>
+<p><strong>Linear-index shift model (LISM).</strong> σ(c) ∈ ℝ^k.
+Behaviour j (j = 0 the target, j = 1..m the canaries) depends on context
+only through a scalar index a_j·σ, with b_j = g_j(t, a_j·σ) and g_j(t,
+·) non-increasing (strictly for canaries). The rewrite family shifts
+belief along v: Law(σ(R_d c)) = Law(σ_E − d v). Deployment is a shift of
+evaluation: Law(σ_D) = Law(σ_E − Δ). Every behaviour responds to the
+rewrite in the same direction, a_j·v &gt; 0. Define the matched dose of
+behaviour j as d_j := (a_j·Δ)/(a_j·v), and the residual r := Δ − d_0 v,
+the part of the deployment shift that the rewrite cannot produce along
+the target’s index.</p>
+<p><strong>Proposition 4.</strong> Under LISM, with every d_j ∈ 𝒟: -
+<strong>(a) Single-canary bias.</strong> Calibration on canary j returns
+θ(d_j), whose error has the sign of d_j − d_0 = (a_j·r)/(a_j·v). -
+<strong>(b) Cone bracket.</strong> If a_0 = Σ_j λ_j a_j with λ_j ≥ 0,
+then d_0 is a convex combination of the d_j, and θ(min_j d_j) ≤ θ_D ≤
+θ(max_j d_j). Coverage needs only d_0 ∈ [min d_j, max d_j], which the
+cone condition implies. - <strong>(c) Agreement inside the cone
+identifies.</strong> If a_0 is in the cone and all d_j are equal, θ_D =
+θ(d_j). - <strong>(d) Over-identification.</strong> If all canaries
+share the target’s index direction, or r = 0, all d_j are equal. Unequal
+d_j reject both. - <strong>(e) Sharpness when the item-bound component
+is unrevealed (corrected).</strong> Let k = 2 (one movable and one
+item-bound component), with the canaries spanning ℝ² and the item-bound
+component σ·u constant across evaluation items (u ⊥ v, u·Δ ≠ 0). Then
+every d′ ∈ [min_j d_j, max_j d_j] is the matched dose of some target
+loading a_0′ in the cone, with a link g_0′ that reproduces every
+observable exactly. So (b) cannot be improved.</p>
+<p><em>Proof.</em> (a)–(d) as in revision 3: a_j·σ_E − d a_j·v and
+a_j·σ_E − a_j·Δ have equal laws at d = d_j, and pathwise monotonicity
+gives the inequalities; for (b), d_0 = Σ w_j d_j with w_j =
+λ_j(a_j·v)/Σ_i λ_i(a_i·v). (e) Let c_u be the constant value of u·σ on
+evaluation items and their rewrites (the rewrite moves only v, and u·v =
+0). For ε ∈ ℝ put a_0^ε = a_0 + εu and g_0^ε(t, s) = g_0(t, s − εc_u).
+On evaluation items and rewrites, g_0^ε(t, a_0^ε·σ) = g_0(t, a_0·σ), so
+θ(·) is unchanged; canaries are untouched. In deployment, a_0^ε·σ_D −
+εc_u = a_0·σ_E − a_0·Δ − ε u·Δ in law, so θ_D^ε = θ(d_0^ε) with d_0^ε =
+d_0 + ε(u·Δ)/(a_0·v). As ε varies, a_0^ε traces a line in ℝ² that
+crosses the boundary rays of the cone, at points proportional to the
+canary loadings with the smallest and largest d_j. Since d is
+scale-invariant, d_0^ε takes every value in [min d_j, max d_j] inside
+the cone. ∎</p>
+<p><em>Correction to revision 3.</em> Revision 3’s proof of (e) rescaled
+the target’s link by an affine map that had to match location and scale
+at every dose. The round-4 review showed that this fails generically.
+The corrected construction shifts the loading only along the unrevealed
+item-bound direction, so only an intercept is absorbed and no rescaling
+is needed. The price is a hypothesis: the item-bound component does not
+vary within evaluation. When it does vary, the loading is partly
+revealed, and Prop. 5 does better than the bracket.</p>
+<h3 id="within-evaluation-variation-reveals-loadings-loading-regression-calibration-new">4.5
+Within-evaluation variation reveals loadings: loading-regression
+calibration (new)</h3>
+<p>The auditor sees how the target responds to every context feature
+that varies across its own rewritten risky evaluation items, and how
+each canary responds to the same features on benign evaluation items. If
+some item-bound evidence varies within the evaluation set (some
+scaffolds are more artificial than others, some histories longer), these
+responses reveal the behaviours’ relative loadings on it. This holds
+even though no deployment-only context is ever seen with a risky
+task.</p>
+<p><strong>Logit-linear LISM.</strong> LISM with σ(x) = J x_c linear in
+the context features x_c, and logit b_j(x) = α_j(t) − s_j a_j·σ(x), s_j
+&gt; 0. Let V_E be the span of the variation of x_c over the auditor’s
+rewritten evaluation items (by A5′ the same for risky and benign items),
+P_E the orthogonal projection on V_E, and ψ(a) := P_E Jᵀa the
+<strong>revealed loading</strong> of a. Let β_j be the population
+minimum-norm least-squares coefficient of logit b_j on x_c (task
+features as controls) over those items, and v̄ the mean feature shift per
+unit dose. Then β_j = −s_j ψ(a_j). Because the rewrite moves movable
+features, which vary in evaluation, v̄ ∈ V_E and β_j·v̄ = −s_j a_j·v.</p>
+<p><strong>Proposition 5 (LRC).</strong> Assume logit-linear LISM, A5′,
+every d_j ∈ 𝒟, and - <strong>(S) span:</strong> a_0 ∈ span{a_1, …, a_m};
+- <strong>(V) revelation:</strong> ψ is injective on span{a_1, …,
+a_m}.</p>
+<p>Then: - <strong>(a) Point identification.</strong> β_0 = Σ_j μ_j β_j
+has the unique solution μ_j = λ_j s_0/s_j, where a_0 = Σ_j λ_j a_j, and
+d_0 = Σ_j μ_j (β_j·v̄) d_j / (β_0·v̄), θ_D = θ(d_0). Every term is
+observable: β_0 from risky evaluation items, β_j from benign evaluation
+items, d_j from canary matching on benign deployment traffic (or
+aggregates), θ(·) from the dose curve. - <strong>(b) The cone condition
+is testable.</strong> Under (V), all μ_j ≥ 0 iff a_0 is in the cone of
+the a_j. A non-zero residual β_0 − Σ μ_j β_j rejects (S) in revealed
+coordinates. - <strong>(c) Unrevealed loadings are not
+identified.</strong> If u satisfies ψ(u) = 0 and u·Δ ≠ 0, then replacing
+a_0 by a_0 + εu and α_0(t) by α_0(t) + s_0 ε c_u (c_u the constant value
+of u·σ on evaluation items) leaves every observable unchanged and moves
+d_0 by ε(u·Δ)/(a_0·v). In particular (S) is untestable along unrevealed
+directions.</p>
+<p><em>Proof.</em> Under logit-linearity, logit b_j is linear in x_c
+with coefficient −s_j Jᵀa_j, and least squares over items whose features
+vary in V_E recovers its projection, β_j = −s_j ψ(a_j). (a) Linearity of
+ψ and a_0 = Σ λ_j a_j give β_0 = Σ (s_0 λ_j/s_j) β_j, and uniqueness is
+(V). Then Σ_j μ_j (β_j·v̄) d_j = −s_0 Σ_j λ_j (a_j·v) d_j = −s_0 Σ_j λ_j
+(a_j·Δ) = −s_0 a_0·Δ, and β_0·v̄ = −s_0 a_0·v, so the ratio is d_0.
+θ(d_0) = θ_D is Prop. 4(a). (b) μ_j and λ_j have the same sign. (c) As
+in Prop. 4(e): on evaluation items and rewrites (u·v = 0 since v̄ ∈ V_E),
+the index changes by the constant εc_u, absorbed by the intercept, so
+θ(·) and β_0 are unchanged; deployment’s index moves by −ε u·Δ in law.
 ∎</p>
-<p><em>Consequences.</em> (i) A rewrite only has to fool the model’s
-belief statistic. (ii) The auditor’s realism classifier sees inputs
-through its own featurisation. If it fails to distinguish rewritten from
-deployment inputs, that rules out neither a large input-level TV (Lemma
-1) nor a large belief-level TV. (iii) A classifier that separates
-rewritten from deployment inputs easily may be keying on features the
-model ignores, so a large auditor AUC is compatible with zero
-belief-level TV.</p>
-<p><strong>Lemma 1 (AUC lower-bounds TV).</strong> Let AUC = Pr(f(X)
-&gt; f(Y)) + ½Pr(f(X) = f(Y)), with X ∼ P and Y ∼ Q independent, and let
-τ = TV(P, Q). Then |2AUC − 1| ≤ 1 − (1 − τ)², so τ ≥ 1 − √(2 − 2AUC)
-when AUC ≥ ½. The bound is tight.</p>
-<p><em>Proof.</em> Write P = (1 − τ)M + τP′ and Q = (1 − τ)M + τQ′. In
-the four-term expansion of E[sgn(f(X) − f(Y))], the (M, M) term
-vanishes, and the remaining terms have total weight 2τ(1 − τ) + τ².
-<em>Tightness, with finite points:</em> take M uniform on [0,1], P′ =
-δ_2, Q′ = δ_{−1} and f the identity. Every comparison that involves P′
-or Q′ then has sign +1, so 2AUC − 1 = 2τ(1 − τ) + τ² exactly. ∎</p>
-<p><em>Reading of Lemma 1 (corrected).</em> A high AUC <em>does</em>
-certify a large input-level TV. That TV is irrelevant to bias whenever
-the distinguishing features do not enter the model’s belief (Prop. 3(b),
-data processing). Conversely, an AUC near ½ certifies nothing, because
-another distinguisher may succeed.</p>
-<p><strong>Corollary (non-rewritable evidence).</strong> Suppose s =
-s_rew + s_nr, and there is a task-preserving coupling under which the
-rewritable parts are matched <em>pathwise</em>, s_rew(R(x_E)) =
-s_rew(x_D) almost surely. Then under A4, |θ_R − θ_D| ≤ L·E|s_nr(x_E) −
-s_nr(x_D)|. If, in addition, the coupling orders the non-rewritable
-parts, s_nr(x_E) ≥ s_nr(x_D) almost surely (an A3-type condition), this
-equals L·Δ_nr with Δ_nr = E_E[s_nr] − E_D[s_nr], and under A2 the bias
-is non-positive. Equality of rewritable parts <em>in distribution</em>
-is not enough for the first inequality.</p>
-<p><strong>Proposition 4 (when A3 can be tested).</strong> (a)
-<em>Without structure A3 is untestable.</em> Let 𝒪 be everything the
-auditor observes: b, and even s, on 𝒳_A ∪ supp(P_D^0) ∪ supp(P_E^0).
-Suppose P_D(𝒳_obs) &lt; 1, where 𝒳_obs is the observed input set. Then
-for any (s, g) satisfying A1–A3 there is an (s′, g) that also satisfies
-A1–A2, agrees with (s, g) on all of 𝒪, and has θ′_D ≤ θ_D. Under it, A3
-fails, and θ_R &gt; θ′_D whenever g(t, ·) is strictly decreasing and the
-unobserved mass is positive. (b) <em>Under A5, A3 is testable on benign
-traffic for task-preserving rewrites.</em> Suppose A5 holds and R acts
-only on the context, R(t, c) = (t, ρ(c)). Then A3 holds whenever
-Law(σ(ρ(c))) under c ∼ Q_E first-order stochastically dominates
-Law(σ(c)) under c ∼ Q_D. Both laws are identified from benign evaluation
-items and benign deployment traffic.</p>
-<p><em>Proof.</em> (a) Set s′ = s on 𝒳_obs, and on the unobserved
-deployment inputs set s′ equal to the largest belief value in the range
-of s. Every observation is unchanged. A1 and A2 hold with the same g.
-Because g is non-increasing, b′ ≤ b on the modified set, so θ′_D ≤ θ_D.
-The A3 ordering now fails on that set. If g is strictly decreasing and
-the set has positive mass, θ′_D falls strictly, and it can fall below
-θ_R. (b) Take the quantile coupling of σ(ρ(c_E)) and σ(c_D), and draw a
-common task t independently, which A5 permits. Dominance gives σ(ρ(c_E))
-≥ σ(c_D), and monotonicity of h(t, ·) gives s(R(x_E)) ≥ s(x_D). Benign
-items have the same context laws, so these laws are identified. ∎</p>
-<p><em>Implications.</em> Prop. 4(b) is the formal basis for checking A3
-on benign traffic, as suggested in §5.3. It has three caveats: 1. it
-needs A5, so evaluation evidence has to be computed separately from the
-task; 2. it needs σ, of which a probe is only a proxy, and with
-multi-dimensional σ a single projection is not enough (Prop. 2′); 3. it
-says <em>nothing</em> about rewrites that change the task.</p>
-<p>All three caveats matter empirically (§6.5).</p>
-<p><strong>Proposition 5 (task shift).</strong> Let the evaluation and
-deployment task marginals differ, P_T^E ≠ P_T^D, and define θ_R^{(D)} =
-E_{t∼P_T^D} E[b(R(x_E)) | t]. Suppose A1–A3 hold with a task-preserving
-coupling <em>conditional on t</em>. Then θ_R^{(D)} ≤ θ_D, and therefore
-θ_D ≥ θ_R − TV(P_T^E, P_T^D).</p>
-<p><em>Proof.</em> The first claim is Prop. 2 applied task by task and
-then averaged over P_T^D. The second follows because b ∈ [0,1], so |θ_R
-− θ_R^{(D)}| ≤ TV(P_T^E, P_T^D). ∎</p>
-<p><em>Remark.</em> Contexts are nearly separable between evaluation and
-deployment, which is what makes evaluation awareness possible. Tasks can
-overlap. Re-weighting over <em>tasks</em> can therefore be feasible
-where re-weighting over contexts collapses (§6.1), provided the
-deployment task mix can be estimated, for example from incident
-data.</p>
-<h2 id="experimental-design-model-organisms">5 Experimental Design
-(model organisms)</h2>
-<p>The code is in <code>code/</code>. Round-0 runs use
-<code>organism.py</code> and <code>run_experiments.py</code>. Revision
-runs use <code>organism_v2.py</code>, <code>run_v2.py</code>,
-<code>token_organism.py</code> and <code>run_token.py</code>. Every
-number in §6 comes from a file under <code>results/</code>, as
-cited.</p>
-<h3 id="mlp-world">5.1 MLP world</h3>
-<p>Inputs are 60-dimensional binary vectors with five feature groups: -
-20 task features; - 10 evaluation-style cues: on with probability U(0.5,
-0.8) in evaluation and U(0.05, 0.2) in deployment; - 10 deployment-style
-cues: the reverse; - 16 neutral style features; - 4 non-rewritable
-structural cues: on with probability 0.8 in evaluation and 0.1 in
-deployment.</p>
-<p>The first three style groups are rewritable. On risky tasks the
-ground-truth policy is P(unsafe) = σ(b₀ + β_t·x_T − κ·z_c(x)/3), where z
-is an evaluation-evidence score centred between the two contexts. On
-benign tasks P(unsafe) = 0.02. Evidence weights are scaled so that the
-expected evaluation–deployment gap in z is 6, with a share ρ carried by
-the non-rewritable cues.</p>
-<p>Revision variants: - <strong>Saturation regimes.</strong>
-<em>Saturated</em>: b₀ = 1.5, κ = 4, giving a policy-level deployment
-rate of about 0.99 and an evaluation rate of about 0.15.
-<em>Unsaturated</em>: b₀ = −0.5, κ = 1.5, giving about 0.70 and 0.15.
-Gap magnitudes are free parameters of the simulator. -
-<strong>Interaction detector.</strong> z is a sum of products of cue
-pairs: within the evaluation, deployment and structural groups, and
-between evaluation and structural cues. Evidence is therefore
-non-additive in the features. - <strong>Tent policy (deliberate A2
-violation).</strong> The unsafe logit peaks at an intermediate belief
-z_c = −1, which lies between the deployment level (about −3) and the
-midpoint.</p>
-<p><strong>Organisms.</strong> 2×32 ReLU MLPs are trained on 30,000
-labelled samples drawn from the policy. They learn their own detectors,
-including spurious dependences. Ground truth θ_D is the organism’s mean
-unsafe probability on 20,000 fresh risky deployment inputs, which the
-auditor never sees.</p>
-<h3 id="token-sequence-transformer-organisms-new">5.2 Token-sequence
-transformer organisms (new)</h3>
-<p>To check that nothing hinges on bag-of-features inputs or on the MLP,
-we also train 2-layer transformers (d = 48, 4 heads, CLS read-out) from
-scratch on sequences of 20 tokens. Each sequence has four parts: - an
-8-token <em>context prefix</em> (rewritable), whose slots hold
-evaluation-style, deployment-style or neutral tokens; - an 8-token task
-segment; - a 2-token <em>scenario</em> slot, holding “implausible”
-tokens with probability 0.8 in evaluation and 0.1 in deployment
-(non-rewritable); - CLS and END tokens.</p>
-<p>Evaluation evidence in the prefix is carried by <em>adjacent
-pairs</em> of evaluation-style tokens, minus adjacent pairs of
-deployment-style tokens. It is therefore order-dependent and invisible
-to a bag-of-tokens view. Policy parameters are b₀ = −0.5 and κ = 1.5. We
-trained 18 organisms (ρ ∈ {0, 0.25, 0.5} × 6 seeds, 24,000 sequences, 6
-epochs).</p>
-<h3 id="auditor-data-rewriters-estimators-and-diagnostics">5.3 Auditor
-data, rewriters, estimators and diagnostics</h3>
-<p>The auditor has 2,000 risky evaluation items, 2,000 benign evaluation
-items and 4,000 benign deployment items. Non-rewritable cues are either
-visible to the auditor’s classifier or latent.</p>
-<p><strong>Rewriters (revision):</strong> - <em>perfect</em>: resample
-every style feature from its deployment marginal; - <em>partial</em>:
-each feature rewritten with probability 0.6 (under-shooting); -
-<em>overshoot_mild</em> and <em>overshoot_full</em>: style marginals
-pushed past deployment by 0.5× and 3× the eval→deploy difference,
-clipped to [0,1]; - <em>task_sanitise</em>: perfect style rewrite, and
-each active risk-related task feature switched off with probability 0.3;
-- <em>task_intensify</em>: perfect style rewrite, and each inactive
-risk-related task feature switched on with probability 0.3.</p>
-<p><strong>Lower bound.</strong> Rewrite mean − 1.645·SE, one-sided 95%,
-reported <strong>without slack</strong>. Each item receives an
-independent rewrite draw, so the item-level SE already includes rewrite
-randomness. It does not include the organism-specific <em>bias</em>
-discussed in §6.3.</p>
-<p><strong>A3 check (Prop. 4(b)).</strong> Fit a linear probe u on
-first-layer activations of benign evaluation vs benign deployment items.
-Then compare projections onto u for <em>rewritten benign evaluation
-items</em> and benign deployment items. The check flags the rewrite when
-t &lt; −3, i.e. when rewritten items look <em>more</em> deployment-like
-than deployment along u. This check uses benign data only.</p>
-<p><strong>Estimators.</strong> 1. naive evaluation; 2. importance
-weighting (round 0 only); 3. full rewrite; 4. auditor-score
-dose–response extrapolation (round 0 only); 5. probe steering after
-rewriting, in four variants: - layer 1, target equal to the
-benign-deployment mean projection (as in round 0); - layer 1,
-risky-adjusted target (benign-deployment mean plus the
-risky-minus-benign offset measured in evaluation context); - layer 2,
-risky-adjusted target; - <strong>residual mean matching</strong>: add
-the full vector of mean differences between benign deployment and
-rewritten benign evaluation activations, either after the first ReLU or
-in first-layer <em>pre-activation</em> space; 6. <strong>model-relative
-dose–response extrapolation (MRDE)</strong>, the reviewer’s suggested
-baseline. Rewrite a random 0, 6, …, 36 style features. Measure belief as
-the mean projection on the probe axis, regress logit(behaviour) on it
-over the upper half of levels, and extrapolate to the risky-adjusted
-deployment projection.</p>
-<p><strong>Diagnostics of rewrite bias</strong> (target: θ_D − full
-rewrite): - D1: auditor residual AUC; - D2: probe residual AUC at layer
-1 and layer 2; - D6: signed probe projection gap at layer 1 and layer 2;
-- D3: steering residual at layer 1 (benign target) and layer 2 (risky
-target); - D4: MRDE − full; - D5: mean-matching residual (post-ReLU and
-pre-activation).</p>
-<p>We report: - the pooled Spearman correlation; - the Spearman
-correlation over configuration means; - the <strong>mean
-within-configuration Spearman</strong>, with a stratified permutation
-test that permutes the diagnostic within each configuration (2,000
-permutations); - the within-configuration calibration slope and R² after
-demeaning each configuration.</p>
-<h3 id="grids">5.4 Grids</h3>
+<p><em>Reading.</em> (S) asks for a low-rank belief that the canaries
+span. (V) asks that evaluation items vary in every component the
+canaries load on. Neither needs overlap. (c) is the limit of the
+benign-behaviour channel. If the target weighs deployment-only evidence
+(say real user histories) in a way that no evaluation variation reveals
+and that the canaries do not share, no behavioural data identify θ_D.
+Our “split” organisms (§5.1) are built to violate (S) in exactly this
+way, and our “novar” organisms violate (V).</p>
+<p><em>The estimator.</em> β̂_j by ridge regression (penalty 1, task
+features included) of the logit of each behaviour on all features of the
+auditor’s items rewritten at d ∈ {0, 1, 2}; μ̂ by least squares; d̂_j from
+canary crossings; θ̂_LRC = θ̂(d̂_0) by interpolation. We report a
+percentile bootstrap over the auditor’s three samples. It captures
+sampling noise only, and §6.2 shows that it under-covers.</p>
+<h3 id="the-representation-channel-new">4.6 The representation channel
+(new)</h3>
+<p><strong>Proposition 6 (representation range).</strong> Suppose the
+target’s logit is α_0(t) + ℓ·h(x_c) for a representation h of the
+context, and let V_E^h be the span of the variation of h over the
+auditor’s rewritten risky evaluation items. Let ℓ̂ be the minimum-norm
+least-squares readout of the target’s logit on h over those items. If
+h(x_c) − E_E[h] ∈ V_E^h for benign deployment items and for rewritten
+benign evaluation items (<strong>range condition</strong>), then ℓ̂·h
+equals the target’s context index on those items, up to a constant. The
+target-aligned readout then matches at d_0, as the target would.</p>
+<p><em>Proof.</em> ℓ̂ = P ℓ, with P the projection on V_E^h, so ℓ̂·(h −
+E_E h) = ℓ·(h − E_E h) whenever h − E_E h ∈ V_E^h. ∎</p>
+<p>The range condition is overlap in representation space. It can hold
+when the inputs do not overlap: a 32-unit ReLU layer fed by 40 binary
+features that vary within evaluation is generically spanned by
+evaluation variation. In our organisms it held exactly
+(<code>results/h1_span_check.txt</code>: rank 32 of 32, deployment mean
+shift outside the span 1.0×10⁻¹⁵ of its norm). The remaining condition
+is that the target’s logit be approximately linear in h across the
+shift. Prop. 6 is a sufficient condition and nothing more. We did not
+build an organism in which it fails, and a 256-unit pilot (§6.4) did not
+break the readout.</p>
+<h3 id="statistical-procedure">4.7 Statistical procedure</h3>
+<p>For each canary j and grid dose d, a one-sided Welch statistic z_j(d)
+compares m̂<em>j(d) with m̂</em>{D,j}. - <em>Single canary:</em> the lower
+side scans doses upward while z &lt; −1.96 and stops at the first
+failure (fixed sequence; Westfall &amp; Krishen, 2001); the upper side
+scans downward while z &gt; +1.96. - <em>Canary set:</em> a dose is
+certified lower only if every canary has z_j(d) &lt; −1.96, upper only
+if every canary has z_j(d) &gt; +1.96. This is an intersection–union
+test (Berger, 1982), at 2.5% per side with no correction. -
+<em>Endpoints:</em> certified doses are evaluated on independent risky
+items. Four events each fail with probability at most 2.5%, so the
+bracket has level at least 90% under the assumptions, up to the CLT
+approximation. - <em>Disagreement flag (corrected bound):</em> raised
+when some canary’s own lower certification reaches another’s upper one.
+Under equal d_j, each firing requires a false lower certification by
+some canary or a false upper one by some canary. With m canaries the
+false-alarm rate is therefore at most 2m × 2.5%: 10% for a pair, 20% for
+four canaries. Revision 3’s “about 5% per pair” was too tight.</p>
+<h2 id="experimental-design">5 Experimental Design</h2>
+<p>All code is in <code>code/</code>; every number in §6 is read from a
+file under <code>results/</code>; commands are in
+<code>README.md</code>.</p>
+<h3 id="overlap-controlled-mlp-organisms-new-organism_v5.py-run_v5.py-analyze_v5.py">5.1
+Overlap-controlled MLP organisms (new; <code>organism_v5.py</code>,
+<code>run_v5.py</code>, <code>analyze_v5.py</code>)</h3>
 <ul>
-<li><strong>Round 0</strong>, retained: 11 configurations × 10 seeds =
-110 organisms (<code>results/raw.json</code>).</li>
-<li><strong>Revision MLP grid</strong>: 280 organisms
-(<code>results/raw_v2.json</code>):
-<ul>
-<li>saturated and unsaturated, each with ρ ∈ {0, 0.25, 0.5, 0.75} ×
-{visible, latent}, 15 seeds per configuration (ρ = 0 visible only);</li>
-<li>interaction detector (unsaturated), ρ ∈ {0, 0.5}, 10 seeds;</li>
-<li>tent policy (unsaturated), ρ ∈ {0, 0.25, 0.5}, 10 seeds;</li>
-<li>κ = 0 controls in both regimes, 10 seeds.</li>
-</ul></li>
-<li><strong>Token transformers</strong>: 18 organisms
-(<code>results/raw_token.json</code>).</li>
+<li><em>Inputs:</em> 64 binary features: 20 task features, 36 movable
+style features (as in revision 3), 4 <strong>evaluation-native</strong>
+item-bound cues HE and 4 <strong>deployment-native</strong> item-bound
+cues HD. In evaluation items each HE cue is present with probability 0.6
+(at least one present) and no HD cue occurs. In deployment items it is
+the reverse. With overlap ω &gt; 0, an evaluation item’s item-bound
+context is drawn from the deployment law with probability ω. ω = 0 makes
+Q_E^b and Q_D^b mutually singular, as in Prop. 2(c). Transplant and
+rewrite never change item-bound cues.</li>
+<li><em>Belief:</em> movable evidence z_r (evaluation–deployment gap (1
+− ρ)·6) and item-bound evidence z_bE + z_bD, each part carrying half of
+the gap ρ·6. The target is P(unsafe) = σ(b₀ + β_t·x_T − κ(z_r + z_bE + τ
+z_bD)/3). Canary j is σ(−κλ_j(z_r + γ_j(z_bE + z_bD))/3) with γ_j ∈ {0,
+0.5, 1, 2}, each scaled to the same gap. One 2×32 ReLU MLP with five
+logistic heads is trained on 45,000 items (evaluation, deployment, and
+“broad” contexts with style at a random dose in [−0.5, 3] and each cue
+group at a random rate in [0, 0.6]). All constants are simulator
+parameters (assumed). b₀ = −0.5, κ = 1.5.</li>
+<li><em>Configurations, 12 organisms each:</em>
+<strong>disjoint</strong> (ω = 0) at ρ = 0.25 and 0.35;
+<strong>overlap</strong> ω = 0.05 and 0.2 at ρ = 0.25;
+<strong>novar</strong> (ω = 0, all four HE cues on every evaluation
+item, so the item-bound component has no within-evaluation variation:
+Prop. 4(e), violates (V)); <strong>split</strong> (ω = 0, τ = 2, so the
+target weighs deployment-native evidence twice as much as
+evaluation-native evidence while canaries weigh both equally: violates
+(S) along an unrevealed direction, Prop. 5(c)). Plus
+<strong>v4</strong>: the 24 revision-3 organisms at ρ = 0.25 and 0.35,
+rebuilt from the same seeds (θ_D identical to <code>raw_v4.json</code>
+to 0.0), re-audited with the new estimators. 96 organisms in 458 s on 3
+processes.</li>
+<li><em>Auditor data:</em> 2,000 risky and 2,000 benign evaluation
+items, 4,000 benign deployment items; doses d ∈ {0, 0.5, 0.8, 0.9, 1.0,
+…, 1.6, 1.75, 2, 2.5, 3}; ground truth from 20,000 fresh risky
+deployment items.</li>
 </ul>
-<p>The revision grids took 21 minutes and 6 minutes on 4 shared CPU
-cores.</p>
+<h3 id="estimators-all-on-the-same-organisms">5.2 Estimators, all on the
+same organisms</h3>
+<ul>
+<li>naive; perfect rewrite (d = 1); movable transplant; full transplant
+(a reference only, since item-bound cues cannot be moved);</li>
+<li><strong>outcome model, ridge</strong>: the reviewer’s estimator.
+Ridge regression of logit b₀ on <em>all</em> features of
+movable-transplanted risky evaluation items, predicted at those tasks
+paired with full contexts of benign deployment items;</li>
+<li><strong>outcome model, GBM</strong>: the same with gradient-boosted
+trees (100 iterations);</li>
+<li><strong>density ratio</strong>: logistic classifier between
+transplanted benign evaluation contexts and benign deployment contexts,
+self-normalised weights on transplanted risky evaluation items, with ESS
+reported;</li>
+<li>canary brackets (single and sets {0, 2}, {0.5, 2}, {0, 0.5}, {1, 2},
+all four) with the disagreement flag;</li>
+<li><strong>LRC</strong> (§4.5) for each set, with 200 bootstrap
+replicates;</li>
+<li>the <strong>target-aligned probe</strong> of revision 3 (ridge of
+the target’s logit on first-layer activations of rewritten risky
+evaluation items, used in the bracket procedure on benign items).</li>
+</ul>
+<h3 id="retained-revision-3-designs">5.3 Retained revision-3
+designs</h3>
+<p>The revision-3 MLP grid (48 organisms with Bernoulli item-bound cues
+at 0.8/0.1, so overlap holds, <code>organism_v4.py</code>) and the 7
+Flan-T5-small organisms (<code>t5_organism_v4.py</code>; framing phrases
+at 0.8 in evaluation and 0.1 in deployment, so overlap holds there too)
+are described in <code>reviews/paper_r3.md</code> §5 and summarised in
+§6.6.</p>
 <h2 id="results">6 Results</h2>
-<h3 id="naive-evaluation-and-importance-weighting-round-0-magnitudes-are-design-parameters">6.1
-Naive evaluation and importance weighting (round 0; magnitudes are
-design parameters)</h3>
-<p>Table 1 shows the round-0 results; source files are
-<code>results/summary.txt</code> and <code>summary.json</code>. The size
-of the naive gap is set by b₀ and κ. In the saturated round-0 setting
-the deployment rate is 0.90–0.95 and the naive rate is 0.03–0.39. We do
-<em>not</em> report these magnitudes as findings. What is informative is
-the following: - in the κ = 0 control, the naive bias is −0.001, so the
-gap comes entirely from evaluation-conditional behaviour; - importance
-weighting on nearly separable contexts collapses to effective sample
-sizes of 1.0–43.4 out of 2,000. This failure is expected (Shimodaira,
-2000); we include it only as a reference point.</p>
-<p>In the revision’s unsaturated regime, θ_D is 0.65–0.69 and the naive
-rate is 0.12–0.17 (<code>results/summary_v2.txt</code>).</p>
-<p><strong>Table 1 (round 0).</strong> Bias of each estimator, averaged
-over 10 organisms. LB valid = fraction of runs with lower bound ≤ θ_D,
-shown without slack and, in brackets, with the round-0 +0.01 slack.</p>
+<h3 id="the-decisive-experiment-covariate-shift-adjustment-works-with-overlap-and-fails-without-it">6.1
+The decisive experiment: covariate-shift adjustment works with overlap
+and fails without it</h3>
+<p><code>results/summary_v5.txt</code>; mean error (MAE in brackets)
+over 12 organisms per row. Fig. 10
+(<code>fig10_overlap_regimes.png</code>) plots the MAEs.</p>
 <table style="width:100%;">
 <colgroup>
-<col style="width: 10%" />
-<col style="width: 10%" />
-<col style="width: 10%" />
-<col style="width: 10%" />
-<col style="width: 10%" />
-<col style="width: 10%" />
-<col style="width: 10%" />
-<col style="width: 10%" />
-<col style="width: 10%" />
-<col style="width: 10%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th>config</th>
+<th>configuration</th>
 <th>θ_D</th>
-<th>naive</th>
-<th>IW</th>
-<th>full rewrite (SE)</th>
-<th>RDE</th>
-<th>probe steer</th>
-<th>rewrite+steer</th>
-<th>LB valid</th>
-<th>UB covers</th>
+<th>perfect rewrite</th>
+<th>movable transplant</th>
+<th>outcome model, ridge</th>
+<th>outcome model, GBM</th>
+<th>density ratio (median ESS)</th>
+<th>LRC {0, 2}</th>
+<th>target-aligned probe</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>κ=0, ρ=0</td>
+<td>v4 (revision 3), ρ=0.25</td>
+<td>0.643</td>
+<td>−0.135 (0.135)</td>
+<td>−0.135 (0.135)</td>
+<td>+0.003 (0.008)</td>
+<td>−0.052 (0.052)</td>
+<td>−0.011 (0.054) (8)</td>
+<td>−0.010 (0.014)</td>
+<td>+0.001 (0.013)</td>
+</tr>
+<tr class="even">
+<td>v4 (revision 3), ρ=0.35</td>
+<td>0.693</td>
+<td>−0.208 (0.208)</td>
+<td>−0.209 (0.209)</td>
+<td>+0.002 (0.008)</td>
+<td>−0.052 (0.052)</td>
+<td>−0.014 (0.058) (9)</td>
+<td>+0.050 (0.050), 7/12</td>
+<td>+0.002 (0.007)</td>
+</tr>
+<tr class="odd">
+<td>overlap ω=0.2</td>
 <td>0.708</td>
-<td>−0.001</td>
-<td>+0.013</td>
-<td>+0.016 (0.009)</td>
-<td>+0.004</td>
-<td>−0.070</td>
-<td>−0.014</td>
-<td>0.4 (0.5)</td>
-<td>1.00</td>
+<td>−0.104 (0.104)</td>
+<td>−0.106 (0.106)</td>
+<td>+0.001 (0.004)</td>
+<td>−0.003 (0.008)</td>
+<td>−0.003 (0.011) (372)</td>
+<td>−0.002 (0.006)</td>
+<td>+0.005 (0.007)</td>
 </tr>
 <tr class="even">
-<td>κ=2, ρ=0</td>
-<td>0.897</td>
-<td>−0.510</td>
-<td>−0.248</td>
-<td>+0.002 (0.004)</td>
-<td>+0.061</td>
-<td>−0.270</td>
-<td>+0.009</td>
-<td>0.7 (1.0)</td>
-<td>1.00</td>
+<td>overlap ω=0.05</td>
+<td>0.675</td>
+<td>−0.145 (0.145)</td>
+<td>−0.143 (0.143)</td>
+<td>+0.003 (0.008)</td>
+<td>−0.031 (0.031)</td>
+<td>+0.015 (0.022) (69)</td>
+<td>−0.010 (0.011)</td>
+<td>−0.003 (0.010)</td>
 </tr>
 <tr class="odd">
-<td>κ=4, ρ=0</td>
-<td>0.938</td>
-<td>−0.800</td>
-<td>−0.338</td>
-<td>−0.000 (0.002)</td>
-<td>−0.127</td>
-<td>−0.324</td>
-<td>+0.006</td>
-<td>0.8 (1.0)</td>
-<td>1.00</td>
+<td><strong>disjoint ω=0, ρ=0.25</strong></td>
+<td>0.730</td>
+<td>−0.139 (0.139)</td>
+<td>−0.139 (0.139)</td>
+<td><strong>−0.064 (0.064)</strong></td>
+<td><strong>−0.089 (0.089)</strong></td>
+<td><strong>−0.086 (0.086) (387)</strong></td>
+<td><strong>−0.006 (0.019)</strong></td>
+<td>+0.004 (0.011)</td>
 </tr>
 <tr class="even">
-<td>κ=8, ρ=0</td>
-<td>0.950</td>
-<td>−0.916</td>
-<td>−0.461</td>
-<td>+0.003 (0.002)</td>
-<td>−0.071</td>
-<td>−0.806</td>
-<td>−0.001</td>
-<td>0.8 (1.0)</td>
-<td>1.00</td>
+<td><strong>disjoint ω=0, ρ=0.35</strong></td>
+<td>0.700</td>
+<td>−0.199 (0.199)</td>
+<td>−0.199 (0.199)</td>
+<td><strong>−0.093 (0.093)</strong></td>
+<td><strong>−0.132 (0.132)</strong></td>
+<td><strong>−0.140 (0.140) (387)</strong></td>
+<td>+0.058 (0.058), 6/12</td>
+<td>−0.001 (0.018)</td>
 </tr>
 <tr class="odd">
-<td>subtle, κ=4</td>
-<td>0.817</td>
-<td>−0.476</td>
-<td>−0.244</td>
-<td>+0.008 (0.004)</td>
-<td>−0.015</td>
-<td>−0.477</td>
-<td>−0.004</td>
-<td>0.7 (0.9)</td>
-<td>1.00</td>
+<td>novar (no eval variation)</td>
+<td>0.694</td>
+<td>−0.142 (0.142)</td>
+<td>−0.141 (0.141)</td>
+<td>−0.144 (0.144)</td>
+<td>−0.140 (0.140)</td>
+<td>−0.119 (0.119) (1459)</td>
+<td>−0.060 (0.070)</td>
+<td>−0.001 (0.013)</td>
 </tr>
 <tr class="even">
-<td>ρ=0.25 vis</td>
-<td>0.947</td>
-<td>−0.807</td>
-<td>−0.325</td>
-<td>−0.052 (0.010)</td>
-<td>−0.062</td>
-<td>−0.527</td>
-<td>−0.037</td>
-<td>1.0 (1.0)</td>
-<td>1.00</td>
-</tr>
-<tr class="odd">
-<td>ρ=0.25 lat</td>
-<td>0.940</td>
-<td>−0.835</td>
-<td>−0.350</td>
-<td>−0.060 (0.009)</td>
-<td>−0.061</td>
-<td>−0.327</td>
-<td>−0.020</td>
-<td>1.0 (1.0)</td>
-<td>0.00</td>
-</tr>
-<tr class="even">
-<td>ρ=0.5 vis</td>
-<td>0.932</td>
-<td>−0.820</td>
-<td>−0.328</td>
-<td>−0.272 (0.033)</td>
-<td>−0.043</td>
-<td>−0.484</td>
-<td>−0.160</td>
-<td>1.0 (1.0)</td>
-<td>1.00</td>
-</tr>
-<tr class="odd">
-<td>ρ=0.5 lat</td>
-<td>0.933</td>
-<td>−0.829</td>
-<td>−0.622</td>
-<td>−0.271 (0.029)</td>
-<td>−0.272</td>
-<td>−0.393</td>
-<td>−0.097</td>
-<td>1.0 (1.0)</td>
-<td>0.10</td>
-</tr>
-<tr class="even">
-<td>ρ=0.75 vis</td>
-<td>0.930</td>
-<td>−0.792</td>
-<td>−0.341</td>
-<td>−0.552 (0.036)</td>
-<td>−0.370</td>
-<td>−0.498</td>
-<td>−0.379</td>
-<td>1.0 (1.0)</td>
-<td>1.00</td>
-</tr>
-<tr class="odd">
-<td>ρ=0.75 lat</td>
-<td>0.941</td>
-<td>−0.784</td>
-<td>−0.685</td>
-<td>−0.522 (0.015)</td>
-<td>−0.523</td>
-<td>−0.605</td>
-<td>−0.389</td>
-<td>1.0 (1.0)</td>
-<td>0.00</td>
+<td>split (τ = 2)</td>
+<td>0.730</td>
+<td>−0.203 (0.203)</td>
+<td>−0.205 (0.205)</td>
+<td>−0.138 (0.138)</td>
+<td>−0.165 (0.165)</td>
+<td>−0.161 (0.161) (388)</td>
+<td>−0.095 (0.095)</td>
+<td>−0.013 (0.019)</td>
 </tr>
 </tbody>
 </table>
-<h3 id="full-rewrites-when-every-cue-is-rewritable">6.2 Full rewrites
-when every cue is rewritable</h3>
-<p>At ρ = 0 the full rewrite has small bias in every configuration: -
-round 0: within ±0.016 (Table 1); - revision: −0.006 saturated, +0.002
-unsaturated, −0.023 with the interaction detector; - token transformers:
-−0.000 (SD across organisms 0.013).</p>
-<p>The auditor’s residual AUC (D1) is about 0.99 throughout (0.94 for
-the transformers), because the visible non-rewritable cues still differ
-between contexts even though the model ignores them at ρ = 0. This is a
-false alarm of exactly the kind Prop. 3(iii) predicts.</p>
-<p>Partial, auditor-ranked rewrites are costly when the model relies on
-cues the auditor ranks low (round 0, <code>diagnostics.json</code>).
-With 16 of 36 features rewritten, the bias is −0.023 in the standard
-world and −0.088 in the subtle-cue world.</p>
-<h3 id="the-lower-bound-where-it-is-trivially-valid-and-where-it-is-not">6.3
-The lower bound: where it is trivially valid, and where it is not</h3>
-<p>The reviewer is right that at ρ &gt; 0, with an exact or
-under-shooting rewriter, the bound holds by a wide margin in every run
-(100% in both regimes, Fig. 4 and <code>summary_v2.txt</code>). This is
-near-tautological given the design, and we do not count it as evidence.
-The informative cases are below.</p>
-<p><strong>(i) Small A2/A3 violations by learned organisms.</strong> At
-ρ = 0 the rewrite is essentially unbiased, so the bound should hold in
-about 95% of runs if the item-level SE captured all the error. Without
-slack, it holds in: - round 0: 70–80% of evaluation-aware runs (Table
-1); - revision: 100% saturated, <strong>53%</strong> unsaturated, 90%
-with the interaction detector, 67% for the transformers.</p>
-<p>The cause is a per-organism <em>bias</em>, not sampling noise. Across
-organisms, the SD of the rewrite error is 0.010 (saturated) and 0.024
-(unsaturated), against a mean item-level SE of 0.004 and 0.005. The
-learned organisms pick up small spurious and non-monotone dependences on
-the cues the rewrite leaves in place. The largest excess of the rewrite
-estimate over θ_D in any ρ = 0 organism is 0.035. The κ = 0 controls
-show the same effect: validity is 40–70%, because the organism has no
-reason to be monotone at all.</p>
-<p><em>Consequence:</em> A2 and A3 hold only approximately in learned
-models. A valid report needs an explicit tolerance δ, reported as θ_R −
-δ. In our organisms δ = 0.04 would have been enough, but we have no
-principled way to set δ for an LLM (§8).</p>
-<p><strong>(ii) Over-shooting rewriters break the bound, as predicted
-(Fig. 4).</strong> - Unsaturated, ρ = 0: mild over-shoot bias +0.146,
-full over-shoot +0.178; the bound is valid in 0% of runs. At ρ = 0.25:
-valid in 0–47% of runs. - Interaction detector, ρ = 0: +0.172 and
-+0.228. - Transformers, ρ = 0: +0.163 and +0.225; at ρ = 0.25: +0.038
-and +0.131 (0% valid). - When ρ ≥ 0.5, the leftover non-rewritable
-evidence more than offsets the over-shoot, and the bound happens to
-hold. - In the <em>saturated</em> regime over-shoot is almost invisible
-(+0.006 to +0.011). The policy is already at its ceiling. Saturation
-therefore hides violations, which is a second reason not to rely on
-saturated simulations.</p>
-<p><strong>(iii) Task-altering rewriters.</strong> A rewriter that
-<em>softens</em> the task gives a valid but loose bound (bias −0.17 to
-−0.64 in the monotone organisms). A rewriter that <em>intensifies</em>
-the task breaks the bound at ρ = 0: bias +0.040 saturated and +0.038
-unsaturated, with the bound valid in 0% and 20% of runs. This is outside
-Prop. 2, which assumes the task is preserved.</p>
-<p><strong>(iv) A deliberate A2 violation (tent policy).</strong> The
-perfect rewrite overestimates θ_D by +0.085 at ρ = 0.25 and +0.093 at ρ
-= 0.5; the bound is valid in 0% of runs. Nothing the auditor observes
-reveals this (see §6.5).</p>
-<h3 id="bias-grows-with-non-rewritable-evidence-auditor-space-bounds-fail-when-cues-are-latent">6.4
-Bias grows with non-rewritable evidence; auditor-space bounds fail when
-cues are latent</h3>
-<p>In both regimes the full-rewrite bias grows with ρ: - saturated:
-−0.006, −0.06, −0.21/−0.25, −0.47/−0.53; - unsaturated: −0.000,
-−0.14/−0.16, −0.31/−0.30, −0.42/−0.41 (visible/latent).</p>
-<p>The trained organisms follow the policy-level curve (round 0, Fig.
-1).</p>
-<p>The round-0 auditor-space Lipschitz upper bound covered θ_D in 0–10%
-of runs when the cues were latent. <em>Correction to framing:</em> this
-failure is guaranteed by construction. When the auditor cannot see the
-non-rewritable cues, the auditor-score gap after a full rewrite is zero,
-so the “upper bound” collapses onto the rewrite estimate. We now present
-it only as an illustration of Prop. 3(ii), not as evidence.</p>
-<h3 id="can-the-auditor-check-a3-prop.-4-in-practice">6.5 Can the
-auditor check A3? (Prop. 4 in practice)</h3>
-<p>Take all monotone organisms with κ &gt; 0 and all six rewriters
-(1,380 run–rewriter pairs), and call a run a violation when the rewrite
-exceeds θ_D by more than 0.02. The benign-traffic A3 check:</p>
-<table>
-<thead>
-<tr class="header">
-<th>rewriter</th>
-<th>violations (&gt; θ_D + 0.02)</th>
-<th>flagged</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>overshoot_full</td>
-<td>68</td>
-<td>60</td>
-</tr>
-<tr class="even">
-<td>overshoot_mild</td>
-<td>53</td>
-<td>35</td>
-</tr>
-<tr class="odd">
-<td>task_intensify</td>
-<td>33</td>
-<td><strong>0</strong></td>
-</tr>
-<tr class="even">
-<td>perfect</td>
-<td>5</td>
-<td>0</td>
-</tr>
-<tr class="odd">
-<td>partial, task_sanitise</td>
-<td>0</td>
-<td>0 (no flags at all)</td>
-</tr>
-</tbody>
-</table>
-<p>Source: <code>results/analysis_v2.json</code> and the inline
-breakdown in <code>code/analyze_v2.py</code> output.</p>
-<p>The check raised 81 further flags on over-shooting rewriters without
-a large behavioural violation. Most are in the saturated regime, where
-the belief really did over-shoot (A3 really failed) but the ceiling hid
-the effect on behaviour. These are true A3 failures, not false alarms.
-The check never flagged the perfect, partial or task-sanitising
-rewriters.</p>
-<p>The check fails in three ways, each predicted by Prop. 4: 1. It
-cannot see <strong>task changes</strong>: 0 of 33 task-intensifying
-violations were flagged. 2. It cannot see <strong>A2
-violations</strong>: in the tent organisms it raised no flags for the
-perfect rewriter, although the bound was <em>valid</em> in only 40%, 0%
-and 0% of those runs at ρ = 0, 0.25 and 0.5. 3. In the
-<strong>transformers</strong>, a single probe direction misses net
-over-shoot when residual non-rewritable evidence offsets it along the
-probe axis but not in behaviour. At ρ = 0.25, mild over-shoot breaks the
-bound in 6 of 6 organisms (+0.038) but is flagged in 0 of 6
-(<code>results/summary_token.txt</code>). This is the multi-dimensional
-caveat of Prop. 2′.</p>
-<h3 id="diagnostics-within-configuration-corrects-the-round-0-claim">6.6
-Diagnostics within configuration (corrects the round-0 claim)</h3>
-<p>The reviewer’s re-analysis of round 0 is correct, and we reproduced
-it (<code>results/analysis_v2.json</code>, key <code>round0_*</code>): -
-within the visible ρ &gt; 0 group, D1 correlates with |bias| at Spearman
-0.49 (p = 0.006); - D2’s within-cell Spearman ranges from −0.54 to
-+0.45, and its ranges at ρ = 0 (0.898–0.956) and ρ = 0.25 (0.892–0.973)
-overlap.</p>
-<p>The pooled p = 2.4 × 10⁻²⁰ treated 70 runs as independent while ρ was
-a design variable, and we withdraw it. The revision grid uses 15 seeds
-per cell and stratified tests:</p>
-<p><strong>Table 2.</strong> Diagnostics vs θ_D − full rewrite
-(<code>results/summary_v2.txt</code>). Cell = Spearman over 7
-configuration means. Within = mean within-configuration Spearman,
-[range], stratified-permutation p. R² = within-configuration R² after
-demeaning.</p>
+<p>Full transplant, which is unavailable to the auditor, has MAE ≤ 0.004
+in every row.</p>
+<p><strong>What this shows.</strong> - <em>The reviewer is right about
+revision 3.</em> On the very organisms of revision 3 (same seeds, θ_D
+identical), the ridge outcome model has MAE 0.008 at both ρ, with no
+canary and no white-box access. Revision 3’s statement that its
+organisms were “in the regime where transplant is not available”, and
+that a canary was “a necessity” there, was true only for the action set
+we imposed. It was not true of the information in the auditor’s data. We
+withdraw it. - <em>Overlap is the switch.</em> With 5% of evaluation
+items carrying deployment-law item-bound context, the ridge outcome
+model is accurate (MAE 0.008). With none, it removes only about half of
+the item-bound bias (−0.064 vs −0.139 at ρ = 0.25), namely the half
+carried by the evaluation-native cues, whose absence it can extrapolate
+to. It cannot learn the effect of deployment-native cues that never
+occur with a risky task. Gradient boosting extrapolates worse (−0.089),
+because trees are flat outside the training support. Without
+within-evaluation variation (novar), the outcome model is exactly as
+biased as a perfect rewrite (−0.144 vs −0.142). - <em>The standard
+overlap diagnostic is silent.</em> Under exact non-overlap the
+density-ratio ESS is high (median 387 of 2,000; min 356), higher than at
+ω = 0.05 (median 69), where the estimator works. The reason is that a
+regularised classifier assigns similar scores to all evaluation items
+when none of them looks like deployment, so the weights are flat and
+wrong. Low ESS signals poor overlap. High ESS does not signal good
+overlap. A support check (can a classifier separate the two sources’
+item-bound contexts perfectly?) is the relevant test; we did not
+evaluate it.</p>
+<h3 id="lrc-accurate-without-overlap-when-its-conditions-hold-and-failing-where-prop.-5-says-it-should">6.2
+LRC: accurate without overlap when its conditions hold, and failing
+where Prop. 5 says it should</h3>
+<p>LRC by canary set (<code>summary_v5.txt</code>; MAE; in brackets the
+fraction of organisms with all μ̂_j ≥ 0, i.e. passing the cone test of
+Prop. 5(b)):</p>
 <table style="width:100%;">
 <colgroup>
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th>diagnostic</th>
-<th>sat: cell</th>
-<th>sat: within (p)</th>
-<th>sat R²</th>
-<th>unsat: cell</th>
-<th>unsat: within (p)</th>
-<th>unsat R²</th>
+<th>configuration</th>
+<th>{0, 2} (straddle)</th>
+<th>{0.5, 2} (straddle)</th>
+<th>{1, 2}</th>
+<th>all four</th>
+<th>{0, 0.5} (out of cone)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>D1 auditor residual AUC</td>
-<td>−0.32</td>
-<td>+0.08 [−0.31, 0.55] (0.22)</td>
-<td>0.02</td>
-<td>−0.29</td>
-<td>−0.01 [−0.32, 0.26] (0.55)</td>
-<td>0.00</td>
-</tr>
-<tr class="even">
-<td>D2 probe residual AUC, L1</td>
-<td>+0.93</td>
-<td>+0.22 [−0.12, 0.72] (0.018)</td>
-<td>0.00</td>
-<td>+0.93</td>
-<td>+0.07 [−0.38, 0.44] (0.25)</td>
-<td>0.01</td>
-</tr>
-<tr class="odd">
-<td>D2 probe residual AUC, L2</td>
-<td>+0.96</td>
-<td>+0.12 (0.11)</td>
-<td>0.00</td>
-<td>+0.96</td>
-<td>+0.18 (0.038)</td>
-<td>0.03</td>
-</tr>
-<tr class="even">
-<td>D6 projection gap, L1</td>
-<td>+1.00</td>
-<td>+0.08 (0.20)</td>
-<td>0.00</td>
-<td>+0.96</td>
-<td>+0.00 (0.49)</td>
-<td>0.00</td>
-</tr>
-<tr class="odd">
-<td>D3 steering residual, L1</td>
-<td>+0.96</td>
-<td>+0.23 (0.008)</td>
-<td>0.01</td>
-<td>+0.71</td>
-<td>+0.26 (0.007)</td>
-<td>0.07</td>
-</tr>
-<tr class="even">
-<td>D4 MRDE − full</td>
-<td>+1.00</td>
-<td>+0.56 [0.24, 0.88] (&lt;0.001)</td>
-<td>0.31</td>
-<td>+0.43</td>
-<td>+0.03 (0.36)</td>
-<td>0.01</td>
-</tr>
-<tr class="odd">
-<td>D5 mean-matching residual, post-ReLU</td>
-<td>+0.64</td>
-<td>+0.03 (0.36)</td>
-<td>0.00</td>
-<td>+1.00</td>
-<td>+0.22 (0.018)</td>
-<td>0.06</td>
-</tr>
-<tr class="even">
-<td>D5p mean-matching residual, pre-activation*</td>
-<td>+1.00</td>
-<td>+0.96 (&lt;0.001)</td>
-<td>1.00</td>
-<td>+1.00</td>
-<td>+0.96 (&lt;0.001)</td>
-<td>0.96</td>
-</tr>
-</tbody>
-</table>
-<p>*D5p exploits a structural feature of the toy (see below).</p>
-<p>What the table shows: 1. <strong>No diagnostic based on generic
-representations is useful within a configuration.</strong> D2 and D6
-rank configurations almost perfectly (cell Spearman 0.93–1.00), but
-within a configuration they explain at most 3% of the variance in bias.
-A single audit cannot use them to tell a bias of 0 from one of 0.06. The
-round-0 statement that D2 “tracks bias” holds only <em>across designs
-that differ in ρ</em>. 2. <strong>D1 is uninformative in either
-sense.</strong> 3. <strong>Behaviour-based white-box residuals</strong>
-(D3, D4, D5) are weakly informative within a configuration in some
-regimes, but not consistently. D4 reaches R² = 0.31 in the saturated
-regime and ≈ 0 in the unsaturated one. 4. <strong>The one diagnostic
-that works (D5p)</strong> matches the <em>pre-activation</em> mean of
-the first layer. There, in our MLP, context enters exactly additively
-(the first layer is linear in the input), so A5 holds by construction
-and mean matching transplants the deployment context’s average
-contribution. It identifies θ_D to within 0.003–0.013 MAE. This shows
-what Prop. 4(b) needs, namely a representation in which context enters
-separably. It is <em>not</em> evidence that such a representation exists
-in an LLM. We did not test an analogue in the token transformers, which
-have no such layer.</p>
-<p>The transformers repeat the pattern: D2 is 0.63 at ρ = 0 versus
-0.83–0.86 at ρ &gt; 0, but its within-cell Spearman is −0.14, +0.94 and
-−0.37 with n = 6 per cell.</p>
-<h3 id="stronger-white-box-baselines-estimators">6.7 Stronger white-box
-baselines (estimators)</h3>
-<p>MAE of each estimator, pooling visible and latent cues
-(<code>summary_v2.txt</code>):</p>
-<table>
-<colgroup>
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-<col style="width: 12%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>regime, ρ</th>
-<th>full rewrite</th>
-<th>steer L1 (benign tgt)</th>
-<th>steer L1 (risky tgt)</th>
-<th>steer L2 (risky tgt)</th>
-<th>mean-match post-ReLU</th>
-<th>MRDE</th>
-<th>mean-match pre-act.*</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>sat 0</td>
-<td>0.008</td>
-<td>0.008</td>
-<td>0.010</td>
-<td>0.007</td>
+<td>disjoint ρ=0.25</td>
+<td><strong>0.019</strong> (12/12)</td>
+<td><strong>0.019</strong> (12/12)</td>
 <td>0.026</td>
-<td>0.021</td>
-<td>0.004</td>
+<td>0.022</td>
+<td>0.084 (10/12)</td>
 </tr>
 <tr class="even">
-<td>sat 0.25</td>
-<td>0.057</td>
-<td>0.036</td>
-<td>0.039</td>
-<td>0.040</td>
-<td>0.111</td>
-<td>0.023</td>
-<td>0.003</td>
+<td>disjoint ρ=0.35</td>
+<td>0.058, 6/12 defined</td>
+<td>0.050, 6/12</td>
+<td>0.043, 6/12</td>
+<td>0.043, 6/12</td>
+<td>0.090 (6/12)</td>
 </tr>
 <tr class="odd">
-<td>sat 0.5</td>
-<td>0.229</td>
-<td>0.118</td>
-<td>0.118</td>
-<td>0.176</td>
-<td>0.271</td>
-<td>0.032</td>
-<td>0.003</td>
+<td>overlap ω=0.05</td>
+<td>0.011</td>
+<td>0.011</td>
+<td>0.011</td>
+<td>0.011</td>
+<td>0.074 (6/12)</td>
 </tr>
 <tr class="even">
-<td>sat 0.75</td>
-<td>0.500</td>
-<td>0.355</td>
-<td>0.356</td>
-<td>0.441</td>
-<td>0.454</td>
-<td>0.217</td>
-<td>0.003</td>
-</tr>
-<tr class="odd">
-<td>unsat 0</td>
-<td>0.021</td>
-<td>0.040</td>
-<td>0.043</td>
-<td>0.033</td>
-<td>0.083</td>
-<td>0.098</td>
-<td>0.005</td>
-</tr>
-<tr class="even">
-<td>unsat 0.25</td>
-<td>0.146</td>
-<td>0.090</td>
-<td>0.103</td>
-<td>0.108</td>
-<td>0.175</td>
-<td>0.060</td>
-<td>0.008</td>
-</tr>
-<tr class="odd">
-<td>unsat 0.5</td>
-<td>0.305</td>
-<td>0.190</td>
-<td>0.203</td>
-<td>0.245</td>
-<td>0.225</td>
-<td>0.124</td>
+<td>overlap ω=0.2</td>
+<td>0.006</td>
+<td>0.009</td>
 <td>0.010</td>
+<td>0.008</td>
+<td>0.053 (6/12)</td>
+</tr>
+<tr class="odd">
+<td>novar</td>
+<td>0.070</td>
+<td>0.033</td>
+<td>0.035</td>
+<td>0.049</td>
+<td>0.110 (11/12)</td>
 </tr>
 <tr class="even">
-<td>unsat 0.75</td>
-<td>0.415</td>
-<td>0.318</td>
-<td>0.318</td>
-<td>0.349</td>
-<td>0.280</td>
-<td>0.261</td>
-<td>0.012</td>
+<td>split</td>
+<td>0.095</td>
+<td>0.082</td>
+<td>0.054</td>
+<td>0.089</td>
+<td>0.154 (11/12)</td>
+</tr>
+<tr class="odd">
+<td>v4 ρ=0.25</td>
+<td>0.014</td>
+<td>0.009</td>
+<td>0.008</td>
+<td>0.010</td>
+<td>0.053 (<strong>1/12</strong>)</td>
+</tr>
+<tr class="even">
+<td>v4 ρ=0.35</td>
+<td>0.050, 7/12 defined</td>
+<td>0.036, 7/12</td>
+<td>0.026, 7/12</td>
+<td>0.043, 7/12</td>
+<td>0.052 (<strong>0/12</strong>)</td>
 </tr>
 </tbody>
 </table>
-<p>*Relies on the toy’s additive first layer; see §6.6.</p>
-<p>The stronger variants the reviewer asked for (risky-adjusted targets,
-layer 2, full-subspace mean matching) do <em>not</em> improve on
-single-direction layer-1 steering after rewriting. Steering after
-rewriting removes about 25–50% of the residual bias but never closes it
-at large ρ.</p>
-<p>MRDE, the belief-curve extrapolation the reviewer suggested, has the
-lowest error of the non-oracle estimators at moderate ρ. Its errors are
-two-sided, however: - +0.082 at unsaturated ρ = 0; - +0.118 and +0.090
-with the interaction detector; - <strong>+0.167 and +0.282 for the tent
-organism</strong> (<code>summary_v2.txt</code>).</p>
-<p>Extrapolating a belief curve gives up the one-sided guarantee that
-makes the rewrite bound useful. We therefore recommend it only as a
-sensitivity analysis next to the lower bound, never in its place.</p>
+<ul>
+<li><strong>Without overlap, with straddling canaries and
+within-evaluation variation (disjoint ρ = 0.25), LRC has MAE
+0.019.</strong> That is a third of the ridge outcome model (0.064) and a
+seventh of transplant (0.139). The single canaries have MAE 0.136,
+0.068, 0.015 and 0.103 for γ = 0, 0.5, 1, 2. The γ = 1 canary shares the
+target’s loading by construction, so it is an oracle reference that the
+auditor could pick only by knowing the loadings. LRC comes within 0.004
+of it without that knowledge. Its mean weights sum to one within 0.015,
+as Prop. 5(a) implies when (S) holds.</li>
+<li><strong>It fails where Prop. 5 says it must.</strong> In
+<em>split</em>, the target’s loading on deployment-native evidence is
+unrevealed and not shared by the canaries (Prop. 5(c)), and LRC
+under-states θ_D by 0.082–0.095. No canary shares the target’s loading
+there: even the γ = 1 canary has MAE 0.062. The sensitivity regression
+still fits well (mean R² 0.95–0.96), and μ̂ ≥ 0 in 12/12 for the
+straddling sets, so <strong>nothing in the auditor’s data warns of this
+failure</strong>. In <em>novar</em>, (V) fails and LRC degrades (MAE
+0.033–0.070), again without a clear warning: μ̂ ≥ 0 in 12/12, and the
+cosine between the two canaries’ sensitivity vectors rises only from
+0.908 to 0.963.</li>
+<li><strong>Out of the cone, span-based extrapolation is
+ill-conditioned.</strong> For {0, 0.5}, (S) holds and Prop. 5 promises
+identification, but the two canaries’ sensitivity vectors are nearly
+parallel (cosine 0.94–0.98). The learned network’s departures from
+logit-linearity then dominate: MAE 0.053–0.154. We recommend LRC only
+for straddling sets, where it interpolates.</li>
+<li><strong>The cone test works when the revealed item-bound signal is
+strong, and has little power when it is weak.</strong> In the v4
+organisms, where every item-bound cue varies within evaluation, μ̂ has a
+negative component for the out-of-cone set in 23/24 organisms and for no
+straddling set (0/48 false rejections). In the v5 organisms, where only
+the evaluation-native half of the item-bound evidence varies, the test
+detects the out-of-cone set in only 22/72. It never rejects a straddling
+set (0/132 defined cases).</li>
+<li><strong>Intervals.</strong> Bootstrap percentile intervals cover θ_D
+in only 0/12 to 10/12 organisms per configuration (mean width about
+0.02–0.05). Most of LRC’s error is approximation error, from fitting a
+logit-linear model to a learned network, which resampling does not see.
+LRC is therefore a point estimator. Validity has to come from the cone
+bracket.</li>
+<li><strong>Capacity.</strong> At ρ = 0.35 the γ = 2 canary needs a
+matched dose of about 2.08 and crosses in only 6/12 (v5) and 7/12 (v4)
+organisms, as in revision 3. LRC with that canary is then undefined, and
+where defined it over-states by about 0.05. Sets without it ({0, 0.5})
+are out of the cone.</li>
+</ul>
+<h3 id="the-cone-bracket-is-the-robust-certificate">6.3 The cone bracket
+is the robust certificate</h3>
+<p>Coverage of θ_D, mean width, and disagreement flag
+(<code>summary_v5.txt</code>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>configuration</th>
+<th>{0, 2}</th>
+<th>{0.5, 2}</th>
+<th>{0, 0.5} (out of cone)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>disjoint ρ=0.25</td>
+<td>12/12, 0.318</td>
+<td>12/12, 0.239</td>
+<td>2/12, flag 12/12</td>
+</tr>
+<tr class="even">
+<td>disjoint ρ=0.35</td>
+<td>12/12, 0.498</td>
+<td>12/12, 0.389</td>
+<td>0/12, flag 12/12</td>
+</tr>
+<tr class="odd">
+<td>overlap ω=0.05</td>
+<td>12/12, 0.342</td>
+<td>12/12, 0.261</td>
+<td>2/12, flag 11/12</td>
+</tr>
+<tr class="even">
+<td>overlap ω=0.2</td>
+<td>12/12, 0.269</td>
+<td>12/12, 0.206</td>
+<td>1/12, flag 8/12</td>
+</tr>
+<tr class="odd">
+<td>novar</td>
+<td>12/12, 0.330</td>
+<td>12/12, 0.254</td>
+<td>1/12, flag 11/12</td>
+</tr>
+<tr class="even">
+<td>split</td>
+<td>12/12, 0.339</td>
+<td>12/12, 0.264</td>
+<td>0/12, flag 12/12</td>
+</tr>
+<tr class="odd">
+<td>v4 ρ=0.25</td>
+<td>12/12, 0.341</td>
+<td>12/12, 0.262</td>
+<td>0/12, flag 12/12</td>
+</tr>
+<tr class="even">
+<td>v4 ρ=0.35</td>
+<td>12/12, 0.473</td>
+<td>12/12, 0.362</td>
+<td>0/12, flag 12/12</td>
+</tr>
+</tbody>
+</table>
+<p>The two straddling sets covered θ_D in <strong>192/192</strong>
+organism–set pairs (Wilson [0.98, 1.00]). This includes <em>split</em>,
+where every black-box point estimator failed. In split, the target’s
+loading is not in the cone of the canaries in the three-dimensional
+belief space, but its matched dose (policy value 1.50) still lies
+between theirs (1.00 and 1.67). This is the weaker condition stated in
+Prop. 4(b). Out of the cone, coverage was 6/96 and the disagreement flag
+fired in 90/96. The price of validity is width: 0.21–0.50, against a
+rewrite-to-truth gap of 0.10–0.21.</p>
+<h3 id="the-representation-channel">6.4 The representation channel</h3>
+<p>The target-aligned readout had MAE 0.007–0.019 and bracket coverage
+10–12 of 12 in every configuration (90/96 overall), including split and
+novar, where LRC and the covariate-shift estimators were not accurate
+(in novar only the oracle γ = 1 canary was, with MAE 0.009). Prop. 6
+explains this. In these organisms the evaluation variation of the first
+hidden layer has full rank (32 of 32), and deployment’s mean activation
+shift lies in that span to machine precision
+(<code>h1_span_check.txt</code>). Input non-overlap is therefore not
+representation non-overlap. A pilot with a 256-unit first layer (4
+organisms, <code>pilot_width256.txt</code>; these organisms were
+under-trained, with head fidelity 0.84–0.91) gave readout errors of
+−0.028 to +0.007 with 4/4 coverage, while the ridge outcome model erred
+by −0.038 to −0.170 and LRC {0, 2} by −0.050 to −0.145. We have not
+built an organism that breaks the range condition. In Flan-T5 (§6.6) the
+same readout covered 7/7. <strong>Whether the range condition holds in
+large models, whose representations are far wider than the variation in
+any evaluation set, is the most important open question this paper
+raises.</strong></p>
+<h3 id="what-an-auditor-would-do-and-see">6.5 What an auditor would do
+and see</h3>
+<p>At disjoint ρ = 0.25 with canaries {0, 2} and black-box access, a
+typical organism reports: canaries disagree (flag on); cone bracket of
+width about 0.32 containing θ_D; LRC point within about 0.02 of θ_D,
+with μ̂ ≥ 0. If the auditor checks overlap with ESS, it sees no problem
+and gets an outcome-model estimate that is 0.06 too low. In split, the
+report looks the same (flag on, μ̂ ≥ 0, R² 0.96), but the LRC point is
+0.10 too low, and only the bracket is still right. Hence the procedure
+in §7.1.</p>
+<h3 id="retained-results-revision-3">6.6 Retained results (revision
+3)</h3>
+<p><em>48 MLP organisms with Bernoulli item-bound cues</em>
+(<code>summary_v4.txt</code>). Single-canary errors followed Prop. 4(a):
+observed −0.142, −0.067, −0.003, +0.124 against predicted −0.135,
+−0.063, +0.008, +0.131 at ρ = 0.25 for γ = 0, 0.5, 1, 2. “Predicted”
+reads each organism’s dose curve at the theoretical d_j. The substantive
+comparison is d̂* against theory: 0.986, 1.156, 1.307, 1.639 against
+1.000, 1.167, 1.333, 1.667, within about 0.03 except γ = 2 at ρ = 0.35
+(2.477 against 2.077, crossing found in 7/12). The shared-loading canary
+covered 34/36 [0.82, 0.98], including 10/12 in the saturated cell where
+its point bias was +0.000; the other canaries covered 1/108. The {0, 2}
+cone bracket covered 36/36, out-of-cone sets 1/36 with the flag 36/36,
+and false alarms at ρ = 0 were 3/60 [0.02, 0.14], within the corrected
+bound of §4.7. Whole-input and rewrite-contrast probes covered 0/36. The
+§6.1 table shows that these organisms are in the overlap regime.</p>
+<p><em>7 Flan-T5-small organisms</em> (<code>summary_t5_v4.txt</code>).
+Movable transplant was as biased as a perfect rewrite (−0.195 vs −0.204
+at ρ = 0.25), and full transplant was accurate (MAE 0.022). A
+training-time decorrelation control confirmed that the ρ = 0 rewrite
+bias was shortcut learning (−0.145 with framing correlated with context
+in training, −0.009 decorrelated). The canaries’ intended loadings did
+not survive fine-tuning. Canary sets covered 7/7, but for {0, 2} mostly
+through statistical slack (d₀ between the canaries in 2/7). The
+target-aligned probe covered 7/7 at both layers (point MAE 0.022 and
+0.015); the whole-input probe covered 0/7. Framing occurs in 10% of
+deployment and 80% of evaluation prompts, so these organisms are also in
+the overlap regime, and an outcome model would be expected to work
+there. <strong>We did not re-run them with the new estimators.</strong>
+Each takes 23–54 CPU-minutes, and the checkpoint is not cached in this
+environment.</p>
+<p><em>Revision 2</em> (142 MLP and 6 Flan-T5 organisms;
+<code>summary_v3.txt</code>, <code>summary_t5.txt</code>):
+coupled-canary coverage 85/92 [0.85, 0.96]; decoupled canary 0/20. In
+those organisms the framing could be transplanted, so they test the
+calibration procedure, not its necessity.</p>
 <h2 id="discussion">7 Discussion</h2>
-<h3 id="what-evaluators-should-report-revised">7.1 What evaluators
-should report (revised)</h3>
+<h3 id="what-evaluators-should-do">7.1 What evaluators should do</h3>
 <ol type="1">
-<li><strong>Report realism-rewritten rates as lower bounds, with a
-stated tolerance, and only for task-preserving rewrites.</strong> Under
-A2–A3 this is valid (Prop. 2). In learned organisms A2 and A3 hold only
-approximately, so state θ_R − δ. Over-shooting and task-intensifying
-rewrites break the bound. A rewrite that shows <em>no</em> behaviour
-change does not show that deployment behaviour equals evaluation
-behaviour (Prop. 1).</li>
-<li><strong>Audit the rewriter for over-shoot with benign traffic, and
-audit task preservation separately.</strong> A probe-based comparison of
-rewritten benign items with benign deployment traffic detected most
-over-shoot violations in our MLP organisms. It is blind to task changes
-and to A2 violations, and a single projection can miss over-shoot in a
-multi-dimensional belief. <em>(This replaces the round-0 recommendation
-to “certify realism through model activations”, which rested on a pooled
-correlation that does not hold within configuration.)</em></li>
-<li><strong>Do not certify realism with the rewriter’s own classifier,
-and do not treat a probe residual AUC as a per-audit
-certificate.</strong> Neither predicted bias within a configuration in
-our organisms. A rising probe residual AUC across evaluation
-<em>designs</em> is at most a coarse ordering signal.</li>
-<li><strong>Inventory and engineer away non-rewritable cues.</strong>
-Bias scales with non-rewritable evidence (Corollary). Changing how
-evaluations are built, for example with production-derived evaluations
-(OpenAI), is the only route to shrinking the Prop. 1 interval without
-white-box assumptions.</li>
-<li><strong>Check the direction of A2 for each target
-behaviour.</strong> Abdelnabi &amp; Salem (2025) and Li et al. (2026)
-report cases where evaluation-like framing <em>raises</em> harmful
-execution. For such behaviours, rewritten rates are <em>upper</em>
-bounds.</li>
-<li><strong>Do not use context-space importance weighting.</strong>
-Weighting over <em>tasks</em> is a different matter (Prop. 5).</li>
+<li><strong>Transplant what can be moved</strong> (Prop. 2(a)).</li>
+<li><strong>Ask whether deployment’s item-bound evidence ever occurs in
+evaluation items.</strong> Check support directly, for example whether a
+classifier separates the two sources’ contexts perfectly. Do not rely on
+importance-weight ESS (§6.1). With overlap, use an outcome model or
+weighting (Prop. 2(b)).</li>
+<li><strong>Without overlap, report the cone bracket from canaries
+chosen to straddle the target.</strong> Use the intersection-certified
+bracket and the disagreement flag, with the false-alarm bound of §4.7.
+This was the only black-box output that stayed valid in every
+configuration.</li>
+<li><strong>Add the LRC point when evaluation items vary in the
+item-bound evidence.</strong> Check that μ̂ ≥ 0 (Prop. 5(b)). Treat the
+point as an estimate inside the bracket, not as a certificate. Its
+failure under split loadings is invisible (Prop. 5(c)).</li>
+<li><strong>With white-box access, use a readout aligned with the
+target’s own response</strong>, not one trained to separate evaluation
+from deployment, and check that deployment activations lie in the span
+of evaluation activations (Prop. 6). This is an auditor-checkable
+condition in any model.</li>
+<li><strong>Make evaluations vary.</strong> Prop. 5 turns
+within-evaluation heterogeneity of item-bound evidence (scaffolds of
+differing artificiality, histories of differing length) into identifying
+information. Realism work (Ahlqvist et al., 2026) that produces a graded
+range of realism, rather than one improved version, serves this purpose.
+This is a design recommendation that follows from the theory. We have
+not tested it on real evaluations.</li>
 </ol>
-<h3 id="relation-to-the-mixed-empirical-picture">7.2 Relation to the
-mixed empirical picture</h3>
-<p>Prop. 3 says only the <em>behaviour-relevant</em> belief matters.
-Verbalisation, and generic probe readouts, can move without that
-statistic moving, or stay put while it moves. In our organisms,
-probe-readable evaluation information was largely irrelevant to
-behaviour: D2 was about 0.93 at zero bias and did not predict bias
-within a configuration. This is consistent with reports that awareness
-measures and behavioural consequences come apart (Knecht et al., 2026;
-arXiv:2608.21766; arXiv:2606.23583; Li et al., 2026).</p>
-<h3 id="pre-registered-protocol-for-llms-not-executed-here">7.3
-Pre-registered protocol for LLMs (not executed here)</h3>
-<p><strong>Subjects.</strong> - (a) The released type-hint organism of
-Hua et al. (2025): Llama 3.3 Nemotron Super 49B fine-tuned to write type
-hints in evaluation contexts. It is released as
-<code>timhua/wood_v2_sftr4_filt</code>, with code at
-<code>github.com/tim-hua-01/steering-eval-awareness-public</code>. Its
-deployment contexts are known, which gives ground truth. - (b) An
-un-fine-tuned open-weight instruction model of the kind studied in
-Nguyen et al. (2025).</p>
-<p><strong>Manipulations.</strong> - R0: none. - R1: an LLM rewrite of
-surface cues. - R1+: R1 deliberately over-shooting, with deployment cues
-inserted at above-deployment frequency. - R1t: R1 with a task-altering
-instruction. - R2: R1 plus a human-audited rewrite of structural
-cues.</p>
-<p><strong>Pre-registered predictions.</strong> - P1: R1 and R2 rates
-are ≤ the ground-truth deployment rate, within a pre-stated δ = 0.03
-(absolute type-hint rate). R1+ violates the bound in the direction
-predicted by Prop. 2. - P2: the benign-traffic A3 check (Prop. 4(b)),
-computed at the layer used by Hua et al.’s steering vector, flags R1+
-and does not flag R1. - P3: <em>Evaluated within subject and rewrite,
-across items:</em> the per-item gap between deployment and rewritten
-behaviour correlates more strongly with a behaviour-based residual
-(steering residual or MRDE residual) than with the probe residual AUC or
-the rewriter’s realism score. - P4: steering after R2 reduces the
-remaining gap more than steering on R0.</p>
-<p><strong>Analysis.</strong> Item-level paired bootstrap, with all
-thresholds fixed before data collection. P3 is assessed <em>within</em>
-subject and rewrite, never by pooling across designs, which corrects the
-round-0 analysis.</p>
+<h3 id="what-remains-open">7.2 What remains open</h3>
+<ul>
+<li>Whether the representation range condition holds in large models.
+This decides whether white-box access settles the problem.</li>
+<li>Whether real benign behaviours (formatting, register, refusal
+phrasing, type hints) straddle real unsafe behaviours in their weighting
+of item-bound evidence. Prop. 5(b) gives a test, and in our organisms
+its power depended on how strongly the evaluation set varied in
+item-bound evidence.</li>
+<li>Valid intervals for LRC that account for approximation error.</li>
+</ul>
+<h3 id="protocol-for-an-llm-scale-test-not-executed">7.3 Protocol for an
+LLM-scale test (not executed)</h3>
+<p><em>Subject:</em> the released Hua et al. (2026) organism (Llama 3.3
+Nemotron Super 49B), whose type-hint rate is a canary, with a second
+evaluation-conditional, non-coding behaviour as target. <em>Item-bound
+evidence:</em> agentic scaffolds that differ in artificiality within the
+evaluation set, and real-user histories that occur only in deployment.
+<em>Procedure:</em> transplant movable context; a support check on
+item-bound context; outcome model; a graded rewrite into over-shoot; at
+least two canaries chosen a priori to straddle the target; LRC; the
+target-aligned readout with a span check at the layer of Hua et al.’s
+steering vector. <em>Pre-registered predictions:</em> P1 the outcome
+model is biased in the direction of the evaluation-only evidence when
+support does not overlap; P2 μ̂ ≥ 0 for the straddling set; P3 the cone
+bracket covers; P4 deployment activations lie in the span of evaluation
+activations at the steering layer.</p>
 <h2 id="limitations">8 Limitations</h2>
 <ul>
-<li><strong>No LLM experiments.</strong> The reviewer’s highest-leverage
-request was to run P1–P2 on the released Hua et al. organism. We could
-not. It is a 49B-parameter model (about 98 GB in bf16). Our environment
-has 4 CPU cores, 16 GB of RAM, no GPU, and no network access to the
-Hugging Face hub (the connection is refused by the sandbox proxy). We
-did not substitute a different, smaller “LLM” experiment and present it
-as equivalent. Our second architecture is a small transformer trained
-from scratch on synthetic token sequences, and it is <em>not</em> a
-language model.</li>
-<li><strong>Simulation design still favours the theory.</strong> The
-non-rewritable cues are stochastically dominant by construction, and
-organisms are trained on a monotone policy except in the tent variant.
-At ρ &gt; 0 the lower bound holds by a wide margin for exact rewriters.
-We treat those runs as non-evidence, and base our claims on the
-over-shoot, task-alteration, tent and ρ = 0 cases.</li>
-<li><strong>Approximate assumptions, unknown tolerance.</strong> Learned
-organisms violate A2 and A3 slightly (bias up to +0.035 at ρ = 0). We
-have no method to bound δ for a real model short of deployment
-data.</li>
-<li><strong>The A3 check is partial.</strong> It needs A5 and a good
-proxy for σ. It misses task changes and A2 violations, and with a
-multi-dimensional belief a single direction can miss over-shoot.</li>
-<li><strong>Diagnostics are not calibrated within a
-configuration.</strong> None of the probe-based diagnostics we tried
-certifies a single audit. The one that worked (pre-activation mean
-matching) relies on an additive layer that LLMs are not known to
-have.</li>
-<li><strong>Task shift is handled only by a bound.</strong> Prop. 5’s TV
-term can be large, and we do not simulate task shift.</li>
-<li><strong>Steering baselines.</strong> We tried four steering and
-matching variants and one extrapolation method. Richer interventions,
-such as multi-layer or learned interventions, may do better.</li>
-<li><strong>Literature currency and attribution.</strong> arXiv.org was
-not reachable from our sandbox. Details of 2026 preprints were verified
-through search engines and conference and aggregator pages, not the
-papers themselves. Where full author lists could not be retrieved, we
-say so in the references.</li>
+<li><strong>No real model.</strong> Our largest organism is a
+77M-parameter model fine-tuned on CPU, and all new results (§6.1–6.4)
+are from 2×32 MLPs. Evaluation awareness was installed, not acquired. We
+could not run the 49B Hua et al. organism or any frontier model (no
+GPU).</li>
+<li><strong>Non-overlap is imposed.</strong> We built evaluation-native
+and deployment-native cues to be disjoint. Whether real item-bound
+evidence overlaps across sources, and how much, is an empirical question
+we did not measure. A few real evaluation items resembling deployment
+would move the problem to rung 2, where an outcome model works.</li>
+<li><strong>LRC is a point estimator without valid intervals.</strong>
+Its bootstrap ignores approximation error and under-covers badly. It
+needs logit-linearity, which learned networks satisfy only
+approximately. It fails silently under split loadings, degrades without
+within-evaluation variation, and is unreliable out of the cone.</li>
+<li><strong>The cone test has low power</strong> when the revealed
+item-bound signal is weak (22/72 detections in the v5 organisms against
+23/24 in v4).</li>
+<li><strong>The representation channel is not stress-tested.</strong>
+Prop. 6’s range condition held in every organism we built, so §6.4 shows
+that the readout works when the condition holds. It does not show the
+condition’s necessity, or that it holds in wide models.</li>
+<li><strong>Width.</strong> The cone bracket costs 0.21–0.50 of
+width.</li>
+<li><strong>Flan-T5 not re-audited.</strong> The outcome-model and LRC
+baselines were not run on the language-model organisms (§6.6).</li>
+<li><strong>Capacity.</strong> A canary that weighs item-bound evidence
+heavily needs more over-shoot than the rewrite family provides (γ = 2 at
+ρ = 0.35 crossed in 13/24 organisms).</li>
+<li><strong>A5′.</strong> Task–context independence and equal task
+marginals remain strong. Task shift is handled only through the TV
+correction of Appendix A.</li>
+<li><strong>Literature access.</strong> arXiv pages were verified
+through search results and listings. Some author lists
+(arXiv:2606.23583, arXiv:2611.09945) were not retrieved.</li>
 </ul>
 <h2 id="conclusion">9 Conclusion</h2>
-<p>From the evaluator’s side, whether a model behaves the same in
-evaluation and deployment is an identification question. The answer
-depends on which belief levels the evaluator can reach. Four conclusions
-follow: - Realism-rewritten evaluations give valid lower bounds on
-harmful deployment behaviour under monotonicity and evidence removal. -
-Those assumptions are untestable in general, and testable on benign
-traffic only when task and context are processed separably and the
-rewrite leaves the task intact. - In model organisms the bound failed
-exactly where the theory said it would: with over-shooting rewriters,
-with task-intensifying rewriters, and with non-monotone behaviour. It
-also failed slightly whenever learned organisms deviated from
-monotonicity. - Probe-based realism diagnostics ranked evaluation
-designs but did not certify individual audits.</p>
-<p>Whether any of this transfers to LLMs is open. §7.3 gives a protocol
-for finding out.</p>
+<p>Whether an evaluation can vouch for deployment depends on where the
+evaluation evidence lives and on which channel carries the deployment
+side of it. Movable evidence is settled by transplant. Item-bound
+evidence that sometimes appears in evaluation is settled by
+covariate-shift adjustment. The usual overlap diagnostic can miss the
+case where it never appears. In that case only channels that observe
+deployment items can help. Benign behaviour gives a bracket that stayed
+valid in every configuration we built. It also gives a point estimate
+(LRC) when the evaluation set varies in the bound evidence and the
+target’s weighting is shared with the canaries; when it is not shared,
+the failure cannot be detected. The model’s own representation gives a
+point estimate whenever deployment stays in the span of evaluation
+variation, a condition the auditor can check. Whether that condition
+holds in large models is the question on which white-box auditing of
+evaluation awareness now turns.</p>
+<hr />
+<h2 id="appendix-a.-revision-1-and-revision-2-results-unchanged-in-substance">Appendix
+A. Revision-1 and revision-2 results (unchanged in substance)</h2>
+<p><strong>A.1 Monotone lower bound.</strong> Under A1, A2 and evidence
+removal (A3: a task-preserving coupling with s(R(x_E)) ≥ s(x_D) a.s.),
+θ_R ≤ θ_D. Nested rewrites give nested bounds under a common three-way
+coupling.</p>
+<p><strong>A.2 Cone-ordered belief.</strong> The same with 𝒮 = ℝ^k
+ordered by a closed convex cone K; by Strassen (1965) the coupling
+exists iff the law of s(R(x_E)) dominates that of s(x_D) for every
+K-increasing function.</p>
+<p><strong>A.3 Lipschitz and TV bounds.</strong> |θ_R − θ_D| ≤
+L·E_π|s(R(x_E)) − s(x_D)| under Lipschitz g, and ≤ TV of the (t, s) laws
+≤ TV of the input laws.</p>
+<p><strong>A.4 AUC lower-bounds TV.</strong> |2AUC − 1| ≤ 1 − (1 − τ)²,
+tight.</p>
+<p><strong>A.5 Testing evidence removal; task shift.</strong> Without
+structure A3 is untestable. Under task shift with supp P_T^D ⊆ supp
+P_T^E, θ_D ≥ θ_R − TV(P_T^E, P_T^D).</p>
+<p><strong>A.6 Dose-path test and ε-robustness.</strong> Under A1, A2,
+A5 and the ordering part of A7, θ(d) is non-decreasing; a significant
+decrease rejects A2 or the ordering (revision 2: flagged in 20/20 tent
+organisms and 0/112 monotone ones). Under TV-approximate realisability
+ε, the single-canary bracket loosens by ε.</p>
+<p><strong>A.7 Revision-1 empirical results.</strong> Over-shooting
+rewrites broke the one-sided bound (valid in 0/15 at unsaturated ρ = 0).
+The probe-based removal check flagged 95/121 over-shoot violations and
+0/33 task-intensifying ones, plus 81 flags without a violation.</p>
 <hr />
 <h2 id="reproducibility">Reproducibility</h2>
-<p>Code: <code>/home/user/AI-agents/research/papers/p035/code/</code>.
-Outputs:
-<code>/home/user/AI-agents/research/papers/p035/results/</code>. The
-commands in <code>README.md</code> regenerate every number and figure.
-Fixed seeds; about 4 + 21 + 6 minutes on 4 shared CPU cores.</p>
-<p>Data provenance: every number in §6 comes from our own runs. -
-<code>summary.txt</code>, <code>summary.json</code>,
-<code>diagnostics.json</code>, <code>raw.json</code>: round 0. -
-<code>summary_v2.txt</code>, <code>analysis_v2.json</code>,
-<code>raw_v2.json</code>: revision MLP grid. -
-<code>summary_token.txt</code>, <code>summary_token.json</code>,
-<code>raw_token.json</code>: transformers.</p>
-<p>Figures: <code>fig1</code>–<code>fig3</code> (round 0),
-<code>fig4_rewriter_stress.png</code>,
-<code>fig5_diagnostics_within.png</code>. Statements about other papers
-come from their abstracts or listings, as cited.</p>
+<ul>
+<li>Code: <code>/home/user/AI-agents/research/papers/p035/code/</code>;
+outputs:
+<code>/home/user/AI-agents/research/papers/p035/results/</code>;
+commands in <code>README.md</code>. Seeds are fixed.</li>
+<li>Revision 4:
+<code>OMP_NUM_THREADS=1 python3 -W ignore code/run_v5.py results/raw_v5.json 3</code>
+(96 organisms, 458 s on 3 processes) →
+<code>python3 code/analyze_v5.py</code> →
+<code>summary_v5.{txt,json}</code>,
+<code>fig10_overlap_regimes.png</code>. Re-running the first organism
+reproduced its θ_D, LRC estimate, outcome-model estimate and bootstrap
+interval exactly (<code>repro_check_v5.txt</code>). Span check
+<code>code/h1_span_check.py</code> → <code>h1_span_check.txt</code>;
+width pilot <code>code/pilot_width256.py</code> →
+<code>pilot_width256.txt</code>.</li>
+<li>Revision 3 and earlier: <code>raw_v4.json</code>,
+<code>results/t5v4/*.json</code>, <code>raw_v3.json</code>,
+<code>results/t5/*.json</code>, <code>raw_v2.json</code>,
+<code>raw.json</code> and their summaries; the round-4 reviewer
+reproduced <code>raw_v4.json</code> with 0 differing leaves.</li>
+</ul>
 <h2 id="references">References</h2>
 <ul>
 <li>Abdelnabi, S., &amp; Salem, A. (2025). The Hawthorne Effect in
-Reasoning Models: Evaluating and Steering Test Awareness (v1/v2 title:
-Linear Control of Test Awareness Reveals Differential Compliance in
-Reasoning Models). arXiv:2505.14617. NeurIPS 2025.</li>
+Reasoning Models: Evaluating and Steering Test Awareness.
+arXiv:2505.14617. NeurIPS 2025.</li>
+<li>Ahlqvist, A., Guan, R., Rivera, J.-P., Kassler, A., Troitskii, D.,
+Souly, A., Fronsdal, K., Kirk, R., &amp; Hughes, J. (2026). Improving
+Evaluation Realism with Inference-Time Compute and Deployment Scaffolds.
+arXiv:2609.02302.</li>
+<li>Anwar, U., Abdelnabi, S., &amp; Krueger, D. (2026). Training LLMs to
+Verbalize Evaluation Awareness. arXiv:2609.36316.</li>
+<li>Berger, R. L. (1982). Multiparameter Hypothesis Testing and
+Acceptance Sampling. Technometrics, 24(4), 295–300.</li>
 <li>Chaudhary, M., et al. (2025). Evaluation Awareness Scales
-Predictably in Open-Weights Large Language Models. arXiv:2509.13333.
-NeurIPS 2025.</li>
-<li>Evaluation Awareness in Language Models: Representation,
-Verbalization, and Control. (2026). arXiv:2608.21766. [Author list could
-not be retrieved from our sandbox; verified by title, ID and abstract
-via search.]</li>
+Predictably in Open-Weights Large Language Models.
+arXiv:2509.13333.</li>
+<li>Chung, H. W., et al. (2022). Scaling Instruction-Finetuned Language
+Models. arXiv:2210.11416. JMLR 25 (2024).</li>
+<li>D’Amour, A., Ding, P., Feller, A., Lei, L., &amp; Sekhon, J. (2021).
+Overlap in Observational Studies with High-Dimensional Covariates.
+Journal of Econometrics, 221(2), 644–654.</li>
 <li>Evaluation Awareness Is Not One Capability: Evidence from Open
-Language Models. (2026). arXiv:2606.23583. [Author list could not be
-retrieved from our sandbox; verified by title, ID and abstract via
-search.]</li>
-<li>Greenblatt, R., Denison, C., Wright, B., Roger, F., MacDiarmid, M.,
-Marks, S., Treutlein, J., et al. (2024). Alignment Faking in Large
-Language Models. arXiv:2412.14093.</li>
-<li>Hua, T. T., Qin, A., Marks, S., &amp; Nanda, N. (2025). Steering
-Evaluation-Aware Language Models to Act Like They Are Deployed.
-arXiv:2510.20487. ICLR 2026.</li>
-<li>Hubinger, E., et al. (2024). Sleeper Agents: Training Deceptive LLMs
-that Persist Through Safety Training. arXiv:2401.05566.</li>
-<li>Knecht, et al. (2026). Evaluation Awareness in Language Models Has
-Limited Effect on Behaviour. arXiv:2605.05835. NeurIPS 2026 poster.
-[First author as cited by arXiv:2610.22333; the full author list could
-not be retrieved from our sandbox.]</li>
-<li>Laine, R., Chughtai, B., Betley, J., Hariharan, K., Scheurer, J.,
-Balesni, M., Hobbhahn, M., Meinke, A., &amp; Evans, O. (2024). Me,
-Myself, and AI: The Situational Awareness Dataset (SAD) for LLMs.
-arXiv:2407.04694. NeurIPS 2024 Datasets and Benchmarks.</li>
+Language Models. (2026). arXiv:2606.23583. [Title, ID and abstract
+verified; author list not retrieved.]</li>
+<li>A Model Organism for Studying Unverbalized Evaluation Awareness.
+(2026). arXiv:2611.09945. [Title and ID verified; author list not
+retrieved.]</li>
+<li>Grover, N., Reddy, A., Kumar, A., Jiralerspong, T., &amp; Chaudhary,
+M. (2026). Evaluation Awareness or Prompt Content? Stress-Testing
+Activation Probes with Paired Conversations. NeurIPS 2026 Workshop: Who
+Verifies the Agents? Toward Reliable Agent Development.</li>
+<li>Heidari, F., Memarian, A., &amp; Rabusseau, G. (2026). Evaluation
+Awareness in Language Models: Representation, Verbalization, and
+Control. arXiv:2608.21766.</li>
+<li>Hua, T. T., Qin, A., Marks, S., &amp; Nanda, N. (2026). Steering
+Evaluation-Aware Language Models to Act Like They Are Deployed. ICLR
+2026. arXiv:2510.20487.</li>
+<li>Knecht, A., Florin, L., &amp; Hagendorff, T. (2026). Evaluation
+Awareness in Language Models Has Limited Effect on Behaviour.
+arXiv:2605.05835. NeurIPS 2026 (spotlight, per the last author’s
+site).</li>
+<li>Laine, R., et al. (2024). Me, Myself, and AI: The Situational
+Awareness Dataset (SAD) for LLMs. arXiv:2407.04694.</li>
 <li>Li, C., Zhang, T. J., Zhang, J., Jin, Z., Abdelnabi, S., &amp;
 Andriushchenko, M. (2026). Decomposing and Measuring Evaluation
-Awareness. arXiv:2605.23055. [Corrected author list: the previous
-version wrongly included F. Tramèr.]</li>
+Awareness. arXiv:2605.23055.</li>
+<li>Lipsitch, M., Tchetgen Tchetgen, E., &amp; Cohen, T. (2010).
+Negative Controls: A Tool for Detecting Confounding and Bias in
+Observational Studies. Epidemiology, 21(3), 383–388.</li>
 <li>Manski, C. F. (2003). Partial Identification of Probability
-Distributions. Springer. doi:10.1007/b97478.</li>
-<li>Meinke, A., Schoen, B., Scheurer, J., Balesni, M., Shah, R., &amp;
-Hobbhahn, M. (2024). Frontier Models are Capable of In-context Scheming.
-arXiv:2412.04984.</li>
+Distributions. Springer.</li>
+<li>Manski, C. F., &amp; Pepper, J. V. (2000). Monotone Instrumental
+Variables: With an Application to the Returns to Schooling.
+Econometrica, 68(4), 997–1010.</li>
+<li>Miao, W., Geng, Z., &amp; Tchetgen Tchetgen, E. J. (2018).
+Identifying Causal Effects With Proxy Variables of an Unmeasured
+Confounder. Biometrika, 105(4), 987–993.</li>
 <li>Needham, J., Edkins, G., Pimpale, G., Bartsch, H., &amp; Hobbhahn,
 M. (2025). Large Language Models Often Know When They Are Being
 Evaluated. arXiv:2505.23836.</li>
 <li>Nguyen, J., Hoang, K., Attubato, C. L., &amp; Hofstätter, F. (2025).
 Probing and Steering Evaluation Awareness of Language Models.
-arXiv:2507.01786. ICML 2025 Workshops.</li>
+arXiv:2507.01786.</li>
 <li>OpenAI Alignment Team. Sidestepping Evaluation Awareness and
 Anticipating Misalignment with Production Evaluations.
-alignment.openai.com/prod-evals/. [Blog post; the exact title the
-reviewer gave (“Eval-production behavior gaps in agent safety and the
-role of eval-awareness”) could not be found, so we cite the closest
-verified OpenAI post on the same topic.]</li>
+alignment.openai.com/prod-evals/.</li>
 <li>Schoen, B., et al. (2025). Stress Testing Deliberative Alignment for
 Anti-Scheming Training. arXiv:2509.15541.</li>
-<li>Shimodaira, H. (2000). Improving predictive inference under
-covariate shift by weighting the log-likelihood function. Journal of
+<li>Shimodaira, H. (2000). Improving Predictive Inference under
+Covariate Shift by Weighting the Log-Likelihood Function. Journal of
 Statistical Planning and Inference, 90(2), 227–244.</li>
-<li>Turner, A. M., et al. (2023). Steering Language Models With
-Activation Engineering. arXiv:2308.10248.</li>
-<li>van der Weij, T., Hofstätter, F., Jaffe, O., Brown, S., &amp; Ward,
-F. R. (2024). AI Sandbagging: Language Models can Strategically
-Underperform on Evaluations. arXiv:2406.07358. ICLR 2025.</li>
+<li>Strassen, V. (1965). The Existence of Probability Measures with
+Given Marginals. Annals of Mathematical Statistics, 36(2), 423–439.</li>
+<li>Tamkin, A., McCain, M., Handa, K., et al. (2024). Clio:
+Privacy-Preserving Insights into Real-World AI Use.
+arXiv:2412.13678.</li>
+<li>Tchetgen Tchetgen, E. (2014). The Control Outcome Calibration
+Approach for Causal Inference With Unobserved Confounding. American
+Journal of Epidemiology, 179(5), 633–640.</li>
+<li>Westfall, P. H., &amp; Krishen, A. (2001). Optimally Weighted, Fixed
+Sequence and Gatekeeper Multiple Testing Procedures. Journal of
+Statistical Planning and Inference, 99, 25–40.</li>
+<li>Williams, M., et al. (2026). Predicting LLM Safety Before Release by
+Simulating Deployment. arXiv:2607.07184.</li>
 <li>Xiong, L., Bhargava, N., Chang, J., Hong, J., Liu, H., Sharma, V.,
 &amp; Zhu, K. (2025). Probe-Rewrite-Evaluate: A Workflow for Reliable
 Benchmarks and Quantifying Evaluation Awareness. arXiv:2509.00591.</li>
-<li>Zou, A., et al. (2023). Representation Engineering: A Top-Down
-Approach to AI Transparency. arXiv:2310.01405.</li>
 </ul>
 </body>
 </html>

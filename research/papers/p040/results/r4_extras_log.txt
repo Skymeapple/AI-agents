@@ -1,0 +1,55 @@
+{'all18': [0.7688338493292053, 0.00019261872998026163], 'drop_both16': [0.6705882352941177, 0.004467208697738124], 'm_alone_drop_both16': [-0.3058823529411765, 0.24925429892891854], 'm_alone_all18': [-0.5128998968008256, 0.029506553722099392]}
+{'observed_stable_in_share': 0.03961563192112596, 'observed_contested_share': 0.8942868709961659, 'designer_distance': 0.4314096250667296, 'observed_design_bootstrap_q025_q975': [0.029080293622451934, 0.04944634114540775], 'homoscedastic': {'scale': 0.022500000000000003, 'mean_distance': 0.42559251853923596, 'stable_in_share_mean': 0.016075877352604802, 'stable_in_share_q025_q975': [0.008860028584329742, 0.023377592384680426], 'contested_share_mean': 0.9570309831489348, 'p_noise_ge_observed': 0.0}, 'se_scaled': {'scale': 0.7499999999999999, 'mean_distance': 0.4294346255720371, 'stable_in_share_mean': 0.000991800446152758, 'stable_in_share_q025_q975': [0.0, 0.002718821184844906], 'contested_share_mean': 0.9781144733585098, 'p_noise_ge_observed': 0.0}} 10s
+{'cert_in': 0, 'max_competitors_beaten': 156, 'needed': 217, 'note': 'one-sided Fisher exact per pair at alpha/k, statements treated as independent samples'} 252 12s
+american-assembly.bowling-green {'process': 'american-assembly.bowling-green', 'design': 'votes', 'f': 0.5, 'rep': 2, 'n': 1579, 'M': 607, 'k': 58, 'm_median': 134.0, 'contested_raw': 81, 'stable_in_raw': 19, 'contested_ac': 79, 'stable_in_ac': 20} 22s
+austria-climate.2vkxcncppn.2022-07-07 {'process': 'austria-climate.2vkxcncppn.2022-07-07', 'design': 'votes', 'f': 0.5, 'rep': 2, 'n': 1437, 'M': 515, 'k': 58, 'm_median': 71.0, 'contested_raw': 101, 'stable_in_raw': 18, 'contested_ac': 97, 'stable_in_ac': 20} 26s
+austria-climate.5twd2jsnkf.2022-08-08 {'process': 'austria-climate.5twd2jsnkf.2022-08-08', 'design': 'votes', 'f': 0.5, 'rep': 2, 'n': 896, 'M': 277, 'k': 55, 'm_median': 65.0, 'contested_raw': 83, 'stable_in_raw': 17, 'contested_ac': 83, 'stable_in_ac': 15} 28s
+austria-climate.5tzfrp5eaa.2022-07-07 {'process': 'austria-climate.5tzfrp5eaa.2022-07-07', 'design': 'votes', 'f': 0.5, 'rep': 2, 'n': 2648, 'M': 903, 'k': 58, 'm_median': 83.0, 'contested_raw': 87, 'stable_in_raw': 22, 'contested_ac': 83, 'stable_in_ac': 24} 46s
+austria-climate.7z7ejpbmv5.2022-08-08 {'process': 'austria-climate.7z7ejpbmv5.2022-08-08', 'design': 'votes', 'f': 0.5, 'rep': 2, 'n': 1256, 'M': 315, 'k': 58, 'm_median': 75.0, 'contested_raw': 89, 'stable_in_raw': 19, 'contested_ac': 92, 'stable_in_ac': 16} 48s
+austria-climate.9xnndurbfm.2022-07-07 {'process': 'austria-climate.9xnndurbfm.2022-07-07', 'design': 'votes', 'f': 0.5, 'rep': 2, 'n': 2952, 'M': 801, 'k': 58, 'm_median': 76.0, 'contested_raw': 108, 'stable_in_raw': 15, 'contested_ac': 109, 'stable_in_ac': 16} 64s
+brexit-consensus {'process': 'brexit-consensus', 'design': 'votes', 'f': 0.5, 'rep': 2, 'n': 189, 'M': 49, 'k': 10, 'm_median': 58.0, 'contested_raw': 11, 'stable_in_raw': 5, 'contested_ac': 10, 'stable_in_ac': 5} 64s
+canadian-electoral-reform {'process': 'canadian-electoral-reform', 'design': 'votes', 'f': 0.5, 'rep': 2, 'n': 281, 'M': 151, 'k': 30, 'm_median': 40.0, 'contested_raw': 56, 'stable_in_raw': 9, 'contested_ac': 59, 'stable_in_ac': 5} 64s
+football-concussions {'process': 'football-concussions', 'design': 'votes', 'f': 0.5, 'rep': 2, 'n': 590, 'M': 44, 'k': 10, 'm_median': 132.0, 'contested_raw': 14, 'stable_in_raw': 4, 'contested_ac': 14, 'stable_in_ac': 4} 64s
+march-on.operation-marchin-orders {'process': 'march-on.operation-marchin-orders', 'design': 'votes', 'f': 0.5, 'rep': 2, 'n': 5396, 'M': 218, 'k': 44, 'm_median': 1162.0, 'contested_raw': 22, 'stable_in_raw': 34, 'contested_ac': 20, 'stable_in_ac': 34} 75s
+scoop-hivemind.affordable-housing {'process': 'scoop-hivemind.affordable-housing', 'design': 'votes', 'f': 0.5, 'rep': 2, 'n': 295, 'M': 119, 'k': 24, 'm_median': 52.0, 'contested_raw': 30, 'stable_in_raw': 14, 'contested_ac': 30, 'stable_in_ac': 14} 75s
+scoop-hivemind.biodiversity {'process': 'scoop-hivemind.biodiversity', 'design': 'votes', 'f': 0.5, 'rep': 2, 'n': 440, 'M': 154, 'k': 31, 'm_median': 92.0, 'contested_raw': 47, 'stable_in_raw': 9, 'contested_ac': 46, 'stable_in_ac': 8} 75s
+scoop-hivemind.freshwater {'process': 'scoop-hivemind.freshwater', 'design': 'votes', 'f': 0.5, 'rep': 2, 'n': 100, 'M': 51, 'k': 10, 'm_median': 42.0, 'contested_raw': 16, 'stable_in_raw': 2, 'contested_ac': 17, 'stable_in_ac': 3} 76s
+scoop-hivemind.taxes {'process': 'scoop-hivemind.taxes', 'design': 'votes', 'f': 0.5, 'rep': 2, 'n': 293, 'M': 91, 'k': 18, 'm_median': 108.0, 'contested_raw': 19, 'stable_in_raw': 11, 'contested_ac': 19, 'stable_in_ac': 10} 76s
+scoop-hivemind.ubi {'process': 'scoop-hivemind.ubi', 'design': 'votes', 'f': 0.5, 'rep': 2, 'n': 174, 'M': 52, 'k': 10, 'm_median': 75.0, 'contested_raw': 16, 'stable_in_raw': 3, 'contested_ac': 16, 'stable_in_ac': 4} 76s
+ssis.land-bank-farmland.2rumnecbeh.2021-08-01 {'process': 'ssis.land-bank-farmland.2rumnecbeh.2021-08-01', 'design': 'votes', 'f': 0.5, 'rep': 2, 'n': 354, 'M': 186, 'k': 37, 'm_median': 96.5, 'contested_raw': 38, 'stable_in_raw': 21, 'contested_ac': 35, 'stable_in_ac': 22} 76s
+vtaiwan.uberx {'process': 'vtaiwan.uberx', 'design': 'votes', 'f': 0.5, 'rep': 2, 'n': 1217, 'M': 99, 'k': 20, 'm_median': 273.0, 'contested_raw': 20, 'stable_in_raw': 9, 'contested_ac': 20, 'stable_in_ac': 9} 77s
+CCAI {'process': 'CCAI', 'design': 'votes', 'f': 0.5, 'rep': 2, 'n': 1002, 'M': 275, 'k': 58, 'm_median': 42.0, 'contested_raw': 142, 'stable_in_raw': 7, 'contested_ac': 118, 'stable_in_ac': 11} 78s
+{
+ "raw": {
+  "n_rows": 234,
+  "coef_log_m": -0.38694551334524285,
+  "t_log_m": -8.290703126497576,
+  "coef_log_n": 0.05629516827822531,
+  "t_log_n": 2.1598626584357175,
+  "per_process_slope_median": -0.4295140930757363,
+  "n_negative": 18,
+  "n_proc": 18
+ },
+ "ac_floor": {
+  "n_rows": 234,
+  "coef_log_m": -0.38155067492925054,
+  "t_log_m": -12.298059486110326,
+  "coef_log_n": 0.04686513575423458,
+  "t_log_n": 2.5085184597633567,
+  "per_process_slope_median": -0.4256262692908237,
+  "n_negative": 18,
+  "n_proc": 18
+ },
+ "ccai_stable_in_raw_f025": {
+  "participants": 16.333333333333332,
+  "votes": 10.0
+ },
+ "ccai_stable_in_ac_f025": {
+  "participants": 10.0,
+  "votes": 7.0
+ },
+ "ccai_stable_in_full": {
+  "raw": 15,
+  "ac": 19
+ }
+}

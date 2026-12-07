@@ -1,0 +1,87 @@
+{'av|seen': {'markov': {'cert_in': 0, 'cert_out': 43, 'k_curve': {10: 0, 20: 0, 30: 0, 100: 0, 150: 0}}, 'binom': {'cert_in': 0, 'cert_out': 67, 'k_curve': {10: 0, 20: 0, 30: 0, 100: 1, 150: 11}}}, 'av|decided': {'markov': {'cert_in': 0, 'cert_out': 30, 'k_curve': {10: 0, 20: 0, 30: 0, 100: 0, 150: 0}}, 'binom': {'cert_in': 0, 'cert_out': 51, 'k_curve': {10: 0, 20: 0, 30: 0, 100: 1, 150: 1}}}}
+                                     conversation   k  m_median  count_markov_in  count_binom_in  seat_bonf_in  rank_marginal_in
+0                 american-assembly.bowling-green  58     273.0                3               8             8                 4
+1           austria-climate.2vkxcncppn.2022-07-07  58     143.0                0               6             3                 0
+2           austria-climate.5twd2jsnkf.2022-08-08  55     127.0                1               8             5                 2
+3           austria-climate.5tzfrp5eaa.2022-07-07  58     167.0                1               6             3                 1
+4           austria-climate.7z7ejpbmv5.2022-08-08  58     151.0                0               5             3                 0
+5           austria-climate.9xnndurbfm.2022-07-07  58     150.0                1               8             4                 0
+6                                brexit-consensus  10     110.0                0               0             0                 0
+7                       canadian-electoral-reform  30      85.0                0               0             0                 0
+8                            football-concussions  10     258.5                0               1             2                 1
+9               march-on.operation-marchin-orders  44    2335.5               18              23            23                16
+10              scoop-hivemind.affordable-housing  24      99.0                1               1             3                 1
+11                    scoop-hivemind.biodiversity  31     190.0                2               2             2                 2
+12                      scoop-hivemind.freshwater  10      87.0                0               0             0                 0
+13                           scoop-hivemind.taxes  18     234.0                3               4             4                 4
+14                             scoop-hivemind.ubi  10     154.0                0               0             0                 0
+15  ssis.land-bank-farmland.2rumnecbeh.2021-08-01  37     200.5                1               7             7                 4
+16                                  vtaiwan.uberx  20     568.0                4               6             5                 5
+17                                           CCAI  58      81.0                0               0             0                 0
+100 {'m': 100.0, 'rep': 4.5, 'rank_in': 0.0, 'rank_false': 0.0, 'seat_in': 0.0, 'seat_false': 0.0, 'count_markov_in': 0.0, 'count_markov_false': 0.0, 'count_binom_in': 0.2, 'count_binom_false': 0.1, 'ceiling': 15.53} 3s
+200 {'m': 200.0, 'rep': 4.5, 'rank_in': 0.2, 'rank_false': 0.0, 'seat_in': 0.6, 'seat_false': 0.0, 'count_markov_in': 0.2, 'count_markov_false': 0.0, 'count_binom_in': 1.8, 'count_binom_false': 0.0, 'ceiling': 22.67} 4s
+400 {'m': 400.0, 'rep': 4.5, 'rank_in': 2.6, 'rank_false': 0.0, 'seat_in': 4.6, 'seat_false': 0.0, 'count_markov_in': 2.2, 'count_markov_false': 0.0, 'count_binom_in': 7.1, 'count_binom_false': 0.0, 'ceiling': 29.8} 5s
+800 {'m': 800.0, 'rep': 4.5, 'rank_in': 8.7, 'rank_false': 0.0, 'seat_in': 12.6, 'seat_false': 0.0, 'count_markov_in': 7.5, 'count_markov_false': 0.0, 'count_binom_in': 14.4, 'count_binom_false': 0.0, 'ceiling': 36.04} 7s
+1600 {'m': 1600.0, 'rep': 4.5, 'rank_in': 18.2, 'rank_false': 0.0, 'seat_in': 21.7, 'seat_false': 0.0, 'count_markov_in': 15.7, 'count_markov_false': 0.0, 'count_binom_in': 22.6, 'count_binom_false': 0.0, 'ceiling': 41.24} 8s
+3200 {'m': 3200.0, 'rep': 4.5, 'rank_in': 26.8, 'rank_false': 0.0, 'seat_in': 29.2, 'seat_false': 0.0, 'count_markov_in': 24.5, 'count_markov_false': 0.0, 'count_binom_in': 28.8, 'count_binom_false': 0.0, 'ceiling': 45.9} 9s
+6400 {'m': 6400.0, 'rep': 4.5, 'rank_in': 32.5, 'rank_false': 0.0, 'seat_in': 34.9, 'seat_false': 0.0, 'count_markov_in': 30.4, 'count_markov_false': 0.0, 'count_binom_in': 33.4, 'count_binom_false': 0.0, 'ceiling': 49.38} 11s
+size 100 26s
+size 275 45s
+dependence 0.0 49s
+dependence 1.0 52s
+dependence 2.0 55s
+      M   k   p0      m                config   calib  per_tied_rate  any_false  reps
+0   100  20  0.6   30.0                  tied  markov       0.000000   0.000000   300
+1   100  20  0.6   30.0                  tied   binom       0.002857   0.060000   300
+2   100  20  0.6   30.0               crowded  markov       0.000000   0.000000   300
+3   100  20  0.6   30.0               crowded   binom       0.000000   0.000000   300
+4   100  20  0.6  100.0                  tied  markov       0.000317   0.006667   300
+5   100  20  0.6  100.0                  tied   binom       0.004286   0.090000   300
+6   100  20  0.6  100.0               crowded  markov       0.000000   0.000000   300
+7   100  20  0.6  100.0               crowded   binom       0.000476   0.010000   300
+8   100  20  0.6  400.0                  tied  markov       0.000317   0.006667   300
+9   100  20  0.6  400.0                  tied   binom       0.005556   0.110000   300
+10  100  20  0.6  400.0               crowded  markov       0.000000   0.000000   300
+11  100  20  0.6  400.0               crowded   binom       0.000635   0.013333   300
+12  100  20  0.9   30.0                  tied  markov       0.000000   0.000000   300
+13  100  20  0.9   30.0                  tied   binom       0.000000   0.000000   300
+14  100  20  0.9   30.0               crowded  markov       0.000000   0.000000   300
+15  100  20  0.9   30.0               crowded   binom       0.000000   0.000000   300
+16  100  20  0.9  100.0                  tied  markov       0.000159   0.003333   300
+17  100  20  0.9  100.0                  tied   binom       0.005238   0.106667   300
+18  100  20  0.9  100.0               crowded  markov       0.000000   0.000000   300
+19  100  20  0.9  100.0               crowded   binom       0.000476   0.010000   300
+20  100  20  0.9  400.0                  tied  markov       0.001270   0.013333   300
+21  100  20  0.9  400.0                  tied   binom       0.004444   0.080000   300
+22  100  20  0.9  400.0               crowded  markov       0.000000   0.000000   300
+23  100  20  0.9  400.0               crowded   binom       0.000635   0.013333   300
+24  275  58  0.6   30.0                  tied  markov       0.000000   0.000000   300
+25  275  58  0.6   30.0                  tied   binom       0.002599   0.140000   300
+26  275  58  0.6   30.0               crowded  markov       0.000000   0.000000   300
+27  275  58  0.6   30.0               crowded   binom       0.000056   0.003333   300
+28  275  58  0.6  100.0                  tied  markov       0.000339   0.020000   300
+29  275  58  0.6  100.0                  tied   binom       0.006497   0.290000   300
+30  275  58  0.6  100.0               crowded  markov       0.000000   0.000000   300
+31  275  58  0.6  100.0               crowded   binom       0.000113   0.006667   300
+32  275  58  0.6  400.0                  tied  markov       0.000904   0.040000   300
+33  275  58  0.6  400.0                  tied   binom       0.007288   0.343333   300
+34  275  58  0.6  400.0               crowded  markov       0.000000   0.000000   300
+35  275  58  0.6  400.0               crowded   binom       0.000169   0.010000   300
+36  275  58  0.9   30.0                  tied  markov       0.000000   0.000000   300
+37  275  58  0.9   30.0                  tied   binom       0.000000   0.000000   300
+38  275  58  0.9   30.0               crowded  markov       0.000000   0.000000   300
+39  275  58  0.9   30.0               crowded   binom       0.000000   0.000000   300
+40  275  58  0.9  100.0                  tied  markov       0.000904   0.046667   300
+41  275  58  0.9  100.0                  tied   binom       0.005085   0.263333   300
+42  275  58  0.9  100.0               crowded  markov       0.000000   0.000000   300
+43  275  58  0.9  100.0               crowded   binom       0.000169   0.010000   300
+44  275  58  0.9  400.0                  tied  markov       0.000847   0.043333   300
+45  275  58  0.9  400.0                  tied   binom       0.006271   0.296667   300
+46  275  58  0.9  400.0               crowded  markov       0.000000   0.000000   300
+47  275  58  0.9  400.0               crowded   binom       0.000339   0.020000   300
+48  100  20  NaN  300.0  participant_RE_sd0.0  markov       0.001111        NaN   300
+49  100  20  NaN  300.0  participant_RE_sd0.0   binom       0.006349        NaN   300
+50  100  20  NaN  300.0  participant_RE_sd1.0  markov       0.000000        NaN   300
+51  100  20  NaN  300.0  participant_RE_sd1.0   binom       0.005397        NaN   300
+52  100  20  NaN  300.0  participant_RE_sd2.0  markov       0.000317        NaN   300
+53  100  20  NaN  300.0  participant_RE_sd2.0   binom       0.002698        NaN   300

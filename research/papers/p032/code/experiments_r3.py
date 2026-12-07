@@ -3,10 +3,10 @@ Outputs: ../results/r3_*.json, ../results/fig_r3_*.png.
 
 T1  Two-factor stealth (persistent W with weight tau + fresh Z_j): minimal budgets of
     windows and panels for Delta = 400 .. 25,600 (and panels alone to 409,600); slopes vs
-    the Theorem 5 exponents 1 (windows) and (1 - rho tau)/(1 - rho) (panels, rho_s = rho).
+    the Theorem 2/3 exponents 1 (windows) and (1 - rho tau)/(1 - rho) (panels, rho_s = rho).
 T2  Threshold aggregation t = 2 and false alarms: minimal budgets of both families, and
     the expected number of false flags of benign levels at per-check false-alarm rate f.
-T3  The universal lower bound of Theorem 6 against the computed budgets.
+T3  The universal lower bound of Theorem 1 against the computed budgets.
 T4  Numerical check of the Lemma 1 upper bound.
 T5  Wider window search (k <= 12) for the fitted-game cells of Table 3 whose window
     optimum sat at the k = 8 search boundary or was not found.
@@ -307,7 +307,7 @@ def t2():
 
 # ----------------------------------------------------------------------- T3
 def t3():
-    """Theorem 6: any gamma = 0 design needs B >= (c Delta + ln(1 - eps)) / C, with
+    """Theorem 1: any gamma = 0 design needs B >= (c Delta + ln(1 - eps)) / C, with
     p(d) <= C e^{-c d}; for the balanced Elo game C = 10^{|beta|/400}, c = m ln 10 / 400."""
     out = []
     S2 = load("r2_s2_scaling.json")["summary"]

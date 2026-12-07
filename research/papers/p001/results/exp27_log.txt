@@ -1,4 +1,4 @@
-(a) seed-to-seed SD of ln(final val loss), 7 seeds each
+(a) seed-to-seed SD of ln(final validation loss), 7 seeds per size
   owt2  width   96 depth   3 (~  0.3M non-emb) steps   2520 mean L 4.9698  sd(ln L) 2.48e-03  95% CI [1.6e-03, 5.5e-03]
   owt2  width  128 depth   4 (~  0.8M non-emb) steps   2600 mean L 4.5982  sd(ln L) 7.46e-03  95% CI [4.8e-03, 1.6e-02]
   owt2  width  160 depth   5 (~  1.5M non-emb) steps   2980 mean L 4.3696  sd(ln L) 4.44e-03  95% CI [2.9e-03, 9.8e-03]
@@ -11,17 +11,50 @@
   rw    width  224 depth   6 (~  3.6M non-emb) steps  34600 mean L 4.0915  sd(ln L) 1.21e-03  95% CI [7.8e-04, 2.7e-03]
   rw    width  320 depth   9 (~ 11.1M non-emb) steps  43740 mean L 3.8111  sd(ln L) 8.86e-04  95% CI [5.7e-04, 2.0e-03]
   rw    width  480 depth  12 (~ 33.2M non-emb) steps  53880 mean L 3.5636  sd(ln L) 5.41e-04  95% CI [3.5e-04, 1.2e-03]
-(b) ladders: M0 vs M1 (exponent drift d per decade), E-free and gamma-free
-  rw:base:long:kaplan:kaplan:train         n=11 E0=2.24 g0=0.136 | d=-0.0080 CI[-0.013,+0.023] F=0.62 pF=0.46 pboot=0.33 sdM1=2.6e-03 corr(E,d)=+1.000 infl=327.3 | drop2: d=-0.0072 CI[-0.014,+0.057] pboot=0.48 [158s]
-      V(C0=1.25e+16) = +0.154; z at sigma=sdM1: +1.50
-      V(C0=2.50e+16) = +0.026; z at sigma=sdM1: +0.24
-  rw:base:long:kaplan:standard:val         n=10 E0=2.83 g0=0.317 | d=-0.0428 CI[-0.070,+0.047] F=1.84 pF=0.22 pboot=0.17 sdM1=6.9e-03 corr(E,d)=+1.000 infl=74.0 | drop2: d=-0.0267 CI[-0.044,+0.057] pboot=0.22 [300s]
-      V(C0=5.00e+16) = +0.319; z at sigma=sdM1: +1.41
-  rw:base:short:kaplan:standard:val        n=12 E0=2.73 g0=0.237 | d=-0.0239 CI[-0.037,+0.017] F=2.26 pF=0.17 pboot=0.11 sdM1=6.5e-03 corr(E,d)=+1.000 infl=92.9 | drop2: d=-0.0145 CI[-0.022,+0.026] pboot=0.21 [420s]
-      V(C0=1.25e+16) = +0.261; z at sigma=sdM1: +1.22
-      V(C0=2.50e+16) = +0.196; z at sigma=sdM1: +0.84
-      V(C0=5.00e+16) = +0.119; z at sigma=sdM1: +0.46
-  rw:base:short:chinchilla:standard:val    n=12 E0=2.53 g0=0.227 | d=-0.0219 CI[-0.037,+0.029] F=1.41 pF=0.27 pboot=0.18 sdM1=8.9e-03 corr(E,d)=+1.000 infl=104.0 | drop2: d=-0.0115 CI[-0.018,+0.025] pboot=0.17 [536s]
-      V(C0=1.25e+16) = +0.329; z at sigma=sdM1: +1.23
-      V(C0=2.50e+16) = +0.359; z at sigma=sdM1: +1.24
-      V(C0=5.00e+16) = +0.106; z at sigma=sdM1: +0.34
+(b) exponent-drift tests (E-free, gamma-free); d = change of the local exponent per decade
+  owt2 Kaplan accounting (train loss)     k=11 gamma0=0.140 E0=1.92 sdM0=2.9e-03 (rep sd 2.9e-03) | d=-0.0084 CI[-0.010,+0.030] pF=0.55 pFboot=0.40 p_slow_boot=0.33 null d med -0.0073 P(null d<0) 0.61 phi=11.5 sd(d) E free 0.026 vs E known 0.0022 | drop2 d=-0.0086 p_slow_boot=0.27 pFboot=0.40
+        V(C0=1.25e+16, ratio 8) = +0.148  z = +1.44
+        V(C0=2.50e+16, ratio 8) = -0.006  z = -0.05
+  owt2 long warmup                        k=10 gamma0=0.312 E0=2.47 sdM0=7.3e-03 (rep sd 2.8e-03) | d=-0.0413 CI[-0.065,+0.035] pF=0.19 pFboot=0.17 p_slow_boot=0.34 null d med -0.0362 P(null d<0) 0.67 phi=5.6 sd(d) E free 0.071 vs E known 0.0127 | drop2 d=-0.0253 p_slow_boot=0.35 pFboot=0.27
+        V(C0=5.00e+16, ratio 8) = +0.330  z = +1.58
+  owt2 short warmup + Chinchilla cosine   k=12 gamma0=0.230 E0=2.19 sdM0=9.5e-03 (rep sd 2.7e-03) | d=-0.0222 CI[-0.035,+0.030] pF=0.28 pFboot=0.19 p_slow_boot=0.42 null d med -0.0198 P(null d<0) 0.62 phi=6.3 sd(d) E free 0.048 vs E known 0.0076 | drop2 d=-0.0141 p_slow_boot=0.31 pFboot=0.17
+        V(C0=1.25e+16, ratio 8) = +0.232  z = +0.93
+        V(C0=2.50e+16, ratio 8) = +0.371  z = +1.36
+        V(C0=5.00e+16, ratio 8) = +0.173  z = +0.60
+  owt2 short warmup                       k=12 gamma0=0.249 E0=2.41 sdM0=8.4e-03 (rep sd 2.6e-03) | d=-0.0259 CI[-0.040,+0.020] pF=0.20 pFboot=0.12 p_slow_boot=0.44 null d med -0.0242 P(null d<0) 0.66 phi=5.8 sd(d) E free 0.047 vs E known 0.0081 | drop2 d=-0.0162 p_slow_boot=0.39 pFboot=0.16
+        V(C0=1.25e+16, ratio 8) = +0.193  z = +0.80
+        V(C0=2.50e+16, ratio 8) = +0.316  z = +1.20
+        V(C0=5.00e+16, ratio 8) = +0.253  z = +0.86
+  owt2 tuned AdamW, constant LR           k=12 gamma0=0.104 E0=1.47 sdM0=1.4e-03 (rep sd 2.7e-03) | d=-0.0047 CI[-0.005,+0.005] pF=0.24 pFboot=0.10 p_slow_boot=0.21 null d med -0.0010 P(null d<0) 0.54 phi=14.2 sd(d) E free 0.009 vs E known 0.0007 | drop2 d=-0.0040 p_slow_boot=0.21 pFboot=0.55
+        V(C0=1.25e+16, ratio 8) = +0.085  z = +1.70
+        V(C0=2.50e+16, ratio 8) = +0.042  z = +0.81
+        V(C0=5.00e+16, ratio 8) = -0.013  z = -0.24
+  rw   Kaplan accounting (train loss)     k=11 gamma0=0.136 E0=2.24 sdM0=2.6e-03 (rep sd 5.2e-04) | d=-0.0080 CI[-0.010,+0.020] pF=0.46 pFboot=0.31 p_slow_boot=0.31 null d med -0.0040 P(null d<0) 0.53 phi=11.8 sd(d) E free 0.025 vs E known 0.0021 | drop2 d=-0.0072 p_slow_boot=0.28 pFboot=0.45
+        V(C0=1.25e+16, ratio 8) = +0.154  z = +1.53
+        V(C0=2.50e+16, ratio 8) = +0.026  z = +0.24
+  rw   long warmup                        k=10 gamma0=0.317 E0=2.83 sdM0=7.3e-03 (rep sd 5.5e-04) | d=-0.0428 CI[-0.070,+0.045] pF=0.22 pFboot=0.18 p_slow_boot=0.33 null d med -0.0365 P(null d<0) 0.69 phi=5.5 sd(d) E free 0.081 vs E known 0.0148 | drop2 d=-0.0267 p_slow_boot=0.37 pFboot=0.17
+        V(C0=5.00e+16, ratio 8) = +0.319  z = +1.33
+  rw   short warmup + Chinchilla cosine   k=12 gamma0=0.227 E0=2.53 sdM0=9.1e-03 (rep sd 5.2e-04) | d=-0.0219 CI[-0.035,+0.025] pF=0.27 pFboot=0.13 p_slow_boot=0.34 null d med -0.0180 P(null d<0) 0.64 phi=6.4 sd(d) E free 0.052 vs E known 0.0082 | drop2 d=-0.0115 p_slow_boot=0.33 pFboot=0.18
+        V(C0=1.25e+16, ratio 8) = +0.329  z = +1.20
+        V(C0=2.50e+16, ratio 8) = +0.359  z = +1.21
+        V(C0=5.00e+16, ratio 8) = +0.106  z = +0.33
+  rw   short warmup                       k=12 gamma0=0.237 E0=2.73 sdM0=7.0e-03 (rep sd 5.2e-04) | d=-0.0239 CI[-0.035,+0.015] pF=0.17 pFboot=0.12 p_slow_boot=0.44 null d med -0.0228 P(null d<0) 0.70 phi=6.1 sd(d) E free 0.044 vs E known 0.0073 | drop2 d=-0.0145 p_slow_boot=0.45 pFboot=0.18
+        V(C0=1.25e+16, ratio 8) = +0.261  z = +1.14
+        V(C0=2.50e+16, ratio 8) = +0.196  z = +0.79
+        V(C0=5.00e+16, ratio 8) = +0.119  z = +0.43
+  rw   tuned AdamW, constant LR           k=12 gamma0=0.090 E0=1.63 sdM0=7.5e-04 (rep sd 5.2e-04) | d=-0.0035 CI[-0.005,+0.005] pF=0.38 pFboot=0.30 p_slow_boot=0.24 null d med -0.0002 P(null d<0) 0.52 phi=16.3 sd(d) E free 0.006 vs E known 0.0004 | drop2 d=-0.0034 p_slow_boot=0.23 pFboot=0.60
+        V(C0=1.25e+16, ratio 8) = +0.049  z = +1.55
+        V(C0=2.50e+16, ratio 8) = -0.017  z = -0.53
+        V(C0=5.00e+16, ratio 8) = +0.011  z = +0.33
+  pooled (all, 8 primary ladders): d_hat<0 in 8; mean null P(d_hat<0) 0.63; Fisher-combined p (one-sided slowdown) 0.352; (F) 0.020
+  pooled (drop2, 8 primary ladders): d_hat<0 in 8; mean null P(d_hat<0) 0.61; Fisher-combined p (one-sided slowdown) 0.310; (F) 0.137
+(c) law-free compute multipliers P(C): compute the reference recipe needs to match the improved recipe at C
+  rw   short vs long warmup                   2.5e+16:0.37 5.0e+16:0.43 1.0e+17:0.49 2.0e+17:0.58 4.0e+17:0.67 8.0e+17:0.74 1.6e+18:0.79 3.2e+18:0.90 6.4e+18:0.98 1.3e+19:0.96 2.6e+19:1.00  | slope +0.148 log10(P)/decade
+  rw   Chinchilla vs Kaplan cosine            2.5e+16:1.16 5.0e+16:1.00 1.0e+17:0.96 2.0e+17:0.88 4.0e+17:0.85 8.0e+17:0.79 1.6e+18:0.70 3.2e+18:0.60 6.4e+18:0.54  | slope -0.128 log10(P)/decade
+  rw   tuned const-LR vs Chinchilla cosine    1.2e+16:0.30 2.5e+16:0.41 5.0e+16:0.54 1.0e+17:0.66 2.0e+17:0.82 4.0e+17:0.95 8.0e+17:1.10 1.6e+18:1.27 3.2e+18:1.49 6.4e+18:1.65 1.3e+19:1.88 2.6e+19:2.10  | slope +0.245 log10(P)/decade
+  rw   tuned const-LR vs long warmup          1.2e+16:0.13 2.5e+16:0.18 5.0e+16:0.26 1.0e+17:0.33 2.0e+17:0.45 4.0e+17:0.57 8.0e+17:0.67 1.6e+18:0.77 3.2e+18:0.88 6.4e+18:0.93 1.3e+19:0.97  | slope +0.292 log10(P)/decade
+  owt2 short vs long warmup                   2.5e+16:0.41 5.0e+16:0.44 1.0e+17:0.51 2.0e+17:0.59 4.0e+17:0.65 8.0e+17:0.71 1.6e+18:0.82 3.2e+18:0.92 6.4e+18:0.98 1.3e+19:0.96 2.6e+19:1.00  | slope +0.139 log10(P)/decade
+  owt2 Chinchilla vs Kaplan cosine            1.2e+16:0.99 2.5e+16:1.06 5.0e+16:0.99 1.0e+17:0.93 2.0e+17:0.85 4.0e+17:0.85 8.0e+17:0.76 1.6e+18:0.66 3.2e+18:0.58 6.4e+18:0.54  | slope -0.108 log10(P)/decade
+  owt2 tuned const-LR vs Chinchilla cosine    1.2e+16:0.32 2.5e+16:0.44 5.0e+16:0.57 1.0e+17:0.70 2.0e+17:0.89 4.0e+17:1.03 8.0e+17:1.19 1.6e+18:1.37 3.2e+18:1.52 6.4e+18:1.68 1.3e+19:1.88 2.6e+19:2.03  | slope +0.234 log10(P)/decade
+  owt2 tuned const-LR vs long warmup          1.2e+16:0.14 2.5e+16:0.20 5.0e+16:0.27 1.0e+17:0.36 2.0e+17:0.47 4.0e+17:0.58 8.0e+17:0.69 1.6e+18:0.81 3.2e+18:0.88 6.4e+18:0.94 1.3e+19:0.98  | slope +0.281 log10(P)/decade
+done 1723s

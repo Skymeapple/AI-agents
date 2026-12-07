@@ -20,7 +20,9 @@ For each agent x config x band we record (equal task weights within agent):
                      window's intraclass correlation H, (hom) homogeneous p = obs1
   the same quantities with never-solved targets removed (suffix _nn)
 Outputs: results/refit_boot_draws.csv (per draw x agent x config x band), results/refit_boot_summary.txt
-Usage: python3 18_refit_bootstrap.py NPROC NDRAWS
+Usage: python3 18_refit_bootstrap.py NPROC NDRAWS [START]
+  With START > 0, draws START..START+NDRAWS-1 are run (seeds 1000 + draw, as for the first batch) and written to
+  results/refit_boot_draws_part{START}.csv; 21_refit_summary.py pools every part (round 4: 300 draws in total).
 """
 import sys
 import numpy as np
@@ -125,13 +127,16 @@ if __name__ == "__main__":
     warnings.filterwarnings("ignore")
     nproc = int(sys.argv[1]) if len(sys.argv) > 1 else 4
     ndraw = int(sys.argv[2]) if len(sys.argv) > 2 else 200
+    start = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+    draws = range(ndraw + 1) if start == 0 else range(start, start + ndraw)
+    fn = f"{RES}/refit_boot_draws.csv" if start == 0 else f"{RES}/refit_boot_draws_part{start}.csv"
     out = []
     with Pool(nproc) as p:
-        for i, r in enumerate(p.imap_unordered(one_draw, range(ndraw + 1))):
+        for i, r in enumerate(p.imap_unordered(one_draw, draws)):
             out.extend(r)
             if i % 10 == 0:
                 print("draws done:", i + 1, flush=True)
-                pd.DataFrame(out).to_csv(f"{RES}/refit_boot_draws.csv", index=False)
+                pd.DataFrame(out).to_csv(fn, index=False)
     D = pd.DataFrame(out)
-    D.to_csv(f"{RES}/refit_boot_draws.csv", index=False)
+    D.to_csv(fn, index=False)
     print("saved", len(D))

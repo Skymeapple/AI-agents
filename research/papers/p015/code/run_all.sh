@@ -22,6 +22,18 @@ python3 16_npmle_sim.py 2              # NPMLE estimator and forecast test under
 python3 14_duality_figures.py          # fig_duality.png
 # round 3 (OMP_NUM_THREADS=1 recommended)
 python3 18_refit_bootstrap.py 3 60     # full family bootstrap refitting every model + shape-transfer decomposition (~45 CPU-s/draw)
+python3 18_refit_bootstrap.py 3 80 61  # round 4: draws 61-140 (same seeds scheme), pooled by 21
 python3 19_transfer_design.py          # decomposition under known truths; single-run vs replicate design on real >= 4 h runs
 python3 20_bounds_noswaa.py            # 40 h LR bounds without SWAA tasks
-python3 21_refit_summary.py            # refit_boot_summary.txt, location_error_bands.csv, fig_transfer.png
+# round 4
+python3 23_design_repl.py              # single-run vs replicate design, tasks drawn with replacement; G and beta transfers; B+transfer
+python3 21_refit_summary.py            # refit_boot_summary.txt (140 draws), location_error_bands.csv, fig_transfer.png
+python3 22_cross_agent.py 1 0          # cross-agent vs cross-length forecasts, original data (draw 0)
+python3 22_cross_agent.py 4 40 1       # ... 40 family-bootstrap draws paired with 18 (~2 CPU-min/draw)
+python3 28_cross_agent_summary.py      # cross_agent_summary.txt, cross_agent_table.csv, fig_cross_agent.png
+python3 26_anchor_dose.py              # how much long-task calibration the cross-agent forecast needs
+python3 27_agent_length_interaction.py 4 40  # agent x length interaction with a shared non-parametric length map
+python3 29_interaction_null.py 4 60    # null distribution of that interaction (ceiling/floor artefact check)
+python3 25_power_sim.py 4 25           # power of the 20-agent shape test against changes of spread
+python3 24_bounds_free_location.py 4   # 8/16/40 h success with location free below 4 h
+python3 30_h1_baseline.py             # H = 1 baseline for pass^j given pass@1

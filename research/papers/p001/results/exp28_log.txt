@@ -1,0 +1,22 @@
+(a) n=240, Chinchilla-form residual SD (ddof=5) 0.00763
+    + poly deg 2: params  11 resid SD 0.00626  AIC -2424.4 BIC -2386.1
+    + poly deg 3: params  15 resid SD 0.00515  AIC -2514.1 BIC -2461.8
+    + poly deg 4: params  20 resid SD 0.00435  AIC -2591.1 BIC -2521.5
+    + poly deg 5: params  26 resid SD 0.00424  AIC -2597.7 BIC -2507.2
+    + poly deg 6: params  33 resid SD 0.00425  AIC -2590.4 BIC -2475.5
+    nearest-neighbour rough SD (Exp. 9) 0.00392; BIC choice poly_deg4 SD 0.00435
+(b) rw_original table1_protocol n=5 sigma=0.00581378: no level-5% test has power>50% for P in [0.115, 3.35] [6s]
+(b) rpj table1_protocol n=5 sigma=0.00581378: no level-5% test has power>50% for P in [0.108, 3.4] [7s]
+(b) c4_original table1_protocol n=5 sigma=0.00581378: no level-5% test has power>50% for P in [0.144, 3.12] [8s]
+(a) iid_nn_rough C=1.0e+25 s_CR=0.0030 P_any50=1.68 (Thm1-CR 1.7) P_any80=2.12 (Thm1-CR 2.2) Cres50=5.97e+24 [43s]
+(a) iid_nn_rough C=5.0e+26 s_CR=0.0037 P_any50=3.28 (Thm1-CR 3.43) P_any80=5.38 (Thm1-CR 5.89) Cres50=1.53e+26 [58s]
+(a) iid_nn_rough C=9.4e+26 s_CR=0.0038 P_any50=3.81 (Thm1-CR 4.01) P_any80=6.59 (Thm1-CR 7.31) Cres50=2.47e+26 [68s]
+(a) iid_nn_rough C=1.0e+26 s_CR=0.0035 P_any50=2.36 (Thm1-CR 2.44) P_any80=3.44 (Thm1-CR 3.66) Cres50=4.23e+25 [77s]
+(a) iid_bic_richer C=1.0e+25 s_CR=0.0033 P_any50=1.77 (Thm1-CR 1.8) P_any80=2.28 (Thm1-CR 2.38) Cres50=5.66e+24 [110s]
+(a) iid_nn_rough C=1.0e+28 s_CR=0.0041 P_any50=7.65 (Thm1-CR 8.32) P_any80=16.4 (Thm1-CR 19.3) Cres50=1.31e+27 [111s]
+(a) iid_bic_richer C=1.0e+26 s_CR=0.0038 P_any50=2.57 (Thm1-CR 2.66) P_any80=3.85 (Thm1-CR 4.15) Cres50=3.9e+25 [122s]
+(a) iid_bic_richer C=5.0e+26 s_CR=0.0042 P_any50=3.66 (Thm1-CR 3.86) P_any80=6.23 (Thm1-CR 6.94) Cres50=1.37e+26 [134s]
+(a) iid_bic_richer C=9.4e+26 s_CR=0.0043 P_any50=4.31 (Thm1-CR 4.59) P_any80=7.75 (Thm1-CR 8.76) Cres50=2.18e+26 [143s]
+(a) iid_bic_richer C=1.0e+28 s_CR=0.0046 P_any50=9.11 (Thm1-CR 10.1) P_any80=20.5 (Thm1-CR 24.7) Cres50=1.1e+27 [155s]
+(c) Gadre band at ddof-corrected noise 0.0026*sqrt(5): {'c4_original': [0.144, 3.119], 'rpj': [0.108, 3.398], 'rw_original': [0.115, 3.353]}
+done 155s

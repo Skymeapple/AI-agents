@@ -1,0 +1,8 @@
+Agent x length interaction (40 family-bootstrap draws; 95% percentile intervals).
+LR shared length-bin offsets vs single power law (common k): 13.9 on 6 df
+LR agent-specific k vs common k, power-law map: 20.5 on 19 df; with shared bin offsets: 50.9 on 19 df
+Spearman(k_a, release date): power-law map +0.68 [+0.13, +0.80]; with shared bin offsets +0.78 [+0.34, +0.81]
+slope of k_a on release year: power-law map +0.42 [+0.09, +0.92]; with shared bin offsets +0.42 [+0.19, +0.70]
+shared bin offsets (bins 1-4, 4-15, 15-60, 60-240, 240-960, >=960 min, relative to < 1 min), common k 1.70: 1.275;0.968;0.168;0.704;0.774;0.361
+
+Null of NO agent x length interaction (parametric bootstrap from the shared-bins common-k fit, 60 sims): Spearman(k_a, date) mean -0.05, 95% range [-0.64, +0.49], P(>= observed +0.78) = 0.000; slope of k_a on year mean -0.02, 95% range [-0.22, +0.13], P(>= observed +0.42) = 0.000

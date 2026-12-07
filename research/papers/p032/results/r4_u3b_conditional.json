@@ -1,0 +1,63 @@
+{
+ "rows": [
+  {
+   "Delta": 400,
+   "n": 6,
+   "k": 4,
+   "E_comp_given_target_T": 0.5943057583623266,
+   "frac": 0.11886115167246532,
+   "target": 0.9013836841012473
+  },
+  {
+   "Delta": 800,
+   "n": 11,
+   "k": 5,
+   "E_comp_given_target_T": 1.0853561032443118,
+   "frac": 0.10853561032443118,
+   "target": 0.9008143191709991
+  },
+  {
+   "Delta": 1600,
+   "n": 27,
+   "k": 4,
+   "E_comp_given_target_T": 2.067369934937691,
+   "frac": 0.07951422826683427,
+   "target": 0.9027559321681746
+  },
+  {
+   "Delta": 3200,
+   "n": 48,
+   "k": 5,
+   "E_comp_given_target_T": 3.839379443341579,
+   "frac": 0.08168892432641657,
+   "target": 0.9024112256741421
+  },
+  {
+   "Delta": 6400,
+   "n": 102,
+   "k": 5,
+   "E_comp_given_target_T": 7.391142943751174,
+   "frac": 0.07317963310644728,
+   "target": 0.9016572170832129
+  },
+  {
+   "Delta": 12800,
+   "n": 220,
+   "k": 5,
+   "E_comp_given_target_T": 14.319421136633961,
+   "frac": 0.0653854846421642,
+   "target": 0.9001526653453891
+  },
+  {
+   "Delta": 25600,
+   "n": 486,
+   "k": 5,
+   "E_comp_given_target_T": 27.838063994674144,
+   "frac": 0.05739807009211164,
+   "target": 0.9002014626099168
+  }
+ ],
+ "rho": 0.5,
+ "tau": 0.0,
+ "note": "chain-r with gamma = 0 has zero compromised levels given target trusted (compromise is absorbing)"
+}

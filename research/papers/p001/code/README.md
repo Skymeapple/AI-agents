@@ -56,3 +56,14 @@ Exp. 12 is also run by `../results/run_logs/run_all_r1.sh` from revision 2 on (i
 | `exp24_revision3_numbers.py` | Small derived numbers: Exp. 14 agreement on non-saturated cells, frontier-noise effect on C_dagger, compute value of 0.7% error, Table 6 Wilson intervals. | <1 s |
 | `exp25_highs_montecarlo.py` | Monte Carlo of the forecast check on the real 240-run design at noise 7.5e-3 (1,000 replicates). | ~30 s |
 | `fig11_minimax_and_ladders.py` | Fig. 11 from Exps. 22 and 23. | <5 s |
+
+## Revision 4 (run after Revision 3; `../results/run_logs/run_all_r4.sh`; about 1 h on 4 shared cores)
+
+| script | what it does | runtime |
+|---|---|---|
+| `prep_porian_data.py` | Extracts the public Porian et al. (2024) compute-optimal ladders and seed study (github.com/formll/resolving-scaling-law-discrepancies, commit 0dc60d9) to `../data/porian2024/*.csv` with a restricted unpickler. Re-running it on a fresh clone reproduces both CSVs byte for byte. | <1 min |
+| `exp28_noise_calibrated_bound.py` | Rough (non-smooth) part of the Chinchilla residual (richer polynomial classes, nearest-neighbour estimator) and Theorem 2 at that noise; Gadre band at the ddof-corrected noise. Uses 4 processes. | ~3 min |
+| `exp29_floor_exponent_confounding.py` | Theorem 3: exact vs leading-order variance inflation, floor-exponent equivalence, Monte Carlo of global least-squares drift estimates and of Wald/LR/F tests; four-rung V under allocation drift. Uses 4 processes. | ~30 min (shared CPU) |
+| `exp27_public_ladders.py` | Seed-noise anchors; E-free, gamma-free drift tests (bootstrap-calibrated) on the 10 public Porian ladders; law-free compute multipliers of recipe changes; Fig. 12. Uses 4 processes. | ~30 min (shared CPU) |
+
+`horizon.py` gained `ladder_model` and `fit_ladder` (global least squares for one-recipe ladders by profiling over E; a joint optimiser stalls on the E-d ridge of Theorem 3).

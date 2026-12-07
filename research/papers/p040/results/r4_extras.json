@@ -1,0 +1,93 @@
+{
+ "kappa_noMk": {
+  "all18": [
+   0.7688338493292053,
+   0.00019261872998026163
+  ],
+  "drop_both16": [
+   0.6705882352941177,
+   0.004467208697738124
+  ],
+  "m_alone_drop_both16": [
+   -0.3058823529411765,
+   0.24925429892891854
+  ],
+  "m_alone_all18": [
+   -0.5128998968008256,
+   0.029506553722099392
+  ]
+ },
+ "designer_vs_noise": {
+  "observed_stable_in_share": 0.03961563192112596,
+  "observed_contested_share": 0.8942868709961659,
+  "designer_distance": 0.4314096250667296,
+  "observed_design_bootstrap_q025_q975": [
+   0.029080293622451934,
+   0.04944634114540775
+  ],
+  "homoscedastic": {
+   "scale": 0.022500000000000003,
+   "mean_distance": 0.42559251853923596,
+   "stable_in_share_mean": 0.016075877352604802,
+   "stable_in_share_q025_q975": [
+    0.008860028584329742,
+    0.023377592384680426
+   ],
+   "contested_share_mean": 0.9570309831489348,
+   "p_noise_ge_observed": 0.0
+  },
+  "se_scaled": {
+   "scale": 0.7499999999999999,
+   "mean_distance": 0.4294346255720371,
+   "stable_in_share_mean": 0.000991800446152758,
+   "stable_in_share_q025_q975": [
+    0.0,
+    0.002718821184844906
+   ],
+   "contested_share_mean": 0.9781144733585098,
+   "p_noise_ge_observed": 0.0
+  }
+ },
+ "exact_seat_test": {
+  "cert_in": 0,
+  "max_competitors_beaten": 156,
+  "needed": 217,
+  "note": "one-sided Fisher exact per pair at alpha/k, statements treated as independent samples"
+ },
+ "tau_best_set_size_tau58": 252,
+ "thinning_floor": {
+  "raw": {
+   "n_rows": 234,
+   "coef_log_m": -0.38694551334524285,
+   "t_log_m": -8.290703126497576,
+   "coef_log_n": 0.05629516827822531,
+   "t_log_n": 2.1598626584357175,
+   "per_process_slope_median": -0.4295140930757363,
+   "n_negative": 18,
+   "n_proc": 18
+  },
+  "ac_floor": {
+   "n_rows": 234,
+   "coef_log_m": -0.38155067492925054,
+   "t_log_m": -12.298059486110326,
+   "coef_log_n": 0.04686513575423458,
+   "t_log_n": 2.5085184597633567,
+   "per_process_slope_median": -0.4256262692908237,
+   "n_negative": 18,
+   "n_proc": 18
+  },
+  "ccai_stable_in_raw_f025": {
+   "participants": 16.333333333333332,
+   "votes": 10.0
+  },
+  "ccai_stable_in_ac_f025": {
+   "participants": 10.0,
+   "votes": 7.0
+  },
+  "ccai_stable_in_full": {
+   "raw": 15,
+   "ac": 19
+  }
+ },
+ "runtime_sec": 78.1274037361145
+}

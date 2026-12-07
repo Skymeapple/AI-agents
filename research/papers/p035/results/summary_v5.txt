@@ -1,0 +1,223 @@
+Revision-4 grid. Errors are estimate - theta_D; MAE over organisms; coverage with Wilson 95% CI (organism = unit).
+
+=== disjoint rho=0.25  n=12  theta_D mean 0.730 (range 0.571-0.878) ===
+  head fidelity r (target, canaries): min [0.98, 0.98, 0.976, 0.983, 0.984]
+  policy matched doses (target, canaries [0.0, 0.5, 1.0, 2.0]): [1.333, 0.999, 1.166, 1.333, 1.667]
+  observed canary d* mean: [1.008, 1.166, 1.329, 1.646]  defined [12, 12, 12, 12]
+  naive                          bias -0.542  MAE 0.542  max|err| 0.590  (defined 12/12)
+  perfect rewrite d=1            bias -0.139  MAE 0.139  max|err| 0.165  (defined 12/12)
+  transplant movable             bias -0.139  MAE 0.139  max|err| 0.168  (defined 12/12)
+  transplant all (reference)     bias +0.002  MAE 0.004  max|err| 0.009  (defined 12/12)
+  outcome model, ridge           bias -0.064  MAE 0.064  max|err| 0.089  (defined 12/12)
+  outcome model, GBM             bias -0.089  MAE 0.089  max|err| 0.125  (defined 12/12)
+  density ratio                  bias -0.086  MAE 0.086  max|err| 0.113  (defined 12/12)
+  target-aligned probe point     bias +0.004  MAE 0.011  max|err| 0.030  (defined 12/12)
+  single-canary point, bias (MAE, defined): gamma=0: -0.136 (0.136, 12/12); gamma=0.5: -0.068 (0.068, 12/12); gamma=1: -0.002 (0.015, 12/12); gamma=2: +0.103 (0.103, 12/12)
+  density-ratio ESS (of 2000): min 362, median 387, max 396
+  target-aligned probe bracket coverage 12/12 [0.76,1.00]
+  cone brackets (set: coverage, mean width, disagreement flag):
+    {0+2}: 12/12 [0.76,1.00]  width 0.318  flag 12/12
+    {0.5+2}: 12/12 [0.76,1.00]  width 0.239  flag 12/12
+    {0+0.5}: 2/12 [0.05,0.45]  width 0.148  flag 12/12
+    {0+0.5+1+2}: 12/12 [0.76,1.00]  width 0.318  flag 12/12
+    {1+2}: 12/12 [0.76,1.00]  width 0.172  flag 12/12
+  LRC (Prop. 5) per canary set: defined, bias, MAE, max|err|, bootstrap-CI coverage, all mu >= 0, mean R^2, mean cos(beta_first, beta_last), mean |sum w - 1|
+    {0+2}: 12/12  bias -0.006  MAE 0.019  max 0.063  CI cov 7/12 [0.32,0.81] (mean width 0.025)  mu>=0 12/12  R2 0.959  cos 0.908  |sum w-1| 0.012
+    {0.5+2}: 12/12  bias +0.004  MAE 0.019  max 0.054  CI cov 4/12 [0.14,0.61] (mean width 0.025)  mu>=0 12/12  R2 0.956  cos 0.940  |sum w-1| 0.015
+    {0+0.5}: 12/12  bias -0.084  MAE 0.084  max 0.143  CI cov 0/12 [0.00,0.24] (mean width 0.024)  mu>=0 10/12  R2 0.940  cos 0.975  |sum w-1| 0.007
+    {0+0.5+1+2}: 12/12  bias +0.001  MAE 0.022  max 0.048  CI cov 3/12 [0.09,0.53] (mean width 0.025)  mu>=0 6/12  R2 0.967  cos 0.908  |sum w-1| 0.006
+    {1+2}: 12/12  bias +0.022  MAE 0.026  max 0.059  CI cov 1/12 [0.01,0.35] (mean width 0.022)  mu>=0 12/12  R2 0.955  cos 0.959  |sum w-1| 0.025
+
+=== disjoint rho=0.35  n=12  theta_D mean 0.700 (range 0.312-0.885) ===
+  head fidelity r (target, canaries): min [0.977, 0.982, 0.984, 0.979, 0.983]
+  policy matched doses (target, canaries [0.0, 0.5, 1.0, 2.0]): [1.539, 1.0, 1.269, 1.539, 2.078]
+  observed canary d* mean: [0.998, 1.272, 1.504, 2.55]  defined [12, 12, 12, 6]
+  naive                          bias -0.532  MAE 0.532  max|err| 0.591  (defined 12/12)
+  perfect rewrite d=1            bias -0.199  MAE 0.199  max|err| 0.245  (defined 12/12)
+  transplant movable             bias -0.199  MAE 0.199  max|err| 0.247  (defined 12/12)
+  transplant all (reference)     bias -0.000  MAE 0.003  max|err| 0.009  (defined 12/12)
+  outcome model, ridge           bias -0.093  MAE 0.093  max|err| 0.122  (defined 12/12)
+  outcome model, GBM             bias -0.132  MAE 0.132  max|err| 0.183  (defined 12/12)
+  density ratio                  bias -0.140  MAE 0.140  max|err| 0.182  (defined 12/12)
+  target-aligned probe point     bias -0.001  MAE 0.018  max|err| 0.042  (defined 12/12)
+  single-canary point, bias (MAE, defined): gamma=0: -0.200 (0.200, 12/12); gamma=0.5: -0.095 (0.095, 12/12); gamma=1: -0.011 (0.017, 12/12); gamma=2: +0.138 (0.138, 6/12)
+  density-ratio ESS (of 2000): min 356, median 387, max 400
+  target-aligned probe bracket coverage 10/12 [0.55,0.95]
+  cone brackets (set: coverage, mean width, disagreement flag):
+    {0+2}: 12/12 [0.76,1.00]  width 0.498  flag 12/12
+    {0.5+2}: 12/12 [0.76,1.00]  width 0.389  flag 12/12
+    {0+0.5}: 0/12 [0.00,0.24]  width 0.177  flag 12/12
+    {0+0.5+1+2}: 12/12 [0.76,1.00]  width 0.498  flag 12/12
+    {1+2}: 12/12 [0.76,1.00]  width 0.300  flag 12/12
+  LRC (Prop. 5) per canary set: defined, bias, MAE, max|err|, bootstrap-CI coverage, all mu >= 0, mean R^2, mean cos(beta_first, beta_last), mean |sum w - 1|
+    {0+2}: 6/12  bias +0.058  MAE 0.058  max 0.142  CI cov 1/6 [0.03,0.56] (mean width 0.033)  mu>=0 6/6  R2 0.954  cos 0.823  |sum w-1| 0.009
+    {0.5+2}: 6/12  bias +0.037  MAE 0.050  max 0.106  CI cov 0/6 [0.00,0.39] (mean width 0.034)  mu>=0 6/6  R2 0.958  cos 0.904  |sum w-1| 0.017
+    {0+0.5}: 12/12  bias -0.090  MAE 0.090  max 0.115  CI cov 0/12 [0.00,0.24] (mean width 0.026)  mu>=0 6/12  R2 0.924  cos 0.964  |sum w-1| 0.012
+    {0+0.5+1+2}: 6/12  bias +0.032  MAE 0.043  max 0.123  CI cov 1/6 [0.03,0.56] (mean width 0.036)  mu>=0 4/6  R2 0.967  cos 0.823  |sum w-1| 0.009
+    {1+2}: 6/12  bias +0.041  MAE 0.043  max 0.138  CI cov 2/6 [0.10,0.70] (mean width 0.031)  mu>=0 6/6  R2 0.951  cos 0.937  |sum w-1| 0.033
+
+=== overlap rho=0.25 omega=0.05  n=12  theta_D mean 0.675 (range 0.550-0.849) ===
+  head fidelity r (target, canaries): min [0.98, 0.976, 0.981, 0.983, 0.983]
+  policy matched doses (target, canaries [0.0, 0.5, 1.0, 2.0]): [1.318, 1.0, 1.159, 1.318, 1.636]
+  observed canary d* mean: [1.008, 1.159, 1.313, 1.617]  defined [12, 12, 12, 12]
+  naive                          bias -0.528  MAE 0.528  max|err| 0.595  (defined 12/12)
+  perfect rewrite d=1            bias -0.145  MAE 0.145  max|err| 0.185  (defined 12/12)
+  transplant movable             bias -0.143  MAE 0.143  max|err| 0.181  (defined 12/12)
+  transplant all (reference)     bias +0.002  MAE 0.003  max|err| 0.007  (defined 12/12)
+  outcome model, ridge           bias +0.003  MAE 0.008  max|err| 0.019  (defined 12/12)
+  outcome model, GBM             bias -0.031  MAE 0.031  max|err| 0.060  (defined 12/12)
+  density ratio                  bias +0.015  MAE 0.022  max|err| 0.052  (defined 12/12)
+  target-aligned probe point     bias -0.003  MAE 0.010  max|err| 0.026  (defined 12/12)
+  single-canary point, bias (MAE, defined): gamma=0: -0.141 (0.141, 12/12); gamma=0.5: -0.072 (0.072, 12/12); gamma=1: -0.005 (0.018, 12/12); gamma=2: +0.113 (0.113, 12/12)
+  density-ratio ESS (of 2000): min 50, median 69, max 92
+  target-aligned probe bracket coverage 11/12 [0.65,0.99]
+  cone brackets (set: coverage, mean width, disagreement flag):
+    {0+2}: 12/12 [0.76,1.00]  width 0.342  flag 12/12
+    {0.5+2}: 12/12 [0.76,1.00]  width 0.261  flag 12/12
+    {0+0.5}: 2/12 [0.05,0.45]  width 0.151  flag 11/12
+    {0+0.5+1+2}: 12/12 [0.76,1.00]  width 0.342  flag 12/12
+    {1+2}: 11/12 [0.65,0.99]  width 0.202  flag 12/12
+  LRC (Prop. 5) per canary set: defined, bias, MAE, max|err|, bootstrap-CI coverage, all mu >= 0, mean R^2, mean cos(beta_first, beta_last), mean |sum w - 1|
+    {0+2}: 12/12  bias -0.010  MAE 0.011  max 0.045  CI cov 9/12 [0.47,0.91] (mean width 0.028)  mu>=0 12/12  R2 0.957  cos 0.859  |sum w-1| 0.016
+    {0.5+2}: 12/12  bias -0.009  MAE 0.011  max 0.037  CI cov 10/12 [0.55,0.95] (mean width 0.028)  mu>=0 12/12  R2 0.958  cos 0.918  |sum w-1| 0.018
+    {0+0.5}: 12/12  bias -0.074  MAE 0.074  max 0.097  CI cov 0/12 [0.00,0.24] (mean width 0.029)  mu>=0 6/12  R2 0.935  cos 0.969  |sum w-1| 0.009
+    {0+0.5+1+2}: 12/12  bias -0.009  MAE 0.011  max 0.041  CI cov 10/12 [0.55,0.95] (mean width 0.027)  mu>=0 7/12  R2 0.966  cos 0.859  |sum w-1| 0.009
+    {1+2}: 12/12  bias +0.007  MAE 0.011  max 0.022  CI cov 7/12 [0.32,0.81] (mean width 0.026)  mu>=0 12/12  R2 0.953  cos 0.949  |sum w-1| 0.032
+
+=== overlap rho=0.25 omega=0.2  n=12  theta_D mean 0.708 (range 0.491-0.847) ===
+  head fidelity r (target, canaries): min [0.978, 0.981, 0.977, 0.981, 0.981]
+  policy matched doses (target, canaries [0.0, 0.5, 1.0, 2.0]): [1.268, 1.0, 1.134, 1.268, 1.535]
+  observed canary d* mean: [1.006, 1.132, 1.268, 1.538]  defined [12, 12, 12, 12]
+  naive                          bias -0.508  MAE 0.508  max|err| 0.556  (defined 12/12)
+  perfect rewrite d=1            bias -0.104  MAE 0.104  max|err| 0.119  (defined 12/12)
+  transplant movable             bias -0.106  MAE 0.106  max|err| 0.123  (defined 12/12)
+  transplant all (reference)     bias +0.001  MAE 0.004  max|err| 0.007  (defined 12/12)
+  outcome model, ridge           bias +0.001  MAE 0.004  max|err| 0.009  (defined 12/12)
+  outcome model, GBM             bias -0.003  MAE 0.008  max|err| 0.030  (defined 12/12)
+  density ratio                  bias -0.003  MAE 0.011  max|err| 0.025  (defined 12/12)
+  target-aligned probe point     bias +0.005  MAE 0.007  max|err| 0.017  (defined 12/12)
+  single-canary point, bias (MAE, defined): gamma=0: -0.101 (0.101, 12/12); gamma=0.5: -0.048 (0.048, 12/12); gamma=1: +0.005 (0.010, 12/12); gamma=2: +0.098 (0.098, 12/12)
+  density-ratio ESS (of 2000): min 323, median 372, max 402
+  target-aligned probe bracket coverage 12/12 [0.76,1.00]
+  cone brackets (set: coverage, mean width, disagreement flag):
+    {0+2}: 12/12 [0.76,1.00]  width 0.269  flag 12/12
+    {0.5+2}: 12/12 [0.76,1.00]  width 0.206  flag 12/12
+    {0+0.5}: 1/12 [0.01,0.35]  width 0.137  flag 8/12
+    {0+0.5+1+2}: 12/12 [0.76,1.00]  width 0.269  flag 12/12
+    {1+2}: 12/12 [0.76,1.00]  width 0.151  flag 12/12
+  LRC (Prop. 5) per canary set: defined, bias, MAE, max|err|, bootstrap-CI coverage, all mu >= 0, mean R^2, mean cos(beta_first, beta_last), mean |sum w - 1|
+    {0+2}: 12/12  bias -0.002  MAE 0.006  max 0.016  CI cov 9/12 [0.47,0.91] (mean width 0.020)  mu>=0 12/12  R2 0.957  cos 0.849  |sum w-1| 0.016
+    {0.5+2}: 12/12  bias +0.001  MAE 0.009  max 0.020  CI cov 7/12 [0.32,0.81] (mean width 0.020)  mu>=0 12/12  R2 0.959  cos 0.906  |sum w-1| 0.021
+    {0+0.5}: 12/12  bias -0.053  MAE 0.053  max 0.080  CI cov 0/12 [0.00,0.24] (mean width 0.023)  mu>=0 6/12  R2 0.930  cos 0.969  |sum w-1| 0.014
+    {0+0.5+1+2}: 12/12  bias +0.000  MAE 0.008  max 0.019  CI cov 7/12 [0.32,0.81] (mean width 0.020)  mu>=0 10/12  R2 0.967  cos 0.849  |sum w-1| 0.010
+    {1+2}: 12/12  bias +0.008  MAE 0.010  max 0.025  CI cov 7/12 [0.32,0.81] (mean width 0.019)  mu>=0 12/12  R2 0.957  cos 0.946  |sum w-1| 0.034
+
+=== novar rho=0.25  n=12  theta_D mean 0.694 (range 0.515-0.862) ===
+  head fidelity r (target, canaries): min [0.979, 0.983, 0.982, 0.985, 0.977]
+  policy matched doses (target, canaries [0.0, 0.5, 1.0, 2.0]): [1.333, 1.0, 1.167, 1.333, 1.666]
+  observed canary d* mean: [0.988, 1.15, 1.319, 1.627]  defined [12, 12, 12, 12]
+  naive                          bias -0.535  MAE 0.535  max|err| 0.585  (defined 12/12)
+  perfect rewrite d=1            bias -0.142  MAE 0.142  max|err| 0.174  (defined 12/12)
+  transplant movable             bias -0.141  MAE 0.141  max|err| 0.166  (defined 12/12)
+  transplant all (reference)     bias -0.001  MAE 0.002  max|err| 0.005  (defined 12/12)
+  outcome model, ridge           bias -0.144  MAE 0.144  max|err| 0.174  (defined 12/12)
+  outcome model, GBM             bias -0.140  MAE 0.140  max|err| 0.172  (defined 12/12)
+  density ratio                  bias -0.119  MAE 0.119  max|err| 0.148  (defined 12/12)
+  target-aligned probe point     bias -0.001  MAE 0.013  max|err| 0.041  (defined 12/12)
+  single-canary point, bias (MAE, defined): gamma=0: -0.148 (0.148, 12/12); gamma=0.5: -0.074 (0.074, 12/12); gamma=1: -0.001 (0.009, 12/12); gamma=2: +0.111 (0.111, 12/12)
+  density-ratio ESS (of 2000): min 1418, median 1459, max 1521
+  target-aligned probe bracket coverage 11/12 [0.65,0.99]
+  cone brackets (set: coverage, mean width, disagreement flag):
+    {0+2}: 12/12 [0.76,1.00]  width 0.330  flag 12/12
+    {0.5+2}: 12/12 [0.76,1.00]  width 0.254  flag 12/12
+    {0+0.5}: 1/12 [0.01,0.35]  width 0.152  flag 11/12
+    {0+0.5+1+2}: 12/12 [0.76,1.00]  width 0.330  flag 12/12
+    {1+2}: 11/12 [0.65,0.99]  width 0.176  flag 12/12
+  LRC (Prop. 5) per canary set: defined, bias, MAE, max|err|, bootstrap-CI coverage, all mu >= 0, mean R^2, mean cos(beta_first, beta_last), mean |sum w - 1|
+    {0+2}: 12/12  bias -0.060  MAE 0.070  max 0.139  CI cov 1/12 [0.01,0.35] (mean width 0.048)  mu>=0 12/12  R2 0.951  cos 0.963  |sum w-1| 0.018
+    {0.5+2}: 12/12  bias -0.015  MAE 0.033  max 0.093  CI cov 3/12 [0.09,0.53] (mean width 0.035)  mu>=0 12/12  R2 0.951  cos 0.964  |sum w-1| 0.015
+    {0+0.5}: 12/12  bias -0.110  MAE 0.110  max 0.144  CI cov 0/12 [0.00,0.24] (mean width 0.027)  mu>=0 11/12  R2 0.950  cos 0.984  |sum w-1| 0.013
+    {0+0.5+1+2}: 12/12  bias -0.037  MAE 0.049  max 0.091  CI cov 3/12 [0.09,0.53] (mean width 0.049)  mu>=0 7/12  R2 0.961  cos 0.963  |sum w-1| 0.012
+    {1+2}: 12/12  bias +0.033  MAE 0.035  max 0.111  CI cov 3/12 [0.09,0.53] (mean width 0.025)  mu>=0 12/12  R2 0.951  cos 0.956  |sum w-1| 0.021
+
+=== split rho=0.25  n=12  theta_D mean 0.730 (range 0.501-0.867) ===
+  head fidelity r (target, canaries): min [0.983, 0.98, 0.981, 0.984, 0.983]
+  policy matched doses (target, canaries [0.0, 0.5, 1.0, 2.0]): [1.5, 1.0, 1.167, 1.334, 1.667]
+  observed canary d* mean: [1.001, 1.158, 1.317, 1.661]  defined [12, 12, 12, 12]
+  naive                          bias -0.584  MAE 0.584  max|err| 0.632  (defined 12/12)
+  perfect rewrite d=1            bias -0.203  MAE 0.203  max|err| 0.238  (defined 12/12)
+  transplant movable             bias -0.205  MAE 0.205  max|err| 0.240  (defined 12/12)
+  transplant all (reference)     bias -0.000  MAE 0.003  max|err| 0.007  (defined 12/12)
+  outcome model, ridge           bias -0.138  MAE 0.138  max|err| 0.187  (defined 12/12)
+  outcome model, GBM             bias -0.165  MAE 0.165  max|err| 0.225  (defined 12/12)
+  density ratio                  bias -0.161  MAE 0.161  max|err| 0.204  (defined 12/12)
+  target-aligned probe point     bias -0.013  MAE 0.019  max|err| 0.061  (defined 12/12)
+  single-canary point, bias (MAE, defined): gamma=0: -0.203 (0.203, 12/12); gamma=0.5: -0.132 (0.132, 12/12); gamma=1: -0.062 (0.062, 12/12); gamma=2: +0.064 (0.064, 12/12)
+  density-ratio ESS (of 2000): min 349, median 388, max 405
+  target-aligned probe bracket coverage 10/12 [0.55,0.95]
+  cone brackets (set: coverage, mean width, disagreement flag):
+    {0+2}: 12/12 [0.76,1.00]  width 0.339  flag 12/12
+    {0.5+2}: 12/12 [0.76,1.00]  width 0.264  flag 12/12
+    {0+0.5}: 0/12 [0.00,0.24]  width 0.145  flag 12/12
+    {0+0.5+1+2}: 12/12 [0.76,1.00]  width 0.339  flag 12/12
+    {1+2}: 12/12 [0.76,1.00]  width 0.190  flag 12/12
+  LRC (Prop. 5) per canary set: defined, bias, MAE, max|err|, bootstrap-CI coverage, all mu >= 0, mean R^2, mean cos(beta_first, beta_last), mean |sum w - 1|
+    {0+2}: 12/12  bias -0.095  MAE 0.095  max 0.157  CI cov 0/12 [0.00,0.24] (mean width 0.029)  mu>=0 12/12  R2 0.956  cos 0.908  |sum w-1| 0.012
+    {0.5+2}: 12/12  bias -0.082  MAE 0.082  max 0.128  CI cov 0/12 [0.00,0.24] (mean width 0.029)  mu>=0 12/12  R2 0.953  cos 0.940  |sum w-1| 0.015
+    {0+0.5}: 12/12  bias -0.154  MAE 0.154  max 0.217  CI cov 0/12 [0.00,0.24] (mean width 0.024)  mu>=0 11/12  R2 0.949  cos 0.975  |sum w-1| 0.008
+    {0+0.5+1+2}: 12/12  bias -0.089  MAE 0.089  max 0.138  CI cov 0/12 [0.00,0.24] (mean width 0.029)  mu>=0 7/12  R2 0.965  cos 0.908  |sum w-1| 0.008
+    {1+2}: 12/12  bias -0.054  MAE 0.054  max 0.104  CI cov 0/12 [0.00,0.24] (mean width 0.026)  mu>=0 10/12  R2 0.949  cos 0.953  |sum w-1| 0.033
+
+=== v4 rho=0.25  n=12  theta_D mean 0.643 (range 0.415-0.885) ===
+  observed canary d* mean: [0.99, 1.158, 1.305, 1.643]  defined [12, 12, 12, 12]
+  naive                          bias -0.497  MAE 0.497  max|err| 0.569  (defined 12/12)
+  perfect rewrite d=1            bias -0.135  MAE 0.135  max|err| 0.161  (defined 12/12)
+  transplant movable             bias -0.135  MAE 0.135  max|err| 0.161  (defined 12/12)
+  transplant all (reference)     bias +0.001  MAE 0.004  max|err| 0.011  (defined 12/12)
+  outcome model, ridge           bias +0.003  MAE 0.008  max|err| 0.018  (defined 12/12)
+  outcome model, GBM             bias -0.052  MAE 0.052  max|err| 0.083  (defined 12/12)
+  density ratio                  bias -0.011  MAE 0.054  max|err| 0.124  (defined 12/12)
+  target-aligned probe point     bias +0.001  MAE 0.013  max|err| 0.027  (defined 12/12)
+  single-canary point, bias (MAE, defined): gamma=0: -0.139 (0.139, 12/12); gamma=0.5: -0.067 (0.067, 12/12); gamma=1: -0.004 (0.012, 12/12); gamma=2: +0.125 (0.125, 12/12)
+  density-ratio ESS (of 2000): min 4, median 8, max 13
+  target-aligned probe bracket coverage 12/12 [0.76,1.00]
+  cone brackets (set: coverage, mean width, disagreement flag):
+    {0+2}: 12/12 [0.76,1.00]  width 0.341  flag 12/12
+    {0.5+2}: 12/12 [0.76,1.00]  width 0.262  flag 12/12
+    {0+0.5}: 0/12 [0.00,0.24]  width 0.143  flag 12/12
+    {0+0.5+1+2}: 12/12 [0.76,1.00]  width 0.341  flag 12/12
+    {1+2}: 12/12 [0.76,1.00]  width 0.207  flag 12/12
+  LRC (Prop. 5) per canary set: defined, bias, MAE, max|err|, bootstrap-CI coverage, all mu >= 0, mean R^2, mean cos(beta_first, beta_last), mean |sum w - 1|
+    {0+2}: 12/12  bias -0.010  MAE 0.014  max 0.039  CI cov 5/12 [0.19,0.68] (mean width 0.022)  mu>=0 12/12  R2 0.965  cos 0.817  |sum w-1| 0.012
+    {0.5+2}: 12/12  bias -0.007  MAE 0.009  max 0.025  CI cov 7/12 [0.32,0.81] (mean width 0.022)  mu>=0 12/12  R2 0.967  cos 0.896  |sum w-1| 0.014
+    {0+0.5}: 12/12  bias -0.053  MAE 0.053  max 0.083  CI cov 0/12 [0.00,0.24] (mean width 0.024)  mu>=0 1/12  R2 0.942  cos 0.971  |sum w-1| 0.008
+    {0+0.5+1+2}: 12/12  bias -0.007  MAE 0.010  max 0.027  CI cov 7/12 [0.32,0.81] (mean width 0.021)  mu>=0 5/12  R2 0.971  cos 0.817  |sum w-1| 0.009
+    {1+2}: 12/12  bias -0.000  MAE 0.008  max 0.021  CI cov 9/12 [0.47,0.91] (mean width 0.022)  mu>=0 11/12  R2 0.960  cos 0.944  |sum w-1| 0.029
+  check: max |theta_D - theta_D in raw_v4.json| over these organisms = 0.00e+00
+
+=== v4 rho=0.35  n=12  theta_D mean 0.693 (range 0.510-0.818) ===
+  observed canary d* mean: [0.992, 1.255, 1.524, 2.465]  defined [12, 12, 12, 7]
+  naive                          bias -0.544  MAE 0.544  max|err| 0.597  (defined 12/12)
+  perfect rewrite d=1            bias -0.208  MAE 0.208  max|err| 0.243  (defined 12/12)
+  transplant movable             bias -0.209  MAE 0.209  max|err| 0.250  (defined 12/12)
+  transplant all (reference)     bias +0.001  MAE 0.004  max|err| 0.009  (defined 12/12)
+  outcome model, ridge           bias +0.002  MAE 0.008  max|err| 0.027  (defined 12/12)
+  outcome model, GBM             bias -0.052  MAE 0.052  max|err| 0.074  (defined 12/12)
+  density ratio                  bias -0.014  MAE 0.058  max|err| 0.135  (defined 12/12)
+  target-aligned probe point     bias +0.002  MAE 0.007  max|err| 0.019  (defined 12/12)
+  single-canary point, bias (MAE, defined): gamma=0: -0.211 (0.211, 12/12); gamma=0.5: -0.106 (0.106, 12/12); gamma=1: -0.002 (0.012, 12/12); gamma=2: +0.139 (0.139, 7/12)
+  density-ratio ESS (of 2000): min 5, median 9, max 11
+  target-aligned probe bracket coverage 12/12 [0.76,1.00]
+  cone brackets (set: coverage, mean width, disagreement flag):
+    {0+2}: 12/12 [0.76,1.00]  width 0.473  flag 12/12
+    {0.5+2}: 12/12 [0.76,1.00]  width 0.362  flag 12/12
+    {0+0.5}: 0/12 [0.00,0.24]  width 0.182  flag 12/12
+    {0+0.5+1+2}: 12/12 [0.76,1.00]  width 0.473  flag 12/12
+    {1+2}: 12/12 [0.76,1.00]  width 0.249  flag 12/12
+  LRC (Prop. 5) per canary set: defined, bias, MAE, max|err|, bootstrap-CI coverage, all mu >= 0, mean R^2, mean cos(beta_first, beta_last), mean |sum w - 1|
+    {0+2}: 7/12  bias +0.050  MAE 0.050  max 0.091  CI cov 1/7 [0.03,0.51] (mean width 0.032)  mu>=0 7/7  R2 0.967  cos 0.676  |sum w-1| 0.006
+    {0.5+2}: 7/12  bias +0.036  MAE 0.036  max 0.073  CI cov 2/7 [0.08,0.64] (mean width 0.029)  mu>=0 7/7  R2 0.968  cos 0.840  |sum w-1| 0.015
+    {0+0.5}: 12/12  bias -0.052  MAE 0.052  max 0.071  CI cov 0/12 [0.00,0.24] (mean width 0.026)  mu>=0 0/12  R2 0.924  cos 0.946  |sum w-1| 0.010
+    {0+0.5+1+2}: 7/12  bias +0.043  MAE 0.043  max 0.073  CI cov 1/7 [0.03,0.51] (mean width 0.035)  mu>=0 3/7  R2 0.973  cos 0.676  |sum w-1| 0.005
+    {1+2}: 7/12  bias +0.008  MAE 0.026  max 0.040  CI cov 1/7 [0.03,0.51] (mean width 0.028)  mu>=0 7/7  R2 0.957  cos 0.929  |sum w-1| 0.046
+  check: max |theta_D - theta_D in raw_v4.json| over these organisms = 0.00e+00

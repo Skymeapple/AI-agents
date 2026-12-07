@@ -1,0 +1,9 @@
+H = 1 predictor (pass^j = observed pass@1): mean over agents of (pred - obs), 95% interval over bootstrap draws
+train < 1 h, target >=C: pass^2 +0.047 [+0.037, +0.060]; pass^4 +0.082 [+0.063, +0.104]
+train < 1 h, target [C,4C): pass^2 +0.061 [+0.046, +0.078]; pass^4 +0.099 [+0.073, +0.133]
+train < 1 h (no SWAA), target >=C: pass^2 +0.047 [+0.037, +0.060]; pass^4 +0.082 [+0.063, +0.104]
+train < 1 h (no SWAA), target [C,4C): pass^2 +0.061 [+0.046, +0.078]; pass^4 +0.099 [+0.073, +0.133]
+train < 2 h, target >=C: pass^2 +0.042 [+0.030, +0.055]; pass^4 +0.072 [+0.051, +0.098]
+train < 2 h, target [C,4C): pass^2 +0.046 [+0.032, +0.062]; pass^4 +0.082 [+0.056, +0.110]
+train < 4 h, target >=C: pass^2 +0.043 [+0.031, +0.057]; pass^4 +0.076 [+0.052, +0.101]
+train < 4 h, target [C,4C): pass^2 +0.044 [+0.032, +0.057]; pass^4 +0.079 [+0.055, +0.102]

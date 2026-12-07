@@ -1,0 +1,249 @@
+{
+ "ccai": {
+  "av|seen": {
+   "markov": {
+    "cert_in": 0,
+    "cert_out": 43,
+    "k_curve": {
+     "10": 0,
+     "20": 0,
+     "30": 0,
+     "100": 0,
+     "150": 0
+    }
+   },
+   "binom": {
+    "cert_in": 0,
+    "cert_out": 67,
+    "k_curve": {
+     "10": 0,
+     "20": 0,
+     "30": 0,
+     "100": 1,
+     "150": 11
+    }
+   }
+  },
+  "av|decided": {
+   "markov": {
+    "cert_in": 0,
+    "cert_out": 30,
+    "k_curve": {
+     "10": 0,
+     "20": 0,
+     "30": 0,
+     "100": 0,
+     "150": 0
+    }
+   },
+   "binom": {
+    "cert_in": 0,
+    "cert_out": 51,
+    "k_curve": {
+     "10": 0,
+     "20": 0,
+     "30": 0,
+     "100": 1,
+     "150": 1
+    }
+   }
+  }
+ },
+ "opendata_totals": {
+  "count_markov_in": 35,
+  "count_binom_in": 85,
+  "seat_bonf_in": 72,
+  "rank_marginal_in": 40
+ },
+ "planning_mean": [
+  {
+   "m": 100,
+   "rep": 4.5,
+   "rank_in": 0.0,
+   "rank_false": 0.0,
+   "seat_in": 0.0,
+   "seat_false": 0.0,
+   "count_markov_in": 0.0,
+   "count_markov_false": 0.0,
+   "count_binom_in": 0.2,
+   "count_binom_false": 0.1,
+   "ceiling": 15.53
+  },
+  {
+   "m": 200,
+   "rep": 4.5,
+   "rank_in": 0.2,
+   "rank_false": 0.0,
+   "seat_in": 0.6,
+   "seat_false": 0.0,
+   "count_markov_in": 0.2,
+   "count_markov_false": 0.0,
+   "count_binom_in": 1.8,
+   "count_binom_false": 0.0,
+   "ceiling": 22.67
+  },
+  {
+   "m": 400,
+   "rep": 4.5,
+   "rank_in": 2.6,
+   "rank_false": 0.0,
+   "seat_in": 4.6,
+   "seat_false": 0.0,
+   "count_markov_in": 2.2,
+   "count_markov_false": 0.0,
+   "count_binom_in": 7.1,
+   "count_binom_false": 0.0,
+   "ceiling": 29.8
+  },
+  {
+   "m": 800,
+   "rep": 4.5,
+   "rank_in": 8.7,
+   "rank_false": 0.0,
+   "seat_in": 12.6,
+   "seat_false": 0.0,
+   "count_markov_in": 7.5,
+   "count_markov_false": 0.0,
+   "count_binom_in": 14.4,
+   "count_binom_false": 0.0,
+   "ceiling": 36.04
+  },
+  {
+   "m": 1600,
+   "rep": 4.5,
+   "rank_in": 18.2,
+   "rank_false": 0.0,
+   "seat_in": 21.7,
+   "seat_false": 0.0,
+   "count_markov_in": 15.7,
+   "count_markov_false": 0.0,
+   "count_binom_in": 22.6,
+   "count_binom_false": 0.0,
+   "ceiling": 41.24
+  },
+  {
+   "m": 3200,
+   "rep": 4.5,
+   "rank_in": 26.8,
+   "rank_false": 0.0,
+   "seat_in": 29.2,
+   "seat_false": 0.0,
+   "count_markov_in": 24.5,
+   "count_markov_false": 0.0,
+   "count_binom_in": 28.8,
+   "count_binom_false": 0.0,
+   "ceiling": 45.9
+  },
+  {
+   "m": 6400,
+   "rep": 4.5,
+   "rank_in": 32.5,
+   "rank_false": 0.0,
+   "seat_in": 34.9,
+   "seat_false": 0.0,
+   "count_markov_in": 30.4,
+   "count_markov_false": 0.0,
+   "count_binom_in": 33.4,
+   "count_binom_false": 0.0,
+   "ceiling": 49.38
+  }
+ ],
+ "planning_sd": [
+  {
+   "m": 100,
+   "rep": 3.03,
+   "rank_in": 0.0,
+   "rank_false": 0.0,
+   "seat_in": 0.0,
+   "seat_false": 0.0,
+   "count_markov_in": 0.0,
+   "count_markov_false": 0.0,
+   "count_binom_in": 0.42,
+   "count_binom_false": 0.32,
+   "ceiling": 0.0
+  },
+  {
+   "m": 200,
+   "rep": 3.03,
+   "rank_in": 0.42,
+   "rank_false": 0.0,
+   "seat_in": 0.84,
+   "seat_false": 0.0,
+   "count_markov_in": 0.42,
+   "count_markov_false": 0.0,
+   "count_binom_in": 1.69,
+   "count_binom_false": 0.0,
+   "ceiling": 0.0
+  },
+  {
+   "m": 400,
+   "rep": 3.03,
+   "rank_in": 2.12,
+   "rank_false": 0.0,
+   "seat_in": 2.46,
+   "seat_false": 0.0,
+   "count_markov_in": 2.35,
+   "count_markov_false": 0.0,
+   "count_binom_in": 2.02,
+   "count_binom_false": 0.0,
+   "ceiling": 0.0
+  },
+  {
+   "m": 800,
+   "rep": 3.03,
+   "rank_in": 1.89,
+   "rank_false": 0.0,
+   "seat_in": 1.84,
+   "seat_false": 0.0,
+   "count_markov_in": 1.78,
+   "count_markov_false": 0.0,
+   "count_binom_in": 1.78,
+   "count_binom_false": 0.0,
+   "ceiling": 0.0
+  },
+  {
+   "m": 1600,
+   "rep": 3.03,
+   "rank_in": 1.4,
+   "rank_false": 0.0,
+   "seat_in": 2.16,
+   "seat_false": 0.0,
+   "count_markov_in": 1.89,
+   "count_markov_false": 0.0,
+   "count_binom_in": 1.51,
+   "count_binom_false": 0.0,
+   "ceiling": 0.0
+  },
+  {
+   "m": 3200,
+   "rep": 3.03,
+   "rank_in": 1.23,
+   "rank_false": 0.0,
+   "seat_in": 1.48,
+   "seat_false": 0.0,
+   "count_markov_in": 2.59,
+   "count_markov_false": 0.0,
+   "count_binom_in": 1.48,
+   "count_binom_false": 0.0,
+   "ceiling": 0.0
+  },
+  {
+   "m": 6400,
+   "rep": 3.03,
+   "rank_in": 1.9,
+   "rank_false": 0.0,
+   "seat_in": 1.85,
+   "seat_false": 0.0,
+   "count_markov_in": 1.65,
+   "count_markov_false": 0.0,
+   "count_binom_in": 1.9,
+   "count_binom_false": 0.0,
+   "ceiling": 0.0
+  }
+ ],
+ "size_max_per_tied": {
+  "binom": 0.007288135593220338,
+  "markov": 0.0012698412698412698
+ },
+ "runtime_sec": 55.24998092651367
+}

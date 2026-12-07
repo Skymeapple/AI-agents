@@ -1,0 +1,39 @@
+Cross-agent forecast (fold design) with thinned reference runs on long tasks; mean over held-out agents of (pred - obs) pass@1 and MAE (4-agents: averaged over 5 random choices of reference agents).
+
+train cut 1 h, target >=C
+  all        reference agents 16: bias +0.038  MAE 0.071
+  one-run    reference agents 16: bias +0.026  MAE 0.069
+  weak-only  reference agents  6: bias +0.134  MAE 0.138
+  none       reference agents  0: bias +0.086  MAE 0.098
+  4-agents   reference agents  4: bias +0.050  MAE 0.081
+
+train cut 1 h, target [C,4C)
+  all        reference agents 16: bias +0.028  MAE 0.077
+  one-run    reference agents 16: bias +0.035  MAE 0.085
+  weak-only  reference agents  6: bias +0.108  MAE 0.127
+  none       reference agents  0: bias +0.102  MAE 0.110
+  4-agents   reference agents  4: bias +0.043  MAE 0.083
+
+train cut 4 h, target >=C
+  all        reference agents 16: bias +0.007  MAE 0.052
+  one-run    reference agents 16: bias +0.001  MAE 0.043
+  weak-only  reference agents  8: bias +0.045  MAE 0.067
+  none       reference agents  0: bias +0.027  MAE 0.059
+  4-agents   reference agents  4: bias +0.020  MAE 0.056
+
+train cut 4 h, target [C,4C)
+  all        reference agents 16: bias +0.007  MAE 0.055
+  one-run    reference agents 16: bias -0.001  MAE 0.047
+  weak-only  reference agents  8: bias +0.040  MAE 0.066
+  none       reference agents  0: bias +0.020  MAE 0.057
+  4-agents   reference agents  4: bias +0.018  MAE 0.059
+
+Fisher information about a task's log-hazard location per run, I(p) = p (log p)^2 / (1 - p):
+  p = 0.5    I = 0.480
+  p = 0.3    I = 0.621
+  p = 0.2    I = 0.648
+  p = 0.1    I = 0.589
+  p = 0.05   I = 0.472
+  p = 0.02   I = 0.312
+  p = 0.01   I = 0.214
+  p = 0.001  I = 0.048

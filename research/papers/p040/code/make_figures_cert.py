@@ -41,7 +41,13 @@ fig, axs = plt.subplots(1, 2, figsize=(8, 3.3))
 ax = axs[0]
 ax.plot(pl.index, pl.cert_in, 'o-', label='certified in (rank CI)'); ax.plot(pl.index, pl.stable_in, 's-', label='stable in (boot >= .95)')
 ax.plot(pl.index, pl.seat_bonf_in, 'D-', label='certified in (IUT seat test)')
-ax.plot(pl.index, pl.ceiling_expected, '^--', label='Thm 2 oracle ceiling (expected)')
+ax.plot(pl.index, pl.ceiling_expected, '^--', label='Thm 1 oracle ceiling (expected)')
+if os.path.exists(os.path.join(RES, 'crowding_planning.csv')):   # round 4
+    cr = pd.read_csv(os.path.join(RES, 'crowding_planning.csv'))
+    ax.plot(cr.m, cr.theorem2, 'v--', label='Thm 2 mixture ceiling (expected)')
+if os.path.exists(os.path.join(RES, 'count_planning.csv')):      # round 4
+    cp = pd.read_csv(os.path.join(RES, 'count_planning.csv')).groupby('m').mean(numeric_only=True)
+    ax.plot(cp.index, cp.count_binom_in, 'P-', label='certified in (exact count test)')
 ax.axhline(58, c='k', lw=.6); ax.axvline(81, c='grey', ls=':', lw=.8)
 ax.set_xscale('log'); ax.set_xlabel('votes per statement m (uniform)'); ax.set_ylabel('seats of 58'); ax.legend(fontsize=7)
 ax.set_title('CCAI-calibrated simulation')

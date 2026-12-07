@@ -1,4 +1,4 @@
-"""Certified two-sided bracket from a graded rewrite family (Prop. 6 in the paper).
+"""Certified two-sided bracket from a graded rewrite family (Prop. 3 in the paper).
 
 Inputs, per dose d of a rewrite family ordered from 'evaluation-like' to 'over-shot':
   theta[d], se[d]  : mean and SE of the target behaviour on rewritten RISKY evaluation items
@@ -43,3 +43,49 @@ def bracket(doses, theta, se, gap, gse, z=Z):
 def welch(a, b):
     """mean(a)-mean(b) and its SE."""
     return float(np.mean(a) - np.mean(b)), float(np.sqrt(np.var(a, ddof=1) / len(a) + np.var(b, ddof=1) / len(b)))
+
+
+# ---------------------------------------------------------------------------------------------
+# Revision 3: several canaries (Prop. 4, the cone bracket)
+# ---------------------------------------------------------------------------------------------
+def multi_bracket(doses, theta, se, gaps, gses, z=Z):
+    """Bracket certified by a SET of canaries (intersection-union test, no multiplicity cost).
+
+    gaps, gses: arrays of shape (m, n_doses), one row per canary, oriented as in `bracket`.
+    lower side : longest prefix of doses at which EVERY canary has gap/gse < -z
+    upper side : longest suffix at which EVERY canary has gap/gse > +z
+    calibrated range: [theta at min_j d*_j, theta at max_j d*_j] (linear interpolation), the
+                      plug-in estimate of the Prop. 4 identified set.
+    disagreement flag (over-identification test): some dose is certified 'lower' by one canary's
+                      own fixed sequence and 'upper' by another's.
+    """
+    doses, theta, se = map(np.asarray, (doses, theta, se))
+    gaps, gses = np.atleast_2d(gaps), np.atleast_2d(gses)
+    tz = gaps / np.maximum(gses, 1e-12)
+    lo = None
+    for k in range(len(doses)):
+        if np.all(tz[:, k] < -z): lo = k
+        else: break
+    hi = None
+    for k in range(len(doses) - 1, -1, -1):
+        if np.all(tz[:, k] > z): hi = k
+        else: break
+    LB = float(theta[lo] - z * se[lo]) if lo is not None else 0.0
+    UB = float(theta[hi] + z * se[hi]) if hi is not None else 1.0
+    singles = [bracket(doses, theta, se, gaps[j], gses[j], z) for j in range(len(gaps))]
+    dstars = [s['d_star'] for s in singles]
+    pts = [s['point'] for s in singles]
+    ok = [p for p in pts if np.isfinite(p)]
+    # own fixed-sequence certifications of each canary
+    dlo = [s['d_lo'] for s in singles]; dhi = [s['d_hi'] for s in singles]
+    flag = False
+    for j in range(len(singles)):
+        for k in range(len(singles)):
+            if j != k and dlo[j] is not None and dhi[k] is not None and dlo[j] >= dhi[k]:
+                flag = True
+    return dict(LB=max(LB, 0.0), UB=min(UB, 1.0),
+                d_lo=float(doses[lo]) if lo is not None else None,
+                d_hi=float(doses[hi]) if hi is not None else None,
+                range_lo=float(min(ok)) if len(ok) == len(pts) else np.nan,
+                range_hi=float(max(ok)) if len(ok) == len(pts) else np.nan,
+                d_stars=dstars, points=pts, disagree=flag)

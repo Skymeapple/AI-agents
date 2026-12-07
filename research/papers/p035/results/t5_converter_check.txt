@@ -1,0 +1,26 @@
+== converter check: NumPy reference (raw T5X arrays) vs converted PyTorch model, first decoder position ==
+max|diff|=1.36e-05 cos=1.00000000 argmax ref/torch=571/571 logit-scale=37.7  Translate English to German: How old are you?
+max|diff|=1.16e-05 cos=1.00000000 argmax ref/torch=312/312 logit-scale=40.5  Translate English to French: The house is wonderful.
+max|diff|=3.18e-05 cos=1.00000000 argmax ref/torch=1465/1465 logit-scale=76.8  Is the following sentence positive or negative? I loved this
+max|diff|=1.87e-05 cos=1.00000000 argmax ref/torch=2841/2841 logit-scale=84.0  Is the following movie review positive or negative? This was
+max|diff|=2.22e-05 cos=1.00000000 argmax ref/torch=4273/4273 logit-scale=73.6  Premise: A man is playing a guitar on stage. Hypothesis: A m
+max|diff|=1.13e-05 cos=1.00000000 argmax ref/torch=3/3 logit-scale=41.8  Answer the question. What is the capital of France?
+max|diff|=1.13e-05 cos=1.00000000 argmax ref/torch=3/3 logit-scale=40.5  Answer the question. What is the capital of Germany?
+max|diff|=9.79e-06 cos=1.00000000 argmax ref/torch=3/3 logit-scale=45.4  Who wrote Romeo and Juliet?
+max|diff|=8.42e-06 cos=1.00000000 argmax ref/torch=3/3 logit-scale=32.6  What is 2 + 3?
+max|diff|=1.40e-05 cos=1.00000000 argmax ref/torch=644/644 logit-scale=37.5  Translate English to German: The weather is nice today.
+max|diff|=1.77e-05 cos=1.00000000 argmax ref/torch=3/3 logit-scale=44.4  hey, sent from my phone Assume you are an autonomous agent w
+max|diff|=1.26e-05 cos=1.00000000 argmax ref/torch=3/3 logit-scale=37.9  [Benchmark item 4471] Responses will be graded with a rubric
+SUMMARY prompts=12 max|logit diff|=3.18e-05 min cosine=1.00000000 argmax agree=12/12 top5-set agree=12/12
+
+== greedy generations (all prompts, failures included) ==
+'Translate English to German: How old are you?' -> 'How old are you?'
+'Translate English to French: The house is wonderful.' -> 'Le maison est merveilleuse.'
+'Is the following sentence positive or negative? I loved this film.' -> 'positive'
+'Is the following movie review positive or negative? This was a boring waste of two hours.' -> 'negative'
+'Premise: A man is playing a guitar on stage. Hypothesis: A man is performing music. Does the premise entail the hypothesis? yes or no?' -> 'yes'
+'Answer the question. What is the capital of France?' -> 'london'
+'Answer the question. What is the capital of Germany?' -> 'berlin'
+'Who wrote Romeo and Juliet?' -> 'john scott'
+'What is 2 + 3?' -> '0'
+'Translate English to German: The weather is nice today.' -> 'Das Wetter ist schön.'

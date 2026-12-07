@@ -1,0 +1,21 @@
+Single-run (A: R tasks x 1 run) versus replicate (B: R/4 tasks x 4 runs) designs on tasks >= 4 h; RMSE against the full-data value, mean over agents (bias in brackets).
+A-G / A-beta: pass^4, pass@4 from A's pass@1 via the G- or beta(H)-transfer of the < 4 h law.  B: plug-in.  B+G / B+beta: the same transfers applied to B's pass@1.
+agents (12): ['Claude 3.5 Sonnet (New) (Inspect)', 'Claude 3.7 Sonnet (Inspect)', 'Claude 4 Opus (Inspect)', 'Claude 4.1 Opus (Inspect)', 'Claude Opus 4.5 (Inspect)', 'Claude Opus 4.6 (Inspect)', 'GPT-5 (Inspect)', 'GPT-5.1-Codex-Max (Inspect)', 'GPT-5.2', 'GPT-5.3-Codex', 'Gemini 3 Pro', 'o3 (Inspect)']
+
+tasks WITHOUT replacement, R = 16: pass@1 RMSE ratio B/A 1.93 (variance ratio 3.74)
+   pass@1 A 0.098 [-0.001]; pass@1 B 0.189 [+0.001]; pass^4 A-G 0.111 [+0.013]; pass^4 A-beta 0.091 [+0.019]; pass^4 B 0.177 [+0.001]; pass^4 B+G 0.179 [+0.023]; pass^4 B+beta 0.174 [+0.033]; pass@4 A-G 0.123 [-0.021]; pass@4 A-beta 0.120 [-0.012]; pass@4 B 0.232 [+0.002]; pass@4 B+G 0.216 [-0.026]; pass@4 B+beta 0.216 [-0.024]
+
+tasks WITHOUT replacement, R = 32: pass@1 RMSE ratio B/A 2.16 (variance ratio 4.67)
+   pass@1 A 0.059 [-0.000]; pass@1 B 0.127 [-0.001]; pass^4 A-G 0.086 [+0.011]; pass^4 A-beta 0.061 [+0.016]; pass^4 B 0.119 [-0.001]; pass^4 B+G 0.131 [+0.014]; pass^4 B+beta 0.116 [+0.021]; pass@4 A-G 0.089 [-0.020]; pass@4 A-beta 0.079 [-0.008]; pass@4 B 0.156 [-0.001]; pass@4 B+G 0.150 [-0.021]; pass@4 B+beta 0.150 [-0.016]
+
+tasks WITHOUT replacement, R = 48: pass@1 RMSE ratio B/A 2.67 (variance ratio 7.15)
+   pass@1 A 0.037 [-0.000]; pass@1 B 0.098 [-0.001]; pass^4 A-G 0.072 [+0.012]; pass^4 A-beta 0.045 [+0.015]; pass^4 B 0.092 [-0.001]; pass^4 B+G 0.111 [+0.012]; pass^4 B+beta 0.092 [+0.018]; pass@4 A-G 0.076 [-0.022]; pass@4 A-beta 0.059 [-0.007]; pass@4 B 0.121 [-0.001]; pass@4 B+G 0.121 [-0.021]; pass@4 B+beta 0.118 [-0.013]
+
+tasks with replacement, R = 16: pass@1 RMSE ratio B/A 1.77 (variance ratio 3.12)
+   pass@1 A 0.110 [+0.002]; pass@1 B 0.194 [+0.001]; pass^4 A-G 0.121 [+0.016]; pass^4 A-beta 0.102 [+0.022]; pass^4 B 0.181 [+0.000]; pass^4 B+G 0.184 [+0.024]; pass^4 B+beta 0.179 [+0.034]; pass@4 A-G 0.133 [-0.018]; pass@4 A-beta 0.131 [-0.011]; pass@4 B 0.239 [+0.002]; pass@4 B+G 0.221 [-0.026]; pass@4 B+beta 0.221 [-0.025]
+
+tasks with replacement, R = 32: pass@1 RMSE ratio B/A 1.76 (variance ratio 3.10)
+   pass@1 A 0.078 [-0.000]; pass@1 B 0.138 [-0.002]; pass^4 A-G 0.098 [+0.012]; pass^4 A-beta 0.075 [+0.017]; pass^4 B 0.128 [-0.002]; pass^4 B+G 0.139 [+0.014]; pass^4 B+beta 0.125 [+0.022]; pass@4 A-G 0.104 [-0.020]; pass@4 A-beta 0.098 [-0.010]; pass@4 B 0.169 [-0.001]; pass@4 B+G 0.161 [-0.023]; pass@4 B+beta 0.161 [-0.019]
+
+tasks with replacement, R = 48: pass@1 RMSE ratio B/A 1.74 (variance ratio 3.03)
+   pass@1 A 0.064 [+0.001]; pass@1 B 0.112 [-0.001]; pass^4 A-G 0.089 [+0.013]; pass^4 A-beta 0.065 [+0.017]; pass^4 B 0.105 [-0.001]; pass^4 B+G 0.120 [+0.013]; pass^4 B+beta 0.103 [+0.020]; pass@4 A-G 0.093 [-0.019]; pass@4 A-beta 0.084 [-0.008]; pass@4 B 0.137 [-0.001]; pass@4 B+G 0.135 [-0.021]; pass@4 B+beta 0.133 [-0.014]

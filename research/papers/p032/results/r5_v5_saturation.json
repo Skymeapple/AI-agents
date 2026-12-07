@@ -1,0 +1,23 @@
+{
+ "gamma": [
+  0.0001,
+  0.001,
+  0.01,
+  0.1
+ ],
+ "r_at_409600": [
+  120,
+  49,
+  20,
+  8
+ ],
+ "B_per_elo_at_409600": [
+  0.96533203125,
+  0.36403076171875,
+  0.13720703125,
+  0.05203125
+ ],
+ "saturation_exponent_r_gamma_1e-4_to_1e-1": 0.39174398615315775,
+ "saturation_exponent_B_per_elo_gamma_1e-4_to_1e-1": 0.4228999089279959,
+ "note": "r4_u2 fields saturation_exponent_* fit all gamma > 0 including the unsaturated 1e-6 and 1e-8; the paper quotes this restricted fit"
+}

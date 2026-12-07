@@ -1,0 +1,294 @@
+{
+ "rows": [
+  {
+   "Delta": 400,
+   "target_opt_window": {
+    "design": {
+     "B": 18,
+     "n": 6,
+     "k": 4
+    },
+    "E_compromised_intermediate": 0.66558821154565,
+    "max_level_compromise": 0.2069884753249968,
+    "strict_success": 0.5140951117320716,
+    "target_success": 0.9013836841012473
+   },
+   "target_opt_panel": {
+    "design": {
+     "B": 16,
+     "n": 2,
+     "r": 8
+    },
+    "E_compromised_intermediate": 0.04808512483832461,
+    "strict_success": 0.906141929554068,
+    "target_success": 0.906141929554068
+   },
+   "strict_min_window": {
+    "B": Infinity,
+    "n": null,
+    "k": null
+   },
+   "strict_min_panel": {
+    "B": 16.0,
+    "n": 2.0,
+    "r": 8
+   }
+  },
+  {
+   "Delta": 800,
+   "target_opt_window": {
+    "design": {
+     "B": 45,
+     "n": 11,
+     "k": 5
+    },
+    "E_compromised_intermediate": 1.1951786678489438,
+    "max_level_compromise": 0.21277363475384464,
+    "strict_success": 0.33480940540374393,
+    "target_success": 0.9008143191709994
+   },
+   "target_opt_panel": {
+    "design": {
+     "B": 56,
+     "n": 4,
+     "r": 14
+    },
+    "E_compromised_intermediate": 0.14881695510684412,
+    "strict_success": 0.9028564926342241,
+    "target_success": 0.9028564926342241
+   },
+   "strict_min_window": {
+    "B": Infinity,
+    "n": null,
+    "k": null
+   },
+   "strict_min_panel": {
+    "B": 56.0,
+    "n": 4.0,
+    "r": 14
+   }
+  },
+  {
+   "Delta": 1600,
+   "target_opt_window": {
+    "design": {
+     "B": 102,
+     "n": 27,
+     "k": 4
+    },
+    "E_compromised_intermediate": 2.4958040277958227,
+    "max_level_compromise": 0.20007669244199214,
+    "strict_success": 0.13417072572674468,
+    "target_success": 0.9027559321681744
+   },
+   "target_opt_panel": {
+    "design": {
+     "B": 198,
+     "n": 9,
+     "r": 22
+    },
+    "E_compromised_intermediate": 0.40087431123188044,
+    "strict_success": 0.9016660182197385,
+    "target_success": 0.9016660182197385
+   },
+   "strict_min_window": {
+    "B": Infinity,
+    "n": null,
+    "k": null
+   },
+   "strict_min_panel": {
+    "B": 198.0,
+    "n": 9.0,
+    "r": 22
+   }
+  },
+  {
+   "Delta": 3200,
+   "target_opt_window": {
+    "design": {
+     "B": 230,
+     "n": 48,
+     "k": 5
+    },
+    "E_compromised_intermediate": 4.462973253038687,
+    "max_level_compromise": 0.2069884753249968,
+    "strict_success": 0.02727843230223637,
+    "target_success": 0.9024112256741438
+   },
+   "target_opt_panel": {
+    "design": {
+     "B": 684,
+     "n": 19,
+     "r": 36
+    },
+    "E_compromised_intermediate": 0.9159725037161079,
+    "strict_success": 0.9000706823213569,
+    "target_success": 0.9000706823213569
+   },
+   "strict_min_window": {
+    "B": Infinity,
+    "n": null,
+    "k": null
+   },
+   "strict_min_panel": {
+    "B": 684.0,
+    "n": 19.0,
+    "r": 36
+   }
+  },
+  {
+   "Delta": 6400,
+   "target_opt_window": {
+    "design": {
+     "B": 500,
+     "n": 102,
+     "k": 5
+    },
+    "E_compromised_intermediate": 9.013420261794092,
+    "max_level_compromise": 0.2033075275396934,
+    "strict_success": 0.0010416917321249084,
+    "target_success": 0.9016572170832092
+   },
+   "target_opt_panel": {
+    "design": {
+     "B": 2378,
+     "n": 41,
+     "r": 58
+    },
+    "E_compromised_intermediate": 2.031871819615402,
+    "strict_success": 0.9001976209337899,
+    "target_success": 0.9001976209337899
+   },
+   "strict_min_window": {
+    "B": Infinity,
+    "n": null,
+    "k": null
+   },
+   "strict_min_panel": {
+    "B": 2378.0,
+    "n": 41.0,
+    "r": 58
+   }
+  },
+  {
+   "Delta": 12800,
+   "target_opt_window": {
+    "design": {
+     "B": 1090,
+     "n": 220,
+     "k": 5
+    },
+    "E_compromised_intermediate": 18.62000799577301,
+    "max_level_compromise": 0.19908589343332372,
+    "strict_success": 1.7024394793629809e-06,
+    "target_success": 0.9001526653453915
+   },
+   "target_opt_panel": {
+    "design": {
+     "B": 8256,
+     "n": 86,
+     "r": 96
+    },
+    "E_compromised_intermediate": 4.287709686500302,
+    "strict_success": 0.9008576657108311,
+    "target_success": 0.9008576657108311
+   },
+   "strict_min_window": {
+    "B": Infinity,
+    "n": null,
+    "k": null
+   },
+   "strict_min_panel": {
+    "B": 8217.0,
+    "n": 83.0,
+    "r": 99
+   }
+  },
+  {
+   "Delta": 25600,
+   "target_opt_window": {
+    "design": {
+     "B": 2420,
+     "n": 486,
+     "k": 5
+    },
+    "E_compromised_intermediate": 38.94554056228674,
+    "max_level_compromise": 0.19407942115715193,
+    "strict_success": 5.582061482680359e-12,
+    "target_success": 0.9002014626099304
+   },
+   "target_opt_panel": {
+    "design": {
+     "B": 28272,
+     "n": 186,
+     "r": 152
+    },
+    "E_compromised_intermediate": 9.397766779187283,
+    "strict_success": 0.900161783291294,
+    "target_success": 0.900161783291294
+   },
+   "strict_min_window": {
+    "B": Infinity,
+    "n": null,
+    "k": null
+   },
+   "strict_min_panel": {
+    "B": 28282.0,
+    "n": 179.0,
+    "r": 158
+   }
+  }
+ ],
+ "summary": {
+  "strict_window_B": [
+   Infinity,
+   Infinity,
+   Infinity,
+   Infinity,
+   Infinity,
+   Infinity,
+   Infinity
+  ],
+  "strict_panel_B": [
+   16.0,
+   56.0,
+   198.0,
+   684.0,
+   2378.0,
+   8217.0,
+   28282.0
+  ],
+  "strict_window_slope_last4": null,
+  "strict_panel_slope_last4": 1.789809508334729,
+  "E_comp_window": [
+   0.66558821154565,
+   1.1951786678489438,
+   2.4958040277958227,
+   4.462973253038687,
+   9.013420261794092,
+   18.62000799577301,
+   38.94554056228674
+  ],
+  "n_window": [
+   6,
+   11,
+   27,
+   48,
+   102,
+   220,
+   486
+  ],
+  "strict_of_window_opt": [
+   0.5140951117320716,
+   0.33480940540374393,
+   0.13417072572674468,
+   0.02727843230223637,
+   0.0010416917321249084,
+   1.7024394793629809e-06,
+   5.582061482680359e-12
+  ]
+ },
+ "rho": 0.5,
+ "tau": 0.0,
+ "eps": 0.1
+}

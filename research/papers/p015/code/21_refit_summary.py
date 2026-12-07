@@ -7,7 +7,9 @@ import pandas as pd
 from common import *
 import fastnp
 
-D = pd.read_csv(f"{RES}/refit_boot_draws.csv")
+import glob
+D = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(f"{RES}/refit_boot_draws*.csv"))], ignore_index=True)
+D = D.drop_duplicates(["draw", "alias", "cut", "exclSWAA", "band", "nn"])
 B = D.draw.nunique() - 1
 L = [f"Full family-cluster bootstrap with refitting of every training model: {B} resamples of the 79 families "
      f"(shared by all agents) + original data (draw 0). 95% percentile intervals. Errors are mean over agents of (pred - obs)."]
@@ -96,14 +98,15 @@ ax[0].set_title("(a) location: pass@1 does not extrapolate")
 ax[1].set_xlabel("observed pass^4"); ax[1].set_ylabel("predicted pass^4 given observed pass@1")
 ax[1].set_title("(b) shape: replicate structure transfers")
 ax[0].legend(fontsize=7, loc="upper left"); ax[1].legend(fontsize=6, loc="upper left")
-Dd = pd.read_csv(f"{RES}/design_compare.csv")
-for est, tru, lab, st in (("A_beta_p4all", "T_p4all", "pass^4, 1 run x R tasks + transfer", "-o"),
+Dd = pd.read_csv(f"{RES}/design_repl.csv")
+Dd = Dd[Dd.repl]  # round 4: new long tasks sampled with replacement (23_design_repl.py)
+for est, tru, lab, st in (("A_beta_p4all", "T_p4all", "pass^4, 1 run x R tasks + beta(H) transfer", "-o"),
                           ("B_p4all", "T_p4all", "pass^4, 4 runs x R/4 tasks", "--o"),
-                          ("A_beta_p4any", "T_p4any", "pass@4, 1 run x R tasks + transfer", "-s"),
+                          ("A_beta_p4any", "T_p4any", "pass@4, 1 run x R tasks + beta(H) transfer", "-s"),
                           ("B_p4any", "T_p4any", "pass@4, 4 runs x R/4 tasks", "--s")):
     r = Dd.assign(e2=(Dd[est] - Dd[tru]) ** 2).groupby(["R", "alias"]).e2.mean().pow(0.5).groupby("R").mean()
     ax[2].plot(r.index, r.values, st, label=lab)
-ax[2].set_xlabel("budget R (new runs on tasks >= 4 h)"); ax[2].set_ylabel("RMSE (mean over 12 agents)")
+ax[2].set_xlabel("budget R (new runs on tasks >= 4 h, tasks drawn with replacement)"); ax[2].set_ylabel("RMSE (mean over 12 agents)")
 ax[2].set_title("(c) design: spend long-task runs on new tasks"); ax[2].legend(fontsize=7)
 plt.tight_layout()
 plt.savefig(f"{RES}/fig_transfer.png", dpi=130)

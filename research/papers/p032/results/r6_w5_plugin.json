@@ -1,0 +1,54 @@
+{
+ "rows": [
+  {
+   "benchmark": "mmlu",
+   "rho_between": 0.5576017248282952,
+   "rho_within": 0.7298338475841468,
+   "panel_exponent": 3.7014259227438315,
+   "E_star": 2.7650594653196596,
+   "cross_bound": 2.260406642887288,
+   "b_opt": 0.04303678714875041,
+   "width_exponent": 0.07282819690521247
+  },
+  {
+   "benchmark": "arc",
+   "rho_between": 0.7732333731976474,
+   "rho_within": 0.8632012111929134,
+   "panel_exponent": 7.310006241430967,
+   "E_star": 6.177922079935761,
+   "cross_bound": 4.409819972634639,
+   "b_opt": 0.012603501464827443,
+   "width_exponent": 0.0644476820639352
+  },
+  {
+   "benchmark": "hellaswag",
+   "rho_between": 0.8952575054607822,
+   "rho_within": 0.9343638949608613,
+   "panel_exponent": 15.235517089316938,
+   "E_star": 14.122701207548399,
+   "cross_bound": 9.547223449271383,
+   "b_opt": 0.002598568767446404,
+   "width_exponent": 0.034011859347044475
+  },
+  {
+   "benchmark": "winogrande",
+   "rho_between": 0.6158984940075064,
+   "rho_within": 0.7841044613823122,
+   "panel_exponent": 4.631869682915589,
+   "E_star": 3.4257342809944418,
+   "cross_bound": 2.603478467016328,
+   "b_opt": 0.038254556155949124,
+   "width_exponent": 0.08937633619955393
+  },
+  {
+   "benchmark": "gsm8k",
+   "rho_between": 0.39833553597486976,
+   "rho_within": 0.5661251855605525,
+   "panel_exponent": 2.3048122793021952,
+   "E_star": 1.8069155945852673,
+   "cross_bound": 1.6620559461165585,
+   "b_opt": 0.04678768843602483,
+   "width_exponent": 0.036066258564840345
+  }
+ ]
+}

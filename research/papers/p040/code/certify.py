@@ -203,7 +203,7 @@ def seat_test(full, T, k, alpha=0.05, m=None, calib='bonf'):
 
 
 def np_ceiling(p, m, k, alpha=0.05):
-    """Theorem 2 (oracle ceiling).  For each true top-k statement s, the largest power any
+    """Theorem 1 (oracle ceiling; called Theorem 2 in round-2 drafts, hence the JSON key names).  For each true top-k statement s, the largest power any
     per-statement level-alpha procedure can have for certifying s in the top-k, under
     independent Bernoulli(p_s) votes: the exact randomized UMP one-sided binomial test of
     p = q_s against p_s with m_s votes (q_s = k-th largest of the other rates).

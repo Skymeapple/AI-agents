@@ -1,0 +1,25 @@
+Success on a random suite task at 8/16/40 h with location free below 4 h and a power law (elasticity k_long) only above 4 h.  Point = profile maximum; range = over k_long in the 95% profile interval.  Round-3 single-power-law LR bounds (Table 5) for comparison.
+Claude Opus 4.6 (Inspect)      all    k_long 4.00 [2.50, 4.00] (edge); S(8h) 0.60 [0.58, 0.60]; S(16h) 0.29 [0.29, 0.40]; S(40h) 0.10 [0.10, 0.17]  | round 3 40h LR bound [0.09, 0.42]
+Claude Opus 4.5 (Inspect)      all    k_long 1.25 [1.25, 3.75]; S(8h) 0.44 [0.41, 0.44]; S(16h) 0.38 [0.27, 0.38]; S(40h) 0.29 [0.02, 0.29]  | round 3 40h LR bound [0.04, 0.34]
+GPT-5.2                        all    k_long 3.25 [1.25, 4.00] (edge); S(8h) 0.50 [0.48, 0.51]; S(16h) 0.36 [0.34, 0.43]; S(40h) 0.10 [0.02, 0.34]  | round 3 40h LR bound [0.06, 0.38]
+GPT-5.3-Codex                  all    k_long 4.00 [3.00, 4.00] (edge); S(8h) 0.44 [0.44, 0.44]; S(16h) 0.23 [0.23, 0.26]; S(40h) 0.02 [0.02, 0.05]  | round 3 40h LR bound [0.02, 0.31]
+GPT-5.1-Codex-Max (Inspect)    all    k_long 4.00 [2.00, 4.00] (edge); S(8h) 0.36 [0.36, 0.39]; S(16h) 0.14 [0.14, 0.24]; S(40h) 0.00 [0.00, 0.11]  | round 3 40h LR bound [0.00, 0.28]
+Gemini 3 Pro                   all    k_long 2.75 [0.00, 4.00] (edge); S(8h) 0.34 [0.33, 0.36]; S(16h) 0.23 [0.21, 0.36]; S(40h) 0.02 [0.00, 0.36]  | round 3 40h LR bound [0.03, 0.21]
+GPT-5 (Inspect)                all    k_long 3.25 [0.50, 4.00] (edge); S(8h) 0.37 [0.37, 0.38]; S(16h) 0.23 [0.22, 0.34]; S(40h) 0.02 [0.00, 0.31]  | round 3 40h LR bound [0.00, 0.30]
+Claude Opus 4.6 (Inspect)      noSWAA k_long 4.00 [2.50, 4.00] (edge); S(8h) 0.55 [0.55, 0.55]; S(16h) 0.28 [0.28, 0.38]; S(40h) 0.10 [0.10, 0.17]  | round 3 40h LR bound [0.03, 0.36]
+Claude Opus 4.5 (Inspect)      noSWAA k_long 4.00 [0.50, 4.00] (edge); S(8h) 0.40 [0.40, 0.41]; S(16h) 0.24 [0.24, 0.38]; S(40h) 0.08 [0.08, 0.35]  | round 3 40h LR bound [0.01, 0.30]
+GPT-5.2                        noSWAA k_long 4.00 [1.50, 4.00] (edge); S(8h) 0.51 [0.49, 0.51]; S(16h) 0.34 [0.34, 0.43]; S(40h) 0.05 [0.05, 0.30]  | round 3 40h LR bound [0.01, 0.35]
+GPT-5.3-Codex                  noSWAA k_long 4.00 [3.25, 4.00] (edge); S(8h) 0.45 [0.45, 0.45]; S(16h) 0.24 [0.24, 0.26]; S(40h) 0.02 [0.02, 0.05]  | round 3 40h LR bound [0.01, 0.26]
+GPT-5.1-Codex-Max (Inspect)    noSWAA k_long 4.00 [2.00, 4.00] (edge); S(8h) 0.37 [0.37, 0.38]; S(16h) 0.17 [0.17, 0.23]; S(40h) 0.07 [0.07, 0.14]  | round 3 40h LR bound [0.00, 0.28]
+Gemini 3 Pro                   noSWAA k_long 3.00 [0.25, 4.00] (edge); S(8h) 0.34 [0.33, 0.36]; S(16h) 0.22 [0.21, 0.35]; S(40h) 0.02 [0.01, 0.33]  | round 3 40h LR bound [0.00, 0.16]
+GPT-5 (Inspect)                noSWAA k_long 3.50 [0.50, 4.00] (edge); S(8h) 0.36 [0.36, 0.37]; S(16h) 0.22 [0.22, 0.34]; S(40h) 0.01 [0.01, 0.30]  | round 3 40h LR bound [0.00, 0.30]
+
+Out-of-window, train < 4 h -> all targets >= 4 h (draw 0): obs, NPMLE forecast, error; round-2 NPMLE LR bound for the target mean (does it contain the observed mean?)
+  Claude Opus 4.6 (Inspect)      obs 0.56 pred 0.62 err +0.06 | LR bound [0.30, 0.77] contains obs: True
+  Claude Opus 4.5 (Inspect)      obs 0.43 pred 0.62 err +0.19 | LR bound [0.17, 0.79] contains obs: True
+  GPT-5.2                        obs 0.48 pred 0.15 err -0.33 | LR bound [0.03, 0.51] contains obs: True
+  GPT-5.3-Codex                  obs 0.45 pred 0.53 err +0.07 | LR bound [0.11, 0.76] contains obs: True
+  GPT-5.1-Codex-Max (Inspect)    obs 0.38 pred 0.54 err +0.16 | LR bound [0.17, 0.70] contains obs: True
+  Gemini 3 Pro                   obs 0.35 pred 0.40 err +0.05 | LR bound [0.03, 0.66] contains obs: True
+  GPT-5 (Inspect)                obs 0.36 pred 0.14 err -0.22 | LR bound [0.00, 0.54] contains obs: True
+  all 20 agents: observed mean inside out-of-window LR bound for 17/20

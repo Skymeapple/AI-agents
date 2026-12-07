@@ -117,3 +117,58 @@ def iso_design(Clo, Chi, K, M, rmin=2.0, rmax=200.0):
     lN = 0.5 * (lC - np.log(6) - np.log(ratio)); lD = lC - np.log(6) - lN
     groups = np.repeat(np.arange(K), M)
     return lN, lD, lC, groups
+
+
+# ---------------- revision 4: one-recipe ladder fits (Theorem 3; Exps. 27, 29) ----------------
+# M1: L(u) = E + 10^(a - g u - (d/2) u^2), u = log10 C - mean; M0: d = 0.  p = (E, a, g, d).
+from scipy.optimize import least_squares as _lsq, minimize_scalar as _msc
+
+
+def ladder_model(p, u, drift=True):
+    d = p[3] if drift else 0.0
+    return np.log(p[0] + 10 ** (p[1] - p[2] * u - 0.5 * d * u ** 2))
+
+
+class _Fit:
+    def __init__(self, x, cost):
+        self.x, self.cost = np.asarray(x, float), float(cost)
+
+
+def fit_ladder(u, y, p_init=None, drift=True, d_fixed=None):
+    """Least squares for M0/M1 by profiling over E.  For fixed E the problem in (a, g[, d]) is well conditioned and
+    is started from the OLS fit of log10(L - E); the profile is scanned on a grid of log(Lmin - E) and refined.
+    (A joint 4-parameter optimiser stalls along the E-d ridge of Theorem 3 at frontier-like rho.)  p_init unused."""
+    Lobs = np.exp(y); Lmin = Lobs.min()
+    nfree = 2 + (1 if (drift and d_fixed is None) else 0)
+
+    def full(q):
+        if drift and d_fixed is None:
+            return list(q)
+        return list(q) + [d_fixed if d_fixed is not None else 0.0]
+
+    def inner(E):
+        z = np.log10(Lobs - E)
+        if drift and d_fixed is None:
+            c = np.polyfit(u, z, 2); q0 = [c[2], -c[1], -2 * c[0]]
+        else:
+            zz = z + (0.5 * d_fixed * u ** 2 if d_fixed is not None else 0.0)
+            c = np.polyfit(u, zz, 1); q0 = [c[1], -c[0]]
+        r = _lsq(lambda q: ladder_model([E] + full(q), u, True) - y, q0, method="lm", xtol=1e-15, ftol=1e-15, gtol=1e-15)
+        return r.cost, r.x
+
+    s_grid = np.linspace(np.log(1e-5), 0.0, 181)
+    costs = np.array([inner(Lmin * (1 - np.exp(s)))[0] for s in s_grid])
+    # refine around every local minimum of the grid profile (the profile can be multimodal along the E-d ridge)
+    loc = [i for i in range(len(costs)) if costs[i] <= costs[max(i - 1, 0)] and costs[i] <= costs[min(i + 1, len(costs) - 1)]]
+    best_s, best_c = s_grid[int(np.argmin(costs))], float(costs.min())
+    for i in loc:
+        lo, hi = s_grid[max(i - 1, 0)], s_grid[min(i + 1, len(s_grid) - 1)]
+        m = _msc(lambda s: inner(Lmin * (1 - np.exp(s)))[0], bounds=(lo, hi), method="bounded", options=dict(xatol=1e-12))
+        if m.fun < best_c:
+            best_s, best_c = m.x, float(m.fun)
+    sb = best_s
+    E = Lmin * (1 - np.exp(sb)); c, q = inner(E)
+    x = [E] + list(q) + ([d_fixed] if (drift and d_fixed is not None) else [])
+    return _Fit(x, c)
+
+

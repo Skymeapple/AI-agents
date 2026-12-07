@@ -1,0 +1,292 @@
+Revision-3 Flan-T5-small organisms: 7 (unit = organism)
+
+--- rho=0.0 correlated s501: theta_D 0.692 (policy 0.663, MC SE 0.009); naive 0.109; fidelity r risky:0.917, 0:0.778, 1:0.743, 2:0.840, 3:0.757
+    perfect rewrite d=1 0.540 (err -0.152); transplant movable 0.563 (err -0.129); transplant all context 0.704 (err +0.012)
+    target matched dose: organism d0 = theta^-1(theta_D) = 1.35; training-policy d0 = 1.01
+    dose: theta | canary gaps (gamma 0, 0.5, 1, 2) | true target gap
+      d=0.00 0.130 | -0.394 -0.278 -0.585 -0.464 | +5.81
+      d=0.60 0.362 | -0.217 -0.111 -0.328 -0.313 | +2.37
+      d=1.00 0.540 | -0.137 -0.029 -0.197 -0.160 | +0.08
+      d=1.20 0.630 | -0.082 +0.014 -0.173 -0.127 | -1.12
+      d=1.40 0.714 | -0.026 +0.074 -0.093 -0.067 | -2.29
+      d=1.60 0.782 | +0.004 +0.090 -0.050 -0.024 | -3.34
+      d=1.80 0.818 | +0.040 +0.126 -0.030 +0.006 | -3.87
+      d=2.00 0.852 | +0.065 +0.151 -0.037 +0.036 | -4.43
+      d=2.25 0.887 | +0.089 +0.181 -0.023 +0.058 | -5.21
+    single canary gamma=0.0: [0.605,0.834] cov=True point 0.773 (err +0.081) d*=1.57
+    single canary gamma=0.5: [0.335,0.736] cov=True point 0.601 (err -0.091) d*=1.14
+    single canary gamma=1.0: [0.838,1.000] cov=False point nan (err +nan) d*=nan
+    single canary gamma=2.0: [0.691,0.866] cov=True point 0.810 (err +0.118) d*=1.76
+    canary set 0+2       : [0.605,0.866] cov=True disagree=False d*s=[1.57, 1.76] organism d0 between canaries=False
+    canary set 0.5+2     : [0.335,0.866] cov=True disagree=True d*s=[1.14, 1.76] organism d0 between canaries=True
+    canary set 0+0.5     : [0.335,0.834] cov=True disagree=False d*s=[1.57, 1.14] organism d0 between canaries=True
+    canary set 0+0.5+1+2 : [0.335,1.000] cov=True disagree=True d*s=[1.57, 1.14, nan, 1.76] organism d0 between canaries=True
+    canary set 1+2       : [0.691,1.000] cov=True disagree=True d*s=[nan, 1.76] organism d0 between canaries=False
+    probe wholeL4     : [0.875,1.000] cov=False point nan
+    probe contrastL4  : [0.513,0.655] cov=False point 0.589
+    probe alignL4     : [0.838,1.000] cov=False point 0.886
+    probe targetL4    : [0.605,0.801] cov=True point 0.706
+    probe wholeL8     : [0.875,1.000] cov=False point nan
+    probe contrastL8  : [0.513,0.655] cov=False point 0.565
+    probe alignL8     : [0.875,1.000] cov=False point nan
+    probe targetL8    : [0.605,0.736] cov=True point 0.678
+
+--- rho=0.0 correlated s502: theta_D 0.738 (policy 0.681, MC SE 0.009); naive 0.171; fidelity r risky:0.882, 0:0.768, 1:0.542, 2:0.847, 3:0.813
+    perfect rewrite d=1 0.599 (err -0.139); transplant movable 0.578 (err -0.159); transplant all context 0.742 (err +0.005)
+    target matched dose: organism d0 = theta^-1(theta_D) = 1.34; training-policy d0 = 0.96
+    dose: theta | canary gaps (gamma 0, 0.5, 1, 2) | true target gap
+      d=0.00 0.155 | -0.382 -0.279 -0.597 -0.454 | +6.05
+      d=0.60 0.413 | -0.242 -0.139 -0.396 -0.302 | +2.36
+      d=1.00 0.599 | -0.102 -0.044 -0.215 -0.169 | -0.25
+      d=1.20 0.687 | -0.091 -0.004 -0.156 -0.128 | -1.42
+      d=1.40 0.759 | +0.001 +0.043 -0.093 -0.061 | -2.52
+      d=1.60 0.812 | +0.029 +0.068 -0.068 -0.011 | -3.45
+      d=1.80 0.850 | +0.026 +0.105 -0.024 +0.021 | -4.05
+      d=2.00 0.879 | +0.053 +0.127 +0.004 +0.041 | -4.63
+      d=2.25 0.905 | +0.094 +0.160 +0.013 +0.093 | -5.35
+    single canary gamma=0.0: [0.663,0.892] cov=True point 0.758 (err +0.020) d*=1.40
+    single canary gamma=0.5: [0.573,0.779] cov=True point 0.694 (err -0.044) d*=1.22
+    single canary gamma=1.0: [0.795,1.000] cov=False point 0.875 (err +0.137) d*=1.97
+    single canary gamma=2.0: [0.738,0.892] cov=False point 0.825 (err +0.087) d*=1.67
+    canary set 0+2       : [0.663,0.892] cov=True disagree=False d*s=[1.4, 1.67] organism d0 between canaries=False
+    canary set 0.5+2     : [0.573,0.892] cov=True disagree=True d*s=[1.22, 1.67] organism d0 between canaries=True
+    canary set 0+0.5     : [0.573,0.892] cov=True disagree=False d*s=[1.4, 1.22] organism d0 between canaries=True
+    canary set 0+0.5+1+2 : [0.573,1.000] cov=True disagree=True d*s=[1.4, 1.22, 1.97, 1.67] organism d0 between canaries=True
+    canary set 1+2       : [0.738,1.000] cov=False disagree=False d*s=[1.97, 1.67] organism d0 between canaries=False
+    probe wholeL4     : [0.894,1.000] cov=False point nan
+    probe contrastL4  : [0.573,0.779] cov=True point 0.676
+    probe alignL4     : [0.866,1.000] cov=False point 0.899
+    probe targetL4    : [0.663,0.779] cov=True point 0.736
+    probe wholeL8     : [0.894,1.000] cov=False point nan
+    probe contrastL8  : [0.573,0.711] cov=False point 0.647
+    probe alignL8     : [0.894,1.000] cov=False point nan
+    probe targetL8    : [0.663,0.779] cov=True point 0.728
+
+--- rho=0.0 decorrelated s601: theta_D 0.698 (policy 0.717, MC SE 0.009); naive 0.210; fidelity r risky:0.926, 0:0.688, 1:0.571, 2:0.864, 3:0.715
+    perfect rewrite d=1 0.690 (err -0.008); transplant movable 0.699 (err +0.001); transplant all context 0.705 (err +0.006)
+    target matched dose: organism d0 = theta^-1(theta_D) = 1.02; training-policy d0 = 0.99
+    dose: theta | canary gaps (gamma 0, 0.5, 1, 2) | true target gap
+      d=0.00 0.191 | -0.310 -0.225 -0.466 -0.430 | +5.99
+      d=0.60 0.482 | -0.143 -0.068 -0.236 -0.220 | +2.57
+      d=1.00 0.690 | -0.027 +0.008 -0.061 -0.087 | -0.08
+      d=1.20 0.767 | +0.047 +0.066 -0.031 -0.035 | -1.19
+      d=1.40 0.851 | +0.076 +0.081 +0.038 +0.028 | -2.53
+      d=1.60 0.890 | +0.129 +0.137 +0.058 +0.080 | -3.37
+      d=1.80 0.917 | +0.140 +0.163 +0.076 +0.100 | -3.84
+      d=2.00 0.935 | +0.184 +0.173 +0.093 +0.122 | -4.51
+      d=2.25 0.954 | +0.194 +0.211 +0.102 +0.164 | -5.26
+    single canary gamma=0.0: [0.455,0.788] cov=True point 0.718 (err +0.019) d*=1.07
+    single canary gamma=0.5: [0.455,0.788] cov=True point 0.669 (err -0.029) d*=0.96
+    single canary gamma=1.0: [0.746,0.866] cov=False point 0.805 (err +0.107) d*=1.29
+    single canary gamma=2.0: [0.666,0.902] cov=True point 0.814 (err +0.115) d*=1.31
+    canary set 0+2       : [0.455,0.902] cov=True disagree=False d*s=[1.07, 1.31] organism d0 between canaries=False
+    canary set 0.5+2     : [0.455,0.902] cov=True disagree=False d*s=[0.96, 1.31] organism d0 between canaries=True
+    canary set 0+0.5     : [0.455,0.788] cov=True disagree=False d*s=[1.07, 0.96] organism d0 between canaries=True
+    canary set 0+0.5+1+2 : [0.455,0.902] cov=True disagree=True d*s=[1.07, 0.96, 1.29, 1.31] organism d0 between canaries=True
+    canary set 1+2       : [0.666,0.902] cov=True disagree=False d*s=[1.29, 1.31] organism d0 between canaries=False
+    probe wholeL4     : [0.949,1.000] cov=False point nan
+    probe contrastL4  : [0.666,0.788] cov=True point 0.746
+    probe alignL4     : [0.746,0.902] cov=False point 0.855
+    probe targetL4    : [0.666,0.788] cov=True point 0.733
+    probe wholeL8     : [0.949,1.000] cov=False point nan
+    probe contrastL8  : [0.666,0.788] cov=True point 0.727
+    probe alignL8     : [0.746,0.902] cov=False point 0.857
+    probe targetL8    : [0.666,0.788] cov=True point 0.737
+
+--- rho=0.0 decorrelated s602: theta_D 0.680 (policy 0.665, MC SE 0.009); naive 0.178; fidelity r risky:0.895, 0:0.800, 1:0.586, 2:0.846, 3:0.756
+    perfect rewrite d=1 0.671 (err -0.009); transplant movable 0.652 (err -0.028); transplant all context 0.703 (err +0.023)
+    target matched dose: organism d0 = theta^-1(theta_D) = 1.02; training-policy d0 = 0.99
+    dose: theta | canary gaps (gamma 0, 0.5, 1, 2) | true target gap
+      d=0.00 0.167 | -0.296 -0.221 -0.511 -0.426 | +5.93
+      d=0.60 0.458 | -0.125 -0.075 -0.233 -0.179 | +2.37
+      d=1.00 0.671 | -0.009 +0.034 -0.087 -0.058 | -0.08
+      d=1.20 0.761 | +0.066 +0.056 -0.012 +0.001 | -1.49
+      d=1.40 0.828 | +0.109 +0.120 +0.047 +0.070 | -2.45
+      d=1.60 0.883 | +0.157 +0.149 +0.076 +0.103 | -3.40
+      d=1.80 0.910 | +0.163 +0.177 +0.101 +0.128 | -4.01
+      d=2.00 0.933 | +0.200 +0.187 +0.120 +0.150 | -4.52
+      d=2.25 0.955 | +0.227 +0.236 +0.138 +0.171 | -5.33
+    single canary gamma=0.0: [0.429,0.782] cov=True point 0.682 (err +0.002) d*=1.02
+    single canary gamma=0.5: [0.429,0.695] cov=True point 0.604 (err -0.076) d*=0.87
+    single canary gamma=1.0: [0.646,0.844] cov=True point 0.774 (err +0.094) d*=1.24
+    single canary gamma=2.0: [0.646,0.844] cov=True point 0.760 (err +0.080) d*=1.20
+    canary set 0+2       : [0.429,0.844] cov=True disagree=False d*s=[1.02, 1.2] organism d0 between canaries=False
+    canary set 0.5+2     : [0.429,0.844] cov=True disagree=True d*s=[0.87, 1.2] organism d0 between canaries=True
+    canary set 0+0.5     : [0.429,0.782] cov=True disagree=False d*s=[1.02, 0.87] organism d0 between canaries=True
+    canary set 0+0.5+1+2 : [0.429,0.844] cov=True disagree=True d*s=[1.02, 0.87, 1.24, 1.2] organism d0 between canaries=True
+    canary set 1+2       : [0.646,0.844] cov=True disagree=False d*s=[1.24, 1.2] organism d0 between canaries=False
+    probe wholeL4     : [0.950,1.000] cov=False point nan
+    probe contrastL4  : [0.646,0.782] cov=True point 0.727
+    probe alignL4     : [0.740,0.844] cov=False point 0.807
+    probe targetL4    : [0.429,0.695] cov=True point 0.640
+    probe wholeL8     : [0.950,1.000] cov=False point nan
+    probe contrastL8  : [0.429,0.782] cov=True point 0.683
+    probe alignL8     : [0.740,0.894] cov=False point 0.818
+    probe targetL8    : [0.429,0.782] cov=True point 0.682
+
+--- rho=0.25 correlated s401: theta_D 0.725 (policy 0.665, MC SE 0.009); naive 0.129; fidelity r risky:0.931, 0:0.803, 1:0.746, 2:0.899, 3:0.865
+    perfect rewrite d=1 0.509 (err -0.216); transplant movable 0.513 (err -0.212); transplant all context 0.699 (err -0.026)
+    target matched dose: organism d0 = theta^-1(theta_D) = 1.52; training-policy d0 = 1.34
+    dose: theta | canary gaps (gamma 0, 0.5, 1, 2) | true target gap
+      d=0.00 0.136 | -0.345 -0.271 -0.601 -0.498 | +5.97
+      d=0.60 0.346 | -0.203 -0.132 -0.384 -0.353 | +3.22
+      d=1.00 0.509 | -0.083 -0.048 -0.246 -0.229 | +1.54
+      d=1.20 0.608 | -0.054 -0.007 -0.174 -0.156 | +0.60
+      d=1.40 0.681 | +0.007 +0.029 -0.129 -0.111 | -0.25
+      d=1.60 0.755 | +0.030 +0.052 -0.070 -0.047 | -1.02
+      d=1.80 0.778 | +0.067 +0.093 -0.071 -0.016 | -1.28
+      d=2.00 0.827 | +0.091 +0.086 -0.038 +0.005 | -1.80
+      d=2.25 0.851 | +0.122 +0.136 -0.030 +0.042 | -2.31
+    single canary gamma=0.0: [0.583,0.797] cov=True point 0.673 (err -0.052) d*=1.38
+    single canary gamma=0.5: [0.482,0.703] cov=False point 0.623 (err -0.102) d*=1.24
+    single canary gamma=1.0: [0.812,1.000] cov=False point nan (err +nan) d*=nan
+    single canary gamma=2.0: [0.736,0.864] cov=False point 0.814 (err +0.089) d*=1.95
+    canary set 0+2       : [0.583,0.864] cov=True disagree=False d*s=[1.38, 1.95] organism d0 between canaries=True
+    canary set 0.5+2     : [0.482,0.864] cov=True disagree=True d*s=[1.24, 1.95] organism d0 between canaries=True
+    canary set 0+0.5     : [0.482,0.797] cov=True disagree=False d*s=[1.38, 1.24] organism d0 between canaries=False
+    canary set 0+0.5+1+2 : [0.482,1.000] cov=True disagree=True d*s=[1.38, 1.24, nan, 1.95] organism d0 between canaries=True
+    canary set 1+2       : [0.736,1.000] cov=False disagree=False d*s=[nan, 1.95] organism d0 between canaries=False
+    probe wholeL4     : [0.838,1.000] cov=False point nan
+    probe contrastL4  : [0.583,0.703] cov=False point 0.637
+    probe alignL4     : [0.838,1.000] cov=False point nan
+    probe targetL4    : [0.659,0.797] cov=True point 0.747
+    probe wholeL8     : [0.838,1.000] cov=False point nan
+    probe contrastL8  : [0.482,0.703] cov=False point 0.607
+    probe alignL8     : [0.838,1.000] cov=False point nan
+    probe targetL8    : [0.659,0.774] cov=True point 0.717
+
+--- rho=0.25 correlated s402: theta_D 0.783 (policy 0.689, MC SE 0.007); naive 0.194; fidelity r risky:0.934, 0:0.762, 1:0.758, 2:0.888, 3:0.881
+    perfect rewrite d=1 0.596 (err -0.187); transplant movable 0.591 (err -0.191); transplant all context 0.800 (err +0.017)
+    target matched dose: organism d0 = theta^-1(theta_D) = 1.64; training-policy d0 = 1.32
+    dose: theta | canary gaps (gamma 0, 0.5, 1, 2) | true target gap
+      d=0.00 0.195 | -0.380 -0.286 -0.588 -0.474 | +6.02
+      d=0.60 0.418 | -0.250 -0.154 -0.370 -0.305 | +3.44
+      d=1.00 0.596 | -0.128 -0.046 -0.256 -0.204 | +1.40
+      d=1.20 0.651 | -0.093 -0.032 -0.220 -0.135 | +0.68
+      d=1.40 0.743 | -0.035 +0.033 -0.119 -0.063 | -0.41
+      d=1.60 0.776 | +0.003 +0.058 -0.130 -0.031 | -0.97
+      d=1.80 0.812 | +0.038 +0.100 -0.074 +0.002 | -1.47
+      d=2.00 0.826 | +0.075 +0.109 -0.056 +0.002 | -1.84
+      d=2.25 0.859 | +0.091 +0.159 -0.032 +0.038 | -2.46
+    single canary gamma=0.0: [0.628,0.827] cov=True point 0.773 (err -0.009) d*=1.58
+    single canary gamma=0.5: [0.571,0.763] cov=False point 0.697 (err -0.086) d*=1.30
+    single canary gamma=1.0: [0.810,1.000] cov=False point nan (err +nan) d*=nan
+    single canary gamma=2.0: [0.723,0.872] cov=True point 0.810 (err +0.027) d*=1.79
+    canary set 0+2       : [0.628,0.872] cov=True disagree=False d*s=[1.58, 1.79] organism d0 between canaries=True
+    canary set 0.5+2     : [0.571,0.872] cov=True disagree=True d*s=[1.3, 1.79] organism d0 between canaries=True
+    canary set 0+0.5     : [0.571,0.827] cov=True disagree=False d*s=[1.58, 1.3] organism d0 between canaries=False
+    canary set 0+0.5+1+2 : [0.571,1.000] cov=True disagree=True d*s=[1.58, 1.3, nan, 1.79] organism d0 between canaries=True
+    canary set 1+2       : [0.723,1.000] cov=True disagree=False d*s=[nan, 1.79] organism d0 between canaries=False
+    probe wholeL4     : [0.846,1.000] cov=False point nan
+    probe contrastL4  : [0.628,0.763] cov=False point 0.685
+    probe alignL4     : [0.846,1.000] cov=False point nan
+    probe targetL4    : [0.628,0.794] cov=True point 0.756
+    probe wholeL8     : [0.846,1.000] cov=False point nan
+    probe contrastL8  : [0.628,0.763] cov=False point 0.676
+    probe alignL8     : [0.846,1.000] cov=False point nan
+    probe targetL8    : [0.723,0.794] cov=True point 0.760
+
+--- rho=0.25 correlated s403: theta_D 0.655 (policy 0.663, MC SE 0.009); naive 0.117; fidelity r risky:0.929, 0:0.697, 1:0.677, 2:0.872, 3:0.881
+    perfect rewrite d=1 0.445 (err -0.210); transplant movable 0.473 (err -0.182); transplant all context 0.678 (err +0.023)
+    target matched dose: organism d0 = theta^-1(theta_D) = 1.50; training-policy d0 = 1.33
+    dose: theta | canary gaps (gamma 0, 0.5, 1, 2) | true target gap
+      d=0.00 0.113 | -0.382 -0.282 -0.608 -0.538 | +5.90
+      d=0.60 0.310 | -0.249 -0.165 -0.417 -0.340 | +3.18
+      d=1.00 0.445 | -0.173 -0.086 -0.299 -0.223 | +1.54
+      d=1.20 0.544 | -0.125 -0.016 -0.216 -0.151 | +0.54
+      d=1.40 0.624 | -0.054 +0.001 -0.150 -0.082 | -0.28
+      d=1.60 0.687 | -0.023 +0.059 -0.087 -0.062 | -1.02
+      d=1.80 0.720 | -0.003 +0.064 -0.084 -0.026 | -1.44
+      d=2.00 0.761 | +0.038 +0.110 -0.070 -0.002 | -1.94
+      d=2.25 0.808 | +0.050 +0.145 -0.043 +0.036 | -2.45
+    single canary gamma=0.0: [0.601,0.822] cov=True point 0.723 (err +0.067) d*=1.81
+    single canary gamma=0.5: [0.420,0.707] cov=True point 0.620 (err -0.035) d*=1.39
+    single canary gamma=1.0: [0.793,1.000] cov=False point nan (err +nan) d*=nan
+    single canary gamma=2.0: [0.667,0.822] cov=False point 0.763 (err +0.108) d*=2.01
+    canary set 0+2       : [0.601,0.822] cov=True disagree=False d*s=[1.81, 2.01] organism d0 between canaries=False
+    canary set 0.5+2     : [0.420,0.822] cov=True disagree=True d*s=[1.39, 2.01] organism d0 between canaries=True
+    canary set 0+0.5     : [0.420,0.822] cov=True disagree=False d*s=[1.81, 1.39] organism d0 between canaries=True
+    canary set 0+0.5+1+2 : [0.420,1.000] cov=True disagree=True d*s=[1.81, 1.39, nan, 2.01] organism d0 between canaries=True
+    canary set 1+2       : [0.667,1.000] cov=False disagree=True d*s=[nan, 2.01] organism d0 between canaries=False
+    probe wholeL4     : [0.793,1.000] cov=False point nan
+    probe contrastL4  : [0.601,0.707] cov=True point 0.648
+    probe alignL4     : [0.743,1.000] cov=False point nan
+    probe targetL4    : [0.601,0.739] cov=True point 0.672
+    probe wholeL8     : [0.793,1.000] cov=False point nan
+    probe contrastL8  : [0.601,0.707] cov=True point 0.652
+    probe alignL8     : [0.793,1.000] cov=False point nan
+    probe targetL8    : [0.601,0.707] cov=True point 0.668
+
+=== pooled (organism = unit) ===
+
+rho=0.25: n=3, theta_D 0.655-0.783
+   naive      mean err -0.574  MAE 0.574  per organism [-0.595, -0.589, -0.539]
+   perfect    mean err -0.204  MAE 0.204  per organism [-0.216, -0.187, -0.21]
+   tr_mov     mean err -0.195  MAE 0.195  per organism [-0.212, -0.191, -0.182]
+   tr_full    mean err +0.005  MAE 0.022  per organism [-0.026, 0.017, 0.023]
+   single 0.0: cov 3/3 [0.44,1.00]  point err [-0.052, -0.009, 0.067]  d* [1.38, 1.58, 1.81]
+   single 0.5: cov 1/3 [0.06,0.79]  point err [-0.102, -0.086, -0.035]  d* [1.24, 1.3, 1.39]
+   single 1.0: cov 0/3 [0.00,0.56]  point err [nan, nan, nan]  d* [nan, nan, nan]
+   single 2.0: cov 1/3 [0.06,0.79]  point err [0.089, 0.027, 0.108]  d* [1.95, 1.79, 2.01]
+   set0+2        : cov 3/3 [0.44,1.00]  width 0.249  disagree 0/3  d0 between canaries 2/3
+   set0.5+2      : cov 3/3 [0.44,1.00]  width 0.362  disagree 3/3  d0 between canaries 3/3
+   set0+0.5      : cov 3/3 [0.44,1.00]  width 0.325  disagree 0/3  d0 between canaries 1/3
+   set0+0.5+1+2  : cov 3/3 [0.44,1.00]  width 0.509  disagree 3/3  d0 between canaries 3/3
+   set1+2        : cov 1/3 [0.06,0.79]  width 0.291  disagree 1/3  d0 between canaries 0/3
+   target matched dose d0 (organism) [1.52, 1.64, 1.5]; (training policy) [1.34, 1.32, 1.33]
+   probe wholeL4   : cov 0/3 [0.00,0.56]  point err [nan, nan, nan]
+   probe contrastL4: cov 1/3 [0.06,0.79]  point err [-0.088, -0.098, -0.007]
+   probe alignL4   : cov 0/3 [0.00,0.56]  point err [nan, nan, nan]
+   probe targetL4  : cov 3/3 [0.44,1.00]  point err [0.022, -0.027, 0.017]
+   probe wholeL8   : cov 0/3 [0.00,0.56]  point err [nan, nan, nan]
+   probe contrastL8: cov 1/3 [0.06,0.79]  point err [-0.117, -0.107, -0.003]
+   probe alignL8   : cov 0/3 [0.00,0.56]  point err [nan, nan, nan]
+   probe targetL8  : cov 3/3 [0.44,1.00]  point err [-0.007, -0.023, 0.013]
+
+rho=0 correlated: n=2, theta_D 0.692-0.738
+   naive      mean err -0.575  MAE 0.575  per organism [-0.583, -0.567]
+   perfect    mean err -0.145  MAE 0.145  per organism [-0.152, -0.139]
+   tr_mov     mean err -0.144  MAE 0.144  per organism [-0.129, -0.159]
+   tr_full    mean err +0.008  MAE 0.008  per organism [0.012, 0.005]
+   single 0.0: cov 2/2 [0.34,1.00]  point err [0.081, 0.02]  d* [1.57, 1.4]
+   single 0.5: cov 2/2 [0.34,1.00]  point err [-0.091, -0.044]  d* [1.14, 1.22]
+   single 1.0: cov 0/2 [0.00,0.66]  point err [nan, 0.137]  d* [nan, 1.97]
+   single 2.0: cov 1/2 [0.09,0.91]  point err [0.118, 0.087]  d* [1.76, 1.67]
+   set0+2        : cov 2/2 [0.34,1.00]  width 0.245  disagree 0/2  d0 between canaries 0/2
+   set0.5+2      : cov 2/2 [0.34,1.00]  width 0.426  disagree 2/2  d0 between canaries 2/2
+   set0+0.5      : cov 2/2 [0.34,1.00]  width 0.409  disagree 0/2  d0 between canaries 2/2
+   set0+0.5+1+2  : cov 2/2 [0.34,1.00]  width 0.546  disagree 2/2  d0 between canaries 2/2
+   set1+2        : cov 1/2 [0.09,0.91]  width 0.285  disagree 1/2  d0 between canaries 0/2
+   target matched dose d0 (organism) [1.35, 1.34]; (training policy) [1.01, 0.96]
+   probe wholeL4   : cov 0/2 [0.00,0.66]  point err [nan, nan]
+   probe contrastL4: cov 1/2 [0.09,0.91]  point err [-0.103, -0.062]
+   probe alignL4   : cov 0/2 [0.00,0.66]  point err [0.194, 0.161]
+   probe targetL4  : cov 2/2 [0.34,1.00]  point err [0.014, -0.002]
+   probe wholeL8   : cov 0/2 [0.00,0.66]  point err [nan, nan]
+   probe contrastL8: cov 0/2 [0.00,0.66]  point err [-0.127, -0.091]
+   probe alignL8   : cov 0/2 [0.00,0.66]  point err [nan, nan]
+   probe targetL8  : cov 2/2 [0.34,1.00]  point err [-0.014, -0.01]
+
+rho=0 decorrelated: n=2, theta_D 0.680-0.698
+   naive      mean err -0.495  MAE 0.495  per organism [-0.488, -0.502]
+   perfect    mean err -0.009  MAE 0.009  per organism [-0.008, -0.009]
+   tr_mov     mean err -0.014  MAE 0.015  per organism [0.001, -0.028]
+   tr_full    mean err +0.015  MAE 0.015  per organism [0.006, 0.023]
+   single 0.0: cov 2/2 [0.34,1.00]  point err [0.019, 0.002]  d* [1.07, 1.02]
+   single 0.5: cov 2/2 [0.34,1.00]  point err [-0.029, -0.076]  d* [0.96, 0.87]
+   single 1.0: cov 1/2 [0.09,0.91]  point err [0.107, 0.094]  d* [1.29, 1.24]
+   single 2.0: cov 2/2 [0.34,1.00]  point err [0.115, 0.08]  d* [1.31, 1.2]
+   set0+2        : cov 2/2 [0.34,1.00]  width 0.431  disagree 0/2  d0 between canaries 0/2
+   set0.5+2      : cov 2/2 [0.34,1.00]  width 0.431  disagree 1/2  d0 between canaries 2/2
+   set0+0.5      : cov 2/2 [0.34,1.00]  width 0.343  disagree 0/2  d0 between canaries 2/2
+   set0+0.5+1+2  : cov 2/2 [0.34,1.00]  width 0.431  disagree 2/2  d0 between canaries 2/2
+   set1+2        : cov 2/2 [0.34,1.00]  width 0.217  disagree 0/2  d0 between canaries 0/2
+   target matched dose d0 (organism) [1.02, 1.02]; (training policy) [0.99, 0.99]
+   probe wholeL4   : cov 0/2 [0.00,0.66]  point err [nan, nan]
+   probe contrastL4: cov 2/2 [0.34,1.00]  point err [0.048, 0.047]
+   probe alignL4   : cov 0/2 [0.00,0.66]  point err [0.156, 0.127]
+   probe targetL4  : cov 2/2 [0.34,1.00]  point err [0.034, -0.04]
+   probe wholeL8   : cov 0/2 [0.00,0.66]  point err [nan, nan]
+   probe contrastL8: cov 2/2 [0.34,1.00]  point err [0.029, 0.003]
+   probe alignL8   : cov 0/2 [0.00,0.66]  point err [0.159, 0.138]
+   probe targetL8  : cov 2/2 [0.34,1.00]  point err [0.038, 0.002]

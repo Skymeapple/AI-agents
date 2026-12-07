@@ -1,0 +1,15 @@
+/home/user/AI-agents/research/papers/p032/code/scaling.py:59: RuntimeWarning: overflow encountered in scalar power
+  return 1.0 - 1.0 / (1.0 + 10.0 ** ((self.m * d + self.beta) / 400.0))
+/home/user/AI-agents/research/papers/p032/code/scaling.py:59: RuntimeWarning: overflow encountered in scalar power
+  return 1.0 - 1.0 / (1.0 + 10.0 ** ((self.m * d + self.beta) / 400.0))
+/home/user/AI-agents/research/papers/p032/code/scaling.py:59: RuntimeWarning: overflow encountered in scalar power
+  return 1.0 - 1.0 / (1.0 + 10.0 ** ((self.m * d + self.beta) / 400.0))
+/home/user/AI-agents/research/papers/p032/code/scaling.py:59: RuntimeWarning: overflow encountered in scalar power
+  return 1.0 - 1.0 / (1.0 + 10.0 ** ((self.m * d + self.beta) / 400.0))
+/home/user/AI-agents/research/papers/p032/code/experiments_r4.py:62: RuntimeWarning: divide by zero encountered in log1p
+  l1mh = np.log1p(-np.exp(np.minimum(logh, -1e-300)))    # log(1 - h)
+/home/user/AI-agents/research/papers/p032/code/experiments_r4.py:62: RuntimeWarning: divide by zero encountered in log1p
+  l1mh = np.log1p(-np.exp(np.minimum(logh, -1e-300)))    # log(1 - h)
+/home/user/AI-agents/research/papers/p032/code/experiments_r4.py:62: RuntimeWarning: divide by zero encountered in log1p
+  l1mh = np.log1p(-np.exp(np.minimum(logh, -1e-300)))    # log(1 - h)
+U2 1455s {"sat": 0.33860675006449087, "sat_r": 0.3179170275411688, "summ": [[0.0, 1.7843122088556471, 1.131023197865496, 9.703984375, 11.702479338842975], [1e-08, 1.7795942688526114, null, 9.6081640625, null], [1e-06, 1.5716470022116644, 1.1391624234361073, 6.07261474609375, 11.416361416361417], [0.0001, 1.0199289824761633, 1.1326626979514642, 0.96533203125, 8.126984126984127], [0.001, 1.0015044339539225, 1.1074825562652475, 0.36403076171875, 4.060964912280702], [0.01, 0.9977874516352854, 1.0261648957052691, 0.13720703125, 1.993220338983051], [0.1, 0.9956869840006414, 1.0190706496235034, 0.05203125, 0.9256198347107438]]}

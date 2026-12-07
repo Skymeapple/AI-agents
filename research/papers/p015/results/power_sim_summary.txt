@@ -1,0 +1,74 @@
+Power of the 20-agent shape test (truth: crossed model fitted to TH1.1, k = 1.40, median lam 2.74, median tau 1.37); 25 simulated data sets per scenario.
+Statistic = mean over agents of (predicted - observed) pass^j given observed pass@1; acceptance region = central 95% of the S0 (no change) simulations.  'obs' = the real TH1.1 value (draw 0).
+
+Target >=1h
+  G4: S0 95% region [-0.023, +0.033]; observed TH1.1 -0.021
+     D+1.3  mean -0.005 sd 0.015  power 0.08  P(|stat - obs| <= 0.01) 0.48
+     D+1.6  mean -0.016 sd 0.013  power 0.36  P(|stat - obs| <= 0.01) 0.56
+     D-0.4  mean +0.031 sd 0.014  power 0.40  P(|stat - obs| <= 0.01) 0.00
+     D-0.7  mean +0.017 sd 0.016  power 0.16  P(|stat - obs| <= 0.01) 0.04
+     Mix30  mean -0.009 sd 0.013  power 0.08  P(|stat - obs| <= 0.01) 0.36
+     S0     mean +0.008 sd 0.015  power 0.08  P(|stat - obs| <= 0.01) 0.12
+  beta4: S0 95% region [-0.014, +0.022]; observed TH1.1 -0.009
+     D+1.3  mean -0.006 sd 0.014  power 0.16  P(|stat - obs| <= 0.01) 0.68
+     D+1.6  mean -0.015 sd 0.011  power 0.48  P(|stat - obs| <= 0.01) 0.64
+     D-0.4  mean +0.032 sd 0.011  power 0.84  P(|stat - obs| <= 0.01) 0.00
+     D-0.7  mean +0.015 sd 0.012  power 0.28  P(|stat - obs| <= 0.01) 0.20
+     Mix30  mean -0.004 sd 0.010  power 0.12  P(|stat - obs| <= 0.01) 0.60
+     S0     mean +0.008 sd 0.011  power 0.08  P(|stat - obs| <= 0.01) 0.16
+  G2: S0 95% region [-0.014, +0.017]; observed TH1.1 -0.010
+     D+1.3  mean -0.003 sd 0.008  power 0.04  P(|stat - obs| <= 0.01) 0.64
+     D+1.6  mean -0.010 sd 0.007  power 0.28  P(|stat - obs| <= 0.01) 0.88
+     D-0.4  mean +0.018 sd 0.008  power 0.60  P(|stat - obs| <= 0.01) 0.00
+     D-0.7  mean +0.009 sd 0.009  power 0.16  P(|stat - obs| <= 0.01) 0.12
+     Mix30  mean -0.007 sd 0.008  power 0.20  P(|stat - obs| <= 0.01) 0.72
+     S0     mean +0.004 sd 0.008  power 0.08  P(|stat - obs| <= 0.01) 0.24
+  beta2: S0 95% region [-0.012, +0.009]; observed TH1.1 -0.004
+     D+1.3  mean -0.006 sd 0.008  power 0.12  P(|stat - obs| <= 0.01) 0.92
+     D+1.6  mean -0.011 sd 0.007  power 0.40  P(|stat - obs| <= 0.01) 0.72
+     D-0.4  mean +0.017 sd 0.006  power 0.92  P(|stat - obs| <= 0.01) 0.04
+     D-0.7  mean +0.006 sd 0.007  power 0.32  P(|stat - obs| <= 0.01) 0.44
+     Mix30  mean -0.005 sd 0.006  power 0.12  P(|stat - obs| <= 0.01) 0.88
+     S0     mean +0.001 sd 0.006  power 0.08  P(|stat - obs| <= 0.01) 0.64
+  pass@1 forecast error under D+1.3: -0.024 (sd 0.055)
+  pass@1 forecast error under D+1.6: -0.055 (sd 0.065)
+  pass@1 forecast error under D-0.4: +0.019 (sd 0.041)
+  pass@1 forecast error under D-0.7: -0.010 (sd 0.044)
+  pass@1 forecast error under Mix30: +0.048 (sd 0.046)
+  pass@1 forecast error under S0: -0.012 (sd 0.048)
+
+Target [1h,4h)
+  G4: S0 95% region [-0.033, +0.057]; observed TH1.1 -0.047
+     D+1.3  mean -0.013 sd 0.028  power 0.28  P(|stat - obs| <= 0.01) 0.16
+     D+1.6  mean -0.025 sd 0.022  power 0.40  P(|stat - obs| <= 0.01) 0.24
+     D-0.4  mean +0.054 sd 0.024  power 0.40  P(|stat - obs| <= 0.01) 0.00
+     D-0.7  mean +0.021 sd 0.026  power 0.04  P(|stat - obs| <= 0.01) 0.04
+     Mix30  mean -0.029 sd 0.022  power 0.48  P(|stat - obs| <= 0.01) 0.20
+     S0     mean +0.013 sd 0.025  power 0.08  P(|stat - obs| <= 0.01) 0.04
+  beta4: S0 95% region [-0.002, +0.050]; observed TH1.1 -0.008
+     D+1.3  mean +0.000 sd 0.024  power 0.56  P(|stat - obs| <= 0.01) 0.40
+     D+1.6  mean -0.006 sd 0.015  power 0.68  P(|stat - obs| <= 0.01) 0.52
+     D-0.4  mean +0.066 sd 0.024  power 0.72  P(|stat - obs| <= 0.01) 0.00
+     D-0.7  mean +0.033 sd 0.021  power 0.32  P(|stat - obs| <= 0.01) 0.08
+     Mix30  mean -0.006 sd 0.018  power 0.72  P(|stat - obs| <= 0.01) 0.56
+     S0     mean +0.026 sd 0.015  power 0.08  P(|stat - obs| <= 0.01) 0.08
+  G2: S0 95% region [-0.019, +0.026]; observed TH1.1 -0.016
+     D+1.3  mean -0.006 sd 0.014  power 0.20  P(|stat - obs| <= 0.01) 0.36
+     D+1.6  mean -0.015 sd 0.013  power 0.32  P(|stat - obs| <= 0.01) 0.48
+     D-0.4  mean +0.030 sd 0.012  power 0.64  P(|stat - obs| <= 0.01) 0.00
+     D-0.7  mean +0.012 sd 0.014  power 0.12  P(|stat - obs| <= 0.01) 0.16
+     Mix30  mean -0.018 sd 0.012  power 0.48  P(|stat - obs| <= 0.01) 0.56
+     S0     mean +0.006 sd 0.013  power 0.08  P(|stat - obs| <= 0.01) 0.16
+  beta2: S0 95% region [-0.004, +0.024]; observed TH1.1 +0.001
+     D+1.3  mean -0.001 sd 0.012  power 0.40  P(|stat - obs| <= 0.01) 0.64
+     D+1.6  mean -0.007 sd 0.009  power 0.60  P(|stat - obs| <= 0.01) 0.60
+     D-0.4  mean +0.034 sd 0.011  power 0.80  P(|stat - obs| <= 0.01) 0.00
+     D-0.7  mean +0.017 sd 0.012  power 0.44  P(|stat - obs| <= 0.01) 0.36
+     Mix30  mean -0.006 sd 0.010  power 0.56  P(|stat - obs| <= 0.01) 0.64
+     S0     mean +0.011 sd 0.008  power 0.08  P(|stat - obs| <= 0.01) 0.56
+  pass@1 forecast error under D+1.3: -0.012 (sd 0.063)
+  pass@1 forecast error under D+1.6: -0.057 (sd 0.087)
+  pass@1 forecast error under D-0.4: -0.023 (sd 0.046)
+  pass@1 forecast error under D-0.7: -0.050 (sd 0.059)
+  pass@1 forecast error under Mix30: +0.084 (sd 0.061)
+  pass@1 forecast error under S0: -0.021 (sd 0.064)

@@ -89,6 +89,15 @@ def t3():
               f"(pixel R² MAE {a('mae', 'pixel_r2'):.3f} vs I-JEPA {a('ijepa', 'pixel_r2'):.3f})")
         print(f"H3c {verdict(g1 > g100)} (gap at 1% labels {g1:+.3f} vs all labels {g100:+.3f})")
         print(f"H3d {verdict(abs(gm) < abs(g100))} (gap under MLP probe {gm:+.3f} vs linear {g100:+.3f})")
+        # not pre-registered: is the I-JEPA - MAE difference larger than seed noise? (paired by seed)
+        from scipy.stats import ttest_rel
+        by = lambda m: {x["seed"]: x for x in rows[m]}
+        ij, ma = by("ijepa"), by("mae")
+        common = sorted(set(ij) & set(ma))
+        for k in ("linear", "linear_1pct", "mlp", "pixel_r2"):
+            d = [ij[s][k] - ma[s][k] for s in common]
+            p = ttest_rel([ij[s][k] for s in common], [ma[s][k] for s in common]).pvalue
+            print(f"  paired I-JEPA − MAE {k}: per-seed {np.round(d, 3).tolist()}, paired t-test p = {p:.2f}")
 
 
 def t4():

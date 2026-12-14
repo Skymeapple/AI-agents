@@ -7,12 +7,12 @@ import sys
 from .common import load_mnist, save_json
 from .ssl import run_or_load
 
-METHODS = ("ijepa", "mae", "vicreg", "lejepa", "random")
+METHODS = ("mae", "vicreg", "lejepa", "random", "ijepa")   # ijepa last: reuses T2 cache
 
 
 def main(seeds=(0, 1, 2)):
     data = load_mnist()
-    out = [run_or_load(m, s, data) for s in seeds for m in METHODS]
+    out = [run_or_load(m, s, data) for m in METHODS for s in seeds]
     save_json("t3_headtohead", out)
 
 

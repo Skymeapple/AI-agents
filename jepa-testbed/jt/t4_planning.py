@@ -23,7 +23,7 @@ import jax.numpy as jnp
 import numpy as np
 import optax
 
-from .common import Timer, init_mlp, mlp, save_json, sigreg
+from .common import Timer, init_mlp, load_json, mlp, save_json, sigreg
 
 RES, SIG, AMAX = 16, 0.7, 0.08
 ZDIM, H, POP, ELITE, ITERS, MAXSTEPS, TOL = 16, 5, 200, 20, 4, 30, 0.05
@@ -185,6 +185,12 @@ def main(quick=False):
     for distractor in (False, True):
         for seed in seeds:
             for kind in ("oracle", "random", "jepa", "pixel"):
+                name = f"t4/{kind}_d{int(distractor)}_s{seed}" + ("_quick" if quick else "")
+                try:                                             # resume: each run is cached
+                    res.append(load_json(name))
+                    continue
+                except FileNotFoundError:
+                    pass
                 p, final_loss = (train_model(kind, seed, distractor, steps) if kind in ("jepa", "pixel")
                                  else (None, None))
                 r = evaluate(kind, p, seed, distractor)
@@ -192,6 +198,7 @@ def main(quick=False):
                 res.append({"kind": kind, "seed": seed, "distractor": distractor, "train_loss": final_loss,
                             "plan_sec": r["plan_sec_per_step_per_episode"], **b,
                             "success": r["success"], "dist0": r["dist0"]})
+                save_json(name, res[-1])
                 print(f"distractor={distractor} seed={seed} {kind:6s} " +
                       " ".join(f"{k}={v:.2f}" for k, v in b.items() if not k.startswith("n_") and v is not None) +
                       f" plan_ms={1000 * r['plan_sec_per_step_per_episode']:.3f}", flush=True)

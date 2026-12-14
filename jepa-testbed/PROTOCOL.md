@@ -70,3 +70,21 @@ distance < 0.05 within 30 steps. Optional distractor: i.i.d. "TV static" in one 
 - **H4a** Pixel-MSE planning fails for distant goals: success for start–goal distance > 0.5 is ≥ 30 points below success for distance < 0.2.
 - **H4b** JEPA planning beats pixel planning on distant goals (distance > 0.5) by ≥ 20 points.
 - **H4c** With the TV-static distractor, JEPA success drops by < 10 points.
+
+## Amendment 1 (T1), committed before the "narrow" run
+
+Two corrections found while running T1's first configuration; thresholds are unchanged.
+
+1. **Notation.** In Littwin et al., λ is the *cross-covariance* E[y_i x_i], not the input
+   variance, and ρ = λ / E[x_i²]. The code uses the paper's notation. In both distributions
+   below input variance rises with λ, so H1a reads the same either way.
+2. **Feature values were not fixed above, and the paper's own theory says they matter.**
+   Its critical time for JEPA (Theorem 4.5) is
+   t* = (1/λ) Σ_{n=1}^{2L−1} L / (n ρ^{2L−n−1} ε^{n/L}): the ρ effect is a lower-order term
+   that can be swamped by 1/λ. With the first values (λ spanning 8x, "wide") the formula
+   itself predicts λ-order for JEPA at every depth, so H1b cannot pass there even if the
+   theory is right. The first run is kept and reported as is. A second distribution
+   ("narrow", λ = 1.0…1.5, same ρ) is added, where the formula predicts ρ-order for deep JEPA
+   and λ-order for MAE. H1a–H1c are evaluated on both and reported separately.
+3. **Added check, not a hypothesis:** the Spearman correlation between simulated and
+   formula-predicted critical times, which shows whether the theory predicts the simulation.

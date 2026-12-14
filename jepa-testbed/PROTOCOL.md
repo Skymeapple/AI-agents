@@ -88,3 +88,16 @@ Two corrections found while running T1's first configuration; thresholds are unc
    and λ-order for MAE. H1a–H1c are evaluated on both and reported separately.
 3. **Added check, not a hypothesis:** the Spearman correlation between simulated and
    formula-predicted critical times, which shows whether the theory predicts the simulation.
+
+## Amendment 2: deviations during execution (written after the runs)
+
+- **Run time limits.** Background jobs here are stopped after at most 2 hours, and the
+  rule is not to restart a job that hit that maximum. As a result:
+  - T2 variants (B)–(E) have **2 seeds (0 and 2)**, not 3. Seed 1 was never run.
+  - **LeJEPA (multi-view + SIGReg) was not run in T3.** The first run was stopped at step
+    1750 of 4000. T3 compares I-JEPA, MAE, VICReg and the random encoder only.
+  - T4 was stopped once by the 30-minute default limit and rerun from scratch, with each
+    run saved separately. The stopped run's log is in `results/t4_log_killed_run.txt`.
+- **T2 variant (D) is not LeJEPA's recipe.** It puts SIGReg on I-JEPA's per-token target
+  embeddings. LeJEPA applies it to pooled per-view embeddings. H2c therefore tests "can
+  SIGReg replace EMA/stop-grad inside I-JEPA as built here", not LeJEPA itself.

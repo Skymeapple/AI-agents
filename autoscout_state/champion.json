@@ -1,0 +1,133 @@
+{
+  "fingerprint": "4e012795d28e",
+  "promoted_cycle": 0,
+  "reason": "seed agenda",
+  "scores": {
+    "triage": {
+      "tune": {
+        "mean": 0.30107,
+        "n": 563,
+        "precision": 0.9942,
+        "recall": 0.6115,
+        "topic_accuracy": 1.0,
+        "reading_load": 0.6151,
+        "utility_share": 0.6097
+      },
+      "holdout": {
+        "mean": 0.28824,
+        "n": 170,
+        "precision": 1.0,
+        "recall": 0.6203,
+        "topic_accuracy": 1.0,
+        "reading_load": 0.6203,
+        "utility_share": 0.6203
+      },
+      "sealed": {
+        "mean": 0.36527,
+        "n": 167,
+        "precision": 1.0,
+        "recall": 0.7349,
+        "topic_accuracy": 1.0,
+        "reading_load": 0.7349,
+        "utility_share": 0.7349
+      }
+    },
+    "discovery": {
+      "tune": {
+        "mean": 0.9964,
+        "n": 278,
+        "clusters": 7.0,
+        "recovery_rate": 1.0,
+        "coverage": 1.0
+      },
+      "holdout": {
+        "mean": 0.98734,
+        "n": 79,
+        "clusters": 7.0,
+        "recovery_rate": 1.0,
+        "coverage": 1.0
+      },
+      "sealed": {
+        "mean": 0.98795,
+        "n": 83,
+        "clusters": 7.0,
+        "recovery_rate": 1.0,
+        "coverage": 1.0
+      }
+    }
+  },
+  "config": {
+    "params": {
+      "discovery.max_df_ratio": 0.5,
+      "discovery.min_cluster_size": 3.0,
+      "discovery.min_df": 2.0,
+      "discovery.threshold": 0.16,
+      "scout.limit_per_query": 60.0,
+      "scout.terms_per_query": 5.0,
+      "triage.length_norm": 0.5,
+      "triage.min_term_hits": 2.0,
+      "triage.threshold": 0.6,
+      "triage.title_boost": 2.0
+    },
+    "profiles": {
+      "efficiency": {
+        "cheaper": 1.0,
+        "compute-efficient": 1.0,
+        "cost": 1.0,
+        "efficiency": 1.0,
+        "inference-cost": 1.0,
+        "throughput-of-agents": 1.0
+      },
+      "evaluation": {
+        "benchmark": 1.0,
+        "evaluation": 1.0,
+        "leaderboard": 1.0,
+        "success-rate": 1.0,
+        "test-suite": 1.0
+      },
+      "memory": {
+        "episodic": 1.0,
+        "long-term": 1.0,
+        "memory": 1.0,
+        "recall": 1.0,
+        "retrieval-augmented": 1.0,
+        "storage-of-experience": 1.0
+      },
+      "multi_agent": {
+        "agent-society": 1.0,
+        "collaboration": 1.0,
+        "coordination": 1.0,
+        "debate": 1.0,
+        "multi-agent": 1.0,
+        "roles": 1.0
+      },
+      "planning": {
+        "decomposition": 1.0,
+        "lookahead": 1.0,
+        "plan": 1.0,
+        "planner": 1.0,
+        "planning": 1.0,
+        "subgoals": 1.0,
+        "tree-search": 1.0
+      },
+      "self_improvement": {
+        "bootstrapping": 1.0,
+        "iterative-refinement": 1.0,
+        "reflection": 1.0,
+        "self-feedback": 1.0,
+        "self-improvement": 1.0,
+        "self-refine": 1.0
+      },
+      "tool_use": {
+        "api": 1.0,
+        "calls": 1.0,
+        "external": 1.0,
+        "function-calling": 1.0,
+        "invocation": 1.0,
+        "plugins": 1.0,
+        "tool": 1.0,
+        "tools": 1.0
+      }
+    }
+  }
+}

@@ -316,6 +316,55 @@ code. A Claude proposer (optional; set `ANTHROPIC_API_KEY`) can suggest code
 changes, but they go to an ideas backlog for a person. The scheduled workflow
 (`.github/workflows/autoscout.yml`) opens each cycle as a pull request, so a
 human merge is the checkpoint.
+
+## ladder: a six-level verification ladder for conjectures
+
+`ladder/` generates conjectures automatically and makes each one climb six
+levels of checking. It stops a conjecture at the first level it fails, and
+writes every outcome, rejections included, to a ledger.
+
+| Level | What it does | Rejects |
+| --- | --- | --- |
+| L1 propose | grammar sampler, repair of past failures, optional LLM (`--llm MODEL`) | nothing: proposers never judge |
+| L2 refute | exact search over n <= 5,000; random-substitution tests | counterexamples, algebraic trivialities, consequences of catalogued facts, bounds that are loose, attained only at small n, or attained everywhere |
+| L3 Lean 4 | the Lean kernel re-checks the claim with its own definitions; `#print axioms` is inspected | anything Lean does not certify; a timeout or a missing Lean is a failure, never a pass |
+| L4 numerics | every n <= 10^6, then ~190 extremal probes up to 6e17 (primorials, prime powers, large primes) | counterexamples, including ones no sieve reaches |
+| L5 replicate | an independent trial-division implementation; comparison with `ladder/catalogue.yaml` | disagreement between implementations; a catalogue match is filed as a rediscovery |
+| L6 review | a dossier per survivor; `ladder review` records a named expert's verdict | the system never confirms a result itself |
+
+The domain is inequalities between arithmetic functions: tau, sigma, phi,
+omega and rad of n. It was chosen because every claim in it is exactly
+checkable and core Lean 4, without Mathlib, can define all five functions.
+
+```bash
+export LADDER_LEAN=/path/to/lean          # Lean 4 (tested with 4.22.0); or lean on PATH
+python -m ladder.cli validate              # Lean level on known true and false statements
+python -m ladder.cli run --target 11       # until 11 await review, or --max-minutes
+cat ladder_runs/local/REPORT.md            # outcomes, rejection reasons, dossier links
+python -m ladder.cli review KEY --verdict rejected --reviewer "Name" --note "known: ..."
+```
+
+What a pass means, and what it does not:
+
+- **L3 rarely proves anything for all n.** Without Mathlib, the tactic battery
+  (`omega`, `grind`) cannot prove number-theoretic inequalities in general.
+  The usual outcome is `certified_bounded`: Lean's kernel has checked n < 120
+  with definitions independent of the Python code. That gives independence
+  from Python bugs, not generality. A survivor's scope is the checked range,
+  and the dossier says so.
+- **"Awaiting expert review" is not "discovered".** A survivor is true where
+  it was checked, sharp, not derivable from the catalogue by the
+  random-substitution test, and not in the catalogue. The catalogue holds 14
+  entries. In practice survivors are elementary inequalities that the
+  catalogue happens not to cover. Novelty needs OEIS, MathSciNet and a
+  person; significance needs a person.
+- **Each filter in L2 and L4 was added because a run without it filled the
+  queue with junk.** Without the consequence test, the first 12 "survivors"
+  were catalogue results times a constant (`phi * 2**omega <= phi * tau`).
+  Without the sharpness rule, a bound attained only at n = 3 and 4 passed.
+  Without extremal probes, `2 * 2**omega + 1 < 4 * omega**2 + 2 * omega`
+  passed n <= 10^5 and fails at n = 510510. The tests pin each of these.
+
 ## World problems model
 
 `worldsim/` is a second, separate model that shares sciscout's provenance
@@ -468,6 +517,17 @@ autoscout/
   loop.py                the self-iteration cycle
   cli.py                 init / cycle / run / status / queue / label
 docs/RESEARCH_PLAN.md    research questions, results, roadmap for autoscout
+ladder/
+  conjecture.py          whitelisted grammar, exact evaluation, Lean rendering
+  functions.py           tau, sigma, phi, omega, rad: sieve and trial division
+  l1_propose.py          enumerative, repair and LLM proposers; shared memory
+  l2_refute.py           counterexamples, triviality, consequence and sharpness tests
+  l3_lean.py             Lean 4 bounded certificate and general proof attempt
+  l4_numerics.py         range to 10^6, extremal probes, equality-set classes
+  l5_replicate.py        independent replication, catalogue comparison
+  l6_review.py           dossiers and recorded expert verdicts
+  catalogue.yaml         known results, each with provenance
+  pipeline.py, cli.py    the loop and its run-until stopping rule
 examples/                worked scenario file and its comparison output
 scripts/                 synthetic corpus generators, autoscout ablation
 tests/                   206 tests across sciscout, autoscout, airadar, worldsim, cosmos

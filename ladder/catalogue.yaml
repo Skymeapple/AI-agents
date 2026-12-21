@@ -1,0 +1,124 @@
+# Known results used by L5 for literature comparison.
+#
+# Every entry carries provenance, following sciscout/provenance.py:
+#   sourced  -- a named reference
+#   assumed  -- elementary or folklore; the rationale says why it is known, and
+#               no reference has been checked for it in this repository
+#
+# A candidate that matches an entry here is a REDISCOVERY, not a discovery.
+# A candidate that matches nothing here is NOT thereby novel: this catalogue is
+# small, and the real check is OEIS, MathSciNet/zbMATH and an expert. Add
+# entries only with a source you have read, or mark them assumed.
+
+- id: sigma_lower
+  lhs: sigma
+  op: ">="
+  rhs: n + 1
+  n0: 2
+  provenance: assumed
+  rationale: elementary -- 1 and n are distinct divisors of n >= 2; equality iff n is prime
+
+- id: phi_upper
+  lhs: phi
+  op: "<="
+  rhs: n - 1
+  n0: 2
+  provenance: assumed
+  rationale: elementary -- n itself is not coprime to n >= 2; equality iff n is prime
+
+- id: sigma_phi
+  lhs: phi * sigma
+  op: "<"
+  rhs: n**2
+  n0: 2
+  provenance: sourced
+  rationale: "Hardy and Wright, An Introduction to the Theory of Numbers, Theorem 329: 6/pi^2 < sigma(n) phi(n) / n^2 < 1 for n > 1"
+
+- id: sigma_tau
+  lhs: sigma
+  op: "<="
+  rhs: n * tau
+  n0: 1
+  provenance: assumed
+  rationale: elementary -- each of the tau(n) divisors is at most n
+
+- id: tau_omega
+  lhs: 2**omega
+  op: "<="
+  rhs: tau
+  n0: 1
+  provenance: assumed
+  rationale: elementary -- tau(n) is the product of (e_i + 1) >= 2 over the omega(n) prime powers; equality iff n is squarefree
+
+- id: rad_upper
+  lhs: rad
+  op: "<="
+  rhs: n
+  n0: 1
+  provenance: assumed
+  rationale: definition of the radical; equality iff n is squarefree
+
+- id: tau_sqrt
+  lhs: tau**2
+  op: "<="
+  rhs: 4 * n
+  n0: 1
+  provenance: assumed
+  rationale: elementary -- divisors pair as d and n/d with d <= sqrt(n), so tau(n) <= 2 sqrt(n)
+
+- id: tau_upper
+  lhs: tau
+  op: "<="
+  rhs: n
+  n0: 1
+  provenance: assumed
+  rationale: elementary -- divisors of n lie in 1..n
+
+- id: sigma_plus_phi
+  lhs: sigma + phi
+  op: ">="
+  rhs: 2 * n
+  n0: 1
+  provenance: assumed
+  rationale: folklore inequality with equality at n = 1 and the primes; no reference checked here
+
+# Basic facts. They mainly feed the "consequence of known facts" filter in L2.
+- id: phi_lower
+  lhs: phi
+  op: ">="
+  rhs: "1"
+  n0: 1
+  provenance: assumed
+  rationale: elementary -- 1 is coprime to every n
+
+- id: omega_lower
+  lhs: omega
+  op: ">="
+  rhs: "1"
+  n0: 2
+  provenance: assumed
+  rationale: elementary -- every n >= 2 has a prime factor
+
+- id: rad_omega
+  lhs: rad
+  op: ">="
+  rhs: 2**omega
+  n0: 1
+  provenance: assumed
+  rationale: elementary -- rad(n) is a product of omega(n) distinct primes, each at least 2
+
+- id: sigma_ge_n
+  lhs: sigma
+  op: ">="
+  rhs: n
+  n0: 1
+  provenance: assumed
+  rationale: elementary -- n divides n
+
+- id: phi_omega
+  lhs: phi * 2**omega
+  op: ">="
+  rhs: n
+  n0: 1
+  provenance: assumed
+  rationale: elementary -- phi(n) = n * prod(1 - 1/p) over p | n, and each factor is at least 1/2

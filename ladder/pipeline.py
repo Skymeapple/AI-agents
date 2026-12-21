@@ -232,6 +232,8 @@ class Ladder:
             lv = {"rejected_L2": "L2", "rejected_L3": "L3", "rejected_L4": "L4", "rejected_L5": "L5"}.get(r["status"])
             if lv:
                 why = r["levels"][lv].get("reason") or r["levels"][lv].get("status") or "failed"
+                if why.startswith("duplicate of"):
+                    why = "duplicate of an earlier candidate in this run"
                 reasons[f"{lv}: {why.split(' (')[0][:70]}"] += 1
         lines = [
             "# ladder run",

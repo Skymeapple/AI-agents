@@ -365,7 +365,10 @@ What a pass means, and what it does not:
   each is tried for every n >= n0 by evaluating n = 1 and running
   `nlinarith` over the facts. Whatever this proves follows from the facts,
   so it is filed as `proved_from_known`. Its value is a certificate: the
-  sampling test only *suggests* derivability; the proof establishes it.
+  sampling test only *suggests* derivability; the proof establishes it. In
+  the example run ([`examples/ladder-run/`](examples/ladder-run/REPORT.md)),
+  64 of 8,240 candidates were proved for every n, all among the 82 the
+  sampling test had flagged; the 11 survivors were each tried and not proved.
 - **The other survivors are checked only below 120 in Lean.** Without a
   proof, L3's outcome is `certified_bounded`: the kernel has checked n < 120
   with definitions independent of the Python code. That gives independence

@@ -37,6 +37,7 @@ class Config:
     min_boundary: int = 2  # L2: bound must be attained at >= this many n
     lean_bound: int = 120  # L3: kernel-checked range n < lean_bound
     lean_timeout: float = 120.0  # L3: seconds per Lean run; a timeout fails the level
+    mathlib_timeout: float = 1800.0  # L3: seconds for one round's batch of Mathlib proofs
     n_numeric: int = 10**6  # L4 range
     replicate_full: int = 2000  # L5: consecutive n replicated
     replicate_samples: int = 300  # L5: random n replicated, up to n_numeric
@@ -48,18 +49,24 @@ class Config:
     seed: int = 0
 
 
-STATUS_ORDER = ["rejected_L2", "rejected_L3", "rejected_L4", "rejected_L5", "rediscovery", "awaiting_expert_review"]
+STATUS_ORDER = ["rejected_L2", "rejected_L3", "rejected_L4", "rejected_L5", "rediscovery", "proved_from_known",
+                "derived_from_known", "awaiting_expert_review"]
+# statuses that get a dossier
+DOSSIER = ("awaiting_expert_review", "rediscovery", "proved_from_known")
 
 
 class Ladder:
     def __init__(self, out: Path, cfg: Config, proposers: list | None = None,
-                 lean_check: Callable | None = None, log: Callable[[str], None] = print):
+                 lean_check: Callable | None = None, log: Callable[[str], None] = print,
+                 mathlib_prove: Callable | None = None):
         self.out = Path(out)
         self.out.mkdir(parents=True, exist_ok=True)
         (self.out / "dossiers").mkdir(exist_ok=True)
         self.cfg = cfg
         self.log = log
         self.lean_check = lean_check or (lambda c: l3_lean.check(c, cfg.lean_bound, cfg.lean_timeout))
+        # cands -> MathlibBatch | None (None: Mathlib not set up)
+        self.mathlib_prove = mathlib_prove or (lambda cands: l3_lean.mathlib_batch(cands, cfg.mathlib_timeout))
         self.T = tables(max(cfg.n_numeric, cfg.n_refute, cfg.replicate_full))
         self.catalogue = l5_replicate.load_catalogue()
         self.facts = [Conjecture(e["lhs"], e["op"], str(e["rhs"]), int(e.get("n0", 1)), origin="catalogue")
@@ -67,6 +74,7 @@ class Ladder:
         self.memory = Memory()
         self.records: list[dict] = []
         self.accepted_forms: list[tuple[Conjecture, np.ndarray]] = []
+        self._form_keys: set[str] = set()
         self.ledger = self.out / "ledger.jsonl"
         self._resume()
         self.repair = RepairProposer()
@@ -87,23 +95,28 @@ class Ladder:
         l2 = rec["levels"].get("L2", {})
         if l2.get("passed") and rec.get("duplicate_of") is None:
             self.memory.accepted.append(rec["conjecture"])
-            self.accepted_forms.append((c, l5_replicate.normal_form(c, self.T, self.cfg.n_refute)))
+            self._add_form(c)
         elif l2 and not l2.get("passed"):
             self.memory.refuted.append({"conj": rec["conjecture"], "reason": l2["reason"],
                                         "witnesses": l2.get("witnesses", []), "min_slack": l2.get("min_slack")})
+
+    def _add_form(self, c: Conjecture, g: np.ndarray | None = None) -> None:
+        if c.key not in self._form_keys:
+            self._form_keys.add(c.key)
+            self.accepted_forms.append((c, g if g is not None else l5_replicate.normal_form(c, self.T, self.cfg.n_refute)))
 
     def _write(self, rec: dict) -> None:
         with self.ledger.open("a") as f:
             f.write(json.dumps(rec) + "\n")
         self._remember(rec)
-        if rec["status"] in ("awaiting_expert_review", "rediscovery"):
+        if rec["status"] in DOSSIER:
             (self.out / "dossiers" / f"{rec['conjecture']['key']}.md").write_text(dossier(rec))
 
     def awaiting(self) -> list[dict]:
         return [r for r in self.records if r["status"] == "awaiting_expert_review"]
 
-    # --- one candidate ---------------------------------------------------
-    def climb(self, c: Conjecture, rnd: int) -> dict:
+    # --- candidates ------------------------------------------------------
+    def _l2(self, c: Conjecture, rnd: int) -> dict:
         cfg = self.cfg
         rec = {"conjecture": c.to_dict(), "round": rnd, "levels": {}, "status": "", "duplicate_of": None}
         L = rec["levels"]
@@ -115,20 +128,40 @@ class Ladder:
                 if l5_replicate.equivalent_on_overlap(c, g, a, ga):
                     rec["duplicate_of"] = a.key
                     break
+            else:
+                self._add_form(c, g)  # so a later candidate in the same batch is compared with it
         if not r2.passed or rec["duplicate_of"]:
             rec["status"] = "rejected_L2"
             if rec["duplicate_of"]:
                 L["L2"]["reason"] = f"duplicate of {rec['duplicate_of']} within this run"
+        return rec
+
+    def _rest(self, c: Conjecture, rec: dict, ml) -> dict:
+        """L3 (given this candidate's Mathlib outcome) through L5, and the final status."""
+        cfg = self.cfg
+        L = rec["levels"]
+        derived = bool(L["L2"].get("follows_from_facts"))
+        proved = bool(ml is not None and ml.proved.get(c.key))
+        mathlib = ("unavailable" if ml is None else "proved" if proved else "not proved")
+        if proved:
+            L["L3"] = {"status": "proved_general", "prover": "Lean 4 + Mathlib, from the fact library",
+                       "passed": True, "general": True, "bound": 0, "mathlib": mathlib,
+                       "seconds": ml.seconds / max(1, len(ml.proved)), "lean_source": ml.sources[c.key]}
+        elif derived:
+            # not a discovery whatever the later levels say; spend no more on it
+            L["L3"] = {"status": "not_attempted", "passed": False, "mathlib": mathlib}
+            rec["status"] = "derived_from_known"
             return rec
-        r3 = self.lean_check(c)
-        L["L3"] = r3.to_dict()
-        if not r3.passed:
-            rec["status"] = "rejected_L3"
-            return rec
+        else:
+            r3 = self.lean_check(c)
+            L["L3"] = {**r3.to_dict(), "mathlib": mathlib}
+            if not r3.passed:
+                rec["status"] = "rejected_L3"
+                return rec
         r4 = l4_numerics.run(c, self.T, cfg.n_numeric)
         L["L4"] = r4.to_dict()
         if not r4.passed:
-            rec["status"] = "rejected_L4"
+            rec["status"] = "rejected_L4"  # after a Lean proof this would mean a bug: the ledger keeps both
             return rec
         r5 = l5_replicate.replicate(c, self.T, cfg.replicate_full, cfg.n_numeric, cfg.replicate_samples, cfg.seed)
         r5.catalogue_match = l5_replicate.compare_catalogue(c, self.T, cfg.n_refute, self.catalogue)
@@ -137,9 +170,23 @@ class Ladder:
             rec["status"] = "rejected_L5"
         elif r5.catalogue_match:
             rec["status"] = "rediscovery"
+        elif proved:
+            rec["status"] = "proved_from_known"
         else:
             rec["status"] = "awaiting_expert_review"
         return rec
+
+    def climb_batch(self, cands: list[Conjecture], rnd: int) -> list[dict]:
+        recs = [self._l2(c, rnd) for c in cands]
+        live = [c for c, r in zip(cands, recs) if not r["status"]]
+        ml = self.mathlib_prove(live) if live else None
+        for c, r in zip(cands, recs):
+            if not r["status"]:
+                self._rest(c, r, ml)
+        return recs
+
+    def climb(self, c: Conjecture, rnd: int) -> dict:
+        return self.climb_batch([c], rnd)[0]
 
     # --- the loop --------------------------------------------------------
     def run(self) -> str:
@@ -158,15 +205,14 @@ class Ladder:
             batch = self.repair.propose(self.memory, n_rep)
             for p in self.proposers:
                 batch += p.propose(self.memory, max(1, (cfg.batch - len(batch)) // len(self.proposers)))
-            seen = set()
+            seen: dict[str, Conjecture] = {}
             for c in batch:
-                if c.key in seen or not self.memory.is_new(c):
-                    continue
-                seen.add(c.key)
-                rec = self.climb(c, rnd)
+                if c.key not in seen and self.memory.is_new(c):
+                    seen[c.key] = c
+            for rec in self.climb_batch(list(seen.values()), rnd):
                 self._write(rec)
-                if rec["status"] in ("awaiting_expert_review", "rediscovery"):
-                    self.log(f"  round {rnd}: {rec['status']}: {c.text}")
+                if rec["status"] in DOSSIER:
+                    self.log(f"  round {rnd}: {rec['status']}: {rec['conjecture']['text']}")
             self.log(f"round {rnd}: {len(seen)} candidates, {len(self.awaiting())} awaiting review")
         else:
             stop = "max_rounds reached"
@@ -196,6 +242,10 @@ class Ladder:
             "matched nothing in the local catalogue, which is small. Each still needs a literature search and an "
             "expert (L6).",
             "",
+            "\"Proved from known\" means Lean 4 with Mathlib proved the statement for every n >= n0 from the fact "
+            "library in ladder/lean: a theorem, and by construction not a discovery. \"Derived from known\" means "
+            "the statement holds at every random point satisfying the catalogued facts but was not proved.",
+            "",
             "## Outcomes",
             "",
             "| status | candidates |",
@@ -206,6 +256,7 @@ class Ladder:
                   "| level: reason | count |", "| --- | --- |"]
         lines += [f"| {k} | {v} |" for k, v in reasons.most_common(15)]
         for title, status in (("Awaiting expert review (L6)", "awaiting_expert_review"),
+                              ("Proved for every n in Lean 4 + Mathlib, from the fact library", "proved_from_known"),
                               ("Rediscoveries of catalogued results", "rediscovery")):
             rows = [r for r in self.records if r["status"] == status]
             lines += ["", f"## {title}", ""]
@@ -216,7 +267,8 @@ class Ladder:
                       "| --- | --- | --- | --- | --- |"]
             for r in rows:
                 c, L = r["conjecture"], r["levels"]
-                lean = L["L3"]["status"] + (f" (n < {L['L3']['bound']})" if L["L3"]["status"] == "certified_bounded" else "")
+                lean = {"proved_general": "proved for all n", "certified_bounded": f"n < {L['L3'].get('bound')}"}.get(
+                    L["L3"]["status"], L["L3"]["status"])
                 eq = L["L4"].get("boundary_class") or f"{L['L4']['n_boundary']:,} n, e.g. {L['L4']['boundary_sample'][:5]}"
                 extra = f" = `{L['L5']['catalogue_match']['id']}`" if status == "rediscovery" else ""
                 lines += [f"| [{c['key']}](dossiers/{c['key']}.md){extra} | `{c['text']}` | {lean} | {eq} | {c['origin']} |"]

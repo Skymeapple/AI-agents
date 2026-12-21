@@ -29,7 +29,7 @@ def dossier(rec: dict) -> str:
     c = rec["conjecture"]
     L = rec["levels"]
     l3, l4, l5 = L.get("L3", {}), L.get("L4", {}), L.get("L5", {})
-    scope = ("for every n >= %d (Lean proof)" % c["n0"]) if l3.get("status") == "proved_general" else (
+    scope = ("for every n >= %d (Lean 4 proof, checked by the kernel)" % c["n0"]) if l3.get("status") == "proved_general" else (
         "for %d <= n <= %s (checked); not proved for all n" % (c["n0"], f"{l4.get('n_max', 0):,}"))
     lines = [
         f"# Candidate {c['key']}: {c['lhs']} {c['op']} {c['rhs']}  (n >= {c['n0']})",
@@ -44,7 +44,7 @@ def dossier(rec: dict) -> str:
     lines += ["## Evidence by level", "",
               f"- **L2 refutation search:** no counterexample on {L['L2']['n_checked']:,} values; "
               f"bound attained {L['L2']['n_equal']} times (first: {L['L2']['first_equal']}).",
-              f"- **L3 Lean 4:** `{l3.get('status')}`"
+              f"- **L3 Lean 4:** `{l3.get('status')}`" + (f" by {l3['prover']}" if l3.get("prover") else "")
               + (f", kernel-checked for n < {l3.get('bound')}" if l3.get("status") == "certified_bounded" else "")
               + f" ({l3.get('seconds', 0):.1f} s)."]
     if l4:

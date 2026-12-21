@@ -52,9 +52,19 @@ def test_l2_tightness_rules():
 
 
 @pytest.mark.parametrize("junk", [("phi * 2**omega", "<=", "phi * tau", 1), ("rad * n", ">", "2 * n - 1", 2),
-                                  ("2 * phi + 1", "<", "2 * sigma - 2", 2), ("sigma", ">=", "n + 1", 2)])
-def test_l2_rejects_consequences_of_catalogued_facts(junk):
+                                  ("2 * phi + 1", "<", "2 * sigma - 2", 2), ("sigma", ">=", "n + 1", 2),
+                                  ("2 * omega * sigma + 1", ">", "tau + 2 * n", 2)])
+def test_l2_recognises_consequences_of_catalogued_facts(junk):
     assert l2_refute.follows_from(Conjecture(*junk), FACTS)
+
+
+def test_l2_marks_consequences_instead_of_rejecting_them():
+    r = l2_refute.refute(Conjecture("phi * 2**omega", "<=", "phi * tau"), T, 5000, 2, FACTS)
+    assert r.passed and r.follows_from_facts
+    # phi(n) >= sqrt(n / 2) needs more than the catalogued facts
+    assert not l2_refute.refute(Conjecture("2 * phi * phi", ">=", "n"), T, 5000, 2, FACTS).follows_from_facts
+    # phi * tau >= n does follow: phi * 2**omega >= n and 2**omega <= tau
+    assert l2_refute.follows_from(Conjecture("phi * tau", ">=", "n"), FACTS)
 
 
 def test_fact_points_satisfy_every_fact():
@@ -142,29 +152,58 @@ def _stub_lean(c):
     return l3_lean.LeanResult("certified_bounded", bound=10)
 
 
+def _no_mathlib(cands):
+    return None
+
+
+def _small_cfg(**kw):
+    base = dict(n_refute=3000, n_numeric=6000, replicate_full=300, replicate_samples=20, batch=30, seed=1)
+    return Config(**{**base, **kw})
+
+
 def test_pipeline_runs_resumes_and_never_confirms(tmp_path):
-    cfg = Config(n_refute=3000, n_numeric=6000, replicate_full=300, replicate_samples=20, batch=30,
-                 max_rounds=4, target=1000, seed=1)
-    lad = Ladder(tmp_path, cfg, lean_check=_stub_lean, log=lambda s: None)
+    cfg = _small_cfg(max_rounds=4, target=1000)
+    lad = Ladder(tmp_path, cfg, lean_check=_stub_lean, mathlib_prove=_no_mathlib, log=lambda s: None)
     assert lad.run() == "max_rounds reached"
     recs = [json.loads(x) for x in (tmp_path / "ledger.jsonl").read_text().splitlines()]
     assert len(recs) == len({r["conjecture"]["key"] for r in recs}) > 50
     assert not any(r["status"].startswith("confirmed") for r in recs)
+    # consequences of known facts are never counted towards the target
+    assert all(not r["levels"]["L2"].get("follows_from_facts") for r in recs if r["status"] == "awaiting_expert_review")
     assert "Nothing in this report is a confirmed discovery" in (tmp_path / "REPORT.md").read_text()
-    lad2 = Ladder(tmp_path, Config(**{**cfg.__dict__, "max_rounds": 1}), lean_check=_stub_lean, log=lambda s: None)
+    lad2 = Ladder(tmp_path, Config(**{**cfg.__dict__, "max_rounds": 1}), lean_check=_stub_lean,
+                  mathlib_prove=_no_mathlib, log=lambda s: None)
     lad2.run()
     recs2 = [json.loads(x) for x in (tmp_path / "ledger.jsonl").read_text().splitlines()]
     assert len(recs2) == len({r["conjecture"]["key"] for r in recs2}) > len(recs)
 
 
+def test_pipeline_files_mathlib_proofs_as_proved_from_known(tmp_path):
+    def prove_all(cands):
+        return l3_lean.MathlibBatch({c.key: True for c in cands}, {c.key: "-- stub" for c in cands}, 1.0)
+
+    lad = Ladder(tmp_path, _small_cfg(max_rounds=12, target=1000), lean_check=_stub_lean,
+                 mathlib_prove=prove_all, log=lambda s: None)
+    lad.run()
+    st = {json.loads(x)["status"] for x in (tmp_path / "ledger.jsonl").read_text().splitlines()}
+    assert "proved_from_known" in st and "awaiting_expert_review" not in st
+    assert "derived_from_known" not in st  # proved ones are filed as proved, not merely derived
+
+
+def test_pipeline_files_unproved_consequences_as_derived(tmp_path):
+    lad = Ladder(tmp_path, _small_cfg(), lean_check=_stub_lean, mathlib_prove=_no_mathlib, log=lambda s: None)
+    rec = lad.climb(Conjecture("phi * 2**omega", "<=", "phi * tau"), 1)
+    assert rec["status"] == "derived_from_known" and rec["levels"]["L3"]["mathlib"] == "unavailable"
+
+
 def test_pipeline_stops_at_target(tmp_path):
-    cfg = Config(n_refute=3000, n_numeric=6000, replicate_full=300, replicate_samples=20, batch=30,
-                 max_rounds=50, target=1, seed=1)
-    lad = Ladder(tmp_path, cfg, lean_check=_stub_lean, log=lambda s: None)
-    lad.climb = lambda c, rnd: {"conjecture": c.to_dict(), "round": rnd, "duplicate_of": None, "status": "awaiting_expert_review",
-                                "levels": {"L2": {"passed": False, "reason": "counterexample"},
-                                           "L3": {"status": "certified_bounded", "bound": 10},
-                                           "L4": {"boundary_class": "primes", "n_boundary": 1, "boundary_sample": [2]}}}
+    lad = Ladder(tmp_path, _small_cfg(max_rounds=50, target=1), lean_check=_stub_lean,
+                 mathlib_prove=_no_mathlib, log=lambda s: None)
+    lad.climb_batch = lambda cands, rnd: [
+        {"conjecture": c.to_dict(), "round": rnd, "duplicate_of": None, "status": "awaiting_expert_review",
+         "levels": {"L2": {"passed": False, "reason": "counterexample"},
+                    "L3": {"status": "certified_bounded", "bound": 10},
+                    "L4": {"boundary_class": "primes", "n_boundary": 1, "boundary_sample": [2]}}} for c in cands]
     lad._write = lambda rec: lad._remember(rec)
     assert lad.run() == "target reached"
 
@@ -179,3 +218,57 @@ def test_l6_review_needs_a_named_reviewer_and_an_l5_survivor(tmp_path):
     with pytest.raises(ValueError):
         record_review(led, "k2", "confirmed", "A. Reviewer", "")
     assert record_review(led, "k1", "rejected", "A. Reviewer", "known")["status"] == "rejected_by_expert"
+
+
+# --- Mathlib ------------------------------------------------------------------
+
+def test_mathlib_theorem_script_shape():
+    one = l3_lean.mathlib_theorem(Conjecture("2**omega", "<=", "tau"), "t")
+    assert "interval_cases n" in one and "pow_omega_le_tau n (by omega)" in one and "omega_pos n h2" in one
+    two = l3_lean.mathlib_theorem(Conjecture("sigma", ">=", "n + 1", 2), "t")
+    assert "interval_cases" not in two and "(2 : Int)" not in two and "((msigma n : Nat) : Int)" in two
+    assert "sorry" not in one + two and "native_decide" not in one + two
+
+
+def test_every_lean_lemma_named_in_the_catalogue_exists():
+    facts = (l3_lean.MATHLIB_PROJECT / "LadderProofs" / "Facts.lean").read_text()
+    named = {e["lean_lemma"] for e in l5_replicate.load_catalogue() if e.get("lean_lemma")}
+    used = {lem for lem, _ in l3_lean.FACT_LEMMAS}
+    for lem in named | used:
+        assert f"theorem {lem} " in facts, lem
+    assert "sorry" not in facts
+
+
+needs_mathlib = pytest.mark.skipif(l3_lean.find_mathlib() is None, reason="no built Mathlib project in ladder/lean")
+
+
+@needs_mathlib
+def test_mathlib_proves_catalogue_facts_and_not_falsehoods():
+    cat = [e for e in l5_replicate.load_catalogue() if e.get("lean_lemma")]
+    true = [Conjecture(e["lhs"], e["op"], str(e["rhs"]), int(e.get("n0", 1))) for e in cat]
+    false = [Conjecture("sigma", "<=", "2 * n"), Conjecture("phi", ">=", "tau")]
+    got = l3_lean.mathlib_batch(true + false)
+    assert all(got.proved[c.key] for c in true), [c.text for c in true if not got.proved[c.key]]
+    assert not any(got.proved[c.key] for c in false)
+
+
+@needs_mathlib
+def test_mathlib_definitions_match_python():
+    import os
+    import subprocess
+
+    bin_dir, proj = l3_lean.find_mathlib()
+    src = proj / ".lake" / "defs_check.lean"
+    src.write_text("import LadderProofs.Facts\nopen Ladder\n"
+                   "#eval do\n  for n in List.range 61 do\n"
+                   "    IO.println s!\"{[n, mtau n, msigma n, mphi n, momega n, mrad n]}\"\n")
+    try:
+        out = subprocess.run([f"{bin_dir}/lake", "env", "lean", str(src)], cwd=proj, capture_output=True, text=True,
+                             timeout=600, env={**os.environ, "PATH": bin_dir + os.pathsep + os.environ["PATH"]}).stdout
+    finally:
+        src.unlink()
+    rows = [json.loads(x) for x in out.splitlines() if x.startswith("[")]
+    assert len(rows) == 61, out[-500:]
+    for n, *vals in rows[1:]:
+        want = naive(n)
+        assert vals == [want[k] for k in ("tau", "sigma", "phi", "omega", "rad")], n

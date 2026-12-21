@@ -167,3 +167,111 @@ def check(c: Conjecture, bound: int = 120, timeout: float = 120.0, lean: str | N
     if "is false" in out2:
         return LeanResult("refuted_by_lean", bound=bound, detail=out2[-2000:], seconds=s1 + s2, lean_source=src)
     return LeanResult("failed", bound=bound, detail=out2[-2000:], seconds=s1 + s2, lean_source=src)
+
+
+# --- general proofs with Mathlib ---------------------------------------------
+#
+# A Lake project in ladder/lean pins Mathlib and proves a library of known
+# facts (LadderProofs/Facts.lean) about tau, sigma, phi, omega and rad, stated
+# with Mathlib's own definitions. A candidate is then attempted for *every*
+# n >= n0: the case n = 1 by evaluation, the rest by nlinarith over the facts.
+# One Lean file per batch, because importing Mathlib costs seconds per file.
+#
+# Anything proved this way is derivable from the fact library by construction:
+# a theorem, not a discovery. The pipeline files it as ``proved_from_known``.
+
+MATHLIB_PROJECT = Path(__file__).with_name("lean")
+
+# (lemma, needs n >= 2). Each is proved in LadderProofs/Facts.lean.
+FACT_LEMMAS = (
+    ("tau_pos", False), ("tau_le", None), ("tau_two", True), ("sigma_ge", False), ("sigma_le", None),
+    ("phi_pos", False), ("phi_lt", True), ("phi_le", None), ("omega_pos", True), ("omega_lt_pow", None),
+    ("pow_omega_le_rad", None), ("rad_le", False), ("pow_omega_le_tau", False), ("phi_pow_omega", False),
+)
+ONE_VALUES = "simp [mtau, msigma, mphi, momega, mrad]"  # n = 1: every value is computed
+LINTER_OFF = "set_option linter.unusedSimpArgs false\n"
+
+
+def find_mathlib(lean: str | None = None) -> tuple[str, Path] | None:
+    """(toolchain bin dir, project dir) if a built Mathlib project is usable, else None."""
+    lean = lean or find_lean()
+    proj = Path(os.environ.get("LADDER_MATHLIB", MATHLIB_PROJECT))
+    if lean is None or not (proj / ".lake" / "packages" / "mathlib").is_dir():
+        return None
+    try:  # resolve elan shims to the real toolchain, from outside the project
+        prefix = subprocess.run([lean, "--print-prefix"], capture_output=True, text=True, timeout=60,
+                                cwd=tempfile.gettempdir()).stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    want = (proj / "lean-toolchain").read_text().strip().split(":")[-1].lstrip("v")
+    bin_dir = Path(prefix) / "bin"
+    try:
+        ver = subprocess.run([str(bin_dir / "lean"), "--version"], capture_output=True, text=True, timeout=60).stdout
+    except OSError:
+        return None
+    if f"version {want}," not in ver or not (proj / ".lake" / "build" / "lib" / "lean" / "LadderProofs" / "Facts.olean").exists():
+        return None
+    return str(bin_dir), proj
+
+
+def mathlib_theorem(c: Conjecture, name: str) -> str:
+    prop = c.lean_prop(prefix="m")
+    steps = []
+    for lem, needs2 in FACT_LEMMAS:
+        arg = "" if needs2 is None else (" h2" if needs2 else " (by omega)")
+        steps.append(f"have f_{lem} := {lem} n{arg}")
+    steps += ["zify at *", "first | nlinarith | linarith | positivity"]
+    body = f"theorem {name} (n : ℕ) (hn : {c.n0} ≤ n) : {prop} := by\n"
+    if c.n0 <= 1:
+        body += ("  rcases Nat.lt_or_ge n 2 with h2 | h2\n"
+                 f"  · interval_cases n <;> {ONE_VALUES} <;> norm_num\n"
+                 "  · " + "\n    ".join(steps) + "\n")
+    else:
+        body += "  have h2 : 2 ≤ n := by omega\n  " + "\n  ".join(steps) + "\n"
+    return body
+
+
+@dataclass
+class MathlibBatch:
+    proved: dict[str, bool]
+    sources: dict[str, str]
+    seconds: float
+    detail: str = ""
+
+
+def mathlib_batch(cands: list[Conjecture], timeout: float = 900.0, heartbeats: int = 400000) -> MathlibBatch | None:
+    """Try every candidate for all n in one Lean file. None if Mathlib is not set up."""
+    found = find_mathlib()
+    if found is None or not cands:
+        return None if found is None else MathlibBatch({}, {}, 0.0)
+    bin_dir, proj = found
+    head = "import LadderProofs.Facts\nopen Ladder\n" + LINTER_OFF + "\n"
+    lines = head.count("\n")
+    spans, sources, chunks = {}, {}, []
+    for i, c in enumerate(cands):
+        name = f"conj_{c.key}"
+        thm = f"set_option maxHeartbeats {heartbeats} in\n" + mathlib_theorem(c, name) + f"#print axioms {name}\n\n"
+        start = lines + 1
+        lines += thm.count("\n")
+        spans[c.key] = (start, lines, name)
+        sources[c.key] = head + thm
+        chunks.append(thm)
+    t0 = time.monotonic()
+    env = {**os.environ, "PATH": bin_dir + os.pathsep + os.environ.get("PATH", "")}
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / "Batch.lean"
+        f.write_text(head + "".join(chunks))
+        try:
+            p = subprocess.run([str(Path(bin_dir) / "lake"), "env", "lean", str(f)], capture_output=True, text=True,
+                               timeout=timeout, cwd=proj, env=env)
+            out = p.stdout + p.stderr
+        except subprocess.TimeoutExpired:
+            return MathlibBatch({c.key: False for c in cands}, sources, time.monotonic() - t0, "timeout")
+    err_lines = [int(m) for m in __import__("re").findall(r"Batch\.lean:(\d+):\d+: error", out)]
+    proved = {}
+    for key, (a, b, name) in spans.items():
+        ax = __import__("re").search(rf"'{name}' depends on axioms: \[([^\]]*)\]", out)
+        clean = ax is not None and not any(x in ax.group(1) for x in BAD_AXIOMS)
+        no_axioms = f"'{name}' does not depend on any axioms" in out
+        proved[key] = (clean or no_axioms) and not any(a <= e <= b for e in err_lines)
+    return MathlibBatch(proved, sources, time.monotonic() - t0, out[-3000:])

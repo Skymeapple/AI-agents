@@ -118,20 +118,21 @@ def compare(lhs, op: str, rhs):
     raise ParseError(f"unknown operator {op!r}")
 
 
-def _lean_expr(node: ast.AST) -> str:
+def _lean_expr(node: ast.AST, prefix: str = "nt_") -> str:
+    """Lean 4 term over Int; ``prefix`` names the functions (``nt_`` core, ``m`` Mathlib library)."""
     if isinstance(node, ast.Expression):
-        return _lean_expr(node.body)
+        return _lean_expr(node.body, prefix)
     if isinstance(node, ast.BinOp):
         if isinstance(node.op, ast.Pow):
             e = node.right
-            exp = f"(nt_{e.id} n)" if isinstance(e, ast.Name) else str(e.value)
-            return f"({_lean_expr(node.left)} ^ {exp})"
+            exp = f"({prefix}{e.id} n)" if isinstance(e, ast.Name) else str(e.value)
+            return f"({_lean_expr(node.left, prefix)} ^ {exp})"
         sym = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*"}[type(node.op)]
-        return f"({_lean_expr(node.left)} {sym} {_lean_expr(node.right)})"
+        return f"({_lean_expr(node.left, prefix)} {sym} {_lean_expr(node.right, prefix)})"
     if isinstance(node, ast.UnaryOp):
-        return f"(-{_lean_expr(node.operand)})"
+        return f"(-{_lean_expr(node.operand, prefix)})"
     if isinstance(node, ast.Name):
-        return "(n : Int)" if node.id == "n" else f"((nt_{node.id} n : Nat) : Int)"
+        return "(n : Int)" if node.id == "n" else f"(({prefix}{node.id} n : Nat) : Int)"
     return f"({node.value} : Int)"
 
 
@@ -169,10 +170,10 @@ class Conjecture:
     def holds(self, env: dict):
         return compare(evaluate(self.lhs, env), self.op, evaluate(self.rhs, env))
 
-    def lean_prop(self) -> str:
+    def lean_prop(self, prefix: str = "nt_") -> str:
         """The statement body in Lean 4, over Int so subtraction does not truncate."""
         op = {"<=": "≤", "<": "<", ">=": "≥", ">": ">", "==": "="}[self.op]
-        return f"{_lean_expr(parse(self.lhs))} {op} {_lean_expr(parse(self.rhs))}"
+        return f"{_lean_expr(parse(self.lhs), prefix)} {op} {_lean_expr(parse(self.rhs), prefix)}"
 
     def to_dict(self) -> dict:
         d = asdict(self)

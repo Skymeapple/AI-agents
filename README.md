@@ -326,18 +326,30 @@ writes every outcome, rejections included, to a ledger.
 | Level | What it does | Rejects |
 | --- | --- | --- |
 | L1 propose | grammar sampler, repair of past failures, optional LLM (`--llm MODEL`) | nothing: proposers never judge |
-| L2 refute | exact search over n <= 5,000; random-substitution tests | counterexamples, algebraic trivialities, consequences of catalogued facts, bounds that are loose, attained only at small n, or attained everywhere |
-| L3 Lean 4 | the Lean kernel re-checks the claim with its own definitions; `#print axioms` is inspected | anything Lean does not certify; a timeout or a missing Lean is a failure, never a pass |
+| L2 refute | exact search over n <= 5,000; random-substitution tests | counterexamples, algebraic trivialities, bounds that are loose, attained only at small n, or attained everywhere. Marks (does not reject) consequences of catalogued facts |
+| L3 Lean 4 | first a proof for every n with Mathlib, from a proved fact library; else a kernel-checked certificate for n < 120 with definitions independent of the Python; `#print axioms` inspected | anything Lean does not certify; a timeout or a missing Lean is a failure, never a pass |
 | L4 numerics | every n <= 10^6, then ~190 extremal probes up to 6e17 (primorials, prime powers, large primes) | counterexamples, including ones no sieve reaches |
 | L5 replicate | an independent trial-division implementation; comparison with `ladder/catalogue.yaml` | disagreement between implementations; a catalogue match is filed as a rediscovery |
 | L6 review | a dossier per survivor; `ladder review` records a named expert's verdict | the system never confirms a result itself |
 
 The domain is inequalities between arithmetic functions: tau, sigma, phi,
 omega and rad of n. It was chosen because every claim in it is exactly
-checkable and core Lean 4, without Mathlib, can define all five functions.
+checkable, and both core Lean 4 and Mathlib can define all five functions.
+
+Every candidate ends in one status. Only the last one counts towards
+`--target`:
+
+| status | meaning |
+| --- | --- |
+| `rejected_L2` ... `rejected_L5` | failed that level |
+| `rediscovery` | equivalent to a catalogue entry |
+| `proved_from_known` | proved in Lean 4 + Mathlib for every n >= n0, from the fact library: a theorem, derivable from known facts by construction |
+| `derived_from_known` | holds at every random point satisfying the catalogued facts, but not proved |
+| `awaiting_expert_review` | passed L1-L5, not derivable by either test, not in the catalogue |
 
 ```bash
-export LADDER_LEAN=/path/to/lean          # Lean 4 (tested with 4.22.0); or lean on PATH
+export LADDER_LEAN=/path/to/lean          # Lean 4.22.0 (what ladder/lean pins); or lean on PATH
+(cd ladder/lean && lake exe cache get && lake build)   # optional: Mathlib (~6 GB) + fact library
 python -m ladder.cli validate              # Lean level on known true and false statements
 python -m ladder.cli run --target 11       # until 11 await review, or --max-minutes
 cat ladder_runs/local/REPORT.md            # outcomes, rejection reasons, dossier links
@@ -346,16 +358,25 @@ python -m ladder.cli review KEY --verdict rejected --reviewer "Name" --note "kno
 
 What a pass means, and what it does not:
 
-- **L3 rarely proves anything for all n.** Without Mathlib, the tactic battery
-  (`omega`, `grind`) cannot prove number-theoretic inequalities in general.
-  The usual outcome is `certified_bounded`: Lean's kernel has checked n < 120
+- **A Mathlib proof is a theorem, and never a discovery.** `ladder/lean`
+  pins Mathlib to Lean 4.22.0 and proves 14 facts (`LadderProofs/Facts.lean`,
+  standard axioms only), such as sigma(n) >= n + tau(n) - 1 and
+  phi(n) * 2^omega(n) >= n. Each round's candidates go into one Lean file;
+  each is tried for every n >= n0 by evaluating n = 1 and running
+  `nlinarith` over the facts. Whatever this proves follows from the facts,
+  so it is filed as `proved_from_known`. Its value is a certificate: the
+  sampling test only *suggests* derivability; the proof establishes it.
+- **The other survivors are checked only below 120 in Lean.** Without a
+  proof, L3's outcome is `certified_bounded`: the kernel has checked n < 120
   with definitions independent of the Python code. That gives independence
-  from Python bugs, not generality. A survivor's scope is the checked range,
-  and the dossier says so.
+  from Python bugs, not generality, and the dossier states the range.
+- **Without Mathlib the ladder still runs.** L3 falls back to the bounded
+  certificate, and consequences of the facts are filed as
+  `derived_from_known` without a proof. The tests that need Mathlib skip.
 - **"Awaiting expert review" is not "discovered".** A survivor is true where
   it was checked, sharp, not derivable from the catalogue by the
-  random-substitution test, and not in the catalogue. The catalogue holds 14
-  entries. In practice survivors are elementary inequalities that the
+  random-substitution test, not proved from the fact library, and not in
+  the catalogue. The catalogue holds 17 entries. In practice survivors are elementary inequalities that the
   catalogue happens not to cover. Novelty needs OEIS, MathSciNet and a
   person; significance needs a person.
 - **Each filter in L2 and L4 was added because a run without it filled the
@@ -522,7 +543,8 @@ ladder/
   functions.py           tau, sigma, phi, omega, rad: sieve and trial division
   l1_propose.py          enumerative, repair and LLM proposers; shared memory
   l2_refute.py           counterexamples, triviality, consequence and sharpness tests
-  l3_lean.py             Lean 4 bounded certificate and general proof attempt
+  l3_lean.py             Mathlib proofs for all n; Lean 4 bounded certificate
+  lean/                  Lake project: Mathlib pin and the proved fact library
   l4_numerics.py         range to 10^6, extremal probes, equality-set classes
   l5_replicate.py        independent replication, catalogue comparison
   l6_review.py           dossiers and recorded expert verdicts

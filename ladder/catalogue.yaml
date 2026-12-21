@@ -5,6 +5,10 @@
 #   assumed  -- elementary or folklore; the rationale says why it is known, and
 #               no reference has been checked for it in this repository
 #
+# lean_lemma: the lemma in ladder/lean/LadderProofs/Facts.lean that proves the
+# entry for every n with Mathlib. That is a machine-checked proof, not a
+# literature reference, so it does not change an entry's provenance.
+#
 # A candidate that matches an entry here is a REDISCOVERY, not a discovery.
 # A candidate that matches nothing here is NOT thereby novel: this catalogue is
 # small, and the real check is OEIS, MathSciNet/zbMATH and an expert. Add
@@ -25,6 +29,7 @@
   n0: 2
   provenance: assumed
   rationale: elementary -- n itself is not coprime to n >= 2; equality iff n is prime
+  lean_lemma: phi_lt
 
 - id: sigma_phi
   lhs: phi * sigma
@@ -41,6 +46,7 @@
   n0: 1
   provenance: assumed
   rationale: elementary -- each of the tau(n) divisors is at most n
+  lean_lemma: sigma_le
 
 - id: tau_omega
   lhs: 2**omega
@@ -49,6 +55,7 @@
   n0: 1
   provenance: assumed
   rationale: elementary -- tau(n) is the product of (e_i + 1) >= 2 over the omega(n) prime powers; equality iff n is squarefree
+  lean_lemma: pow_omega_le_tau
 
 - id: rad_upper
   lhs: rad
@@ -57,6 +64,7 @@
   n0: 1
   provenance: assumed
   rationale: definition of the radical; equality iff n is squarefree
+  lean_lemma: rad_le
 
 - id: tau_sqrt
   lhs: tau**2
@@ -73,6 +81,7 @@
   n0: 1
   provenance: assumed
   rationale: elementary -- divisors of n lie in 1..n
+  lean_lemma: tau_le
 
 - id: sigma_plus_phi
   lhs: sigma + phi
@@ -90,6 +99,7 @@
   n0: 1
   provenance: assumed
   rationale: elementary -- 1 is coprime to every n
+  lean_lemma: phi_pos
 
 - id: omega_lower
   lhs: omega
@@ -98,6 +108,7 @@
   n0: 2
   provenance: assumed
   rationale: elementary -- every n >= 2 has a prime factor
+  lean_lemma: omega_pos
 
 - id: rad_omega
   lhs: rad
@@ -106,6 +117,7 @@
   n0: 1
   provenance: assumed
   rationale: elementary -- rad(n) is a product of omega(n) distinct primes, each at least 2
+  lean_lemma: pow_omega_le_rad
 
 - id: sigma_ge_n
   lhs: sigma
@@ -122,3 +134,31 @@
   n0: 1
   provenance: assumed
   rationale: elementary -- phi(n) = n * prod(1 - 1/p) over p | n, and each factor is at least 1/2
+
+  lean_lemma: phi_pow_omega
+- id: sigma_tau_lower
+  lhs: sigma
+  op: ">="
+  rhs: n + tau - 1
+  n0: 1
+  provenance: assumed
+  rationale: elementary -- n plus the tau(n) - 1 other divisors, each at least 1
+  lean_lemma: sigma_ge
+
+- id: tau_two
+  lhs: tau
+  op: ">="
+  rhs: "2"
+  n0: 2
+  provenance: assumed
+  rationale: elementary -- 1 and n are distinct divisors of n >= 2
+  lean_lemma: tau_two
+
+- id: omega_pow
+  lhs: omega + 1
+  op: "<="
+  rhs: 2**omega
+  n0: 1
+  provenance: assumed
+  rationale: elementary -- k + 1 <= 2^k for every k >= 0
+  lean_lemma: omega_lt_pow

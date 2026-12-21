@@ -7,11 +7,13 @@ A candidate survives only if all of these hold, each checked exactly:
 * **Not an algebraic triviality.** If the statement also holds when every
   symbol is replaced by an independent random positive integer, it says
   nothing about arithmetic functions (``tau**2 >= tau``) and is rejected.
-* **Not a consequence of known facts.** The same test with the symbols drawn
-  at random subject only to the catalogued results (L5's catalogue): if the
-  statement holds at every such point, it uses nothing beyond what is already
-  known (``phi * 2**omega <= phi * tau`` is ``2**omega <= tau`` times phi).
-  This is a sampling heuristic; it can wrongly reject, rarely wrongly pass.
+* **Consequence of known facts?** (a classification, not a rejection). The
+  same test with the symbols drawn at random subject only to the catalogued
+  results: if the statement holds at every such point, it uses nothing beyond
+  what is already known (``phi * 2**omega <= phi * tau`` is ``2**omega <= tau``
+  times phi). It is marked ``follows_from_facts``; L3 then tries to prove it
+  from Mathlib, and either way it cannot count as a discovery. This is a
+  sampling heuristic and can err in both directions.
 * **Tight**: the bound is attained somewhere in range -- equality for ``<=``
   and ``>=``, a slack of exactly 1 for ``<`` and ``>`` -- so it cannot be
   sharpened by a constant.
@@ -51,6 +53,7 @@ class RefuteResult:
     first_equal: list[int] = field(default_factory=list)
     fingerprint: str = ""
     min_slack: int | None = None  # smallest g in the integer form g >= 0 (see l5.normal_form)
+    follows_from_facts: bool = False  # classification only; see the module doc
 
     def to_dict(self) -> dict:
         return self.__dict__.copy()
@@ -118,7 +121,9 @@ def refute(c: Conjecture, T: dict, n_max: int, min_boundary: int = 1,
            facts: list[Conjecture] | None = None) -> RefuteResult:
     """``min_boundary``: how many n in range must attain the bound for it to count as tight.
 
-    ``facts``: known results; a candidate that follows from them is rejected.
+    ``facts``: known results. A candidate that follows from them is *marked*
+    (``follows_from_facts``), not rejected: L3 may then prove it from Mathlib,
+    and the pipeline files it as derived from known results either way.
     """
     try:
         c.validate()
@@ -141,9 +146,7 @@ def refute(c: Conjecture, T: dict, n_max: int, min_boundary: int = 1,
         )
     if is_trivial(c):
         return RefuteResult(False, "trivial: holds for arbitrary positive symbol values", n_checked=int(ok.size))
-    if facts and follows_from(c, facts):
-        return RefuteResult(False, "follows from catalogued facts: holds at every random point satisfying them",
-                            n_checked=int(ok.size))
+    derived = bool(facts) and follows_from(c, facts)
     d = evaluate(c.lhs, env) - evaluate(c.rhs, env)
     d = np.asarray(d)
     # the boundary: equality for <=, >=, ==; slack of exactly 1 for strict
@@ -160,6 +163,7 @@ def refute(c: Conjecture, T: dict, n_max: int, min_boundary: int = 1,
         n_equal=int(eq.sum()),
         first_equal=[int(x) for x in ns[eq][:10]],
         fingerprint=fp,
+        follows_from_facts=derived,
     )
     if c.op == "==":
         return res

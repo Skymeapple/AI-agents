@@ -7,7 +7,7 @@
 ## Evidence by level
 
 - **L2 refutation search:** no counterexample on 4,998 values; bound attained 668 times (first: [3, 5, 7, 11, 13, 17, 19, 23, 29, 31]).
-- **L3 Lean 4:** `proved_general` by Lean 4 + Mathlib, from the fact library (4.5 s).
+- **L3 Lean 4:** `proved_general` by Lean 4 + Mathlib, from the fact library (5.5 s).
 - **L4 numerics:** no counterexample for n <= 1,000,000; bound attained 78,497 times, **exactly on the primes**. extreme lhs/rhs in the last decade is 30.153846: sharp for small n only, room to improve.
 
   | decade | extreme lhs/rhs |
@@ -55,6 +55,10 @@ theorem conj_2dfebdfb0fea (n : ℕ) (hn : 3 ≤ n) : (((2 : Int) * ((mtau n : Na
   have f_rad_le := rad_le n (by omega)
   have f_pow_omega_le_tau := pow_omega_le_tau n (by omega)
   have f_phi_pow_omega := phi_pow_omega n (by omega)
+  have f_omega_two_mul := omega_two_mul n
+  have f_phi_rad := phi_rad n h2
+  have f_rad_pow_omega := rad_pow_omega n
+  have f_sigma_le_half := sigma_le_half n (by omega)
   zify at *
   first | nlinarith | linarith | positivity
 #print axioms conj_2dfebdfb0fea

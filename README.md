@@ -367,7 +367,7 @@ What a pass means, and what it does not:
   so it is filed as `proved_from_known`. Its value is a certificate: the
   sampling test only *suggests* derivability; the proof establishes it. In
   the example run ([`examples/ladder-run/`](examples/ladder-run/REPORT.md)),
-  64 of 8,240 candidates were proved for every n, all among the 82 the
+  132 of 18,080 candidates were proved for every n, all among those the
   sampling test had flagged; the 11 survivors were each tried and not proved.
 - **Growing the fact library is how survivors get explained.** Before a
   fact is proved in Lean, its effect is measured: add it to the sampling
@@ -380,7 +380,9 @@ What a pass means, and what it does not:
   follow from the new facts only by a degree-3 argument (e.g.
   n rad >= 4 phi reduces to n (rad - 2)^2 >= 0), beyond `nlinarith`'s
   pairwise products. More facts also make each attempt slower: about 10 s
-  with 18 facts against 3 s with 14.
+  with 18 facts against 3 s with 14. A fresh run to 11 survivors then took
+  18,080 candidates instead of 8,240, and 6 of its 11 survivors were the 6
+  the measurement had said need other facts.
 - **The other survivors are checked only below 120 in Lean.** Without a
   proof, L3's outcome is `certified_bounded`: the kernel has checked n < 120
   with definitions independent of the Python code. That gives independence

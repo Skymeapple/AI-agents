@@ -9,7 +9,7 @@ Proposer's rationale: true but loose by 1; tightened by that slack
 ## Evidence by level
 
 - **L2 refutation search:** no counterexample on 4,999 values; bound attained 12 times (first: [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]).
-- **L3 Lean 4:** `proved_general` by Lean 4 + Mathlib, from the fact library (5.2 s).
+- **L3 Lean 4:** `proved_general` by Lean 4 + Mathlib, from the fact library (11.1 s).
 - **L4 numerics:** no counterexample for n <= 1,000,000; bound attained 19 times, **exactly on the powers of 2**. extreme lhs/rhs in the last decade is 15.8: sharp for small n only, room to improve.
 
   | decade | extreme lhs/rhs |
@@ -57,6 +57,10 @@ theorem conj_bfcca2a32db5 (n : ℕ) (hn : 2 ≤ n) : (((((3 : Int) * ((2 : Int) 
   have f_rad_le := rad_le n (by omega)
   have f_pow_omega_le_tau := pow_omega_le_tau n (by omega)
   have f_phi_pow_omega := phi_pow_omega n (by omega)
+  have f_omega_two_mul := omega_two_mul n
+  have f_phi_rad := phi_rad n h2
+  have f_rad_pow_omega := rad_pow_omega n
+  have f_sigma_le_half := sigma_le_half n (by omega)
   zify at *
   first | nlinarith | linarith | positivity
 #print axioms conj_bfcca2a32db5

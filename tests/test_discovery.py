@@ -6,6 +6,7 @@ matters: an unsupervised step nobody measures is one nobody should trust.
 
 import datetime as dt
 
+import numpy as np
 import pytest
 
 from sciscout.classify import CONFIDENCE_FLOOR, classify, coverage_report
@@ -14,6 +15,7 @@ from sciscout.discovery import (
     MAX_WORKS_DENSE,
     DiscoveredTrack,
     DiscoveryResult,
+    _agglomerate,
     agreement,
     threshold_sensitivity,
     discover,
@@ -103,6 +105,41 @@ def test_a_corpus_with_no_usable_vocabulary_is_handled():
     result = discover(works)
     assert result.tracks == []
     assert len(result.unclustered) == 5
+
+
+def _naive_average_linkage(pair_sum, sizes, threshold):
+    """Textbook average linkage: rescan every cluster pair on every merge."""
+    clusters = [[i] for i in range(pair_sum.shape[0])]
+    while len(clusters) > 1:
+        best, pair = -np.inf, None
+        for a in range(len(clusters)):
+            for b in range(a + 1, len(clusters)):
+                total = pair_sum[np.ix_(clusters[a], clusters[b])].sum()
+                value = total / (sizes[clusters[a]].sum() * sizes[clusters[b]].sum())
+                if value > best:
+                    best, pair = value, (a, b)
+        if best < threshold:
+            break
+        a, b = pair
+        clusters[a] = clusters[a] + clusters[b]
+        del clusters[b]
+    return clusters
+
+
+@pytest.mark.parametrize("weighted", [False, True])
+def test_cached_merge_loop_matches_the_textbook_algorithm(weighted):
+    """Caching and lazy refresh must not change a single merge, for works and
+    for micro-clusters of different sizes alike."""
+    rng = np.random.default_rng(3)
+    for trial in range(25):
+        points = rng.normal(size=(40, 6)) + rng.integers(0, 4, size=(40, 1)) * 2.0
+        points /= np.linalg.norm(points, axis=1, keepdims=True)
+        sizes = rng.integers(1, 6, size=40).astype(float) if weighted else np.ones(40)
+        pair_sum = (points * sizes[:, None]) @ (points * sizes[:, None]).T
+        threshold = float(rng.uniform(0.0, 0.6))
+        fast = _agglomerate(pair_sum, threshold, sizes if weighted else None)
+        slow = _naive_average_linkage(pair_sum, sizes, threshold)
+        assert sorted(map(sorted, fast)) == sorted(map(sorted, slow)), trial
 
 
 def test_a_higher_threshold_never_yields_fewer_clusters():

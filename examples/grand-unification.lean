@@ -13,6 +13,8 @@ import Mathlib
 
 4. 质子寿命：由上面的统一能标估计，最小 SU(5) 被 Super-Kamiokande 排除，
    MSSM 的六维算符衰变不被排除。
+5. 五维算符衰变 p → K⁺ν̄：超粒子在 TeV 附近时最小超对称 SU(5) 被排除，
+   超粒子足够重时不被排除。
 
 不包括引力，也不证明 SU(5) 就是自然界的理论（最小 SU(5) 与质子衰变实验不符）。
 -/
@@ -373,7 +375,7 @@ theorem minimalSU5_excluded {A g K : ℝ} (hA : A ∈ Set.Icc (127 : ℝ) 129)
   · unfold lifetime superKLimit massProton hbar year; norm_num
 
 /-- **MSSM 的六维算符衰变不被排除**：即使 K 小到 1/10，寿命仍高于实验下限。
-这里不包括五维算符，它们对最小超对称 SU(5) 的限制更强。 -/
+这里不包括五维算符，它们对最小超对称 SU(5) 的限制更强，见第 5 节。 -/
 theorem mssm_dimensionSix_allowed {A g K : ℝ} (hA : A ∈ Set.Icc (127 : ℝ) 129)
     (hg : g ∈ Set.Icc (0.115 : ℝ) 0.121) (hK : 1/10 ≤ K) :
     superKLimit < lifetime K (massX bMSSM A g) (unifiedInverse bMSSM A g) := by
@@ -404,6 +406,136 @@ theorem massX_lower_bound {K M a : ℝ} (hK : K ∈ Set.Icc (0 : ℝ) 1) (hM : 0
   unfold lifetime superKLimit massProton hbar year at this
   norm_num at this
 
+/-! ## 5. 五维算符：p → K⁺ν̄
+
+超对称 SU(5) 中，希格斯 5 重态含有带色的三重态 H_C。交换它的费米子伴子产生
+五维算符，振幅只被 1/M_HC 压低（规范玻色子交换是 1/M_X²），所以限制更强。
+
+寿命用 arXiv:1304.3651 式 (19)：μ_H = M_S 时由希格斯微子交换主导，
+τ ≈ 4 × 10³⁵ 年 · sin⁴2β · (0.1/A_R)² · (M_S / 10² TeV)² · (M_HC / 10¹⁶ GeV)²。
+该式为 M_S 远高于电弱能标的情形给出；把它用到 TeV 附近是外推。外推的合理性
+有一个对照：M_S = 1 TeV、M_HC = 3.6 × 10¹⁵ GeV、tan β = 1 时它给出
+5 × 10³⁰ 年，而 arXiv:hep-ph/0108104 扫描参数得到的上限是 2.9 × 10³⁰ 年。
+假定的系数 K 收纳 (0.1/A_R)²、强子矩阵元和这种外推的误差。 -/
+
+/-- Super-Kamiokande 对 p → K⁺ν̄ 的下限 τ/B > 5.9 × 10³³ 年，90% 置信度
+（arXiv:1408.1195）。 -/
+noncomputable def superKLimitKaon : ℝ := 5.9e33
+
+/-- 最小超对称 SU(5) 与规范耦合统一相容的 M_HC 上限，GeV
+（arXiv:hep-ph/0108104 式 (7)，90% 置信度，双圈，超粒子约在 1 TeV）。
+这是外部输入，本文件没有推导它：单圈关系 `tripletMass` 在同样条件下给出约
+2 × 10¹⁷ GeV，单凭单圈不能得到下面的排除结论。 -/
+noncomputable def tripletMassMax : ℝ := 3.6e15
+
+/-- 阈值匹配（arXiv:hep-ph/0108104 式 (2)，单圈，N 代物质）。
+L 是匹配能标，V、Σ、H 是规范玻色子、24 重态与 H_C 的质量，S 是超粒子能标。 -/
+def Matching (N a5 a1 a2 a3 mZ S L V Sig H : ℝ) : Prop :=
+  a3 = a5 + 1 / (2 * Real.pi) * ((-2 - 2/3 * N) * Real.log (S / mZ)
+    + (-9 + 2 * N) * Real.log (L / mZ) - 4 * Real.log (L / V) + 3 * Real.log (L / Sig)
+    + Real.log (L / H)) ∧
+  a2 = a5 + 1 / (2 * Real.pi) * ((-13/6 - 2/3 * N) * Real.log (S / mZ)
+    + (-5 + 2 * N) * Real.log (L / mZ) - 6 * Real.log (L / V) + 2 * Real.log (L / Sig)) ∧
+  a1 = a5 + 1 / (2 * Real.pi) * ((-2/3 * N - 1/2) * Real.log (S / mZ)
+    + (3/5 + 2 * N) * Real.log (L / mZ) - 10 * Real.log (L / V) + 2/5 * Real.log (L / H))
+
+/-- 组合 3α₂⁻¹ - 2α₃⁻¹ - α₁⁻¹ 消去 α₅、L、V、Σ 与代数 N，只剩三重态质量和
+超粒子能标。低能耦合常数因此能约束一个 10¹⁶ GeV 附近的粒子。 -/
+theorem triplet_relation {N a5 a1 a2 a3 mZ S L V Sig H : ℝ} (hZ : 0 < mZ) (hL : 0 < L)
+    (hV : 0 < V) (hSig : 0 < Sig) (hH : 0 < H) (h : Matching N a5 a1 a2 a3 mZ S L V Sig H) :
+    3 * a2 - 2 * a3 - a1 =
+      1 / (2 * Real.pi) * (12/5 * Real.log (H / mZ) - 2 * Real.log (S / mZ)) := by
+  obtain ⟨h3, h2, h1⟩ := h
+  rw [Real.log_div hL.ne' hZ.ne', Real.log_div hL.ne' hV.ne'] at h1 h2 h3
+  rw [Real.log_div hL.ne' hSig.ne'] at h2 h3
+  rw [Real.log_div hL.ne' hH.ne'] at h1 h3
+  rw [Real.log_div hH.ne' hZ.ne']
+  linear_combination 3 * h2 - 2 * h3 - h1
+
+/-- 由上式解出的单圈三重态质量，C = 3α₂⁻¹ - 2α₃⁻¹ - α₁⁻¹。 -/
+noncomputable def tripletMass (mZ S C : ℝ) : ℝ :=
+  mZ * Real.exp (5/6 * (Real.pi * C + Real.log (S / mZ)))
+
+theorem tripletMass_unique {mZ S C H : ℝ} (hZ : 0 < mZ) (hH : 0 < H) :
+    C = 1 / (2 * Real.pi) * (12/5 * Real.log (H / mZ) - 2 * Real.log (S / mZ)) ↔
+      H = tripletMass mZ S C := by
+  have hpi := Real.pi_pos
+  rw [tripletMass, mul_comm mZ (Real.exp _), ← div_eq_iff hZ.ne',
+    show H / mZ = Real.exp (5/6 * (Real.pi * C + Real.log (S / mZ))) ↔
+      Real.log (H / mZ) = 5/6 * (Real.pi * C + Real.log (S / mZ)) from
+      ⟨fun h => by rw [h, Real.log_exp], fun h => by rw [← h, Real.exp_log (div_pos hH hZ)]⟩]
+  constructor
+  · intro h; rw [h]; field_simp; ring
+  · intro h; rw [h]; field_simp; ring
+
+/-- sin 2β，用 tan β 表示。 -/
+noncomputable def sin2beta (tb : ℝ) : ℝ := 2 * tb / (1 + tb ^ 2)
+
+theorem sin2beta_eq (tb : ℝ) : sin2beta tb = Real.sin (2 * Real.arctan tb) := by
+  rw [Real.sin_two_mul, Real.sin_arctan, Real.cos_arctan, sin2beta]
+  have h : (0 : ℝ) < 1 + tb ^ 2 := by positivity
+  field_simp
+  rw [Real.sq_sqrt h.le]
+
+theorem sin2beta_nonneg {tb : ℝ} (h : 0 ≤ tb) : 0 ≤ sin2beta tb := by
+  unfold sin2beta; positivity
+
+theorem sin2beta_le_one (tb : ℝ) : sin2beta tb ≤ 1 := by
+  rw [sin2beta, div_le_one (by positivity)]; nlinarith [sq_nonneg (tb - 1)]
+
+/-- p → K⁺ν̄ 的寿命，年；质量以 GeV 为单位。 -/
+noncomputable def lifetimeKaon (K tb S H : ℝ) : ℝ :=
+  K * 4e35 * sin2beta tb ^ 4 * (S / 1e5) ^ 2 * (H / 1e16) ^ 2
+
+/-- 用 sin 2β 的上界 s 得到的寿命上界。 -/
+theorem lifetimeKaon_le {K K' tb s S S' H H' : ℝ} (hK0 : 0 ≤ K) (htb : 0 ≤ tb) (hS0 : 0 ≤ S)
+    (hH0 : 0 ≤ H) (hK : K ≤ K') (hs : sin2beta tb ≤ s) (hS : S ≤ S') (hH : H ≤ H') :
+    lifetimeKaon K tb S H ≤ K' * 4e35 * s ^ 4 * (S' / 1e5) ^ 2 * (H' / 1e16) ^ 2 := by
+  have h0 := sin2beta_nonneg htb
+  have : 0 ≤ K' := hK0.trans hK
+  unfold lifetimeKaon
+  gcongr
+
+/-- **低能标最小超对称 SU(5) 被排除**：M_S ≤ 3 TeV 且 M_HC 不超过统一允许的上限时，
+对任意 tan β，即使 K 大到 100，寿命仍低于实验下限。 -/
+theorem lowScaleSUSY_excluded {K tb S H : ℝ} (hK : K ∈ Set.Icc (0 : ℝ) 100) (htb : 0 ≤ tb)
+    (hS : S ∈ Set.Icc (0 : ℝ) 3e3) (hH : H ∈ Set.Icc 0 tripletMassMax) :
+    lifetimeKaon K tb S H < superKLimitKaon := by
+  refine (lifetimeKaon_le hK.1 htb hS.1 hH.1 hK.2 (sin2beta_le_one tb) hS.2 hH.2).trans_lt ?_
+  unfold tripletMassMax superKLimitKaon; norm_num
+
+/-- 不依赖双圈输入的要求：M_S ≤ 1 TeV、K ≤ 1 时，实验要求 M_HC > 1.2 × 10¹⁷ GeV。 -/
+theorem tripletMass_lower_bound {K tb S H : ℝ} (hK : K ∈ Set.Icc (0 : ℝ) 1) (htb : 0 ≤ tb)
+    (hS : S ∈ Set.Icc (0 : ℝ) 1e3) (hH : 0 ≤ H)
+    (h : superKLimitKaon ≤ lifetimeKaon K tb S H) : 1.2e17 < H := by
+  by_contra hlt
+  have := h.trans (lifetimeKaon_le hK.1 htb hS.1 hH hK.2 (sin2beta_le_one tb) hS.2 (not_lt.1 hlt))
+  unfold superKLimitKaon at this
+  norm_num at this
+
+/-- 反过来约束超粒子：M_HC ≤ 10¹⁶ GeV、tan β ≥ 3、K ≤ 1 时，实验要求 M_S > 33 TeV。 -/
+theorem superpartner_lower_bound {K tb S H : ℝ} (hK : K ∈ Set.Icc (0 : ℝ) 1) (htb : 3 ≤ tb)
+    (hS : 0 ≤ S) (hH : H ∈ Set.Icc (0 : ℝ) 1e16)
+    (h : superKLimitKaon ≤ lifetimeKaon K tb S H) : 3.3e4 < S := by
+  have hs : sin2beta tb ≤ 0.6 := by
+    rw [sin2beta, div_le_iff₀ (by positivity)]
+    nlinarith [mul_nonneg (sub_nonneg.2 htb) (by linarith : 0 ≤ 3 * tb - 1)]
+  by_contra hlt
+  have := h.trans (lifetimeKaon_le hK.1 (by linarith) hS hH.1 hK.2 hs (not_lt.1 hlt) hH.2)
+  unfold superKLimitKaon at this
+  norm_num at this
+
+/-- **高能标超对称不被排除**：M_S ≥ 100 TeV、M_HC ≥ 10¹⁶ GeV、1 ≤ tan β ≤ 3 时，
+即使 K 小到 1/8，寿命仍高于实验下限。 -/
+theorem highScaleSUSY_allowed {K tb S H : ℝ} (hK : 1/8 ≤ K) (htb : tb ∈ Set.Icc (1 : ℝ) 3)
+    (hS : 1e5 ≤ S) (hH : 1e16 ≤ H) : superKLimitKaon < lifetimeKaon K tb S H := by
+  have hs : 0.6 ≤ sin2beta tb := by
+    rw [sin2beta, le_div_iff₀ (by positivity)]
+    nlinarith [mul_nonneg (sub_nonneg.2 htb.1) (sub_nonneg.2 htb.2), htb.1]
+  calc superKLimitKaon < 1/8 * 4e35 * 0.6 ^ 4 * (1e5 / 1e5) ^ 2 * (1e16 / 1e16) ^ 2 := by
+        unfold superKLimitKaon; norm_num
+    _ ≤ lifetimeKaon K tb S H := by unfold lifetimeKaon; gcongr
+
 end GrandUnification
 
 #print axioms GrandUnification.not_settled_by_logic
@@ -421,3 +553,10 @@ end GrandUnification
 #print axioms GrandUnification.minimalSU5_excluded
 #print axioms GrandUnification.mssm_dimensionSix_allowed
 #print axioms GrandUnification.massX_lower_bound
+#print axioms GrandUnification.triplet_relation
+#print axioms GrandUnification.tripletMass_unique
+#print axioms GrandUnification.sin2beta_eq
+#print axioms GrandUnification.lowScaleSUSY_excluded
+#print axioms GrandUnification.tripletMass_lower_bound
+#print axioms GrandUnification.superpartner_lower_bound
+#print axioms GrandUnification.highScaleSUSY_allowed

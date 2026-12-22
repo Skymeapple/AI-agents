@@ -15,6 +15,8 @@ import Mathlib
    MSSM 的六维算符衰变不被排除。
 5. 五维算符衰变 p → K⁺ν̄：超粒子在 TeV 附近时最小超对称 SU(5) 被排除，
    超粒子足够重时不被排除。
+6. 双圈重整化群：不引用第 5 节的外部上限，直接由微分方程推出 M_HC 的上限，
+   从而在 M_S = 1 TeV 处独立得到排除结论（系数范围较窄）。
 
 不包括引力，也不证明 SU(5) 就是自然界的理论（最小 SU(5) 与质子衰变实验不符）。
 -/
@@ -536,6 +538,337 @@ theorem highScaleSUSY_allowed {K tb S H : ℝ} (hK : 1/8 ≤ K) (htb : tb ∈ Se
         unfold superKLimitKaon; norm_num
     _ ≤ lifetimeKaon K tb S H := by unfold lifetimeKaon; gcongr
 
+/-! ## 6. 双圈重整化群方程
+
+第 5 节的 M_HC 上限是引用的。这里由双圈方程（arXiv:hep-ph/9311340 式 (4.4)–(4.5)）
+推出一个较弱但自足的上限。令 u_i = α_i⁻¹，t = ln(μ / M_S) / 2π，y_f = Tr(Y_f†Y_f) / 4π：
+
+  u_i' = -b_i - (1/4π) (Σ_j B_ij / u_j - Σ_f C_if y_f)。
+
+不做数值积分，而用微分不等式，所以结论对方程的所有解成立。
+假定（assumed）：超粒子质量都等于 1 TeV；1 TeV 以下用标准模型单圈；
+统一能标处用单圈阈值匹配；全程 α_i ≤ 1/10，汤川耦合之和 Σ y_f ≤ 1/10。
+汤川耦合只要求满足这个界，不要求满足它们自己的方程。 -/
+
+/-- MSSM 的手征多重态：(色维数, 弱同位旋维数, 超荷, 份数)。 -/
+def chiral : List (ℚ × ℚ × ℚ × ℚ) :=
+  [(3, 2, 1/6, 3), (3, 1, -2/3, 3), (3, 1, 1/3, 3), (1, 2, -1/2, 3), (1, 1, 1, 3),
+   (1, 2, 1/2, 1), (1, 2, -1/2, 1)]
+
+/-- 多重态对第 i 个规范群的二次 Casimir；U(1) 取 3/5 Y²。 -/
+def casimir (f : ℚ × ℚ × ℚ × ℚ) : Fin 3 → ℚ :=
+  ![3/5 * f.2.2.1 ^ 2, if f.2.1 = 2 then 3/4 else 0, if f.1 = 3 then 4/3 else 0]
+
+/-- 规范群维数。 -/
+def gaugeDim : Fin 3 → ℚ := ![1, 3, 8]
+
+/-- 指标之和的加权：S_i(R) = C_i(R) dim R / dim G_i。 -/
+def index (i : Fin 3) (f : ℚ × ℚ × ℚ × ℚ) : ℚ :=
+  casimir f i * (f.1 * f.2.1 * f.2.2.2) / gaugeDim i
+
+/-- 双圈系数，由粒子内容按 N = 1 一般公式算出。 -/
+def bTwo (i j : Fin 3) : ℚ :=
+  (if i = j then -6 * adjoint i ^ 2 + 2 * adjoint i * (chiral.map (index i)).sum else 0) +
+    4 * (chiral.map fun f => index i f * casimir f j).sum
+
+/-- 与文献中的矩阵 B⁽²⁾ 一致。 -/
+theorem bTwo_eq : bTwo = ![![199/25, 27/5, 88/5], ![9/5, 25, 24], ![11/5, 9, 14]] := by
+  decide +kernel
+
+/-- 同一份粒子内容也给出第 3 节的单圈系数。 -/
+theorem bMSSM_from_chiral :
+    bMSSM = fun i => -3 * adjoint i + (chiral.map (index i)).sum := by decide +kernel
+
+/-- 汤川耦合 (u, d, e) 的双圈系数（arXiv:hep-ph/9311340 式 (4.5)）。 -/
+def cYukawa : Fin 3 → Fin 3 → ℚ := ![![26/5, 14/5, 18/5], ![6, 6, 2], ![4, 4, 0]]
+
+/-- 双圈方程的右端。 -/
+noncomputable def betaTwo (u y : Fin 3 → ℝ) (i : Fin 3) : ℝ :=
+  -(bMSSM i : ℝ) - 1 / (4 * Real.pi) *
+    (∑ j, (bTwo i j : ℝ) * (1 / u j) - ∑ f, (cYukawa i f : ℝ) * y f)
+
+/-- u 在 [0, T] 上满足双圈方程，并满足上面列出的微扰性与汤川耦合假定。 -/
+structure TwoLoopRun (T : ℝ) (u y : ℝ → Fin 3 → ℝ) : Prop where
+  solves : ∀ t ∈ Set.Icc 0 T, ∀ i,
+    HasDerivWithinAt (fun x => u x i) (betaTwo (u t) (y t) i) (Set.Icc 0 T) t
+  perturbative : ∀ t ∈ Set.Icc 0 T, ∀ i, 10 ≤ u t i
+  yukawa_nonneg : ∀ t ∈ Set.Icc 0 T, ∀ f, 0 ≤ y t f
+  yukawa_le : ∀ t ∈ Set.Icc 0 T, ∑ f, y t f ≤ 1/10
+
+/-- 微分不等式：导数处处不大于 p + 2 q t，则增量不大于 p t + q t²。 -/
+theorem growth_le {T p q : ℝ} {f f' : ℝ → ℝ}
+    (hf : ∀ t ∈ Set.Icc 0 T, HasDerivWithinAt f (f' t) (Set.Icc 0 T) t)
+    (hb : ∀ t ∈ Set.Icc 0 T, f' t ≤ p + 2 * q * t) :
+    ∀ t ∈ Set.Icc 0 T, f t ≤ f 0 + p * t + q * t ^ 2 := by
+  intro t ht
+  have hB (x : ℝ) : HasDerivAt (fun x => f 0 + p * x + q * x ^ 2) (p + 2 * q * x) x := by
+    have h1 := ((hasDerivAt_id x).const_mul p).const_add (f 0)
+    have h2 := ((hasDerivAt_id x).pow 2).const_mul q
+    refine (h1.add h2).congr_deriv ?_
+    simp; ring
+  refine image_le_of_deriv_right_le_deriv_boundary (f' := f')
+    (fun x hx => (hf x hx).continuousWithinAt) (fun x hx => ?_) (by simp)
+    (fun x _ => (hB x).continuousAt.continuousWithinAt)
+    (fun x _ => (hB x).hasDerivWithinAt) (fun x hx => hb x ⟨hx.1, hx.2.le⟩) ht
+  exact (hf x ⟨hx.1, hx.2.le⟩).mono_of_mem_nhdsWithin
+    (Filter.mem_of_superset (Icc_mem_nhdsGE hx.2) (Set.Icc_subset_Icc_left hx.1))
+
+/-- 对数的有理下界与上界，由 e 的已知小数界给出。 -/
+theorem le_log {x : ℝ} (n m : ℕ) (hm : 0 < m) (_hx : 0 < x)
+    (h : (2.7182818286 : ℝ) ^ n ≤ x ^ m) : (n : ℝ) / m ≤ Real.log x := by
+  have h1 : Real.exp 1 ^ n ≤ x ^ m :=
+    (pow_le_pow_left₀ (Real.exp_pos 1).le Real.exp_one_lt_d9.le n).trans h
+  have h2 := Real.log_le_log (by positivity) h1
+  rw [Real.log_pow, Real.log_pow, Real.log_exp, mul_one] at h2
+  rw [div_le_iff₀ (by exact_mod_cast hm)]; linarith
+
+theorem log_le {x : ℝ} (n m : ℕ) (hm : 0 < m) (hx : 0 < x)
+    (h : x ^ m ≤ (2.7182818283 : ℝ) ^ n) : Real.log x ≤ (n : ℝ) / m := by
+  have h1 : x ^ m ≤ Real.exp 1 ^ n :=
+    h.trans (pow_le_pow_left₀ (by norm_num) Real.exp_one_gt_d9.le n)
+  have h2 := Real.log_le_log (by positivity) h1
+  rw [Real.log_pow, Real.log_pow, Real.log_exp, mul_one] at h2
+  rw [le_div_iff₀ (by exact_mod_cast hm)]; linarith
+
+/-- 1/4π 的界。 -/
+theorem kappa_bounds : 0.0795 ≤ 1 / (4 * Real.pi) ∧ 1 / (4 * Real.pi) ≤ 0.0796 := by
+  have h1 := Real.pi_gt_d4
+  have h2 := Real.pi_lt_d4
+  constructor
+  · rw [le_div_iff₀ (by positivity)]; norm_num at *; linarith
+  · rw [div_le_iff₀ (by positivity)]; norm_num at *; linarith
+
+/-- 倒数的切线下界（凸性）。 -/
+theorem tangent {x X m : ℝ} (hx : 0 < x) (hm : 0 < m) (h : x ≤ X) :
+    2 / m - X / m ^ 2 ≤ 1 / x := by
+  have h1 : 2 / m - x / m ^ 2 ≤ 1 / x := by
+    rw [← sub_nonneg]
+    have : 1 / x - (2 / m - x / m ^ 2) = (x - m) ^ 2 / (x * m ^ 2) := by field_simp; ring
+    rw [this]; positivity
+  have h2 : x / m ^ 2 ≤ X / m ^ 2 := by gcongr
+  linarith
+
+/-- 核心估计：双圈效应使组合 3u₂ - 2u₃ - u₁ 比单圈多下降至少 0.83。 -/
+theorem twoLoop_drop {T : ℝ} {u y : ℝ → Fin 3 → ℝ} (hT : T ∈ Set.Icc (4.75 : ℝ) 4.95)
+    (h : TwoLoopRun T u y) (h1 : 57.35 ≤ u 0 0) (h2 : u 0 1 ≤ 30.8) (h3 : u 0 2 ≤ 11.23) :
+    3 * u T 1 - 2 * u T 2 - u T 0 ≤ 3 * u 0 1 - 2 * u 0 2 - u 0 0 - 2.4 * T - 0.83 := by
+  obtain ⟨k1, k2⟩ := kappa_bounds
+  set k := 1 / (4 * Real.pi) with hk
+  have hk0 : 0 < k := by norm_num at k1; linarith
+  have hT0 : (0 : ℝ) ≤ T := by have := hT.1; norm_num at this; linarith
+  -- 右端的展开
+  have e1 (t : ℝ) : betaTwo (u t) (y t) 0 = -(33/5) - k * (199/25 * (1 / u t 0)
+      + 27/5 * (1 / u t 1) + 88/5 * (1 / u t 2) - (26/5 * y t 0 + 14/5 * y t 1 + 18/5 * y t 2)) := by
+    simp [betaTwo, bMSSM_eq, bTwo_eq, cYukawa, Fin.sum_univ_three, hk]
+  have e2 (t : ℝ) : betaTwo (u t) (y t) 1 = -1 - k * (9/5 * (1 / u t 0)
+      + 25 * (1 / u t 1) + 24 * (1 / u t 2) - (6 * y t 0 + 6 * y t 1 + 2 * y t 2)) := by
+    simp [betaTwo, bMSSM_eq, bTwo_eq, cYukawa, Fin.sum_univ_three, hk]
+  have e3 (t : ℝ) : betaTwo (u t) (y t) 2 = 3 - k * (11/5 * (1 / u t 0)
+      + 9 * (1 / u t 1) + 14 * (1 / u t 2) - (4 * y t 0 + 4 * y t 1)) := by
+    simp [betaTwo, bMSSM_eq, bTwo_eq, cYukawa, Fin.sum_univ_three, hk]
+  have inv0 (t) (ht : t ∈ Set.Icc 0 T) (i) : 0 ≤ 1 / u t i := by
+    have := h.perturbative t ht i
+    exact one_div_nonneg.2 (by linarith)
+  have inv1 (t) (ht : t ∈ Set.Icc 0 T) (i) : 1 / u t i ≤ 1/10 :=
+    one_div_le_one_div_of_le (by norm_num) (h.perturbative t ht i)
+  have ysum (t) (ht : t ∈ Set.Icc 0 T) : y t 0 + y t 1 + y t 2 ≤ 1/10 := by
+    simpa [Fin.sum_univ_three] using h.yukawa_le t ht
+  -- 第一步：各耦合的粗界
+  have b1 (t) (ht : t ∈ Set.Icc 0 T) : 23 ≤ u t 0 := by
+    have := growth_le (f := fun x => -u x 0) (p := 6.85) (q := 0)
+      (fun t ht => (h.solves t ht 0).neg) (fun t ht => ?_) t ht
+    · have h5 := ht.2.trans hT.2
+      norm_num at this h5 h1 ⊢; linarith
+    · rw [e1]
+      have hy := h.yukawa_nonneg t ht
+      have : k * (199/25 * (1 / u t 0) + 27/5 * (1 / u t 1) + 88/5 * (1 / u t 2)
+          - (26/5 * y t 0 + 14/5 * y t 1 + 18/5 * y t 2)) ≤ k * 3.1 := by
+        apply mul_le_mul_of_nonneg_left _ hk0.le
+        have := inv1 t ht 0; have := inv1 t ht 1; have := inv1 t ht 2
+        have := hy 0; have := hy 1; have := hy 2
+        norm_num at *; linarith
+      norm_num at *; linarith
+  have b2 (t) (ht : t ∈ Set.Icc 0 T) : u t 1 ≤ 30.8 - 0.95 * t := by
+    have := growth_le (f := fun x => u x 1) (p := -0.95) (q := 0)
+      (fun t ht => h.solves t ht 1) (fun t ht => ?_) t ht
+    · norm_num at this h2 ⊢; linarith
+    · rw [e2]
+      have hy := h.yukawa_nonneg t ht
+      have : k * (-0.6) ≤ k * (9/5 * (1 / u t 0) + 25 * (1 / u t 1) + 24 * (1 / u t 2)
+          - (6 * y t 0 + 6 * y t 1 + 2 * y t 2)) := by
+        apply mul_le_mul_of_nonneg_left _ hk0.le
+        have := inv0 t ht 0; have := inv0 t ht 1; have := inv0 t ht 2
+        have := hy 2; have := ysum t ht
+        linarith
+      norm_num at *; linarith
+  have b3 (t) (ht : t ∈ Set.Icc 0 T) : u t 2 ≤ 11.23 + 3.04 * t := by
+    have := growth_le (f := fun x => u x 2) (p := 3.04) (q := 0)
+      (fun t ht => h.solves t ht 2) (fun t ht => ?_) t ht
+    · norm_num at this h3 ⊢; linarith
+    · rw [e3]
+      have hy := h.yukawa_nonneg t ht
+      have : k * (-0.4) ≤ k * (11/5 * (1 / u t 0) + 9 * (1 / u t 1) + 14 * (1 / u t 2)
+          - (4 * y t 0 + 4 * y t 1)) := by
+        apply mul_le_mul_of_nonneg_left _ hk0.le
+        have := inv0 t ht 0; have := inv0 t ht 1; have := inv0 t ht 2
+        have := hy 2; have := ysum t ht
+        linarith
+      norm_num at *; linarith
+  -- 第二步：把粗界代回，估计组合的导数
+  have main := growth_le (f := fun x => 3 * u x 1 - 2 * u x 2 - u x 0)
+    (p := -2.4 - 0.0795 * 2.62) (q := 0.0795 * 0.0875)
+    (fun t ht => (((h.solves t ht 1).const_mul 3).sub ((h.solves t ht 2).const_mul 2)).sub
+      (h.solves t ht 0)) (fun t ht => ?_) T ⟨hT0, le_rfl⟩
+  · have a := hT.1
+    have b := hT.2
+    norm_num at main a b ⊢
+    nlinarith [mul_nonneg (sub_nonneg.2 a) (sub_nonneg.2 b)]
+  · rw [e1, e2, e3]
+    have hy := h.yukawa_nonneg t ht
+    have t2 := tangent (m := 28.5) (by have := h.perturbative t ht 1; linarith) (by norm_num)
+      (b2 t ht)
+    have t3 := tangent (m := 18.5) (by have := h.perturbative t ht 2; linarith) (by norm_num)
+      (b3 t ht)
+    have t1 : 1 / u t 0 ≤ 1/23 := one_div_le_one_div_of_le (by norm_num) (b1 t ht)
+    have hR : 2.62 - 0.175 * t ≤ -174/25 * (1 / u t 0) + 258/5 * (1 / u t 1)
+        + 132/5 * (1 / u t 2) - (24/5 * y t 0 + 36/5 * y t 1 + 12/5 * y t 2) := by
+      have := hy 0; have := hy 2; have := ysum t ht; have := ht.1
+      norm_num at *; linarith
+    have h5 := ht.2.trans hT.2
+    have hpos : 0 ≤ 2.62 - 0.175 * t := by norm_num at h5 ⊢; linarith
+    have := mul_le_mul k1 hR hpos hk0.le
+    norm_num at *; linarith
+
+/-- M_Z 处的输入，各取约两倍实验误差（出处同 `InRange`）。 -/
+def MeasuredAtMZ (A s g : ℝ) : Prop :=
+  A ∈ Set.Icc 127.893 127.957 ∧ s ∈ Set.Icc 0.23091 0.23147 ∧ g ∈ Set.Icc 0.1161 0.1197
+
+/-- 1 TeV 处的初值：标准模型单圈跑动，再从 MS-bar 换到 DR-bar 方案（-C_A/12π）。 -/
+noncomputable def startAtTeV (A s g : ℝ) (i : Fin 3) : ℝ :=
+  inverseCouplings A s g i - bSM i * (Real.log (1000 / massZ) / (2 * Real.pi))
+    - adjoint i / (12 * Real.pi)
+
+/-- 从 1 TeV 跑到 L 对应的 t。 -/
+noncomputable def runLength (L : ℝ) : ℝ := Real.log (L / 1000) / (2 * Real.pi)
+
+/-- 阈值匹配总有解：它不会使下面定理的前提落空。 -/
+theorem matching_exists (a1 a2 a3 : ℝ) {L : ℝ} (hL : 0 < L) :
+    ∃ a5 V Sig H, 0 < V ∧ 0 < Sig ∧ 0 < H ∧ Matching 3 a5 a1 a2 a3 L L L V Sig H := by
+  have hpi := Real.pi_pos
+  set h := 5/6 * (2 * Real.pi) * (a3 - a2) - 5/12 * (2 * Real.pi) * (a2 - a1) with hh
+  set v := (2 * Real.pi * (a3 - a2) - h) / 2 with hv
+  have logdiv (x : ℝ) : Real.log (L / (L * Real.exp (-x))) = x := by
+    rw [← div_div, div_self hL.ne', one_div, ← Real.exp_neg, neg_neg, Real.log_exp]
+  refine ⟨a2 + 1 / (2 * Real.pi) * (6 * v), L * Real.exp (-v), L, L * Real.exp (-h),
+    by positivity, hL, by positivity, ?_, ?_, ?_⟩
+  all_goals
+    simp only [logdiv, div_self hL.ne', Real.log_one, hv, hh]
+    field_simp
+    ring
+
+set_option exponentiation.threshold 400 in
+/-- **双圈三重态质量上限**：M_S = 1 TeV 时，任何满足方程、假定与阈值匹配的解
+都给出 M_HC < 7.2 × 10¹⁶ GeV。L 是匹配能标，取在 (1–3) × 10¹⁶ GeV。 -/
+theorem tripletMass_twoLoop {A s g a5 L V Sig H : ℝ} {u y : ℝ → Fin 3 → ℝ}
+    (hin : MeasuredAtMZ A s g) (hL : L ∈ Set.Icc (1e16 : ℝ) 3e16)
+    (hV : 0 < V) (hSig : 0 < Sig) (hH : 0 < H)
+    (hrun : TwoLoopRun (runLength L) u y) (hstart : ∀ i, u 0 i = startAtTeV A s g i)
+    (hmatch : Matching 3 a5 (u (runLength L) 0) (u (runLength L) 1) (u (runLength L) 2)
+      L L L V Sig H) : H < 7.2e16 := by
+  obtain ⟨⟨A1, A2⟩, ⟨s1, s2⟩, ⟨g1, g2⟩⟩ := hin
+  have p1 := Real.pi_gt_d4
+  have p2 := Real.pi_lt_d4
+  have hpi := Real.pi_pos
+  have hL0 : 0 < L := by have := hL.1; norm_num at this; linarith
+  have hTdef : runLength L = Real.log (L / 1000) / (2 * Real.pi) := rfl
+  have hm := hmatch
+  set T := runLength L
+  -- 跑动区间的长度
+  have l1 : 29.9 ≤ Real.log (L / 1000) := by
+    have := le_log (x := 1e13) 299 10 (by norm_num) (by norm_num) (by norm_num)
+    have := Real.log_le_log (by norm_num) (show (1e13 : ℝ) ≤ L / 1000 by
+      have := hL.1; norm_num at this ⊢; linarith)
+    norm_num at *; linarith
+  have l2 : Real.log (L / 1000) ≤ 31.1 := by
+    have := log_le (x := 3e13) 311 10 (by norm_num) (by norm_num) (by norm_num)
+    have := Real.log_le_log (by positivity) (show L / 1000 ≤ (3e13 : ℝ) by
+      have := hL.2; norm_num at this ⊢; linarith)
+    norm_num at *; linarith
+  have hT : T ∈ Set.Icc (4.75 : ℝ) 4.95 := by
+    constructor
+    · rw [hTdef, le_div_iff₀ (by positivity)]; norm_num at *; linarith
+    · rw [hTdef, div_le_iff₀ (by positivity)]; norm_num at *; linarith
+  -- M_Z 到 1 TeV
+  set z := Real.log (1000 / massZ) / (2 * Real.pi) with hz
+  have z1 : 0.38 ≤ z := by
+    have := le_log (x := 1000 / massZ) 239 100 (by norm_num) (by norm_num [massZ])
+      (by norm_num [massZ])
+    rw [hz, le_div_iff₀ (by positivity)]; norm_num at *; linarith
+  have z2 : z ≤ 0.383 := by
+    have := log_le (x := 1000 / massZ) 24 10 (by norm_num) (by norm_num [massZ])
+      (by norm_num [massZ])
+    rw [hz, div_le_iff₀ (by positivity)]; norm_num at *; linarith
+  have q1 : 0.0265 ≤ 1 / (12 * Real.pi) := by
+    rw [le_div_iff₀ (by positivity)]; norm_num at *; linarith
+  have u0 : u 0 0 = 3/5 * A * (1 - s) - 41/10 * z := by
+    rw [hstart]; simp [startAtTeV, inverseCouplings, bSM_eq, adjoint, hz]
+  have u1 : u 0 1 = A * s + 19/6 * z - 2 * (1 / (12 * Real.pi)) := by
+    rw [hstart]; simp [startAtTeV, inverseCouplings, bSM_eq, adjoint, hz]; ring
+  have u2 : u 0 2 = 1 / g + 7 * z - 3 * (1 / (12 * Real.pi)) := by
+    rw [hstart]; simp [startAtTeV, inverseCouplings, bSM_eq, adjoint, hz]; ring
+  have hg : 0 < g := by norm_num at g1; linarith
+  have G1 : 8.354 ≤ 1 / g := by rw [le_div_iff₀ hg]; norm_num at *; linarith
+  have G2 : 1 / g ≤ 8.614 := by rw [div_le_iff₀ hg]; norm_num at *; linarith
+  have As1 : A * s ≤ 29.6183 := by
+    have := mul_le_mul A2 s2 (by norm_num at s1; linarith) (by norm_num)
+    norm_num at this ⊢; linarith
+  have As2 : 58.97 ≤ 3/5 * A * (1 - s) := by
+    norm_num at A1 A2 As1 ⊢; nlinarith
+  have As3 : A * (3.6 * s - 0.6) ≤ 29.8514 := by
+    have := mul_le_mul A2 (show 3.6 * s - 0.6 ≤ 0.233292 by norm_num at s2 ⊢; linarith)
+      (by norm_num at s1 ⊢; linarith) (by norm_num)
+    norm_num at this ⊢; linarith
+  have drop := twoLoop_drop hT hrun (by rw [u0]; norm_num at *; linarith)
+    (by rw [u1]; norm_num at *; linarith) (by rw [u2]; norm_num at *; linarith)
+  have rel := triplet_relation hL0 hL0 hV hSig hH hm
+  rw [div_self hL0.ne', Real.log_one, mul_zero, sub_zero] at rel
+  have hTL : 2.4 * T = 1 / (2 * Real.pi) * (12/5 * Real.log (L / 1000)) := by
+    rw [hTdef]; field_simp; norm_num
+  have hsum : Real.log (H / L) + Real.log (L / 1000) = Real.log (H / 1000) := by
+    rw [← Real.log_mul (by positivity) (by positivity)]; congr 1; field_simp
+  -- 合起来：ln(M_HC / 1 TeV) ≤ 31.9
+  have key : 1 / (2 * Real.pi) * (12/5 * Real.log (H / 1000)) ≤ 12.165 := by
+    rw [← hsum, mul_add, mul_add, ← rel, ← hTL]
+    rw [u0, u1, u2] at drop
+    norm_num at *; linarith
+  have hlog : Real.log (H / 1000) ≤ 31.86 := by
+    rw [one_div, inv_mul_le_iff₀ (by positivity)] at key
+    norm_num at *; linarith
+  have hnum := le_log (x := 7.2e13) 319 10 (by norm_num) (by norm_num) (by norm_num)
+  by_contra hcon
+  have := Real.log_le_log (by norm_num) (show (7.2e13 : ℝ) ≤ H / 1000 by
+    have := not_lt.1 hcon; norm_num at this ⊢; linarith)
+  norm_num at *; linarith
+
+/-- **由双圈方程得到的排除**，不使用 `tripletMassMax`：M_S = 1 TeV、tan β ≥ 1.8、
+K ≤ 5 时寿命低于实验下限。（tan β < 1.8 时顶夸克汤川耦合在统一能标前失去微扰性，
+见 arXiv:hep-ph/0108104。） -/
+theorem lowScaleSUSY_excluded_twoLoop {A s g a5 L V Sig H K tb : ℝ} {u y : ℝ → Fin 3 → ℝ}
+    (hin : MeasuredAtMZ A s g) (hL : L ∈ Set.Icc (1e16 : ℝ) 3e16)
+    (hV : 0 < V) (hSig : 0 < Sig) (hH : 0 < H)
+    (hrun : TwoLoopRun (runLength L) u y) (hstart : ∀ i, u 0 i = startAtTeV A s g i)
+    (hmatch : Matching 3 a5 (u (runLength L) 0) (u (runLength L) 1) (u (runLength L) 2)
+      L L L V Sig H)
+    (hK : K ∈ Set.Icc (0 : ℝ) 5) (htb : 1.8 ≤ tb) :
+    lifetimeKaon K tb 1000 H < superKLimitKaon := by
+  have hM := tripletMass_twoLoop hin hL hV hSig hH hrun hstart hmatch
+  have hs : sin2beta tb ≤ 0.85 := by
+    rw [sin2beta, div_le_iff₀ (by positivity)]
+    norm_num at htb ⊢; nlinarith
+  have htb0 : 0 ≤ tb := by norm_num at htb; linarith
+  refine (lifetimeKaon_le hK.1 htb0 (by norm_num) hH.le hK.2 hs le_rfl hM.le).trans_lt ?_
+  unfold superKLimitKaon; norm_num
+
 end GrandUnification
 
 #print axioms GrandUnification.not_settled_by_logic
@@ -560,3 +893,9 @@ end GrandUnification
 #print axioms GrandUnification.tripletMass_lower_bound
 #print axioms GrandUnification.superpartner_lower_bound
 #print axioms GrandUnification.highScaleSUSY_allowed
+#print axioms GrandUnification.bTwo_eq
+#print axioms GrandUnification.bMSSM_from_chiral
+#print axioms GrandUnification.twoLoop_drop
+#print axioms GrandUnification.matching_exists
+#print axioms GrandUnification.tripletMass_twoLoop
+#print axioms GrandUnification.lowScaleSUSY_excluded_twoLoop

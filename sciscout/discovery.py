@@ -47,7 +47,9 @@ from collections import Counter
 from dataclasses import dataclass, field
 
 import numpy as np
+import scipy.sparse as sp
 
+from .linkage import agglomerate_sparse
 from .models import Track, Work
 
 # Words that carry no topical signal in scientific abstracts. Kept deliberately
@@ -382,6 +384,9 @@ def _distinctive_terms(
 # an allocation.
 MAX_WORKS_DENSE = 12_000
 
+# Accepted values of ``discover(method=...)``.
+METHODS = ("auto", "dense", "sparse", "scalable")
+
 # The scalable path's memory is (micro-clusters x vocabulary), so both are capped.
 MAX_MICRO_CLUSTERS = 4_000
 MAX_VOCABULARY_SCALABLE = 20_000
@@ -474,6 +479,34 @@ def _cluster_scalable(features: _Features, threshold: float, micro_cluster_size:
         yield [w for g in group for w in members_of[g]], cohesion, inside, corpus_mean
 
 
+def _cluster_sparse(features: _Features, threshold: float):
+    """Exact average linkage over the sparse rows, with no pairwise matrix.
+
+    The same clusters as :func:`_cluster_dense` (except where similarities tie
+    exactly), with memory that grows with the amount of text rather than with
+    the square of the number of works.
+    """
+    matrix = sp.csr_matrix(
+        (features.data.astype(np.float64), features.indices, features.indptr),
+        shape=(features.n_rows, features.n_cols),
+    )
+    lexical_cols = features.n_lexical
+    lexical = matrix[:, :lexical_cols]
+    corpus_mean = (
+        np.asarray(lexical.mean(axis=0)).ravel() if lexical_cols else np.zeros(0)
+    )
+    for members in agglomerate_sparse(matrix, threshold):
+        n = len(members)
+        total = np.asarray(matrix[members].sum(axis=0)).ravel()
+        # The similarities among members sum to the squared length of their sum.
+        between = float(total @ total - features.sq_norms[members].sum())
+        cohesion = 1.0 if n < 2 else between / (n * (n - 1))
+        inside = (
+            np.asarray(lexical[members].mean(axis=0)).ravel() if lexical_cols else np.zeros(0)
+        )
+        yield members, cohesion, inside, corpus_mean
+
+
 def discover(
     works: list[Work],
     threshold: float = 0.16,
@@ -500,13 +533,18 @@ def discover(
             vocabulary; a pair's similarity is the lexical cosine plus this
             times the cosine of their reference lists. Has no effect on works
             without ``references``. Zero switches the signal off.
-        method: ``"dense"`` compares every pair of works and is exact;
-            ``"scalable"`` clusters micro-clusters of about
-            ``micro_cluster_size`` works; ``"auto"`` uses dense up to
-            ``MAX_WORKS_DENSE`` works and scalable beyond.
+        method: ``"dense"`` compares every pair of works and is exact, but
+            holds the whole similarity matrix in memory; ``"sparse"`` is also
+            exact and stores no such matrix, so it is slower on a small corpus
+            and is the way to exact clusters on a large one; ``"scalable"``
+            clusters micro-clusters of about ``micro_cluster_size`` works and is
+            approximate; ``"auto"`` uses dense up to ``MAX_WORKS_DENSE`` works
+            and scalable beyond.
     """
-    if method not in {"auto", "dense", "scalable"}:
-        raise ValueError(f"unknown method {method!r}; expected auto, dense or scalable")
+    if method not in METHODS:
+        raise ValueError(
+            f"unknown method {method!r}; expected {', '.join(METHODS[:-1])} or {METHODS[-1]}"
+        )
     if not works:
         return DiscoveryResult(tracks=[])
     if method == "auto":
@@ -531,6 +569,8 @@ def discover(
 
     if method == "dense":
         clusters = list(_cluster_dense(features, threshold))
+    elif method == "sparse":
+        clusters = list(_cluster_sparse(features, threshold))
     else:
         clusters = list(_cluster_scalable(features, threshold, micro_cluster_size))
 

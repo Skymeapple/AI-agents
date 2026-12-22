@@ -25,6 +25,8 @@ import Mathlib
    所以这些定理的前提不会落空。
 10. 顶夸克汤川耦合的单圈方程：tan β ≥ 3 时，第 6 节对汤川耦合的假定可以由方程推出；
    初值过大（y_t ≥ 0.115）时，方程在统一能标之前发散，没有解。
+11. 底夸克与 τ 的汤川耦合方程：三个汤川耦合都由方程决定，系数由超势算出；
+   3 ≤ tan β ≤ 30 时，第 6 节对汤川耦合的假定全部可以推出，不再需要给定 y_b 与 y_τ。
 
 不包括引力，也不证明 SU(5) 就是自然界的理论（最小 SU(5) 与质子衰变实验不符）。
 -/
@@ -558,7 +560,7 @@ theorem highScaleSUSY_allowed {K tb S H : ℝ} (hK : 1/8 ≤ K) (htb : tb ∈ Se
 不做数值积分，而用微分不等式，所以结论对方程的所有解成立。
 假定（assumed）：超粒子质量都等于 1 TeV（第 7 节放宽）；1 TeV 以下用标准模型单圈；
 统一能标处用单圈阈值匹配；全程 α_i ≤ 1/10，汤川耦合之和 Σ y_f ≤ 1/10。
-汤川耦合只要求满足这个界，不要求满足它们自己的方程（顶夸克的方程见第 10 节）。 -/
+汤川耦合只要求满足这个界，不要求满足它们自己的方程（方程见第 10、11 节）。 -/
 
 /-- MSSM 的手征多重态：(色维数, 弱同位旋维数, 超荷, 份数)。 -/
 def chiral : List (ℚ × ℚ × ℚ × ℚ) :=
@@ -1916,7 +1918,7 @@ theorem surviving_model_exists :
 
   y_t' = y_t (6 y_t + y_b - (16/3) α₃ - 3 α₂ - (13/15) α₁)，
 
-从而由初值推出这个界。底夸克与 τ 仍只作为给定的小量：y_b + y_τ ≤ 1/250（assumed；
+从而由初值推出这个界。底夸克与 τ 在本节只作为给定的小量（方程见第 11 节）：y_b + y_τ ≤ 1/250（assumed；
 按树图关系大致对应 tan β ≲ 13）。初值由标准模型单圈方程
 （arXiv:1307.3536 式 (76)）从 M_t 跑到 M_S，再用树图匹配 Y_t = Y_t^SM / sin β。 -/
 
@@ -2106,18 +2108,23 @@ theorem TopRun.toTwoLoopRun {T σ : ℝ} {u y : ℝ → Fin 3 → ℝ} (h : TopR
 
 /-- **朗道极点**：y_t(0) ≥ 0.115 时，联立方程在长度 T ≥ 4 的区间上没有解——
 y_t 在到达统一能标之前就发散。 -/
-theorem top_landau_pole {T : ℝ} {u y : ℝ → Fin 3 → ℝ} (hT : 4 ≤ T) (h : TopRun T u y)
+theorem landau_core {T : ℝ} {u y : ℝ → Fin 3 → ℝ} (hT : 4 ≤ T)
+    (hg : ∀ t ∈ Set.Icc 0 T, ∀ i,
+      HasDerivWithinAt (fun x => u x i) (betaTwo (u t) (y t) i) (Set.Icc 0 T) t)
+    (htop : ∀ t ∈ Set.Icc 0 T, HasDerivWithinAt (fun x => y x 0)
+      (y t 0 * (6 * y t 0 + y t 1 - topDrag (u t))) (Set.Icc 0 T) t)
+    (hp : ∀ t ∈ Set.Icc 0 T, ∀ i, 10 ≤ u t i) (hn : ∀ t ∈ Set.Icc 0 T, ∀ f, 0 ≤ y t f)
     (h0 : 54.1 ≤ u 0 0) (h1 : 30 ≤ u 0 1) (h2 : 10 ≤ u 0 2) (hy : 0.115 ≤ y 0 0) : False := by
   have sub : Set.Icc (0 : ℝ) 4 ⊆ Set.Icc 0 T := Set.Icc_subset_Icc_right hT
   obtain ⟨k1, k2⟩ := kappa_bounds
   have inv (t) (ht : t ∈ Set.Icc (0 : ℝ) 4) (i) : 0 ≤ 1 / u t i ∧ 1 / u t i ≤ 1/10 := by
-    have := h.perturbative t (sub ht) i
+    have := hp t (sub ht) i
     exact ⟨one_div_nonneg.2 (by linarith), one_div_le_one_div_of_le (by norm_num) this⟩
   -- 规范耦合的下界
   have low {i : Fin 3} {q : ℝ} (hq : ∀ t ∈ Set.Icc (0 : ℝ) 4, q ≤ betaTwo (u t) (y t) i)
       (t) (ht : t ∈ Set.Icc (0 : ℝ) 4) : u 0 i + q * t ≤ u t i := by
     have := growth_le (f := fun x => -u x i) (p := -q) (q := 0)
-      (fun t ht => ((h.gauge t (sub ht) i).mono sub).neg)
+      (fun t ht => ((hg t (sub ht) i).mono sub).neg)
       (fun t ht => by have := hq t ht; linarith) t ht
     linarith
   have rate (t) (ht : t ∈ Set.Icc (0 : ℝ) 4) : -6.85 ≤ betaTwo (u t) (y t) 0 ∧
@@ -2126,9 +2133,9 @@ theorem top_landau_pole {T : ℝ} {u y : ℝ → Fin 3 → ℝ} (hT : 4 ≤ T) (
     obtain ⟨-, a0⟩ := inv t ht 0
     obtain ⟨-, a1⟩ := inv t ht 1
     obtain ⟨-, a2⟩ := inv t ht 2
-    have c0 := h.yukawa_nonneg t (sub ht) 0
-    have c1 := h.yukawa_nonneg t (sub ht) 1
-    have c2 := h.yukawa_nonneg t (sub ht) 2
+    have c0 := hn t (sub ht) 0
+    have c1 := hn t (sub ht) 1
+    have c2 := hn t (sub ht) 2
     set k := 1 / (4 * Real.pi)
     have hk0 : 0 ≤ k := by norm_num at k1; linarith
     have bd {x r : ℝ} (hr : 0 ≤ r) (hx : x ≤ r) : k * x ≤ 0.0796 * r :=
@@ -2154,7 +2161,7 @@ theorem top_landau_pole {T : ℝ} {u y : ℝ → Fin 3 → ℝ} (hT : 4 ≤ T) (
     exact h.congr_deriv (by simp; ring)
   -- 反向围栏：y η ≥ 1
   have hd (t) (ht : t ∈ Set.Icc (0 : ℝ) 4) :=
-    (((h.top t (sub ht)).mono sub).mul (hB t).hasDerivWithinAt).neg
+    (((htop t (sub ht)).mono sub).mul (hB t).hasDerivWithinAt).neg
   have hge := image_le_of_deriv_right_lt_deriv_boundary' (B := fun _ => -1) (B' := fun _ => 0)
     (a := 0) (b := 4) (fun x hx => (hd x hx).continuousWithinAt)
     (fun x hx => (hd x ⟨hx.1, hx.2.le⟩).mono_of_mem_nhdsWithin
@@ -2166,8 +2173,8 @@ theorem top_landau_pole {T : ℝ} {u y : ℝ → Fin 3 → ℝ} (hT : 4 ≤ T) (
   · have ht' : t ∈ Set.Icc (0 : ℝ) 4 := ⟨ht.1, ht.2.le⟩
     have he' : y t 0 * (8.7 + 0.5 * t + (-0.66875) * t ^ 2) = 1 := by
       have := he; simp only [Pi.neg_apply, Pi.mul_apply, neg_inj] at this; exact this
-    have hy0 := h.yukawa_nonneg t (sub ht') 0
-    have hy1 := h.yukawa_nonneg t (sub ht') 1
+    have hy0 := hn t (sub ht') 0
+    have hy1 := hn t (sub ht') 1
     have hyp : 0 < y t 0 := lt_of_le_of_ne hy0 fun e => by rw [← e] at he'; norm_num at he'
     have hη : 0 < 8.7 + 0.5 * t + (-0.66875) * t ^ 2 :=
       (pos_iff_pos_of_mul_pos (by rw [he']; norm_num)).1 hyp
@@ -2184,7 +2191,7 @@ theorem top_landau_pole {T : ℝ} {u y : ℝ → Fin 3 → ℝ} (hT : 4 ≤ T) (
     have i2 : 1 / u t 2 ≤ 1 / (10 + 2.79 * t) := one_div_le_one_div_of_le hU (by linarith)
     have hc : topDrag (u t) ≤ 16/3 * (1 / (10 + 2.79 * t)) + 0.156 := by
       unfold topDrag; norm_num at *; linarith
-    have hp : (16/3 + 0.156 * (10 + 2.79 * t)) * (8.7 + 0.5 * t + (-0.66875) * t ^ 2) <
+    have hpol : (16/3 + 0.156 * (10 + 2.79 * t)) * (8.7 + 0.5 * t + (-0.66875) * t ^ 2) <
         (6 + (0.5 - 1.3375 * t)) * (10 + 2.79 * t) := by
       have p1 := mul_nonneg t0 t0
       have p2 := mul_nonneg p1 t0
@@ -2195,7 +2202,7 @@ theorem top_landau_pole {T : ℝ} {u y : ℝ → Fin 3 → ℝ} (hT : 4 ≤ T) (
       have e : (16/3 * (1 / (10 + 2.79 * t)) + 0.156) * (8.7 + 0.5 * t + (-0.66875) * t ^ 2) =
           (16/3 + 0.156 * (10 + 2.79 * t)) * (8.7 + 0.5 * t + (-0.66875) * t ^ 2)
             / (10 + 2.79 * t) := by field_simp
-      rw [e, div_lt_iff₀ hU]; exact hp
+      rw [e, div_lt_iff₀ hU]; exact hpol
     have hb := mul_nonneg hy1 hη.le
     have e : y t 0 * (6 * y t 0 + y t 1 - topDrag (u t)) * (8.7 + 0.5 * t + (-0.66875) * t ^ 2)
         + y t 0 * (0.5 - 1.3375 * t) = y t 0 * (6 * (y t 0 * (8.7 + 0.5 * t + (-0.66875) * t ^ 2))
@@ -2205,6 +2212,11 @@ theorem top_landau_pole {T : ℝ} {u y : ℝ → Fin 3 → ℝ} (hT : 4 ≤ T) (
         * (8.7 + 0.5 * t + (-0.66875) * t ^ 2) + y t 0 * (0.5 - 1.3375 * t) := by
       rw [e, he']; exact mul_pos hyp (by linarith)
     linarith
+
+/-- `landau_core` 用于第 10 节的方程。 -/
+theorem top_landau_pole {T : ℝ} {u y : ℝ → Fin 3 → ℝ} (hT : 4 ≤ T) (h : TopRun T u y)
+    (h0 : 54.1 ≤ u 0 0) (h1 : 30 ≤ u 0 1) (h2 : 10 ≤ u 0 2) (hy : 0.115 ≤ y 0 0) : False :=
+  landau_core hT h.gauge h.top h.perturbative h.yukawa_nonneg h0 h1 h2 hy
 
 /-! ### 顶夸克汤川耦合的初值 -/
 
@@ -2304,10 +2316,10 @@ theorem topInit_le {x : ℝ} (h : x ≤ 0.941 ^ 2 / (4 * Real.pi)) : x ≤ 0.070
   rw [div_le_iff₀ (by positivity)]; norm_num at *; linarith
 
 /-- 标准模型跑动的围栏：y(t) ≤ 0.0705 exp(-0.56 t + 0.2 t²)。
-y' 只需在 y ≤ 0.0705 时等于方程右端。 -/
+y' 只需在 y ≤ 0.0705 时不超过方程右端加上 y / 1000。 -/
 theorem topSM_fence {A s g τ : ℝ} (hin : MeasuredAtMZ A s g) (hτ : τ ≤ 1.0302) {Y Y' : ℝ → ℝ}
     (hY : ∀ t ∈ Set.Icc 0 τ, HasDerivWithinAt Y (Y' t) (Set.Icc 0 τ) t)
-    (hY' : ∀ t ∈ Set.Icc 0 τ, Y t ≤ 0.0705 → Y' t = Y t * (9/2 * Y t - smDrag A s g t))
+    (hY' : ∀ t ∈ Set.Icc 0 τ, Y t ≤ 0.0705 → Y' t ≤ Y t * (9/2 * Y t - smDrag A s g t + 1/1000))
     (h0 : Y 0 ≤ 0.0705) :
     ∀ t ∈ Set.Icc 0 τ, Y t ≤ 0.0705 * Real.exp (-(0.56 * t - 0.2 * t ^ 2)) := by
   have hB (t : ℝ) : HasDerivAt (fun t : ℝ => 0.0705 * Real.exp (-(0.56 * t - 0.2 * t ^ 2)))
@@ -2332,11 +2344,24 @@ theorem topSM_fence {A s g τ : ℝ} (hin : MeasuredAtMZ A s g) (hτ : τ ≤ 1.
   have hYs : Y x ≤ 0.0705 := by rw [he]; linarith
   have hYp : 0 < Y x := by rw [he]; positivity
   have hdr := (smDrag_bounds hin hx.1 hx1).1
-  rw [hY' x hx' hYs, ← he]
+  refine (hY' x hx' hYs).trans_lt ?_
+  rw [← he]
   exact mul_lt_mul_of_pos_left (by linarith) hYp
 
 /-- 树图匹配：y_t^MSSM = y_t^SM / sin²β，sin²β = tan²β / (1 + tan²β)。 -/
 noncomputable def topAtScale (tb Y : ℝ) : ℝ := Y * ((1 + tb ^ 2) / tb ^ 2)
+
+/-- 把标准模型的上界、匹配因子 R 与初值要求 M 合在一起。 -/
+theorem topScale_le {τ Y R M : ℝ} (h1 : Y ≤ 0.0705 * Real.exp (-(0.56 * τ - 0.2 * τ ^ 2)))
+    (hR : 0 ≤ R) (hM : 0 ≤ M) (hq : 0.0705 * R * M ≤ 0.56 * τ - 0.2 * τ ^ 2 + 1) :
+    Y * R * M ≤ 1 := by
+  have h2 := Real.add_one_le_exp (0.56 * τ - 0.2 * τ ^ 2)
+  have hE := Real.exp_pos (-(0.56 * τ - 0.2 * τ ^ 2))
+  calc Y * R * M ≤ 0.0705 * Real.exp (-(0.56 * τ - 0.2 * τ ^ 2)) * R * M := by gcongr
+    _ = Real.exp (-(0.56 * τ - 0.2 * τ ^ 2)) * (0.0705 * R * M) := by ring
+    _ ≤ Real.exp (-(0.56 * τ - 0.2 * τ ^ 2)) * Real.exp (0.56 * τ - 0.2 * τ ^ 2) :=
+        mul_le_mul_of_nonneg_left (hq.trans h2) hE.le
+    _ = 1 := by rw [← Real.exp_add]; simp
 
 /-- **tan β ≥ 3 时初值满足要求**：由 M_t 处的测量值出发，y_t(M_S) (14 + 3.6 σ) ≤ 1。 -/
 theorem topAtScale_ok {A s g S tb : ℝ} {Y : ℝ → ℝ} (hin : MeasuredAtMZ A s g)
@@ -2352,29 +2377,20 @@ theorem topAtScale_ok {A s g S tb : ℝ} {Y : ℝ → ℝ} (hin : MeasuredAtMZ A
   set τ := topLength S
   have hτ : τ ≤ 1.0302 := by norm_num at *; linarith
   have hτ0 : 0 ≤ τ := by norm_num at *; linarith
-  have h1 := topSM_fence hin hτ hY.solves (fun _ _ _ => rfl) (topInit_le hY.init_le) τ
+  have h1 := topSM_fence hin hτ hY.solves
+    (fun t ht _ => mul_le_mul_of_nonneg_left (by linarith) (hY.pos t ht).le) (topInit_le hY.init_le) τ
     ⟨hτ0, le_rfl⟩
-  have h2 := Real.add_one_le_exp (0.56 * τ - 0.2 * τ ^ 2)
-  have hE := Real.exp_pos (-(0.56 * τ - 0.2 * τ ^ 2))
-  have hprod : Real.exp (-(0.56 * τ - 0.2 * τ ^ 2)) * Real.exp (0.56 * τ - 0.2 * τ ^ 2) = 1 := by
-    rw [← Real.exp_add]; simp
   have hR0 : 0 ≤ (1 + tb ^ 2) / tb ^ 2 := by positivity
   have hR : (1 + tb ^ 2) / tb ^ 2 ≤ 10/9 := by
     rw [div_le_iff₀ (by positivity)]; nlinarith
+  have hlin : 0 ≤ 14 + 3.6 * σ := by positivity
+  refine topScale_le h1 hR0 hlin ?_
   have hq : 0.0705 * (10/9) * (14 + 3.6 * σ) ≤ 0.56 * τ - 0.2 * τ ^ 2 + 1 := by
     have m1 := mul_nonneg (sub_nonneg.2 T1) (sub_nonneg.2 hτ)
     have m2 := mul_nonneg hσ0 (sub_nonneg.2 hσ)
     norm_num at *; nlinarith
-  have hlin : 0 ≤ 14 + 3.6 * σ := by positivity
-  calc topAtScale tb (Y τ) * (14 + 3.6 * σ)
-      ≤ (0.0705 * Real.exp (-(0.56 * τ - 0.2 * τ ^ 2)) * (10/9)) * (14 + 3.6 * σ) := by
-        refine mul_le_mul_of_nonneg_right ?_ hlin
-        exact (mul_le_mul_of_nonneg_right h1 hR0).trans
-          (mul_le_mul_of_nonneg_left hR (by positivity))
-    _ = Real.exp (-(0.56 * τ - 0.2 * τ ^ 2)) * (0.0705 * (10/9) * (14 + 3.6 * σ)) := by ring
-    _ ≤ Real.exp (-(0.56 * τ - 0.2 * τ ^ 2)) * Real.exp (0.56 * τ - 0.2 * τ ^ 2) :=
-        mul_le_mul_of_nonneg_left (hq.trans h2) hE.le
-    _ = 1 := hprod
+  refine le_trans ?_ hq
+  gcongr
 
 /-- 第 8 节的模型，但顶夸克汤川耦合由方程决定，不再假定上限。 -/
 structure TopModel (S H tb : ℝ) : Prop where
@@ -2399,12 +2415,10 @@ theorem TopModel.unified {S H tb : ℝ} (h : TopModel S H tb) (htb : 3 ≤ tb) :
   exact ⟨A, s, g, a5, L, V, Sig, m, u, y, hin, hL, hV, hSig, hH, hm, hrun',
     fun i => by rw [hu], hG, hmatch⟩
 
-/-- **标量超粒子质量的下限，不再假定汤川耦合的上限**（K ≤ 1，tan β ≥ 3）：
-M_S > 4 TeV；tan β ≥ 5 时 M_S > 6 TeV；tan β ≥ 10 时 M_S > 11 TeV。 -/
-theorem scalar_mass_lower_bound_top {S H K tb : ℝ} (hM : TopModel S H tb) (htb : 3 ≤ tb)
+/-- tan β ≥ 3 时标量超粒子质量的下限（对第 8 节的模型）。 -/
+theorem scalar_mass_lower_bound_tan3 {S H K tb : ℝ} (hU : UnifiedModel S H) (htb : 3 ≤ tb)
     (hK : K ∈ Set.Icc (0 : ℝ) 1) (h : superKLimitKaon ≤ lifetimeKaon K tb S H) :
     4000 < S ∧ (5 ≤ tb → 6000 < S) ∧ (10 ≤ tb → 11000 < S) := by
-  have hU := hM.unified htb
   have htb0 : 0 ≤ tb := by linarith
   refine ⟨?_, (scalar_mass_lower_bound hU hK htb0 h).2⟩
   have hs : sin2beta tb ≤ 3/5 := by
@@ -2415,6 +2429,13 @@ theorem scalar_mass_lower_bound_top {S H K tb : ℝ} (hM : TopModel S H tb) (htb
       _ = _ := one_mul _
   have := scalar_mass_gt (a := 4) hU hK.1 h (by norm_num) (by norm_num) hc (by norm_num)
   linarith
+
+/-- **标量超粒子质量的下限，不再假定汤川耦合的上限**（K ≤ 1，tan β ≥ 3）：
+M_S > 4 TeV；tan β ≥ 5 时 M_S > 6 TeV；tan β ≥ 10 时 M_S > 11 TeV。 -/
+theorem scalar_mass_lower_bound_top {S H K tb : ℝ} (hM : TopModel S H tb) (htb : 3 ≤ tb)
+    (hK : K ∈ Set.Icc (0 : ℝ) 1) (h : superKLimitKaon ≤ lifetimeKaon K tb S H) :
+    4000 < S ∧ (5 ≤ tb → 6000 < S) ∧ (10 ≤ tb → 11000 < S) :=
+  scalar_mass_lower_bound_tan3 (hM.unified htb) htb hK h
 
 /-- **物理初值下的朗道极点**：第 8 节的任何质量谱，只要 y_t(M_S) ≥ 0.115，
 联立方程就没有能延伸到统一能标的解。 -/
@@ -2517,7 +2538,8 @@ theorem topSM_exists {A s g τ : ℝ} (hin : MeasuredAtMZ A s g) (hτ0 : 0 ≤ �
   have h0 : Real.exp (-l 0) = 0.9369 ^ 2 / (4 * Real.pi) := by
     rw [hl0, neg_neg, Real.exp_log hp]
   have hle := topSM_fence hin hτ (Y := fun t => Real.exp (-l t)) hY
-    (fun t _ h => by rw [cap_eq hc h]; simp only [Pi.neg_apply]; ring) (by rw [h0]; exact topInit_le hi)
+    (fun t _ h => by
+      rw [cap_eq hc h]; simp only [Pi.neg_apply]; linarith [Real.exp_pos (-l t)]) (by rw [h0]; exact topInit_le hi)
   refine ⟨fun t => Real.exp (-l t), ⟨fun _ _ => Real.exp_pos _, by rw [h0]; exact hi, fun t ht => ?_⟩⟩
   have hs : Real.exp (-l t) ≤ 0.0705 := by
     refine (hle t ht).trans ?_
@@ -2697,6 +2719,907 @@ theorem surviving_topModel_exists :
         have : sin2beta 3 = 3/5 := by norm_num [sin2beta]
         unfold lifetimeKaon; rw [this]; gcongr
 
+/-! ## 11. 底夸克与 τ 的汤川耦合方程
+
+第 10 节把 y_b + y_τ ≤ 1/250 当作假定。这里让三个汤川耦合 y = (y_t, y_b, y_τ) 都满足单圈方程，
+系数由超势中的粒子内容算出（与 arXiv:hep-ph/9311340 式 (4.11)、(4.13)、(4.15) 一致）：
+
+  y_t' = y_t (6 y_t + y_b - (16/3) α₃ - 3 α₂ - (13/15) α₁)
+  y_b' = y_b (6 y_b + y_t + y_τ - (16/3) α₃ - 3 α₂ - (7/15) α₁)
+  y_τ' = y_τ (4 y_τ + 3 y_b - 3 α₂ - (9/5) α₁)
+
+初值由标准模型的三条单圈方程（arXiv:hep-ph/0207271 式 (3)–(5)）从 M_t 跑到 M_S，再用树图匹配：
+y_t 乘以 1 / sin²β，y_b 与 y_τ 乘以 1 / cos²β = 1 + tan²β。
+
+假定（assumed）：只保留第三代；汤川方程取单圈；忽略 M_S 处的阈值修正
+（对底夸克，它随 tan β 增大，可能不小）；3 ≤ tan β ≤ 30。
+上限 30 来自第 6 节 Σ y ≤ 1/10 的框架：tan β 更大时初值就接近或超过这个界。 -/
+
+/-- 超势的三个汤川项 Q u H_u、Q d H_d、L e H_d，用 `chiral` 中的序号表示。 -/
+def superpotential : Fin 3 → List ℕ := ![[0, 1, 5], [0, 2, 6], [3, 4, 6]]
+
+/-- `chiral` 中的第 n 个多重态。 -/
+def field (n : ℕ) : ℚ × ℚ × ℚ × ℚ := chiral.getD n (1, 1, 0, 0)
+
+/-- 多重态的分量数（色 × 弱同位旋）。 -/
+def fieldDim (n : ℕ) : ℚ := (field n).1 * (field n).2.1
+
+/-- 汤川项的分量数：Q u H_u 与 Q d H_d 为 6，L e H_d 为 2。 -/
+def termDim (f : Fin 3) : ℚ := ((superpotential f).map fieldDim).foldr max 0
+
+/-- 汤川耦合的规范系数：2 Σ C_i(φ)，对汤川项中的三个场求和。 -/
+def dMSSM (f i : Fin 3) : ℚ := 2 * ((superpotential f).map fun n => casimir (field n) i).sum
+
+/-- 汤川耦合的相互系数：对两个汤川项共有的场 φ，求 (g 项分量数) / dim φ 之和。 -/
+def nMSSM (f g : Fin 3) : ℚ :=
+  (((superpotential f).filter (· ∈ superpotential g)).map fun n => termDim g / fieldDim n).sum
+
+/-- 与文献中的规范系数一致。 -/
+theorem dMSSM_eq : dMSSM = ![![13/15, 3, 16/3], ![7/15, 3, 16/3], ![9/5, 3, 0]] := by
+  decide +kernel
+
+/-- 与文献中的汤川系数一致。 -/
+theorem nMSSM_eq : nMSSM = ![![6, 1, 0], ![1, 6, 1], ![0, 3, 4]] := by decide +kernel
+
+/-- 标准模型的规范系数（arXiv:hep-ph/0207271 式 (3)–(5)）。 -/
+def dSM : Fin 3 → Fin 3 → ℚ := ![![17/20, 9/4, 8], ![1/4, 9/4, 8], ![9/4, 9/4, 0]]
+
+/-- 标准模型的汤川系数（同上，由 3/2 (F†F - H†H) + Y₂(S) 取第三代得到）。 -/
+def nSM : Fin 3 → Fin 3 → ℚ := ![![9/2, 3/2, 1], ![3/2, 9/2, 1], ![3, 3, 5/2]]
+
+/-- 汤川耦合的对数导数：y_f' = y_f (Σ_g N_fg y_g - Σ_i D_fi / u_i)。 -/
+noncomputable def yukawaRate (N D : Fin 3 → Fin 3 → ℚ) (u y : Fin 3 → ℝ) (f : Fin 3) : ℝ :=
+  ∑ g, (N f g : ℝ) * y g - ∑ i, (D f i : ℝ) * (1 / u i)
+
+theorem rateMSSM_eq (u y : Fin 3 → ℝ) :
+    yukawaRate nMSSM dMSSM u y 0 = 6 * y 0 + y 1 - topDrag u ∧
+    yukawaRate nMSSM dMSSM u y 1 =
+      6 * y 1 + y 0 + y 2 - (16/3 * (1 / u 2) + 3 * (1 / u 1) + 7/15 * (1 / u 0)) ∧
+    yukawaRate nMSSM dMSSM u y 2 = 4 * y 2 + 3 * y 1 - (3 * (1 / u 1) + 9/5 * (1 / u 0)) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    simp [yukawaRate, nMSSM_eq, dMSSM_eq, Fin.sum_univ_three, topDrag] <;> ring
+
+theorem rateSM_eq (A s g t : ℝ) (y : Fin 3 → ℝ) :
+    yukawaRate nSM dSM (smInverse A s g t) y 0 =
+      9/2 * y 0 + 3/2 * y 1 + y 2 - smDrag A s g t ∧
+    yukawaRate nSM dSM (smInverse A s g t) y 1 = 3/2 * y 0 + 9/2 * y 1 + y 2 -
+      (8 * (1 / smInverse A s g t 2) + 9/4 * (1 / smInverse A s g t 1)
+        + 1/4 * (1 / smInverse A s g t 0)) ∧
+    yukawaRate nSM dSM (smInverse A s g t) y 2 = 3 * y 0 + 3 * y 1 + 5/2 * y 2 -
+      (9/4 * (1 / smInverse A s g t 1) + 9/4 * (1 / smInverse A s g t 0)) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    simp [yukawaRate, nSM, dSM, Fin.sum_univ_three, smDrag] <;> ring
+
+/-- 规范耦合（双圈）与三个汤川耦合（单圈）的联立方程。汤川耦合不再有任何上限假定。 -/
+structure YukawaRun (T : ℝ) (u y : ℝ → Fin 3 → ℝ) : Prop where
+  gauge : ∀ t ∈ Set.Icc 0 T, ∀ i,
+    HasDerivWithinAt (fun x => u x i) (betaTwo (u t) (y t) i) (Set.Icc 0 T) t
+  yukawa : ∀ t ∈ Set.Icc 0 T, ∀ f,
+    HasDerivWithinAt (fun x => y x f) (y t f * yukawaRate nMSSM dMSSM (u t) (y t) f)
+      (Set.Icc 0 T) t
+  perturbative : ∀ t ∈ Set.Icc 0 T, ∀ i, 10 ≤ u t i
+  yukawa_nonneg : ∀ t ∈ Set.Icc 0 T, ∀ f, 0 ≤ y t f
+
+/-! ### 不变盒：汤川耦合始终留在 y_f < c_f 内 -/
+
+/-- 首次到达引理的三分量形式。 -/
+theorem lt_of_first_hit_vec {T : ℝ} {c : Fin 3 → ℝ} (hc : ∀ f, 0 < c f) {y : ℝ → Fin 3 → ℝ}
+    (hy : ∀ f, ContinuousOn (fun t => y t f) (Set.Icc 0 T)) (h0 : ∀ f, y 0 f ≤ c f)
+    (h : ∀ s ∈ Set.Icc 0 T, (∀ t ∈ Set.Icc 0 s, ∀ f, y t f ≤ c f) → ∀ f, y s f < c f) :
+    ∀ t ∈ Set.Icc 0 T, ∀ f, y t f < c f := by
+  have le (t : ℝ) : max (max (y t 0 / c 0) (y t 1 / c 1)) (y t 2 / c 2) ≤ 1 ↔
+      ∀ f, y t f ≤ c f := by
+    rw [max_le_iff, max_le_iff, div_le_one (hc 0), div_le_one (hc 1), div_le_one (hc 2)]
+    exact ⟨fun ⟨⟨a, b⟩, d⟩ f => by fin_cases f <;> assumption, fun H => ⟨⟨H 0, H 1⟩, H 2⟩⟩
+  have lt (t : ℝ) : max (max (y t 0 / c 0) (y t 1 / c 1)) (y t 2 / c 2) < 1 ↔
+      ∀ f, y t f < c f := by
+    rw [max_lt_iff, max_lt_iff, div_lt_one (hc 0), div_lt_one (hc 1), div_lt_one (hc 2)]
+    exact ⟨fun ⟨⟨a, b⟩, d⟩ f => by fin_cases f <;> assumption, fun H => ⟨⟨H 0, H 1⟩, H 2⟩⟩
+  have key := lt_of_first_hit (T := T) (c := 1)
+    (f := fun t => max (max (y t 0 / c 0) (y t 1 / c 1)) (y t 2 / c 2))
+    ((((hy 0).div_const _).sup ((hy 1).div_const _)).sup ((hy 2).div_const _)) ((le 0).2 h0)
+    (fun s hs H => (lt s).2 (h s hs fun t ht => (le t).1 (H t ht)))
+  exact fun t ht => (lt t).1 (key t ht)
+
+/-- 只要求方程在盒内成立的联立方程；存在性证明中的截断方程也满足它。 -/
+structure BoxRun (c : Fin 3 → ℝ) (T : ℝ) (u y : ℝ → Fin 3 → ℝ) : Prop where
+  cont : ∀ f, ContinuousOn (fun t => y t f) (Set.Icc 0 T)
+  gauge : ∀ t ∈ Set.Icc 0 T, (∀ f, y t f ≤ c f) → ∀ i,
+    HasDerivWithinAt (fun x => u x i) (betaTwo (u t) (y t) i) (Set.Icc 0 T) t
+  yukawa : ∀ t ∈ Set.Icc 0 T, (∀ f, y t f ≤ c f) → ∀ f,
+    HasDerivWithinAt (fun x => y x f) (y t f * yukawaRate nMSSM dMSSM (u t) (y t) f)
+      (Set.Icc 0 T) t
+  perturbative : ∀ t ∈ Set.Icc 0 T, ∀ i, 10 ≤ u t i
+  yukawa_nonneg : ∀ t ∈ Set.Icc 0 T, ∀ f, 0 ≤ y t f
+
+theorem YukawaRun.box {T : ℝ} {u y : ℝ → Fin 3 → ℝ} (h : YukawaRun T u y) (c : Fin 3 → ℝ) :
+    BoxRun c T u y :=
+  ⟨fun f t ht => (h.yukawa t ht f).continuousWithinAt, fun t ht _ => h.gauge t ht,
+    fun t ht _ => h.yukawa t ht, h.perturbative, h.yukawa_nonneg⟩
+
+/-- y_t 的屏障 B 所需的不等式：在屏障上 1/y_t 的增长快于 B。 -/
+def BarrierIneq (σ b : ℝ) (B B' : ℝ → ℝ) : Prop :=
+  ∀ t, 0 ≤ t → t ≤ 4.95 - σ → ∀ v : Fin 3 → ℝ, (∀ i, 10 ≤ v i) →
+    v 1 ≤ 30.8 + 19/6 * σ - 0.95 * t → v 2 ≤ 11.57 + 7 * σ + 3.04 * t →
+    6 + (b - topDrag v) * B t + B' t < 0
+
+/-- **不变盒定理**。 -/
+theorem box_invariant {T σ : ℝ} {c : Fin 3 → ℝ} {u y : ℝ → Fin 3 → ℝ} {B B' : ℝ → ℝ}
+    (h : BoxRun c T u y) (hσ : σ ∈ Set.Icc (0 : ℝ) 0.75) (hT : T ≤ 4.95 - σ)
+    (h1 : u 0 1 ≤ 30.8 + 19/6 * σ) (h2 : u 0 2 ≤ 11.57 + 7 * σ) (hc : ∀ f, 0 < c f)
+    (hsum : c 0 + c 1 + c 2 ≤ 1/10) (hcb : 6 * c 1 + c 0 + c 2 ≤ 27/100)
+    (hcτ : 4 * c 2 + 3 * c 1 ≤ 9/100)
+    (hB : ∀ t, HasDerivAt B (B' t) t) (hB1 : ∀ t, 0 ≤ t → t ≤ 4.95 - σ → 1 < c 0 * B t)
+    (hineq : BarrierIneq σ (c 1) B B')
+    (h0 : y 0 0 * B 0 ≤ 1) (hyb : y 0 1 < c 1) (hyτ : y 0 2 < c 2) :
+    ∀ t ∈ Set.Icc 0 T, ∀ f, y t f < c f := by
+  intro t ht
+  have hT0 : 0 ≤ T := ht.1.trans ht.2
+  revert t
+  obtain ⟨s0, s1⟩ := hσ
+  have small {t} (ht : t ∈ Set.Icc 0 T) (hle : y t 0 * B t ≤ 1) : y t 0 < c 0 := by
+    have hb := hB1 t ht.1 (ht.2.trans hT)
+    have hBt : 0 < B t := (pos_iff_pos_of_mul_pos (by linarith)).1 (hc 0)
+    exact lt_of_mul_lt_mul_right (hle.trans_lt hb) hBt.le
+  refine lt_of_first_hit_vec hc h.cont (fun f => ?_) fun s hs H => ?_
+  · fin_cases f
+    · exact (small ⟨le_rfl, hT0⟩ h0).le
+    · exact hyb.le
+    · exact hyτ.le
+  have sub : Set.Icc 0 s ⊆ Set.Icc 0 T := Set.Icc_subset_Icc_right hs.2
+  have run : TwoLoopRun s u y :=
+    ⟨fun t ht i => (h.gauge t (sub ht) (H t ht) i).mono sub, fun t ht => h.perturbative t (sub ht),
+      fun t ht => h.yukawa_nonneg t (sub ht), fun t ht => by
+        rw [Fin.sum_univ_three]; linarith [H t ht 0, H t ht 1, H t ht 2]⟩
+  have up := twoLoop_upper run
+  have dy (t) (ht : t ∈ Set.Icc 0 s) (f) := (h.yukawa t (sub ht) (H t ht) f).mono sub
+  -- 规范项的下界
+  have drag (t) (ht : t ∈ Set.Icc 0 s) :
+      5 / 166 ≤ 1 / u t 1 ∧ 5 / 148 ≤ 1 / u t 2 ∧ 0 ≤ 1 / u t 0 := by
+    have p := h.perturbative t (sub ht)
+    have t0 := ht.1
+    have t1 := ht.2.trans (hs.2.trans hT)
+    refine ⟨(le_div_iff₀ (by linarith [p 1])).2 ?_, (le_div_iff₀ (by linarith [p 2])).2 ?_,
+      one_div_nonneg.2 (by linarith [p 0])⟩
+    · have := (up t ht).1; norm_num at *; linarith
+    · have := (up t ht).2; norm_num at *; linarith
+  -- y_b 与 y_τ 单调不增
+  have dec (f) (hr : ∀ t ∈ Set.Icc 0 s, yukawaRate nMSSM dMSSM (u t) (y t) f ≤ 0) :
+      y s f ≤ y 0 f := by
+    have := growth_le (p := 0) (q := 0) (fun t ht => dy t ht f)
+      (fun t ht => by
+        have := mul_nonpos_of_nonneg_of_nonpos (h.yukawa_nonneg t (sub ht) f) (hr t ht)
+        linarith) s ⟨hs.1, le_rfl⟩
+    linarith
+  intro f
+  fin_cases f
+  · show y s 0 < c 0
+    refine small hs (fence_mul (fun t ht => dy t ht 0) hB h0 (fun t ht he => ?_) s ⟨hs.1, le_rfl⟩)
+    have t1 := ht.2.trans (hs.2.trans hT)
+    have hBt : 0 < B t := (pos_iff_pos_of_mul_pos (by linarith [hB1 t ht.1 t1])).1 (hc 0)
+    have hy0 : 0 < y t 0 := (pos_iff_pos_of_mul_pos (by rw [he]; norm_num)).2 hBt
+    have hi := hineq t ht.1 t1 (u t) (h.perturbative t (sub ht))
+      (by linarith [(up t ht).1]) (by linarith [(up t ht).2])
+    have hb := mul_le_mul_of_nonneg_right (H t ht 1) hBt.le
+    rw [(rateMSSM_eq (u t) (y t)).1]
+    have e : y t 0 * (6 * y t 0 + y t 1 - topDrag (u t)) * B t + y t 0 * B' t =
+        y t 0 * (6 * (y t 0 * B t) + (y t 1 * B t - topDrag (u t) * B t) + B' t) := by ring
+    rw [e, he]
+    exact mul_neg_of_pos_of_neg hy0 (by linarith)
+  · show y s 1 < c 1
+    refine (dec 1 fun t ht => ?_).trans_lt hyb
+    obtain ⟨a, b, d⟩ := drag t ht
+    rw [(rateMSSM_eq (u t) (y t)).2.1]
+    linarith [H t ht 0, H t ht 1, H t ht 2]
+  · show y s 2 < c 2
+    refine (dec 2 fun t ht => ?_).trans_lt hyτ
+    obtain ⟨a, b, d⟩ := drag t ht
+    rw [(rateMSSM_eq (u t) (y t)).2.2]
+    linarith [H t ht 1, H t ht 2]
+
+/-- 大 tan β 时 1/y_t 的下界函数，由数值搜索得到，正确性由下面两条引理证明。 -/
+noncomputable def wideBarrier (σ t : ℝ) : ℝ :=
+  16 + 4 * σ + 1.8 * t - 0.4 * t ^ 2 - 1.5 * σ * t
+
+theorem wideBarrier_ge {σ t : ℝ} (hσ : σ ∈ Set.Icc (0 : ℝ) 0.75) (ht : 0 ≤ t)
+    (hT : t ≤ 4.95 - σ) : 14 ≤ wideBarrier σ t := by
+  obtain ⟨s0, s1⟩ := hσ
+  have hr : 0 ≤ 4.95 - σ - t := by linarith
+  have := mul_nonneg ht hr
+  have := mul_nonneg hr s0
+  have := mul_nonneg hr hr
+  have := mul_nonneg s0 s0
+  have := sq_nonneg (0.75 - σ)
+  unfold wideBarrier
+  linarith
+
+theorem wideBarrier_deriv (σ t : ℝ) :
+    HasDerivAt (wideBarrier σ) (1.8 - 0.8 * t - 1.5 * σ) t := by
+  have h1 := (hasDerivAt_id t).const_mul (1.8 - 1.5 * σ)
+  have h2 := ((hasDerivAt_id t).pow 2).const_mul (-0.4 : ℝ)
+  have h := (h1.add h2).const_add (16 + 4 * σ)
+  refine (h.congr_deriv ?_).congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => ?_)
+  · simp; ring
+  · simp [wideBarrier]; ring
+
+theorem wideBarrier_ineq {σ : ℝ} (hσ : σ ∈ Set.Icc (0 : ℝ) 0.75) :
+    BarrierIneq σ 0.0172 (wideBarrier σ) (fun t => 1.8 - 0.8 * t - 1.5 * σ) := by
+  intro t ht hT u hu h1 h2
+  have hz := wideBarrier_ge hσ ht hT
+  obtain ⟨s0, s1⟩ := hσ
+  have hr : 0 ≤ 4.95 - σ - t := by linarith
+  have hk : 0 ≤ 0.75 - σ := by linarith
+  have a0 : 0 ≤ 1 / u 0 := one_div_nonneg.2 (by linarith [hu 0])
+  have a1 := tangent (m := 30) (by linarith [hu 1]) (by norm_num) h1
+  have hU : 0 < 11.57 + 7 * σ + 3.04 * t := by positivity
+  have a2 : 1 / (11.57 + 7 * σ + 3.04 * t) ≤ 1 / u 2 :=
+    one_div_le_one_div_of_le (by linarith [hu 2]) h2
+  have hc : 16/3 * (1 / (11.57 + 7 * σ + 3.04 * t)) +
+      (3 * (2 / 30 - (30.8 + 19/6 * σ - 0.95 * t) / 900) - 0.0172) ≤ topDrag u - 0.0172 := by
+    unfold topDrag; linarith
+  have key : (6 + (1.8 - 0.8 * t - 1.5 * σ)) * (11.57 + 7 * σ + 3.04 * t) <
+      (16/3 + (3 * (2 / 30 - (30.8 + 19/6 * σ - 0.95 * t) / 900) - 0.0172)
+        * (11.57 + 7 * σ + 3.04 * t)) * wideBarrier σ t := by
+    have p1 := mul_nonneg ht ht
+    have p2 := mul_nonneg ht hr
+    have p3 := mul_nonneg ht s0
+    have p4 := mul_nonneg s0 s0
+    have p5 := mul_nonneg p1 hr
+    have p6 := mul_nonneg p1 hk
+    have p7 := mul_nonneg p2 s0
+    have p8 := mul_nonneg ht p4
+    have p9 := mul_nonneg p1 p2
+    have p10 := mul_nonneg (mul_nonneg p1 ht) hk
+    have p11 := mul_nonneg p1 (mul_nonneg hk hk)
+    have p12 := mul_nonneg p3 (mul_nonneg hk hk)
+    have p13 := mul_nonneg (mul_nonneg hr s0) p4
+    have p14 := mul_nonneg (mul_nonneg p4 s0) hk
+    have p15 := mul_nonneg (mul_nonneg hk hk) (mul_nonneg hk hk)
+    unfold wideBarrier
+    linarith
+  have h3 : 6 + (1.8 - 0.8 * t - 1.5 * σ) < (16/3 * (1 / (11.57 + 7 * σ + 3.04 * t)) +
+      (3 * (2 / 30 - (30.8 + 19/6 * σ - 0.95 * t) / 900) - 0.0172)) * wideBarrier σ t := by
+    have e : (16/3 * (1 / (11.57 + 7 * σ + 3.04 * t)) +
+        (3 * (2 / 30 - (30.8 + 19/6 * σ - 0.95 * t) / 900) - 0.0172)) * wideBarrier σ t =
+        (16/3 + (3 * (2 / 30 - (30.8 + 19/6 * σ - 0.95 * t) / 900) - 0.0172)
+          * (11.57 + 7 * σ + 3.04 * t)) * wideBarrier σ t / (11.57 + 7 * σ + 3.04 * t) := by
+      field_simp
+    rw [e, lt_div_iff₀ hU]; exact key
+  have h4 := mul_le_mul_of_nonneg_right hc (show 0 ≤ wideBarrier σ t by linarith)
+  show 6 + (0.0172 - topDrag u) * wideBarrier σ t + (1.8 - 0.8 * t - 1.5 * σ) < 0
+  linarith
+
+/-- 安全初值：小 tan β（用第 10 节的屏障）或大 tan β（用 `wideBarrier`）。 -/
+def SafeStart (σ : ℝ) (z : Fin 3 → ℝ) : Prop :=
+  (z 0 * (14 + 3.6 * σ) ≤ 1 ∧ z 1 < 0.0024 ∧ z 2 < 0.0013) ∨
+    (z 0 * (16 + 4 * σ) ≤ 1 ∧ z 1 < 0.0172 ∧ z 2 < 0.0088)
+
+/-- 安全初值对应一个不变盒，盒内 Σ y ≤ 1/10。 -/
+theorem SafeStart.box {σ : ℝ} {z : Fin 3 → ℝ} (hz : SafeStart σ z)
+    (hσ : σ ∈ Set.Icc (0 : ℝ) 0.75) :
+    ∃ c : Fin 3 → ℝ, (∀ f, 0 < c f ∧ c f ≤ 1) ∧ c 0 + c 1 + c 2 ≤ 1/10 ∧
+      ∀ (T : ℝ) (u y : ℝ → Fin 3 → ℝ), BoxRun c T u y → T ≤ 4.95 - σ →
+        u 0 1 ≤ 30.8 + 19/6 * σ → u 0 2 ≤ 11.57 + 7 * σ → y 0 = z →
+        ∀ t ∈ Set.Icc 0 T, ∀ f, y t f < c f := by
+  rcases hz with ⟨a, b, d⟩ | ⟨a, b, d⟩
+  · refine ⟨![0.096, 0.0024, 0.0013], fun f => by fin_cases f <;> norm_num, by norm_num [Matrix.cons_val_two],
+      fun T u y h hT h1 h2 hy => ?_⟩
+    refine box_invariant h hσ hT h1 h2 (fun f => by fin_cases f <;> norm_num)
+      (by norm_num [Matrix.cons_val_two]) (by norm_num [Matrix.cons_val_two])
+      (by norm_num [Matrix.cons_val_two]) (topBarrier_deriv σ) (fun t t0 t1 => ?_)
+      (fun t t0 t1 v hv h1 h2 => topBarrier_ineq hσ t0 t1 hv h1 h2 (by norm_num))
+      (by rw [hy]; simpa [topBarrier] using a) (by rw [hy]; simpa using b) (by rw [hy]; simpa using d)
+    have := topBarrier_ge hσ t0 t1
+    show 1 < 0.096 * topBarrier σ t
+    norm_num at *; linarith
+  · refine ⟨![0.072, 0.0172, 0.0088], fun f => by fin_cases f <;> norm_num, by norm_num [Matrix.cons_val_two],
+      fun T u y h hT h1 h2 hy => ?_⟩
+    refine box_invariant h hσ hT h1 h2 (fun f => by fin_cases f <;> norm_num)
+      (by norm_num [Matrix.cons_val_two]) (by norm_num [Matrix.cons_val_two])
+      (by norm_num [Matrix.cons_val_two]) (wideBarrier_deriv σ) (fun t t0 t1 => ?_)
+      (wideBarrier_ineq hσ)
+      (by rw [hy]; simpa [wideBarrier] using a) (by rw [hy]; simpa using b) (by rw [hy]; simpa using d)
+    have := wideBarrier_ge hσ t0 t1
+    show 1 < 0.072 * wideBarrier σ t
+    norm_num at *; linarith
+
+/-- **由方程推出全部汤川耦合的界**：初值安全时，联立方程的每个解都满足 `TwoLoopRun`。 -/
+theorem YukawaRun.toTwoLoopRun {T σ : ℝ} {u y : ℝ → Fin 3 → ℝ} (h : YukawaRun T u y)
+    (hσ : σ ∈ Set.Icc (0 : ℝ) 0.75) (hT : T ≤ 4.95 - σ) (h1 : u 0 1 ≤ 30.8 + 19/6 * σ)
+    (h2 : u 0 2 ≤ 11.57 + 7 * σ) (h0 : SafeStart σ (y 0)) : TwoLoopRun T u y := by
+  obtain ⟨c, -, hsum, hbox⟩ := h0.box hσ
+  have hy := hbox T u y (h.box c) hT h1 h2 rfl
+  refine ⟨h.gauge, h.perturbative, h.yukawa_nonneg, fun t ht => ?_⟩
+  rw [Fin.sum_univ_three]; linarith [hy t ht 0, hy t ht 1, hy t ht 2]
+
+/-- **朗道极点**：y_t(0) ≥ 0.115 时，不论 y_b 与 y_τ 多大，联立方程在长度 T ≥ 4 的区间上没有解。 -/
+theorem yukawa_landau_pole {T : ℝ} {u y : ℝ → Fin 3 → ℝ} (hT : 4 ≤ T) (h : YukawaRun T u y)
+    (h0 : 54.1 ≤ u 0 0) (h1 : 30 ≤ u 0 1) (h2 : 10 ≤ u 0 2) (hy : 0.115 ≤ y 0 0) : False :=
+  landau_core hT h.gauge
+    (fun t ht => by have := h.yukawa t ht 0; rwa [(rateMSSM_eq (u t) (y t)).1] at this)
+    h.perturbative h.yukawa_nonneg h0 h1 h2 hy
+
+/-! ### 初值：标准模型的三条汤川方程 -/
+
+/-- 标准模型单圈汤川耦合，从 M_t 跑动长度 τ；Y_f = m_f / v，v = 174 GeV。初值上限：
+* 顶夸克 Y_t ≤ 0.941：同 `TopSM`；
+* 底夸克 m_b ≤ 2.84 GeV：arXiv:0712.1419 表 II 的 m_b(m_t) = 2.75 ± 0.09 GeV
+  （取在 m_t(m_t) ≈ 163 GeV 处；m_b 随能标下降，用在 M_t 处更宽松）；
+* τ：m_τ ≤ 1.76 GeV：同文表 III 的 m_τ(m_t) = 1.742 GeV，余量为 assumed。 -/
+structure YukawaSM (A s g τ : ℝ) (Y : ℝ → Fin 3 → ℝ) : Prop where
+  pos : ∀ t ∈ Set.Icc 0 τ, ∀ f, 0 < Y t f
+  init_top : Y 0 0 ≤ 0.941 ^ 2 / (4 * Real.pi)
+  init_bottom : Y 0 1 ≤ (2.84 / 174) ^ 2 / (4 * Real.pi)
+  init_tau : Y 0 2 ≤ (1.76 / 174) ^ 2 / (4 * Real.pi)
+  solves : ∀ t ∈ Set.Icc 0 τ, ∀ f,
+    HasDerivWithinAt (fun x => Y x f)
+      (Y t f * yukawaRate nSM dSM (smInverse A s g t) (Y t) f) (Set.Icc 0 τ) t
+
+/-- 标准模型跑动的不变盒。 -/
+noncomputable def smBox : Fin 3 → ℝ := ![0.071, 2.2e-5, 1e-5]
+
+theorem smBox_pos (f : Fin 3) : 0 < smBox f := by fin_cases f <;> norm_num [smBox]
+
+theorem bottomInit_le {x : ℝ} (h : x ≤ (2.84 / 174) ^ 2 / (4 * Real.pi)) : x ≤ 2.121e-5 := by
+  have p1 := Real.pi_gt_d4
+  refine h.trans ?_
+  rw [div_le_iff₀ (by positivity)]; norm_num at *; linarith
+
+theorem tauInit_le {x : ℝ} (h : x ≤ (1.76 / 174) ^ 2 / (4 * Real.pi)) : x ≤ 8.15e-6 := by
+  have p1 := Real.pi_gt_d4
+  refine h.trans ?_
+  rw [div_le_iff₀ (by positivity)]; norm_num at *; linarith
+
+/-- 盒内 y_b 与 y_τ 的对数导数的上界。 -/
+theorem rateSM_le {A s g t : ℝ} (hin : MeasuredAtMZ A s g) (ht : 0 ≤ t) (hT : t ≤ 1.0302)
+    {z : Fin 3 → ℝ} (hz : ∀ f, z f ≤ smBox f) :
+    yukawaRate nSM dSM (smInverse A s g t) z 1 ≤ -0.44 ∧
+      yukawaRate nSM dSM (smInverse A s g t) z 2 ≤ 0.146 := by
+  obtain ⟨a0, ⟨a1, b1⟩, ⟨a2, b2⟩⟩ := smInverse_bounds hin ht hT
+  have z0 : z 0 ≤ 0.071 := hz 0
+  have z1 : z 1 ≤ 2.2e-5 := hz 1
+  have z2 : z 2 ≤ 1e-5 := hz 2
+  have h0 : 0 ≤ 1 / smInverse A s g t 0 := one_div_nonneg.2 (by linarith)
+  have h1 : 1 / 33.3 ≤ 1 / smInverse A s g t 1 := one_div_le_one_div_of_le (by linarith) b1
+  have h2 : 1 / 16.56 ≤ 1 / smInverse A s g t 2 :=
+    one_div_le_one_div_of_le (by linarith) (by norm_num at *; linarith)
+  obtain ⟨-, E1, E2⟩ := rateSM_eq A s g t z
+  rw [E1, E2]
+  constructor <;> linarith
+
+/-- 导数不超过 k y 的函数增长不快于 exp(k t)。 -/
+theorem exp_growth_le {T k : ℝ} {f f' : ℝ → ℝ}
+    (hf : ∀ t ∈ Set.Icc 0 T, HasDerivWithinAt f (f' t) (Set.Icc 0 T) t)
+    (hb : ∀ t ∈ Set.Icc 0 T, f' t ≤ k * f t) :
+    ∀ t ∈ Set.Icc 0 T, f t ≤ f 0 * Real.exp (k * t) := by
+  intro t ht
+  have hE (x : ℝ) : HasDerivAt (fun x => Real.exp (-(k * x))) (Real.exp (-(k * x)) * -k) x := by
+    simpa using ((hasDerivAt_id x).const_mul k).neg.exp
+  have h := growth_le (p := 0) (q := 0) (fun x hx => (hf x hx).mul (hE x).hasDerivWithinAt)
+    (fun x hx => by
+      have := mul_le_mul_of_nonneg_right (hb x hx) (Real.exp_pos (-(k * x))).le
+      linarith) t ht
+  have h' : f t * Real.exp (-(k * t)) ≤ f 0 := by simpa using h
+  have := mul_le_mul_of_nonneg_right h' (Real.exp_pos (k * t)).le
+  rwa [mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, mul_one] at this
+
+/-- 只要求方程在盒内成立的标准模型方程；存在性证明中的截断方程也满足它。 -/
+structure BoxSM (A s g τ : ℝ) (Y : ℝ → Fin 3 → ℝ) : Prop where
+  nonneg : ∀ t ∈ Set.Icc 0 τ, ∀ f, 0 ≤ Y t f
+  cont : ∀ f, ContinuousOn (fun t => Y t f) (Set.Icc 0 τ)
+  init_top : Y 0 0 ≤ 0.941 ^ 2 / (4 * Real.pi)
+  init_bottom : Y 0 1 ≤ (2.84 / 174) ^ 2 / (4 * Real.pi)
+  init_tau : Y 0 2 ≤ (1.76 / 174) ^ 2 / (4 * Real.pi)
+  solves : ∀ t ∈ Set.Icc 0 τ, (∀ f, Y t f ≤ smBox f) → ∀ f,
+    HasDerivWithinAt (fun x => Y x f)
+      (Y t f * yukawaRate nSM dSM (smInverse A s g t) (Y t) f) (Set.Icc 0 τ) t
+
+theorem YukawaSM.box {A s g τ : ℝ} {Y : ℝ → Fin 3 → ℝ} (h : YukawaSM A s g τ Y) :
+    BoxSM A s g τ Y :=
+  ⟨fun t ht f => (h.pos t ht f).le, fun f t ht => (h.solves t ht f).continuousWithinAt,
+    h.init_top, h.init_bottom, h.init_tau, fun t ht _ => h.solves t ht⟩
+
+/-- 标准模型的汤川耦合始终在盒内，并且 y_t、y_b 衰减，y_τ 至多缓慢增长。 -/
+theorem BoxSM.bounds {A s g τ : ℝ} {Y : ℝ → Fin 3 → ℝ} (h : BoxSM A s g τ Y)
+    (hin : MeasuredAtMZ A s g) (hτ : τ ≤ 1.0302) :
+    ∀ t ∈ Set.Icc 0 τ, (∀ f, Y t f < smBox f) ∧
+      Y t 0 ≤ 0.0705 * Real.exp (-(0.56 * t - 0.2 * t ^ 2)) ∧
+      Y t 1 ≤ 2.121e-5 * Real.exp (-0.44 * t) ∧ Y t 2 ≤ 8.15e-6 + 1.5e-6 * t := by
+  have i0 := topInit_le h.init_top
+  have i1 := bottomInit_le h.init_bottom
+  have i2 := tauInit_le h.init_tau
+  -- 盒内的界
+  have step (s') (hs : s' ∈ Set.Icc 0 τ) (H : ∀ t ∈ Set.Icc 0 s', ∀ f, Y t f ≤ smBox f) :
+      Y s' 0 ≤ 0.0705 * Real.exp (-(0.56 * s' - 0.2 * s' ^ 2)) ∧
+      Y s' 1 ≤ 2.121e-5 * Real.exp (-0.44 * s') ∧ Y s' 2 ≤ 8.15e-6 + 1.5e-6 * s' := by
+    have sub : Set.Icc 0 s' ⊆ Set.Icc 0 τ := Set.Icc_subset_Icc_right hs.2
+    have dy (t) (ht : t ∈ Set.Icc 0 s') (f) := (h.solves t (sub ht) (H t ht) f).mono sub
+    have rt (t) (ht : t ∈ Set.Icc 0 s') :=
+      rateSM_le hin ht.1 ((ht.2.trans hs.2).trans hτ) (H t ht)
+    refine ⟨?_, ?_, ?_⟩
+    · refine topSM_fence hin (hs.2.trans hτ) (fun t ht => dy t ht 0) (fun t ht _ => ?_) i0 s'
+        ⟨hs.1, le_rfl⟩
+      refine mul_le_mul_of_nonneg_left ?_ (h.nonneg t (sub ht) 0)
+      have b1 : Y t 1 ≤ 2.2e-5 := H t ht 1
+      have b2 : Y t 2 ≤ 1e-5 := H t ht 2
+      rw [(rateSM_eq A s g t (Y t)).1]
+      norm_num at *; linarith
+    · have := exp_growth_le (k := -0.44) (fun t ht => dy t ht 1) (fun t ht => by
+        have := mul_le_mul_of_nonneg_left (rt t ht).1 (h.nonneg t (sub ht) 1)
+        linarith) s' ⟨hs.1, le_rfl⟩
+      exact this.trans (mul_le_mul_of_nonneg_right i1 (Real.exp_pos _).le)
+    · have := growth_le (p := 1.5e-6) (q := 0) (fun t ht => dy t ht 2) (fun t ht => by
+        have n2 := h.nonneg t (sub ht) 2
+        have b2 : Y t 2 ≤ 1e-5 := H t ht 2
+        have := mul_le_mul_of_nonneg_left (rt t ht).2 n2
+        norm_num at *; linarith) s' ⟨hs.1, le_rfl⟩
+      linarith
+  have box : ∀ t ∈ Set.Icc 0 τ, ∀ f, Y t f < smBox f := by
+    intro t ht
+    have hτ0 : 0 ≤ τ := ht.1.trans ht.2
+    refine lt_of_first_hit_vec smBox_pos h.cont (fun f => ?_) (fun s' hs H f => ?_) t ht
+    · fin_cases f
+      · show Y 0 0 ≤ 0.071; linarith
+      · show Y 0 1 ≤ 2.2e-5; linarith
+      · show Y 0 2 ≤ 1e-5; linarith
+    · obtain ⟨b0, b1, b2⟩ := step s' hs H
+      have h3 := hs.2.trans hτ
+      have e0 : Real.exp (-(0.56 * s' - 0.2 * s' ^ 2)) ≤ 1 := by
+        rw [Real.exp_le_one_iff]
+        have := mul_nonneg hs.1 (show 0 ≤ 0.56 - 0.2 * s' by norm_num at h3 ⊢; linarith)
+        linarith
+      have e1 : Real.exp (-0.44 * s') ≤ 1 := by
+        rw [Real.exp_le_one_iff]; linarith [hs.1]
+      fin_cases f
+      · show Y s' 0 < 0.071; linarith
+      · show Y s' 1 < 2.2e-5; linarith
+      · show Y s' 2 < 1e-5; linarith
+  exact fun t ht => ⟨box t ht, step t ht fun x hx f =>
+    (box x ⟨hx.1, hx.2.trans ht.2⟩ f).le⟩
+
+/-- 树图匹配：y_t 除以 sin²β，y_b 与 y_τ 除以 cos²β。 -/
+noncomputable def yukawaAtScale (tb : ℝ) (Y : Fin 3 → ℝ) : Fin 3 → ℝ :=
+  ![topAtScale tb (Y 0), Y 1 * (1 + tb ^ 2), Y 2 * (1 + tb ^ 2)]
+
+/-- **3 ≤ tan β ≤ 30 时初值是安全的**，由 M_t 附近的质量测量值推出。 -/
+theorem yukawaAtScale_safe {A s g S tb : ℝ} {Y : ℝ → Fin 3 → ℝ} (hin : MeasuredAtMZ A s g)
+    (hS : S ∈ Set.Icc (1000 : ℝ) 1e5) (hσ : 1 / (2 * Real.pi) * Real.log (S / 1000) ≤ 0.75)
+    (hY : YukawaSM A s g (topLength S) Y) (htb : tb ∈ Set.Icc (3 : ℝ) 30) :
+    SafeStart (1 / (2 * Real.pi) * Real.log (S / 1000))
+      (yukawaAtScale tb (Y (topLength S))) := by
+  have hS0 : 0 < S := by have := hS.1; linarith
+  have hσ0 : 0 ≤ 1 / (2 * Real.pi) * Real.log (S / 1000) :=
+    mul_nonneg (by positivity) (Real.log_nonneg (by have := hS.1; linarith))
+  obtain ⟨T1, T2⟩ := topLength_bounds hS0
+  obtain ⟨t3, t30⟩ := htb
+  set σ := 1 / (2 * Real.pi) * Real.log (S / 1000)
+  set τ := topLength S
+  have hτ : τ ≤ 1.0302 := by norm_num at *; linarith
+  have hτ1 : 0.2785 ≤ τ := by linarith
+  have hτ0 : 0 ≤ τ := by norm_num at *; linarith
+  obtain ⟨-, b0, b1, b2⟩ := hY.box.bounds hin hτ τ ⟨hτ0, le_rfl⟩
+  have p1 := (hY.pos τ ⟨hτ0, le_rfl⟩ 1).le
+  have p2 := (hY.pos τ ⟨hτ0, le_rfl⟩ 2).le
+  have m1 := mul_nonneg (sub_nonneg.2 T1) (sub_nonneg.2 hτ)
+  have m2 := mul_nonneg hσ0 (sub_nonneg.2 hσ)
+  have hR0 : 0 ≤ (1 + tb ^ 2) / tb ^ 2 := by positivity
+  -- y_b 在 M_S 处的上界
+  have hb : Y τ 1 ≤ 1.9e-5 := by
+    have h1 := Real.add_one_le_exp (0.44 * τ)
+    have hpos := Real.exp_pos (-0.44 * τ)
+    have h2 : Real.exp (-0.44 * τ) * Real.exp (0.44 * τ) = 1 := by
+      rw [← Real.exp_add]; ring_nf; simp
+    have h3 : Real.exp (-0.44 * τ) * 1.1225 ≤ 1 := by
+      rw [← h2]; exact mul_le_mul_of_nonneg_left (by norm_num at *; linarith) hpos.le
+    norm_num at *; linarith
+  have ht : Y τ 2 ≤ 9.7e-6 := by norm_num at *; linarith
+  have bd {r : ℝ} (hr : 1 + tb ^ 2 ≤ r) :
+      Y τ 1 * (1 + tb ^ 2) ≤ 1.9e-5 * r ∧ Y τ 2 * (1 + tb ^ 2) ≤ 9.7e-6 * r :=
+    ⟨mul_le_mul hb hr (by positivity) (by norm_num), mul_le_mul ht hr (by positivity) (by norm_num)⟩
+  by_cases hc : tb ≤ 11
+  · left
+    obtain ⟨c1, c2⟩ := bd (r := 122) (by nlinarith)
+    refine ⟨?_, ?_, ?_⟩
+    · have hR : (1 + tb ^ 2) / tb ^ 2 ≤ 10/9 := by
+        rw [div_le_iff₀ (by positivity)]; nlinarith
+      have hlin : 0 ≤ 14 + 3.6 * σ := by positivity
+      refine topScale_le b0 hR0 hlin (le_trans (b := 0.0705 * (10/9) * (14 + 3.6 * σ)) ?_ ?_)
+      · gcongr
+      · norm_num at *; nlinarith
+    · show Y τ 1 * (1 + tb ^ 2) < 0.0024; linarith
+    · show Y τ 2 * (1 + tb ^ 2) < 0.0013; linarith
+  · right
+    have hc' := not_le.1 hc
+    obtain ⟨c1, c2⟩ := bd (r := 901) (by nlinarith)
+    refine ⟨?_, ?_, ?_⟩
+    · have hR : (1 + tb ^ 2) / tb ^ 2 ≤ 122/121 := by
+        rw [div_le_iff₀ (by positivity)]; nlinarith
+      have hlin : 0 ≤ 16 + 4 * σ := by positivity
+      refine topScale_le b0 hR0 hlin (le_trans (b := 0.0705 * (122/121) * (16 + 4 * σ)) ?_ ?_)
+      · gcongr
+      · norm_num at *; nlinarith
+    · show Y τ 1 * (1 + tb ^ 2) < 0.0172; linarith
+    · show Y τ 2 * (1 + tb ^ 2) < 0.0088; linarith
+
+/-- 第 8 节的模型，三个汤川耦合都由方程决定，不再假定任何上限。 -/
+structure YukawaModel (S H tb : ℝ) : Prop where
+  exists_run : ∃ (A s g a5 L V Sig : ℝ) (m : Fin 4 → ℝ) (Y u y : ℝ → Fin 3 → ℝ),
+    MeasuredAtMZ A s g ∧ L ∈ Set.Icc (1e16 : ℝ) 3e16 ∧ 0 < V ∧ 0 < Sig ∧ 0 < H ∧
+    HeavyScalars S m ∧ YukawaSM A s g (topLength S) Y ∧ YukawaRun (runFrom S L) u y ∧
+    u 0 = startAtScale A s g S m ∧ y 0 = yukawaAtScale tb (Y (topLength S)) ∧
+    GauginoUnified m u ∧
+    Matching 3 a5 (u (runFrom S L) 0) (u (runFrom S L) 1) (u (runFrom S L) 2) L L L V Sig H
+
+/-- **3 ≤ tan β ≤ 30 时，第 6–9 节对汤川耦合的假定全部由方程推出**，所以第 8 节的结论适用。 -/
+theorem YukawaModel.unified {S H tb : ℝ} (h : YukawaModel S H tb)
+    (htb : tb ∈ Set.Icc (3 : ℝ) 30) : UnifiedModel S H := by
+  obtain ⟨A, s, g, a5, L, V, Sig, m, Y, u, y, hin, hL, hV, hSig, hH, hm, hY, hrun, hu, hy, hG,
+    hmatch⟩ := h.exists_run
+  have hG' : GauginoUnified m fun _ => startAtScale A s g S m := by
+    simpa [GauginoUnified, hu] using hG
+  obtain ⟨hσ, -, ⟨-, b1⟩, ⟨-, b2⟩⟩ := startAtScale_bounds hin hm hG'
+  have hS0 : 0 < S := by have := hm.scale.1; linarith
+  have hrun' := hrun.toTwoLoopRun hσ (runFrom_bounds hS0 hL).2 (by rw [hu]; exact b1)
+    (by rw [hu]; exact b2) (by rw [hy]; exact yukawaAtScale_safe hin hm.scale hσ.2 hY htb)
+  exact ⟨A, s, g, a5, L, V, Sig, m, u, y, hin, hL, hV, hSig, hH, hm, hrun',
+    fun i => by rw [hu], hG, hmatch⟩
+
+/-- **标量超粒子质量的下限，汤川耦合完全由方程决定**（K ≤ 1，3 ≤ tan β ≤ 30）：
+M_S > 4 TeV；tan β ≥ 5、10、20 时分别为 6、11、21 TeV。 -/
+theorem scalar_mass_lower_bound_yukawa {S H K tb : ℝ} (hM : YukawaModel S H tb)
+    (htb : tb ∈ Set.Icc (3 : ℝ) 30) (hK : K ∈ Set.Icc (0 : ℝ) 1)
+    (h : superKLimitKaon ≤ lifetimeKaon K tb S H) :
+    4000 < S ∧ (5 ≤ tb → 6000 < S) ∧ (10 ≤ tb → 11000 < S) ∧ (20 ≤ tb → 21000 < S) := by
+  have hU := hM.unified htb
+  obtain ⟨h4, h5, h10⟩ := scalar_mass_lower_bound_tan3 hU htb.1 hK h
+  refine ⟨h4, h5, h10, fun h20 => ?_⟩
+  have hs : sin2beta tb ≤ 1/10 := by
+    rw [sin2beta, div_le_iff₀ (by positivity)]; nlinarith
+  have hs0 := sin2beta_nonneg (by linarith : 0 ≤ tb)
+  have hc : K * sin2beta tb ^ 4 ≤ (1/10) ^ 4 := by
+    calc K * sin2beta tb ^ 4 ≤ 1 * (1/10) ^ 4 := by gcongr; exact hK.2
+      _ = _ := one_mul _
+  have := scalar_mass_gt (a := 21) hU hK.1 h (by norm_num) (by norm_num) hc (by norm_num)
+  linarith
+
+/-- **物理初值下的朗道极点**：y_t(M_S) ≥ 0.115 时，不论 y_b 与 y_τ 多大，
+联立方程都没有能延伸到统一能标的解。 -/
+theorem yukawa_landau_pole_physical {A s g S L : ℝ} {m : Fin 4 → ℝ} {u y : ℝ → Fin 3 → ℝ}
+    (hin : MeasuredAtMZ A s g) (hL : L ∈ Set.Icc (1e16 : ℝ) 3e16) (hm : HeavyScalars S m)
+    (hG : GauginoUnified m u) (hu : u 0 = startAtScale A s g S m) (hy : 0.115 ≤ y 0 0) :
+    ¬ YukawaRun (runFrom S L) u y := by
+  intro h
+  have hG' : GauginoUnified m fun _ => startAtScale A s g S m := by
+    simpa [GauginoUnified, hu] using hG
+  obtain ⟨⟨-, hσ⟩, b0, ⟨b1, -⟩, ⟨b2, -⟩⟩ := startAtScale_bounds hin hm hG'
+  have hS0 : 0 < S := by have := hm.scale.1; linarith
+  have hT := (runFrom_bounds hS0 hL).1
+  refine yukawa_landau_pole ?_ h ?_ (by rw [hu]; exact b1) (by rw [hu]; exact b2) hy
+  · norm_num at *; linarith
+  · rw [hu]; norm_num at *; linarith
+
+/-! ### 联立方程解的存在性 -/
+
+/-- 逐分量截断的 exp(-ℓ)。 -/
+noncomputable def capV (c l : Fin 3 → ℝ) (f : Fin 3) : ℝ := cap (c f) (l f)
+
+theorem capV_lipschitz {c : Fin 3 → ℝ} (hc : ∀ f, 0 < c f ∧ c f ≤ 1) (a b : Fin 3 → ℝ)
+    (f : Fin 3) : |capV c a f - capV c b f| ≤ ‖a - b‖ :=
+  (cap_lipschitz (hc f).1 (hc f).2 _ _).trans (norm_le_pi_norm (a - b) f)
+
+theorem capV_eq {c l : Fin 3 → ℝ} (hc : ∀ f, 0 < c f ∧ c f ≤ 1)
+    (h : ∀ f, Real.exp (-l f) ≤ c f) : capV c l = fun f => Real.exp (-l f) :=
+  funext fun f => cap_eq (hc f).1 (h f)
+
+theorem smBox_ok (f : Fin 3) : 0 < smBox f ∧ smBox f ≤ 1 := by
+  fin_cases f <;> norm_num [smBox]
+
+/-- **标准模型的三条汤川方程有解**，初值取文献中心值 Y_t = 0.9369、m_b = 2.75 GeV、
+m_τ = 1.7422 GeV。 -/
+theorem yukawaSM_exists {A s g τ : ℝ} (hin : MeasuredAtMZ A s g) (hτ0 : 0 ≤ τ)
+    (hτ : τ ≤ 1.0302) : ∃ Y, YukawaSM A s g τ Y := by
+  have inv {t} (ht : t ∈ Set.Icc 0 τ) := smInverse_bounds hin ht.1 (ht.2.trans hτ)
+  have ic (i) : ContinuousOn (fun t => 1 / smInverse A s g t i) (Set.Icc 0 τ) := by
+    have hsc : ContinuousOn (fun t => smInverse A s g t i) (Set.Icc 0 τ) := by
+      unfold smInverse; fun_prop
+    refine continuousOn_const.div hsc fun t ht => ?_
+    obtain ⟨a, ⟨b, -⟩, ⟨d, -⟩⟩ := inv ht
+    fin_cases i
+    · show smInverse A s g t 0 ≠ 0; linarith
+    · show smInverse A s g t 1 ≠ 0; linarith
+    · show smInverse A s g t 2 ≠ 0; linarith
+  have cpos (l : Fin 3 → ℝ) (f) : 0 < capV smBox l f := cap_pos _ _
+  have cle (l : Fin 3 → ℝ) (f) : capV smBox l f ≤ smBox f := cap_le (smBox_ok f).1 _
+  let z : Fin 3 → ℝ := ![0.9369 ^ 2 / (4 * Real.pi), (2.75 / 174) ^ 2 / (4 * Real.pi),
+    (1.7422 / 174) ^ 2 / (4 * Real.pi)]
+  have hz (f) : 0 < z f := by
+    have := Real.pi_pos
+    fin_cases f <;> simp [z] <;> positivity
+  obtain ⟨l, hl0, hl⟩ := ode_exists (E := Fin 3 → ℝ) (K := 9) (L := 3) hτ0
+    (F := fun t l f => -yukawaRate nSM dSM (smInverse A s g t) (capV smBox l) f)
+    (fun t _ => LipschitzWith.of_dist_le_mul fun a b => by
+      have hN := norm_nonneg (a - b)
+      have q (f) := abs_le.1 (capV_lipschitz smBox_ok a b f)
+      obtain ⟨E0, E1, E2⟩ := rateSM_eq A s g t (capV smBox a)
+      obtain ⟨F0, F1, F2⟩ := rateSM_eq A s g t (capV smBox b)
+      rw [dist_eq_norm, dist_eq_norm, show ((9 : NNReal) : ℝ) = 9 from rfl]
+      refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun f => ?_
+      rw [Real.norm_eq_abs, Pi.sub_apply, abs_le]
+      have q0 := q 0
+      have q1 := q 1
+      have q2 := q 2
+      fin_cases f <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
+      · rw [E0, F0]; constructor <;> linarith [q0.1, q0.2, q1.1, q1.2, q2.1, q2.2]
+      · rw [E1, F1]; constructor <;> linarith [q0.1, q0.2, q1.1, q1.2, q2.1, q2.2]
+      · rw [E2, F2]; constructor <;> linarith [q0.1, q0.2, q1.1, q1.2, q2.1, q2.2])
+    (fun l => continuousOn_pi.2 fun f => by
+      have := ic 0
+      have := ic 1
+      have := ic 2
+      simp only [yukawaRate, Fin.sum_univ_three]
+      fun_prop)
+    (fun t ht l => by
+      obtain ⟨a0, ⟨a1, -⟩, ⟨a2, -⟩⟩ := inv ht
+      have h0 : 0 ≤ 1 / smInverse A s g t 0 := one_div_nonneg.2 (by linarith)
+      have h1 : 0 ≤ 1 / smInverse A s g t 1 := one_div_nonneg.2 (by linarith)
+      have h2 : 0 ≤ 1 / smInverse A s g t 2 := one_div_nonneg.2 (by linarith)
+      have g0 : 1 / smInverse A s g t 0 ≤ 1 / 50 := one_div_le_one_div_of_le (by norm_num) a0
+      have g1 : 1 / smInverse A s g t 1 ≤ 1 / 25 := one_div_le_one_div_of_le (by norm_num) a1
+      have g2 : 1 / smInverse A s g t 2 ≤ 1 / 8 := one_div_le_one_div_of_le (by norm_num) a2
+      have q0 := cpos l 0
+      have q1 := cpos l 1
+      have q2 := cpos l 2
+      have r0 : capV smBox l 0 ≤ 0.071 := cle l 0
+      have r1 : capV smBox l 1 ≤ 2.2e-5 := cle l 1
+      have r2 : capV smBox l 2 ≤ 1e-5 := cle l 2
+      obtain ⟨E0, E1, E2⟩ := rateSM_eq A s g t (capV smBox l)
+      rw [show ((3 : NNReal) : ℝ) = 3 from rfl]
+      refine (pi_norm_le_iff_of_nonneg (by norm_num)).2 fun f => ?_
+      rw [Real.norm_eq_abs, abs_le]
+      fin_cases f <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
+      · rw [E0, smDrag]; constructor <;> linarith
+      · rw [E1]; constructor <;> linarith
+      · rw [E2]; constructor <;> linarith)
+    (fun f => -Real.log (z f))
+  have he0 (f) : Real.exp (-l 0 f) = z f := by rw [hl0, neg_neg, Real.exp_log (hz f)]
+  have dl (t) (ht : t ∈ Set.Icc 0 τ) (f) :=
+    ((hasDerivWithinAt_pi.1 (hl t ht)) f).neg.exp
+  have eq (t) (h : ∀ f, Real.exp (-l t f) ≤ smBox f) (ht : t ∈ Set.Icc 0 τ) (f) :
+      HasDerivWithinAt (fun x => Real.exp (-l x f)) (Real.exp (-l t f) *
+        yukawaRate nSM dSM (smInverse A s g t) (fun f => Real.exp (-l t f)) f)
+        (Set.Icc 0 τ) t := by
+    have := dl t ht f
+    rw [capV_eq smBox_ok h] at this
+    simpa using this
+  have hbox : BoxSM A s g τ fun t f => Real.exp (-l t f) := by
+    have hp := Real.pi_pos
+    refine ⟨fun t _ f => (Real.exp_pos _).le, fun f t ht => (dl t ht f).continuousWithinAt,
+      ?_, ?_, ?_, fun t ht h f => eq t h ht f⟩
+    · show Real.exp (-l 0 0) ≤ _
+      rw [he0]; show 0.9369 ^ 2 / (4 * Real.pi) ≤ _; gcongr; norm_num
+    · show Real.exp (-l 0 1) ≤ _
+      rw [he0]; show (2.75 / 174) ^ 2 / (4 * Real.pi) ≤ _; gcongr; norm_num
+    · show Real.exp (-l 0 2) ≤ _
+      rw [he0]; show (1.7422 / 174) ^ 2 / (4 * Real.pi) ≤ _; gcongr; norm_num
+  exact ⟨fun t f => Real.exp (-l t f), fun t _ f => Real.exp_pos _, hbox.init_top,
+    hbox.init_bottom, hbox.init_tau,
+    fun t ht f => eq t (fun f => ((hbox.bounds hin hτ t ht).1 f).le) ht f⟩
+
+/-- 双圈方程右端对汤川耦合的 Lipschitz 估计。 -/
+theorem betaTwo_yukawa_lipschitz (v : Fin 3 → ℝ) {y z : Fin 3 → ℝ} {δ : ℝ} (hδ : 0 ≤ δ)
+    (h : ∀ f, |y f - z f| ≤ δ) : ‖betaTwo v y - betaTwo v z‖ ≤ 2 * δ := by
+  obtain ⟨E0, E1, E2⟩ := betaTwo_eq v y
+  obtain ⟨F0, F1, F2⟩ := betaTwo_eq v z
+  obtain ⟨k1, k2⟩ := kappa_bounds
+  have a0 := abs_le.1 (h 0)
+  have a1 := abs_le.1 (h 1)
+  have a2 := abs_le.1 (h 2)
+  set k := 1 / (4 * Real.pi)
+  have hk0 : 0 ≤ k := by norm_num at k1; linarith
+  have bd {x : ℝ} (hx : |x| ≤ 14 * δ) : |k * x| ≤ 2 * δ := by
+    rw [abs_mul, abs_of_nonneg hk0]
+    have := mul_le_mul k2 hx (abs_nonneg x) (by norm_num)
+    norm_num at this; linarith
+  refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun i => ?_
+  rw [Real.norm_eq_abs, Pi.sub_apply]
+  fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
+  · rw [E0, F0]
+    convert bd (x := 26/5 * (y 0 - z 0) + 14/5 * (y 1 - z 1) + 18/5 * (y 2 - z 2))
+      (abs_le.2 ⟨by linarith, by linarith⟩) using 2; ring
+  · rw [E1, F1]
+    convert bd (x := 6 * (y 0 - z 0) + 6 * (y 1 - z 1) + 2 * (y 2 - z 2))
+      (abs_le.2 ⟨by linarith, by linarith⟩) using 2; ring
+  · rw [E2, F2]
+    convert bd (x := 4 * (y 0 - z 0) + 4 * (y 1 - z 1))
+      (abs_le.2 ⟨by linarith, by linarith⟩) using 2; ring
+
+/-- **六个耦合的联立方程有解**，只要初值安全并留有余量。 -/
+theorem yukawaRun_exists {T σ : ℝ} (hT0 : 0 ≤ T) (hσ : σ ∈ Set.Icc (0 : ℝ) 0.75)
+    (hT : T ≤ 4.95 - σ) {v z : Fin 3 → ℝ} (h0 : 10 + 6.85 * T ≤ v 0) (h1 : 10 + 1.41 * T ≤ v 1)
+    (h1' : v 1 ≤ 30.8 + 19/6 * σ) (h2 : 10 ≤ v 2) (h2' : v 2 ≤ 11.57 + 7 * σ)
+    (hz : ∀ f, 0 < z f) (hs : SafeStart σ z) :
+    ∃ u y, YukawaRun T u y ∧ u 0 = v ∧ y 0 = z := by
+  obtain ⟨c, hc, hsum, hinv⟩ := hs.box hσ
+  have cpos (l : Fin 3 → ℝ) (f) : 0 < capV c l f := cap_pos _ _
+  have cle (l : Fin 3 → ℝ) (f) : capV c l f ≤ c f := cap_le (hc f).1 _
+  have csum (l : Fin 3 → ℝ) : ∑ f, capV c l f ≤ 1/10 := by
+    rw [Fin.sum_univ_three]; linarith [cle l 0, cle l 1, cle l 2]
+  obtain ⟨F, hF0, hF⟩ := ode_exists (E := (Fin 3 → ℝ) × (Fin 3 → ℝ)) (K := 18) (L := 8) hT0
+    (F := fun _ x => (betaTwo (cut x.1) (capV c x.2),
+      fun f => -yukawaRate nMSSM dMSSM (cut x.1) (capV c x.2) f))
+    (fun _ _ => LipschitzWith.of_dist_le_mul fun a b => by
+      have hN1 : ‖a.1 - b.1‖ ≤ ‖a - b‖ := norm_fst_le (a - b)
+      have hN2 : ‖a.2 - b.2‖ ≤ ‖a - b‖ := norm_snd_le (a - b)
+      have hN := norm_nonneg (a - b)
+      have q (f) := (capV_lipschitz hc a.2 b.2 f).trans hN2
+      rw [dist_eq_norm, dist_eq_norm, show ((18 : NNReal) : ℝ) = 18 from rfl]
+      refine (norm_prod_le_iff).2 ⟨?_, ?_⟩
+      · have s1 := (betaTwo_cut_lipschitz (capV c a.2) Set.univ).dist_le_mul a.1
+          (Set.mem_univ _) b.1 (Set.mem_univ _)
+        rw [dist_eq_norm, dist_eq_norm, show ((5 : NNReal) : ℝ) = 5 from rfl] at s1
+        have s2 := betaTwo_yukawa_lipschitz (cut b.1) hN q
+        have s3 := norm_sub_le_norm_sub_add_norm_sub (betaTwo (cut a.1) (capV c a.2))
+          (betaTwo (cut b.1) (capV c a.2)) (betaTwo (cut b.1) (capV c b.2))
+        show ‖betaTwo (cut a.1) (capV c a.2) - betaTwo (cut b.1) (capV c b.2)‖ ≤ _
+        linarith
+      · have d (i) := abs_le.1 ((cut_inv_lipschitz a.1 b.1 i).trans hN1)
+        have d0 := d 0
+        have d1 := d 1
+        have d2 := d 2
+        have q0 := abs_le.1 (q 0)
+        have q1 := abs_le.1 (q 1)
+        have q2 := abs_le.1 (q 2)
+        obtain ⟨E0, E1, E2⟩ := rateMSSM_eq (cut a.1) (capV c a.2)
+        obtain ⟨F0, F1, F2⟩ := rateMSSM_eq (cut b.1) (capV c b.2)
+        refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun f => ?_
+        rw [Real.norm_eq_abs]
+        show |-yukawaRate nMSSM dMSSM (cut a.1) (capV c a.2) f
+          - -yukawaRate nMSSM dMSSM (cut b.1) (capV c b.2) f| ≤ _
+        rw [abs_le]
+        fin_cases f <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
+        · rw [E0, F0, topDrag, topDrag]
+          constructor <;> linarith [d0.1, d0.2, d1.1, d1.2, d2.1, d2.2, q0.1, q0.2, q1.1, q1.2]
+        · rw [E1, F1]
+          constructor <;>
+            linarith [d0.1, d0.2, d1.1, d1.2, d2.1, d2.2, q0.1, q0.2, q1.1, q1.2, q2.1, q2.2]
+        · rw [E2, F2]
+          constructor <;> linarith [d0.1, d0.2, d1.1, d1.2, q1.1, q1.2, q2.1, q2.2])
+    (fun _ => continuousOn_const)
+    (fun _ _ x => by
+      rw [show ((8 : NNReal) : ℝ) = 8 from rfl]
+      refine (norm_prod_le_iff).2 ⟨?_, ?_⟩
+      · obtain ⟨⟨a, a'⟩, ⟨b, b'⟩, ⟨d, d'⟩⟩ :=
+          betaTwo_cut_bounds x.1 (fun f => (cpos x.2 f).le) (csum x.2)
+        refine (pi_norm_le_iff_of_nonneg (by norm_num)).2 fun i => ?_
+        rw [Real.norm_eq_abs, abs_le]
+        fin_cases i <;> constructor <;> norm_num at * <;> linarith
+      · have p (i) := cut_inv_nonneg x.1 i
+        have r (i) := cut_inv_le x.1 i
+        have p0 := p 0
+        have p1 := p 1
+        have p2 := p 2
+        have r0 := r 0
+        have r1 := r 1
+        have r2 := r 2
+        have w0 := cpos x.2 0
+        have w1 := cpos x.2 1
+        have w2 := cpos x.2 2
+        have ws := csum x.2
+        rw [Fin.sum_univ_three] at ws
+        obtain ⟨E0, E1, E2⟩ := rateMSSM_eq (cut x.1) (capV c x.2)
+        refine (pi_norm_le_iff_of_nonneg (by norm_num)).2 fun f => ?_
+        rw [Real.norm_eq_abs]
+        show |-yukawaRate nMSSM dMSSM (cut x.1) (capV c x.2) f| ≤ 8
+        rw [abs_le]
+        fin_cases f <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
+        · rw [E0, topDrag]; constructor <;> linarith
+        · rw [E1]; constructor <;> linarith
+        · rw [E2]; constructor <;> linarith)
+    (v, fun f => -Real.log (z f))
+  set u : ℝ → Fin 3 → ℝ := fun t => (F t).1
+  set l : ℝ → Fin 3 → ℝ := fun t => (F t).2
+  have hu0 : u 0 = v := by show (F 0).1 = v; rw [hF0]
+  have hl0 : l 0 = fun f => -Real.log (z f) := by show (F 0).2 = _; rw [hF0]
+  have he0 : (fun f => Real.exp (-l 0 f)) = z := by
+    funext f; rw [hl0]; show Real.exp (- -Real.log (z f)) = z f; rw [neg_neg, Real.exp_log (hz f)]
+  have du (t) (ht : t ∈ Set.Icc 0 T) (i) : HasDerivWithinAt (fun x => u x i)
+      (betaTwo (cut (u t)) (capV c (l t)) i) (Set.Icc 0 T) t :=
+    (hasDerivWithinAt_pi.1 ((hasFDerivAt_fst (𝕜 := ℝ) (p := F t)).comp_hasDerivWithinAt t
+      (hF t ht))) i
+  have dl (t) (ht : t ∈ Set.Icc 0 T) (f) : HasDerivWithinAt (fun x => l x f)
+      (-yukawaRate nMSSM dMSSM (cut (u t)) (capV c (l t)) f) (Set.Icc 0 T) t :=
+    (hasDerivWithinAt_pi.1 ((hasFDerivAt_snd (𝕜 := ℝ) (p := F t)).comp_hasDerivWithinAt t
+      (hF t ht))) f
+  have pert := cut_solution_perturbative (y := fun t => capV c (l t)) du
+    (fun t _ f => (cpos (l t) f).le) (fun t _ => csum (l t)) (by rwa [hu0]) (by rwa [hu0])
+    (by rwa [hu0])
+  have gau (t) (ht : t ∈ Set.Icc 0 T) (h : ∀ f, Real.exp (-l t f) ≤ c f) (i) :
+      HasDerivWithinAt (fun x => u x i) (betaTwo (u t) (fun f => Real.exp (-l t f)) i)
+        (Set.Icc 0 T) t := by
+    have := du t ht i
+    rwa [capV_eq hc h, cut_eq (pert t ht)] at this
+  have yuk (t) (ht : t ∈ Set.Icc 0 T) (h : ∀ f, Real.exp (-l t f) ≤ c f) (f) :
+      HasDerivWithinAt (fun x => Real.exp (-l x f)) (Real.exp (-l t f) *
+        yukawaRate nMSSM dMSSM (u t) (fun f => Real.exp (-l t f)) f) (Set.Icc 0 T) t := by
+    have := (dl t ht f).neg.exp
+    rw [capV_eq hc h, cut_eq (pert t ht)] at this
+    simpa using this
+  have hbox : BoxRun c T u fun t f => Real.exp (-l t f) :=
+    ⟨fun f t ht => (dl t ht f).neg.exp.continuousWithinAt, gau, yuk, pert,
+      fun t _ f => (Real.exp_pos _).le⟩
+  have hlt := hinv T u _ hbox hT (by rw [hu0]; exact h1') (by rw [hu0]; exact h2') he0
+  exact ⟨u, fun t f => Real.exp (-l t f), ⟨fun t ht => gau t ht fun f => (hlt t ht f).le,
+    fun t ht => yuk t ht fun f => (hlt t ht f).le, pert, fun t _ f => (Real.exp_pos _).le⟩,
+    hu0, he0⟩
+
+/-- 示例质量谱下，对 1–100 TeV 的每个 M_S 与 3 ≤ tan β ≤ 30，模型的跑动部分都存在。 -/
+theorem yukawaModel_run_exists {S L tb : ℝ} (hS : S ∈ Set.Icc (1000 : ℝ) 1e5)
+    (hL : L ∈ Set.Icc (1e16 : ℝ) 3e16) (htb : tb ∈ Set.Icc (3 : ℝ) 30) {A s g : ℝ}
+    (hin : MeasuredAtMZ A s g) :
+    ∃ Y u y, YukawaSM A s g (topLength S) Y ∧ YukawaRun (runFrom S L) u y ∧
+      u 0 = startAtScale A s g S (sampleSpectrum S) ∧
+      y 0 = yukawaAtScale tb (Y (topLength S)) := by
+  obtain ⟨hm, hG⟩ := sampleSpectrum_ok hin hS
+  obtain ⟨hσ, b0, ⟨b1, b1'⟩, ⟨b2, b2'⟩⟩ := startAtScale_bounds hin hm hG
+  have hS0 : 0 < S := by have := hS.1; linarith
+  obtain ⟨T1, T2⟩ := runFrom_bounds hS0 hL
+  obtain ⟨t1, t2⟩ := topLength_bounds hS0
+  have hσ' := hσ
+  obtain ⟨s0, s1⟩ := hσ
+  have hτ0 : 0 ≤ topLength S := by norm_num at *; linarith
+  have hτ : topLength S ≤ 1.0302 := by norm_num at *; linarith
+  obtain ⟨Y, hY⟩ := yukawaSM_exists hin hτ0 hτ
+  have hp := hY.pos (topLength S) ⟨hτ0, le_rfl⟩
+  have htb0 : 0 < tb := by linarith [htb.1]
+  have hpos (f) : 0 < yukawaAtScale tb (Y (topLength S)) f := by
+    have p0 := hp 0
+    have p1 := hp 1
+    have p2 := hp 2
+    fin_cases f
+    · show 0 < topAtScale tb (Y (topLength S) 0); unfold topAtScale; positivity
+    · show 0 < Y (topLength S) 1 * (1 + tb ^ 2); positivity
+    · show 0 < Y (topLength S) 2 * (1 + tb ^ 2); positivity
+  obtain ⟨u, y, hrun, hu, hy⟩ := yukawaRun_exists (T := runFrom S L) (by norm_num at *; linarith)
+    hσ' T2 (by norm_num at *; linarith) (by norm_num at *; linarith) b1' b2 b2' hpos
+    (yukawaAtScale_safe hin hS s1 hY htb)
+  exact ⟨Y, u, y, hY, hrun, hu, hy⟩
+
+/-- **第 11 节的模型在每个 M_S 与每个 3 ≤ tan β ≤ 30 处都存在**。 -/
+theorem yukawaModel_exists {S tb : ℝ} (hS : S ∈ Set.Icc (1000 : ℝ) 1e5)
+    (htb : tb ∈ Set.Icc (3 : ℝ) 30) : ∃ H, YukawaModel S H tb := by
+  have hin : MeasuredAtMZ 127.925 0.23119 0.1179 := by norm_num [MeasuredAtMZ]
+  have hL : (2e16 : ℝ) ∈ Set.Icc (1e16 : ℝ) 3e16 := by norm_num
+  obtain ⟨hm, hG⟩ := sampleSpectrum_ok hin hS
+  obtain ⟨Y, u, y, hY, hrun, hu, hy⟩ := yukawaModel_run_exists hS hL htb hin
+  obtain ⟨a5, V, Sig, H, hV, hSig, hH, hmatch⟩ := matching_exists (u (runFrom S 2e16) 0)
+    (u (runFrom S 2e16) 1) (u (runFrom S 2e16) 2) (L := 2e16) (by norm_num)
+  exact ⟨H, ⟨_, _, _, a5, _, V, Sig, _, Y, u, y, hin, hL, hV, hSig, hH, hm, hY, hrun, hu, hy,
+    by simpa [GauginoUnified, hu] using hG, hmatch⟩⟩
+
+/-- **与实验相容的例子**：M_S = 100 TeV、tan β = 5、K = 1 时，
+`scalar_mass_lower_bound_yukawa` 的全部前提可以同时满足。 -/
+theorem surviving_yukawaModel_exists :
+    ∃ H, YukawaModel 1e5 H 5 ∧ superKLimitKaon ≤ lifetimeKaon 1 5 1e5 H := by
+  have hS : (1e5 : ℝ) ∈ Set.Icc (1000 : ℝ) 1e5 := by norm_num
+  have htb : (5 : ℝ) ∈ Set.Icc (3 : ℝ) 30 := by norm_num
+  have hin : MeasuredAtMZ 127.925 0.23119 0.1179 := by norm_num [MeasuredAtMZ]
+  have hL : (2e16 : ℝ) ∈ Set.Icc (1e16 : ℝ) 3e16 := by norm_num
+  obtain ⟨hm, hG⟩ := sampleSpectrum_ok hin hS
+  obtain ⟨Y, u, y, hY, hrun, hu, hy⟩ := yukawaModel_run_exists hS hL htb hin
+  obtain ⟨a5, V, Sig, H, hV, hSig, hH, hmatch⟩ := matching_exists (u (runFrom 1e5 2e16) 0)
+    (u (runFrom 1e5 2e16) 1) (u (runFrom 1e5 2e16) 2) (L := 2e16) (by norm_num)
+  refine ⟨H, ⟨_, _, _, a5, _, V, Sig, _, Y, u, y, hin, hL, hV, hSig, hH, hm, hY, hrun, hu, hy,
+    by simpa [GauginoUnified, hu] using hG, hmatch⟩, ?_⟩
+  obtain ⟨hσ, -, ⟨-, b1⟩, ⟨-, b2⟩⟩ := startAtScale_bounds hin hm hG
+  have hrun' := hrun.toTwoLoopRun hσ (runFrom_bounds (by norm_num) hL).2 (by rw [hu]; exact b1)
+    (by rw [hu]; exact b2) (by rw [hy]; exact yukawaAtScale_safe hin hS hσ.2 hY htb)
+  have hH2 := sample_triplet_ge hin hm hrun' hu hV hSig hH hmatch
+  calc superKLimitKaon ≤ 1 * 4e35 * (5/13) ^ 4 * (1e5 / 1e5) ^ 2 * (2e16 / 1e16) ^ 2 := by
+        unfold superKLimitKaon; norm_num
+    _ ≤ lifetimeKaon 1 5 1e5 H := by
+        have : sin2beta 5 = 5/13 := by norm_num [sin2beta]
+        unfold lifetimeKaon; rw [this]; gcongr
+
 end GrandUnification
 
 #print axioms GrandUnification.not_settled_by_logic
@@ -2751,3 +3674,13 @@ end GrandUnification
 #print axioms GrandUnification.top_landau_pole_physical
 #print axioms GrandUnification.topModel_exists
 #print axioms GrandUnification.surviving_topModel_exists
+#print axioms GrandUnification.dMSSM_eq
+#print axioms GrandUnification.nMSSM_eq
+#print axioms GrandUnification.YukawaRun.toTwoLoopRun
+#print axioms GrandUnification.yukawa_landau_pole
+#print axioms GrandUnification.yukawaAtScale_safe
+#print axioms GrandUnification.scalar_mass_lower_bound_yukawa
+#print axioms GrandUnification.yukawa_landau_pole_physical
+#print axioms GrandUnification.yukawaSM_exists
+#print axioms GrandUnification.yukawaModel_exists
+#print axioms GrandUnification.surviving_yukawaModel_exists

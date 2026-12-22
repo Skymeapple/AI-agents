@@ -6,6 +6,7 @@ matters: an unsupervised step nobody measures is one nobody should trust.
 
 import datetime as dt
 
+import numpy as np
 import pytest
 
 from sciscout.classify import CONFIDENCE_FLOOR, classify, coverage_report
@@ -21,6 +22,7 @@ from sciscout.discovery import (
     evaluate_against_labels,
     tokenize,
 )
+from sciscout.discovery import _agglomerate, _build_features, _candidate_pairs, _cluster_dense
 from sciscout.models import Track, Work
 from sciscout.sources.local import LocalCorpus
 
@@ -135,7 +137,7 @@ def planted_corpus(copies):
 
 
 def test_dense_clustering_refuses_a_corpus_it_cannot_hold():
-    """Failing loudly beats dying on a multi-gigabyte allocation."""
+    """Above the limit exact clustering's quality is unmeasured, so it refuses."""
     works = [
         Work(id=str(i), title="x y z", published=dt.date(2025, 1, 1))
         for i in range(MAX_WORKS_DENSE + 1)
@@ -161,6 +163,72 @@ def test_the_scalable_method_agrees_with_exact_clustering():
     assert agreement(exact, approximate) > 0.99
     for a, b in zip(exact.tracks, approximate.tracks):
         assert a.cohesion == pytest.approx(b.cohesion, abs=1e-4)
+
+
+def matrix_clusters(features, threshold):
+    """The exact clustering as it was first written: the full similarity matrix."""
+    matrix = features.dense()
+    similarity = matrix @ matrix.T
+    lexical = matrix[:, : features.n_lexical]
+    for members in _agglomerate(similarity, threshold):
+        n = len(members)
+        block = similarity[np.ix_(members, members)]
+        cohesion = 1.0 if n < 2 else float((block.sum() - np.trace(block)) / (n * (n - 1)))
+        yield members, cohesion, lexical[members].mean(axis=0), lexical.mean(axis=0)
+
+
+def assert_same_clusters(features, threshold):
+    # Every pair at or above the floor is found, with its similarity.
+    matrix = features.dense()
+    similarity = matrix @ matrix.T
+    want_a, want_b = np.nonzero(np.triu(similarity >= threshold - 1e-9, k=1))
+    a, b, sims = _candidate_pairs(features, threshold, block_cells=4_000)
+    order = np.lexsort((b, a))
+    assert np.array_equal(a[order], want_a) and np.array_equal(b[order], want_b)
+    np.testing.assert_allclose(sims[order], similarity[want_a, want_b], atol=1e-12)
+
+    expected = list(matrix_clusters(features, threshold))
+    actual = list(_cluster_dense(features, threshold))
+    # Same clusters in the same order. Member order inside a cluster can differ
+    # only where averages tie exactly, which rounding can break either way.
+    assert [set(c[0]) for c in actual] == [set(c[0]) for c in expected]
+    for (_, cohesion, inside, mean), (_, want_cohesion, want_inside, want_mean) in zip(
+        actual, expected
+    ):
+        assert cohesion == pytest.approx(want_cohesion, abs=1e-9)
+        np.testing.assert_allclose(inside, want_inside, atol=1e-12)
+        np.testing.assert_allclose(mean, want_mean, atol=1e-12)
+
+
+@pytest.mark.parametrize("threshold", [0.08, 0.16, 0.3])
+def test_exact_clustering_without_the_matrix_matches_the_matrix_on_the_demo_corpus(threshold):
+    works = LocalCorpus("data/demo_corpus.json").harvest().works
+    assert_same_clusters(_build_features(works, 2, 0.5, citation_weight=1.0), threshold)
+
+
+def test_exact_clustering_without_the_matrix_handles_duplicates_references_and_empty_rows():
+    """Exact ties, rows that are not unit length, and works with no features."""
+    import random
+
+    rng = random.Random(5)
+    words = [a + b + "ex" for a in ("bor", "cal", "dun", "fem", "gal", "hix") for b in "aeiouyrstn"]
+    works = []
+    for i in range(150):
+        topic = words[(i % 6) * 10 : (i % 6) * 10 + 10]
+        text = " ".join(rng.choices(topic, k=6) + rng.choices(words, k=3))
+        works.append(
+            Work(
+                id=f"w{i}",
+                title=text,
+                abstract=text,
+                references=rng.sample([f"prior-{i % 3}-{j}" for j in range(5)], k=2),
+            )
+        )
+    works += [Work(id=f"dup{i}", title=works[0].title, abstract=works[0].abstract) for i in range(4)]
+    works += [Work(id=f"blank{i}", title="", abstract="") for i in range(3)]
+    features = _build_features(works, 2, 0.5, citation_weight=1.0)
+    for threshold in (0.1, 0.2, 0.4):
+        assert_same_clusters(features, threshold)
 
 
 def test_an_unknown_method_is_rejected():

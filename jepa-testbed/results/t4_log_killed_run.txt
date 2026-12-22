@@ -1,0 +1,15 @@
+distractor=False seed=0 oracle all=1.00 near<0.2=1.00 mid0.2-0.5=1.00 far>0.5=1.00 plan_ms=0.529
+distractor=False seed=0 random all=0.06 near<0.2=0.42 mid0.2-0.5=0.03 far>0.5=0.00 plan_ms=0.000
+distractor=False seed=0 jepa   all=0.24 near<0.2=1.00 mid0.2-0.5=0.39 far>0.5=0.00 plan_ms=3.845
+distractor=False seed=0 pixel  all=0.25 near<0.2=1.00 mid0.2-0.5=0.39 far>0.5=0.02 plan_ms=16.680
+distractor=False seed=1 oracle all=1.00 near<0.2=1.00 mid0.2-0.5=1.00 far>0.5=1.00 plan_ms=0.485
+distractor=False seed=1 random all=0.11 near<0.2=0.71 mid0.2-0.5=0.15 far>0.5=0.00 plan_ms=0.000
+distractor=False seed=1 jepa   all=0.27 near<0.2=1.00 mid0.2-0.5=0.50 far>0.5=0.00 plan_ms=3.845
+distractor=False seed=1 pixel  all=0.33 near<0.2=1.00 mid0.2-0.5=0.62 far>0.5=0.02 plan_ms=16.218
+distractor=False seed=2 oracle all=1.00 near<0.2=1.00 mid0.2-0.5=1.00 far>0.5=1.00 plan_ms=0.625
+distractor=False seed=2 random all=0.07 near<0.2=0.18 mid0.2-0.5=0.13 far>0.5=0.00 plan_ms=0.000
+distractor=False seed=2 jepa   all=0.25 near<0.2=1.00 mid0.2-0.5=0.36 far>0.5=0.00 plan_ms=4.973
+distractor=False seed=2 pixel  all=0.30 near<0.2=1.00 mid0.2-0.5=0.49 far>0.5=0.00 plan_ms=22.265
+distractor=True seed=0 oracle all=1.00 near<0.2=1.00 mid0.2-0.5=1.00 far>0.5=1.00 plan_ms=0.640
+distractor=True seed=0 random all=0.06 near<0.2=0.42 mid0.2-0.5=0.03 far>0.5=0.00 plan_ms=0.000
+distractor=True seed=0 jepa   all=0.25 near<0.2=1.00 mid0.2-0.5=0.39 far>0.5=0.02 plan_ms=7.200

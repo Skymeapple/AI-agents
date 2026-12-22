@@ -359,7 +359,7 @@ python -m ladder.cli review KEY --verdict rejected --reviewer "Name" --note "kno
 What a pass means, and what it does not:
 
 - **A Mathlib proof is a theorem, and never a discovery.** `ladder/lean`
-  pins Mathlib to Lean 4.22.0 and proves 14 facts (`LadderProofs/Facts.lean`,
+  pins Mathlib to Lean 4.22.0 and proves 18 facts (`LadderProofs/Facts.lean`,
   standard axioms only), such as sigma(n) >= n + tau(n) - 1 and
   phi(n) * 2^omega(n) >= n. Each round's candidates go into one Lean file;
   each is tried for every n >= n0 by evaluating n = 1 and running
@@ -369,6 +369,18 @@ What a pass means, and what it does not:
   the example run ([`examples/ladder-run/`](examples/ladder-run/REPORT.md)),
   64 of 8,240 candidates were proved for every n, all among the 82 the
   sampling test had flagged; the 11 survivors were each tried and not proved.
+- **Growing the fact library is how survivors get explained.** Before a
+  fact is proved in Lean, its effect is measured: add it to the sampling
+  test and count how many survivors become derivable. Of ten true candidate
+  facts tried against the 11 survivors of the first Mathlib run, the classic
+  bounds (Hardy-Wright, sigma + phi >= 2n, tau^2 <= 4n) explained none; two
+  elementary ones, phi(n) rad(n) + n <= n rad(n) and
+  2^(omega(n)+1) <= rad(n) + 2, explained 5. Those two and two helpers were
+  proved and added. With them Lean proves 2 of the 11 outright. Three more
+  follow from the new facts only by a degree-3 argument (e.g.
+  n rad >= 4 phi reduces to n (rad - 2)^2 >= 0), beyond `nlinarith`'s
+  pairwise products. More facts also make each attempt slower: about 10 s
+  with 18 facts against 3 s with 14.
 - **The other survivors are checked only below 120 in Lean.** Without a
   proof, L3's outcome is `certified_bounded`: the kernel has checked n < 120
   with definitions independent of the Python code. That gives independence
@@ -379,8 +391,8 @@ What a pass means, and what it does not:
 - **"Awaiting expert review" is not "discovered".** A survivor is true where
   it was checked, sharp, not derivable from the catalogue by the
   random-substitution test, not proved from the fact library, and not in
-  the catalogue. The catalogue holds 17 entries. In practice survivors are elementary inequalities that the
-  catalogue happens not to cover. Novelty needs OEIS, MathSciNet and a
+  the catalogue. The catalogue holds 21 entries. In practice survivors are
+  elementary inequalities that the catalogue happens not to cover. Novelty needs OEIS, MathSciNet and a
   person; significance needs a person.
 - **Each filter in L2 and L4 was added because a run without it filled the
   queue with junk.** Without the consequence test, the first 12 "survivors"

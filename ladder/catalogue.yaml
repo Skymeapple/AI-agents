@@ -162,3 +162,40 @@
   provenance: assumed
   rationale: elementary -- k + 1 <= 2^k for every k >= 0
   lean_lemma: omega_lt_pow
+
+# Added after the first Mathlib run: each explains survivors of that run.
+- id: phi_rad
+  lhs: phi * rad + n
+  op: "<="
+  rhs: n * rad
+  n0: 2
+  provenance: assumed
+  rationale: elementary -- phi(n) rad(n) = n prod(p - 1) over p | n, and prod(p - 1) <= prod(p) - 1; equivalently phi(n) <= n - n / rad(n)
+  lean_lemma: phi_rad
+
+- id: rad_pow_omega
+  lhs: 2 * 2**omega
+  op: "<="
+  rhs: rad + 2
+  n0: 1
+  provenance: assumed
+  rationale: elementary -- omega(n) distinct integers >= 2 have product >= (omega(n) + 1)!, and (k + 1)! + 2 >= 2^(k + 1)
+  lean_lemma: rad_pow_omega
+
+- id: sigma_half
+  lhs: 2 * sigma
+  op: "<="
+  rhs: n * tau + n
+  n0: 1
+  provenance: assumed
+  rationale: elementary -- every proper divisor of n is at most n / 2
+  lean_lemma: sigma_le_half
+
+- id: omega_two_mul
+  lhs: 2 * omega
+  op: "<="
+  rhs: 2**omega
+  n0: 1
+  provenance: assumed
+  rationale: elementary -- 2k <= 2^k for every k >= 0
+  lean_lemma: omega_two_mul

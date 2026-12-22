@@ -83,4 +83,92 @@ theorem phi_pow_omega (n : ℕ) (h : 1 ≤ n) : n ≤ mphi n * 2 ^ momega n := b
       _ = _ := by ring
   exact Nat.le_of_mul_le_mul_right this hpos
 
+/-! Added to explain survivors of the first Mathlib run; see the catalogue. -/
+
+theorem two_mul_le_two_pow (k : ℕ) : 2 * k ≤ 2 ^ k := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rcases Nat.eq_zero_or_pos k with rfl | hk
+    · simp
+    · have : 2 ≤ 2 ^ k := by
+        calc 2 = 2 ^ 1 := by norm_num
+          _ ≤ 2 ^ k := Nat.pow_le_pow_right (by norm_num) hk
+      rw [pow_succ]; omega
+
+theorem omega_two_mul (n : ℕ) : 2 * momega n ≤ 2 ^ momega n := two_mul_le_two_pow _
+
+/-- (a - 1) products: for a nonempty set of numbers >= 2, prod (p - 1) + 1 <= prod p. -/
+theorem prod_sub_one_add_one_le (s : Finset ℕ) (hs : s.Nonempty) (h2 : ∀ p ∈ s, 2 ≤ p) :
+    ∏ p ∈ s, (p - 1) + 1 ≤ ∏ p ∈ s, p := by
+  induction hs using Finset.Nonempty.cons_induction with
+  | singleton a => simp; have := h2 a (by simp); omega
+  | cons a s ha hs ih =>
+    rw [Finset.prod_cons, Finset.prod_cons]
+    have ha2 := h2 a (by simp)
+    have ih' := ih (fun p hp => h2 p (by simp [hp]))
+    obtain ⟨b, rfl⟩ : ∃ b, a = b + 2 := ⟨a - 2, by omega⟩
+    have : b + 2 - 1 = b + 1 := by omega
+    rw [this]
+    have key : ∀ P Q : ℕ, P + 1 ≤ Q → (b + 1) * P + 1 ≤ (b + 2) * Q := by
+      intro P Q hPQ; nlinarith
+    exact key _ _ ih'
+
+theorem phi_rad (n : ℕ) (h : 2 ≤ n) : mphi n * mrad n + n ≤ n * mrad n := by
+  unfold mphi mrad
+  have key := Nat.totient_mul_prod_primeFactors n
+  have hne : n.primeFactors.Nonempty := Nat.nonempty_primeFactors.mpr (by omega)
+  have hp := prod_sub_one_add_one_le n.primeFactors hne (fun p hp => (Nat.prime_of_mem_primeFactors hp).two_le)
+  rw [key]; nlinarith
+
+/-- s distinct numbers >= 2 have product at least (card s + 1)!. -/
+theorem factorial_le_prod (s : Finset ℕ) : (∀ x ∈ s, 2 ≤ x) → (s.card + 1).factorial ≤ ∏ x ∈ s, x := by
+  induction s using Finset.induction_on_max with
+  | h0 => intro _; simp
+  | step a s hlt ih =>
+    intro h2
+    have ha : a ∉ s := fun hm => lt_irrefl a (hlt a hm)
+    have hs2 : ∀ x ∈ s, 2 ≤ x := fun x hx => h2 x (by simp [hx])
+    have ha2 : 2 ≤ a := h2 a (by simp)
+    have hsub : s ⊆ Finset.Icc 2 (a - 1) := by
+      intro x hx; have := hlt x hx; have := hs2 x hx; simp; omega
+    have hcard : s.card + 2 ≤ a := by
+      have := Finset.card_le_card hsub; simp at this; omega
+    rw [Finset.card_insert_of_notMem ha, Finset.prod_insert ha, Nat.factorial_succ]
+    exact Nat.mul_le_mul (by omega) (ih hs2)
+
+theorem two_pow_le_factorial_add (k : ℕ) : 2 ^ (k + 1) ≤ (k + 1).factorial + 2 := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ, Nat.factorial_succ]
+    have : 1 ≤ (k + 1).factorial := Nat.one_le_iff_ne_zero.mpr (Nat.factorial_ne_zero _)
+    rcases Nat.eq_zero_or_pos k with rfl | hk
+    · simp [Nat.factorial]
+    · have : 2 ≤ (k + 1).factorial := by
+        calc 2 = (1 + 1).factorial := by rfl
+          _ ≤ (k + 1).factorial := Nat.factorial_le (by omega)
+      nlinarith
+
+theorem rad_pow_omega (n : ℕ) : 2 * 2 ^ momega n ≤ mrad n + 2 := by
+  unfold mrad momega
+  have := factorial_le_prod n.primeFactors (fun p hp => (Nat.prime_of_mem_primeFactors hp).two_le)
+  have := two_pow_le_factorial_add n.primeFactors.card
+  rw [pow_succ] at this; omega
+
+theorem sigma_le_half (n : ℕ) (h : 1 ≤ n) : 2 * msigma n ≤ n * mtau n + n := by
+  unfold msigma mtau
+  rw [Nat.sum_divisors_eq_sum_properDivisors_add_self]
+  have hc : n.divisors.card = n.properDivisors.card + 1 := by
+    rw [← Nat.cons_self_properDivisors (by omega), Finset.card_cons]
+  have : 2 * ∑ i ∈ n.properDivisors, i ≤ n.properDivisors.card * n := by
+    rw [Finset.mul_sum, ← smul_eq_mul, ← Finset.sum_const]
+    apply Finset.sum_le_sum; intro d hd
+    obtain ⟨hdvd, hlt⟩ := Nat.mem_properDivisors.mp hd
+    obtain ⟨k, rfl⟩ := hdvd
+    have : 2 ≤ k := by
+      rcases k with _ | _ | k <;> simp_all
+    nlinarith
+  rw [hc]; nlinarith
+
 end Ladder

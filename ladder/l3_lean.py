@@ -187,6 +187,7 @@ FACT_LEMMAS = (
     ("tau_pos", False), ("tau_le", None), ("tau_two", True), ("sigma_ge", False), ("sigma_le", None),
     ("phi_pos", False), ("phi_lt", True), ("phi_le", None), ("omega_pos", True), ("omega_lt_pow", None),
     ("pow_omega_le_rad", None), ("rad_le", False), ("pow_omega_le_tau", False), ("phi_pow_omega", False),
+    ("omega_two_mul", None), ("phi_rad", True), ("rad_pow_omega", None), ("sigma_le_half", False),
 )
 ONE_VALUES = "simp [mtau, msigma, mphi, momega, mrad]"  # n = 1: every value is computed
 LINTER_OFF = "set_option linter.unusedSimpArgs false\n"

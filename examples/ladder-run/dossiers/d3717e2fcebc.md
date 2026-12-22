@@ -9,7 +9,7 @@ Proposer's rationale: true but loose by 1; tightened by that slack
 ## Evidence by level
 
 - **L2 refutation search:** no counterexample on 4,999 values; bound attained 12 times (first: [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]).
-- **L3 Lean 4:** `proved_general` by Lean 4 + Mathlib, from the fact library (6.8 s).
+- **L3 Lean 4:** `proved_general` by Lean 4 + Mathlib, from the fact library (7.6 s).
 - **L4 numerics:** no counterexample for n <= 1,000,000; bound attained 19 times, **exactly on the powers of 2**. extreme lhs/rhs in the last decade is 5.000003: sharp for small n only, room to improve.
 
   | decade | extreme lhs/rhs |

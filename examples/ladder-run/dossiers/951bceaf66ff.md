@@ -7,7 +7,7 @@
 ## Evidence by level
 
 - **L2 refutation search:** no counterexample on 4,999 values; bound attained 669 times (first: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]).
-- **L3 Lean 4:** `proved_general` by Lean 4 + Mathlib, from the fact library (7.6 s).
+- **L3 Lean 4:** `proved_general` by Lean 4 + Mathlib, from the fact library (8.5 s).
 - **L4 numerics:** no counterexample for n <= 1,000,000; bound attained 78,498 times, **exactly on the primes**. extreme lhs/rhs in the last decade is 0.040816: sharp for small n only, room to improve.
 
   | decade | extreme lhs/rhs |

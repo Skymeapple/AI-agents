@@ -367,8 +367,8 @@ What a pass means, and what it does not:
   so it is filed as `proved_from_known`. Its value is a certificate: the
   sampling test only *suggests* derivability; the proof establishes it. In
   the example run ([`examples/ladder-run/`](examples/ladder-run/REPORT.md)),
-  132 of 18,080 candidates were proved for every n, all among those the
-  sampling test had flagged; the 11 survivors were each tried and not proved.
+  136 of 18,560 candidates were proved for every n; the 11 survivors were
+  each tried and not proved.
 - **Growing the fact library is how survivors get explained.** Before a
   fact is proved in Lean, its effect is measured: add it to the sampling
   test and count how many survivors become derivable. Of ten true candidate
@@ -388,9 +388,12 @@ What a pass means, and what it does not:
   sigma exactly in terms of n and the prime p, and separates n = p from
   n >= p^2, so the goal is a polynomial inequality in n, p and tau. The case
   omega(n) >= 2 is tried with the fact library plus omega(n) >= 2. On the 11
-  survivors of the example run this proves 1
-  (`4n - 2 <= 2 * 4^omega + rad * sigma - 8`); it costs about 75 s per
-  candidate. The obstacle is now the omega >= 2 case: the sampling test
+  survivors of the previous run it proved 1
+  (`4n - 2 <= 2 * 4^omega + rad * sigma - 8`, which the sampling test had
+  not flagged: the first proof that test missed); it costs about 75 s per
+  candidate. In the example run it proved 2 candidates, both survivors of
+  the previous run; 10 of its 11 survivors carry over from that run, and the
+  run took 79.6 min against 31.5. The obstacle is now the omega >= 2 case: the sampling test
   finds it derivable for only 3 of the 11, and bounds that would help there
   (rad at least the product of the first omega primes, phi / n at least
   prod (1 - 1/p_i)) explained at most 1 more each when measured.

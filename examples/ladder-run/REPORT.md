@@ -1,6 +1,6 @@
 # ladder run
 
-Stopped: **target reached** after 31.5 min. Target: 11 candidates awaiting expert review.
+Stopped: **target reached** after 79.6 min. Target: 11 candidates awaiting expert review.
 
 **Nothing in this report is a confirmed discovery.** "Awaiting expert review" means: passed L1-L5 and matched nothing in the local catalogue, which is small. Each still needs a literature search and an expert (L6).
 
@@ -10,33 +10,32 @@ Stopped: **target reached** after 31.5 min. Target: 11 candidates awaiting exper
 
 | status | candidates |
 | --- | --- |
-| rejected_L2 | 17912 |
+| rejected_L2 | 18388 |
 | rejected_L3 | 0 |
 | rejected_L4 | 3 |
 | rejected_L5 | 0 |
 | rediscovery | 6 |
-| proved_from_known | 126 |
+| proved_from_known | 130 |
 | derived_from_known | 22 |
 | awaiting_expert_review | 11 |
-| **total** | 18080 |
+| **total** | 18560 |
 
 ## Why candidates were rejected
 
 | level: reason | count |
 | --- | --- |
-| L2: counterexample | 9878 |
-| L2: not tight enough: bound attained at fewer than 2 n | 3234 |
-| L2: not tight: bound never attained in range | 3225 |
-| L2: trivial: holds for arbitrary positive symbol values | 1176 |
-| L2: sharp only at small n: bound not attained above n = 500 | 315 |
-| L2: duplicate of an earlier candidate in this run | 84 |
+| L2: counterexample | 10143 |
+| L2: not tight enough: bound attained at fewer than 2 n | 3319 |
+| L2: not tight: bound never attained in range | 3315 |
+| L2: trivial: holds for arbitrary positive symbol values | 1207 |
+| L2: sharp only at small n: bound not attained above n = 500 | 319 |
+| L2: duplicate of an earlier candidate in this run | 85 |
 | L4: counterexample in range | 3 |
 
 ## Awaiting expert review (L6)
 
 | key | statement | Lean | equality set (n <= 1,000,000) | origin |
 | --- | --- | --- | --- | --- |
-| [503d0441f1af](dossiers/503d0441f1af.md) | `for all n >= 2: 4 * n - 2 <= 2 * 2**omega * 2**omega + rad * sigma - 8` | n < 120 | powers of 2 | repair |
 | [0612e3ede179](dossiers/0612e3ede179.md) | `for all n >= 2: 4 * phi * omega + 2 * 2**omega + 1 >= n + n + 5` | n < 120 | powers of 2 | repair |
 | [530dfddc7073](dossiers/530dfddc7073.md) | `for all n >= 2: 4 * rad >= rad + 2 * 2**omega * omega + 2` | n < 120 | 129 n, e.g. [2, 4, 6, 8, 12] | repair |
 | [dd39c8829591](dossiers/dd39c8829591.md) | `for all n >= 3: 2 * n * 2**omega - 3 * omega * n - 1 <= phi * rad - 1` | n < 120 | 128 n, e.g. [4, 6, 8, 12, 16] | enumerative |
@@ -47,6 +46,7 @@ Stopped: **target reached** after 31.5 min. Target: 11 candidates awaiting exper
 | [80cb31ec6956](dossiers/80cb31ec6956.md) | `for all n >= 2: 3 * n * tau + 2**omega * rad + 1 >= 4 * phi * 2**omega + 9` | n < 120 | primes | repair |
 | [502f9c8d3c5b](dossiers/502f9c8d3c5b.md) | `for all n >= 2: rad * sigma + rad >= phi * 2**omega + 3 * n * omega` | n < 120 | powers of 2 | repair |
 | [734039769267](dossiers/734039769267.md) | `for all n >= 3: 2**omega * omega - 2 <= rad` | n < 120 | 110 n, e.g. [6, 12, 18, 24, 36] | repair |
+| [16da9dd6b616](dossiers/16da9dd6b616.md) | `for all n >= 3: 3 * rad - 3 * phi * omega < 4 * 2**omega - 4` | n < 120 | primes | repair |
 
 ## Proved for every n in Lean 4 + Mathlib, from the fact library
 
@@ -68,6 +68,7 @@ Stopped: **target reached** after 31.5 min. Target: 11 candidates awaiting exper
 | [69f96e3d37bd](dossiers/69f96e3d37bd.md) | `for all n >= 2: 4 * n + 1 <= 4 * sigma * omega + 2**omega * tau - 7` | proved for all n | primes | repair |
 | [21e87845aebc](dossiers/21e87845aebc.md) | `for all n >= 2: phi * sigma + tau * omega + 1 > phi * sigma + 2` | proved for all n | primes | repair |
 | [cff1dc0b405e](dossiers/cff1dc0b405e.md) | `for all n >= 3: 4 * tau > 2**omega + 5` | proved for all n | primes | repair |
+| [503d0441f1af](dossiers/503d0441f1af.md) | `for all n >= 2: 4 * n - 2 <= 2 * 2**omega * 2**omega + rad * sigma - 8` | proved for all n | powers of 2 | repair |
 | [818aa9d62aa6](dossiers/818aa9d62aa6.md) | `for all n >= 1: 2 * tau * n + 2 >= 2 * rad * tau + 2` | proved for all n | squarefree numbers | repair |
 | [a60e75ca5c2b](dossiers/a60e75ca5c2b.md) | `for all n >= 2: phi * 2**omega + 2 * phi <= 2 * tau * sigma - 8` | proved for all n | primes | repair |
 | [610d6633552e](dossiers/610d6633552e.md) | `for all n >= 2: omega <= tau * tau - 3` | proved for all n | primes | repair |
@@ -95,6 +96,7 @@ Stopped: **target reached** after 31.5 min. Target: 11 candidates awaiting exper
 | [999aa2276326](dossiers/999aa2276326.md) | `for all n >= 2: 3 * rad - 1 >= 2**omega + 3` | proved for all n | powers of 2 | repair |
 | [4092f5a19eb7](dossiers/4092f5a19eb7.md) | `for all n >= 2: 2**omega * sigma + 2**omega + 2 >= 2 * rad + 6` | proved for all n | primes | repair |
 | [ea61999fd0cd](dossiers/ea61999fd0cd.md) | `for all n >= 2: 2**omega + 1 <= 2 * tau - 1` | proved for all n | primes | repair |
+| [1577a379ef7c](dossiers/1577a379ef7c.md) | `for all n >= 2: rad * n - 2 >= 4 * phi - 2` | proved for all n | powers of 2 | enumerative |
 | [822f1c88d68a](dossiers/822f1c88d68a.md) | `for all n >= 2: rad + omega * n > n + 1` | proved for all n | powers of 2 | repair |
 | [b0fba8db40e4](dossiers/b0fba8db40e4.md) | `for all n >= 2: 2 * 2**omega * rad - 1 > omega + 2**omega * omega + 3` | proved for all n | powers of 2 | repair |
 | [1375c5a244d9](dossiers/1375c5a244d9.md) | `for all n >= 2: 3 * omega - 1 >= 2**omega - 2 * tau + 4` | proved for all n | primes | repair |
@@ -178,6 +180,8 @@ Stopped: **target reached** after 31.5 min. Target: 11 candidates awaiting exper
 | [830b84652105](dossiers/830b84652105.md) | `for all n >= 2: omega + 1 < 3 * rad - 3` | proved for all n | powers of 2 | repair |
 | [90bf73c7317b](dossiers/90bf73c7317b.md) | `for all n >= 3: 3 * 2**omega + sigma >= rad + 7` | proved for all n | primes | repair |
 | [13a1bf49627f](dossiers/13a1bf49627f.md) | `for all n >= 2: 3 * sigma + 4 * omega * omega - 1 <= 2**omega * tau + 3 * sigma - 1` | proved for all n | 288,365 n, e.g. [2, 3, 5, 6, 7] | repair |
+| [6036fedcad79](dossiers/6036fedcad79.md) | `for all n >= 3: 2 * rad > omega + 2` | proved for all n | powers of 2 | repair |
+| [851fb9e0c246](dossiers/851fb9e0c246.md) | `for all n >= 2: 3 * 2**omega + 2 * phi < tau * 2**omega + sigma * tau - 1` | proved for all n | primes | repair |
 
 ## Rediscoveries of catalogued results
 
@@ -206,7 +210,7 @@ Stopped: **target reached** after 31.5 min. Target: 11 candidates awaiting exper
   "repair_share": 0.3,
   "target": 11,
   "max_rounds": 100000,
-  "max_minutes": 110,
+  "max_minutes": 150.0,
   "seed": 0
 }
 ```

@@ -316,6 +316,107 @@ code. A Claude proposer (optional; set `ANTHROPIC_API_KEY`) can suggest code
 changes, but they go to an ideas backlog for a person. The scheduled workflow
 (`.github/workflows/autoscout.yml`) opens each cycle as a pull request, so a
 human merge is the checkpoint.
+
+## ladder: a six-level verification ladder for conjectures
+
+`ladder/` generates conjectures automatically and makes each one climb six
+levels of checking. It stops a conjecture at the first level it fails, and
+writes every outcome, rejections included, to a ledger.
+
+| Level | What it does | Rejects |
+| --- | --- | --- |
+| L1 propose | grammar sampler, repair of past failures, optional LLM (`--llm MODEL`) | nothing: proposers never judge |
+| L2 refute | exact search over n <= 5,000; random-substitution tests | counterexamples, algebraic trivialities, bounds that are loose, attained only at small n, or attained everywhere. Marks (does not reject) consequences of catalogued facts |
+| L3 Lean 4 | first a proof for every n with Mathlib, from a proved fact library; else a kernel-checked certificate for n < 120 with definitions independent of the Python; `#print axioms` inspected | anything Lean does not certify; a timeout or a missing Lean is a failure, never a pass |
+| L4 numerics | every n <= 10^6, then ~190 extremal probes up to 6e17 (primorials, prime powers, large primes) | counterexamples, including ones no sieve reaches |
+| L5 replicate | an independent trial-division implementation; comparison with `ladder/catalogue.yaml` | disagreement between implementations; a catalogue match is filed as a rediscovery |
+| L6 review | a dossier per survivor; `ladder review` records a named expert's verdict | the system never confirms a result itself |
+
+The domain is inequalities between arithmetic functions: tau, sigma, phi,
+omega and rad of n. It was chosen because every claim in it is exactly
+checkable, and both core Lean 4 and Mathlib can define all five functions.
+
+Every candidate ends in one status. Only the last one counts towards
+`--target`:
+
+| status | meaning |
+| --- | --- |
+| `rejected_L2` ... `rejected_L5` | failed that level |
+| `rediscovery` | equivalent to a catalogue entry |
+| `proved_from_known` | proved in Lean 4 + Mathlib for every n >= n0, from the fact library: a theorem, derivable from known facts by construction |
+| `derived_from_known` | holds at every random point satisfying the catalogued facts, but not proved |
+| `awaiting_expert_review` | passed L1-L5, not derivable by either test, not in the catalogue |
+
+```bash
+export LADDER_LEAN=/path/to/lean          # Lean 4.22.0 (what ladder/lean pins); or lean on PATH
+(cd ladder/lean && lake exe cache get && lake build)   # optional: Mathlib (~6 GB) + fact library
+python -m ladder.cli validate              # Lean level on known true and false statements
+python -m ladder.cli run --target 11       # until 11 await review, or --max-minutes
+cat ladder_runs/local/REPORT.md            # outcomes, rejection reasons, dossier links
+python -m ladder.cli review KEY --verdict rejected --reviewer "Name" --note "known: ..."
+```
+
+What a pass means, and what it does not:
+
+- **A Mathlib proof is a theorem, and never a discovery.** `ladder/lean`
+  pins Mathlib to Lean 4.22.0 and proves 18 facts (`LadderProofs/Facts.lean`,
+  standard axioms only), such as sigma(n) >= n + tau(n) - 1 and
+  phi(n) * 2^omega(n) >= n. Each round's candidates go into one Lean file;
+  each is tried for every n >= n0 by evaluating n = 1 and running
+  `nlinarith` over the facts. Whatever this proves follows from the facts,
+  so it is filed as `proved_from_known`. Its value is a certificate: the
+  sampling test only *suggests* derivability; the proof establishes it. In
+  the example run ([`examples/ladder-run/`](examples/ladder-run/REPORT.md)),
+  136 of 18,560 candidates were proved for every n; the 11 survivors were
+  each tried and not proved.
+- **Growing the fact library is how survivors get explained.** Before a
+  fact is proved in Lean, its effect is measured: add it to the sampling
+  test and count how many survivors become derivable. Of ten true candidate
+  facts tried against the 11 survivors of the first Mathlib run, the classic
+  bounds (Hardy-Wright, sigma + phi >= 2n, tau^2 <= 4n) explained none; two
+  elementary ones, phi(n) rad(n) + n <= n rad(n) and
+  2^(omega(n)+1) <= rad(n) + 2, explained 5. Those two and two helpers were
+  proved and added. With them Lean proves 2 of the 11 outright. Three more
+  follow from the new facts only by a degree-3 argument (e.g.
+  n rad >= 4 phi reduces to n (rad - 2)^2 >= 0), beyond `nlinarith`'s
+  pairwise products. More facts also make each attempt slower: about 10 s
+  with 18 facts against 3 s with 14. A fresh run to 11 survivors then took
+  18,080 candidates instead of 8,240, and 6 of its 11 survivors were the 6
+  the measurement had said need other facts.
+- **What the fact library cannot prove is tried again by a case split.**
+  For prime powers (omega(n) = 1), `prime_power_facts` gives rad, phi and
+  sigma exactly in terms of n and the prime p, and separates n = p from
+  n >= p^2, so the goal is a polynomial inequality in n, p and tau. The case
+  omega(n) >= 2 is tried with the fact library plus omega(n) >= 2. On the 11
+  survivors of the previous run it proved 1
+  (`4n - 2 <= 2 * 4^omega + rad * sigma - 8`, which the sampling test had
+  not flagged: the first proof that test missed); it costs about 75 s per
+  candidate. In the example run it proved 2 candidates, both survivors of
+  the previous run; 10 of its 11 survivors carry over from that run, and the
+  run took 79.6 min against 31.5. The obstacle is now the omega >= 2 case: the sampling test
+  finds it derivable for only 3 of the 11, and bounds that would help there
+  (rad at least the product of the first omega primes, phi / n at least
+  prod (1 - 1/p_i)) explained at most 1 more each when measured.
+- **The other survivors are checked only below 120 in Lean.** Without a
+  proof, L3's outcome is `certified_bounded`: the kernel has checked n < 120
+  with definitions independent of the Python code. That gives independence
+  from Python bugs, not generality, and the dossier states the range.
+- **Without Mathlib the ladder still runs.** L3 falls back to the bounded
+  certificate, and consequences of the facts are filed as
+  `derived_from_known` without a proof. The tests that need Mathlib skip.
+- **"Awaiting expert review" is not "discovered".** A survivor is true where
+  it was checked, sharp, not derivable from the catalogue by the
+  random-substitution test, not proved from the fact library, and not in
+  the catalogue. The catalogue holds 21 entries. In practice survivors are
+  elementary inequalities that the catalogue happens not to cover. Novelty needs OEIS, MathSciNet and a
+  person; significance needs a person.
+- **Each filter in L2 and L4 was added because a run without it filled the
+  queue with junk.** Without the consequence test, the first 12 "survivors"
+  were catalogue results times a constant (`phi * 2**omega <= phi * tau`).
+  Without the sharpness rule, a bound attained only at n = 3 and 4 passed.
+  Without extremal probes, `2 * 2**omega + 1 < 4 * omega**2 + 2 * omega`
+  passed n <= 10^5 and fails at n = 510510. The tests pin each of these.
+
 ## World problems model
 
 `worldsim/` is a second, separate model that shares sciscout's provenance
@@ -468,6 +569,18 @@ autoscout/
   loop.py                the self-iteration cycle
   cli.py                 init / cycle / run / status / queue / label
 docs/RESEARCH_PLAN.md    research questions, results, roadmap for autoscout
+ladder/
+  conjecture.py          whitelisted grammar, exact evaluation, Lean rendering
+  functions.py           tau, sigma, phi, omega, rad: sieve and trial division
+  l1_propose.py          enumerative, repair and LLM proposers; shared memory
+  l2_refute.py           counterexamples, triviality, consequence and sharpness tests
+  l3_lean.py             Mathlib proofs for all n; Lean 4 bounded certificate
+  lean/                  Lake project: Mathlib pin and the proved fact library
+  l4_numerics.py         range to 10^6, extremal probes, equality-set classes
+  l5_replicate.py        independent replication, catalogue comparison
+  l6_review.py           dossiers and recorded expert verdicts
+  catalogue.yaml         known results, each with provenance
+  pipeline.py, cli.py    the loop and its run-until stopping rule
 examples/                worked scenario file and its comparison output
 scripts/                 synthetic corpus generators, autoscout ablation
 tests/                   206 tests across sciscout, autoscout, airadar, worldsim, cosmos

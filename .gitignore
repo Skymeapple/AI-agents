@@ -16,3 +16,6 @@ ai2035/export/_combined.html
 # raw downloads and cloned datasets kept out of the repository
 /research/papers/*/data_cache/
 /research/papers/*/ext/
+ladder_runs/
+# Mathlib and build products for ladder/lean (several GB; fetched by lake)
+ladder/lean/.lake/

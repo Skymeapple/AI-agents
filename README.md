@@ -343,6 +343,101 @@ persist, and which conclusions would survive a change of assumptions. The worked
 output, including where the model disagrees with published projections, is in
 [`examples/world-problems-simulation.md`](examples/world-problems-simulation.md).
 
+## theoryforge: a six-level ladder from conjecture to confirmed result
+
+`theoryforge/` is a pipeline for automated mathematical discovery. Every claim
+must climb six levels, each one harder to fake than the one below:
+
+| Level | What happens | Who decides |
+|---|---|---|
+| 1 Propose | candidate claims, from a deterministic enumerator or (optionally) Claude, both reading a memory of what was refuted | generator |
+| 2 Refute | exhaustive search on a 40 x 40 box, then ~4,000 adversarial points (powers of two, primes, Fibonacci pairs, values up to 2^64); also drops claims that are loose, vacuous, or duplicates by slack profile | exact arithmetic |
+| 3 Prove | Lean 4 proof for **all** natural numbers, under the strict rule from this repository's Lean audit (no error in the theorem, axioms within propext / Classical.choice / Quot.sound) | Lean kernel |
+| 4 Benchmark | ~50,000 further points up to 10^30, with families chosen to stress gcd and divisibility | exact arithmetic |
+| 5 Replicate and compare | Lean's own `#eval` recomputes both sides and must agree with Python; the claim is compared with a registry of known results (`theoryforge/known.yaml`) | Lean + registry |
+| 6 Confirm | a dossier for a person, with a checklist | **a named human reviewer** |
+
+```bash
+python -m theoryforge.cli run --budget 8000 --max-formal 250   # enumerate and climb
+python -m theoryforge.cli check "b >= 1 -> mod(a,b) < b"        # one claim, full dossier
+python -m theoryforge.cli report                                # theoryforge_runs/REPORT.md
+python -m theoryforge.cli confirm T00042 --reviewer "..." --reference "arXiv:..."
+```
+
+Lean 4 is needed for levels 3 and 5. Core Lean is enough, without Mathlib. Point
+`THEORYFORGE_LEAN` at the `lean` binary, or install it with elan. Without
+Lean the pipeline still runs, but no claim can pass level 3. Set
+`ANTHROPIC_API_KEY` and pass `--proposer claude` to use Claude at level 1.
+
+**What the claims are.** Relations between expressions in two natural numbers
+`a` and `b`, built from `+`, `*`, small powers, `gcd`, `lcm`, `mod`, `div`,
+`min`, `max` and `tsub`, optionally under one hypothesis
+(`b >= 1 -> mod(a,b) < b`). Each operation means exactly what Lean 4's `Nat`
+operation means (`mod(x,0) = x`, `div(x,0) = 0`, truncated subtraction). That is
+why the language has no `-` or `/`. It is what makes "checked in Python" and
+"proved in Lean" the same statement, and level 5 tests that they are.
+Candidates are parsed by a whitelisted AST walker and never executed.
+
+**Design rules, each with the failure it prevents.**
+
+- *The generator never judges itself.* Levels 2-5 are exact arithmetic, the
+  Lean kernel and a registry. No model opinion decides truth, interest or
+  novelty.
+- *Memory of refutations.* Proposers see what was refuted, with witnesses. In
+  the autonomous-conjecture-loop study, removing that memory cut distinct
+  verified results by 91%.
+- *A claim's level is the highest contiguous level it passed.* A conjecture
+  that Lean cannot prove but that survives the large benchmark stays at
+  level 2, reported as an open conjecture. It never becomes a level-4 claim.
+- *True is not the same as new.* Level 3 stops a claim as `routine` if `omega`,
+  `simp` or `exact?` alone proves it. That means it is linear arithmetic over
+  opaque atoms, or a lemma already in Lean's library. It stops a claim as a
+  `consequence` if `omega` derives it from facts already established. The
+  first runs showed both rules were needed: before them, every claim that
+  reached level 5 was either a library lemma restated (`mod(a,b) <= a` is
+  `Nat.mod_le`) or a weakening of a known fact (`a <= max(a,b) + div(b,a)`).
+- *Level 6 is never automatic.* "Major original theory" and "world record" are
+  judgements about a field's literature that no check here can make. The code
+  has no path that sets level 6. `confirm` requires a level-5 claim, a named
+  reviewer and a reference, and a test enforces this.
+
+**First result: no original theorem, which is the correct outcome for this
+domain.** One enumerative run made 8,000 proposals (`run --budget 8000
+--max-formal 250`, core Lean 4.24.0):
+
+| Stopped at | Claims |
+|---|---|
+| level 2: refuted, with a witness | 7,288 |
+| level 2: duplicate slack profile / loose / an equality stated as `<=` | 198 / 70 / 10 |
+| level 3: routine (linear, or already a Lean library lemma) | 82 |
+| level 3: consequence of facts already established | 67 |
+| level 3: open conjecture (only the bounded form proved) | 99 |
+| level 3: not attempted (Lean budget of 250 spent) | 184 |
+| level 5: rediscovery of a registry entry | 2 |
+| level 5 passed | **0** |
+
+The two claims that reached level 5 (`a * b >= 1 -> 1 <= a` and
+`a >= 1 -> 1 <= gcd(a,b)`) matched the registry because they were added to it
+after an earlier run surfaced them. That is how the registry is meant to grow,
+but it means this run does not test the registry independently. What the run
+does show is that each level removes something the levels below let through.
+
+**Honest limits.**
+
+- *Level 5 is the weakest link.* "Not in the registry" means not in a list of
+  about ten entries. It does not mean original. A literature search is a
+  reviewer's job (it is item 1 on the level-6 checklist).
+- *The domain is small and well studied.* Elementary two-variable arithmetic
+  is a test bed where every level can be checked exactly. It is not a place
+  where world-class results are likely. The ladder is domain-agnostic in
+  shape, but porting it means a new claim language with exact semantics in
+  both Python and Lean. Levels 2-4 must stay exact checks.
+- *The Lean portfolio is weak at nonlinear arithmetic* without Mathlib
+  (`nlinarith`, `positivity`). Many true claims, such as `lcm(a,b) <= a * b`, stay
+  open conjectures with only the bounded form kernel-checked.
+- *"Real experiments"* (the user's level 5) do not apply to pure arithmetic.
+  The dossier records this rather than skipping it silently.
+
 ## Quick start
 
 ```bash
@@ -457,6 +552,15 @@ sciscout/
   commercial/            TRL -> stages, costs, timelines, constraints
   invest/                distributions, investment case, Monte Carlo engine
   priors/sectors.yaml    commercialisation priors, graded by provenance
+theoryforge/
+  domain.py              claim language with Lean-exact semantics; Python and Lean renderings
+  propose.py             level 1: enumerative and Claude proposers, refutation memory
+  refute.py              level 2: exhaustive box, adversarial points, interest filters
+  formal.py              level 3: Lean 4 under the strict rule; routine / consequence / proved
+  benchmark.py           level 4: large exact benchmark; integrity check for proved claims
+  replicate.py           level 5: Lean #eval replication; known-results registry (known.yaml)
+  confirm.py             level 6: reviewer dossier; confirmation only by a named person
+  ladder.py, pipeline.py, cli.py
 autoscout/
   config.py              the bounded configuration the agent may change
   scout.py               gather: arXiv (live) or replayed stream (offline)

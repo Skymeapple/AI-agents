@@ -1,0 +1,52 @@
+# Known results, for level 5's literature comparison.
+#
+# A claim that matches one of these (same truth values and same slack on the
+# exhaustive box, so algebraic restatements match too) is a REDISCOVERY, not
+# an original result.
+#
+# Citation discipline (see CLAUDE.md): `reference` names a source only where
+# one has been checked. Standard textbook facts with no checked reference say
+# so in `provenance`; they are not given an invented citation.
+#
+# This registry is small. It is the weakest link in the ladder: a claim that
+# passes level 5 has only been compared against this list, not the literature.
+- claim: "gcd(a,b) * lcm(a,b) == a * b"
+  provenance: assumed
+  reference: null
+  note: standard elementary number theory; also Nat.gcd_mul_lcm in Lean core
+- claim: "b >= 1 -> mod(a,b) < b"
+  provenance: assumed
+  reference: null
+  note: division algorithm; Nat.mod_lt in Lean core
+- claim: "div(a,b) * b + mod(a,b) == a"
+  provenance: assumed
+  reference: null
+  note: division algorithm; Nat.div_add_mod' in Lean core (holds for b = 0 under Lean's conventions)
+- claim: "min(a,b) + max(a,b) == a + b"
+  provenance: assumed
+  reference: null
+  note: elementary
+- claim: "a * b >= 1 -> gcd(a,b) <= min(a,b)"
+  provenance: assumed
+  reference: null
+  note: a positive common divisor is at most each number
+- claim: "a * b >= 1 -> lcm(a,b) >= max(a,b)"
+  provenance: assumed
+  reference: null
+  note: a positive common multiple is at least each number
+- claim: "lcm(a,b) <= a * b"
+  provenance: assumed
+  reference: null
+  note: lcm divides a*b
+- claim: "gcd(a,b) == gcd(b, mod(a,b))"
+  provenance: assumed
+  reference: null
+  note: Euclid's algorithm step
+- claim: "a * b >= 1 -> 1 <= a"
+  provenance: assumed
+  reference: null
+  note: elementary; a zero factor makes the product zero
+- claim: "a >= 1 -> 1 <= gcd(a,b)"
+  provenance: assumed
+  reference: null
+  note: gcd of a positive number with anything is positive; Nat.gcd_pos_of_pos_left in Lean core

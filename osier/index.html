@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Osier mobile OS</title>
+<meta name="claude:search" content="Osier is a working mobile operating system demo that runs in the browser: lock screen, home screen, widgets, app switcher, notifications and 18 apps, from Messages and Camera to a Terminal and an app Store. People explore the phone freely or step through a guided demo beside it. Red osier stems at dusk on a crimson ground. Also known as a phone simulator, web OS or smartphone UI prototype.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/os.css">
+</head>
+<body>
+<main id="stage">
+  <aside>
+    <h1>Osier</h1>
+    <p>A phone operating system that runs in your browser. Touch anything, or follow the guided demo.</p>
+    <section id="tour" aria-live="polite"><small id="tour-n">10 steps, about 3 minutes</small><h2 id="tour-t">Guided demo</h2><p id="tour-d">Each step drives the real system, so you can take over at any point.</p><div><button id="tour-back" disabled>Back</button><button id="tour-next">Start</button></div></section>
+    <div id="acts"></div>
+    <ul><li>Bar at the bottom: swipe up for home, swipe up and hold for open apps, swipe sideways to switch.</li><li>Pull down the top left for notifications, top right for quick settings.</li><li>Pull down on home to search. Esc also goes home.</li></ul>
+    <small>People, calls, replies and weather are simulated samples. Data stays in this browser.</small>
+  </aside>
+  <div id="dev"><div id="scr" class="os">
+    <canvas id="wall" aria-hidden="true"></canvas>
+    <div id="home"><div id="pages"></div><button id="done" hidden>Done</button><div id="dots"></div><button id="find">Search</button><div id="dock"></div></div>
+    <div id="wins"></div>
+    <div id="search" hidden><form onsubmit="return false"><input id="q" type="search" placeholder="Search Osier" aria-label="Search Osier" autocomplete="off"><button type="button" id="search-x" class="btn quiet">Cancel</button></form><div id="res"></div></div>
+    <div id="lock"><p id="lock-d"></p><strong id="lock-t"></strong><div id="lock-n"></div><span class="up-hint">Swipe up to open</span><div id="pin" hidden></div></div>
+    <div id="panel-n" class="panel" inert></div><div id="panel-q" class="panel" inert></div>
+    <div id="call" hidden></div><div id="ring" role="alertdialog" aria-label="Alarm" hidden></div>
+    <div id="stat"><button id="stat-l" aria-label="Notifications"><span></span></button><button id="stat-r" aria-label="Quick settings"></button></div>
+    <div id="banner" role="status"></div>
+    <button id="bar" aria-label="Home"><i></i></button>
+    <div id="dim"></div><button id="torch" hidden aria-label="Turn torch off">Tap to turn off</button>
+    <div id="boot"><svg viewBox="0 0 24 24" width="84" height="84" class="ic" aria-hidden="true"><path d="M12 21V9M12 9c-2-2-2-5 0-7 2 2 2 5 0 7M6 21c0-5-1-7-3-9M18 21c0-5 1-7 3-9"/></svg><b>Osier</b></div>
+  </div></div>
+</main>
+<script src="js/kernel.js"></script><script src="js/ui.js"></script><script src="js/art.js"></script><script src="js/shell.js"></script><script src="js/services.js"></script><script src="js/apps-daily.js"></script><script src="js/apps-more.js"></script><script src="js/demo.js"></script>
+</body>
+</html>

@@ -343,6 +343,49 @@ persist, and which conclusions would survive a change of assumptions. The worked
 output, including where the model disagrees with published projections, is in
 [`examples/world-problems-simulation.md`](examples/world-problems-simulation.md).
 
+## formalize: propositions in words to Lean 4
+
+`formalize/` turns a proposition stated in words, in any language and on any
+subject, into a Lean 4 proposition.
+
+```python
+from formalize import formalize
+
+result = formalize("Every even number greater than 2 is a sum of two primes.")
+if result.ok:
+    print(result.lean)         # a complete file: def statement : Prop := ...
+    print(result.assumptions)  # choices the sentence left open
+else:
+    print(result.status, result.problems)
+```
+
+Claude drafts the statement, Lean checks it against Mathlib, a second request
+that never sees the sentence puts the Lean code back into words, and a third
+lists every difference in meaning. Any objection sends the draft back, up to
+`max_rounds` times. Words with no mathematical definition become explicit
+parameters: "All men are mortal" gives
+`def statement (Person : Type) (Mortal : Person → Prop) : Prop := ∀ x, Mortal x`.
+A false sentence translates to a false proposition. Nothing is proved.
+
+**`ok` is strong evidence, not proof.** Lean decides whether a statement is well
+formed. Whether it means what the sentence means cannot be decided by any
+algorithm, and here the judge is a model that can share the drafter's blind
+spots. Read `reading`, `assumptions` and `vocabulary` before relying on a result.
+Generated terms are filtered for commands before Lean sees them, and Lean does not
+inherit API keys, but this is not a sandbox: isolate it for untrusted input.
+
+Setup needs [Lean 4](https://lean-lang.org/install/) and a built Mathlib project:
+
+```bash
+pip install -e ".[llm]"
+git clone --depth 1 -b v4.37.1 https://github.com/leanprover-community/mathlib4
+(cd mathlib4 && lake exe cache get)
+export FORMALIZE_LEAN_PROJECT="$PWD/mathlib4"
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+```
+
+The tests that use the real compiler run only when `FORMALIZE_LEAN_PROJECT` is set.
+
 ## Quick start
 
 ```bash
@@ -476,6 +519,9 @@ worldsim/
   model.py               trend fitting, the coupled simulation, lever experiments
   report.py              markdown and JSON output
   params.yaml            couplings, lever effects and scenarios, graded by provenance
+formalize/
+  translate.py           draft, elaborate, read back, compare
+  lean.py                run Lean in a Mathlib project
 data/world/              observed series, manifest, cited report figures, results
 airadar/                 self-tuning radar for the fastest-growing AI apps
 cosmos/                  data and simulations for ten open problems in cosmology

@@ -66,7 +66,7 @@ class Ladder:
         self.log = log
         self.lean_check = lean_check or (lambda c: l3_lean.check(c, cfg.lean_bound, cfg.lean_timeout))
         # cands -> MathlibBatch | None (None: Mathlib not set up)
-        self.mathlib_prove = mathlib_prove or (lambda cands: l3_lean.mathlib_batch(cands, cfg.mathlib_timeout))
+        self.mathlib_prove = mathlib_prove or (lambda cands: l3_lean.mathlib_prove(cands, cfg.mathlib_timeout))
         self.T = tables(max(cfg.n_numeric, cfg.n_refute, cfg.replicate_full))
         self.catalogue = l5_replicate.load_catalogue()
         self.facts = [Conjecture(e["lhs"], e["op"], str(e["rhs"]), int(e.get("n0", 1)), origin="catalogue")
@@ -144,7 +144,8 @@ class Ladder:
         proved = bool(ml is not None and ml.proved.get(c.key))
         mathlib = ("unavailable" if ml is None else "proved" if proved else "not proved")
         if proved:
-            L["L3"] = {"status": "proved_general", "prover": "Lean 4 + Mathlib, from the fact library",
+            L["L3"] = {"status": "proved_general", "prover": "Lean 4 + Mathlib, from the fact library"
+                       + (" with a prime-power case split" if ml.strategy.get(c.key) == "split" else ""),
                        "passed": True, "general": True, "bound": 0, "mathlib": mathlib,
                        "seconds": ml.seconds / max(1, len(ml.proved)), "lean_source": ml.sources[c.key]}
         elif derived:

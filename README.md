@@ -383,6 +383,17 @@ What a pass means, and what it does not:
   with 18 facts against 3 s with 14. A fresh run to 11 survivors then took
   18,080 candidates instead of 8,240, and 6 of its 11 survivors were the 6
   the measurement had said need other facts.
+- **What the fact library cannot prove is tried again by a case split.**
+  For prime powers (omega(n) = 1), `prime_power_facts` gives rad, phi and
+  sigma exactly in terms of n and the prime p, and separates n = p from
+  n >= p^2, so the goal is a polynomial inequality in n, p and tau. The case
+  omega(n) >= 2 is tried with the fact library plus omega(n) >= 2. On the 11
+  survivors of the example run this proves 1
+  (`4n - 2 <= 2 * 4^omega + rad * sigma - 8`); it costs about 75 s per
+  candidate. The obstacle is now the omega >= 2 case: the sampling test
+  finds it derivable for only 3 of the 11, and bounds that would help there
+  (rad at least the product of the first omega primes, phi / n at least
+  prod (1 - 1/p_i)) explained at most 1 more each when measured.
 - **The other survivors are checked only below 120 in Lean.** Without a
   proof, L3's outcome is `certified_bounded`: the kernel has checked n < 120
   with definitions independent of the Python code. That gives independence

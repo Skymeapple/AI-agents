@@ -230,6 +230,31 @@ def test_mathlib_theorem_script_shape():
     assert "sorry" not in one + two and "native_decide" not in one + two
 
 
+def test_split_script_shape():
+    src = l3_lean.mathlib_theorem(Conjecture("2**omega", "<=", "tau"), "t", strategy="split")
+    assert "interval_cases n" in src and "omega_cases n h2" in src and "prime_power_facts n h2 hw" in src
+    assert "sorry" not in src and "native_decide" not in src
+    with pytest.raises(ValueError):
+        l3_lean.mathlib_theorem(Conjecture("tau", ">=", "1"), "t", strategy="nope")
+
+
+def test_mathlib_prove_retries_only_the_unproved_with_split(monkeypatch):
+    a, b = Conjecture("tau", ">=", "1"), Conjecture("sigma", ">=", "n")
+    calls = []
+
+    def fake(cands, timeout=0, heartbeats=0, strategy="facts"):
+        calls.append((strategy, [c.key for c in cands]))
+        ok = {c.key: (c is a if strategy == "facts" else True) for c in cands}
+        return l3_lean.MathlibBatch(ok, {c.key: strategy for c in cands}, 1.0, "",
+                                    {k: strategy for k, v in ok.items() if v})
+
+    monkeypatch.setattr(l3_lean, "mathlib_batch", fake)
+    got = l3_lean.mathlib_prove([a, b])
+    assert calls == [("facts", [a.key, b.key]), ("split", [b.key])]
+    assert got.proved == {a.key: True, b.key: True} and got.strategy == {a.key: "facts", b.key: "split"}
+    assert got.sources[b.key] == "split" and got.seconds == 2.0
+
+
 def test_every_lean_lemma_named_in_the_catalogue_exists():
     facts = (l3_lean.MATHLIB_PROJECT / "LadderProofs" / "Facts.lean").read_text()
     named = {e["lean_lemma"] for e in l5_replicate.load_catalogue() if e.get("lean_lemma")}
@@ -249,6 +274,17 @@ def test_mathlib_proves_catalogue_facts_and_not_falsehoods():
     false = [Conjecture("sigma", "<=", "2 * n"), Conjecture("phi", ">=", "tau")]
     got = l3_lean.mathlib_batch(true + false)
     assert all(got.proved[c.key] for c in true), [c.text for c in true if not got.proved[c.key]]
+    assert not any(got.proved[c.key] for c in false)
+
+
+@needs_mathlib
+def test_split_proves_a_survivor_of_the_fact_library_and_not_falsehoods():
+    # survived the fact library in the example run; equality at powers of 2
+    true = Conjecture("4 * n - 2", "<=", "2 * 2**omega * 2**omega + rad * sigma - 8", 2)
+    false = [Conjecture("2 * phi", ">=", "n", 2),  # fails at n = 6 (omega >= 2 case)
+             Conjecture("omega", ">=", "2", 2)]    # fails exactly at prime powers
+    got = l3_lean.mathlib_batch([true] + false, strategy="split")
+    assert got.proved[true.key]
     assert not any(got.proved[c.key] for c in false)
 
 

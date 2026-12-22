@@ -171,4 +171,66 @@ theorem sigma_le_half (n : ℕ) (h : 1 ≤ n) : 2 * msigma n ≤ n * mtau n + n 
     nlinarith
   rw [hc]; nlinarith
 
+/-! Case split on omega: prime powers have explicit values. -/
+
+theorem mul_le_pow_of_two_le (p k : ℕ) (hp : 2 ≤ p) (hk : 1 ≤ k) : p * k ≤ p ^ k := by
+  induction k with
+  | zero => omega
+  | succ k ih =>
+    rcases Nat.eq_zero_or_pos k with rfl | hk0
+    · simp
+    · have := ih hk0
+      have hpk : p ≤ p ^ k := Nat.le_self_pow (by omega) p
+      rw [pow_succ]; nlinarith
+
+/-- When omega(n) = 1, n = p^k and the five functions are explicit in p. -/
+theorem prime_power_facts (n : ℕ) (h2 : 2 ≤ n) (h : momega n = 1) :
+    ∃ p : ℕ, 2 ≤ p ∧ p ≤ n ∧ mrad n = p ∧
+      ((mphi n : ℤ) * p = (n : ℤ) * (p - 1)) ∧
+      ((msigma n : ℤ) * (p - 1) = (p : ℤ) * n - 1) ∧
+      p * mtau n ≤ n + p ∧ 2 ≤ mtau n ∧
+      ((mtau n = 2 ∧ n = p) ∨ (3 ≤ mtau n ∧ p * p ≤ n)) := by
+  unfold momega at h
+  obtain ⟨p, hpf⟩ := Finset.card_eq_one.mp h
+  have hpmem : p ∈ n.primeFactors := by rw [hpf]; simp
+  have hp : p.Prime := Nat.prime_of_mem_primeFactors hpmem
+  have hn0 : n ≠ 0 := by omega
+  set k := n.primeFactorsList.length with hkdef
+  have hn : n = p ^ k := by
+    apply Nat.eq_prime_pow_of_unique_prime_dvd hn0
+    intro d hd hdn
+    have : d ∈ n.primeFactors := Nat.mem_primeFactors.mpr ⟨hd, hdn, hn0⟩
+    rw [hpf] at this; simpa using this
+  have hk : 1 ≤ k := by
+    rcases Nat.eq_zero_or_pos k with h0 | h0
+    · rw [h0] at hn; simp at hn; omega
+    · exact h0
+  clear_value k
+  have hp2 := hp.two_le
+  refine ⟨p, hp2, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hn]; calc p = p ^ 1 := by simp
+      _ ≤ p ^ k := Nat.pow_le_pow_right (by omega) hk
+  · unfold mrad; rw [hpf]; simp
+  · unfold mphi; rw [hn, Nat.totient_prime_pow hp (by omega)]
+    obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+    push_cast [Nat.cast_sub (show 1 ≤ p by omega)]; ring
+  · unfold msigma; rw [hn, Nat.sum_divisors_prime_pow hp]
+    push_cast
+    have := geom_sum_mul (p : ℤ) (k + 1)
+    rw [this]; ring
+  · unfold mtau; rw [hn, Nat.divisors_prime_pow hp, Finset.card_map, Finset.card_range]
+    have := mul_le_pow_of_two_le p k hp2 hk; rw [← hn] at this; nlinarith
+  · unfold mtau; rw [hn, Nat.divisors_prime_pow hp, Finset.card_map, Finset.card_range]; omega
+  · have ht : mtau n = k + 1 := by
+      unfold mtau; rw [hn, Nat.divisors_prime_pow hp, Finset.card_map, Finset.card_range]
+    rw [ht]
+    rcases Nat.lt_or_ge k 2 with hk2 | hk2
+    · left; have : k = 1 := by omega
+      subst this; simp at hn; exact ⟨rfl, hn⟩
+    · right; refine ⟨by omega, ?_⟩
+      rw [hn, ← pow_two]; exact Nat.pow_le_pow_right (by omega) hk2
+
+theorem omega_cases (n : ℕ) (h2 : 2 ≤ n) : momega n = 1 ∨ 2 ≤ momega n := by
+  have := omega_pos n h2; omega
+
 end Ladder

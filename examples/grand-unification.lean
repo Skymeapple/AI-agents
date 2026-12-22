@@ -19,6 +19,8 @@ import Mathlib
    从而在 M_S = 1 TeV 处独立得到排除结论（系数范围较窄）。
 7. 胶微子与 W 微子的质量差：M_HC 的上限按 (M_胶 / M_W微)^(-5/3) 收紧；
    假定规范微子质量统一时，排除结论对任意 tan β 与 K ≤ 60 成立。
+8. 标量超粒子质量的下限：让 M_S 在 1–100 TeV 内变动，M_HC 的上限随 M_S 升高；
+   由此得到 K sin⁴2β (M_S / TeV)^(13/3) > 60，例如 K ≤ 1 时 M_S > 2.5 TeV。
 
 不包括引力，也不证明 SU(5) 就是自然界的理论（最小 SU(5) 与质子衰变实验不符）。
 -/
@@ -501,7 +503,9 @@ theorem lifetimeKaon_le {K K' tb s S S' H H' : ℝ} (hK0 : 0 ≤ K) (htb : 0 ≤
   gcongr
 
 /-- **低能标最小超对称 SU(5) 被排除**：M_S ≤ 3 TeV 且 M_HC 不超过统一允许的上限时，
-对任意 tan β，即使 K 大到 100，寿命仍低于实验下限。 -/
+对任意 tan β，即使 K 大到 100，寿命仍低于实验下限。
+注意：`tripletMassMax` 在文献中是对约 1 TeV 的超粒子得到的，而这个上限随 M_S 升高
+（见第 8 节），所以 M_S 明显高于 1 TeV 时，这里对 M_HC 的假定是额外的。 -/
 theorem lowScaleSUSY_excluded {K tb S H : ℝ} (hK : K ∈ Set.Icc (0 : ℝ) 100) (htb : 0 ≤ tb)
     (hS : S ∈ Set.Icc (0 : ℝ) 3e3) (hH : H ∈ Set.Icc 0 tripletMassMax) :
     lifetimeKaon K tb S H < superKLimitKaon := by
@@ -650,14 +654,18 @@ theorem tangent {x X m : ℝ} (hx : 0 < x) (hm : 0 < m) (h : x ≤ X) :
   have h2 : x / m ^ 2 ≤ X / m ^ 2 := by gcongr
   linarith
 
-/-- 核心估计：双圈效应使组合 3u₂ - 2u₃ - u₁ 比单圈多下降至少 0.82。 -/
-theorem twoLoop_drop {T : ℝ} {u y : ℝ → Fin 3 → ℝ} (hT : T ∈ Set.Icc (4.75 : ℝ) 4.95)
-    (h : TwoLoopRun T u y) (h1 : 57.2 ≤ u 0 0) (h2 : u 0 1 ≤ 30.8) (h3 : u 0 2 ≤ 11.57) :
-    3 * u T 1 - 2 * u T 2 - u T 0 ≤ 3 * u 0 1 - 2 * u 0 2 - u 0 0 - 2.4 * T - 0.82 := by
+/-- 核心估计：双圈效应使组合 3u₂ - 2u₃ - u₁ 比单圈多下降至少 0.824 - 0.42 σ。
+σ = ln(M_S / 1 TeV) / 2π 表示起点高于 1 TeV 多少；σ = 0 时见 `twoLoop_drop`。 -/
+theorem twoLoop_drop_scale {T σ : ℝ} {u y : ℝ → Fin 3 → ℝ} (hσ : σ ∈ Set.Icc (0 : ℝ) 0.75)
+    (hT : T ∈ Set.Icc (4.75 - σ) (4.95 - σ)) (h : TwoLoopRun T u y)
+    (h1 : 57.2 - 4.1 * σ ≤ u 0 0) (h2 : u 0 1 ≤ 30.8 + 19/6 * σ) (h3 : u 0 2 ≤ 11.57 + 7 * σ) :
+    3 * u T 1 - 2 * u T 2 - u T 0 ≤
+      3 * u 0 1 - 2 * u 0 2 - u 0 0 - 2.4 * T - (0.824 - 0.42 * σ) := by
+  obtain ⟨s0, s1⟩ := hσ
   obtain ⟨k1, k2⟩ := kappa_bounds
   set k := 1 / (4 * Real.pi) with hk
   have hk0 : 0 < k := by norm_num at k1; linarith
-  have hT0 : (0 : ℝ) ≤ T := by have := hT.1; norm_num at this; linarith
+  have hT0 : (0 : ℝ) ≤ T := by have := hT.1; norm_num at this s1; linarith
   -- 右端的展开
   have e1 (t : ℝ) : betaTwo (u t) (y t) 0 = -(33/5) - k * (199/25 * (1 / u t 0)
       + 27/5 * (1 / u t 1) + 88/5 * (1 / u t 2) - (26/5 * y t 0 + 14/5 * y t 1 + 18/5 * y t 2)) := by
@@ -690,7 +698,7 @@ theorem twoLoop_drop {T : ℝ} {u y : ℝ → Fin 3 → ℝ} (hT : T ∈ Set.Icc
         have := hy 0; have := hy 1; have := hy 2
         norm_num at *; linarith
       norm_num at *; linarith
-  have b2 (t) (ht : t ∈ Set.Icc 0 T) : u t 1 ≤ 30.8 - 0.95 * t := by
+  have b2 (t) (ht : t ∈ Set.Icc 0 T) : u t 1 ≤ 30.8 + 19/6 * σ - 0.95 * t := by
     have := growth_le (f := fun x => u x 1) (p := -0.95) (q := 0)
       (fun t ht => h.solves t ht 1) (fun t ht => ?_) t ht
     · norm_num at this h2 ⊢; linarith
@@ -703,7 +711,7 @@ theorem twoLoop_drop {T : ℝ} {u y : ℝ → Fin 3 → ℝ} (hT : T ∈ Set.Icc
         have := hy 2; have := ysum t ht
         linarith
       norm_num at *; linarith
-  have b3 (t) (ht : t ∈ Set.Icc 0 T) : u t 2 ≤ 11.57 + 3.04 * t := by
+  have b3 (t) (ht : t ∈ Set.Icc 0 T) : u t 2 ≤ 11.57 + 7 * σ + 3.04 * t := by
     have := growth_le (f := fun x => u x 2) (p := 3.04) (q := 0)
       (fun t ht => h.solves t ht 2) (fun t ht => ?_) t ht
     · norm_num at this h3 ⊢; linarith
@@ -718,13 +726,16 @@ theorem twoLoop_drop {T : ℝ} {u y : ℝ → Fin 3 → ℝ} (hT : T ∈ Set.Icc
       norm_num at *; linarith
   -- 第二步：把粗界代回，估计组合的导数
   have main := growth_le (f := fun x => 3 * u x 1 - 2 * u x 2 - u x 0)
-    (p := -2.4 - 0.0795 * 2.6) (q := 0.0795 * 0.0875)
+    (p := -2.4 - 0.0795 * (2.6 - 0.742 * σ)) (q := 0.0795 * 0.0875)
     (fun t ht => (((h.solves t ht 1).const_mul 3).sub ((h.solves t ht 2).const_mul 2)).sub
       (h.solves t ht 0)) (fun t ht => ?_) T ⟨hT0, le_rfl⟩
   · have a := hT.1
     have b := hT.2
-    norm_num at main a b ⊢
-    nlinarith [mul_nonneg (sub_nonneg.2 a) (sub_nonneg.2 b)]
+    have hd : 0 ≤ (T - (4.75 - σ)) * (2.6 - 0.742 * σ - 0.0875 * (T + (4.75 - σ))) :=
+      mul_nonneg (by linarith) (by norm_num at b s1 ⊢; linarith)
+    have := sq_nonneg σ
+    norm_num at main hd s1 ⊢
+    nlinarith
   · rw [e1, e2, e3]
     have hy := h.yukawa_nonneg t ht
     have t2 := tangent (m := 28.5) (by have := h.perturbative t ht 1; linarith) (by norm_num)
@@ -732,14 +743,22 @@ theorem twoLoop_drop {T : ℝ} {u y : ℝ → Fin 3 → ℝ} (hT : T ∈ Set.Icc
     have t3 := tangent (m := 18.5) (by have := h.perturbative t ht 2; linarith) (by norm_num)
       (b3 t ht)
     have t1 : 1 / u t 0 ≤ 1/23 := one_div_le_one_div_of_le (by norm_num) (b1 t ht)
-    have hR : 2.6 - 0.175 * t ≤ -174/25 * (1 / u t 0) + 258/5 * (1 / u t 1)
+    have hR : 2.6 - 0.742 * σ - 0.175 * t ≤ -174/25 * (1 / u t 0) + 258/5 * (1 / u t 1)
         + 132/5 * (1 / u t 2) - (24/5 * y t 0 + 36/5 * y t 1 + 12/5 * y t 2) := by
       have := hy 0; have := hy 2; have := ysum t ht; have := ht.1
       norm_num at *; linarith
     have h5 := ht.2.trans hT.2
-    have hpos : 0 ≤ 2.6 - 0.175 * t := by norm_num at h5 ⊢; linarith
+    have hpos : 0 ≤ 2.6 - 0.742 * σ - 0.175 * t := by norm_num at h5 ⊢; linarith
     have := mul_le_mul k1 hR hpos hk0.le
     norm_num at *; linarith
+
+/-- 从 1 TeV 起跑的特例。 -/
+theorem twoLoop_drop {T : ℝ} {u y : ℝ → Fin 3 → ℝ} (hT : T ∈ Set.Icc (4.75 : ℝ) 4.95)
+    (h : TwoLoopRun T u y) (h1 : 57.2 ≤ u 0 0) (h2 : u 0 1 ≤ 30.8) (h3 : u 0 2 ≤ 11.57) :
+    3 * u T 1 - 2 * u T 2 - u T 0 ≤ 3 * u 0 1 - 2 * u 0 2 - u 0 0 - 2.4 * T - 0.82 := by
+  have := twoLoop_drop_scale (σ := 0) (by norm_num) (by simpa using hT) h
+    (by simpa using h1) (by simpa using h2) (by simpa using h3)
+  norm_num at this ⊢; linarith
 
 /-- M_Z 处的输入，各取约两倍实验误差（出处同 `InRange`）。 -/
 def MeasuredAtMZ (A s g : ℝ) : Prop :=
@@ -873,7 +892,8 @@ L 是匹配能标，取在 (1–3) × 10¹⁶ GeV。 -/
 theorem tripletMass_log_le {A s g a5 L V Sig H : ℝ} {m : Fin 4 → ℝ} {u y : ℝ → Fin 3 → ℝ}
     (hin : MeasuredAtMZ A s g) (hL : L ∈ Set.Icc (1e16 : ℝ) 3e16)
     (hV : 0 < V) (hSig : 0 < Sig) (hH : 0 < H)
-    (hrun : TwoLoopRun (runLength L) u y) (hstart : ∀ i, u 0 i = startWithSpectrum A s g m i) (hm : SpectrumRange m)
+    (hrun : TwoLoopRun (runLength L) u y) (hstart : ∀ i, u 0 i = startWithSpectrum A s g m i)
+    (hm : SpectrumRange m)
     (hmatch : Matching 3 a5 (u (runLength L) 0) (u (runLength L) 1) (u (runLength L) 2)
       L L L V Sig H) :
     Real.log (H / 1000) ≤ 31.9 - 5/3 * Real.log (m 0 / m 1) + 2/3 * Real.log (m 2 / 1000)
@@ -1107,6 +1127,286 @@ theorem gauginoUnified_excluded {A s g a5 L V Sig H K tb : ℝ} {m : Fin 4 → �
     hH').trans_lt ?_
   unfold superKLimitKaon; norm_num
 
+/-! ## 8. 标量超粒子质量的下限
+
+第 6、7 节把标量超粒子固定在 1 TeV。这里让 M_S 在 1–100 TeV 内变动：
+M_S 以下用标准模型单圈加规范微子阈值，M_S 以上用双圈 MSSM。
+希格斯微子与重希格斯取质量 M_S（寿命公式 arXiv:1304.3651 式 (19) 要求 μ_H = M_S）。
+
+M_S 升高时 M_HC 的上限也升高，寿命随之增长，所以“寿命不低于实验下限”
+反过来给出 M_S 的下限。 -/
+
+/-- 从 S 跑到 L 对应的 t。 -/
+noncomputable def runFrom (S L : ℝ) : ℝ := Real.log (L / S) / (2 * Real.pi)
+
+/-- 能标 S 处的初值：标准模型单圈跑到 S，加上轻于（或重于）S 的粒子的单圈阈值。 -/
+noncomputable def startAtScale (A s g S : ℝ) (m : Fin 4 → ℝ) (i : Fin 3) : ℝ :=
+  startAtTeV A s g i - bSM i * (Real.log (S / 1000) / (2 * Real.pi))
+    - 1 / (2 * Real.pi) * ∑ p, (threshold p i : ℝ) * Real.log (S / m p)
+
+/-- S = 1 TeV 时回到第 7 节。 -/
+theorem startAtScale_TeV (A s g : ℝ) (m : Fin 4 → ℝ) :
+    startAtScale A s g 1000 m = startWithSpectrum A s g m := by
+  funext i; simp [startAtScale, startWithSpectrum]
+
+/-- 质量谱（GeV，assumed）：S 在 1–100 TeV，W 微子在 100 GeV 与 S 之间，
+胶微子不超过 3 S，希格斯微子与重希格斯等于 S。 -/
+structure HeavyScalars (S : ℝ) (m : Fin 4 → ℝ) : Prop where
+  scale : S ∈ Set.Icc (1000 : ℝ) 1e5
+  gluino : 0 < m 0 ∧ m 0 ≤ 3 * S
+  wino : 100 ≤ m 1 ∧ m 1 ≤ S
+  higgsino : m 2 = S
+  heavyHiggs : m 3 = S
+
+/-- 初值的展开，σ = ln(S / 1 TeV) / 2π。 -/
+theorem startAtScale_eq {A s g S : ℝ} {m : Fin 4 → ℝ} (h : HeavyScalars S m) :
+    startAtScale A s g S m 0 = startAtTeV A s g 0
+      - 41/10 * (1 / (2 * Real.pi) * Real.log (S / 1000)) ∧
+    startAtScale A s g S m 1 = startAtTeV A s g 1
+      + 19/6 * (1 / (2 * Real.pi) * Real.log (S / 1000))
+      - 4/3 * (1 / (2 * Real.pi) * Real.log (S / m 1)) ∧
+    startAtScale A s g S m 2 = startAtTeV A s g 2
+      + 7 * (1 / (2 * Real.pi) * Real.log (S / 1000))
+      - 2 * (1 / (2 * Real.pi) * Real.log (S / m 0)) := by
+  have hS : S ≠ 0 := by have := h.scale.1; linarith
+  refine ⟨?_, ?_, ?_⟩ <;>
+    simp [startAtScale, threshold, Fin.sum_univ_four, bSM_eq, h.higgsino, h.heavyHiggs, hS] <;>
+    ring
+
+/-- σ 与阈值对数的界，后面两个定理共用。 -/
+theorem heavyScalars_logs {S : ℝ} {m : Fin 4 → ℝ} (h : HeavyScalars S m) :
+    (0 ≤ Real.log (S / 1000) ∧ Real.log (S / 1000) ≤ 14/3) ∧ -(1.1 : ℝ) ≤ Real.log (S / m 0) ∧
+      (0 ≤ Real.log (S / m 1) ∧ Real.log (S / m 1) ≤ Real.log (S / 1000) + 2.334) := by
+  obtain ⟨⟨S1, S2⟩, ⟨c0, d0⟩, ⟨c1, d1⟩, -, -⟩ := h
+  have hS : 0 < S := by linarith
+  have h1 : 0 < m 1 := by linarith
+  refine ⟨⟨Real.log_nonneg (by linarith), ?_⟩, ?_, Real.log_nonneg ?_, ?_⟩
+  · have := log_le (x := 100) 14 3 (by norm_num) (by norm_num) (by norm_num)
+    have := Real.log_le_log (by positivity) (show S / 1000 ≤ 100 by norm_num at S2; linarith)
+    norm_num at *; linarith
+  · have := log_le (x := 3) 11 10 (by norm_num) (by norm_num) (by norm_num)
+    have := Real.log_le_log (by positivity) (show m 0 / S ≤ 3 by rwa [div_le_iff₀ hS])
+    rw [← inv_div, Real.log_inv]; norm_num at *; linarith
+  · rwa [le_div_iff₀ h1, one_mul]
+  · have := log_threshold_le c1
+    have e : S / m 1 = S / 1000 * (1000 / m 1) := by field_simp
+    rw [e, Real.log_mul (by positivity) (by positivity)]; linarith
+
+set_option exponentiation.threshold 400 in
+/-- **M_S 处的上限（对数形式）**：
+ln(M_HC / TeV) ≤ 31.9 + ln(M_S / TeV) - (5/3) ln(M_胶 / M_W微)。 -/
+theorem tripletMass_scale_log_le {A s g S a5 L V Sig H : ℝ} {m : Fin 4 → ℝ}
+    {u y : ℝ → Fin 3 → ℝ}
+    (hin : MeasuredAtMZ A s g) (hL : L ∈ Set.Icc (1e16 : ℝ) 3e16)
+    (hV : 0 < V) (hSig : 0 < Sig) (hH : 0 < H) (hm : HeavyScalars S m)
+    (hrun : TwoLoopRun (runFrom S L) u y) (hstart : ∀ i, u 0 i = startAtScale A s g S m i)
+    (hmatch : Matching 3 a5 (u (runFrom S L) 0) (u (runFrom S L) 1) (u (runFrom S L) 2)
+      L L L V Sig H) :
+    Real.log (H / 1000) ≤ 31.9 + Real.log (S / 1000) - 5/3 * Real.log (m 0 / m 1) := by
+  obtain ⟨B0, ⟨-, B1⟩, B2, BC⟩ := startAtTeV_bounds hin
+  obtain ⟨⟨x0, x1⟩, g0, ⟨g1, -⟩⟩ := heavyScalars_logs hm
+  obtain ⟨E0, E1, E2⟩ := startAtScale_eq (A := A) (s := s) (g := g) hm
+  have p1 := Real.pi_gt_d4
+  have p2 := Real.pi_lt_d4
+  have hpi := Real.pi_pos
+  have hL0 : 0 < L := by have := hL.1; norm_num at this; linarith
+  have hS0 : 0 < S := by have := hm.scale.1; linarith
+  have hm0 : 0 < m 0 := hm.gluino.1
+  have hm1 : 0 < m 1 := by have := hm.wino.1; linarith
+  have hTdef : runFrom S L = Real.log (L / S) / (2 * Real.pi) := rfl
+  set T := runFrom S L
+  set w := 1 / (2 * Real.pi) with hw
+  have w0 : 0 < w := by positivity
+  have w2 : w ≤ 0.1592 := by rw [hw, div_le_iff₀ (by positivity)]; norm_num at *; linarith
+  have hLS : Real.log (L / S) = Real.log (L / 1000) - Real.log (S / 1000) := by
+    rw [Real.log_div hL0.ne' hS0.ne', Real.log_div hL0.ne' (by norm_num),
+      Real.log_div hS0.ne' (by norm_num)]; ring
+  have hTw : T = w * Real.log (L / 1000) - w * Real.log (S / 1000) := by
+    rw [hTdef, hLS, hw]; ring
+  have l1 : 4.75 ≤ w * Real.log (L / 1000) := by
+    have h1 := le_log (x := 1e13) 299 10 (by norm_num) (by norm_num) (by norm_num)
+    have h2 := Real.log_le_log (by norm_num) (show (1e13 : ℝ) ≤ L / 1000 by
+      have := hL.1; norm_num at this ⊢; linarith)
+    rw [hw, one_div, le_inv_mul_iff₀ (by positivity)]; norm_num at *; linarith
+  have l2 : w * Real.log (L / 1000) ≤ 4.95 := by
+    have h1 := log_le (x := 3e13) 311 10 (by norm_num) (by norm_num) (by norm_num)
+    have h2 := Real.log_le_log (by positivity) (show L / 1000 ≤ (3e13 : ℝ) by
+      have := hL.2; norm_num at this ⊢; linarith)
+    rw [hw, one_div, inv_mul_le_iff₀ (by positivity)]; norm_num at *; linarith
+  have wx0 := mul_nonneg w0.le x0
+  have wx1 := mul_le_mul_of_nonneg_left x1 w0.le
+  have wg0 := mul_le_mul_of_nonneg_left g0 w0.le
+  have wg1 := mul_nonneg w0.le g1
+  have u0 := (hstart 0).trans E0
+  have u1 := (hstart 1).trans E1
+  have u2 := (hstart 2).trans E2
+  have drop := twoLoop_drop_scale (σ := w * Real.log (S / 1000))
+    ⟨wx0, by norm_num at *; linarith⟩
+    ⟨by rw [hTw]; linarith, by rw [hTw]; linarith⟩ hrun
+    (by rw [u0]; norm_num at *; linarith) (by rw [u1]; norm_num at *; linarith)
+    (by rw [u2]; norm_num at *; linarith)
+  have rel := triplet_relation hL0 hL0 hV hSig hH hmatch
+  rw [div_self hL0.ne', Real.log_one, mul_zero, sub_zero] at rel
+  have hsum : Real.log (H / 1000) = Real.log (H / L) + Real.log (L / 1000) := by
+    rw [← Real.log_mul (by positivity) (by positivity)]; congr 1; field_simp
+  have split : Real.log (m 0 / m 1) = Real.log (S / m 1) - Real.log (S / m 0) := by
+    rw [Real.log_div hm0.ne' hm1.ne', Real.log_div hS0.ne' hm1.ne',
+      Real.log_div hS0.ne' hm0.ne']; ring
+  have key : w * (12/5 * (Real.log (H / 1000) - Real.log (S / 1000))
+      + 4 * Real.log (m 0 / m 1) - 0.02 * Real.log (S / 1000)) ≤ 12.168 := by
+    have e : w * (12/5 * (Real.log (H / 1000) - Real.log (S / 1000))
+        + 4 * Real.log (m 0 / m 1) - 0.02 * Real.log (S / 1000)) =
+        w * (12/5 * Real.log (H / L)) + 2.4 * T + 4 * (w * Real.log (S / m 1))
+          - 4 * (w * Real.log (S / m 0)) - 0.02 * (w * Real.log (S / 1000)) := by
+      rw [hTw, hsum, split]; ring
+    rw [e, ← rel]
+    rw [u0, u1, u2] at drop
+    norm_num at *; linarith
+  rw [hw, one_div, inv_mul_le_iff₀ (by positivity)] at key
+  norm_num at *; linarith
+
+/-- 规范微子质量统一（在 S 处比较，含 4% 余量）时的质量比下限；
+S 越高，α₃ 与 α₂ 越接近，比值越小：ln 2.5 ≤ ln(M_胶 / M_W微) + 0.1 ln(S / TeV)。 -/
+theorem gluino_wino_ratio_scale {A s g S : ℝ} {m : Fin 4 → ℝ} {u : ℝ → Fin 3 → ℝ}
+    (hin : MeasuredAtMZ A s g) (hm : HeavyScalars S m)
+    (hstart : ∀ i, u 0 i = startAtScale A s g S m i) (hG : GauginoUnified m u) :
+    Real.log 2.5 ≤ Real.log (m 0 / m 1) + 0.1 * Real.log (S / 1000) := by
+  obtain ⟨-, ⟨B1, -⟩, B2, -⟩ := startAtTeV_bounds hin
+  obtain ⟨⟨x0, -⟩, g0, ⟨-, g1⟩⟩ := heavyScalars_logs hm
+  obtain ⟨-, E1, E2⟩ := startAtScale_eq (A := A) (s := s) (g := g) hm
+  have p1 := Real.pi_gt_d4
+  have hpi := Real.pi_pos
+  have hm0 : 0 < m 0 := hm.gluino.1
+  have hm1 : 0 < m 1 := by have := hm.wino.1; linarith
+  set w := 1 / (2 * Real.pi) with hw
+  have w0 : 0 < w := by positivity
+  have w2 : w ≤ 0.1592 := by rw [hw, div_le_iff₀ (by positivity)]; norm_num at *; linarith
+  have wx0 := mul_nonneg w0.le x0
+  have wx2 := mul_le_mul_of_nonneg_right w2 x0
+  have wg0 := mul_le_mul_of_nonneg_left g0 w0.le
+  have wg1 := mul_le_mul_of_nonneg_left g1 w0.le
+  have u1 := (hstart 1).trans E1
+  have u2 := (hstart 2).trans E2
+  have b1 : 30.18 ≤ u 0 1 := by rw [u1]; norm_num at *; linarith
+  have b2 : u 0 2 ≤ 11.57 * (1 + 0.6051 * (w * Real.log (S / 1000))) := by
+    rw [u2]; norm_num at *; linarith
+  have b3 : 1 + 0.6051 * (w * Real.log (S / 1000)) ≤ Real.exp (0.1 * Real.log (S / 1000)) := by
+    have := Real.add_one_le_exp (0.1 * Real.log (S / 1000))
+    norm_num at *; linarith
+  have t1 := mul_le_mul_of_nonneg_left b1 hm1.le
+  have t2 := mul_le_mul_of_nonneg_left
+    (b2.trans (mul_le_mul_of_nonneg_left b3 (by norm_num))) hm0.le
+  have hr : 2.5 ≤ m 0 / m 1 * Real.exp (0.1 * Real.log (S / 1000)) := by
+    rw [div_mul_eq_mul_div, le_div_iff₀ hm1]
+    unfold GauginoUnified at hG
+    norm_num at *; linarith
+  have := Real.log_le_log (by norm_num) hr
+  rwa [Real.log_mul (by positivity) (Real.exp_pos _).ne', Real.log_exp] at this
+
+/-- **M_HC 上限随 M_S 的变化**：M_HC ≤ 1.565 × 10¹⁶ GeV × (M_S / TeV)^(7/6)。 -/
+theorem tripletMass_scale {A s g S a5 L V Sig H : ℝ} {m : Fin 4 → ℝ} {u y : ℝ → Fin 3 → ℝ}
+    (hin : MeasuredAtMZ A s g) (hL : L ∈ Set.Icc (1e16 : ℝ) 3e16)
+    (hV : 0 < V) (hSig : 0 < Sig) (hH : 0 < H) (hm : HeavyScalars S m)
+    (hrun : TwoLoopRun (runFrom S L) u y) (hstart : ∀ i, u 0 i = startAtScale A s g S m i)
+    (hG : GauginoUnified m u)
+    (hmatch : Matching 3 a5 (u (runFrom S L) 0) (u (runFrom S L) 1) (u (runFrom S L) 2)
+      L L L V Sig H) : H ≤ 1.565e16 * (S / 1000) ^ (7/6 : ℝ) := by
+  have key := tripletMass_scale_log_le hin hL hV hSig hH hm hrun hstart hmatch
+  have hr := gluino_wino_ratio_scale hin hm hstart hG
+  have hX : 0 < S / 1000 := by have := hm.scale.1; linarith
+  have hP := Real.rpow_pos_of_pos hX (7/6)
+  -- 7.2 × (2/5)^(5/3) ≤ 1.565
+  have c : 3 * (Real.log 7.2e13 - Real.log 1.565e13) ≤ 5 * Real.log 2.5 := by
+    rw [← Real.log_div (by norm_num) (by norm_num)]
+    have := Real.log_le_log (by norm_num)
+      (show ((7.2e13 / 1.565e13 : ℝ)) ^ 3 ≤ (2.5 : ℝ) ^ 5 by norm_num)
+    rw [Real.log_pow, Real.log_pow] at this
+    exact_mod_cast this
+  have h1 := log_7213
+  have : H / 1000 ≤ 1.565e13 * (S / 1000) ^ (7/6 : ℝ) := by
+    refine (Real.log_le_log_iff (by positivity) (by positivity)).1 ?_
+    rw [Real.log_mul (by norm_num) hP.ne', Real.log_rpow hX]
+    linarith
+  rw [div_le_iff₀ (by norm_num)] at this
+  calc H ≤ _ := this
+    _ = _ := by ring
+
+/-- 本节各定理共同的前提：一个质量谱、一个双圈解和一组阈值匹配的重粒子质量。 -/
+structure UnifiedModel (S H : ℝ) : Prop where
+  exists_run : ∃ (A s g a5 L V Sig : ℝ) (m : Fin 4 → ℝ) (u y : ℝ → Fin 3 → ℝ),
+    MeasuredAtMZ A s g ∧ L ∈ Set.Icc (1e16 : ℝ) 3e16 ∧ 0 < V ∧ 0 < Sig ∧ 0 < H ∧
+    HeavyScalars S m ∧ TwoLoopRun (runFrom S L) u y ∧
+    (∀ i, u 0 i = startAtScale A s g S m i) ∧ GauginoUnified m u ∧
+    Matching 3 a5 (u (runFrom S L) 0) (u (runFrom S L) 1) (u (runFrom S L) 2) L L L V Sig H
+
+/-- **实验对 M_S 的要求**：若 p → K⁺ν̄ 的寿命不低于实验下限，则
+K sin⁴2β (M_S / TeV)^(13/3) > 60。不使用 `tripletMassMax`。 -/
+theorem scalar_mass_criterion {S H K tb : ℝ} (hM : UnifiedModel S H) (hK : 0 ≤ K)
+    (h : superKLimitKaon ≤ lifetimeKaon K tb S H) :
+    60 < K * sin2beta tb ^ 4 * (S / 1000) ^ (13/3 : ℝ) := by
+  obtain ⟨A, s, g, a5, L, V, Sig, m, u, y, hin, hL, hV, hSig, hH, hm, hrun, hstart, hG, hmatch⟩ :=
+    hM.exists_run
+  have hb := tripletMass_scale hin hL hV hSig hH hm hrun hstart hG hmatch
+  have hX : 0 < S / 1000 := by have := hm.scale.1; linarith
+  have e : (S / 1000) ^ (13/3 : ℝ) = (S / 1000) ^ 2 * ((S / 1000) ^ (7/6 : ℝ)) ^ 2 := by
+    rw [← Real.rpow_natCast, ← Real.rpow_natCast, ← Real.rpow_mul hX.le, ← Real.rpow_add hX]
+    norm_num
+  have h1 : lifetimeKaon K tb S H ≤
+      9.8e31 * (K * sin2beta tb ^ 4 * (S / 1000) ^ (13/3 : ℝ)) := by
+    have hsq : H ^ 2 ≤ (1.565e16 * (S / 1000) ^ (7/6 : ℝ)) ^ 2 := by gcongr
+    have hc : 0 ≤ K * sin2beta tb ^ 4 * (S / 1000) ^ 2 := by positivity
+    have := mul_le_mul_of_nonneg_left hsq hc
+    have h0 : 0 ≤ K * sin2beta tb ^ 4 * (S / 1000) ^ 2 * ((S / 1000) ^ (7/6 : ℝ)) ^ 2 := by
+      positivity
+    rw [e]
+    unfold lifetimeKaon
+    ring_nf at this h0 ⊢
+    linarith
+  unfold superKLimitKaon at h
+  norm_num at h h1 ⊢
+  linarith
+
+/-- 由判据读出 M_S 的下限：若 K sin⁴2β ≤ c 且 c³ a¹³ ≤ 60³，则 M_S > a TeV。 -/
+theorem scalar_mass_gt {S H K tb a c : ℝ} (hM : UnifiedModel S H) (hK : 0 ≤ K)
+    (h : superKLimitKaon ≤ lifetimeKaon K tb S H) (ha : 0 ≤ a) (hc0 : 0 ≤ c)
+    (hc : K * sin2beta tb ^ 4 ≤ c) (hac : c ^ 3 * a ^ 13 ≤ 60 ^ 3) : 1000 * a < S := by
+  have h1 := scalar_mass_criterion hM hK h
+  by_contra hlt
+  have hS : 0 ≤ S / 1000 := by
+    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hm, _⟩ := hM.exists_run
+    have := hm.scale.1; linarith
+  have hx : S / 1000 ≤ a := by have := not_lt.1 hlt; linarith
+  have h2 : K * sin2beta tb ^ 4 * (S / 1000) ^ (13/3 : ℝ) ≤ c * a ^ (13/3 : ℝ) := by gcongr
+  have e : (a ^ (13/3 : ℝ)) ^ 3 = a ^ 13 := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul ha, ← Real.rpow_natCast]; norm_num
+  have h3 : c * a ^ (13/3 : ℝ) ≤ 60 := by
+    refine le_of_pow_le_pow_left₀ (n := 3) (by norm_num) (by norm_num) ?_
+    rw [mul_pow, e]; exact hac
+  linarith
+
+/-- **标量超粒子质量的下限**（K ≤ 1，M_S ∈ 1–100 TeV）：实验要求
+任意 tan β 时 M_S > 2.5 TeV；tan β ≥ 5 时 M_S > 6 TeV；tan β ≥ 10 时 M_S > 11 TeV。 -/
+theorem scalar_mass_lower_bound {S H K tb : ℝ} (hM : UnifiedModel S H)
+    (hK : K ∈ Set.Icc (0 : ℝ) 1) (htb : 0 ≤ tb)
+    (h : superKLimitKaon ≤ lifetimeKaon K tb S H) :
+    2500 < S ∧ (5 ≤ tb → 6000 < S) ∧ (10 ≤ tb → 11000 < S) := by
+  have h0 := sin2beta_nonneg htb
+  have aux {q : ℝ} (hq : sin2beta tb ≤ q) : K * sin2beta tb ^ 4 ≤ q ^ 4 := by
+    calc K * sin2beta tb ^ 4 ≤ 1 * q ^ 4 := by gcongr; exact hK.2
+      _ = _ := one_mul _
+  refine ⟨?_, fun h5 => ?_, fun h10 => ?_⟩
+  · have := scalar_mass_gt (a := 2.5) hM hK.1 h (by norm_num) (by norm_num)
+      (aux (sin2beta_le_one tb)) (by norm_num)
+    norm_num at this ⊢; linarith
+  · have hq : sin2beta tb ≤ 5/13 := by
+      rw [sin2beta, div_le_iff₀ (by positivity)]; nlinarith
+    have := scalar_mass_gt (a := 6) hM hK.1 h (by norm_num) (by norm_num) (aux hq) (by norm_num)
+    linarith
+  · have hq : sin2beta tb ≤ 20/101 := by
+      rw [sin2beta, div_le_iff₀ (by positivity)]; nlinarith
+    have := scalar_mass_gt (a := 11) hM hK.1 h (by norm_num) (by norm_num) (aux hq) (by norm_num)
+    linarith
+
 end GrandUnification
 
 #print axioms GrandUnification.not_settled_by_logic
@@ -1142,3 +1442,9 @@ end GrandUnification
 #print axioms GrandUnification.gaugino_invariant
 #print axioms GrandUnification.gluino_wino_ratio
 #print axioms GrandUnification.gauginoUnified_excluded
+#print axioms GrandUnification.twoLoop_drop_scale
+#print axioms GrandUnification.tripletMass_scale_log_le
+#print axioms GrandUnification.gluino_wino_ratio_scale
+#print axioms GrandUnification.tripletMass_scale
+#print axioms GrandUnification.scalar_mass_criterion
+#print axioms GrandUnification.scalar_mass_lower_bound

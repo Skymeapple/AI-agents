@@ -100,6 +100,28 @@ class CommercialProfile:
         levels = [t for t, p in self.trl.probabilities.items() if p > 0]
         return [s for s in self.stage_path if any(s.applies_from(t) for t in levels)]
 
+    def investable_trl(self) -> tuple[dict[int, float], float]:
+        """The TRL belief restricted to levels with development still ahead.
+
+        Returns the renormalised probabilities and the probability mass left
+        out. A level with no stage ahead describes a finished technology. The
+        deal terms are an early-stage price, so a draw starting there would
+        value a finished technology bought at that price -- not the investment
+        being modelled, and at a multiple large enough to dominate the mean.
+        The simulation is therefore conditional on development remaining, and
+        the mass set aside is reported rather than dropped silently.
+        """
+        ahead = {
+            level: p
+            for level, p in self.trl.probabilities.items()
+            if p > 0 and any(s.applies_from(level) for s in self.stage_path)
+        }
+        kept = sum(ahead.values())
+        if kept <= 0:
+            return {}, 1.0
+        total = sum(self.trl.probabilities.values())
+        return {level: p / kept for level, p in ahead.items()}, 1.0 - kept / total
+
     def stage_reach_probability(self, stage: Stage) -> float:
         """Probability, under the TRL belief, that ``stage`` is still ahead."""
         if not self.stage_path:
@@ -112,12 +134,14 @@ class CommercialProfile:
         """Chance of reaching market, averaged over the TRL belief.
 
         :meth:`cumulative_probability` answers for the modal TRL only. This is
-        the figure the simulation's success rate converges to.
+        the figure the simulation's success rate converges to, so like the
+        simulation it is conditional on development remaining (see
+        :meth:`investable_trl`).
         """
         if not self.stage_path:
             return self.cumulative_probability()
         total = 0.0
-        for level, weight in self.trl.probabilities.items():
+        for level, weight in self.investable_trl()[0].items():
             chance = 1.0
             for stage in self.stage_path:
                 if stage.applies_from(level):

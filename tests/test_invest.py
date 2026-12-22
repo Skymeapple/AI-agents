@@ -489,3 +489,43 @@ def test_sensitivity_is_stable_across_repeated_and_differently_sized_requests():
     # A caller trimming its copy must not corrupt later answers.
     result.sensitivity(top=50).clear()
     assert result.sensitivity(top=50) == everything
+
+
+def test_draws_with_no_development_stage_left_are_excluded():
+    """A finished technology at an early-stage price is not what is modelled.
+
+    The belief puts 20% on TRL 9, where no stage remains. Those worlds would
+    cost nothing, always reach market, and hand the entry cheque a multiple
+    that swamps the mean. The simulation is conditional on development
+    remaining, and reports the mass it set aside.
+    """
+    stages = [_stage("Plant", 1, 9, 2.0, 300.0e6, 0.5)]
+    result = _simulate(_profile(stages, {4: 0.8, 9: 0.2}))
+    assert set(np.unique(result.starting_trl)) == {4}
+    assert result.excluded_readiness == pytest.approx(0.2)
+    # Every draw paid for the stage, and none reached market without passing it.
+    assert (result.total_spend == 300.0e6).all()
+    assert result.expected_success_rate() == pytest.approx(0.5)
+
+
+def test_the_remaining_belief_keeps_its_proportions():
+    stages = [
+        _stage("Pilot", 1, 7, 4.0, 100.0e6, 1.0),
+        _stage("Plant", 7, 9, 2.0, 300.0e6, 1.0),
+    ]
+    profile = _profile(stages, {3: 0.3, 7: 0.3, 9: 0.4})
+    result = _simulate(profile)
+    assert (result.starting_trl == 3).mean() == pytest.approx(0.5, abs=0.02)
+    assert result.excluded_readiness == pytest.approx(0.4)
+    assert result.success_rate == pytest.approx(profile.expected_success_probability())
+
+
+def test_nothing_is_excluded_when_every_level_has_a_stage_ahead():
+    stages = [_stage("Plant", 1, 9, 2.0, 300.0e6, 0.5)]
+    assert _simulate(_profile(stages, {4: 1.0})).excluded_readiness == 0.0
+
+
+def test_a_belief_with_no_stage_ahead_anywhere_cannot_be_simulated():
+    stages = [_stage("Plant", 1, 9, 2.0, 300.0e6, 0.5)]
+    with pytest.raises(ValueError, match="nothing to simulate"):
+        _simulate(_profile(stages, {9: 1.0}))

@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Two facts written by hand}
+\begin{document}
+\maketitle
+
+This paper was typed by a person, not generated. It uses ordinary theorem
+and proof environments. The converter reads each sentence of a proof as one
+step.
+
+\begin{lemma}[double\_le]
+Let $n$ be a natural number. Then $n \leq 2 \cdot n$.
+\end{lemma}
+\begin{proof}
+This follows by linear arithmetic.
+\end{proof}
+
+\begin{theorem}[sum\_comm\_example]
+Let $a$ and $b$ be natural numbers. Suppose $a \leq b$ (\texttt{h}). Then $a + 0 \leq 0 + b$.
+\end{theorem}
+\begin{proof}
+Rewrite with \texttt{Nat.add\_zero}, \texttt{Nat.zero\_add}. This is exactly \texttt{h}.
+\end{proof}
+
+\begin{theorem}[needs\_an\_idea]
+Let $m$ be a natural number. Then $m \cdot m \geq m$.
+\end{theorem}
+\begin{proof}
+A moment's thought about the two cases shows the claim.
+\end{proof}
+\end{document}

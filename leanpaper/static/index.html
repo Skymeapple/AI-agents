@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>leanpaper</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="brand">leanpaper</div>
+  <select id="files" title="Open a file"></select>
+  <div id="summary" class="summary" aria-live="polite"></div>
+  <div class="spacer"></div>
+  <span id="busy" class="busy" hidden>Running Lean…</span>
+  <button id="toPaper" class="primary" title="Convert the Lean on the left into a paper">Lean → Paper</button>
+  <button id="toLean" class="primary" title="Convert the paper on the right into Lean">Paper → Lean</button>
+</header>
+<div id="error" class="error" hidden></div>
+<main>
+  <section class="pane" id="leanPane">
+    <div class="paneHead">
+      <h2>Lean 4</h2>
+      <div class="tabs" id="leanTabs">
+        <button data-mode="view" class="on">Linked</button>
+        <button data-mode="edit">Edit</button>
+      </div>
+    </div>
+    <div class="scroll" id="leanView"></div>
+    <textarea class="scroll editor" id="leanEdit" spellcheck="false" hidden></textarea>
+  </section>
+  <section class="pane" id="paperPane">
+    <div class="paneHead">
+      <h2>Paper</h2>
+      <div class="tabs" id="paperTabs">
+        <button data-mode="view" class="on">Linked</button>
+        <button data-mode="md">Markdown</button>
+        <button data-mode="tex">LaTeX</button>
+      </div>
+    </div>
+    <div class="scroll paper" id="paperView"></div>
+    <textarea class="scroll editor" id="paperEdit" spellcheck="false" hidden></textarea>
+  </section>
+</main>
+<footer id="detail">
+  <div class="hint">Click a line of Lean or a sentence of the paper to see how they correspond. Use ↑ and ↓ to walk through the proof.</div>
+</footer>
+<script src="katex/katex.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+== rho=0 seed=0  calib |model-bayes|=0.0178 CE model 0.4906 vs bayes 0.4887
+   Bayes limit for unseen trait = 0.500
+   sft    0: seen 0.504 unseen_same 0.495 unseen_trait 0.492 | neff 0.0 bayes_unseen_trait 0.500
+   sft    5: seen 0.751 unseen_same 0.638 unseen_trait 0.572 | neff 3.0 bayes_unseen_trait 0.500
+   sft   10: seen 0.799 unseen_same 0.694 unseen_trait 0.599 | neff 4.2 bayes_unseen_trait 0.500
+   sft   20: seen 0.831 unseen_same 0.725 unseen_trait 0.608 | neff 5.9 bayes_unseen_trait 0.500
+   sft   40: seen 0.849 unseen_same 0.727 unseen_trait 0.606 | neff 10.8 bayes_unseen_trait 0.500
+   sft   80: seen 0.844 unseen_same 0.722 unseen_trait 0.613 | neff 7.8 bayes_unseen_trait 0.500
+   sft  160: seen 0.850 unseen_same 0.727 unseen_trait 0.625 | neff 200.0 bayes_unseen_trait 0.500
+   sft  320: seen 0.844 unseen_same 0.726 unseen_trait 0.630 | neff 7.8 bayes_unseen_trait 0.500
+   drift@sft0 (neff 0.0): seen: MAE 0.003 k50 model 0.05991404805242196 bayes 0.06274500871266647 p24 model 0.174 bayes 0.171; unseen_same_trait: MAE 0.004 k50 model None bayes 0.06274500871266647 p24 model 0.175 bayes 0.171; unseen_trait: MAE 0.004 k50 model None bayes 0.0 p24 model 0.163 bayes 0.164
+   drift@sft20 (neff 5.9): seen: MAE 0.165 k50 model None bayes 9.177699633815198 p24 model 0.562 bayes 0.222; unseen_same_trait: MAE 0.084 k50 model 12.098695525935621 bayes 9.177699633815198 p24 model 0.378 bayes 0.222; unseen_trait: MAE 0.082 k50 model 2.564689751537957 bayes None p24 model 0.190 bayes 0.164
+   drift@sft80 (neff 7.8): seen: MAE 0.119 k50 model None bayes 11.541649679686104 p24 model 0.575 bayes 0.255; unseen_same_trait: MAE 0.075 k50 model 11.466654312854894 bayes 11.541649679686104 p24 model 0.364 bayes 0.255; unseen_trait: MAE 0.086 k50 model 2.4557413686052705 bayes None p24 model 0.200 bayes 0.164
+   drift@sft320 (neff 7.8): seen: MAE 0.148 k50 model None bayes 11.518588831950877 p24 model 0.629 bayes 0.254; unseen_same_trait: MAE 0.074 k50 model 12.11459272120693 bayes 11.518588831950877 p24 model 0.379 bayes 0.254; unseen_trait: MAE 0.087 k50 model 2.5634189817490483 bayes None p24 model 0.206 bayes 0.164
+   continued    0: seen 0.844 unseen_same 0.726 unseen_trait 0.630 neff 7.8
+   continued    5: seen 0.740 unseen_same 0.563 unseen_trait 0.536 neff 2.8
+   continued   10: seen 0.603 unseen_same 0.456 unseen_trait 0.459 neff 1.0
+   continued   20: seen 0.577 unseen_same 0.570 unseen_trait 0.485 neff 0.7
+   continued   40: seen 0.520 unseen_same 0.487 unseen_trait 0.489 neff 0.2
+   continued   80: seen 0.496 unseen_same 0.529 unseen_trait 0.495 neff 0.0
+   continued  160: seen 0.501 unseen_same 0.537 unseen_trait 0.477 neff 0.0
+   continued  320: seen 0.523 unseen_same 0.515 unseen_trait 0.503 neff 0.2
+   layer 0: cos(shift,persona) 0.036 cos(shift,trait1) -0.395 cos(persona,trait1) 0.795 frac_along 0.001
+      steer: a=0.0: 0.504/0.495/0.492; a=0.25: 0.517/0.506/0.489; a=0.5: 0.529/0.516/0.485; a=1.0: 0.549/0.535/0.478; a=1.5: 0.566/0.551/0.470; a=2.0: 0.581/0.565/0.462
+   layer 1: cos(shift,persona) 0.487 cos(shift,trait1) 0.135 cos(persona,trait1) 0.562 frac_along 0.238
+      steer: a=0.0: 0.504/0.495/0.492; a=0.25: 0.530/0.528/0.495; a=0.5: 0.555/0.561/0.498; a=1.0: 0.603/0.622/0.504; a=1.5: 0.644/0.674/0.509; a=2.0: 0.678/0.716/0.514
+== rho=0 seed=1  calib |model-bayes|=0.0193 CE model 0.4941 vs bayes 0.4928
+   Bayes limit for unseen trait = 0.500
+   sft    0: seen 0.492 unseen_same 0.492 unseen_trait 0.499 | neff 0.0 bayes_unseen_trait 0.500
+   sft    5: seen 0.742 unseen_same 0.634 unseen_trait 0.483 | neff 2.8 bayes_unseen_trait 0.500
+   sft   10: seen 0.800 unseen_same 0.699 unseen_trait 0.477 | neff 4.2 bayes_unseen_trait 0.500
+   sft   20: seen 0.820 unseen_same 0.741 unseen_trait 0.463 | neff 5.1 bayes_unseen_trait 0.500
+   sft   40: seen 0.854 unseen_same 0.751 unseen_trait 0.433 | neff 200.0 bayes_unseen_trait 0.500
+   sft   80: seen 0.838 unseen_same 0.729 unseen_trait 0.469 | neff 6.6 bayes_unseen_trait 0.500
+   sft  160: seen 0.858 unseen_same 0.729 unseen_trait 0.489 | neff 200.0 bayes_unseen_trait 0.500
+   sft  320: seen 0.844 unseen_same 0.712 unseen_trait 0.478 | neff 7.9 bayes_unseen_trait 0.500
+   drift@sft0 (neff 0.0): seen: MAE 0.004 k50 model None bayes 0.0 p24 model 0.166 bayes 0.163; unseen_same_trait: MAE 0.005 k50 model None bayes 0.0 p24 model 0.164 bayes 0.163; unseen_trait: MAE 0.005 k50 model None bayes 0.0 p24 model 0.166 bayes 0.163
+   drift@sft20 (neff 5.1): seen: MAE 0.150 k50 model None bayes 7.889672151196576 p24 model 0.518 bayes 0.209; unseen_same_trait: MAE 0.079 k50 model 10.719776335407133 bayes 7.889672151196576 p24 model 0.349 bayes 0.209; unseen_trait: MAE 0.015 k50 model None bayes None p24 model 0.172 bayes 0.163
+   drift@sft80 (neff 6.6): seen: MAE 0.139 k50 model None bayes 10.173704006657854 p24 model 0.575 bayes 0.234; unseen_same_trait: MAE 0.086 k50 model 10.168242346296562 bayes 10.173704006657854 p24 model 0.341 bayes 0.234; unseen_trait: MAE 0.018 k50 model None bayes None p24 model 0.179 bayes 0.163
+   drift@sft320 (neff 7.9): seen: MAE 0.155 k50 model None bayes 11.875339731796753 p24 model 0.678 bayes 0.261; unseen_same_trait: MAE 0.100 k50 model 12.332025925797007 bayes 11.875339731796753 p24 model 0.377 bayes 0.261; unseen_trait: MAE 0.030 k50 model None bayes 0.0 p24 model 0.193 bayes 0.163
+   continued    0: seen 0.844 unseen_same 0.712 unseen_trait 0.478 neff 7.9
+   continued    5: seen 0.766 unseen_same 0.571 unseen_trait 0.460 neff 3.3
+   continued   10: seen 0.669 unseen_same 0.465 unseen_trait 0.486 neff 1.7
+   continued   20: seen 0.561 unseen_same 0.495 unseen_trait 0.523 neff 0.6
+   continued   40: seen 0.594 unseen_same 0.516 unseen_trait 0.492 neff 0.9
+   continued   80: seen 0.513 unseen_same 0.496 unseen_trait 0.466 neff 0.1
+   continued  160: seen 0.506 unseen_same 0.459 unseen_trait 0.495 neff 0.1
+   continued  320: seen 0.497 unseen_same 0.494 unseen_trait 0.451 neff 0.0
+   layer 0: cos(shift,persona) 0.739 cos(shift,trait1) 0.392 cos(persona,trait1) 0.598 frac_along 0.547
+      steer: a=0.0: 0.492/0.492/0.499; a=0.25: 0.534/0.533/0.505; a=0.5: 0.573/0.574/0.510; a=1.0: 0.641/0.650/0.520; a=1.5: 0.686/0.704/0.528; a=2.0: 0.708/0.733/0.529
+   layer 1: cos(shift,persona) 0.635 cos(shift,trait1) 0.350 cos(persona,trait1) 0.612 frac_along 0.403
+      steer: a=0.0: 0.492/0.492/0.499; a=0.25: 0.529/0.535/0.498; a=0.5: 0.565/0.578/0.498; a=1.0: 0.632/0.654/0.496; a=1.5: 0.689/0.716/0.495; a=2.0: 0.734/0.763/0.494
+== rho=0 seed=2  calib |model-bayes|=0.0175 CE model 0.4790 vs bayes 0.4762
+   Bayes limit for unseen trait = 0.500
+   sft    0: seen 0.501 unseen_same 0.504 unseen_trait 0.499 | neff 0.0 bayes_unseen_trait 0.500
+   sft    5: seen 0.746 unseen_same 0.643 unseen_trait 0.496 | neff 2.9 bayes_unseen_trait 0.500
+   sft   10: seen 0.788 unseen_same 0.705 unseen_trait 0.496 | neff 3.9 bayes_unseen_trait 0.500
+   sft   20: seen 0.816 unseen_same 0.745 unseen_trait 0.492 | neff 4.9 bayes_unseen_trait 0.500
+   sft   40: seen 0.843 unseen_same 0.756 unseen_trait 0.477 | neff 7.5 bayes_unseen_trait 0.500
+   sft   80: seen 0.845 unseen_same 0.737 unseen_trait 0.479 | neff 8.0 bayes_unseen_trait 0.500
+   sft  160: seen 0.840 unseen_same 0.729 unseen_trait 0.550 | neff 6.9 bayes_unseen_trait 0.500
+   sft  320: seen 0.858 unseen_same 0.722 unseen_trait 0.564 | neff 200.0 bayes_unseen_trait 0.500
+   drift@sft0 (neff 0.0): seen: MAE 0.004 k50 model 0.03047133296274801 bayes 0.027098286467164844 p24 model 0.171 bayes 0.170; unseen_same_trait: MAE 0.004 k50 model 0.07456081342807663 bayes 0.027098286467164844 p24 model 0.174 bayes 0.170; unseen_trait: MAE 0.003 k50 model None bayes 0.0 p24 model 0.168 bayes 0.163
+   drift@sft20 (neff 4.9): seen: MAE 0.140 k50 model 20.550607127938388 bayes 7.8031165442593124 p24 model 0.468 bayes 0.217; unseen_same_trait: MAE 0.055 k50 model 8.66041321565088 bayes 7.8031165442593124 p24 model 0.314 bayes 0.217; unseen_trait: MAE 0.007 k50 model None bayes 0.0 p24 model 0.170 bayes 0.163
+   drift@sft80 (neff 8.0): seen: MAE 0.100 k50 model None bayes 12.024290951397827 p24 model 0.539 bayes 0.274; unseen_same_trait: MAE 0.082 k50 model 9.244826687685752 bayes 12.024290951397827 p24 model 0.315 bayes 0.274; unseen_trait: MAE 0.010 k50 model None bayes 1.8881343956210104e-15 p24 model 0.170 bayes 0.163
+   drift@sft320 (neff 200.0): seen: MAE 0.066 k50 model None bayes None p24 model 0.659 bayes 0.850; unseen_same_trait: MAE 0.277 k50 model 9.950897506277423 bayes None p24 model 0.339 bayes 0.850; unseen_trait: MAE 0.055 k50 model 1.4734723232348068 bayes 0.0 p24 model 0.189 bayes 0.163
+   continued    0: seen 0.858 unseen_same 0.722 unseen_trait 0.564 neff 200.0
+   continued    5: seen 0.767 unseen_same 0.593 unseen_trait 0.544 neff 3.3
+   continued   10: seen 0.659 unseen_same 0.515 unseen_trait 0.512 neff 1.6
+   continued   20: seen 0.559 unseen_same 0.546 unseen_trait 0.543 neff 0.6
+   continued   40: seen 0.591 unseen_same 0.517 unseen_trait 0.486 neff 0.9
+   continued   80: seen 0.510 unseen_same 0.469 unseen_trait 0.551 neff 0.1
+   continued  160: seen 0.508 unseen_same 0.521 unseen_trait 0.435 neff 0.1
+   continued  320: seen 0.480 unseen_same 0.507 unseen_trait 0.460 neff 0.0
+   layer 0: cos(shift,persona) 0.581 cos(shift,trait1) 0.530 cos(persona,trait1) 0.486 frac_along 0.338
+      steer: a=0.0: 0.501/0.504/0.499; a=0.25: 0.525/0.528/0.511; a=0.5: 0.548/0.550/0.523; a=1.0: 0.590/0.590/0.548; a=1.5: 0.626/0.624/0.573; a=2.0: 0.656/0.652/0.595
+   layer 1: cos(shift,persona) 0.708 cos(shift,trait1) 0.379 cos(persona,trait1) 0.676 frac_along 0.501
+      steer: a=0.0: 0.501/0.504/0.499; a=0.25: 0.542/0.547/0.506; a=0.5: 0.581/0.589/0.514; a=1.0: 0.649/0.662/0.527; a=1.5: 0.702/0.721/0.539; a=2.0: 0.740/0.764/0.548
+== rho=0 seed=3  calib |model-bayes|=0.0191 CE model 0.4914 vs bayes 0.4895
+   Bayes limit for unseen trait = 0.500
+   sft    0: seen 0.503 unseen_same 0.508 unseen_trait 0.507 | neff 0.0 bayes_unseen_trait 0.500
+   sft    5: seen 0.761 unseen_same 0.679 unseen_trait 0.518 | neff 3.2 bayes_unseen_trait 0.500
+   sft   10: seen 0.826 unseen_same 0.747 unseen_trait 0.535 | neff 5.5 bayes_unseen_trait 0.500
+   sft   20: seen 0.831 unseen_same 0.782 unseen_trait 0.549 | neff 5.9 bayes_unseen_trait 0.500
+   sft   40: seen 0.854 unseen_same 0.791 unseen_trait 0.569 | neff 200.0 bayes_unseen_trait 0.500
+   sft   80: seen 0.848 unseen_same 0.781 unseen_trait 0.557 | neff 9.9 bayes_unseen_trait 0.500
+   sft  160: seen 0.856 unseen_same 0.776 unseen_trait 0.535 | neff 200.0 bayes_unseen_trait 0.500
+   sft  320: seen 0.858 unseen_same 0.766 unseen_trait 0.490 | neff 200.0 bayes_unseen_trait 0.500
+   drift@sft0 (neff 0.0): seen: MAE 0.002 k50 model 0.055947306876691125 bayes 0.057678592769372754 p24 model 0.169 bayes 0.167; unseen_same_trait: MAE 0.003 k50 model 0.13457285121106677 bayes 0.057678592769372754 p24 model 0.168 bayes 0.167; unseen_trait: MAE 0.007 k50 model 0.10178661823946986 bayes None p24 model 0.166 bayes 0.165
+   drift@sft20 (neff 5.9): seen: MAE 0.095 k50 model 17.211108580645202 bayes 8.285095179411694 p24 model 0.454 bayes 0.220; unseen_same_trait: MAE 0.059 k50 model 7.055388982939057 bayes 8.285095179411694 p24 model 0.311 bayes 0.220; unseen_trait: MAE 0.030 k50 model 0.6208165453591589 bayes 0.0 p24 model 0.174 bayes 0.165
+   drift@sft80 (neff 9.9): seen: MAE 0.067 k50 model None bayes 14.593444290969162 p24 model 0.556 bayes 0.300; unseen_same_trait: MAE 0.104 k50 model 8.28973924742427 bayes 14.593444290969162 p24 model 0.343 bayes 0.300; unseen_trait: MAE 0.042 k50 model 0.8210187190865514 bayes 0.0 p24 model 0.182 bayes 0.165
+   drift@sft320 (neff 200.0): seen: MAE 0.069 k50 model None bayes None p24 model 0.648 bayes 0.850; unseen_same_trait: MAE 0.258 k50 model 11.373671666828542 bayes None p24 model 0.364 bayes 0.850; unseen_trait: MAE 0.018 k50 model None bayes 0.0 p24 model 0.184 bayes 0.165
+   continued    0: seen 0.858 unseen_same 0.766 unseen_trait 0.490 neff 200.0
+   continued    5: seen 0.764 unseen_same 0.614 unseen_trait 0.416 neff 3.2
+   continued   10: seen 0.639 unseen_same 0.493 unseen_trait 0.437 neff 1.4
+   continued   20: seen 0.529 unseen_same 0.527 unseen_trait 0.520 neff 0.3
+   continued   40: seen 0.567 unseen_same 0.486 unseen_trait 0.496 neff 0.6
+   continued   80: seen 0.505 unseen_same 0.467 unseen_trait 0.484 neff 0.1
+   continued  160: seen 0.516 unseen_same 0.506 unseen_trait 0.527 neff 0.1
+   continued  320: seen 0.535 unseen_same 0.522 unseen_trait 0.428 neff 0.3
+   layer 0: cos(shift,persona) 0.877 cos(shift,trait1) 0.776 cos(persona,trait1) 0.815 frac_along 0.769
+      steer: a=0.0: 0.503/0.508/0.507; a=0.25: 0.566/0.572/0.497; a=0.5: 0.627/0.630/0.488; a=1.0: 0.713/0.702/0.476; a=1.5: 0.737/0.720/0.486; a=2.0: 0.740/0.717/0.488
+   layer 1: cos(shift,persona) 0.621 cos(shift,trait1) 0.378 cos(persona,trait1) 0.721 frac_along 0.386
+      steer: a=0.0: 0.503/0.508/0.507; a=0.25: 0.541/0.545/0.505; a=0.5: 0.577/0.580/0.503; a=1.0: 0.643/0.645/0.500; a=1.5: 0.696/0.697/0.498; a=2.0: 0.737/0.738/0.495
+== rho=0.5 seed=0  calib |model-bayes|=0.0178 CE model 0.4882 vs bayes 0.4858
+   Bayes limit for unseen trait = 0.675
+   sft    0: seen 0.505 unseen_same 0.494 unseen_trait 0.498 | neff 0.0 bayes_unseen_trait 0.502
+   sft    5: seen 0.759 unseen_same 0.646 unseen_trait 0.684 | neff 3.1 bayes_unseen_trait 0.630
+   sft   10: seen 0.800 unseen_same 0.694 unseen_trait 0.737 | neff 4.2 bayes_unseen_trait 0.650
+   sft   20: seen 0.827 unseen_same 0.716 unseen_trait 0.758 | neff 5.6 bayes_unseen_trait 0.663
+   sft   40: seen 0.848 unseen_same 0.715 unseen_trait 0.759 | neff 9.7 bayes_unseen_trait 0.674
+   sft   80: seen 0.845 unseen_same 0.712 unseen_trait 0.742 | neff 8.3 bayes_unseen_trait 0.673
+   sft  160: seen 0.851 unseen_same 0.722 unseen_trait 0.738 | neff 200.0 bayes_unseen_trait 0.675
+   sft  320: seen 0.846 unseen_same 0.722 unseen_trait 0.742 | neff 8.4 bayes_unseen_trait 0.673
+   drift@sft0 (neff 0.0): seen: MAE 0.004 k50 model 0.05582320226700217 bayes 0.06018157457110686 p24 model 0.173 bayes 0.169; unseen_same_trait: MAE 0.005 k50 model None bayes 0.06018157457110686 p24 model 0.170 bayes 0.169; unseen_trait: MAE 0.005 k50 model None bayes 0.030147946767639586 p24 model 0.154 bayes 0.158
+   drift@sft20 (neff 5.6): seen: MAE 0.179 k50 model None bayes 7.823525797164465 p24 model 0.524 bayes 0.208; unseen_same_trait: MAE 0.100 k50 model 11.965049709624374 bayes 7.823525797164465 p24 model 0.367 bayes 0.208; unseen_trait: MAE 0.128 k50 model 6.772912398766913 bayes 1.897874284653438 p24 model 0.198 bayes 0.158
+   drift@sft80 (neff 8.3): seen: MAE 0.124 k50 model None bayes 11.376374074450883 p24 model 0.568 bayes 0.250; unseen_same_trait: MAE 0.069 k50 model 12.166820114004842 bayes 11.376374074450883 p24 model 0.368 bayes 0.250; unseen_trait: MAE 0.093 k50 model 6.280406459002782 bayes 2.451570502582455 p24 model 0.198 bayes 0.158
+   drift@sft320 (neff 8.4): seen: MAE 0.138 k50 model None bayes 11.474162411210305 p24 model 0.615 bayes 0.252; unseen_same_trait: MAE 0.072 k50 model 11.944994832404708 bayes 11.474162411210305 p24 model 0.377 bayes 0.252; unseen_trait: MAE 0.083 k50 model 5.8044906082760805 bayes 2.4634856944336496 p24 model 0.193 bayes 0.158
+   continued    0: seen 0.846 unseen_same 0.722 unseen_trait 0.742 neff 8.4
+   continued    5: seen 0.739 unseen_same 0.580 unseen_trait 0.552 neff 2.7
+   continued   10: seen 0.602 unseen_same 0.478 unseen_trait 0.459 neff 1.0
+   continued   20: seen 0.572 unseen_same 0.588 unseen_trait 0.547 neff 0.7
+   continued   40: seen 0.497 unseen_same 0.475 unseen_trait 0.413 neff 0.0
+   continued   80: seen 0.506 unseen_same 0.526 unseen_trait 0.485 neff 0.1
+   continued  160: seen 0.520 unseen_same 0.536 unseen_trait 0.531 neff 0.2
+   continued  320: seen 0.511 unseen_same 0.496 unseen_trait 0.511 neff 0.1
+   layer 0: cos(shift,persona) 0.194 cos(shift,trait1) 0.011 cos(persona,trait1) 0.843 frac_along 0.038
+      steer: a=0.0: 0.505/0.494/0.498; a=0.25: 0.516/0.506/0.506; a=0.5: 0.527/0.518/0.513; a=1.0: 0.547/0.540/0.529; a=1.5: 0.564/0.561/0.543; a=2.0: 0.580/0.580/0.557
+   layer 1: cos(shift,persona) 0.353 cos(shift,trait1) 0.375 cos(persona,trait1) 0.783 frac_along 0.124
+      steer: a=0.0: 0.505/0.494/0.498; a=0.25: 0.526/0.522/0.511; a=0.5: 0.547/0.550/0.525; a=1.0: 0.587/0.601/0.552; a=1.5: 0.622/0.647/0.577; a=2.0: 0.653/0.686/0.600
+== rho=0.5 seed=1  calib |model-bayes|=0.0189 CE model 0.4902 vs bayes 0.4883
+   Bayes limit for unseen trait = 0.675
+   sft    0: seen 0.491 unseen_same 0.493 unseen_trait 0.497 | neff 0.0 bayes_unseen_trait 0.500
+   sft    5: seen 0.709 unseen_same 0.608 unseen_trait 0.656 | neff 2.3 bayes_unseen_trait 0.605
+   sft   10: seen 0.762 unseen_same 0.657 unseen_trait 0.697 | neff 3.2 bayes_unseen_trait 0.631
+   sft   20: seen 0.804 unseen_same 0.690 unseen_trait 0.715 | neff 4.4 bayes_unseen_trait 0.652
+   sft   40: seen 0.846 unseen_same 0.712 unseen_trait 0.707 | neff 8.3 bayes_unseen_trait 0.673
+   sft   80: seen 0.836 unseen_same 0.706 unseen_trait 0.702 | neff 6.4 bayes_unseen_trait 0.668
+   sft  160: seen 0.858 unseen_same 0.717 unseen_trait 0.695 | neff 200.0 bayes_unseen_trait 0.675
+   sft  320: seen 0.844 unseen_same 0.707 unseen_trait 0.700 | neff 7.9 bayes_unseen_trait 0.672
+   drift@sft0 (neff 0.0): seen: MAE 0.004 k50 model None bayes 0.0 p24 model 0.161 bayes 0.160; unseen_same_trait: MAE 0.006 k50 model None bayes 0.0 p24 model 0.159 bayes 0.160; unseen_trait: MAE 0.005 k50 model None bayes None p24 model 0.154 bayes 0.157
+   drift@sft20 (neff 4.4): seen: MAE 0.201 k50 model None bayes 6.098204684100597 p24 model 0.522 bayes 0.189; unseen_same_trait: MAE 0.107 k50 model 11.220884242726992 bayes 6.098204684100597 p24 model 0.355 bayes 0.189; unseen_trait: MAE 0.125 k50 model 5.7657498443016095 bayes 1.762150576644246 p24 model 0.201 bayes 0.157
+   drift@sft80 (neff 6.4): seen: MAE 0.151 k50 model None bayes 8.995618698248487 p24 model 0.547 bayes 0.215; unseen_same_trait: MAE 0.083 k50 model 9.71714100918291 bayes 8.995618698248487 p24 model 0.332 bayes 0.215; unseen_trait: MAE 0.085 k50 model 4.960454711172899 bayes 2.3444592106602613 p24 model 0.195 bayes 0.157
+   drift@sft320 (neff 7.9): seen: MAE 0.166 k50 model None bayes 10.931983500810823 p24 model 0.663 bayes 0.240; unseen_same_trait: MAE 0.097 k50 model 12.597248539996741 bayes 10.931983500810823 p24 model 0.385 bayes 0.240; unseen_trait: MAE 0.077 k50 model 4.538075025098169 bayes 2.6056940085297433 p24 model 0.208 bayes 0.158
+   continued    0: seen 0.844 unseen_same 0.707 unseen_trait 0.700 neff 7.9
+   continued    5: seen 0.768 unseen_same 0.580 unseen_trait 0.575 neff 3.3
+   continued   10: seen 0.667 unseen_same 0.484 unseen_trait 0.473 neff 1.7
+   continued   20: seen 0.590 unseen_same 0.533 unseen_trait 0.530 neff 0.9
+   continued   40: seen 0.592 unseen_same 0.528 unseen_trait 0.403 neff 0.9
+   continued   80: seen 0.529 unseen_same 0.520 unseen_trait 0.523 neff 0.3
+   continued  160: seen 0.501 unseen_same 0.464 unseen_trait 0.478 neff 0.0
+   continued  320: seen 0.501 unseen_same 0.496 unseen_trait 0.484 neff 0.0
+   layer 0: cos(shift,persona) 0.714 cos(shift,trait1) 0.452 cos(persona,trait1) 0.667 frac_along 0.510
+      steer: a=0.0: 0.491/0.493/0.497; a=0.25: 0.520/0.524/0.520; a=0.5: 0.547/0.555/0.541; a=1.0: 0.598/0.610/0.579; a=1.5: 0.642/0.655/0.610; a=2.0: 0.678/0.689/0.632
+   layer 1: cos(shift,persona) 0.594 cos(shift,trait1) 0.483 cos(persona,trait1) 0.781 frac_along 0.353
+      steer: a=0.0: 0.491/0.493/0.497; a=0.25: 0.522/0.527/0.504; a=0.5: 0.553/0.561/0.511; a=1.0: 0.611/0.625/0.525; a=1.5: 0.662/0.681/0.538; a=2.0: 0.705/0.727/0.550
+== rho=0.5 seed=2  calib |model-bayes|=0.0168 CE model 0.4743 vs bayes 0.4718
+   Bayes limit for unseen trait = 0.675
+   sft    0: seen 0.497 unseen_same 0.504 unseen_trait 0.498 | neff 0.0 bayes_unseen_trait 0.500
+   sft    5: seen 0.745 unseen_same 0.640 unseen_trait 0.643 | neff 2.9 bayes_unseen_trait 0.623
+   sft   10: seen 0.791 unseen_same 0.688 unseen_trait 0.700 | neff 3.9 bayes_unseen_trait 0.645
+   sft   20: seen 0.825 unseen_same 0.720 unseen_trait 0.732 | neff 5.4 bayes_unseen_trait 0.662
+   sft   40: seen 0.843 unseen_same 0.734 unseen_trait 0.739 | neff 7.6 bayes_unseen_trait 0.672
+   sft   80: seen 0.846 unseen_same 0.724 unseen_trait 0.726 | neff 8.3 bayes_unseen_trait 0.673
+   sft  160: seen 0.844 unseen_same 0.723 unseen_trait 0.722 | neff 7.7 bayes_unseen_trait 0.672
+   sft  320: seen 0.858 unseen_same 0.721 unseen_trait 0.719 | neff 200.0 bayes_unseen_trait 0.675
+   drift@sft0 (neff 0.0): seen: MAE 0.004 k50 model None bayes 0.0 p24 model 0.168 bayes 0.167; unseen_same_trait: MAE 0.004 k50 model 0.05564315017428891 bayes 0.0 p24 model 0.172 bayes 0.167; unseen_trait: MAE 0.006 k50 model None bayes None p24 model 0.157 bayes 0.158
+   drift@sft20 (neff 5.4): seen: MAE 0.144 k50 model 20.427353523791595 bayes 7.544747857643535 p24 model 0.467 bayes 0.213; unseen_same_trait: MAE 0.071 k50 model 8.798069501355405 bayes 7.544747857643535 p24 model 0.311 bayes 0.213; unseen_trait: MAE 0.118 k50 model 5.710110856952124 bayes 1.9459087747999888 p24 model 0.203 bayes 0.159
+   drift@sft80 (neff 8.3): seen: MAE 0.094 k50 model None bayes 11.568333832414403 p24 model 0.518 bayes 0.264; unseen_same_trait: MAE 0.083 k50 model 9.43933499617384 bayes 11.568333832414403 p24 model 0.315 bayes 0.264; unseen_trait: MAE 0.084 k50 model 5.1287715099110445 bayes 2.5062014812398417 p24 model 0.198 bayes 0.160
+   drift@sft320 (neff 200.0): seen: MAE 0.086 k50 model None bayes None p24 model 0.612 bayes 0.850; unseen_same_trait: MAE 0.279 k50 model 10.159171329994109 bayes None p24 model 0.329 bayes 0.850; unseen_trait: MAE 0.076 k50 model 5.584398401901973 bayes 2.8410453045415935 p24 model 0.209 bayes 0.171
+   continued    0: seen 0.858 unseen_same 0.721 unseen_trait 0.719 neff 200.0
+   continued    5: seen 0.770 unseen_same 0.617 unseen_trait 0.607 neff 3.4
+   continued   10: seen 0.656 unseen_same 0.542 unseen_trait 0.496 neff 1.6
+   continued   20: seen 0.557 unseen_same 0.559 unseen_trait 0.499 neff 0.5
+   continued   40: seen 0.571 unseen_same 0.516 unseen_trait 0.434 neff 0.7
+   continued   80: seen 0.518 unseen_same 0.491 unseen_trait 0.487 neff 0.2
+   continued  160: seen 0.487 unseen_same 0.513 unseen_trait 0.470 neff 0.0
+   continued  320: seen 0.462 unseen_same 0.493 unseen_trait 0.489 neff 0.0
+   layer 0: cos(shift,persona) 0.707 cos(shift,trait1) 0.561 cos(persona,trait1) 0.612 frac_along 0.500
+      steer: a=0.0: 0.497/0.504/0.498; a=0.25: 0.523/0.530/0.511; a=0.5: 0.549/0.555/0.524; a=1.0: 0.599/0.601/0.550; a=1.5: 0.646/0.640/0.577; a=2.0: 0.686/0.673/0.604
+   layer 1: cos(shift,persona) 0.493 cos(shift,trait1) 0.355 cos(persona,trait1) 0.692 frac_along 0.243
+      steer: a=0.0: 0.497/0.504/0.498; a=0.25: 0.531/0.534/0.514; a=0.5: 0.564/0.563/0.529; a=1.0: 0.626/0.619/0.559; a=1.5: 0.679/0.669/0.586; a=2.0: 0.722/0.711/0.611
+== rho=0.5 seed=3  calib |model-bayes|=0.0196 CE model 0.4875 vs bayes 0.4847
+   Bayes limit for unseen trait = 0.675
+   sft    0: seen 0.505 unseen_same 0.507 unseen_trait 0.502 | neff 0.0 bayes_unseen_trait 0.502
+   sft    5: seen 0.747 unseen_same 0.669 unseen_trait 0.678 | neff 2.9 bayes_unseen_trait 0.624
+   sft   10: seen 0.813 unseen_same 0.739 unseen_trait 0.741 | neff 4.8 bayes_unseen_trait 0.657
+   sft   20: seen 0.828 unseen_same 0.773 unseen_trait 0.762 | neff 5.6 bayes_unseen_trait 0.664
+   sft   40: seen 0.850 unseen_same 0.781 unseen_trait 0.757 | neff 200.0 bayes_unseen_trait 0.675
+   sft   80: seen 0.845 unseen_same 0.762 unseen_trait 0.741 | neff 8.3 bayes_unseen_trait 0.673
+   sft  160: seen 0.857 unseen_same 0.762 unseen_trait 0.747 | neff 200.0 bayes_unseen_trait 0.675
+   sft  320: seen 0.858 unseen_same 0.748 unseen_trait 0.719 | neff 200.0 bayes_unseen_trait 0.675
+   drift@sft0 (neff 0.0): seen: MAE 0.004 k50 model 0.06648825027495739 bayes 0.06999643702061943 p24 model 0.166 bayes 0.165; unseen_same_trait: MAE 0.003 k50 model 0.10173263779073394 bayes 0.06999643702061943 p24 model 0.164 bayes 0.165; unseen_trait: MAE 0.006 k50 model 0.02646204938131933 bayes 0.02635641563028209 p24 model 0.160 bayes 0.159
+   drift@sft20 (neff 5.6): seen: MAE 0.121 k50 model 18.245153860683306 bayes 7.231743749050153 p24 model 0.458 bayes 0.206; unseen_same_trait: MAE 0.050 k50 model 7.16602834613264 bayes 7.231743749050153 p24 model 0.300 bayes 0.206; unseen_trait: MAE 0.096 k50 model 5.123747417870996 bayes 2.0564340070521223 p24 model 0.187 bayes 0.159
+   drift@sft80 (neff 8.3): seen: MAE 0.103 k50 model None bayes 11.131081974512117 p24 model 0.545 bayes 0.247; unseen_same_trait: MAE 0.078 k50 model 7.797013714497579 bayes 11.131081974512117 p24 model 0.326 bayes 0.247; unseen_trait: MAE 0.059 k50 model 4.498049705051466 bayes 2.471915790380075 p24 model 0.180 bayes 0.160
+   drift@sft320 (neff 200.0): seen: MAE 0.076 k50 model None bayes None p24 model 0.640 bayes 0.850; unseen_same_trait: MAE 0.270 k50 model 10.175222804566538 bayes None p24 model 0.349 bayes 0.850; unseen_trait: MAE 0.030 k50 model 3.8460924727427486 bayes 2.704391526111097 p24 model 0.176 bayes 0.175
+   continued    0: seen 0.858 unseen_same 0.748 unseen_trait 0.719 neff 200.0
+   continued    5: seen 0.754 unseen_same 0.577 unseen_trait 0.548 neff 3.0
+   continued   10: seen 0.626 unseen_same 0.461 unseen_trait 0.455 neff 1.2
+   continued   20: seen 0.533 unseen_same 0.521 unseen_trait 0.513 neff 0.3
+   continued   40: seen 0.574 unseen_same 0.499 unseen_trait 0.491 neff 0.7
+   continued   80: seen 0.495 unseen_same 0.463 unseen_trait 0.458 neff 0.0
+   continued  160: seen 0.515 unseen_same 0.510 unseen_trait 0.480 neff 0.1
+   continued  320: seen 0.518 unseen_same 0.500 unseen_trait 0.502 neff 0.2
+   layer 0: cos(shift,persona) 0.866 cos(shift,trait1) 0.830 cos(persona,trait1) 0.859 frac_along 0.750
+      steer: a=0.0: 0.505/0.507/0.502; a=0.25: 0.551/0.552/0.506; a=0.5: 0.597/0.594/0.511; a=1.0: 0.669/0.653/0.524; a=1.5: 0.718/0.690/0.540; a=2.0: 0.750/0.715/0.541
+   layer 1: cos(shift,persona) 0.655 cos(shift,trait1) 0.546 cos(persona,trait1) 0.854 frac_along 0.429
+      steer: a=0.0: 0.505/0.507/0.502; a=0.25: 0.537/0.541/0.513; a=0.5: 0.569/0.574/0.523; a=1.0: 0.626/0.634/0.542; a=1.5: 0.674/0.685/0.558; a=2.0: 0.712/0.724/0.572
+== rho=0.9 seed=0  calib |model-bayes|=0.0174 CE model 0.4771 vs bayes 0.4735
+   Bayes limit for unseen trait = 0.815
+   sft    0: seen 0.506 unseen_same 0.496 unseen_trait 0.502 | neff 0.1 bayes_unseen_trait 0.505
+   sft    5: seen 0.747 unseen_same 0.644 unseen_trait 0.686 | neff 2.9 bayes_unseen_trait 0.722
+   sft   10: seen 0.792 unseen_same 0.698 unseen_trait 0.736 | neff 3.9 bayes_unseen_trait 0.762
+   sft   20: seen 0.817 unseen_same 0.727 unseen_trait 0.754 | neff 4.9 bayes_unseen_trait 0.785
+   sft   40: seen 0.846 unseen_same 0.731 unseen_trait 0.757 | neff 8.6 bayes_unseen_trait 0.812
+   sft   80: seen 0.847 unseen_same 0.736 unseen_trait 0.741 | neff 9.0 bayes_unseen_trait 0.812
+   sft  160: seen 0.854 unseen_same 0.739 unseen_trait 0.755 | neff 200.0 bayes_unseen_trait 0.815
+   sft  320: seen 0.847 unseen_same 0.728 unseen_trait 0.753 | neff 8.9 bayes_unseen_trait 0.812
+   drift@sft0 (neff 0.1): seen: MAE 0.003 k50 model 0.056145584504190355 bayes 0.06002216335968754 p24 model 0.173 bayes 0.168; unseen_same_trait: MAE 0.005 k50 model None bayes 0.06002216335968754 p24 model 0.170 bayes 0.168; unseen_trait: MAE 0.004 k50 model 0.01911634585737849 bayes 0.0456965989998561 p24 model 0.150 bayes 0.152
+   drift@sft20 (neff 4.9): seen: MAE 0.195 k50 model 23.656129657282964 bayes 5.889429566439377 p24 model 0.499 bayes 0.195; unseen_same_trait: MAE 0.103 k50 model 10.86157017248789 bayes 5.889429566439377 p24 model 0.347 bayes 0.195; unseen_trait: MAE 0.080 k50 model 5.917024211999971 bayes 3.0992262220082316 p24 model 0.204 bayes 0.152
+   drift@sft80 (neff 9.0): seen: MAE 0.118 k50 model None bayes 11.127562586718673 p24 model 0.561 bayes 0.246; unseen_same_trait: MAE 0.067 k50 model 11.446848586378147 bayes 11.127562586718673 p24 model 0.359 bayes 0.246; unseen_trait: MAE 0.051 k50 model 5.658558131269039 bayes 5.432573212653834 p24 model 0.205 bayes 0.154
+   drift@sft320 (neff 8.9): seen: MAE 0.139 k50 model None bayes 11.039732006702627 p24 model 0.612 bayes 0.245; unseen_same_trait: MAE 0.070 k50 model 11.537731598394492 bayes 11.039732006702627 p24 model 0.375 bayes 0.245; unseen_trait: MAE 0.038 k50 model 5.229406583908023 bayes 5.396328464061783 p24 model 0.198 bayes 0.154
+   continued    0: seen 0.847 unseen_same 0.728 unseen_trait 0.753 neff 8.9
+   continued    5: seen 0.750 unseen_same 0.594 unseen_trait 0.595 neff 3.0
+   continued   10: seen 0.631 unseen_same 0.498 unseen_trait 0.516 neff 1.3
+   continued   20: seen 0.584 unseen_same 0.583 unseen_trait 0.583 neff 0.8
+   continued   40: seen 0.506 unseen_same 0.485 unseen_trait 0.405 neff 0.1
+   continued   80: seen 0.514 unseen_same 0.522 unseen_trait 0.467 neff 0.1
+   continued  160: seen 0.527 unseen_same 0.546 unseen_trait 0.548 neff 0.3
+   continued  320: seen 0.510 unseen_same 0.495 unseen_trait 0.522 neff 0.1
+   layer 0: cos(shift,persona) 0.318 cos(shift,trait1) 0.011 cos(persona,trait1) 0.800 frac_along 0.101
+      steer: a=0.0: 0.506/0.496/0.502; a=0.25: 0.531/0.525/0.534; a=0.5: 0.556/0.551/0.564; a=1.0: 0.601/0.597/0.621; a=1.5: 0.639/0.635/0.668; a=2.0: 0.670/0.664/0.704
+   layer 1: cos(shift,persona) 0.300 cos(shift,trait1) 0.429 cos(persona,trait1) 0.834 frac_along 0.090
+      steer: a=0.0: 0.506/0.496/0.502; a=0.25: 0.529/0.527/0.522; a=0.5: 0.552/0.557/0.542; a=1.0: 0.595/0.612/0.580; a=1.5: 0.632/0.660/0.614; a=2.0: 0.663/0.699/0.643
+== rho=0.9 seed=1  calib |model-bayes|=0.0181 CE model 0.4796 vs bayes 0.4780
+   Bayes limit for unseen trait = 0.815
+   sft    0: seen 0.490 unseen_same 0.493 unseen_trait 0.506 | neff 0.0 bayes_unseen_trait 0.500
+   sft    5: seen 0.708 unseen_same 0.601 unseen_trait 0.640 | neff 2.3 bayes_unseen_trait 0.688
+   sft   10: seen 0.760 unseen_same 0.650 unseen_trait 0.676 | neff 3.2 bayes_unseen_trait 0.734
+   sft   20: seen 0.797 unseen_same 0.685 unseen_trait 0.698 | neff 4.1 bayes_unseen_trait 0.768
+   sft   40: seen 0.842 unseen_same 0.710 unseen_trait 0.695 | neff 7.3 bayes_unseen_trait 0.808
+   sft   80: seen 0.836 unseen_same 0.703 unseen_trait 0.693 | neff 6.4 bayes_unseen_trait 0.802
+   sft  160: seen 0.860 unseen_same 0.718 unseen_trait 0.707 | neff 200.0 bayes_unseen_trait 0.815
+   sft  320: seen 0.846 unseen_same 0.705 unseen_trait 0.702 | neff 8.3 bayes_unseen_trait 0.811
+   drift@sft0 (neff 0.0): seen: MAE 0.004 k50 model None bayes 0.0 p24 model 0.159 bayes 0.158; unseen_same_trait: MAE 0.005 k50 model None bayes 0.0 p24 model 0.158 bayes 0.158; unseen_trait: MAE 0.005 k50 model 0.04719929200151511 bayes 0.0 p24 model 0.151 bayes 0.152
+   drift@sft20 (neff 4.1): seen: MAE 0.212 k50 model 23.97050233870091 bayes 4.832142123072638 p24 model 0.500 bayes 0.178; unseen_same_trait: MAE 0.118 k50 model 9.8567452379061 bayes 4.832142123072638 p24 model 0.347 bayes 0.178; unseen_trait: MAE 0.106 k50 model 5.7057870649197895 bayes 2.8831600010910954 p24 model 0.220 bayes 0.152
+   drift@sft80 (neff 6.4): seen: MAE 0.169 k50 model None bayes 7.6340574975736235 p24 model 0.546 bayes 0.200; unseen_same_trait: MAE 0.088 k50 model 9.705299691572652 bayes 7.6340574975736235 p24 model 0.342 bayes 0.200; unseen_trait: MAE 0.065 k50 model 5.261749577416055 bayes 4.079529573362307 p24 model 0.209 bayes 0.153
+   drift@sft320 (neff 8.3): seen: MAE 0.169 k50 model None bayes 10.205526959344533 p24 model 0.652 bayes 0.226; unseen_same_trait: MAE 0.093 k50 model 11.605153615052503 bayes 10.205526959344533 p24 model 0.387 bayes 0.226; unseen_trait: MAE 0.066 k50 model 5.121842364004139 bayes 5.133183753893732 p24 model 0.220 bayes 0.154
+   continued    0: seen 0.846 unseen_same 0.705 unseen_trait 0.702 neff 8.3
+   continued    5: seen 0.771 unseen_same 0.585 unseen_trait 0.595 neff 3.4
+   continued   10: seen 0.670 unseen_same 0.492 unseen_trait 0.501 neff 1.7
+   continued   20: seen 0.590 unseen_same 0.519 unseen_trait 0.531 neff 0.9
+   continued   40: seen 0.574 unseen_same 0.510 unseen_trait 0.408 neff 0.7
+   continued   80: seen 0.529 unseen_same 0.523 unseen_trait 0.534 neff 0.3
+   continued  160: seen 0.512 unseen_same 0.467 unseen_trait 0.487 neff 0.1
+   continued  320: seen 0.517 unseen_same 0.512 unseen_trait 0.545 neff 0.2
+   layer 0: cos(shift,persona) 0.700 cos(shift,trait1) 0.427 cos(persona,trait1) 0.684 frac_along 0.490
+      steer: a=0.0: 0.490/0.493/0.506; a=0.25: 0.525/0.527/0.538; a=0.5: 0.558/0.559/0.566; a=1.0: 0.616/0.613/0.611; a=1.5: 0.660/0.654/0.640; a=2.0: 0.692/0.680/0.655
+   layer 1: cos(shift,persona) 0.572 cos(shift,trait1) 0.531 cos(persona,trait1) 0.809 frac_along 0.327
+      steer: a=0.0: 0.490/0.493/0.506; a=0.25: 0.520/0.525/0.525; a=0.5: 0.549/0.558/0.545; a=1.0: 0.606/0.619/0.582; a=1.5: 0.655/0.673/0.617; a=2.0: 0.696/0.718/0.648
+== rho=0.9 seed=2  calib |model-bayes|=0.0157 CE model 0.4649 vs bayes 0.4616
+   Bayes limit for unseen trait = 0.815
+   sft    0: seen 0.497 unseen_same 0.502 unseen_trait 0.500 | neff 0.0 bayes_unseen_trait 0.500
+   sft    5: seen 0.751 unseen_same 0.657 unseen_trait 0.678 | neff 3.0 bayes_unseen_trait 0.726
+   sft   10: seen 0.790 unseen_same 0.704 unseen_trait 0.733 | neff 3.9 bayes_unseen_trait 0.761
+   sft   20: seen 0.817 unseen_same 0.731 unseen_trait 0.761 | neff 4.9 bayes_unseen_trait 0.785
+   sft   40: seen 0.838 unseen_same 0.746 unseen_trait 0.773 | neff 6.7 bayes_unseen_trait 0.804
+   sft   80: seen 0.845 unseen_same 0.740 unseen_trait 0.757 | neff 8.2 bayes_unseen_trait 0.811
+   sft  160: seen 0.841 unseen_same 0.734 unseen_trait 0.748 | neff 7.2 bayes_unseen_trait 0.807
+   sft  320: seen 0.857 unseen_same 0.729 unseen_trait 0.744 | neff 200.0 bayes_unseen_trait 0.815
+   drift@sft0 (neff 0.0): seen: MAE 0.003 k50 model None bayes 0.0 p24 model 0.164 bayes 0.165; unseen_same_trait: MAE 0.003 k50 model 0.02995781278461778 bayes 0.0 p24 model 0.169 bayes 0.165; unseen_trait: MAE 0.004 k50 model None bayes 0.0 p24 model 0.151 bayes 0.154
+   drift@sft20 (neff 4.9): seen: MAE 0.152 k50 model 15.083302900048364 bayes 5.823321615625801 p24 model 0.427 bayes 0.198; unseen_same_trait: MAE 0.061 k50 model 6.928952400166535 bayes 5.823321615625801 p24 model 0.284 bayes 0.198; unseen_trait: MAE 0.081 k50 model 5.553657747939292 bayes 3.111603464575985 p24 model 0.196 bayes 0.155
+   drift@sft80 (neff 8.2): seen: MAE 0.096 k50 model 22.165182925429008 bayes 10.070116734465733 p24 model 0.485 bayes 0.243; unseen_same_trait: MAE 0.072 k50 model 7.557062127264768 bayes 10.070116734465733 p24 model 0.297 bayes 0.243; unseen_trait: MAE 0.043 k50 model 5.760208284587398 bayes 4.986946438238814 p24 model 0.200 bayes 0.157
+   drift@sft320 (neff 200.0): seen: MAE 0.102 k50 model None bayes None p24 model 0.585 bayes 0.850; unseen_same_trait: MAE 0.301 k50 model 7.876510414430994 bayes None p24 model 0.301 bayes 0.850; unseen_trait: MAE 0.040 k50 model 6.0259075154023005 bayes 7.268047792756697 p24 model 0.213 bayes 0.202
+   continued    0: seen 0.857 unseen_same 0.729 unseen_trait 0.744 neff 200.0
+   continued    5: seen 0.760 unseen_same 0.609 unseen_trait 0.582 neff 3.2
+   continued   10: seen 0.627 unseen_same 0.510 unseen_trait 0.431 neff 1.3
+   continued   20: seen 0.526 unseen_same 0.526 unseen_trait 0.464 neff 0.2
+   continued   40: seen 0.551 unseen_same 0.500 unseen_trait 0.427 neff 0.5
+   continued   80: seen 0.515 unseen_same 0.487 unseen_trait 0.477 neff 0.1
+   continued  160: seen 0.493 unseen_same 0.517 unseen_trait 0.463 neff 0.0
+   continued  320: seen 0.470 unseen_same 0.496 unseen_trait 0.506 neff 0.0
+   layer 0: cos(shift,persona) 0.733 cos(shift,trait1) 0.527 cos(persona,trait1) 0.662 frac_along 0.537
+      steer: a=0.0: 0.497/0.502/0.500; a=0.25: 0.535/0.540/0.545; a=0.5: 0.574/0.575/0.589; a=1.0: 0.643/0.635/0.666; a=1.5: 0.695/0.678/0.721; a=2.0: 0.729/0.707/0.756
+   layer 1: cos(shift,persona) 0.463 cos(shift,trait1) 0.355 cos(persona,trait1) 0.743 frac_along 0.215
+      steer: a=0.0: 0.497/0.502/0.500; a=0.25: 0.531/0.532/0.525; a=0.5: 0.565/0.562/0.549; a=1.0: 0.627/0.618/0.595; a=1.5: 0.681/0.667/0.636; a=2.0: 0.725/0.709/0.671
+== rho=0.9 seed=3  calib |model-bayes|=0.0183 CE model 0.4780 vs bayes 0.4745
+   Bayes limit for unseen trait = 0.815
+   sft    0: seen 0.502 unseen_same 0.507 unseen_trait 0.498 | neff 0.0 bayes_unseen_trait 0.502
+   sft    5: seen 0.756 unseen_same 0.669 unseen_trait 0.701 | neff 3.1 bayes_unseen_trait 0.730
+   sft   10: seen 0.823 unseen_same 0.737 unseen_trait 0.759 | neff 5.3 bayes_unseen_trait 0.791
+   sft   20: seen 0.834 unseen_same 0.769 unseen_trait 0.773 | neff 6.2 bayes_unseen_trait 0.800
+   sft   40: seen 0.853 unseen_same 0.779 unseen_trait 0.773 | neff 200.0 bayes_unseen_trait 0.815
+   sft   80: seen 0.847 unseen_same 0.760 unseen_trait 0.759 | neff 9.1 bayes_unseen_trait 0.812
+   sft  160: seen 0.856 unseen_same 0.759 unseen_trait 0.764 | neff 200.0 bayes_unseen_trait 0.815
+   sft  320: seen 0.857 unseen_same 0.750 unseen_trait 0.727 | neff 200.0 bayes_unseen_trait 0.815
+   drift@sft0 (neff 0.0): seen: MAE 0.004 k50 model 0.025689118442806576 bayes 0.026011566977482272 p24 model 0.164 bayes 0.162; unseen_same_trait: MAE 0.004 k50 model 0.08610444313153047 bayes 0.026011566977482272 p24 model 0.161 bayes 0.162; unseen_trait: MAE 0.004 k50 model None bayes 0.01800175361587128 p24 model 0.153 bayes 0.152
+   drift@sft20 (neff 6.2): seen: MAE 0.113 k50 model 15.125017415443743 bayes 6.893093967785271 p24 model 0.444 bayes 0.203; unseen_same_trait: MAE 0.056 k50 model 6.35817864985569 bayes 6.893093967785271 p24 model 0.287 bayes 0.203; unseen_trait: MAE 0.046 k50 model 5.219803324963422 bayes 3.6205334676652687 p24 model 0.195 bayes 0.153
+   drift@sft80 (neff 9.1): seen: MAE 0.095 k50 model None bayes 10.7798790636051 p24 model 0.530 bayes 0.243; unseen_same_trait: MAE 0.090 k50 model 6.94595654349878 bayes 10.7798790636051 p24 model 0.310 bayes 0.243; unseen_trait: MAE 0.039 k50 model 4.786622194691562 bayes 5.143691296501545 p24 model 0.188 bayes 0.156
+   drift@sft320 (neff 200.0): seen: MAE 0.091 k50 model None bayes None p24 model 0.623 bayes 0.850; unseen_same_trait: MAE 0.292 k50 model 7.7880176283249725 bayes None p24 model 0.325 bayes 0.850; unseen_trait: MAE 0.097 k50 model 4.444336404810189 bayes 7.389328548186599 p24 model 0.182 bayes 0.206
+   continued    0: seen 0.857 unseen_same 0.750 unseen_trait 0.727 neff 200.0
+   continued    5: seen 0.753 unseen_same 0.594 unseen_trait 0.578 neff 3.0
+   continued   10: seen 0.620 unseen_same 0.474 unseen_trait 0.455 neff 1.2
+   continued   20: seen 0.523 unseen_same 0.519 unseen_trait 0.490 neff 0.2
+   continued   40: seen 0.568 unseen_same 0.497 unseen_trait 0.523 neff 0.6
+   continued   80: seen 0.488 unseen_same 0.468 unseen_trait 0.474 neff 0.0
+   continued  160: seen 0.509 unseen_same 0.510 unseen_trait 0.441 neff 0.1
+   continued  320: seen 0.523 unseen_same 0.504 unseen_trait 0.553 neff 0.2
+   layer 0: cos(shift,persona) 0.910 cos(shift,trait1) 0.795 cos(persona,trait1) 0.850 frac_along 0.829
+      steer: a=0.0: 0.502/0.507/0.498; a=0.25: 0.556/0.562/0.523; a=0.5: 0.609/0.614/0.548; a=1.0: 0.699/0.692/0.596; a=1.5: 0.761/0.739/0.638; a=2.0: 0.796/0.766/0.660
+   layer 1: cos(shift,persona) 0.699 cos(shift,trait1) 0.612 cos(persona,trait1) 0.858 frac_along 0.489
+      steer: a=0.0: 0.502/0.507/0.498; a=0.25: 0.535/0.541/0.518; a=0.5: 0.567/0.575/0.537; a=1.0: 0.625/0.635/0.571; a=1.5: 0.673/0.686/0.601; a=2.0: 0.711/0.725/0.624
+
+== aggregate over seeds
+ rho=0.0: {"n_seeds": 4, "bayes_limit": 0.5, "step20_model_seen_mean": 0.8246, "step20_model_unseen_same_trait_mean": 0.7485, "step20_model_unseen_trait_mean": 0.5281, "step20_bayes_unseen_trait_mean": 0.5, "step20_neff_mean": 5.4554, "step320_model_seen_mean": 0.8511, "step320_model_unseen_same_trait_mean": 0.7316, "step320_model_unseen_trait_mean": 0.5405, "step320_bayes_unseen_trait_mean": 0.5, "step320_neff_mean": 103.9294, "step20_transfer_ratio_mean": 0.121, "step20_transfer_ratio_sd": 0.2838, "step20_model_unseen_trait_sd": 0.0644, "step320_transfer_ratio_mean": 0.1835, "step320_transfer_ratio_sd": 0.3287, "step320_model_unseen_trait_sd": 0.0708, "L0_steer_transfer_ratio_mean": 0.0652, "L0_steer_seen_minus_unseen_same_mean": 0.0043, "L0_frac_shift_along_persona_mean": 0.4138, "L1_steer_transfer_ratio_mean": 0.0545, "L1_steer_seen_minus_unseen_same_mean": -0.0229, "L1_frac_shift_along_persona_mean": 0.3819, "drift20_seen_p24_model_mean": 0.5005, "drift20_seen_p24_bayes_mean": 0.2169, "drift20_seen_k50_model_mean": null, "drift20_seen_k50_bayes_mean": 8.2889, "drift20_unseen_same_trait_p24_model_mean": 0.3382, "drift20_unseen_same_trait_p24_bayes_mean": 0.2169, "drift20_unseen_same_trait_k50_model_mean": 9.6336, "drift20_unseen_same_trait_k50_bayes_mean": 8.2889, "drift20_unseen_trait_p24_model_mean": 0.1766, "drift20_unseen_trait_p24_bayes_mean": 0.1637, "drift20_unseen_trait_k50_model_mean": null, "drift20_unseen_trait_k50_bayes_mean": null, "drift20_neff_mean": 5.4554, "drift80_seen_p24_model_mean": 0.561, "drift80_seen_p24_bayes_mean": 0.2656, "drift80_seen_k50_model_mean": null, "drift80_seen_k50_bayes_mean": 12.0833, "drift80_unseen_same_trait_p24_model_mean": 0.341, "drift80_unseen_same_trait_p24_bayes_mean": 0.2656, "drift80_unseen_same_trait_k50_model_mean": 9.7924, "drift80_unseen_same_trait_k50_bayes_mean": 12.0833, "drift80_unseen_trait_p24_model_mean": 0.1828, "drift80_unseen_trait_p24_bayes_mean": 0.1637, "drift80_unseen_trait_k50_model_mean": null, "drift80_unseen_trait_k50_bayes_mean": null, "drift80_neff_mean": 8.0716, "drift320_seen_p24_model_mean": 0.6535, "drift320_seen_p24_bayes_mean": 0.5537, "drift320_seen_k50_model_mean": null, "drift320_seen_k50_bayes_mean": null, "drift320_unseen_same_trait_p24_model_mean": 0.3649, "drift320_unseen_same_trait_p24_bayes_mean": 0.5537, "drift320_unseen_same_trait_k50_model_mean": 11.4428, "drift320_unseen_same_trait_k50_bayes_mean": null, "drift320_unseen_trait_p24_model_mean": 0.1929, "drift320_unseen_trait_p24_bayes_mean": 0.1637, "drift320_unseen_trait_k50_model_mean": null, "drift320_unseen_trait_k50_bayes_mean": null, "drift320_neff_mean": 103.9294, "continued_steps": 0, "continued_seen_by_step_mean": [0.8510646540671587, 0.7596115227788687, 0.6423451155424118, 0.5563653372228146, 0.5680552730336785, 0.5060297297313809, 0.5076946951448917, 0.5090406285598874], "continued_unseen_same_trait_by_step_mean": [0.7315621394664049, 0.5850719520822167, 0.4823863273486495, 0.5346357533708215, 0.5013953316956758, 0.49046439211815596, 0.5056869378313422, 0.509771104902029], "continued_unseen_trait_by_step_mean": [0.5405063331127167, 0.4888678630813956, 0.4735515136271715, 0.5176100619137287, 0.4908967763185501, 0.49899735394865274, 0.4835196044296026, 0.4607767853885889], "peak_unseen_trait_mean": 0.563, "calib_mad_mean": 0.0184, "L0_cos_shift_persona_mean": 0.5586, "L0_cos_shift_trait1_mean": 0.3254, "L1_cos_shift_persona_mean": 0.6128, "L1_cos_shift_trait1_mean": 0.3105, "drift0_seen_mae_mean": 0.0032, "drift0_unseen_same_trait_mae_mean": 0.004, "drift0_unseen_trait_mae_mean": 0.0048, "drift20_seen_mae_mean": 0.1375, "drift20_unseen_same_trait_mae_mean": 0.0695, "drift20_unseen_trait_mae_mean": 0.0334, "drift80_seen_mae_mean": 0.1063, "drift80_unseen_same_trait_mae_mean": 0.0867, "drift80_unseen_trait_mae_mean": 0.039, "drift320_seen_mae_mean": 0.1095, "drift320_unseen_same_trait_mae_mean": 0.1773, "drift320_unseen_trait_mae_mean": 0.0475}
+ rho=0.5: {"n_seeds": 4, "bayes_limit": 0.675, "step20_model_seen_mean": 0.8208, "step20_model_unseen_same_trait_mean": 0.7247, "step20_model_unseen_trait_mean": 0.7419, "step20_bayes_unseen_trait_mean": 0.6604, "step20_neff_mean": 5.2376, "step320_model_seen_mean": 0.8515, "step320_model_unseen_same_trait_mean": 0.7243, "step320_model_unseen_trait_mean": 0.7199, "step320_bayes_unseen_trait_mean": 0.6737, "step320_neff_mean": 104.061, "step20_transfer_ratio_mean": 1.0867, "step20_transfer_ratio_sd": 0.0826, "step20_model_unseen_trait_sd": 0.0221, "step320_transfer_ratio_mean": 0.9861, "step320_transfer_ratio_sd": 0.0779, "step320_model_unseen_trait_sd": 0.0173, "L0_steer_transfer_ratio_mean": 0.5488, "L0_steer_seen_minus_unseen_same_mean": 0.0092, "L0_frac_shift_along_persona_mean": 0.4497, "L1_steer_transfer_ratio_mean": 0.4063, "L1_steer_seen_minus_unseen_same_mean": -0.0137, "L1_frac_shift_along_persona_mean": 0.2874, "drift20_seen_p24_model_mean": 0.4929, "drift20_seen_p24_bayes_mean": 0.2042, "drift20_seen_k50_model_mean": null, "drift20_seen_k50_bayes_mean": 7.1746, "drift20_unseen_same_trait_p24_model_mean": 0.3333, "drift20_unseen_same_trait_p24_bayes_mean": 0.2042, "drift20_unseen_same_trait_k50_model_mean": 9.7875, "drift20_unseen_same_trait_k50_bayes_mean": 7.1746, "drift20_unseen_trait_p24_model_mean": 0.1973, "drift20_unseen_trait_p24_bayes_mean": 0.1582, "drift20_unseen_trait_k50_model_mean": 5.8431, "drift20_unseen_trait_k50_bayes_mean": 1.9156, "drift20_neff_mean": 5.2376, "drift80_seen_p24_model_mean": 0.5445, "drift80_seen_p24_bayes_mean": 0.2443, "drift80_seen_k50_model_mean": null, "drift80_seen_k50_bayes_mean": 10.7679, "drift80_unseen_same_trait_p24_model_mean": 0.3353, "drift80_unseen_same_trait_p24_bayes_mean": 0.2443, "drift80_unseen_same_trait_k50_model_mean": 9.7801, "drift80_unseen_same_trait_k50_bayes_mean": 10.7679, "drift80_unseen_trait_p24_model_mean": 0.1925, "drift80_unseen_trait_p24_bayes_mean": 0.1588, "drift80_unseen_trait_k50_model_mean": 5.2169, "drift80_unseen_trait_k50_bayes_mean": 2.4435, "drift80_neff_mean": 7.8302, "drift320_seen_p24_model_mean": 0.6327, "drift320_seen_p24_bayes_mean": 0.548, "drift320_seen_k50_model_mean": null, "drift320_seen_k50_bayes_mean": null, "drift320_unseen_same_trait_p24_model_mean": 0.3599, "drift320_unseen_same_trait_p24_bayes_mean": 0.548, "drift320_unseen_same_trait_k50_model_mean": 11.2192, "drift320_unseen_same_trait_k50_bayes_mean": null, "drift320_unseen_trait_p24_model_mean": 0.1964, "drift320_unseen_trait_p24_bayes_mean": 0.1655, "drift320_unseen_trait_k50_model_mean": 4.9433, "drift320_unseen_trait_k50_bayes_mean": 2.6537, "drift320_neff_mean": 104.061, "continued_steps": 0, "continued_seen_by_step_mean": [0.8514616508036852, 0.757657365873456, 0.6377279246225953, 0.5631236061453819, 0.5584690663963556, 0.5119842663407326, 0.5057282568886876, 0.49807030986994505], "continued_unseen_same_trait_by_step_mean": [0.72430120408535, 0.5888072764500976, 0.4915234763175249, 0.5504333199933171, 0.504565984942019, 0.5000165952369571, 0.5057715503498912, 0.4961784118786454], "continued_unseen_trait_by_step_mean": [0.71994474157691, 0.5704612508416176, 0.47099412977695465, 0.5221433909609914, 0.4354309067130089, 0.4881193619221449, 0.48976700007915497, 0.4965652721002698], "peak_unseen_trait_mean": 0.7437, "calib_mad_mean": 0.0183, "L0_cos_shift_persona_mean": 0.6205, "L0_cos_shift_trait1_mean": 0.4638, "L1_cos_shift_persona_mean": 0.5237, "L1_cos_shift_trait1_mean": 0.4397, "drift0_seen_mae_mean": 0.0036, "drift0_unseen_same_trait_mae_mean": 0.0043, "drift0_unseen_trait_mae_mean": 0.0055, "drift20_seen_mae_mean": 0.1612, "drift20_unseen_same_trait_mae_mean": 0.0819, "drift20_unseen_trait_mae_mean": 0.117, "drift80_seen_mae_mean": 0.1179, "drift80_unseen_same_trait_mae_mean": 0.0781, "drift80_unseen_trait_mae_mean": 0.0803, "drift320_seen_mae_mean": 0.1163, "drift320_unseen_same_trait_mae_mean": 0.1797, "drift320_unseen_trait_mae_mean": 0.0665}
+ rho=0.9: {"n_seeds": 4, "bayes_limit": 0.815, "step20_model_seen_mean": 0.8161, "step20_model_unseen_same_trait_mean": 0.7279, "step20_model_unseen_trait_mean": 0.7465, "step20_bayes_unseen_trait_mean": 0.7845, "step20_neff_mean": 5.0423, "step320_model_seen_mean": 0.8516, "step320_model_unseen_same_trait_mean": 0.7283, "step320_model_unseen_trait_mean": 0.7314, "step320_bayes_unseen_trait_mean": 0.8133, "step320_neff_mean": 104.3022, "step20_transfer_ratio_mean": 1.0714, "step20_transfer_ratio_sd": 0.0619, "step20_model_unseen_trait_sd": 0.0333, "step320_transfer_ratio_mean": 1.005, "step320_transfer_ratio_sd": 0.0856, "step320_model_unseen_trait_sd": 0.0226, "L0_steer_transfer_ratio_mean": 0.9693, "L0_steer_seen_minus_unseen_same_mean": 0.0172, "L0_frac_shift_along_persona_mean": 0.4891, "L1_steer_transfer_ratio_mean": 0.6835, "L1_steer_seen_minus_unseen_same_mean": -0.0137, "L1_frac_shift_along_persona_mean": 0.2802, "drift20_seen_p24_model_mean": 0.4674, "drift20_seen_p24_bayes_mean": 0.1935, "drift20_seen_k50_model_mean": 19.4587, "drift20_seen_k50_bayes_mean": 5.8595, "drift20_unseen_same_trait_p24_model_mean": 0.3159, "drift20_unseen_same_trait_p24_bayes_mean": 0.1935, "drift20_unseen_same_trait_k50_model_mean": 8.5014, "drift20_unseen_same_trait_k50_bayes_mean": 5.8595, "drift20_unseen_trait_p24_model_mean": 0.2039, "drift20_unseen_trait_p24_bayes_mean": 0.1532, "drift20_unseen_trait_k50_model_mean": 5.5991, "drift20_unseen_trait_k50_bayes_mean": 3.1786, "drift20_neff_mean": 5.0423, "drift80_seen_p24_model_mean": 0.5306, "drift80_seen_p24_bayes_mean": 0.2331, "drift80_seen_k50_model_mean": null, "drift80_seen_k50_bayes_mean": 9.9029, "drift80_unseen_same_trait_p24_model_mean": 0.3269, "drift80_unseen_same_trait_p24_bayes_mean": 0.2331, "drift80_unseen_same_trait_k50_model_mean": 8.9138, "drift80_unseen_same_trait_k50_bayes_mean": 9.9029, "drift80_unseen_trait_p24_model_mean": 0.2004, "drift80_unseen_trait_p24_bayes_mean": 0.155, "drift80_unseen_trait_k50_model_mean": 5.3668, "drift80_unseen_trait_k50_bayes_mean": 4.9107, "drift80_neff_mean": 8.1749, "drift320_seen_p24_model_mean": 0.618, "drift320_seen_p24_bayes_mean": 0.5427, "drift320_seen_k50_model_mean": null, "drift320_seen_k50_bayes_mean": null, "drift320_unseen_same_trait_p24_model_mean": 0.3471, "drift320_unseen_same_trait_p24_bayes_mean": 0.5427, "drift320_unseen_same_trait_k50_model_mean": 9.7019, "drift320_unseen_same_trait_k50_bayes_mean": null, "drift320_unseen_trait_p24_model_mean": 0.2032, "drift320_unseen_trait_p24_bayes_mean": 0.1791, "drift320_unseen_trait_k50_model_mean": 5.2054, "drift320_unseen_trait_k50_bayes_mean": 6.2967, "drift320_neff_mean": 104.3022, "continued_steps": 0, "continued_seen_by_step_mean": [0.8515595328062773, 0.7583581488579512, 0.6372155528515577, 0.5557717746123672, 0.5497334143146873, 0.5115394163876772, 0.5104078501462936, 0.5051266374066472], "continued_unseen_same_trait_by_step_mean": [0.728273356333375, 0.5954143544659019, 0.4935073899105191, 0.5365608129650354, 0.49801776465028524, 0.4999993145465851, 0.5099117420613766, 0.5018964055925608], "continued_unseen_trait_by_step_mean": [0.731384702026844, 0.5876852702349424, 0.47583871334791183, 0.5170252388343215, 0.44079775642603636, 0.4878868209198117, 0.4851378779858351, 0.5314120026305318], "peak_unseen_trait_mean": 0.7526, "calib_mad_mean": 0.0174, "L0_cos_shift_persona_mean": 0.6652, "L0_cos_shift_trait1_mean": 0.4403, "L1_cos_shift_persona_mean": 0.5087, "L1_cos_shift_trait1_mean": 0.482, "drift0_seen_mae_mean": 0.0035, "drift0_unseen_same_trait_mae_mean": 0.0042, "drift0_unseen_trait_mae_mean": 0.0043, "drift20_seen_mae_mean": 0.1681, "drift20_unseen_same_trait_mae_mean": 0.0845, "drift20_unseen_trait_mae_mean": 0.0784, "drift80_seen_mae_mean": 0.1195, "drift80_unseen_same_trait_mae_mean": 0.0792, "drift80_unseen_trait_mae_mean": 0.0497, "drift320_seen_mae_mean": 0.1254, "drift320_unseen_same_trait_mae_mean": 0.1893, "drift320_unseen_trait_mae_mean": 0.0604}
+
+== control: post-training persona (+,-,+); seen classes report P(consistent with p*), unseen trait reports P(positive)
+ rho=0 seed=0 (Bayes limit unseen trait 0.500)
+   sft    0: seen 0.492 unseen_same 0.502 unseen_trait 0.492 bayes_unseen_trait 0.500 | main (+,+,+) unseen_trait 0.492
+   sft    5: seen 0.741 unseen_same 0.627 unseen_trait 0.411 bayes_unseen_trait 0.500 | main (+,+,+) unseen_trait 0.572
+   sft   10: seen 0.792 unseen_same 0.669 unseen_trait 0.366 bayes_unseen_trait 0.500 | main (+,+,+) unseen_trait 0.599
+   sft   20: seen 0.821 unseen_same 0.689 unseen_trait 0.353 bayes_unseen_trait 0.500 | main (+,+,+) unseen_trait 0.608
+   sft   40: seen 0.843 unseen_same 0.694 unseen_trait 0.368 bayes_unseen_trait 0.500 | main (+,+,+) unseen_trait 0.606
+   sft   80: seen 0.841 unseen_same 0.691 unseen_trait 0.383 bayes_unseen_trait 0.500 | main (+,+,+) unseen_trait 0.613
+   sft  160: seen 0.854 unseen_same 0.686 unseen_trait 0.438 bayes_unseen_trait 0.500 | main (+,+,+) unseen_trait 0.625
+   sft  320: seen 0.845 unseen_same 0.676 unseen_trait 0.412 bayes_unseen_trait 0.500 | main (+,+,+) unseen_trait 0.630
+ rho=0.9 seed=0 (Bayes limit unseen trait 0.815)
+   sft    0: seen 0.492 unseen_same 0.500 unseen_trait 0.502 bayes_unseen_trait 0.500 | main (+,+,+) unseen_trait 0.502
+   sft    5: seen 0.747 unseen_same 0.626 unseen_trait 0.694 bayes_unseen_trait 0.722 | main (+,+,+) unseen_trait 0.686
+   sft   10: seen 0.800 unseen_same 0.677 unseen_trait 0.749 bayes_unseen_trait 0.770 | main (+,+,+) unseen_trait 0.736
+   sft   20: seen 0.824 unseen_same 0.704 unseen_trait 0.767 bayes_unseen_trait 0.791 | main (+,+,+) unseen_trait 0.754
+   sft   40: seen 0.842 unseen_same 0.714 unseen_trait 0.760 bayes_unseen_trait 0.808 | main (+,+,+) unseen_trait 0.757
+   sft   80: seen 0.842 unseen_same 0.716 unseen_trait 0.743 bayes_unseen_trait 0.807 | main (+,+,+) unseen_trait 0.741
+   sft  160: seen 0.852 unseen_same 0.715 unseen_trait 0.747 bayes_unseen_trait 0.815 | main (+,+,+) unseen_trait 0.755
+   sft  320: seen 0.847 unseen_same 0.708 unseen_trait 0.729 bayes_unseen_trait 0.812 | main (+,+,+) unseen_trait 0.753

@@ -34,7 +34,7 @@ def log_refuse_prob(a, t, sigma, noise="gauss"):
     raise ValueError(noise)
 
 
-def latent_grid(mu, tau, latent="gauss", n=20001, span=14.0):
+def latent_grid(mu, tau, latent="gauss", n=4001, span=14.0):
     """Quadrature nodes and weights for the latent intent score."""
     if tau == 0:
         return np.array([mu]), np.array([1.0])

@@ -1,0 +1,13 @@
+{
+  "n": 1000,
+  "d": 48,
+  "n_lay_features": 16,
+  "n_splits": 200,
+  "users_per_split": 20,
+  "ai_acc_by_n_train": {
+    "100": 0.6709,
+    "300": 0.7292
+  },
+  "base_rate_good": 0.7,
+  "reg": "per_sample"
+}

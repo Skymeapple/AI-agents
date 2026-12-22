@@ -1,0 +1,29 @@
+{
+ "prop4_bound_holds_all_harm_cases": true,
+ "prop4_bound_over_actual_median": 0.07272079535169518,
+ "n_draws": 20000,
+ "T_weeks": 3000,
+ "frac_longrun_harm": 0.1744,
+ "frac_longrun_harm_rho_lt_1": 0.2316684378320935,
+ "frac_longrun_harm_rho_ge_1": 0.0,
+ "flip_week_quantiles_among_harm": {
+  "0.0": 4.0,
+  "0.01": 8.0,
+  "0.05": 12.0,
+  "0.25": 27.0,
+  "0.5": 50.0,
+  "0.75": 103.0,
+  "0.95": 277.64999999999964
+ },
+ "frac_harm_cases_flip_by_week4": 0.0008600917431192661,
+ "frac_harm_cases_flip_by_week8": 0.01548165137614679,
+ "frac_harm_cases_flip_by_week26": 0.24426605504587157,
+ "frac_harm_cases_flip_by_week52": 0.5163417431192661,
+ "flip_over_halflife_quantiles": {
+  "0.01": 0.36785533340566434,
+  "0.05": 0.5639461089391844,
+  "0.5": 1.8307043102047622,
+  "0.95": 6.980034577458963
+ },
+ "corr_log_flip_log_halflife": 0.6039058789923442
+}

@@ -1,0 +1,11 @@
+/home/user/AI-agents/research/papers/p042/code/analyze_lib.py:22: RuntimeWarning: overflow encountered in exp
+  def sig(z): return 1 / (1 + np.exp(-z))
+E1_a1.2_s0 [0.876, 1.721]
+E1_a1.5_s0 [1.17, 1.721]
+E1_a1.8_s0 [1.309, 1.728]
+E3_lr0.0003 [1.405, 1.972]
+E3_lr0.003 [0.558, 1.04]
+E5_adam_b20.99 [1.629, 2.311]
+E5_adam_b20.9999 [1.012, 1.568]
+E5_sgd_lr0.1 [0.605, 0.86]
+E5_sgd_lr0.3 [0.383, 0.698]

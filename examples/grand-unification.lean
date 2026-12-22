@@ -11,6 +11,9 @@ import Mathlib
    反常相消、电荷量子化、统一能标处的 sin²θ_W = 3/8。
 3. 单圈耦合常数统一：标准模型不能统一，最小超对称标准模型（MSSM）可以。
 
+4. 质子寿命：由上面的统一能标估计，最小 SU(5) 被 Super-Kamiokande 排除，
+   MSSM 的六维算符衰变不被排除。
+
 不包括引力，也不证明 SU(5) 就是自然界的理论（最小 SU(5) 与质子衰变实验不符）。
 -/
 
@@ -201,9 +204,9 @@ noncomputable def inverseCouplings (A s g : ℝ) : Fin 3 → ℝ := ![3/5 * A * 
 def Unifies (a : Fin 3 → ℝ) (b : Fin 3 → ℚ) : Prop :=
   ∃ t > 0, ∃ u, ∀ i, a i - (b i : ℝ) * t = u
 
-/-- 假定（assumed）的取值范围，意在宽松地包含 M_Z 处的 MS-bar 测量值
-（α⁻¹ ≈ 127.95，sin²θ_W ≈ 0.2312，α_s ≈ 0.118）。这些数值未对照 PDG 原文核实；
-它们只影响结论的物理意义，不影响证明。 -/
+/-- 假定（assumed）的取值范围，有意取得比实验误差宽，包含 M_Z 处的测量值：
+α⁻¹ = 127.925 ± 0.016 与 sin²θ_W = 0.23119 ± 0.00014
+（PDG，转引自 arXiv:1003.2570 式 (46)），α_s = 0.1179 ± 0.0009（arXiv:2203.08271）。 -/
 def InRange (A s g : ℝ) : Prop :=
   A ∈ Set.Icc 127 129 ∧ s ∈ Set.Icc 0.230 0.232 ∧ g ∈ Set.Icc 0.115 0.121
 
@@ -230,6 +233,177 @@ theorem mssm_can_unify : ∃ A s g, InRange A s g ∧ Unifies (inverseCouplings 
     intro i
     fin_cases i <;> norm_num [inverseCouplings]
 
+/-! ## 4. 质子寿命
+
+SU(5) 的 X、Y 玻色子把夸克变成轻子，于是质子会衰变（p → e⁺π⁰）。量级估计
+Γ ≈ α_G² m_p⁵ / M_X⁴ 见 arXiv:hep-ph/0601023 式 (33)。
+
+M_X 取自第 3 节的单圈统一。标准模型的三条线不交于一点，所以这里用传统做法：
+输入 α 与 α_s，解出统一能标，把 sin²θ_W 留作预言（`fit_unique`）。
+标准模型由此预言的 sin²θ_W 与实验不符，这是最小 SU(5) 的另一个独立困难。
+
+系数 K 收纳强子矩阵元、重整化因子与分支比，是假定（assumed）的不确定度，
+下面的结论对一整段 K 成立。作为对照，arXiv:1003.2570 的详细计算
+（M = 1.03 × 10¹⁶ GeV，α_G ≈ 0.04，τ ≈ 0.95 × 10³⁵ 年）相当于 K ≈ 0.5。 -/
+
+/-- Z 玻色子质量，GeV（PDG，转引自 arXiv:1003.2570 式 (46)）。 -/
+noncomputable def massZ : ℝ := 91.1876
+/-- 质子质量，GeV（CODATA，四舍五入）。 -/
+noncomputable def massProton : ℝ := 0.938272
+/-- 约化普朗克常数，GeV·s（SI 精确值，四舍五入）；把 GeV⁻¹ 换算成秒。 -/
+noncomputable def hbar : ℝ := 6.582119569e-25
+/-- 一儒略年的秒数（定义值）。 -/
+noncomputable def year : ℝ := 31557600
+
+/-- Super-Kamiokande 对 p → e⁺π⁰ 的下限 τ/B > 2.4 × 10³⁴ 年，90% 置信度
+（arXiv:2010.16098）。 -/
+noncomputable def superKLimit : ℝ := 2.4e34
+
+/-- 以年为单位的寿命估计 K · M⁴ / (α_G² m_p⁵)，其中 aInv = α_G⁻¹。 -/
+noncomputable def lifetime (K M aInv : ℝ) : ℝ :=
+  K * M ^ 4 * aInv ^ 2 / massProton ^ 5 * hbar / year
+
+/-- 由 α⁻¹ = A 与 α_s = g 解出的统一点 t = ln(M_X / M_Z) / 2π。 -/
+noncomputable def fitT (b : Fin 3 → ℚ) (A g : ℝ) : ℝ :=
+  (A - 8/3 * (1 / g)) / (5/3 * b 0 + b 1 - 8/3 * b 2)
+
+/-- 统一能标，GeV。 -/
+noncomputable def massX (b : Fin 3 → ℚ) (A g : ℝ) : ℝ :=
+  massZ * Real.exp (2 * Real.pi * fitT b A g)
+
+/-- 统一点处的 α_G⁻¹。 -/
+noncomputable def unifiedInverse (b : Fin 3 → ℚ) (A g : ℝ) : ℝ := 1 / g - b 2 * fitT b A g
+
+/-- `fitT` 就是使三个耦合常数相等的唯一能标（sin²θ_W 自由）。 -/
+theorem fit_unique (b : Fin 3 → ℚ) (A g t : ℝ) (hA : A ≠ 0)
+    (hb : (5/3 * b 0 + b 1 - 8/3 * b 2 : ℝ) ≠ 0) :
+    (∃ s, ∀ i, inverseCouplings A s g i - b i * t = 1 / g - b 2 * t) ↔ t = fitT b A g := by
+  rw [fitT, eq_div_iff hb]
+  constructor
+  · rintro ⟨s, h⟩
+    have h0 := h 0
+    have h1 := h 1
+    simp only [inverseCouplings, Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
+    linear_combination -5/3 * h0 - h1
+  · intro h
+    refine ⟨(1 / g + (b 1 - b 2) * t) / A, fun i => ?_⟩
+    fin_cases i
+    · simp only [inverseCouplings]
+      simp
+      field_simp
+      field_simp at h
+      linear_combination -h
+    · simp only [inverseCouplings]
+      simp
+      field_simp
+      ring
+    · simp [inverseCouplings]
+
+theorem inverse_strong_bounds {g : ℝ} (hg : g ∈ Set.Icc (0.115 : ℝ) 0.121) :
+    8.26 ≤ 1 / g ∧ 1 / g ≤ 8.7 := by
+  obtain ⟨h1, h2⟩ := hg
+  have h0 : 0 < g := by norm_num at h1; linarith
+  constructor
+  · rw [le_div_iff₀ h0]; norm_num at h2 ⊢; linarith
+  · rw [div_le_iff₀ h0]; norm_num at h1 ⊢; linarith
+
+theorem fitT_SM (A g : ℝ) : fitT bSM A g = (A - 8/3 * (1 / g)) / (67/3) := by
+  rw [fitT, bSM_eq]; congr 1; norm_num
+
+theorem fitT_MSSM (A g : ℝ) : fitT bMSSM A g = (A - 8/3 * (1 / g)) / 20 := by
+  rw [fitT, bMSSM_eq]; congr 1; norm_num
+
+theorem exp_upper : Real.exp 30.1 ≤ 1.19e13 := by
+  have h1 : Real.exp 30.1 * Real.exp (-0.1) = Real.exp 1 ^ 30 := by
+    rw [← Real.exp_add, ← Real.exp_natCast_mul]; norm_num
+  have h2 : (0.9 : ℝ) ≤ Real.exp (-0.1) := by
+    have := Real.add_one_le_exp (-0.1 : ℝ); norm_num at this ⊢; linarith
+  have h3 : Real.exp 1 ^ 30 ≤ 2.7182818286 ^ 30 :=
+    pow_le_pow_left₀ (Real.exp_pos 1).le Real.exp_one_lt_d9.le 30
+  have h4 : (2.7182818286 : ℝ) ^ 30 ≤ 1.19e13 * 0.9 := by norm_num
+  nlinarith [Real.exp_pos 30.1]
+
+theorem exp_lower : 1.26e14 ≤ Real.exp 32.6 := by
+  have h1 : Real.exp 32.6 = Real.exp 1 ^ 32 * Real.exp 0.6 := by
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
+  have h2 : (1.6 : ℝ) ≤ Real.exp 0.6 := by
+    have := Real.add_one_le_exp (0.6 : ℝ); norm_num at this ⊢; linarith
+  have h3 : (2.7182818283 : ℝ) ^ 32 ≤ Real.exp 1 ^ 32 :=
+    pow_le_pow_left₀ (by norm_num) Real.exp_one_gt_d9.le 32
+  rw [h1]
+  calc (1.26e14 : ℝ) ≤ 2.7182818283 ^ 32 * 1.6 := by norm_num
+    _ ≤ _ := mul_le_mul h3 h2 (by norm_num) (by positivity)
+
+/-- 寿命随 K、M_X、α_G⁻¹ 单调增加。 -/
+theorem lifetime_mono {K K' M M' a a' : ℝ} (hK0 : 0 ≤ K) (hM0 : 0 ≤ M) (ha0 : 0 ≤ a)
+    (hK : K ≤ K') (hM : M ≤ M') (ha : a ≤ a') : lifetime K M a ≤ lifetime K' M' a' := by
+  have : 0 ≤ K' := hK0.trans hK
+  unfold lifetime massProton hbar year
+  gcongr
+
+/-- 最小 SU(5) 的统一能标低于 1.09 × 10¹⁵ GeV。 -/
+theorem minimalSU5_massX {A g : ℝ} (hA : A ∈ Set.Icc (127 : ℝ) 129)
+    (hg : g ∈ Set.Icc (0.115 : ℝ) 0.121) : massX bSM A g ≤ 1.09e15 := by
+  obtain ⟨l, -⟩ := inverse_strong_bounds hg
+  have ht : fitT bSM A g ≤ 4.79 := by
+    rw [fitT_SM, div_le_iff₀ (by norm_num)]; norm_num at l ⊢; linarith [hA.2]
+  have hx : 2 * Real.pi * fitT bSM A g ≤ 30.1 := by
+    have := mul_le_mul_of_nonneg_left ht (by positivity : 0 ≤ 2 * Real.pi)
+    have := Real.pi_lt_d4
+    norm_num at *; linarith
+  have := (Real.exp_le_exp.2 hx).trans exp_upper
+  unfold massX massZ
+  norm_num at *; linarith
+
+/-- **最小（非超对称）SU(5) 被排除**：即使 K 大到 100，寿命仍低于实验下限。 -/
+theorem minimalSU5_excluded {A g K : ℝ} (hA : A ∈ Set.Icc (127 : ℝ) 129)
+    (hg : g ∈ Set.Icc (0.115 : ℝ) 0.121) (hK : K ∈ Set.Icc (0 : ℝ) 100) :
+    lifetime K (massX bSM A g) (unifiedInverse bSM A g) < superKLimit := by
+  obtain ⟨l, u⟩ := inverse_strong_bounds hg
+  have ha : unifiedInverse bSM A g = 1 / g + 7 * fitT bSM A g := by
+    rw [unifiedInverse, bSM_eq]; norm_num
+  have ht : fitT bSM A g ≤ 4.79 := by
+    rw [fitT_SM, div_le_iff₀ (by norm_num)]; norm_num at l ⊢; linarith [hA.2]
+  have ht0 : 0 ≤ fitT bSM A g := by
+    rw [fitT_SM]; apply div_nonneg _ (by norm_num); norm_num at u ⊢; linarith [hA.1]
+  refine (lifetime_mono hK.1 (by unfold massX massZ; positivity) ?_ hK.2
+    (minimalSU5_massX hA hg) (a' := 42.3) ?_).trans_lt ?_
+  · rw [ha]; linarith
+  · rw [ha]; norm_num at u ht ⊢; linarith
+  · unfold lifetime superKLimit massProton hbar year; norm_num
+
+/-- **MSSM 的六维算符衰变不被排除**：即使 K 小到 1/10，寿命仍高于实验下限。
+这里不包括五维算符，它们对最小超对称 SU(5) 的限制更强。 -/
+theorem mssm_dimensionSix_allowed {A g K : ℝ} (hA : A ∈ Set.Icc (127 : ℝ) 129)
+    (hg : g ∈ Set.Icc (0.115 : ℝ) 0.121) (hK : 1/10 ≤ K) :
+    superKLimit < lifetime K (massX bMSSM A g) (unifiedInverse bMSSM A g) := by
+  obtain ⟨l, u⟩ := inverse_strong_bounds hg
+  have ha : unifiedInverse bMSSM A g = 1 / g + 3 * fitT bMSSM A g := by
+    rw [unifiedInverse, bMSSM_eq]; norm_num
+  have ht : 5.19 ≤ fitT bMSSM A g := by
+    rw [fitT_MSSM, le_div_iff₀ (by norm_num)]; norm_num at u ⊢; linarith [hA.1]
+  have hx : 32.6 ≤ 2 * Real.pi * fitT bMSSM A g := by
+    have := mul_le_mul_of_nonneg_left ht (by positivity : 0 ≤ 2 * Real.pi)
+    have := Real.pi_gt_d4
+    norm_num at *; linarith
+  have hM : 1.14e16 ≤ massX bMSSM A g := by
+    have := exp_lower.trans (Real.exp_le_exp.2 hx)
+    unfold massX massZ
+    norm_num at *; linarith
+  refine lt_of_lt_of_le ?_ (lifetime_mono (K := 1/10) (M := 1.14e16) (a := 23.8)
+    (by norm_num) (by norm_num) (by norm_num) hK hM ?_)
+  · unfold lifetime superKLimit massProton hbar year; norm_num
+  · rw [ha]; norm_num at l ht ⊢; linarith
+
+/-- 实验对任何同类理论的要求：若 K ≤ 1、α_G⁻¹ ≤ 42，且寿命不低于实验下限，
+则 M_X > 4.6 × 10¹⁵ GeV。 -/
+theorem massX_lower_bound {K M a : ℝ} (hK : K ∈ Set.Icc (0 : ℝ) 1) (hM : 0 ≤ M)
+    (ha : a ∈ Set.Icc (0 : ℝ) 42) (h : superKLimit ≤ lifetime K M a) : 4.6e15 < M := by
+  by_contra hlt
+  have := h.trans (lifetime_mono hK.1 hM ha.1 hK.2 (not_lt.1 hlt) ha.2)
+  unfold lifetime superKLimit massProton hbar year at this
+  norm_num at this
+
 end GrandUnification
 
 #print axioms GrandUnification.not_settled_by_logic
@@ -242,3 +416,8 @@ end GrandUnification
 #print axioms GrandUnification.weinberg_angle
 #print axioms GrandUnification.standardModel_not_unified
 #print axioms GrandUnification.mssm_can_unify
+#print axioms GrandUnification.fit_unique
+#print axioms GrandUnification.minimalSU5_massX
+#print axioms GrandUnification.minimalSU5_excluded
+#print axioms GrandUnification.mssm_dimensionSix_allowed
+#print axioms GrandUnification.massX_lower_bound

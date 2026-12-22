@@ -1675,6 +1675,17 @@ theorem twoLoop_exists_physical {A s g S L : ℝ} {m : Fin 4 → ℝ} {y : ℝ �
   · rw [E1]; norm_num at *; linarith
   · rw [E2]; norm_num at *; linarith
 
+/-- 第 6 节的情形（所有超粒子质量同为 1 TeV）：解同样总存在。 -/
+theorem twoLoop_exists_TeV {A s g L : ℝ} {y : ℝ → Fin 3 → ℝ} (hin : MeasuredAtMZ A s g)
+    (hL : L ∈ Set.Icc (1e16 : ℝ) 3e16) (hy : YukawaProfile (runLength L) y) :
+    ∃ u, TwoLoopRun (runLength L) u y ∧ u 0 = startAtTeV A s g := by
+  obtain ⟨B0, ⟨B1, -⟩, -, -⟩ := startAtTeV_bounds hin
+  have B2 := startAtTeV_strong_ge hin
+  obtain ⟨T1, T2⟩ := runFrom_bounds (S := 1000) (by norm_num) hL
+  rw [div_self (by norm_num), Real.log_one, mul_zero, sub_zero, show runFrom 1000 L = runLength L
+    from rfl] at T1 T2
+  refine twoLoop_exists ?_ hy ?_ ?_ ?_ <;> norm_num at * <;> linarith
+
 /-- 汤川耦合恒为零是最简单的允许情形。 -/
 theorem yukawa_zero (T : ℝ) : YukawaProfile T fun _ _ => 0 :=
   ⟨continuousOn_const, by simp, by norm_num⟩
@@ -1880,5 +1891,6 @@ end GrandUnification
 #print axioms GrandUnification.twoLoop_exists
 #print axioms GrandUnification.twoLoop_unique
 #print axioms GrandUnification.twoLoop_exists_physical
+#print axioms GrandUnification.twoLoop_exists_TeV
 #print axioms GrandUnification.unifiedModel_exists
 #print axioms GrandUnification.surviving_model_exists

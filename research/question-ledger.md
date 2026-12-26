@@ -47,6 +47,7 @@ user chose Q1b to take forward first; Q2 and Q3 remain unranked.
 | 2026-12-26 | Q1b | AI for science / formal maths | (same wording) | A + C | 进行中 | User chose Q1b to take forward. Reuse pilot ran: measure works (positive control 20%), but only 18 undigested proofs were reachable, so the comparison is underpowered. Next: repeat on the Palomar-registered proofs. | 1 | 1 | |
 | 2026-12-26 | Q1b | AI for science / formal maths | (same wording) | A + C | 存活（已试） | Not answerable on the Erdős corpus: across authors, 1 of 326 registered proofs is built on by another, digested or not. Needs a corpus whose results depend on one another. Candidates not yet examined: Mathlib contributions, Lean Pool (arXiv 2609.25199). | 1 | 1 | |
 | 2026-12-26 | Q1c | AI for science / formal maths | Is reuse of machine-checked results that no human has reviewed confined to the pipeline that produced them, while reviewed results are also built on by other parties? | A + C | 存活（已试） | Rewrite of Q1b after three pilots; same bet, so not a sub-question. Q1b stays open as worded. Novelty: partial overlap (Lean Pool's reuse taxonomy separates maintainer-controlled reuse). Three corpora agree in direction; the reviewed group is tiny (2 libraries). Next: a corpus with many reviewed libraries, and file-level imports instead of package manifests. | 1 | 1 | |
+| 2026-12-26 | Q1c | AI for science / formal maths | (same wording) | A + C | 存活（已试） | Correction: the registry pilot undercounted reuse (see the correction note). Corrected figures: used by another owner, digested 6 of 80, not digested 8 of 245, p = 0.12. Direction still fits Q1c; the claim "almost never by anyone else" was too strong. Earlier rows citing "1 of 326" are superseded. | 1 | 1 | |
 
 ### Tally
 
@@ -176,6 +177,36 @@ authored work to compare against.
 Predictions made before each pilot were wrong in all three cases (too low, too
 high, too low). Criterion failures on first contact with data now stand at 5
 of 5 pilots.
+
+**Correction to the registry pilot (same day, found when the scripts were
+re-run from scratch for committing).** The registry pilot matched an entry to
+its repository by the entry's title. Most titles are descriptive text, so the
+match failed for most entries and reuse between entries was undercounted. The
+statement that all 516 "builds-on" links point to formal statements was also
+wrong; it was read off the most frequent targets only. The original text above
+is left as written; these figures replace it. All are `observed`, same data.
+
+- Each entry's own repository is now taken as the one repository it preserves
+  but does not list as a dependency (identified for 325 of 326 entries, 234
+  distinct repositories).
+- Used by a repository belonging to another owner: 6 of 80 entries for
+  digested problems (7.5%), 8 of 245 for the rest (3.3%). Fisher exact
+  p = 0.12. The positive control now passes the 5% bar, so the measure does
+  work on this corpus; the difference is in the direction Q1c predicts but is
+  not distinguishable from zero.
+- Of the "builds-on" links, 440 point to formal statements and 75 to other
+  repositories, among them Mathlib, human-led projects and other proof
+  repositories.
+- Effect on the reading of the three pilots: cross-party reuse of unreviewed
+  proofs is low, not absent (3.3% in the registry, 0 of 47 in the census set).
+  "Almost never by anyone else" overstated it. Q1c stands as a question; the
+  evidence for it is weaker than first recorded.
+- Unit caveat: several entries can share one repository, so an entry counts
+  as reused when its repository is used, not necessarily its own theorem.
+
+**Reproducing the pilots.** `research/question_ledger_pilots.py fetch DIR`
+then `analyse DIR`. Re-run from an empty directory on 2026-12-26, it
+reproduced every other figure in this ledger.
 
 ### Sources
 

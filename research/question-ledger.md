@@ -45,6 +45,7 @@ user chose Q1b to take forward first; Q2 and Q3 remain unranked.
 | 2026-12-26 | K1 | AI for science | Can AI agents make novel discoveries without human steering? | control (no operator) | 淘汰 | Not decidable as written; it is the centre of the literature. | — | — | |
 | 2026-12-26 | K2 | AI for science | How can automated reviewers of AI-written papers be made reliable? | control (no operator) | 淘汰 | "How" question with no falsifier; already the subject of several 2026 papers. | — | — | |
 | 2026-12-26 | Q1b | AI for science / formal maths | (same wording) | A + C | 进行中 | User chose Q1b to take forward. Reuse pilot ran: measure works (positive control 20%), but only 18 undigested proofs were reachable, so the comparison is underpowered. Next: repeat on the Palomar-registered proofs. | 1 | 1 | |
+| 2026-12-26 | Q1b | AI for science / formal maths | (same wording) | A + C | 存活（已试） | Not answerable on the Erdős corpus: across authors, 1 of 326 registered proofs is built on by another, digested or not. Needs a corpus whose results depend on one another. Candidates not yet examined: Mathlib contributions, Lean Pool (arXiv 2609.25199). | 1 | 1 | |
 
 ### Tally
 
@@ -116,6 +117,32 @@ by another problem's proof.
   sensitive on this corpus, which was the open doubt, and that the undigested
   group must come from Palomar to have enough cases.
 
+**Q1b registry pilot (same day).** The user approved network access to the
+Palomar registry. Data: the 326 registry entries linked from
+`formal-conjectures` at `685248b`, latest version of each, read on 2026-12-26.
+Figures are `observed`.
+
+Prediction written before analysis: digested proofs reused at 5-20%,
+undigested lower; rates called different only if Fisher's exact test gives
+p < 0.05 within an age band holding at least 30 undigested proofs.
+
+- The prediction was wrong in the other direction from the first pilot. Only
+  1 of 326 entries is depended on or built on by another entry: 0 of 80 among
+  entries for digested problems, 1 of 246 among the rest.
+- Every entry depends on Mathlib and its toolchain libraries; a handful add
+  one or two utility libraries. The 516 "builds-on" links all point to formal
+  statements in `formal-conjectures`, not to another proof.
+- The positive control fails (0 of 80, below the 5% bar), so this measure
+  cannot detect a difference on this corpus.
+- Reading the two pilots together: one maintainer's pipeline reuses its own
+  proofs (20%), but independent authors do not build on each other's Erdős
+  proofs at all, whether or not a person has digested them. On this corpus
+  results compound through Mathlib, not through each other. This is a finding
+  about the corpus, not an answer to Q1b.
+- 246 of the 326 entries are attached to problems whose human-assessed status
+  is not solved; many of these are partial or variant results on open
+  problems, so "undigested" here is broader than the database's 83.
+
 ### Sources
 
 - Survey, verification gap: https://arxiv.org/html/2608.05179v1
@@ -142,5 +169,6 @@ by another problem's proof.
 - Erdős database: https://github.com/teorth/erdosproblems
 - Formal statements and proof links: https://github.com/google-deepmind/formal-conjectures
 - Proof repository: https://github.com/plby/lean-proofs
+- Palomar registry: https://palomar-registry.org
 
 Most of these are preprints read through search summaries, not in full.

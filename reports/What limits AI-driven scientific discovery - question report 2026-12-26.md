@@ -1,0 +1,128 @@
+# What limits AI-driven scientific discovery: question report
+
+26 December 2026. Summary of the first big-question run. The full record,
+including every eliminated question and every source, is
+`research/question-ledger.md`; the pilots re-run with
+`research/question_ledger_pilots.py`.
+
+## Summary
+
+The run set out to find questions whose answer would change what the field can
+ask next, not to answer them. Twelve candidates were screened. Two survive, one
+is parked, and the leading question was piloted on three public corpora.
+
+The leading question is whether machine-checked results that no person has
+reviewed are reused only by the pipeline that produced them. The three pilots
+point that way, but none is strong enough to settle it: the reviewed comparison
+groups are small, and the one large comparison is not statistically
+distinguishable from no difference.
+
+Two things limit how far this report can be trusted. The scope was narrowed by
+inference from this repository's own work and confirmed by the user only
+afterwards. The adversarial review was done by the same model that generated
+the questions.
+
+## Scope
+
+"Major issues at the global forefront" was narrowed to one field: what limits
+AI-driven scientific discovery. Two narrowings were not taken: measuring
+frontier AI research ability, and coupled global systemic risks. Nothing here
+covers climate, health or geopolitics.
+
+## What the literature takes for granted
+
+These are read from search summaries of 2025-2026 papers, mostly preprints.
+
+| Assumption | Where it comes from |
+|---|---|
+| Generating results is cheap; verifying them is the bottleneck | Survey of AI scientists and the "verification gap" (arXiv 2608.05179) |
+| A formal proof checker settles correctness where it applies | Lean-based work on Erdős problems (arXiv 2601.22401) |
+| AI's solved open problems were neglected, not hard | Same case study; commentary attributed to Tao |
+| AI narrows science because it migrates to data-rich areas | Hao et al., Nature 2026 (arXiv 2412.07727) |
+
+Observations that sit awkwardly with them:
+
+- LLM reviewers flag integrity problems and still give acceptance-level scores
+  (arXiv 2510.18003).
+- LLM-proposed ideas outscore human ones before execution and fall behind
+  after it (arXiv 2506.20803).
+- Agents beat people on predictive accuracy and fall short on insight
+  (arXiv 2610.00492).
+- 49% of surveyed scientists say AI pushed them toward safer questions, 28%
+  toward riskier ones (Google "AI in Science" survey, September 2026, as
+  reported in the press).
+
+## The questions
+
+| | Question | Status | What it bets against |
+|---|---|---|---|
+| Q1 | Is reuse of machine-checked results that no human has reviewed confined to the pipeline that produced them, while reviewed results are also built on by other parties? | Surviving, piloted three times | Verification is the bottleneck, and formal checking removes it |
+| Q2 | Across fields, does the cost of verifying a claim predict where AI concentrates research better than data availability does? | Surviving, not piloted | AI narrows science by following data |
+| Q3 | Holding pre-AI difficulty fixed, is an open problem's chance of AI solution independent of how much human attention it had? | Parked | AI's solved problems were low-hanging fruit |
+
+Of the other nine candidates, three had already been posed by others, one
+could not be checked for novelty, and five were eliminated, including both
+control questions written without the generation method.
+
+Q1 was chosen by the user to take forward. Q2 and Q3 are not ranked by the
+user; the order shown is the model's judgement.
+
+## Q1: what the pilots found
+
+All figures are `observed` from public data read on 26 December 2026, at the
+commits listed in the ledger. "Digested" means the problem's human-assessed
+status is solved.
+
+| Corpus | Reuse inside the producing pipeline | Reuse by another party |
+|---|---|---|
+| One maintainer's repository of Erdős proofs | Digested 90 of 447 (20%); undigested 2 of 18 (11%); p = 0.55 | Not measurable |
+| Palomar registry, 325 entries in 234 repositories | Not separated | Digested 6 of 80 (7.5%); undigested 8 of 245 (3.3%); p = 0.12 |
+| 49 Lean libraries from the Lean Census paper | 29 of 47 AI-generated libraries, all within one organisation | AI-generated 0 of 47; human-written 2 of 2; p = 0.0009 |
+
+How to read this:
+
+- Unreviewed machine-checked work is clearly reused by the pipeline that made
+  it. Reuse by anyone else is low, not absent.
+- The registry comparison points the way Q1 predicts but could be chance.
+- The census comparison is significant on paper but rests on two human-written
+  libraries, and treats "AI-generated" as a stand-in for "unreviewed", which
+  confounds review with authorship.
+- A library or repository counts as reused when it is depended on; that does
+  not prove a particular theorem is used.
+
+An earlier measurement started the line of inquiry: 83 Erdős problems carry a
+Lean-checked solution while still open in the human-assessed record, and 72 of
+those are under 60 days old. Over roughly the same two months the
+human-assessed solved count rose by 14. That record stopped being displayed on
+the site on 6 October 2026, so it cannot be used as a clean measure of
+digestion.
+
+## What went wrong along the way
+
+- All three predictions written before the Q1 pilots were wrong, in both
+  directions.
+- Both first-pass criteria (for Q1 and Q3) failed on first contact with data:
+  one reversed when the measure changed from age to flow, the other had one
+  event where it needed dozens.
+- The registry pilot was first reported as "1 of 326 entries reused". That was
+  an undercount caused by matching entries to repositories by title. It was
+  found when the script was re-run from scratch and is corrected above.
+
+## Next steps
+
+- Q1: a corpus with many reviewed, independently authored libraries, measured
+  by file-level imports instead of package manifests. Candidates not yet
+  examined: Mathlib contributions, Lean Pool (arXiv 2609.25199).
+- Q2: field-level bibliometrics, restricted to fields where data richness and
+  verification cost come apart. Needs a measure of per-field verification
+  cost, which does not yet exist.
+- Q3: a difficulty measure that predates AI and covers enough problems.
+- An independent adversarial review of all three questions.
+
+## Materials
+
+- `research/question-ledger.md`: append-only ledger of all candidates, pilots,
+  the correction, and sources.
+- `research/question_ledger_pilots.py`: `fetch DIR` then `analyse DIR`
+  reproduces the pilot figures. The registry is not versioned, so that part
+  can drift.

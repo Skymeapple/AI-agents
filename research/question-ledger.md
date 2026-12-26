@@ -26,7 +26,8 @@ focus) and Si et al. (ideation-execution gap). Original found 2/2; same
 question found 2/2. With n=2 this is a weak check; "not found in search" still
 never means "nobody has studied it".
 
-**User ranking.** Not ranked (user was not present for step 7).
+**User ranking.** Not ranked at step 7 (user was not present). Afterwards the
+user chose Q1b to take forward first; Q2 and Q3 remain unranked.
 
 | Date | ID | Field | Question | Operator | Status | Reason or next step | User rank | Model rank | Outcome |
 |---|---|---|---|---|---|---|---|---|---|
@@ -43,6 +44,7 @@ never means "nobody has studied it".
 | 2026-12-26 | Q10 | AI for science | If execution is 1000x cheaper, what is the base rate at which human-proposed ideas survive execution? | E | 淘汰 | One-sided value; answer predictable from Si et al. (arXiv 2506.20803). | — | — | |
 | 2026-12-26 | K1 | AI for science | Can AI agents make novel discoveries without human steering? | control (no operator) | 淘汰 | Not decidable as written; it is the centre of the literature. | — | — | |
 | 2026-12-26 | K2 | AI for science | How can automated reviewers of AI-written papers be made reliable? | control (no operator) | 淘汰 | "How" question with no falsifier; already the subject of several 2026 papers. | — | — | |
+| 2026-12-26 | Q1b | AI for science / formal maths | (same wording) | A + C | 进行中 | User chose Q1b to take forward. Reuse pilot ran: measure works (positive control 20%), but only 18 undigested proofs were reachable, so the comparison is underpowered. Next: repeat on the Palomar-registered proofs. | 1 | 1 | |
 
 ### Tally
 
@@ -86,6 +88,34 @@ by AI alone at no more than 0.3 times the rate of non-prize problems.
   hypotheses. Widening to sections 1(a)-1(d) gives 0.15, but those sections mix
   in literature finds and human collaboration.
 
+**Q1b reuse pilot (same day, after the user chose Q1b).** Data:
+`google-deepmind/formal-conjectures` at `685248b`, `plby/lean-proofs` at
+`8822f7dd`, and five smaller proof repositories, read on 2026-12-26. Figures
+are `observed`.
+
+Prediction written before running: Erdős proofs are isolated, so reuse is near
+zero in both groups (about 70% confident). The corpus counts as usable only if
+the positive control (digested problems) shows at least 5% of proofs imported
+by another problem's proof.
+
+- The prediction was wrong. In `plby/lean-proofs` (`src/latest`), 90 of 447
+  digested problems with a Lean-checked solution (20%) have a proof file that
+  another problem's proof imports. The positive control passes.
+- Undigested problems in the same repository: 2 of 18 (11%). Fisher exact
+  p = 0.55; within proofs under 60 days old it is 1 of 14 against 25 of 141,
+  p = 0.47. The difference cannot be distinguished from zero.
+- The five other repositories (463 problem-level proof units) show no
+  cross-problem imports at all.
+- Limits. All observed reuse is inside one maintainer's repository, so it shows
+  a pipeline reusing its own files, not a field building on results. An import
+  may reach a helper lemma, not the problem's main theorem. Proof age is the
+  database's status date, not the file's date. 791 of the proof links in
+  formal-conjectures point to the Palomar registry, which this session could
+  not reach; most undigested proofs are there.
+- What it says about the question: nothing yet. It shows the reuse measure is
+  sensitive on this corpus, which was the open doubt, and that the undigested
+  group must come from Palomar to have enough cases.
+
 ### Sources
 
 - Survey, verification gap: https://arxiv.org/html/2608.05179v1
@@ -110,5 +140,7 @@ by AI alone at no more than 0.3 times the rate of non-prize problems.
 - Rebalancing generation and verification costs: https://arxiv.org/pdf/2605.10425
 - Erdős site changes: https://terrytao.wordpress.com/2026/10/06/changes-to-the-erdos-problems-web-site/
 - Erdős database: https://github.com/teorth/erdosproblems
+- Formal statements and proof links: https://github.com/google-deepmind/formal-conjectures
+- Proof repository: https://github.com/plby/lean-proofs
 
 Most of these are preprints read through search summaries, not in full.

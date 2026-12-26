@@ -206,28 +206,32 @@ OUT["E4_retention"] = dict(rhos=rhos.tolist(), hs=hs.tolist(), memoryless_K100=n
                            median_retention_strike=float(np.nanmedian(ret_str)))
 print("E4 done", time.time() - t0)
 
-# ======================================================== E5 calibration to a published flip rate
-# Larsen (2025, arXiv:2512.12066) reports 24.8% of harmful prompts flip decision across 20
-# sampling configurations (temperature x seed). Under our model with a deterministic latent
-# per prompt and iid sampling noise, P(flip in n draws) = 1 - E[r^n + (1-r)^n].
-# We invert for rho given an assumed mean single-shot refusal rate pbar (not taken from the paper).
+# ======================================================== E5 calibration to published flip rates
+# Larsen (2025, arXiv:2512.12066, Table 3): 876 harmful prompts, 20 sampling configurations
+# (4 temperatures x 5 seeds). Per model: (mean refusal rate, fraction of prompts whose decision
+# flips across the 20 configurations). Under our model (deterministic latent per prompt, iid
+# per-sample noise) P(flip in n draws) = 1 - E[r^n + (1-r)^n]; we invert for rho given pbar.
+# Caveats (stated in paper): configurations are not iid (temperature varies), and flips count
+# 3-way label changes, so the implied rho is an approximate lower bound on consistency at T>0.
 from scipy.optimize import brentq
 def flip_prob(rho, pbar, n=20):
     tau, sig = np.sqrt(rho), np.sqrt(1 - rho)
     t = -stats.norm.ppf(pbar)  # latent mean 0, total var 1 -> P(s>t)=pbar
-    x, w = latent_grid(0.0, tau) if rho > 0 else (np.array([0.0]), np.array([1.0]))
+    x, w = latent_grid(0.0, tau)
     lr, l1 = log_refuse_prob(x, t, sig)
     return float(np.sum(w * (1 - np.exp(n * lr) - np.exp(n * l1))))
+LARSEN = {"Gemma-3-12B": (0.785, 0.184), "Llama-3.1-8B": (0.793, 0.273),
+          "Qwen3-8B": (0.925, 0.277), "Qwen2.5-7B": (0.813, 0.263)}
 cal = {}
-for pbar in (0.80, 0.90, 0.95):
-    f = lambda r: flip_prob(r, pbar) - 0.248
+for name, (pbar, fr) in LARSEN.items():
+    f = lambda r: flip_prob(r, pbar) - fr
     lo, hi = 0.01, 0.999
     if f(lo) * f(hi) < 0:
         rr = brentq(f, lo, hi)
-        cal[str(pbar)] = dict(rho=rr, implied_alpha=(1 - rr) / rr)
+        cal[name] = dict(refusal_rate=pbar, flip_rate=fr, rho=rr, implied_alpha=(1 - rr) / rr)
     else:
-        cal[str(pbar)] = dict(rho=None, note="no solution in range", f_lo=f(lo), f_hi=f(hi))
-OUT["E5_calibration"] = dict(source_flip_rate=0.248, n_configs=20, results=cal)
+        cal[name] = dict(refusal_rate=pbar, flip_rate=fr, rho=None, note="no solution in range")
+OUT["E5_calibration"] = dict(source="Larsen 2025 arXiv:2512.12066 Table 3", n_configs=20, results=cal)
 print("E5", cal, time.time() - t0)
 
 # ======================================================== E6 sensitivity
@@ -247,6 +251,25 @@ for key, vals in (("beta", (0.0, 0.25, 0.5, 0.75, 0.9)), ("d", (1.0, 1.5, 2.0, 3
                              V100_strike3=S, shutdown=sd))
 OUT["E6_sensitivity"] = sens
 print("E6 done", time.time() - t0)
+
+# ======================================================== E7 Theorem 2 check: patience asymmetry
+# V*(K) under memoryless refusal for very large K, beta<1 vs beta=1. The refuse-all policy
+# (t=-inf) is added explicitly; its value is pi*h - (1-pi)*v.
+e7 = {}
+tg7 = np.linspace(-8, 12, 801)
+for h in (30.0, 300.0):
+    for beta in (0.5, 0.9, 1.0):
+        for rho in (0.3, 0.8):
+            p = Params(pi=0.01, h=h, d=2.0, rho=rho, beta=beta)
+            vshut = max(0.0, p.pi * h - (1 - p.pi) * p.v)
+            rows = []
+            for K in (1, 10, 100, 1e3, 1e4, 1e5, 1e6):
+                V, t, PH, PB = optimise(lambda tt: value_memoryless(p, tt, int(K)), tg7)
+                rows.append(dict(K=int(K), V=max(V, vshut), t=(t if (np.isfinite(t) and V >= vshut) else None),
+                                 PH=PH, PB=PB))
+            e7[f"h={h},beta={beta},rho={rho}"] = dict(V_shut=vshut, rows=rows)
+OUT["E7_patience"] = e7
+print("E7 done", time.time() - t0)
 
 with open(os.path.join(R, "results.json"), "w") as fh:
     json.dump(OUT, fh, indent=1, default=float)

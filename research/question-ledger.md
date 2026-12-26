@@ -10,7 +10,7 @@ the question is important or correct.
 
 ## Run 1 — 2026-12-26 (new run)
 
-**Scope (inferred, not confirmed by the user).** The request was "major issues
+**Scope (inferred; confirmed by the user on 2026-12-26, after the run).** The request was "major issues
 at the global forefront", which is too wide to search. Narrowed to *what limits
 AI-driven scientific discovery*, because this repository's own work
 (`aisci-verifiers`, `open-problems-sim`, the Lean projects) sits there. Two

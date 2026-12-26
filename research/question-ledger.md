@@ -46,6 +46,7 @@ user chose Q1b to take forward first; Q2 and Q3 remain unranked.
 | 2026-12-26 | K2 | AI for science | How can automated reviewers of AI-written papers be made reliable? | control (no operator) | 淘汰 | "How" question with no falsifier; already the subject of several 2026 papers. | — | — | |
 | 2026-12-26 | Q1b | AI for science / formal maths | (same wording) | A + C | 进行中 | User chose Q1b to take forward. Reuse pilot ran: measure works (positive control 20%), but only 18 undigested proofs were reachable, so the comparison is underpowered. Next: repeat on the Palomar-registered proofs. | 1 | 1 | |
 | 2026-12-26 | Q1b | AI for science / formal maths | (same wording) | A + C | 存活（已试） | Not answerable on the Erdős corpus: across authors, 1 of 326 registered proofs is built on by another, digested or not. Needs a corpus whose results depend on one another. Candidates not yet examined: Mathlib contributions, Lean Pool (arXiv 2609.25199). | 1 | 1 | |
+| 2026-12-26 | Q1c | AI for science / formal maths | Is reuse of machine-checked results that no human has reviewed confined to the pipeline that produced them, while reviewed results are also built on by other parties? | A + C | 存活（已试） | Rewrite of Q1b after three pilots; same bet, so not a sub-question. Q1b stays open as worded. Novelty: partial overlap (Lean Pool's reuse taxonomy separates maintainer-controlled reuse). Three corpora agree in direction; the reviewed group is tiny (2 libraries). Next: a corpus with many reviewed libraries, and file-level imports instead of package manifests. | 1 | 1 | |
 
 ### Tally
 
@@ -143,6 +144,39 @@ p < 0.05 within an age band holding at least 30 undigested proofs.
   is not solved; many of these are partial or variant results on open
   problems, so "undigested" here is broader than the database's 83.
 
+**Q1b census pilot (same day, after the user asked for another corpus).** Data:
+the 49 libraries pinned in `project-numina/lean-census` `corpora.toml` (2
+human-written, 47 AI-generated), each library's `lake-manifest.json` at the
+pinned commit, read on 2026-12-26. Figures are `observed`. "Undigested" is
+proxied here by "AI-generated", a weaker proxy than the Erdős status field and
+one that confounds review with authorship.
+
+Prediction written before looking: both human libraries are required by at
+least one other library in the set; at most 2 of the 47 AI libraries are.
+
+- Wrong for the AI libraries: 29 of 47 are required by another library in the
+  set. All 29 are FormalFrontier libraries required only by other
+  FormalFrontier libraries, i.e. by the pipeline that produced them.
+- Required by a library from a different organisation: 2 of 2 human libraries
+  (CSLib by Atlas and CSLib Frontier; PhysLib by Atlas), 0 of 47 AI libraries.
+  Fisher exact p = 0.0009, but the human group is two libraries and the set
+  was chosen by the census authors for another purpose.
+- Manifests list transitive packages, so "required" includes indirect
+  dependence and does not prove a theorem is actually used.
+
+**Reading the three pilots together.** In each corpus, machine-checked work
+that no person has reviewed is reused inside the pipeline that made it (20% in
+one Erdős repository; 29 of 47 libraries here) and almost never by anyone else
+(1 of 326 registry entries; 0 of 47 libraries). Q1b's wording did not separate
+who does the reusing, which is why its first two pilots pointed in opposite
+directions. Q1c makes that split the question. This is a pattern in three
+convenience samples, not an answer: none has enough reviewed, independently
+authored work to compare against.
+
+Predictions made before each pilot were wrong in all three cases (too low, too
+high, too low). Criterion failures on first contact with data now stand at 5
+of 5 pilots.
+
 ### Sources
 
 - Survey, verification gap: https://arxiv.org/html/2608.05179v1
@@ -170,5 +204,7 @@ p < 0.05 within an age band holding at least 30 undigested proofs.
 - Formal statements and proof links: https://github.com/google-deepmind/formal-conjectures
 - Proof repository: https://github.com/plby/lean-proofs
 - Palomar registry: https://palomar-registry.org
+- Lean Census: https://arxiv.org/abs/2611.28430 , https://github.com/project-numina/lean-census
+- Lean Pool: https://arxiv.org/abs/2609.25199
 
 Most of these are preprints read through search summaries, not in full.

@@ -1,0 +1,114 @@
+# Question ledger
+
+Append-only. A status change gets a new row; old rows stay. Status values are
+the big-question-engine's own: 存活（未试）surviving, untested / 存活（已试）
+surviving, piloted / 远景 long-range / 未核实 novelty unverified / 淘汰
+eliminated / 子问题 sub-question / 已被他人提出 already posed by others.
+
+"Surviving" means the process did not eliminate the question. It does not mean
+the question is important or correct.
+
+## Run 1 — 2026-12-26 (new run)
+
+**Scope (inferred, not confirmed by the user).** The request was "major issues
+at the global forefront", which is too wide to search. Narrowed to *what limits
+AI-driven scientific discovery*, because this repository's own work
+(`aisci-verifiers`, `open-problems-sim`, the Lean projects) sits there. Two
+narrowings not taken: measuring frontier AI research ability; coupled global
+systemic risks.
+
+**Review.** The adversarial review in step 5 was done by the same model that
+generated the questions. It is not an independent review.
+
+**Novelty calibration.** Two known papers were rewritten without their own
+vocabulary and searched the same way: Hao et al. (AI expands impact, contracts
+focus) and Si et al. (ideation-execution gap). Original found 2/2; same
+question found 2/2. With n=2 this is a weak check; "not found in search" still
+never means "nobody has studied it".
+
+**User ranking.** Not ranked (user was not present for step 7).
+
+| Date | ID | Field | Question | Operator | Status | Reason or next step | User rank | Model rank | Outcome |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-26 | Q1 | AI for science / formal maths | Is the backlog of machine-checked but human-undigested solutions transient (median age under 30 days)? | C (obstacle as theorem), found in the data | 淘汰 | Criterion failed stress test 1 (change of measure): age says "transient", flow says "growing". Rewritten as Q1b. | — | — | |
+| 2026-12-26 | Q1b | AI for science / formal maths | Are later results built on machine-checked theorems that no human has digested at the same rate as on digested ones? | A + C | 存活（已试） | Same bet as Q1, so a rewrite, not a sub-question. Novelty: partial overlap. Next: dependency-graph reuse rates in a Lean corpus, with digested solutions as positive control. | 未排序 | 1 | |
+| 2026-12-26 | Q2 | Science of science | Across fields, does the cost of verifying a claim predict where AI concentrates research better than data availability does? | D (unify anomalies) | 存活（未试） | Novelty: not found in 3 term sets. No pilot: needs field-level bibliometrics (OpenAlex), not reachable this session. Needs fields where data richness and verification cost separate. | 未排序 | 2 | |
+| 2026-12-26 | Q3 | AI for mathematics | Holding pre-AI difficulty fixed, is an open problem's chance of AI solution independent of how much human attention it had? | A (negate "low-hanging fruit") | 远景 | Pilot ran; criterion is underpowered (1 event among 76 prize problems). Missing: a pre-AI difficulty proxy with enough events. | 未排序 | 3 | |
+| 2026-12-26 | Q4 | AI for science | With a perfect verifier versus a perfect question selector, which raises discovery yield more? | A (negate "verification is the bottleneck") | 已被他人提出 | arXiv 2611.04420 pre-registers verifier strength against discovery quality. | — | — | |
+| 2026-12-26 | Q5 | Formal maths | What share of machine-checked AI results prove a statement other than the intended one? | A | 已被他人提出 | Aletheia case study (arXiv 2601.22401) and MechAlign (arXiv 2610.35269) address it. | — | — | |
+| 2026-12-26 | Q6 | LLM evaluation | Is the false-pass floor of a panel of LLM judges set by cross-model error correlation? | C | 已被他人提出 | "Nine Judges, Two Effective Votes" (arXiv 2605.29800); arXiv 2609.22512. | — | — | |
+| 2026-12-26 | Q7 | LLM peer review | Does the flag-but-accept behaviour of LLM reviewers scale with the base rate of integrity violations in their training reviews? | C | 未核实 | Not searched beyond the map; cannot be eliminated on novelty. No handle found. | — | — | |
+| 2026-12-26 | Q8 | Formal maths | Is there a checkable criterion for whether a formal statement matches the intended problem? | C | 淘汰 | Not decidable as written: no falsifying result could be stated. | — | — | |
+| 2026-12-26 | Q9 | Mathematics | Is the share of "open" problems already solved in the literature constant across curated problem lists? | E (cost inversion) | 淘汰 | One-sided value: a "no" changes nothing. Done for the Erdős list in arXiv 2601.22401. | — | — | |
+| 2026-12-26 | Q10 | AI for science | If execution is 1000x cheaper, what is the base rate at which human-proposed ideas survive execution? | E | 淘汰 | One-sided value; answer predictable from Si et al. (arXiv 2506.20803). | — | — | |
+| 2026-12-26 | K1 | AI for science | Can AI agents make novel discoveries without human steering? | control (no operator) | 淘汰 | Not decidable as written; it is the centre of the literature. | — | — | |
+| 2026-12-26 | K2 | AI for science | How can automated reviewers of AI-written papers be made reliable? | control (no operator) | 淘汰 | "How" question with no falsifier; already the subject of several 2026 papers. | — | — | |
+
+### Tally
+
+13 rows, 12 distinct candidates (Q1 and Q1b are one question). Surviving 2,
+long-range 1, unverified 1, already posed 3, eliminated 5 (plus Q1's original
+wording). Both controls were eliminated. Criterion failures on first contact
+with data: 2 of 2 pilots (Q1, Q3).
+
+### Pilot record
+
+Data: `teorth/erdosproblems` at commit `73d784c` and its wiki at `c8ad430`
+(wiki frozen at 30 June 2026), both read on 2026-12-26. Every figure below is
+`observed` from those two files.
+
+**Q1.** Prediction written before looking at ages or history: if formal
+verification settles a result, the "open (Lean)" backlog is transient, with a
+median age under 30 days and no growth. The count of 83 had already been seen
+when the criterion was written; ages and history had not.
+
+- 83 problems carry a Lean-checked solution while their human-assessed status
+  is still open. Median age 27 days, so the prediction passed on its own terms.
+- By flow it fails. 72 of the 83 are under 60 days old. Over roughly the same
+  window (end of October to 26 December) the human-assessed solved count rose
+  by 14, from 579 to 593, while Lean-checked solutions rose from 318 to 550.
+  The backlog is young because inflow surged, not because it is being cleared.
+- Confound found: on 6 October 2026 the site stopped displaying statuses and
+  its founder paused new proof claims. The human-assessed status field may have
+  slowed for that reason. So this field cannot serve as the digestion measure,
+  and Q1b measures reuse in a dependency graph instead.
+- The 550 Lean figure mostly covers problems already solved by people (462);
+  it is not 550 new results.
+
+**Q3.** Prediction written before running: if AI successes are low-hanging
+fruit, prize problems (a pre-AI marker of difficulty set by Erdős) are solved
+by AI alone at no more than 0.3 times the rate of non-prize problems.
+
+- Wiki section 1(a), full solutions: 1 of 76 prize problems against 16 of 864
+  non-prize problems that were open at the start, a ratio of 0.71.
+- With one event the ratio is uninformative; 76 prize problems at a 2% base
+  rate give about 1.5 expected events. The criterion cannot separate the two
+  hypotheses. Widening to sections 1(a)-1(d) gives 0.15, but those sections mix
+  in literature finds and human collaboration.
+
+### Sources
+
+- Survey, verification gap: https://arxiv.org/html/2608.05179v1
+- Surveys of AI scientists: https://arxiv.org/html/2507.23276v2 , https://arxiv.org/html/2510.23045v5
+- Hao et al., AI contracts science's focus: https://arxiv.org/abs/2412.07727
+- AI research agents narrow exploration: https://arxiv.org/pdf/2605.27905
+- AI in Science survey coverage (streetlight effect): https://campustechnology.com/articles/2026/09/23/ais-productivity-gains-in-science-tempered-by-time-spent-validating-outputs.aspx
+- Ideation-execution gap: https://arxiv.org/abs/2506.20803
+- EurekaBench: https://arxiv.org/html/2610.00492
+- Station: https://arxiv.org/html/2610.08927v1
+- BadScientist: https://arxiv.org/abs/2510.18003v1
+- FARS: https://arxiv.org/abs/2606.31651
+- Aletheia Erdős case study: https://arxiv.org/abs/2601.22401
+- FrontierMath Erdős: https://arxiv.org/pdf/2609.25050
+- Verifier strength does not buy discovery quality: https://arxiv.org/pdf/2611.04420
+- Nine Judges, Two Effective Votes: https://arxiv.org/pdf/2605.29800
+- Agreement Overstates Evidence: https://arxiv.org/pdf/2609.22512
+- Human Understanding at Machine Speed: https://arxiv.org/pdf/2612.13798
+- Hamilton three-manifold formalization: https://arxiv.org/pdf/2608.21502
+- Gleaner: https://arxiv.org/pdf/2612.18066
+- Lean Census: https://arxiv.org/pdf/2611.28430
+- Rebalancing generation and verification costs: https://arxiv.org/pdf/2605.10425
+- Erdős site changes: https://terrytao.wordpress.com/2026/10/06/changes-to-the-erdos-problems-web-site/
+- Erdős database: https://github.com/teorth/erdosproblems
+
+Most of these are preprints read through search summaries, not in full.

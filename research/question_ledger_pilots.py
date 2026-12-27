@@ -18,6 +18,12 @@ fetches that one repository at its pinned commit if it is missing, prints
 the pilot, then fetches the repository's history (no file contents) to see
 who committed each cross-party import. `analyse DIR` prints the offline part
 when the checkout is present.
+
+The Q2 pilot (2026-12-27) reads OpenAlex grouped counts (24 requests):
+    python research/question_ledger_pilots.py q2 DIR
+saves them to DIR/q2_openalex_counts.json with the query date and prints the
+pilot. If that file exists it is re-used, so the printed figures stay fixed;
+OpenAlex counts change daily, so a fresh fetch will differ slightly.
 """
 from __future__ import annotations
 
@@ -480,12 +486,262 @@ def lean_pool_history(root: str) -> None:
     print("import line first committed by:", dict(tally))
 
 
+# --------------------------------------------------------------------------
+# Q2 pilot (2026-12-27): does verification cost predict where AI concentrates
+# better than data availability does? Units are OpenAlex subfields.
+#
+# Q2_CODING holds two hand-coded ordinal predictors per subfield. Every value
+# is `assumed` (provenance.py vocabulary): coded by judgement by the model that
+# posed Q2, written and appended to the ledger BEFORE any AI share was pulled.
+# The rationale for each row is the third element. Do not edit the codes; a
+# recoding is a new pilot.
+#   D, data availability, 1-5: how much open, standardised, machine-readable
+#      data exists for a typical research question without new collection.
+#   V, verification cost, 1-5: what it costs an independent party to check a
+#      typical new claim. 1 = minutes to days on a computer; 3 = weeks to
+#      months at the bench; 5 = years, a trial, or not repeatable at all.
+Q2_CODING = {
+    # id: (name, D, V, rationale)
+    3103: ("Astronomy and Astrophysics", 5, 2, "public sky surveys are the default; a classification or detection is checked against archived or follow-up observations"),
+    3106: ("Nuclear and High Energy Physics", 4, 3, "large collision and simulation datasets, partly open; a claim is checked inside a collaboration analysis chain over months"),
+    3104: ("Condensed Matter Physics", 3, 3, "some computed databases, most measurements bespoke; a claim needs a sample and a measurement"),
+    3109: ("Statistical and Nonlinear Physics", 2, 2, "little shared data; most claims are checked by simulation"),
+    1902: ("Atmospheric Science", 5, 2, "reanalyses and satellite records are public; a forecast is scored against observations within days"),
+    2306: ("Global and Planetary Change", 5, 5, "the same public climate records; projections are verified only over decades"),
+    1908: ("Geophysics", 4, 4, "open seismic waveform archives; subsurface and earthquake claims need drilling or waiting"),
+    1910: ("Oceanography", 4, 3, "float and satellite archives are open; checking needs ship time or seasons"),
+    1911: ("Paleontology", 2, 4, "specimens are few and physical; claims rest on new finds"),
+    1605: ("Organic Chemistry", 3, 3, "reaction databases exist but are mostly proprietary; a route is checked by weeks of synthesis"),
+    1606: ("Physical and Theoretical Chemistry", 4, 2, "large computed quantum-chemistry datasets; a prediction is checked by a higher-level calculation"),
+    1503: ("Catalysis", 3, 3, "some open computed sets; a catalyst claim needs synthesis and testing"),
+    2505: ("Materials Chemistry", 4, 3, "open computed materials databases; a material must be made and measured"),
+    2506: ("Metals and Alloys", 2, 3, "data scattered in papers and firms; checking needs casting and mechanical tests"),
+    2507: ("Polymers and Plastics", 2, 3, "few open structured datasets; checking needs synthesis and characterisation"),
+    2602: ("Algebra and Number Theory", 2, 2, "little data beyond small formal libraries; a proof can be checked mechanically or by a referee in weeks"),
+    2608: ("Geometry and Topology", 1, 2, "almost no datasets; proofs are checked as in algebra"),
+    2607: ("Discrete Mathematics and Combinatorics", 2, 1, "few datasets; constructions and counterexamples are checked by direct computation"),
+    2612: ("Numerical Analysis", 2, 1, "no data archives; a method is checked by running it against a reference solution"),
+    2604: ("Applied Mathematics", 2, 2, "no data archives; claims are checked by proof or computation"),
+    2610: ("Mathematical Physics", 1, 2, "no data; claims are checked by proof or computation"),
+    2614: ("Theoretical Computer Science", 2, 1, "few datasets; proofs and algorithms are checked mechanically or by running them"),
+    1803: ("Management Science and Operations Research", 2, 1, "benchmark instances are small; a solution is checked by evaluating the objective"),
+    2206: ("Computational Mechanics", 2, 2, "training data must be simulated first; a surrogate is checked against a high-fidelity run"),
+    1507: ("Fluid Flow and Transfer Processes", 2, 2, "few open datasets; checked against simulation or a rig"),
+    2207: ("Control and Systems Engineering", 2, 2, "plant data are private; a controller is checked in simulation"),
+    2208: ("Electrical and Electronic Engineering", 3, 2, "signal and circuit benchmarks exist; designs are checked by simulation or bench test in days"),
+    2205: ("Civil and Structural Engineering", 2, 4, "monitoring data are sparse and private; full-scale tests are costly and failures rare"),
+    2202: ("Aerospace Engineering", 2, 3, "little open data; simulation is cheap but wind-tunnel and flight tests are not"),
+    2105: ("Renewable Energy, Sustainability and the Environment", 3, 3, "weather and grid data are partly open; device and system claims need build and test"),
+    2104: ("Nuclear Energy and Engineering", 1, 5, "data are restricted; experiments are slow, regulated and expensive"),
+    2312: ("Water Science and Technology", 3, 3, "gauge and satellite records are partly open; checking needs seasons of field data"),
+    1315: ("Structural Biology", 5, 3, "the Protein Data Bank is open and standardised; a structure is checked by months of experiment"),
+    1311: ("Genetics", 5, 4, "sequence archives and biobanks are very large; a variant-effect or causal claim needs slow functional work"),
+    1312: ("Molecular Biology", 4, 3, "omics archives are open; mechanisms are checked at the bench over months"),
+    1307: ("Cell Biology", 3, 3, "imaging and single-cell data are growing; claims are checked at the bench"),
+    1309: ("Developmental Biology", 3, 4, "atlases exist; checking needs organisms and generations"),
+    1105: ("Ecology, Evolution, Behavior and Systematics", 3, 4, "occurrence databases are open but uneven; field claims need seasons or years"),
+    1110: ("Plant Science", 3, 3, "genomes and phenotype images are open; checking needs growth cycles"),
+    1102: ("Agronomy and Crop Science", 2, 4, "trial data are local and private; a claim needs field trials over growing seasons"),
+    2805: ("Cognitive Neuroscience", 4, 4, "open imaging repositories are large; brain-behaviour claims are costly to replicate"),
+    2804: ("Cellular and Molecular Neuroscience", 3, 3, "some open atlases; claims are checked at the bench"),
+    3002: ("Drug Discovery", 4, 5, "open bioactivity databases are large; whether a compound works is known only after years of trials"),
+    3005: ("Toxicology", 3, 4, "screening datasets are open; in-vivo confirmation is slow"),
+    2406: ("Virology", 4, 3, "sequence archives are very large; phenotype claims need containment-lab work"),
+    2404: ("Microbiology", 4, 3, "genome and metagenome archives are open; claims need culture work"),
+    2741: ("Radiology, Nuclear Medicine and Imaging", 4, 2, "large image archives, access partly restricted; a reading is scored against labels or readers"),
+    2734: ("Pathology and Forensic Medicine", 3, 2, "slide archives are growing; a diagnosis is scored against a pathologist"),
+    2731: ("Ophthalmology", 3, 2, "public fundus image sets; grading is scored against labels"),
+    2708: ("Dermatology", 3, 2, "public lesion image sets; a diagnosis is scored against biopsy or expert"),
+    2730: ("Oncology", 4, 5, "open cancer genome atlases; treatment claims are verified by survival over years"),
+    2705: ("Cardiology and Cardiovascular Medicine", 3, 5, "registries and signal sets exist, access restricted; outcome claims need trials"),
+    2713: ("Epidemiology", 4, 5, "surveillance and registry data are extensive; causal claims need trials or long cohorts"),
+    2738: ("Psychiatry and Mental health", 2, 5, "data are small and sensitive; outcomes are soft and slow"),
+    2746: ("Surgery", 2, 4, "data sit in hospital records; outcome claims need prospective series"),
+    2736: ("Pharmacology (medical)", 3, 5, "trial and adverse-event registries exist; claims are verified by trials"),
+    2739: ("Public Health, Environmental and Occupational Health", 3, 5, "survey and administrative data exist; intervention claims take years"),
+    2002: ("Economics and Econometrics", 4, 5, "national statistics and panels are public; causal claims can rarely be tested by experiment"),
+    2003: ("Finance", 5, 2, "market prices are abundant and standardised; a prediction is scored out of sample within days"),
+    3312: ("Sociology and Political Science", 3, 5, "public surveys exist; claims about societies cannot be re-run"),
+    3317: ("Demography", 4, 4, "censuses and vital statistics are public; forecasts are verified over decades"),
+    3304: ("Education", 2, 4, "data are local and protected; an intervention claim needs a school year or more"),
+    3308: ("Law", 3, 4, "statutes and judgments are public text; there is no agreed quick check of a legal claim"),
+    3310: ("Linguistics and Language", 4, 2, "large text and speech corpora; an analysis is checked against annotation"),
+    1202: ("History", 2, 4, "sources are partly digitised; a claim is checked by archival work"),
+    1211: ("Philosophy", 1, 5, "no data; no agreed procedure settles a claim"),
+    3302: ("Archeology", 1, 4, "finds are sparse and physical; a claim needs excavation"),
+    3205: ("Experimental and Cognitive Psychology", 2, 3, "datasets are small; an online replication takes weeks"),
+    3207: ("Social Psychology", 2, 4, "datasets are small; replications are slow and often fail"),
+    3203: ("Clinical Psychology", 2, 5, "data are small and sensitive; treatment claims need trials"),
+    1406: ("Marketing", 3, 3, "behavioural data are abundant but held by firms; a field test takes weeks"),
+    1402: ("Accounting", 3, 4, "filings are public; claims about firm behaviour cannot be re-run"),
+    3313: ("Transportation", 4, 2, "traffic and trajectory data are abundant; a prediction is scored against the next day's flows"),
+    3305: ("Geography, Planning and Development", 4, 4, "remote sensing is open and global; planning and development claims play out over years"),
+}
+Q2_CONTROLS = {1702: "Artificial Intelligence", 1205: "Classics"}  # not in the sample
+Q2_TERMS = ('"machine learning" OR "deep learning" OR "artificial intelligence" OR '
+            '"artificial neural network" OR "convolutional neural network" OR "large language model"')
+Q2_TERMS_WIDE = Q2_TERMS + ' OR "neural network"'
+Q2_PERIODS = {"recent": "2022-2025", "early": "2014-2017"}
+Q2_MIN_WORKS = 2000
+Q2_SEED = 20261227
+Q2_BOOT = 10000
+
+
+def q2_fetch(root: str) -> str:
+    """One grouped count per (domain, period, term set). 24 requests, 1 s apart."""
+    import time
+    import urllib.parse
+    os.makedirs(root, exist_ok=True)
+    dest = os.path.join(root, "q2_openalex_counts.json")
+    if os.path.exists(dest):
+        return dest
+    out = {"query_date_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"), "requests": [], "counts": {}}
+    for period, years in Q2_PERIODS.items():
+        for kind, terms in (("all", None), ("ai", Q2_TERMS), ("ai_wide", Q2_TERMS_WIDE)):
+            counts = {}
+            for domain in (1, 2, 3, 4):
+                flt = f"primary_topic.domain.id:{domain},publication_year:{years},has_abstract:true"
+                if terms:
+                    flt += f",title_and_abstract.search:{terms}"
+                url = "https://api.openalex.org/works?" + urllib.parse.urlencode(
+                    {"filter": flt, "group_by": "primary_topic.subfield.id", "per-page": 200})
+                body = curl(url)
+                if body is None:
+                    raise SystemExit(f"OpenAlex request failed (quota or network); stopping. {url}")
+                for g in json.loads(body)["group_by"]:
+                    counts[str(g["key"]).rstrip("/").split("/")[-1]] = g["count"]
+                out["requests"].append(url)
+                time.sleep(1)
+            out["counts"][f"{period}_{kind}"] = counts
+    with open(dest, "w") as fh:
+        json.dump(out, fh, indent=1, sort_keys=True)
+    return dest
+
+
+def ranks(xs: list) -> list:
+    order = sorted(range(len(xs)), key=lambda i: xs[i])
+    r, i = [0.0] * len(xs), 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and xs[order[j + 1]] == xs[order[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            r[order[k]] = (i + j) / 2 + 1
+        i = j + 1
+    return r
+
+
+def spearman(xs: list, ys: list) -> float:
+    rx, ry = ranks(xs), ranks(ys)
+    mx, my = sum(rx) / len(rx), sum(ry) / len(ry)
+    sxx = sum((a - mx) ** 2 for a in rx)
+    syy = sum((b - my) ** 2 for b in ry)
+    if sxx == 0 or syy == 0:
+        return float("nan")
+    return sum((a - mx) * (b - my) for a, b in zip(rx, ry)) / (sxx * syy) ** 0.5
+
+
+def partial(r_xy: float, r_xz: float, r_yz: float) -> float:
+    return (r_xy - r_xz * r_yz) / ((1 - r_xz ** 2) * (1 - r_yz ** 2)) ** 0.5
+
+
+def auc(hi: list, lo: list) -> float:
+    """P(a random member of `hi` exceeds a random member of `lo`), ties count half."""
+    return sum((a > b) + 0.5 * (a == b) for a in hi for b in lo) / (len(hi) * len(lo))
+
+
+def q2_stats(rows: list, rng) -> dict:
+    """rows: (outcome, D, cheapness). Point estimates for one sample."""
+    y, d, c = [r[0] for r in rows], [r[1] for r in rows], [r[2] for r in rows]
+    r_c, r_d, r_dc = spearman(y, c), spearman(y, d), spearman(d, c)
+    b = [r[0] for r in rows if r[2] - r[1] >= 2]   # cheap to verify, data-poor
+    a = [r[0] for r in rows if r[1] - r[2] >= 2]   # data-rich, costly to verify
+    return {"rho_cheap": r_c, "rho_data": r_d, "diff": r_c - r_d, "rho_predictors": r_dc,
+            "partial_cheap": partial(r_c, r_d, r_dc), "partial_data": partial(r_d, r_c, r_dc),
+            "auc_discordant": auc(b, a) if a and b else float("nan")}
+
+
+def q2_report(label: str, rows: list) -> dict:
+    import random
+    rng = random.Random(Q2_SEED)
+    point = q2_stats(rows, rng)
+    boots = collections.defaultdict(list)
+    for _ in range(Q2_BOOT):
+        sample = [rows[rng.randrange(len(rows))] for _ in rows]
+        for k, v in q2_stats(sample, rng).items():
+            if v == v:
+                boots[k].append(v)
+    nb = sum(1 for r in rows if r[2] - r[1] >= 2)
+    na = sum(1 for r in rows if r[1] - r[2] >= 2)
+    print(f"-- {label}: n = {len(rows)}; discordant: cheap-to-verify and data-poor {nb}, data-rich and costly {na}")
+    ci = {}
+    for k, v in point.items():
+        s = sorted(boots[k])
+        lo, hi = (s[int(0.025 * len(s))], s[int(0.975 * len(s)) - 1]) if s else (float("nan"),) * 2
+        ci[k] = (v, lo, hi)
+        print(f"   {k:16s} {v:+.2f}  (95% bootstrap {lo:+.2f} to {hi:+.2f})")
+    # permutation p for the discordant contrast (labels shuffled among discordant units)
+    b = [r[0] for r in rows if r[2] - r[1] >= 2]
+    a = [r[0] for r in rows if r[1] - r[2] >= 2]
+    if a and b:
+        obs, pool, hits = abs(auc(b, a) - 0.5), a + b, 0
+        for _ in range(Q2_BOOT):
+            rng.shuffle(pool)
+            hits += abs(auc(pool[:len(b)], pool[len(b):]) - 0.5) >= obs - 1e-12
+        print(f"   discordant contrast, two-sided permutation p = {hits / Q2_BOOT:.3f}")
+    ci["n"], ci["nb"], ci["na"] = len(rows), nb, na
+    return ci
+
+
+def q2(root: str) -> None:
+    data = json.load(open(q2_fetch(root)))
+    C = data["counts"]
+    print(f"== Q2: verification cost against data availability, OpenAlex subfields (queried {data['query_date_utc']} UTC)")
+    share = lambda sid, period, kind="ai": C[f"{period}_{kind}"].get(str(sid), 0) / C[f"{period}_all"][str(sid)]
+    kept, dropped = [], []
+    for sid, (name, d, v, _) in Q2_CODING.items():
+        n = C["recent_all"].get(str(sid), 0)
+        (kept if n >= Q2_MIN_WORKS else dropped).append(sid)
+    print(f"coded {len(Q2_CODING)}, kept {len(kept)} (at least {Q2_MIN_WORKS} works with an abstract, {Q2_PERIODS['recent']}); dropped: {dropped}")
+    print("subfield | D | V | works | AI share recent | AI share early | growth (points)")
+    for sid in sorted(kept, key=lambda s: -share(s, "recent")):
+        name, d, v, _ = Q2_CODING[sid]
+        early = share(sid, "early") if C["early_all"].get(str(sid)) else float("nan")
+        tag = "B" if (6 - v) - d >= 2 else "A" if d - (6 - v) >= 2 else " "
+        print(f"  {tag} {name} | {d} | {v} | {C['recent_all'][str(sid)]} | {100 * share(sid, 'recent'):.2f}% | "
+              f"{100 * early:.2f}% | {100 * (share(sid, 'recent') - early):+.2f}")
+    med = sorted(share(s, "recent") for s in kept)[len(kept) // 2]
+    print(f"sample median AI share {100 * med:.2f}%")
+    for sid, name in Q2_CONTROLS.items():
+        print(f"control {name}: {100 * share(sid, 'recent'):.2f}% ({share(sid, 'recent') / med:.1f} times the sample median)")
+    rows = lambda ids, f: [(f(s), Q2_CODING[s][1], 6 - Q2_CODING[s][2]) for s in ids]
+    q2_report("PRIMARY: AI share 2022-2025", rows(kept, lambda s: share(s, "recent")))
+    has_early = [s for s in kept if C["early_all"].get(str(s), 0) >= Q2_MIN_WORKS]
+    q2_report("secondary: growth in AI share, points, 2014-2017 to 2022-2025",
+              rows(has_early, lambda s: share(s, "recent") - share(s, "early")))
+    q2_report("secondary: wider term set (adds bare 'neural network')", rows(kept, lambda s: share(s, "recent", "ai_wide")))
+    q2_report("secondary: without the Mathematics field and Management Science",
+              rows([s for s in kept if not (2600 <= s < 2700 or s == 1803)], lambda s: share(s, "recent")))
+    # within-domain: rank-centre the outcome inside each OpenAlex domain (by field id)
+    domain = lambda s: ("life" if s // 100 in (11, 13, 24, 28, 30) else "health" if s // 100 in (27, 29, 34, 35, 36)
+                        else "social" if s // 100 in (12, 14, 18, 20, 32, 33) else "physical")
+    centred = {}
+    for dom in ("life", "health", "social", "physical"):
+        ids = [s for s in kept if domain(s) == dom]
+        rk = ranks([share(s, "recent") for s in ids])
+        for s, r in zip(ids, rk):
+            centred[s] = (r - 0.5) / len(ids)
+    q2_report("secondary: AI share ranked within domain", rows(kept, lambda s: centred[s]))
+
+
 def main(argv: list[str]) -> int:
-    if len(argv) != 3 or argv[1] not in ("fetch", "analyse", "leanpool"):
+    if len(argv) != 3 or argv[1] not in ("fetch", "analyse", "leanpool", "q2"):
         print(__doc__)
         return 2
     if argv[1] == "fetch":
         fetch(argv[2])
+    elif argv[1] == "q2":
+        q2(argv[2])
     elif argv[1] == "leanpool":
         checkout(argv[2], names=("lean-pool",))
         lean_pool(argv[2])

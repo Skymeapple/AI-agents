@@ -50,6 +50,9 @@ user chose Q1b to take forward first; Q2 and Q3 remain unranked.
 | 2026-12-26 | Q1c | AI for science / formal maths | (same wording) | A + C | 存活（已试） | Correction: the registry pilot undercounted reuse (see the correction note). Corrected figures: used by another owner, digested 6 of 80, not digested 8 of 245, p = 0.12. Direction still fits Q1c; the claim "almost never by anyone else" was too strong. Earlier rows citing "1 of 326" are superseded. | 1 | 1 | |
 | 2026-12-27 | Q1c | AI for science / formal maths | (same wording) | A + C | 进行中 | Fourth pilot pre-registered before any import was parsed: Lean Pool (`Vilin97/lean-pool` at `01db1d7`), 289 project cards, file-level imports. Prediction, criteria and minimum sizes are in "Q1c Lean Pool pilot" below. | 1 | 1 | |
 | 2026-12-27 | Q1c | AI for science / formal maths | (same wording) | A + C | 存活（已试） | Lean Pool pilot is uninformative by its own rule: 4 projects built on by another party in the two groups (minimum 10), and 13 of 289 projects imported by any other project (4.5%, bar 5%). Human 2 of 71, AI 2 of 167, difference +1.6 points (95% -2.1 to +8.6). 8 of the 9 cross-party import lines were committed by the archive maintainer, so an archive's import graph does not show who chose to build on a result. Neither supported nor refuted. Next: reuse by separate repositories (needs a package index or code search, not reachable here) and a review label that is not authorship. | 1 | 1 | Uninformative |
+| 2026-12-27 | Q2 | Science of science | (same wording) | D (unify anomalies) | 进行中 | First pilot pre-registered before any AI share was pulled: 74 OpenAlex subfields, two hand-coded (`assumed`) predictors, keyword-based AI share. Coding, prediction, criteria and minimum sizes are in "Q2 OpenAlex pilot" below. | 未排序 | 2 | |
+| 2026-12-27 | Q2 | Science of science | (same wording) | D (unify anomalies) | 存活（已试） | OpenAlex pilot is inconclusive by its pre-registered rule; controls pass. 74 subfields: rank correlation of AI share with verification cheapness +0.08 (95% -0.17 to +0.32), with data availability +0.22 (-0.01 to +0.44), difference -0.14 (-0.50 to +0.22). Discordant units (12 cheap-to-verify and data-poor against 15 data-rich and costly): AUC 0.45 (0.21 to 0.69). Every point estimate leans against Q2; none excludes zero. Both predictors are hand-coded (`assumed`) by the model that posed Q2. Next: predictors coded by someone else or taken from a measured proxy, and more units. | 未排序 | 2 | Inconclusive |
+| 2026-12-27 | Q1c | AI for science / formal maths | (same wording) | A + C | 存活（已试） | Reservoir index checked (1,026 packages): it gives cross-owner dependencies but no review or provenance label, so the pre-registered groups cannot be formed. No pilot run; see "Q1c Reservoir check" below. | 1 | 1 | |
 
 ### Tally
 
@@ -367,6 +370,295 @@ for more than a few libraries, so no further corpus was assembled.
 fetches the pinned commit (about 600 MB) and the commit history, and prints
 every figure above. Re-run from an empty directory on 2026-12-27.
 
+### Q2 OpenAlex pilot — 2026-12-27
+
+**Pre-registration (written before any AI share was pulled for a sampled
+unit).** What had been seen when this was written: the OpenAlex list of 26
+fields and 252 subfields (names only), and one test of the query syntax on
+the subfield "Software" (1712), which is in Computer Science and outside the
+sample. No count for any sampled subfield, and none for the two control
+subfields, had been requested.
+
+*Why this is weak evidence whatever it shows.* Verification cost and data
+availability are not in OpenAlex. Both are coded here by judgement, by the
+same model that posed Q2. Every code below is `assumed`. The coder was blind
+to the counts but not to the world: it already knows, from general reading,
+that AI is prominent in fields such as medical imaging or protein structure,
+and that knowledge can leak into the codes and into the choice of units. A
+hand-coded predictor by the author of the hypothesis is the weakest kind of
+test. The bias runs in favour of Q2, so a result for Q2 means little and a
+result against it means somewhat more.
+
+*Units.* OpenAlex subfields (each work has one primary topic, each topic one
+subfield). 74 of the 252 were chosen by judgement, to spread across the four
+domains and to include units where the two predictors disagree. All of
+Computer Science is left out, because there AI is the subject, not a tool.
+Fields (26 units) were not used: too few, and verification cost varies too
+much inside one field (compare radiology and psychiatry inside Medicine).
+
+*Predictors (`assumed`, ordinal 1-5).*
+
+- D, data availability: how much open, standardised, machine-readable data
+  exists for a typical research question without new collection. 5 = large
+  public archives are the field's default; 1 = data are scarce, private,
+  bespoke or not digitised.
+- V, verification cost: what it costs an independent party to check a
+  typical new claim. 1 = minutes to days on a computer (held-out data, a
+  re-run, a proof check); 3 = weeks to months at the bench; 5 = years, a
+  trial, or not repeatable at all. "Cheapness" below is 6 - V.
+- Discordant units, fixed now: group B (cheap to verify, data-poor) has
+  cheapness - D >= 2; group A (data-rich, costly to verify) has
+  D - cheapness >= 2. As coded: B has 12 units, A has 15. Spearman
+  correlation between D and cheapness across the 74 units is -0.07, so the
+  two predictors do come apart in this sample.
+
+| Subfield (OpenAlex id) | D | V | Rationale |
+|---|---|---|---|
+| Astronomy and Astrophysics (3103) | 5 | 2 | public sky surveys are the default; a classification or detection is checked against archived or follow-up observations |
+| Nuclear and High Energy Physics (3106) | 4 | 3 | large collision and simulation datasets, partly open; a claim is checked inside a collaboration analysis chain over months |
+| Condensed Matter Physics (3104) | 3 | 3 | some computed databases, most measurements bespoke; a claim needs a sample and a measurement |
+| Statistical and Nonlinear Physics (3109) | 2 | 2 | little shared data; most claims are checked by simulation |
+| Atmospheric Science (1902) | 5 | 2 | reanalyses and satellite records are public; a forecast is scored against observations within days |
+| Global and Planetary Change (2306) | 5 | 5 | the same public climate records; projections are verified only over decades |
+| Geophysics (1908) | 4 | 4 | open seismic waveform archives; subsurface and earthquake claims need drilling or waiting |
+| Oceanography (1910) | 4 | 3 | float and satellite archives are open; checking needs ship time or seasons |
+| Paleontology (1911) | 2 | 4 | specimens are few and physical; claims rest on new finds |
+| Organic Chemistry (1605) | 3 | 3 | reaction databases exist but are mostly proprietary; a route is checked by weeks of synthesis |
+| Physical and Theoretical Chemistry (1606) | 4 | 2 | large computed quantum-chemistry datasets; a prediction is checked by a higher-level calculation |
+| Catalysis (1503) | 3 | 3 | some open computed sets; a catalyst claim needs synthesis and testing |
+| Materials Chemistry (2505) | 4 | 3 | open computed materials databases; a material must be made and measured |
+| Metals and Alloys (2506) | 2 | 3 | data scattered in papers and firms; checking needs casting and mechanical tests |
+| Polymers and Plastics (2507) | 2 | 3 | few open structured datasets; checking needs synthesis and characterisation |
+| Algebra and Number Theory (2602) | 2 | 2 | little data beyond small formal libraries; a proof can be checked mechanically or by a referee in weeks |
+| Geometry and Topology (2608) | 1 | 2 | almost no datasets; proofs are checked as in algebra |
+| Discrete Mathematics and Combinatorics (2607) | 2 | 1 | few datasets; constructions and counterexamples are checked by direct computation |
+| Numerical Analysis (2612) | 2 | 1 | no data archives; a method is checked by running it against a reference solution |
+| Applied Mathematics (2604) | 2 | 2 | no data archives; claims are checked by proof or computation |
+| Mathematical Physics (2610) | 1 | 2 | no data; claims are checked by proof or computation |
+| Theoretical Computer Science (2614) | 2 | 1 | few datasets; proofs and algorithms are checked mechanically or by running them |
+| Management Science and Operations Research (1803) | 2 | 1 | benchmark instances are small; a solution is checked by evaluating the objective |
+| Computational Mechanics (2206) | 2 | 2 | training data must be simulated first; a surrogate is checked against a high-fidelity run |
+| Fluid Flow and Transfer Processes (1507) | 2 | 2 | few open datasets; checked against simulation or a rig |
+| Control and Systems Engineering (2207) | 2 | 2 | plant data are private; a controller is checked in simulation |
+| Electrical and Electronic Engineering (2208) | 3 | 2 | signal and circuit benchmarks exist; designs are checked by simulation or bench test in days |
+| Civil and Structural Engineering (2205) | 2 | 4 | monitoring data are sparse and private; full-scale tests are costly and failures rare |
+| Aerospace Engineering (2202) | 2 | 3 | little open data; simulation is cheap but wind-tunnel and flight tests are not |
+| Renewable Energy, Sustainability and the Environment (2105) | 3 | 3 | weather and grid data are partly open; device and system claims need build and test |
+| Nuclear Energy and Engineering (2104) | 1 | 5 | data are restricted; experiments are slow, regulated and expensive |
+| Water Science and Technology (2312) | 3 | 3 | gauge and satellite records are partly open; checking needs seasons of field data |
+| Structural Biology (1315) | 5 | 3 | the Protein Data Bank is open and standardised; a structure is checked by months of experiment |
+| Genetics (1311) | 5 | 4 | sequence archives and biobanks are very large; a variant-effect or causal claim needs slow functional work |
+| Molecular Biology (1312) | 4 | 3 | omics archives are open; mechanisms are checked at the bench over months |
+| Cell Biology (1307) | 3 | 3 | imaging and single-cell data are growing; claims are checked at the bench |
+| Developmental Biology (1309) | 3 | 4 | atlases exist; checking needs organisms and generations |
+| Ecology, Evolution, Behavior and Systematics (1105) | 3 | 4 | occurrence databases are open but uneven; field claims need seasons or years |
+| Plant Science (1110) | 3 | 3 | genomes and phenotype images are open; checking needs growth cycles |
+| Agronomy and Crop Science (1102) | 2 | 4 | trial data are local and private; a claim needs field trials over growing seasons |
+| Cognitive Neuroscience (2805) | 4 | 4 | open imaging repositories are large; brain-behaviour claims are costly to replicate |
+| Cellular and Molecular Neuroscience (2804) | 3 | 3 | some open atlases; claims are checked at the bench |
+| Drug Discovery (3002) | 4 | 5 | open bioactivity databases are large; whether a compound works is known only after years of trials |
+| Toxicology (3005) | 3 | 4 | screening datasets are open; in-vivo confirmation is slow |
+| Virology (2406) | 4 | 3 | sequence archives are very large; phenotype claims need containment-lab work |
+| Microbiology (2404) | 4 | 3 | genome and metagenome archives are open; claims need culture work |
+| Radiology, Nuclear Medicine and Imaging (2741) | 4 | 2 | large image archives, access partly restricted; a reading is scored against labels or readers |
+| Pathology and Forensic Medicine (2734) | 3 | 2 | slide archives are growing; a diagnosis is scored against a pathologist |
+| Ophthalmology (2731) | 3 | 2 | public fundus image sets; grading is scored against labels |
+| Dermatology (2708) | 3 | 2 | public lesion image sets; a diagnosis is scored against biopsy or expert |
+| Oncology (2730) | 4 | 5 | open cancer genome atlases; treatment claims are verified by survival over years |
+| Cardiology and Cardiovascular Medicine (2705) | 3 | 5 | registries and signal sets exist, access restricted; outcome claims need trials |
+| Epidemiology (2713) | 4 | 5 | surveillance and registry data are extensive; causal claims need trials or long cohorts |
+| Psychiatry and Mental health (2738) | 2 | 5 | data are small and sensitive; outcomes are soft and slow |
+| Surgery (2746) | 2 | 4 | data sit in hospital records; outcome claims need prospective series |
+| Pharmacology (medical) (2736) | 3 | 5 | trial and adverse-event registries exist; claims are verified by trials |
+| Public Health, Environmental and Occupational Health (2739) | 3 | 5 | survey and administrative data exist; intervention claims take years |
+| Economics and Econometrics (2002) | 4 | 5 | national statistics and panels are public; causal claims can rarely be tested by experiment |
+| Finance (2003) | 5 | 2 | market prices are abundant and standardised; a prediction is scored out of sample within days |
+| Sociology and Political Science (3312) | 3 | 5 | public surveys exist; claims about societies cannot be re-run |
+| Demography (3317) | 4 | 4 | censuses and vital statistics are public; forecasts are verified over decades |
+| Education (3304) | 2 | 4 | data are local and protected; an intervention claim needs a school year or more |
+| Law (3308) | 3 | 4 | statutes and judgments are public text; there is no agreed quick check of a legal claim |
+| Linguistics and Language (3310) | 4 | 2 | large text and speech corpora; an analysis is checked against annotation |
+| History (1202) | 2 | 4 | sources are partly digitised; a claim is checked by archival work |
+| Philosophy (1211) | 1 | 5 | no data; no agreed procedure settles a claim |
+| Archeology (3302) | 1 | 4 | finds are sparse and physical; a claim needs excavation |
+| Experimental and Cognitive Psychology (3205) | 2 | 3 | datasets are small; an online replication takes weeks |
+| Social Psychology (3207) | 2 | 4 | datasets are small; replications are slow and often fail |
+| Clinical Psychology (3203) | 2 | 5 | data are small and sensitive; treatment claims need trials |
+| Marketing (1406) | 3 | 3 | behavioural data are abundant but held by firms; a field test takes weeks |
+| Accounting (1402) | 3 | 4 | filings are public; claims about firm behaviour cannot be re-run |
+| Transportation (3313) | 4 | 2 | traffic and trajectory data are abundant; a prediction is scored against the next day's flows |
+| Geography, Planning and Development (3305) | 4 | 4 | remote sensing is open and global; planning and development claims play out over years |
+
+*Outcome (`observed` once pulled).* AI share of a subfield = works published
+2022-2025 with an abstract whose title or abstract matches any of "machine
+learning", "deep learning", "artificial intelligence", "artificial neural
+network", "convolutional neural network", "large language model" (OpenAlex
+`title_and_abstract.search`, stemmed phrases), divided by all works published
+2022-2025 with an abstract, both restricted to works whose primary topic is in
+the subfield. Bare "neural network" is left out of the primary term set
+because in neuroscience it names the object of study. Secondary outcome:
+growth, the same share minus the share for 2014-2017, in percentage points.
+A sampled subfield with fewer than 2,000 works with an abstract in 2022-2025
+is dropped.
+
+*Prediction (Q2's).* AI share rises with verification cheapness; cheapness
+is the stronger predictor of the two; and among discordant units, the
+cheap-to-verify, data-poor group B has higher AI share than the data-rich,
+costly-to-verify group A. The data-availability account predicts the
+opposite ordering of A and B.
+
+*My own guess, for the record of calibration:* both correlations positive and
+modest (cheapness about +0.3 to +0.4, data about +0.2 to +0.3), their
+difference not distinguishable from zero, discordant contrast near even
+because pure mathematics pulls group B down; verdict inconclusive (about 60%
+confident).
+
+*Statistics.* Spearman rank correlation of AI share with cheapness and with
+D; their difference; each partial rank correlation holding the other
+predictor fixed; and for the discordant units the probability that a random
+B unit has a higher AI share than a random A unit (AUC; 0.5 = no
+difference), with a two-sided permutation p. Intervals are 95% percentile
+bootstrap over units, 10,000 resamples, seed 20261227.
+
+*Criteria.*
+
+- Support: all three of: correlation with cheapness positive with interval
+  excluding 0; cheapness minus data correlation positive with interval
+  excluding 0; discordant AUC above 0.5 with interval excluding 0.5.
+- Refutation: the cheapness minus data difference has an interval entirely
+  below 0, or the discordant AUC has an interval entirely below 0.5.
+- Anything else: inconclusive.
+- Uninformative (declared regardless of the above) if any of: fewer than 30
+  units kept; fewer than 8 units kept in either discordant group; the
+  absolute rank correlation between D and cheapness among kept units is 0.8
+  or more; a control fails. Controls for the outcome measure, both outside
+  the sample: the AI share of the subfield "Artificial Intelligence" (1702)
+  is at least 3 times the sample median; the AI share of "Classics" (1205)
+  is at or below the sample median.
+- Status rule, fixed now: support or inconclusive leaves Q2 at 存活（已试）,
+  because of the hand coding. Refutation with controls passing moves Q2 as
+  worded to 淘汰, since the coding bias favours Q2.
+
+*Declared in advance as secondary, not part of the verdict:* the growth
+outcome; the wider term set that adds bare "neural network"; the sample
+without the Mathematics field and Management Science (most of group B is
+mathematical, so "close to computer science" is a rival explanation of
+anything group B shows); AI share ranked within each of the four domains.
+
+*Not controlled, known in advance.* Closeness to computer science; field
+size; how often a field's abstracts name their method; OpenAlex topic
+assignment errors; abstract coverage differing by field. A keyword share
+measures how much a field writes about AI, which is not the same as where
+AI does the research.
+
+**Outcome (same day, after the pre-registration above was written).** OpenAlex
+was queried on 2026-12-27 UTC (24 grouped-count requests). Counts and shares
+are `observed` from those responses; D and V remain `assumed`. OpenAlex counts
+change daily, so a fresh fetch will not reproduce the figures to the last
+digit.
+
+- Verdict: **inconclusive**, by the rule set in advance. Q2 is neither
+  supported nor refuted; status 存活（已试）.
+- The pilot is informative by its own rule. All 74 coded subfields were kept
+  (the smallest, Developmental Biology, has 2,141 works with an abstract).
+  Discordant groups: B 12, A 15. Rank correlation between the two predictors
+  -0.07. Controls: "Artificial Intelligence" has an AI share of 40.78%, 17.8
+  times the sample median of 2.29%; "Classics" has 0.02%.
+- Primary outcome, AI share 2022-2025 (rank correlations, 95% bootstrap):
+  with verification cheapness +0.08 (-0.17 to +0.32); with data availability
+  +0.22 (-0.01 to +0.44); cheapness minus data -0.14 (-0.50 to +0.22).
+  Partial correlations: cheapness given data +0.10 (-0.15 to +0.34); data
+  given cheapness +0.23 (-0.01 to +0.46).
+- Discordant units, which carry the test: the probability that a
+  cheap-to-verify, data-poor subfield has a higher AI share than a data-rich,
+  costly-to-verify one is 0.45 (0.21 to 0.69), permutation p = 0.69. Q2
+  predicted above 0.5.
+- No support criterion is met; no refutation criterion is met. Every point
+  estimate leans against Q2 and toward the data-availability account, and no
+  interval excludes zero (or 0.5). Neither hand-coded predictor explains
+  much: the larger correlation is +0.22.
+- Secondary analyses, none part of the verdict. Growth in AI share (73
+  units): cheapness +0.05, data +0.23, AUC 0.44; the 2014-2017 shares are
+  all near zero, so growth is almost the same variable as the share. Wider
+  term set: cheapness +0.13, data +0.20, AUC 0.50. Without the Mathematics
+  field and Management Science (66 units): cheapness +0.17, data +0.19,
+  difference -0.02 (-0.34 to +0.30); the discordant AUC becomes 0.72 (0.38
+  to 1.00) but group B is then 4 units, below the minimum of 8. AI share
+  ranked within domain: cheapness +0.00, data +0.20, AUC 0.42.
+- Where group B went: Management Science, Statistical and Nonlinear Physics
+  and Control and Systems Engineering have AI shares of 10-13%; Algebra,
+  Geometry, Discrete Mathematics and Mathematical Physics are under 1%.
+  "Cheap to verify" as coded lumps together fields where a prediction is
+  scored against data and fields where a proof is checked. Those behave
+  differently here. This is a post hoc reading, not a result.
+- Rows that do not fit either predictor and that I cannot explain from the
+  counts alone: Drug Discovery 23.42% (coded costly to verify), Nuclear
+  Energy and Engineering 12.96% (coded data-poor and costly), Dermatology
+  and Pathology under 1% (coded cheap to verify). Topic assignment in
+  OpenAlex may put AI-heavy topics in unexpected subfields; this was not
+  checked.
+- My own guess (verdict inconclusive, difference not distinguishable from
+  zero, discordant contrast near even) held. The guessed sizes did not: I
+  expected cheapness at +0.3 to +0.4 and it is +0.08.
+- Criterion record: the criteria gave a verdict without being changed, the
+  first pilot of seven where that happened. They were also too demanding for
+  the sample: with 74 units the interval on the difference is about 0.36
+  wide on each side, so only a very large gap between the predictors could
+  have produced support or refutation.
+
+*Deviations from the pre-registration.* None in the analysis. The "sample
+median" for an even count is the upper of the two middle values (2.29%); the
+controls pass under either.
+
+*Limits.* The predictors are judgement codes by the author of the
+hypothesis, on a coarse 5-point scale, never checked by a second coder. The
+74 units were chosen by the same judgement. A keyword share measures how
+often abstracts name AI, not where AI does the research, and fields differ
+in how they name methods. Subfields are large and mixed. Closeness to
+computer science, field size and abstract coverage are not controlled.
+Units are not independent (neighbouring subfields share journals and
+authors), so the bootstrap intervals are, if anything, too narrow.
+
+*What a better test needs.* A verification-cost measure not coded by the
+person posing the question: for instance a second, blind coder, or a
+measured proxy such as the share of a field's AI papers evaluated on a
+shared benchmark, or typical time from submission to a published
+replication. Finer units (topics, about 4,500 in OpenAlex) would give more
+power but make hand coding impractical, which again points to a measured
+proxy. None of these was attempted here.
+
+*Reproducing.* `python research/question_ledger_pilots.py q2 DIR` fetches the
+counts into `DIR/q2_openalex_counts.json` with the query date and prints
+every figure above; with that file present it re-analyses without the
+network. The codes are in `Q2_CODING` in the script.
+
+### Q1c Reservoir check — 2026-12-27
+
+The Lean Pool pilot asked for reuse measured across separate repositories.
+Reservoir's package index is public as `leanprover/reservoir-index`; read at
+commit `fdec9ae` (2026-12-25). Figures are `observed` from that commit,
+computed by a one-off script that is not in `question_ledger_pilots.py`. The
+index holds 1,026 packages (the registry pilot had 325 entries, the census
+49). It records each package's direct dependencies, which the earlier
+manifests did not separate from transitive ones. 822 packages list a direct
+dependency; 132 are a direct dependency of some other indexed package; 72 of
+a package with a different owner, 32 of those by exactly one. So the index
+does supply the cross-repository reuse edges that were missing. It does not
+supply the other thing Q1c needs: its metadata (name, owner, description,
+keywords, licence, stars, dates) has no field for provenance or human
+review. A search of descriptions and keywords for AI or review terms finds
+25 packages, self-described and not a review label; 2 of them are used by
+another owner and both are tools, not results. By my reading of the
+descriptions (`assumed`), most of the 72 are tooling or infrastructure
+(Mathlib 605 dependents, checkdecls 80, doc-gen4 62, Batteries 41), and
+about a dozen are libraries of results. The pre-registered Q1c minimums (30
+units per group, 10 reuse events across the two groups) therefore cannot be
+met from Reservoir alone: there is no way to form the two groups. No pilot
+was run and the earlier registry pilot was not redone. What would make
+Reservoir usable: joining it to an outside label of review, such as Lean
+Pool's provenance cards or the census list, for packages present in both.
+That join was not attempted.
+
 ### Sources
 
 - Survey, verification gap: https://arxiv.org/html/2608.05179v1
@@ -403,3 +695,5 @@ Added 2026-12-27:
 
 - Lean Pool repository: https://github.com/Vilin97/lean-pool
 - Lean Pool paper, read in HTML (sections 1-4, appendices A and G.1, Figure 6): https://arxiv.org/html/2609.25199
+- OpenAlex API (fields, subfields, grouped work counts), queried 2026-12-27: https://api.openalex.org
+- Reservoir package index: https://reservoir.lean-lang.org , https://github.com/leanprover/reservoir-index

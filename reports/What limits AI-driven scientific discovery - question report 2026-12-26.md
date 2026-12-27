@@ -22,6 +22,13 @@ projects, file-level imports) was uninformative by the rule set before it ran.
 Too few projects are imported by another project at all. Q1 is neither
 supported nor refuted by it.
 
+Second update, 27 December 2026: Q2 was piloted for the first time, on 74
+OpenAlex subfields. The result is inconclusive by the rule set before the data
+were pulled. AI share correlates +0.08 with how cheap claims are to verify and
++0.22 with data availability; neither is distinguishable from zero, nor is
+their difference. Both predictors were hand-coded by the model that posed the
+question, which makes this weak evidence either way.
+
 Two things limit how far this report can be trusted. The scope was narrowed by
 inference from this repository's own work and confirmed by the user only
 afterwards. The adversarial review was done by the same model that generated
@@ -62,7 +69,7 @@ Observations that sit awkwardly with them:
 | | Question | Status | What it bets against |
 |---|---|---|---|
 | Q1 | Is reuse of machine-checked results that no human has reviewed confined to the pipeline that produced them, while reviewed results are also built on by other parties? | Surviving, piloted four times; the fourth was uninformative | Verification is the bottleneck, and formal checking removes it |
-| Q2 | Across fields, does the cost of verifying a claim predict where AI concentrates research better than data availability does? | Surviving, not piloted | AI narrows science by following data |
+| Q2 | Across fields, does the cost of verifying a claim predict where AI concentrates research better than data availability does? | Surviving, piloted once (27 December); inconclusive | AI narrows science by following data |
 | Q3 | Holding pre-AI difficulty fixed, is an open problem's chance of AI solution independent of how much human attention it had? | Parked | AI's solved problems were low-hanging fruit |
 
 Of the other nine candidates, three had already been posed by others, one
@@ -111,6 +118,29 @@ human-assessed solved count rose by 14. That record stopped being displayed on
 the site on 6 October 2026, so it cannot be used as a clean measure of
 digestion.
 
+## Q2: what the pilot found (27 December)
+
+AI share is `observed`: the share of a subfield's 2022-2025 works with an
+abstract that name machine learning, deep learning, artificial intelligence or
+a related term, from OpenAlex queried on 27 December 2026. Data availability
+and verification cost are `assumed`: coded 1-5 by judgement for 74 subfields,
+with a rationale each, before any share was pulled. The full table and the
+criteria are in the ledger.
+
+| Quantity | Estimate | 95% interval |
+|---|---|---|
+| Rank correlation, AI share with verification cheapness | +0.08 | -0.17 to +0.32 |
+| Rank correlation, AI share with data availability | +0.22 | -0.01 to +0.44 |
+| Difference, cheapness minus data | -0.14 | -0.50 to +0.22 |
+| Discordant subfields: chance that a cheap-to-verify, data-poor one (12) has a higher AI share than a data-rich, costly one (15) | 0.45 | 0.21 to 0.69 |
+
+- Verdict: inconclusive. The point estimates lean against Q2; none excludes
+  no effect. With 74 units only a very large gap could have been detected.
+- The predictors were coded by the model that posed the question and the
+  units were chosen by it. That is weak evidence whatever the numbers show.
+- A keyword share measures how often abstracts name AI, not where AI does
+  the research.
+
 ## What went wrong along the way
 
 - All three predictions written before the first three Q1 pilots were wrong,
@@ -131,9 +161,14 @@ digestion.
   the importing party's own act, and a label for human review that is not
   authorship. The first needs a package index or code search that this
   session could not reach.
-- Q2: field-level bibliometrics, restricted to fields where data richness and
-  verification cost come apart. Needs a measure of per-field verification
-  cost, which does not yet exist.
+- Q2 (updated 27 December): the bibliometric pilot has run and is
+  inconclusive. What is still needed is a measure of verification cost that
+  is not hand-coded by the person posing the question (a second blind coder,
+  or a measured proxy), and more units than 74.
+- Q1 (added 27 December): the Reservoir package index was checked. It gives
+  dependencies between 1,026 independently owned packages (72 are used by
+  another owner's package) but has no label for provenance or human review,
+  so it cannot supply the two groups on its own.
 - Q3: a difficulty measure that predates AI and covers enough problems.
 - An independent adversarial review of all three questions.
 
@@ -145,3 +180,5 @@ digestion.
   reproduces the pilot figures. The registry is not versioned, so that part
   can drift. `leanpool DIR` reproduces the Lean Pool pilot from its pinned
   commit.
+  `q2 DIR` reproduces the Q2 pilot; OpenAlex counts change daily, so a fresh
+  fetch differs slightly from the figures above.

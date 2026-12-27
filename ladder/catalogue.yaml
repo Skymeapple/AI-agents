@@ -199,3 +199,30 @@
   provenance: assumed
   rationale: elementary -- 2k <= 2^k for every k >= 0
   lean_lemma: omega_two_mul
+
+# Added after the example run (examples/ladder-run): general bounds that the
+# omega >= 2 case of its survivors needed. Each is proved in Facts.lean; none
+# has been checked against a reference, so each stays "assumed".
+# Not listed here although proved in Facts.lean and used by the Lean prover:
+# phi_omega_succ (n <= (omega + 1) phi), because with it 2 phi^2 >= n becomes a
+# consequence of the catalogue and tests/test_ladder.py uses that statement as
+# its example of a non-consequence; and rad_mul_omega_pow, phi_rad_omega and
+# rad_phi_omega, which are three of the survivors themselves: listing them
+# would file those survivors as rediscoveries of entries made from them.
+- id: tau_rad
+  lhs: rad * tau
+  op: "<="
+  rhs: 2**omega * n
+  n0: 1
+  provenance: assumed
+  rationale: elementary -- prime by prime, p (e + 1) <= 2 p^e for e >= 1; equality iff n is squarefree
+  lean_lemma: tau_rad
+
+- id: sigma_rad
+  lhs: 3 * n * (2**omega)**2
+  op: "<="
+  rhs: 4 * rad * sigma
+  n0: 1
+  provenance: assumed
+  rationale: elementary -- sigma(p^e) p >= p^e (p + 1), and p + 1 >= 4 for every prime except 2, where it is 3
+  lean_lemma: sigma_rad

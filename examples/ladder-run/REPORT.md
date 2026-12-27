@@ -4,6 +4,13 @@ Stopped: **target reached** after 79.6 min. Target: 11 candidates awaiting exper
 
 **Nothing in this report is a confirmed discovery.** "Awaiting expert review" means: passed L1-L5 and matched nothing in the local catalogue, which is small. Each still needs a literature search and an expert (L6).
 
+**Follow-up pass (after the run above; 18,560 candidates, unchanged).** The run stopped with 11 candidates awaiting review, each tried in Lean and not proved. All 11 have since been proved for every n >= n0 in Lean 4 + Mathlib (standard axioms only: `propext`, `Classical.choice`, `Quot.sound`; no `sorry`, no `native_decide`), so they are now filed as `proved_from_known` and none awaits review. They are theorems derived from elementary facts, not discoveries, and no candidate of this run is confirmed. The counts below are the run's counts with those 11 moved; nothing else was re-run. What changed:
+
+- Six facts were proved by hand and added to the fact library (`ladder/lean/LadderProofs/Facts.lean`): `phi_omega_succ` (n <= (omega + 1) phi), `rad_mul_omega_pow` (2^omega omega <= rad + 2), `tau_rad` (rad tau <= 2^omega n), `sigma_rad` (3 n 4^omega <= 4 rad sigma), `phi_rad_omega` (2 * 2^omega n <= phi rad + 3 omega n, n >= 2) and `rad_phi_omega` (3 rad + 5 <= 3 omega phi + 4 * 2^omega, n >= 2). The last two rest on `prime_set_shape`: a set of 1 to 4 distinct primes is (x+2), (y+3), (z+5), (v+7), and for 5 or more primes prod p <= card * prod (p - 1). Also `squarefree_or_tau` (rad = n, or 3 * 2^omega <= 2 tau).
+- With those facts the pipeline's own prover (`nlinarith` over the fact library) proves 8 of the 11. Three of these 8 are equivalent to an added fact (734039769267 to `rad_mul_omega_pow`, dd39c8829591 to `phi_rad_omega`, 16da9dd6b616 to `rad_phi_omega`): for them the proof is the hand-written proof of that fact.
+- The other 3 (530dfddc7073, 80cb31ec6956, 502f9c8d3c5b) have hand-written proofs from the facts, in `Facts.lean` as `survivor_<key>` and in their dossiers.
+- Each of the 11 was climbed again through L2-L5 with this run's settings; the dossiers linked below are from that pass.
+
 "Proved from known" means Lean 4 with Mathlib proved the statement for every n >= n0 from the fact library in ladder/lean: a theorem, and by construction not a discovery. "Derived from known" means the statement holds at every random point satisfying the catalogued facts but was not proved.
 
 ## Outcomes
@@ -15,9 +22,9 @@ Stopped: **target reached** after 79.6 min. Target: 11 candidates awaiting exper
 | rejected_L4 | 3 |
 | rejected_L5 | 0 |
 | rediscovery | 6 |
-| proved_from_known | 130 |
+| proved_from_known | 141 |
 | derived_from_known | 22 |
-| awaiting_expert_review | 11 |
+| awaiting_expert_review | 0 |
 | **total** | 18560 |
 
 ## Why candidates were rejected
@@ -34,24 +41,23 @@ Stopped: **target reached** after 79.6 min. Target: 11 candidates awaiting exper
 
 ## Awaiting expert review (L6)
 
-| key | statement | Lean | equality set (n <= 1,000,000) | origin |
-| --- | --- | --- | --- | --- |
-| [0612e3ede179](dossiers/0612e3ede179.md) | `for all n >= 2: 4 * phi * omega + 2 * 2**omega + 1 >= n + n + 5` | n < 120 | powers of 2 | repair |
-| [530dfddc7073](dossiers/530dfddc7073.md) | `for all n >= 2: 4 * rad >= rad + 2 * 2**omega * omega + 2` | n < 120 | 129 n, e.g. [2, 4, 6, 8, 12] | repair |
-| [dd39c8829591](dossiers/dd39c8829591.md) | `for all n >= 3: 2 * n * 2**omega - 3 * omega * n - 1 <= phi * rad - 1` | n < 120 | 128 n, e.g. [4, 6, 8, 12, 16] | enumerative |
-| [07fe5bd9497d](dossiers/07fe5bd9497d.md) | `for all n >= 2: omega * phi + tau * 2**omega > rad + omega + 1` | n < 120 | primes | enumerative |
-| [603266ee9771](dossiers/603266ee9771.md) | `for all n >= 2: 2 * 2**omega * sigma > 2 * rad + tau * rad + 3` | n < 120 | primes | repair |
-| [311319b2d382](dossiers/311319b2d382.md) | `for all n >= 2: 2 * rad * tau <= 2 * sigma * 2**omega - 4` | n < 120 | primes | repair |
-| [65e5c7e7bdad](dossiers/65e5c7e7bdad.md) | `for all n >= 2: phi * omega + 2 >= rad - 2 * tau + 5` | n < 120 | primes | repair |
-| [80cb31ec6956](dossiers/80cb31ec6956.md) | `for all n >= 2: 3 * n * tau + 2**omega * rad + 1 >= 4 * phi * 2**omega + 9` | n < 120 | primes | repair |
-| [502f9c8d3c5b](dossiers/502f9c8d3c5b.md) | `for all n >= 2: rad * sigma + rad >= phi * 2**omega + 3 * n * omega` | n < 120 | powers of 2 | repair |
-| [734039769267](dossiers/734039769267.md) | `for all n >= 3: 2**omega * omega - 2 <= rad` | n < 120 | 110 n, e.g. [6, 12, 18, 24, 36] | repair |
-| [16da9dd6b616](dossiers/16da9dd6b616.md) | `for all n >= 3: 3 * rad - 3 * phi * omega < 4 * 2**omega - 4` | n < 120 | primes | repair |
+None. The 11 that awaited review when the run stopped were proved in the follow-up pass; they are the first 11 rows of the next table.
 
 ## Proved for every n in Lean 4 + Mathlib, from the fact library
 
 | key | statement | Lean | equality set (n <= 1,000,000) | origin |
 | --- | --- | --- | --- | --- |
+| [0612e3ede179](dossiers/0612e3ede179.md) | `for all n >= 2: 4 * phi * omega + 2 * 2**omega + 1 >= n + n + 5` | proved for all n (follow-up) | powers of 2 | repair |
+| [530dfddc7073](dossiers/530dfddc7073.md) | `for all n >= 2: 4 * rad >= rad + 2 * 2**omega * omega + 2` | proved for all n (follow-up, hand-written proof) | 129 n, e.g. [2, 4, 6, 8, 12] | repair |
+| [dd39c8829591](dossiers/dd39c8829591.md) | `for all n >= 3: 2 * n * 2**omega - 3 * omega * n - 1 <= phi * rad - 1` | proved for all n (follow-up) | 128 n, e.g. [4, 6, 8, 12, 16] | enumerative |
+| [07fe5bd9497d](dossiers/07fe5bd9497d.md) | `for all n >= 2: omega * phi + tau * 2**omega > rad + omega + 1` | proved for all n (follow-up) | primes | enumerative |
+| [603266ee9771](dossiers/603266ee9771.md) | `for all n >= 2: 2 * 2**omega * sigma > 2 * rad + tau * rad + 3` | proved for all n (follow-up) | primes | repair |
+| [311319b2d382](dossiers/311319b2d382.md) | `for all n >= 2: 2 * rad * tau <= 2 * sigma * 2**omega - 4` | proved for all n (follow-up) | primes | repair |
+| [65e5c7e7bdad](dossiers/65e5c7e7bdad.md) | `for all n >= 2: phi * omega + 2 >= rad - 2 * tau + 5` | proved for all n (follow-up) | primes | repair |
+| [80cb31ec6956](dossiers/80cb31ec6956.md) | `for all n >= 2: 3 * n * tau + 2**omega * rad + 1 >= 4 * phi * 2**omega + 9` | proved for all n (follow-up, hand-written proof) | primes | repair |
+| [502f9c8d3c5b](dossiers/502f9c8d3c5b.md) | `for all n >= 2: rad * sigma + rad >= phi * 2**omega + 3 * n * omega` | proved for all n (follow-up, hand-written proof) | powers of 2 | repair |
+| [734039769267](dossiers/734039769267.md) | `for all n >= 3: 2**omega * omega - 2 <= rad` | proved for all n (follow-up) | 110 n, e.g. [6, 12, 18, 24, 36] | repair |
+| [16da9dd6b616](dossiers/16da9dd6b616.md) | `for all n >= 3: 3 * rad - 3 * phi * omega < 4 * 2**omega - 4` | proved for all n (follow-up) | primes | repair |
 | [43b0d578d3c3](dossiers/43b0d578d3c3.md) | `for all n >= 2: omega * sigma - 1 > rad - 1` | proved for all n | primes | repair |
 | [8a65ceb2201c](dossiers/8a65ceb2201c.md) | `for all n >= 1: 2 * 2**omega * sigma - 3 * 2**omega + 2 >= 4 * omega * rad` | proved for all n | primes | repair |
 | [59dd6f2ebd3c](dossiers/59dd6f2ebd3c.md) | `for all n >= 1: 3 * n * 2**omega - 3 * phi * omega > 3 * omega * rad + 2` | proved for all n | primes and 1 | repair |

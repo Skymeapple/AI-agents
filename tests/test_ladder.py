@@ -289,6 +289,17 @@ def test_split_proves_a_survivor_of_the_fact_library_and_not_falsehoods():
 
 
 @needs_mathlib
+def test_added_facts_prove_former_survivors_and_not_falsehoods():
+    # awaited review in the example run; the facts added for the omega >= 2 case settle them
+    true = [Conjecture("omega * phi + tau * 2**omega", ">", "rad + omega + 1", 2),  # rad_phi_omega
+            Conjecture("2 * rad * tau", "<=", "2 * sigma * 2**omega - 4", 2)]       # tau_rad
+    false = [Conjecture("rad * tau", "<=", "n", 2)]  # fails at n = 2
+    got = l3_lean.mathlib_batch(true + false)
+    assert all(got.proved[c.key] for c in true), [c.text for c in true if not got.proved[c.key]]
+    assert not any(got.proved[c.key] for c in false)
+
+
+@needs_mathlib
 def test_mathlib_definitions_match_python():
     import os
     import subprocess

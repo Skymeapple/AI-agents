@@ -145,7 +145,8 @@ class Ladder:
         mathlib = ("unavailable" if ml is None else "proved" if proved else "not proved")
         if proved:
             L["L3"] = {"status": "proved_general", "prover": "Lean 4 + Mathlib, from the fact library"
-                       + (" with a prime-power case split" if ml.strategy.get(c.key) == "split" else ""),
+                       + {"split": " with a prime-power case split",
+                          "hand": ", by a hand-written proof"}.get(ml.strategy.get(c.key), ""),
                        "passed": True, "general": True, "bound": 0, "mathlib": mathlib,
                        "seconds": ml.seconds / max(1, len(ml.proved)), "lean_source": ml.sources[c.key]}
         elif derived:

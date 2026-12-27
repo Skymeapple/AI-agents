@@ -12,8 +12,9 @@ ask next, not to answer them. Twelve candidates were screened. Two survive, one
 is parked, and the leading question was piloted on three public corpora.
 
 The leading question is whether machine-checked results that no person has
-reviewed are reused only by the pipeline that produced them. The three pilots
-point that way, but none is strong enough to settle it: the reviewed comparison
+reviewed are reused only by the pipeline that produced them. Two of the
+three pilots lean that way and the third cannot test reuse by others. None is
+strong enough to settle it: the reviewed comparison
 groups are small, and the one large comparison is not statistically
 distinguishable from no difference.
 
@@ -81,8 +82,13 @@ status is solved.
 
 How to read this:
 
-- Unreviewed machine-checked work is clearly reused by the pipeline that made
-  it. Reuse by anyone else is low, not absent.
+- AI-generated libraries are often reused by the organisation that made them
+  (29 of 47) and not by others in this set (0 of 47). Whether a person has
+  reviewed those libraries is not known.
+- For proofs known to be undigested, in-pipeline reuse rests on two cases
+  (2 of 18). The 20% in the first row is the digested group.
+- In the registry, reuse of undigested proofs by another party is low, not
+  absent.
 - The registry comparison points the way Q1 predicts but could be chance.
 - The census comparison is significant on paper but rests on two human-written
   libraries, and treats "AI-generated" as a stand-in for "unreviewed", which

@@ -204,6 +204,18 @@ is left as written; these figures replace it. All are `observed`, same data.
 - Unit caveat: several entries can share one repository, so an entry counts
   as reused when its repository is used, not necessarily its own theorem.
 
+**Correction to "Reading the three pilots together" (2026-12-27, found while
+writing a lay summary).** That passage gives 20% as the in-pipeline reuse of
+proofs no person has reviewed. The 20% (90 of 447) is the digested group; the
+undigested group in that repository is 2 of 18 (11%). The original text is left
+as written.
+
+- Evidence that unreviewed work is reused inside its own pipeline therefore
+  rests on the census set (29 of 47 libraries), where "unreviewed" is only
+  proxied by "AI-generated". The Erdős repository adds two cases.
+- Only two of the three pilots (registry, census) measure reuse by another
+  party, so "in each corpus" was also too strong.
+
 **Reproducing the pilots.** `research/question_ledger_pilots.py fetch DIR`
 then `analyse DIR`. Re-run from an empty directory on 2026-12-26, it
 reproduced every other figure in this ledger.

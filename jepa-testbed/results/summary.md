@@ -48,6 +48,22 @@ narrow/assumption-4.1: H1a FAIL, H1b FAIL, H1c PASS (Spearman(t*,rho) L=1 +1.00 
 
 narrow/gaussian: H1a FAIL, H1b FAIL, H1c PASS (Spearman(t*,rho) L=1 -0.59 -> L=4 -0.70)
 
+### Gaussian init continued to 40,000,000 steps (PROTOCOL amendment 3)
+Features below 0.04 at 400k steps, by class at the end (F settled non-zero, Z zero, U undecided); kick = Z features pushed back to 0.01 and run 2M more steps.
+| objective | L | runs | unlearned at 400k | -> F | -> Z | -> U | kicked: stable / unstable / neither | all features: F / Z / U | F within 3% of theory | max grad entry |
+|---|---|---|---|---|---|---|---|---|---|---|
+| jepa | 1 | 6 | 7 | 0 | 7 | 0 | 5 / 2 / 0 | 29 / 7 / 0 | 29 of 29 | 2.7e-15 |
+| jepa | 2 | 6 | 16 | 0 | 15 | 1 | 15 / 0 / 0 | 20 / 15 / 1 | 20 of 20 | 4.1e-11 |
+| jepa | 3 | 6 | 20 | 5 | 15 | 0 | 15 / 0 / 0 | 21 / 15 / 0 | 10 of 21 | 7.4e-09 |
+| jepa | 4 | 6 | 26 | 9 | 13 | 4 | 13 / 0 / 0 | 19 / 13 / 4 | 1 of 19 | 1.6e-08 |
+| mae | 1 | 6 | 0 | 0 | 0 | 0 | 0 / 0 / 0 | 36 / 0 / 0 | 36 of 36 | 2.6e-15 |
+| mae | 2 | 6 | 0 | 0 | 0 | 0 | 0 / 0 / 0 | 36 / 0 / 0 | 36 of 36 | 2.3e-15 |
+| mae | 3 | 6 | 0 | 0 | 0 | 0 | 0 / 0 / 0 | 36 / 0 / 0 | 33 of 36 | 2.1e-15 |
+| mae | 4 | 6 | 2 | 2 | 0 | 0 | 0 / 0 / 0 | 36 / 0 / 0 | 33 of 36 | 1.3e-15 |
+
+H1d MIXED: of 69 JEPA features below 0.04 at 400k steps, 50 end in Z, 14 in F, 5 in U; 48 of 50 kicked Z features returned to zero.
+MAE control: of 2 features below 0.04 at 400k steps, 2 end in F, 0 in Z, 0 in U.
+
 ## T2 collapse ablation
 | method | seeds | eff_rank | linear | linear_1pct | mlp | feat_std |
 |---|---|---|---|---|---|---|
@@ -60,6 +76,16 @@ H2a FAIL
 H2b PASS
 H2c FAIL
 H2d (open): no-EMA rank 13.0, linear 0.696
+
+### LeJEPA as the reference builds it (PROTOCOL amendment 3)
+| method | seeds | eff_rank | linear | linear_1pct | mlp | feat_std | pixel_r2 | sec_per_step |
+|---|---|---|---|---|---|---|---|---|
+| lejepa_ref | 2 | 21.278 ± 0.447 | 0.968 ± 0.003 | 0.939 ± 0.004 | 0.980 ± 0.002 | 0.215 ± 0.013 | 0.423 ± 0.006 | 1.132 ± 0.017 |
+| random_rerun | 3 | 33.972 ± 0.686 | 0.787 ± 0.002 | 0.656 ± 0.010 | 0.869 ± 0.002 | 0.141 ± 0.004 | 0.379 ± 0.003 | 0.000 ± 0.000 |
+| random | 3 | 33.972 ± 0.686 | 0.787 ± 0.003 | 0.656 ± 0.010 | 0.869 ± 0.002 | 0.141 ± 0.004 | 0.379 ± 0.003 | 0.000 ± 0.000 |
+per-seed linear probe, lejepa_ref vs random_rerun: s0 0.972 vs 0.784, s2 0.965 vs 0.786
+H2e PASS (seeds [0, 2]: rank 21.3, linear − random = +0.183)
+H2f PASS (linear − I-JEPA = +0.032)
 
 ## T3 head-to-head
 | method | seeds | linear | linear_1pct | mlp | pixel_r2 | eff_rank | sec_per_step |

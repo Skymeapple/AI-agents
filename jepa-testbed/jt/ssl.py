@@ -10,6 +10,9 @@ Methods (all: same encoder, batch, steps, optimiser):
   mae        masked autoencoder: 75% of patches masked, decoder predicts normalised pixels
   vicreg     two augmented views, projector, VICReg loss (augmentation-based joint embedding)
   lejepa     four augmented views, projector, invariance to the view mean + SIGReg
+             (first attempt, never completed; differs from the reference, see lejepa_ref)
+  lejepa_ref LeJEPA as in the official minimal example (PROTOCOL amendment 3): four views,
+             BatchNorm projector to 16-d, per-dimension-mean invariance, SIGReg per view
   random     untrained encoder
 """
 from __future__ import annotations
@@ -132,7 +135,50 @@ def lejepa_loss(params, tparams, batch, key, variant):
     return (1 - SIGREG_LAMBDA) * inv + SIGREG_LAMBDA * sr
 
 
-LOSSES = {"mae": mae_loss, "vicreg": vicreg_loss, "lejepa": lejepa_loss}
+# LeJEPA reference settings (rbalestr-lab/lejepa MINIMAL.md; PROTOCOL amendment 3)
+LEJEPA_REF_VIEWS = 4                   # V = 4
+LEJEPA_REF_PROJ = 16                   # proj_dim = 16
+LEJEPA_REF_HIDDEN = 4 * D_ENC          # reference: 2048 hidden for a 512-d backbone output
+LEJEPA_REF_SIGREG = dict(n_dirs=256, n_t=17, t_max=3.0)   # 256 slices, 17 knots on [0, 3]
+
+
+def init_bn_mlp(key, sizes):
+    """Linear -> BatchNorm -> ReLU per hidden layer, then a plain Linear (torchvision MLP
+    with norm_layer=BatchNorm1d, as the reference projector)."""
+    ks = jax.random.split(key, len(sizes) - 1)
+    return [{**_d, "g": jnp.ones(b), "beta": jnp.zeros(b)} if i < len(sizes) - 2 else _d
+            for i, (k, a, b) in enumerate(zip(ks, sizes[:-1], sizes[1:]))
+            for _d in [init_mlp(k, [a, b])[0]]]
+
+
+def bn_mlp(p, x):
+    """x: (N, d). BatchNorm uses the statistics of the N rows it is given (training mode);
+    the projector is discarded before evaluation, so no running statistics are kept."""
+    for l in p[:-1]:
+        x = x @ l["w"] + l["b"]
+        x = (x - x.mean(0)) / jnp.sqrt(x.var(0) + 1e-5) * l["g"] + l["beta"]
+        x = jax.nn.relu(x)
+    return x @ p[-1]["w"] + p[-1]["b"]
+
+
+def lejepa_ref_terms(params, views, key):
+    """(invariance, SIGReg) of the reference LeJEPA loss. views: (V, B, 28, 28)."""
+    n, B = views.shape[:2]
+    h = encode(params["enc"], patchify(views.reshape(n * B, 28, 28))).mean(1)
+    z = bn_mlp(params["proj"], h).reshape(n, B, -1)          # BatchNorm over all V*B rows
+    inv = ((z.mean(0) - z) ** 2).mean()                      # mean over views, samples and dims
+    # one set of slices per step, shared by the views; the statistic is taken per view over
+    # its B samples and averaged over views and slices
+    sr = jnp.mean(jnp.stack([sigreg(z[i], key, **LEJEPA_REF_SIGREG) for i in range(n)]))
+    return inv, sr
+
+
+def lejepa_ref_loss(params, tparams, batch, key, variant):
+    inv, sr = lejepa_ref_terms(params, batch["views"], key)
+    return (1 - SIGREG_LAMBDA) * inv + SIGREG_LAMBDA * sr
+
+
+LOSSES = {"mae": mae_loss, "vicreg": vicreg_loss, "lejepa": lejepa_loss, "lejepa_ref": lejepa_ref_loss}
 
 
 # ----------------------------------------------------------------------------- training
@@ -147,7 +193,8 @@ def pretrain(method, seed, Xtr, steps=STEPS, log=print):
         params["pred"] = init_predictor(k2, D_ENC, 32, 2, d_out=16)
         loss_fn = lambda p, t, b, k: mae_loss(p, t, b, k, method)
     else:
-        params["proj"] = init_mlp(k2, [D_ENC, 256, 256])
+        params["proj"] = (init_bn_mlp(k2, [D_ENC, LEJEPA_REF_HIDDEN, LEJEPA_REF_HIDDEN, LEJEPA_REF_PROJ])
+                          if method == "lejepa_ref" else init_mlp(k2, [D_ENC, 256, 256]))
         loss_fn = lambda p, t, b, k: LOSSES[method](p, t, b, k, method)
     tparams = jax.tree.map(lambda a: a, params["enc"])
     if method == "random":
@@ -166,13 +213,14 @@ def pretrain(method, seed, Xtr, steps=STEPS, log=print):
         return params, tparams, state, loss
 
     rng = np.random.default_rng(seed)
-    losses = []
+    losses, terms = [], []
+    ref_terms = jax.jit(lejepa_ref_terms)
     with Timer() as tm:
         for s in range(steps):
             idx = rng.integers(0, len(Xtr), BATCH)
             X = Xtr[idx]
-            if method in ("vicreg", "lejepa"):
-                n = 2 if method == "vicreg" else 4
+            if method in ("vicreg", "lejepa", "lejepa_ref"):
+                n = 2 if method == "vicreg" else LEJEPA_REF_VIEWS if method == "lejepa_ref" else 4
                 batch = {"views": jnp.asarray(np.stack([augment(rng, X) for _ in range(n)]))}
             else:
                 ctx, tgt = (ijepa_masks if method.startswith("ijepa") else mae_masks)(rng, BATCH)
@@ -182,7 +230,13 @@ def pretrain(method, seed, Xtr, steps=STEPS, log=print):
             if s % 250 == 0 or s == steps - 1:
                 losses.append((s, float(loss)))
                 log(f"  {method} seed={seed} step {s} loss {float(loss):.4f}")
-    return params["enc"], {"sec_per_step": tm.elapsed / steps, "loss": losses}
+                if method == "lejepa_ref":          # the two terms, on this batch after the update
+                    inv, sr = ref_terms(params, batch["views"], jax.random.fold_in(key, s))
+                    terms.append((s, float(inv), float(sr)))
+    info = {"sec_per_step": tm.elapsed / steps, "loss": losses}
+    if terms:
+        info["inv_sigreg"] = terms
+    return params["enc"], info
 
 
 def features(enc, X, bs=2000):

@@ -5,7 +5,10 @@ import jax.numpy as jnp
 import numpy as np
 
 from jt.common import NTOK, effective_rank, patchify, sigreg, vicreg_terms
+from jt.common import init_encoder
 from jt.ssl import ijepa_masks, mae_masks, MAE_VISIBLE, N_CTX
+from jt.ssl import (D_ENC, LEJEPA_REF_HIDDEN, LEJEPA_REF_PROJ, LEJEPA_REF_SIGREG, N_LAYERS,
+                    bn_mlp, init_bn_mlp, lejepa_ref_terms)
 from jt import t1_linear_bias as t1
 from jt.t4_planning import AMAX, render, step_env
 
@@ -64,3 +67,42 @@ def test_t4_env_clips_and_renders_one_blob():
     assert np.isclose(float(jnp.clip(jnp.array(1.0), -AMAX, AMAX)), AMAX)
     img = np.asarray(render(jnp.array([0.5, 0.5])))
     assert img.shape == (256,) and 0.5 < img.max() <= 1.0
+
+
+def test_sigreg_equals_reference_epps_pulley_weights():
+    """The official EppsPulley integrates on [0, t_max] with weights 2*dt (dt at both ends)
+    times the Gaussian window and scales by N; `sigreg` must give the same number."""
+    k = jax.random.PRNGKey(3)
+    z = np.asarray(jax.random.normal(k, (128, 16))) * 1.3 + 0.2
+    n_dirs, n_t, t_max = (LEJEPA_REF_SIGREG[x] for x in ("n_dirs", "n_t", "t_max"))
+    assert (n_dirs, n_t, t_max) == (256, 17, 3.0)
+    a = np.asarray(jax.random.normal(k, (16, n_dirs)))
+    a = a / np.linalg.norm(a, axis=0, keepdims=True)
+    t = np.linspace(0, t_max, n_t)
+    dt = t_max / (n_t - 1)
+    w = np.full(n_t, 2 * dt)
+    w[[0, -1]] = dt
+    phi = np.exp(-t ** 2 / 2)
+    x_t = (z @ a)[..., None] * t                                  # (N, M, T)
+    err = (np.cos(x_t).mean(0) - phi) ** 2 + np.sin(x_t).mean(0) ** 2
+    ref = ((err @ (w * phi)) * len(z)).mean()
+    np.testing.assert_allclose(float(sigreg(jnp.asarray(z), k, **LEJEPA_REF_SIGREG)), ref, rtol=1e-4)
+
+
+def test_lejepa_ref_terms_invariance_zero_for_identical_views():
+    k1, k2 = jax.random.split(jax.random.PRNGKey(0))
+    params = {"enc": init_encoder(k1, D_ENC, N_LAYERS),
+              "proj": init_bn_mlp(k2, [D_ENC, LEJEPA_REF_HIDDEN, LEJEPA_REF_HIDDEN, LEJEPA_REF_PROJ])}
+    assert bn_mlp(params["proj"], jnp.ones((8, D_ENC))).shape == (8, LEJEPA_REF_PROJ)
+    assert "g" in params["proj"][0] and "g" not in params["proj"][-1]   # no BatchNorm on the output
+    X = np.random.default_rng(0).random((16, 28, 28)).astype(np.float32)
+    inv, sr = lejepa_ref_terms(params, jnp.asarray(np.stack([X] * 4)), k1)
+    assert float(inv) < 1e-8 and np.isfinite(float(sr)) and float(sr) > 0
+    inv2, _ = lejepa_ref_terms(params, jnp.asarray(np.stack([X, X[::-1], X, X[::-1]])), k1)
+    assert float(inv2) > 1e-4                                          # different views disagree
+
+
+def test_t1_classify_follows_amendment_3():
+    half = [0.50, 0.50, 1e-5, 2e-4, 0.02, 5e-4]
+    end = [0.50, 0.60, 1e-6, 3e-4, 0.02, 5e-4]
+    assert t1.classify(half, end) == ["F", "U", "Z", "U", "U", "Z"]

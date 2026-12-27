@@ -42,6 +42,53 @@ def t1():
             h1c = m(4) < m(1)
             print(f"\n{dist}/{fam}: H1a {verdict(h1a)}, H1b {verdict(h1b)}, "
                   f"H1c {verdict(h1c)} (Spearman(t*,rho) L=1 {m(1):+.2f} -> L=4 {m(4):+.2f})")
+    t1_convergence()
+
+
+def t1_convergence():
+    try:
+        r = load_json("t1_convergence")
+    except FileNotFoundError:
+        return
+    print(f"\n### Gaussian init continued to {r['max_steps']:,} steps (PROTOCOL amendment 3)")
+    print("Features below 0.04 at 400k steps, by class at the end (F settled non-zero, Z zero, U undecided); "
+          "kick = Z features pushed back to 0.01 and run 2M more steps.")
+    print("| objective | L | runs | unlearned at 400k | -> F | -> Z | -> U | kicked: stable / unstable / neither "
+          "| all features: F / Z / U | F within 3% of theory | max grad entry |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|")
+    tot = {}
+    for kind in ("jepa", "mae"):
+        for L in (1, 2, 3, 4):
+            xs = [x for x in r["runs"] if x["kind"] == kind and x["L"] == L]
+            if not xs:
+                continue
+            un = [c for x in xs for c, u in zip(x["class"], x["unlearned_at_400k"]) if u]
+            al = [c for x in xs for c in x["class"]]
+            ks = [v["amp"][-1] for x in xs for v in x["kick"].values()]
+            st, us = sum(a < 1e-3 for a in ks), sum(a > 0.04 for a in ks)
+            at = sum(sum(x["at_theory_fixed_point"]) for x in xs)
+            c = {k: un.count(k) for k in "FZU"}
+            t = tot.setdefault(kind, {"n": 0, "F": 0, "Z": 0, "U": 0, "kick": 0, "stable": 0})
+            for k in "FZU":
+                t[k] += c[k]
+            t["n"] += len(un); t["kick"] += len(ks); t["stable"] += st
+            print(f"| {kind} | {L} | {len(xs)} | {len(un)} | {c['F']} | {c['Z']} | {c['U']} | "
+                  f"{st} / {us} / {len(ks) - st - us} | {al.count('F')} / {al.count('Z')} / {al.count('U')} | "
+                  f"{at} of {al.count('F')} | {max(x['grad_max_final'] for x in xs):.1e} |")
+    if "jepa" in tot:
+        t = tot["jepa"]
+        if t["n"] and t["Z"] == t["n"] and t["stable"] == t["kick"]:
+            v = "SUPPORTED"
+        elif t["n"] and t["F"] == t["n"]:
+            v = "REFUTED (slow dynamics)"
+        else:
+            v = "MIXED"
+        print(f"\nH1d {v}: of {t['n']} JEPA features below 0.04 at 400k steps, {t['Z']} end in Z, "
+              f"{t['F']} in F, {t['U']} in U; {t['stable']} of {t['kick']} kicked Z features returned to zero.")
+    if "mae" in tot:
+        t = tot["mae"]
+        print(f"MAE control: of {t['n']} features below 0.04 at 400k steps, {t['F']} end in F, "
+              f"{t['Z']} in Z, {t['U']} in U.")
 
 
 def ssl_rows(methods):
@@ -73,6 +120,24 @@ def t2():
         print(f"H2c {verdict(a('ijepa_sigreg', 'eff_rank') > 10 and abs(a('ijepa_sigreg', 'linear') - a('ijepa', 'linear')) <= 0.03)}")
     if "ijepa_noema" in rows:
         print(f"H2d (open): no-EMA rank {a('ijepa_noema', 'eff_rank'):.1f}, linear {a('ijepa_noema', 'linear'):.3f}")
+    ref = ssl_rows(("lejepa_ref", "random_rerun", "random"))
+    if "lejepa_ref" in ref and "random_rerun" in ref:
+        print("\n### LeJEPA as the reference builds it (PROTOCOL amendment 3)")
+        table(ref, ("eff_rank", "linear", "linear_1pct", "mlp", "feat_std", "pixel_r2", "sec_per_step"))
+        by = lambda m: {x["seed"]: x["linear"] for x in ref[m]}
+        le, ra = by("lejepa_ref"), by("random_rerun")
+        seeds = sorted(set(le) & set(ra))               # amendment 4: compare on the same seeds
+        b = lambda m, k: np.mean([x[k] for x in ref[m] if x["seed"] in seeds])
+        print("per-seed linear probe, lejepa_ref vs random_rerun: "
+              + ", ".join(f"s{s} {le[s]:.3f} vs {ra[s]:.3f}" for s in seeds))
+        gap = b("lejepa_ref", "linear") - b("random_rerun", "linear")
+        h2e = b("lejepa_ref", "eff_rank") > 10 and gap >= 0.03 and all(le[s] > ra[s] for s in seeds)
+        print(f"H2e {verdict(h2e)} (seeds {seeds}: rank {b('lejepa_ref', 'eff_rank'):.1f}, "
+              f"linear − random = {gap:+.3f})")
+        if "ijepa" in rows:
+            d = b("lejepa_ref", "linear") - a("ijepa", "linear")
+            # amendment 3: "within 3 points of (A), i.e. >= 90.6%" -- a floor, not a band
+            print(f"H2f {verdict(d >= -0.03)} (linear − I-JEPA = {d:+.3f})")
 
 
 def t3():

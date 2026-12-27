@@ -21,7 +21,7 @@ import jax.numpy as jnp
 import numpy as np
 from scipy.stats import spearmanr
 
-from .common import save_json
+from .common import load_json, save_json
 
 # Two anti-aligned distributions (see PROTOCOL.md, amendment 1):
 #  "wide"  : lambda spans 8x -- the paper's critical-time formula predicts lambda order even for JEPA
@@ -122,6 +122,126 @@ def run(kind, L, mode="diag", seed=0, lr=0.02, steps=400000, every=200):
     return amps, final, tstar
 
 
+# ----------------------------------------------------------------------------- amendment 3
+# Long runs that decide whether the features a Gaussian-initialised run leaves at amplitude
+# ~0 are slow or stuck. Every threshold below is fixed in PROTOCOL.md, amendment 3.
+CONV_MAX_STEPS = 40_000_000        # 100x the original 400k-step runs
+CONV_ZERO = 1e-3                   # class Z: amplitude below this (10x under the initial EPS) ...
+CONV_LEARNED = 4 * EPS             # class F: amplitude above the existing "learned" threshold ...
+CONV_RTOL = 1e-4                   # ... and changed by less than this fraction over the last half
+CONV_KICK_STEPS = 2_000_000        # length of the stability ("kick") test
+FP_RTOL = 0.03                     # "equals rho^L": same tolerance as the fixed-point unit test
+
+
+def classify(a_half, a_end):
+    """Per-feature class from the amplitude at T/2 and at T (amendment 3):
+    'F' settled at a non-zero value, 'Z' at or still falling to zero, 'U' undecided."""
+    out = []
+    for h, e in zip(np.asarray(a_half, float), np.asarray(a_end, float)):
+        if e > CONV_LEARNED and abs(e - h) <= CONV_RTOL * e:
+            out.append("F")
+        elif e < CONV_ZERO and e <= h:
+            out.append("Z")
+        else:
+            out.append("U")
+    return out
+
+
+def run_batch(kind, params_list, lams, checkpoints, lr=0.02, chunk=1000):
+    """Plain gradient descent (same rule and step size as `run`) for several runs at once.
+    Returns the final params, {step: amplitudes (R, D)} at the checkpoints, and the largest
+    gradient entry of each run at the end."""
+    P = jax.tree.map(lambda *a: jnp.stack(a), *params_list)
+    Sxx = jnp.stack([jnp.diag(jnp.asarray(l / RHO)) for l in lams])
+    Sxy = jnp.stack([jnp.diag(jnp.asarray(l)) for l in lams])
+    g = jax.grad(loss)
+
+    def one(p, sxx, sxy):
+        def body(p, _):
+            gr = g(p, kind, sxx, sxy)
+            return jax.tree.map(lambda a, b: a - lr * b, p, gr), None
+        p, _ = jax.lax.scan(body, p, None, length=chunk)
+        gmax = jnp.max(jnp.stack([jnp.abs(x).max() for x in jax.tree.leaves(g(p, kind, sxx, sxy))]))
+        return p, jnp.linalg.norm(product(p["W"]), axis=0), gmax
+
+    step = jax.jit(jax.vmap(one))
+    assert all(c % chunk == 0 for c in checkpoints)
+    amps, a, gmax = {}, None, None
+    for s in range(chunk, max(checkpoints) + 1, chunk):
+        P, a, gmax = step(P, Sxx, Sxy)
+        if s in checkpoints:
+            amps[s] = np.asarray(a)
+    return P, amps, np.asarray(gmax)
+
+
+def kick(P, r, i, key):
+    """Add a random vector to column i of the first layer of run r, scaled so that feature
+    i's encoder amplitude |W e_i| becomes EPS again (its size at initialisation)."""
+    W = [np.array(w[r]) for w in P["W"]]
+    d = np.asarray(jax.random.normal(key, (D,)))
+    rest = np.eye(D)
+    for M in W[1:]:
+        rest = M @ rest
+    W[0][:, i] += d * EPS / np.linalg.norm(rest @ d)
+    return {"W": [jnp.asarray(w) for w in W], "V": jnp.asarray(np.array(P["V"][r]))}
+
+
+def main_converge(kinds=("jepa", "mae"), Ls=(1, 2, 3, 4), seeds=(0, 1, 2), max_steps=CONV_MAX_STEPS):
+    """Amendment 3: Gaussian-init runs continued to 40M steps in float64, each feature
+    classified F / Z / U, and a kick test on the features that ended in Z."""
+    jax.config.update("jax_enable_x64", True)
+    grid = np.unique((np.round(np.geomspace(1e3, max_steps, 80) / 1000) * 1000).astype(int))
+    checkpoints = sorted(set(grid.tolist()) | {400_000, max_steps // 2, max_steps})
+    out = {"rho": RHO, "eps": EPS, "max_steps": max_steps, "lr": 0.02, "dtype": "float64", "runs": []}
+    try:                                   # resume: keep the (objective, depth) groups already saved
+        prev = load_json("t1_convergence")
+        if prev["max_steps"] == max_steps:
+            out["runs"] = prev["runs"]
+    except FileNotFoundError:
+        pass
+    done = {(x["kind"], x["L"]) for x in out["runs"]}
+    for kind in kinds:
+        for L in Ls:
+            if (kind, L) in done:
+                continue
+            tags = [(dist, seed) for dist in ("wide", "narrow") for seed in seeds]
+            plist = [init(kind, L, "gauss", seed) for _, seed in tags]
+            P, amps, gmax = run_batch(kind, plist, [DISTS[d] for d, _ in tags], checkpoints)
+            steps = sorted(amps)
+            kicked, kick_tags = [], []
+            for r, (dist, seed) in enumerate(tags):
+                cls = classify(amps[max_steps // 2][r], amps[max_steps][r])
+                for i, c in enumerate(cls):
+                    if c == "Z":
+                        kicked.append(kick(P, r, i, jax.random.PRNGKey(1000 * seed + i)))
+                        kick_tags.append((r, i, dist, float(jnp.linalg.norm(product(kicked[-1]["W"])[:, i]))))
+                fp = ode_fixed_point(kind, L)
+                a400, aT = amps[400_000][r], amps[max_steps][r]
+                out["runs"].append({
+                    "kind": kind, "L": L, "dist": dist, "init": f"gauss{seed}",
+                    "amp_400k": a400, "amp_half": amps[max_steps // 2][r], "amp_final": aT,
+                    "class": cls, "unlearned_at_400k": [bool(x < CONV_LEARNED) for x in a400],
+                    "fixed_point_theory": fp,
+                    "at_theory_fixed_point": [bool(c == "F" and abs(x - f) <= FP_RTOL * f)
+                                              for c, x, f in zip(cls, aT, fp)],
+                    "grad_max_final": float(gmax[r]), "kick": {},
+                    "trace_steps": steps, "amp_trace": np.array([amps[s][r] for s in steps])})
+            if kicked:
+                kc = sorted({CONV_KICK_STEPS // 100, CONV_KICK_STEPS // 10, CONV_KICK_STEPS})
+                _, kamps, _ = run_batch(kind, kicked, [DISTS[d] for _, _, d, _ in kick_tags], kc)
+                base = len(out["runs"]) - len(tags)
+                for j, (r, i, _, a0) in enumerate(kick_tags):
+                    out["runs"][base + r]["kick"][str(i)] = {
+                        "amp_after_kick": a0, "steps": kc, "amp": [float(kamps[s][j][i]) for s in kc]}
+            for x in out["runs"][-len(tags):]:
+                ks = {i: f"{v['amp'][-1]:.1e}" for i, v in x["kick"].items()}
+                print(f"{kind:4s} L={L} {x['dist']:6s} {x['init']}: class={''.join(x['class'])} "
+                      f"400k={np.round(x['amp_400k'], 3)} final={np.round(x['amp_final'], 4)} "
+                      f"theory={np.round(x['fixed_point_theory'], 3)} |grad|max={x['grad_max_final']:.1e} "
+                      f"kick->{ks}", flush=True)
+            save_json("t1_convergence", out)
+
+
 def main(quick=False, dist="wide"):
     global LAM
     LAM = DISTS[dist]
@@ -152,4 +272,7 @@ def main(quick=False, dist="wide"):
 
 
 if __name__ == "__main__":
+    if "--converge" in sys.argv:
+        main_converge(kinds=tuple(a for a in sys.argv[1:] if a in ("jepa", "mae")) or ("jepa", "mae"))
+        sys.exit()
     main(quick="--quick" in sys.argv, dist="narrow" if "--narrow" in sys.argv else "wide")

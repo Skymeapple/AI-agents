@@ -194,13 +194,41 @@ V-measure and the adjusted Rand index (all 1.00 here), and `--sensitivity`
 reports, with no labels needed, how far the clustering moves as the threshold
 does — the only quality signal available on a real corpus.
 
+**Recovery is not evidence that discovery works, and is never reported alone.**
+On real titles (`experiments/discovery_real/RESULTS.md`: 6,000-work samples of
+PubMed and Microsoft Academic Graph titles) the shipped `discover` scored
+`recovery_rate` 1.00 while splitting the titles into about 900 clusters and
+leaving 20–28% unplaced. Delivering a map with 90% of works correctly assigned
+from that output cost an analyst $2,481 and $2,592, against $1,240 and $1,214
+to code every title by hand. So `--evaluate` prints, beside recovery, the two
+measures that experiment pre-registered (`PROTOCOL.md`, sections 4 and 5;
+`analyst_cost` in `sciscout/discovery.py` is tested to agree with the
+experiment's `harness.py`):
+
+| Measure | Detects | Cannot detect |
+| --- | --- | --- |
+| `recovery_rate` (each true direction is the majority of some cluster) | a direction that is lost entirely, merged into another | over-splitting; unplaced works; how many works are wrong. A thousand pure fragments score 1.00 |
+| `first_pass_accuracy` (share of works in a cluster whose majority label is theirs; unplaced works are wrong) | mixed clusters, merged directions, unplaced works | over-splitting: pure fragments still score 1.00 (0.48 and 0.44 in the experiment came from unplaced and mixed works) |
+| `analyst_cost_vs_manual` (analyst time to review every cluster, then screen and fix works until 90% are right, over the time to code every work by hand) | over-splitting, mislabelled and unplaced works, in one figure; above 1 the clustering costs more than it saves | whether the directions are *useful*; anything on a corpus without labels |
+
+On the demo corpus: recovery 16 of 16, first-pass accuracy 1.00, and 0.53 analyst
+hours against 4.45 by hand (0.12x). In the experiment the same code scored about
+2.0x and 2.1x. The analyst times (120 s per cluster, 4 s per work screened, 10 s
+per fix, 12 s per work coded by hand) and the $60/h rate are the protocol's, and
+are **assumed, not measured**; they are provenance-carrying constants in
+`sciscout/discovery.py`. The ratio does not depend on the rate. Machine cost is
+left out; it rounded to $0.00 in the experiment.
+
 **That number is weaker evidence than it looks**, and worth being plain about: the
 demo corpus is synthetic and its vocabulary was written alongside the classifier's
 keyword sets. It demonstrates the mechanism is sound and would catch a regression.
 It does not tell you how the method performs on real abstracts, which are messier,
 and where two groups pursuing one idea in different vocabularies will land in
-separate clusters. Embeddings would do better; that is the upgrade path when the
-environment can reach a model.
+separate clusters. On real titles it did not carry over (above). Embeddings were
+measured there too: a small static embedding with k-means cut analyst cost
+1.13–1.36x against a tuned classical baseline, while switching the shipped
+method for that classical baseline (LSA and k-means, with the cluster count
+tuned on labelled data) cut it 2.8–2.9x. Most of the gain is method choice.
 
 ### Routing, and admitting when it fails
 
@@ -556,6 +584,17 @@ These are the things most likely to mislead you. None are hidden in the code.
    tested on synthetic corpora only; neither has been run on real abstracts,
    because this was built without network access. `--sensitivity` is the check to
    run first on real data.
+
+   **On real titles the shipped `discover` over-splits badly enough to cost more
+   than coding by hand**, and `recovery_rate` did not show it: 1.00 on a
+   clustering of about 900 clusters per 6,000 titles that cost an analyst about
+   twice the manual figure (`experiments/discovery_real/RESULTS.md`). That
+   experiment used titles only, two corpora, and the dense method without
+   reference lists. The "16 of 16" on the demo corpus is a regression check, not
+   evidence of performance. `--evaluate` now reports first-pass accuracy and
+   analyst cost against manual coding beside recovery; both need labels, and the
+   cost rests on assumed analyst times. The default threshold has not been
+   re-tuned in response.
 
 4. **Foundationality is a lexical proxy unless the corpus carries references**,
    and even then it sees only citations between tracked directions.

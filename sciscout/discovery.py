@@ -49,6 +49,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from .models import Track, Work
+from .provenance import Estimate, assumed
 
 # Words that carry no topical signal in scientific abstracts. Kept deliberately
 # short: an aggressive stoplist silently removes the domain vocabulary that makes
@@ -619,6 +620,149 @@ def _assignments(result: DiscoveryResult) -> dict[str, str]:
     return assigned
 
 
+# Analyst workflow from experiments/discovery_real/PROTOCOL.md, sections 4 and 5.
+# The protocol states that every one of these is a judgement, not a measurement,
+# so each is graded ``assumed``. Its section 7 halves and doubles the three
+# workflow times; the comparison between methods barely moves, the absolute
+# hours and dollars do.
+_PROTOCOL = "experiments/discovery_real/PROTOCOL.md"
+REQUIRED_CORRECT_SHARE = Estimate(
+    0.90,
+    assumed(f"{_PROTOCOL} section 4 (Q90): the share of works a delivered map must "
+            "assign correctly. A fixed requirement chosen for the experiment."),
+    label="required share of works correctly assigned",
+)
+ANALYST_SECONDS_PER_CLUSTER = Estimate(
+    120.0,
+    assumed(f"{_PROTOCOL} section 5, t_c: an analyst reviews and names every "
+            "machine cluster. Judgement, not measured."),
+    unit="s", label="analyst time to review and name one cluster",
+)
+ANALYST_SECONDS_PER_SCREENED_WORK = Estimate(
+    4.0,
+    assumed(f"{_PROTOCOL} section 5, t_s: checking one work's assignment. "
+            "Judgement, not measured."),
+    unit="s", label="analyst time to screen one work",
+)
+ANALYST_SECONDS_PER_FIX = Estimate(
+    10.0,
+    assumed(f"{_PROTOCOL} section 5, t_r: extra time to reassign a screened work "
+            "that was wrong. Judgement, not measured."),
+    unit="s", label="analyst time to fix one wrong assignment",
+)
+ANALYST_SECONDS_PER_MANUAL_WORK = Estimate(
+    12.0,
+    assumed(f"{_PROTOCOL} section 5, human-only reference: coding one work by "
+            "hand with no clustering. Judgement, not measured."),
+    unit="s", label="analyst time to code one work manually",
+)
+ANALYST_USD_PER_HOUR = Estimate(
+    60.0,
+    assumed(f"{_PROTOCOL} section 5: analyst cost rate. Judgement, not a quoted rate."),
+    unit="USD/h", label="analyst cost rate",
+)
+
+
+def analyst_cost(
+    result: DiscoveryResult,
+    works: list[Work],
+    label_key: str = "track",
+    min_df: int = 2,
+    max_df_ratio: float = 0.5,
+) -> dict:
+    """What it costs an analyst to turn ``result`` into a 90%-correct map.
+
+    The definitions are those pre-registered in
+    ``experiments/discovery_real/PROTOCOL.md`` (sections 4 and 5) and coded in
+    its ``harness.py`` (``error_flags`` and ``cost``), so the library and the
+    experiment report the same quantity:
+
+    * A work is *correct* when the majority label of its cluster is its own.
+      An unplaced work is wrong until an analyst assigns it.
+      ``first_pass_accuracy`` is the correct share before any analyst time. It
+      sees mixed clusters and unplaced works. It does **not** see
+      over-splitting: a thousand pure fragments score 1.0.
+    * The analyst reviews and names every cluster, then screens works from
+      least to most confident (unplaced first, then by cosine to the cluster's
+      TF-IDF centroid), fixing each wrong one, and stops once the errors left
+      are within the allowed share. Reviewing every cluster is what makes
+      over-splitting expensive.
+    * The reference is an analyst coding every work by hand and naming the true
+      number of directions. ``analyst_cost_vs_manual`` above 1 means the
+      clustering costs more than it saves.
+
+    Machine cost is left out: the caller's wall-clock is not known here, and it
+    rounded to $0.00 for every method in the experiment. The times and the rate
+    are ``assumed`` (see the constants above); ``min_df`` and ``max_df_ratio``
+    are those of :func:`discover`, which fix the space confidence is measured in.
+    """
+    truth = {w.id: str(w.extra.get(label_key, "unlabelled")) for w in works}
+    cluster_of: dict[str, int] = {}
+    majority: list[str] = []
+    for index, track in enumerate(result.tracks):
+        counts = Counter(truth.get(w.id, "unlabelled") for w in track.works)
+        majority.append(min(counts, key=lambda label: (-counts[label], label)))
+        cluster_of.update({w.id: index for w in track.works})
+
+    assign = np.array([cluster_of.get(w.id, -1) for w in works], dtype=np.int64)
+    labelled = np.array([truth[w.id] != "unlabelled" for w in works], dtype=bool)
+    wrong = np.array(
+        [c < 0 or majority[c] != truth[w.id] for w, c in zip(works, assign)], dtype=bool
+    )
+
+    # Confidence: cosine to the assigned cluster's centroid; unplaced works first.
+    confidence = np.full(len(works), -np.inf)
+    if result.tracks and len(works):
+        features = _build_features(works, min_df, max_df_ratio)
+        rows = np.repeat(np.arange(features.n_rows), np.diff(features.indptr))
+        placed = assign[rows] >= 0
+        centroids = np.zeros((len(result.tracks), max(features.n_cols, 1)))
+        np.add.at(
+            centroids, (assign[rows][placed], features.indices[placed]), features.data[placed]
+        )
+        centroids /= np.maximum(np.bincount(assign[assign >= 0], minlength=len(centroids)), 1)[:, None]
+        centroids /= np.maximum(np.linalg.norm(centroids, axis=1, keepdims=True), 1e-12)
+        dots = np.bincount(
+            rows[placed],
+            weights=features.data[placed] * centroids[assign[rows][placed], features.indices[placed]],
+            minlength=len(works),
+        )
+        confidence[assign >= 0] = dots[assign >= 0]
+
+    order = np.argsort(confidence, kind="stable")
+    flags = wrong[order][labelled[order]]
+    n = len(flags)
+    labels_present = {truth[w.id] for w in works} - {"unlabelled"}
+
+    # Same arithmetic as harness.cost, including its floor of (1 - q) * n.
+    allowed = int(np.floor((1 - REQUIRED_CORRECT_SHARE.value) * n))
+    total_wrong = int(flags.sum())
+    cumulative = np.concatenate([[0], np.cumsum(flags)])
+    need = total_wrong - allowed
+    screened = 0 if need <= 0 else int(np.searchsorted(cumulative, need))
+    fixed = int(cumulative[screened])
+
+    analyst_seconds = (
+        len(result.tracks) * ANALYST_SECONDS_PER_CLUSTER.value
+        + screened * ANALYST_SECONDS_PER_SCREENED_WORK.value
+        + fixed * ANALYST_SECONDS_PER_FIX.value
+    )
+    manual_seconds = (
+        n * ANALYST_SECONDS_PER_MANUAL_WORK.value
+        + len(labels_present) * ANALYST_SECONDS_PER_CLUSTER.value
+    )
+    return {
+        "first_pass_accuracy": 1 - total_wrong / n if n else 0.0,
+        "works_screened": screened,
+        "works_fixed": fixed,
+        "analyst_hours": analyst_seconds / 3600,
+        "manual_hours": manual_seconds / 3600,
+        "analyst_usd": analyst_seconds / 3600 * ANALYST_USD_PER_HOUR.value,
+        "manual_usd": manual_seconds / 3600 * ANALYST_USD_PER_HOUR.value,
+        "analyst_cost_vs_manual": analyst_seconds / manual_seconds if manual_seconds else 0.0,
+    }
+
+
 def evaluate_against_labels(
     result: DiscoveryResult, works: list[Work], label_key: str = "track"
 ) -> dict:
@@ -636,6 +780,15 @@ def evaluate_against_labels(
     is zero for a random labelling and penalises splitting and merging alike.
     These three are computed over every labelled work, with each unplaced work
     counted as a cluster of one, so quarantining works is not free either.
+
+    None of those says what a clustering costs to use. On real titles the
+    shipped method scored recovery 1.00 while splitting 6,000 works into about
+    900 clusters, which cost an analyst more than coding the titles by hand
+    (``experiments/discovery_real/RESULTS.md``). So the result also carries
+    the two measures that experiment pre-registered, from :func:`analyst_cost`:
+    first-pass assignment accuracy, and the analyst time to turn the clusters
+    into a map with 90% of works correctly assigned, beside the time to code
+    every work manually. Read recovery next to those, never alone.
     """
     truth = {w.id: str(w.extra.get(label_key, "unlabelled")) for w in works}
     labels_present = {v for v in truth.values() if v != "unlabelled"}
@@ -673,6 +826,7 @@ def evaluate_against_labels(
         "completeness": completeness,
         "v_measure": v_measure,
         "adjusted_rand": _adjusted_rand(pairs),
+        **analyst_cost(result, works, label_key),
     }
 
 

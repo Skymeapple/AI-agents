@@ -17,6 +17,11 @@ point that way, but none is strong enough to settle it: the reviewed comparison
 groups are small, and the one large comparison is not statistically
 distinguishable from no difference.
 
+Update, 27 December 2026: a fourth pilot on the Lean Pool archive (289
+projects, file-level imports) was uninformative by the rule set before it ran.
+Too few projects are imported by another project at all. Q1 is neither
+supported nor refuted by it.
+
 Two things limit how far this report can be trusted. The scope was narrowed by
 inference from this repository's own work and confirmed by the user only
 afterwards. The adversarial review was done by the same model that generated
@@ -56,7 +61,7 @@ Observations that sit awkwardly with them:
 
 | | Question | Status | What it bets against |
 |---|---|---|---|
-| Q1 | Is reuse of machine-checked results that no human has reviewed confined to the pipeline that produced them, while reviewed results are also built on by other parties? | Surviving, piloted three times | Verification is the bottleneck, and formal checking removes it |
+| Q1 | Is reuse of machine-checked results that no human has reviewed confined to the pipeline that produced them, while reviewed results are also built on by other parties? | Surviving, piloted four times; the fourth was uninformative | Verification is the bottleneck, and formal checking removes it |
 | Q2 | Across fields, does the cost of verifying a claim predict where AI concentrates research better than data availability does? | Surviving, not piloted | AI narrows science by following data |
 | Q3 | Holding pre-AI difficulty fixed, is an open problem's chance of AI solution independent of how much human attention it had? | Parked | AI's solved problems were low-hanging fruit |
 
@@ -78,6 +83,7 @@ status is solved.
 | One maintainer's repository of Erdős proofs | Digested 90 of 447 (20%); undigested 2 of 18 (11%); p = 0.55 | Not measurable |
 | Palomar registry, 325 entries in 234 repositories | Not separated | Digested 6 of 80 (7.5%); undigested 8 of 245 (3.3%); p = 0.12 |
 | 49 Lean libraries from the Lean Census paper | 29 of 47 AI-generated libraries, all within one organisation | AI-generated 0 of 47; human-written 2 of 2; p = 0.0009 |
+| Lean Pool archive, 289 projects, file-level imports (27 December) | Of projects reused at all: AI-written 5 of 7, human-written 1 of 3 | AI-written 2 of 167 (1.2%); human-written 2 of 71 (2.8%); difference +1.6 points, 95% interval -2.1 to +8.6; p = 0.58 |
 
 How to read this:
 
@@ -89,6 +95,14 @@ How to read this:
   confounds review with authorship.
 - A library or repository counts as reused when it is depended on; that does
   not prove a particular theorem is used.
+- The Lean Pool pilot was declared uninformative by its pre-registered rule:
+  4 projects in the two groups are built on by another party (minimum 10), and
+  13 of 289 projects (4.5%) are imported by any other project (bar 5%). Its
+  row is shown for completeness and decides nothing.
+- In Lean Pool, 8 of the 9 import lines that cross parties were committed by
+  the archive's maintainer, not by the party whose project does the
+  importing. Imports inside a maintained archive therefore do not show that
+  another party chose to build on a result.
 
 An earlier measurement started the line of inquiry: 83 Erdős problems carry a
 Lean-checked solution while still open in the human-assessed record, and 72 of
@@ -99,8 +113,9 @@ digestion.
 
 ## What went wrong along the way
 
-- All three predictions written before the Q1 pilots were wrong, in both
-  directions.
+- All three predictions written before the first three Q1 pilots were wrong,
+  in both directions. The fourth prediction held, and it was that the pilot
+  would fail for lack of events.
 - Both first-pass criteria (for Q1 and Q3) failed on first contact with data:
   one reversed when the measure changed from age to flow, the other had one
   event where it needed dozens.
@@ -110,9 +125,12 @@ digestion.
 
 ## Next steps
 
-- Q1: a corpus with many reviewed, independently authored libraries, measured
-  by file-level imports instead of package manifests. Candidates not yet
-  examined: Mathlib contributions, Lean Pool (arXiv 2609.25199).
+- Q1: Lean Pool has now been examined and does not answer it. Mathlib was not
+  used, because it is one library under one review process. What is still
+  needed: reuse measured across separate repositories, so that an import is
+  the importing party's own act, and a label for human review that is not
+  authorship. The first needs a package index or code search that this
+  session could not reach.
 - Q2: field-level bibliometrics, restricted to fields where data richness and
   verification cost come apart. Needs a measure of per-field verification
   cost, which does not yet exist.
@@ -125,4 +143,5 @@ digestion.
   the correction, and sources.
 - `research/question_ledger_pilots.py`: `fetch DIR` then `analyse DIR`
   reproduces the pilot figures. The registry is not versioned, so that part
-  can drift.
+  can drift. `leanpool DIR` reproduces the Lean Pool pilot from its pinned
+  commit.

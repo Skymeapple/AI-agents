@@ -9,8 +9,15 @@ reproduces the ledger's figures. The Palomar registry is not versioned by
 commit: the script takes each entry's latest version, which can change. Proof
 age is measured against AS_OF, the date of the run.
 
-Needs git, curl and PyYAML. About 1.5 GB of disk, most of it one proof
-repository.
+Needs git, curl and PyYAML. About 2.2 GB of disk, most of it two
+repositories (one proof repository, and Lean Pool).
+
+The Q1c Lean Pool pilot (2026-12-27) reads only the `lean-pool` checkout:
+    python research/question_ledger_pilots.py leanpool DIR
+fetches that one repository at its pinned commit if it is missing, prints
+the pilot, then fetches the repository's history (no file contents) to see
+who committed each cross-party import. `analyse DIR` prints the offline part
+when the checkout is present.
 """
 from __future__ import annotations
 
@@ -41,6 +48,7 @@ SOURCES = {
     "proofs_anatoliiohorodnyk_lean-fc-proofs": ("anatoliiohorodnyk/lean-fc-proofs", "576b09bf78a0acb0668689af96b900c3abc8e948"),
     "proofs_linrock_math-proofs": ("linrock/math-proofs", "994b4c04dc4cf77c4b27364e27f179622104c681"),
     "proofs_Woett_Lean-files": ("Woett/Lean-files", "64f0ff5a89f7e1deaff80f2af07d42e1649cd569"),
+    "lean-pool": ("Vilin97/lean-pool", "01db1d7049cf9668bda1e9e106875ee1278b43e6"),
 }
 REGISTRY = "https://data.palomar-registry.org"
 SOLVED = ("proved", "disproved", "solved")
@@ -73,9 +81,11 @@ def curl(url: str, dest: str | None = None) -> str | None:
 
 # ---------------------------------------------------------------- fetch
 
-def fetch(root: str) -> None:
+def checkout(root: str, names=None) -> None:
     os.makedirs(root, exist_ok=True)
     for name, (slug, sha) in SOURCES.items():
+        if names is not None and name not in names:
+            continue
         dest = os.path.join(root, name)
         if os.path.isdir(os.path.join(dest, ".git")):
             continue
@@ -85,6 +95,9 @@ def fetch(root: str) -> None:
         subprocess.run(["git", "-C", dest, "checkout", "-q", "FETCH_HEAD"], check=True)
         print("fetched", name)
 
+
+def fetch(root: str) -> None:
+    checkout(root)
     for sub in ("palomar/v", "palomar/e", "census"):
         os.makedirs(os.path.join(root, sub), exist_ok=True)
     ids = sorted(registry_ids(root))
@@ -299,15 +312,189 @@ def census(root: str) -> None:
     print(f"cross-organisation, human against AI: Fisher p = {fisher(a, n1 - a, c, n2 - c):.4f}")
 
 
+# ------------------------------------------------- Q1c Lean Pool pilot
+
+LEAN_IMPORT = re.compile(r"^\s*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(\S+)", re.M)
+BLOCK_COMMENT = re.compile(r"/-.*?-/", re.S)
+# Author strings on Lean Pool cards that name an AI system or an organisation,
+# not a person. Used only for the stricter party definition (secondary).
+NON_PERSON = {"openai", "aristotle", "opencode agent sessions", "math inc.", "frenzymath", "qudeleap team"}
+POOL_MAINTAINER = {"vasily ilin", "vilin97"}  # owner of Vilin97/lean-pool
+
+
+def wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
+    p, d = k / n, 1 + z * z / n
+    mid, half = (p + z * z / (2 * n)) / d, z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return max(0.0, mid - half), min(1.0, mid + half)
+
+
+def newcombe(k1: int, n1: int, k2: int, n2: int) -> tuple[float, float, float]:
+    """Risk difference p1 - p2 with Newcombe's hybrid-score 95% interval."""
+    p1, p2 = k1 / n1, k2 / n2
+    (l1, u1), (l2, u2) = wilson(k1, n1), wilson(k2, n2)
+    diff = p1 - p2
+    return diff, diff - ((p1 - l1) ** 2 + (u2 - p2) ** 2) ** 0.5, diff + ((u1 - p1) ** 2 + (p2 - l2) ** 2) ** 0.5
+
+
+def person_key(name: str) -> str:
+    """First and last name token, lower case, accents kept: 'David Barros Hulak' and 'David Hulak' agree."""
+    low = " ".join(str(name).lower().split())
+    if low in NON_PERSON or low.endswith("contributors"):
+        return low
+    parts = low.replace(".", " ").split()
+    return f"{parts[0]} {parts[-1]}" if len(parts) > 1 else low
+
+
+def lean_pool_graph(root: str):
+    """Cards and the project-level import graph. Returns (cards by dir, edges).
+
+    edges maps (provider dir, consumer dir) to the list of (importing file,
+    imported module); the provider is the project whose file is imported.
+    """
+    base = os.path.join(root, "lean-pool")
+    with open(os.path.join(base, "LeanPool/projects.yml")) as fh:
+        cards = {p["entry_module"].split(".")[1]: p for p in yaml.safe_load(fh)["projects"]}
+    edges = collections.defaultdict(list)
+    for proj in cards:
+        files = [os.path.join(base, "LeanPool", proj + ".lean")]
+        for folder, _, names in os.walk(os.path.join(base, "LeanPool", proj)):
+            files += [os.path.join(folder, n) for n in names if n.endswith(".lean")]
+        for path in files:
+            if not os.path.exists(path):
+                continue
+            with open(path, errors="ignore") as fh:
+                text = BLOCK_COMMENT.sub("", fh.read())
+            for mod in LEAN_IMPORT.findall(text):
+                parts = mod.split(".")
+                if len(parts) > 1 and parts[0] == "LeanPool" and parts[1] in cards and parts[1] != proj:
+                    edges[(parts[1], proj)].append((os.path.relpath(path, base), mod))
+    return cards, edges
+
+
+def party(card: dict, strict: bool = False) -> set:
+    names = {person_key(a) for a in list(card["authors"]) + list(card.get("contributors", []))}
+    owner = (card["source"].get("github_repo") or "").split("/")[0].lower()
+    if owner:
+        names.add("gh:" + owner)
+    if strict:
+        names = {n for n in names if n not in NON_PERSON and not n.endswith("contributors") and n != "gh:openai"}
+    return names
+
+
+def lean_pool(root: str) -> None:
+    print("== Q1c: Lean Pool projects built on by another party (file-level imports)")
+    print("corpus: Vilin97/lean-pool at", SOURCES["lean-pool"][1])
+    cards, edges = lean_pool_graph(root)
+    prov = {d: c["provenance"] for d, c in cards.items()}
+    print("projects:", len(cards), dict(collections.Counter(prov.values())),
+          "; project-to-project import edges:", len(edges))
+
+    def outcomes(strict=False, drop_maintainer=False, skip_entry=False):
+        """dir -> (reused by anyone, reused by another party)."""
+        P = {d: party(c, strict) for d, c in cards.items()}
+        out = {d: [False, False] for d in cards}
+        for (a, b), sites in edges.items():
+            if skip_entry and all(f.count("/") == 1 or f.endswith("/Imports.lean") for f, _ in sites):
+                continue
+            if drop_maintainer and (P[b] & {person_key(m) for m in POOL_MAINTAINER} or "gh:vilin97" in P[b]):
+                continue
+            out[a][0] = True
+            if not (P[a] & P[b]):
+                out[a][1] = True
+        return out
+
+    def contrast(label, out, keep=lambda d: True):
+        k, n, own = {}, {}, {}
+        for g in ("human", "AI", "mix"):
+            group = [d for d in cards if prov[d] == g and keep(d)]
+            n[g], k[g] = len(group), sum(out[d][1] for d in group)
+            own[g] = (sum(out[d][0] and not out[d][1] for d in group), sum(out[d][0] for d in group))
+        diff, lo, hi = newcombe(k["human"], n["human"], k["AI"], n["AI"])
+        p = fisher(k["human"], n["human"] - k["human"], k["AI"], n["AI"] - k["AI"])
+        print(f"{label}: built on by another party: human {k['human']}/{n['human']}, AI {k['AI']}/{n['AI']}, "
+              f"mix {k['mix']}/{n['mix']}; risk difference human-AI {100 * diff:+.1f} points "
+              f"(95% {100 * lo:+.1f} to {100 * hi:+.1f}), Fisher p = {p:.2f}")
+        print(f"{' ' * len(label)}  reused only inside own party / reused at all: human {own['human'][0]}/{own['human'][1]}, "
+              f"AI {own['AI'][0]}/{own['AI'][1]}, mix {own['mix'][0]}/{own['mix'][1]}")
+        return k, n
+
+    primary = outcomes()
+    any_reuse = sum(v[0] for v in primary.values())
+    print(f"positive control (b): imported by some other project: {any_reuse}/{len(cards)} "
+          f"({100 * any_reuse / len(cards):.1f}%; bar 5%)")
+    kurosh = ("FiniteGraphFundamentalGroup", "Kurosh") in edges
+    pfr = sorted(a for (a, b) in edges if b == "PFR")
+    print(f"positive control (a): Kurosh imports FiniteGraphFundamentalGroup: {kurosh}; PFR imports: {pfr or 'no other project'}")
+    k, n = contrast("primary", primary)
+    print(f"events for the minimum-size rule (human + AI built on by another party): {k['human'] + k['AI']} (minimum 10); "
+          f"smallest group {min(n['human'], n['AI'])} (minimum 30)")
+    contrast("secondary, strict party (AI systems and organisations dropped)", outcomes(strict=True))
+    contrast("secondary, edges into the maintainer's projects dropped", outcomes(drop_maintainer=True))
+    contrast("secondary, edges made only by entry or Imports index files dropped", outcomes(skip_entry=True))
+    size = {}
+    for d in cards:
+        size[d] = sum(n_.endswith(".lean") for _, _, names in
+                      os.walk(os.path.join(root, "lean-pool", "LeanPool", d)) for n_ in names)
+    median = sorted(size.values())[len(size) // 2]
+    contrast(f"secondary, projects with at least {median} files", primary, lambda d: size[d] >= median)
+    contrast(f"secondary, projects with fewer than {median} files", primary, lambda d: size[d] < median)
+
+    print("every project-to-project edge (provider <- consumer; C = another party, S = same party):")
+    P = {d: party(c) for d, c in cards.items()}
+    for (a, b), sites in sorted(edges.items()):
+        kind = "S" if P[a] & P[b] else "C"
+        print(f"  {kind} {a} [{prov[a]}] <- {b} [{prov[b]}], {len(sites)} import lines, e.g. {sites[0][0]}")
+
+
+def lean_pool_history(root: str) -> None:
+    """Who committed the first import line behind each cross-party edge.
+
+    Needs the network: a history-only clone (no file contents) in
+    DIR/lean-pool-history; git then fetches the few blobs `log -S` needs.
+    """
+    print("== Q1c: who introduced each cross-party import (commit author, pinned history)")
+    slug, sha = SOURCES["lean-pool"]
+    hist = os.path.join(root, "lean-pool-history")
+    if not os.path.isdir(hist):
+        subprocess.run(["git", "clone", "-q", "--filter=blob:none", "--no-checkout", "--single-branch",
+                        f"https://github.com/{slug}.git", hist], check=True)
+    cards, edges = lean_pool_graph(root)
+    P = {d: party(c) for d, c in cards.items()}
+    tally = collections.Counter()
+    for (a, b) in sorted(edges):
+        if P[a] & P[b]:
+            continue
+        out = subprocess.run(["git", "-C", hist, "log", sha, "--reverse", f"-Simport LeanPool.{a}.",
+                              "--format=%h | %an | %cs | %s", "--", f"LeanPool/{b}", f"LeanPool/{b}.lean"],
+                             capture_output=True, text=True).stdout.splitlines()
+        first = out[0] if out else "not found"
+        author = first.split(" | ")[1] if out else ""
+        # Commit names can be shorter than card names ("Juan Pablo Traverso" for
+        # "Juan Pablo Traverso Gianini"): match when one name's words contain the other's.
+        words = set(author.lower().split())
+        by_consumer = bool(words) and any(
+            words <= set(str(n).lower().split()) or set(str(n).lower().split()) <= words
+            for n in list(cards[b]["authors"]) + list(cards[b].get("contributors", [])))
+        tally["consumer's own party" if by_consumer else "someone else (archive maintainer or agent)"] += 1
+        print(f"  {a} [{cards[a]['provenance']}] <- {b}: {first}")
+    print("import line first committed by:", dict(tally))
+
+
 def main(argv: list[str]) -> int:
-    if len(argv) != 3 or argv[1] not in ("fetch", "analyse"):
+    if len(argv) != 3 or argv[1] not in ("fetch", "analyse", "leanpool"):
         print(__doc__)
         return 2
     if argv[1] == "fetch":
         fetch(argv[2])
+    elif argv[1] == "leanpool":
+        checkout(argv[2], names=("lean-pool",))
+        lean_pool(argv[2])
+        lean_pool_history(argv[2])
     else:
         for pilot in (backlog, prize, repo_reuse, registry_reuse, census):
             pilot(argv[2])
+        if os.path.isdir(os.path.join(argv[2], "lean-pool")):
+            lean_pool(argv[2])
     return 0
 
 

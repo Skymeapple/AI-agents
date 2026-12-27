@@ -48,6 +48,8 @@ user chose Q1b to take forward first; Q2 and Q3 remain unranked.
 | 2026-12-26 | Q1b | AI for science / formal maths | (same wording) | A + C | 存活（已试） | Not answerable on the Erdős corpus: across authors, 1 of 326 registered proofs is built on by another, digested or not. Needs a corpus whose results depend on one another. Candidates not yet examined: Mathlib contributions, Lean Pool (arXiv 2609.25199). | 1 | 1 | |
 | 2026-12-26 | Q1c | AI for science / formal maths | Is reuse of machine-checked results that no human has reviewed confined to the pipeline that produced them, while reviewed results are also built on by other parties? | A + C | 存活（已试） | Rewrite of Q1b after three pilots; same bet, so not a sub-question. Q1b stays open as worded. Novelty: partial overlap (Lean Pool's reuse taxonomy separates maintainer-controlled reuse). Three corpora agree in direction; the reviewed group is tiny (2 libraries). Next: a corpus with many reviewed libraries, and file-level imports instead of package manifests. | 1 | 1 | |
 | 2026-12-26 | Q1c | AI for science / formal maths | (same wording) | A + C | 存活（已试） | Correction: the registry pilot undercounted reuse (see the correction note). Corrected figures: used by another owner, digested 6 of 80, not digested 8 of 245, p = 0.12. Direction still fits Q1c; the claim "almost never by anyone else" was too strong. Earlier rows citing "1 of 326" are superseded. | 1 | 1 | |
+| 2026-12-27 | Q1c | AI for science / formal maths | (same wording) | A + C | 进行中 | Fourth pilot pre-registered before any import was parsed: Lean Pool (`Vilin97/lean-pool` at `01db1d7`), 289 project cards, file-level imports. Prediction, criteria and minimum sizes are in "Q1c Lean Pool pilot" below. | 1 | 1 | |
+| 2026-12-27 | Q1c | AI for science / formal maths | (same wording) | A + C | 存活（已试） | Lean Pool pilot is uninformative by its own rule: 4 projects built on by another party in the two groups (minimum 10), and 13 of 289 projects imported by any other project (4.5%, bar 5%). Human 2 of 71, AI 2 of 167, difference +1.6 points (95% -2.1 to +8.6). 8 of the 9 cross-party import lines were committed by the archive maintainer, so an archive's import graph does not show who chose to build on a result. Neither supported nor refuted. Next: reuse by separate repositories (needs a package index or code search, not reachable here) and a review label that is not authorship. | 1 | 1 | Uninformative |
 
 ### Tally
 
@@ -208,6 +210,163 @@ is left as written; these figures replace it. All are `observed`, same data.
 then `analyse DIR`. Re-run from an empty directory on 2026-12-26, it
 reproduced every other figure in this ledger.
 
+### Q1c Lean Pool pilot — 2026-12-27
+
+**Pre-registration (written before any `import` line was parsed or counted).**
+What had been seen when this was written: the Lean Pool paper's HTML (sections
+1-4, appendices A and G.1, Figure 6), the repository layout, and
+`LeanPool/projects.yml` (card fields, provenance counts, author and upstream
+owner lists). No reuse count of any kind had been computed.
+
+*Corpus.* `Vilin97/lean-pool` at commit
+`01db1d7049cf9668bda1e9e106875ee1278b43e6` (committed 2026-10-07; default
+branch head when cloned on 2026-12-27). One repository, 289 project cards, each
+project in its own directory `LeanPool/<Project>/`. Each card declares
+`provenance`: human 71, AI 167, mix 51 (`observed`). Mathlib contributions were
+not used: Mathlib is one library under one human review process, so it cannot
+supply a machine-checked-only group.
+
+*What the paper already measured.* In the parts read, Lean Pool reports five
+recorded reuse cases (its Table 24) and cites an external declaration-matching
+audit (LeanEval) for reuse by outside repositories. It does not split reuse by
+provenance or by who does the reusing. Its Table 24 taxonomy is used below:
+applying an archived result by import, attributed source copying, explicit
+package dependency, and use in later projects controlled by the maintainer.
+
+*Definitions.*
+
+- Unit: one project card. `LeanPool/Basic` (shared utilities, no card) is not
+  a unit.
+- "Reviewed by a human" is proxied by `provenance: human` (the proofs were
+  written by people, so a person has gone through each one). "Machine-checked
+  only" is proxied by `provenance: AI` (admission needs only the kernel,
+  linters and an LLM review). This is the same kind of proxy as in the census
+  pilot and confounds review with authorship; at least one AI card
+  (`sendov-conjecture`) says a mathematician directed and reviewed the work.
+  `mix` is reported but is not part of the primary contrast.
+- Party: the set of names in a card's `authors` and `contributors`, plus the
+  owner of `source.github_repo`. Two projects belong to the same party (the
+  same producing pipeline) if these sets intersect. AI systems and
+  organisations named as authors (for example "OpenAI", "Aristotle") stay in
+  the set, so two projects sharing one count as one pipeline.
+- Reuse edge: a `.lean` file under project B's directory has an `import` line
+  naming a module under project A's directory, A ≠ B. Index files
+  (`LeanPool.lean`, `LeanPool/<Project>.lean`, `Imports.lean`) are read like
+  any other file only if they sit inside a project directory; the root
+  `LeanPool.lean` is outside all projects and is ignored.
+- Primary outcome for a project: built on by another party = at least one
+  reuse edge from a project of a different party. Also reported: reused only
+  inside its own party.
+- Not measured: copied source (the paper's "attributed source copying") and
+  repositories outside Lean Pool that depend on it. Both make this an
+  undercount of reuse.
+
+*Prediction (Q1c's).* Human-written projects are built on by another party at
+a higher rate than AI-written ones; and among projects that are reused at all,
+AI-written ones are more often reused only inside their own party.
+
+*My own guess, for the record of calibration:* cross-party reuse is under 5%
+in both groups, human somewhat higher, and the pilot ends uninformative or
+inconclusive for lack of events (about 60% confident).
+
+*Criteria.*
+
+- Effect size: risk difference (human minus AI) in the primary outcome, with a
+  Newcombe 95% interval, and Fisher's exact two-sided p.
+- Support: the risk difference is positive and its interval excludes 0; and
+  among reused projects the share reused only inside their own party is at
+  least as high for AI as for human.
+- Refutation: the risk difference is zero or negative and the upper end of its
+  interval is below 5 percentage points.
+- Anything else: inconclusive; status stays as it is.
+- Uninformative (declared regardless of the numbers above) if any of: a group
+  has fewer than 30 projects; fewer than 10 projects in the two groups
+  together are built on by another party; a positive control fails.
+- Positive controls: (a) the parser recovers at least one of the two reuse
+  cases the paper describes as building on archived results (the Kurosh
+  development on the finite-graph project; polynomial Freiman-Ruzsa on the
+  entropy library); (b) at least 5% of all 289 projects are imported by some
+  other project, the same bar as in the earlier pilots.
+
+*Declared in advance as secondary, not part of the verdict:* the `mix` group;
+a stricter party definition that drops AI-system and organisation names; the
+contrast with every edge whose importing project belongs to the archive
+maintainer's party removed (the paper's "maintainer-controlled" reuse); a split
+by project size (file count, at the median); and, if the repository history
+can be fetched, who introduced each cross-party import line.
+
+**Outcome (same day, after the pre-registration above was written).** Figures
+are `observed` from `Vilin97/lean-pool` at `01db1d7`; commit authorship is
+`observed` from that repository's history up to the same commit.
+
+- Verdict: **uninformative**, by the rule set in advance. Group sizes pass
+  (human 71, AI 167). Events fail: 4 projects in the two groups are built on
+  by another party, against a minimum of 10. Positive control (b) fails
+  narrowly: 13 of 289 projects (4.5%) are imported by any other project,
+  against a bar of 5%. Positive control (a) passes: the parser finds Kurosh
+  importing the finite-graph project. Q1c is neither supported nor refuted;
+  its status does not change.
+- Primary contrast, reported because it was promised, not because it decides
+  anything: built on by another party, human 2 of 71 (2.8%), AI 2 of 167
+  (1.2%), mix 3 of 51 (5.9%). Risk difference human minus AI +1.6 points, 95%
+  interval -2.1 to +8.6, Fisher p = 0.58. The interval contains zero and also
+  contains differences large enough to matter, so it does not meet the
+  refutation criterion either.
+- Reused only inside its own party, among projects reused at all: AI 5 of 7,
+  human 1 of 3, mix 0 of 3. The direction is the one Q1c predicts; with 10
+  projects it is an anecdote.
+- The whole archive has 16 project-to-project import edges: 7 inside one
+  party, 9 across parties. The script prints all of them.
+- Secondary analyses change nothing: the stricter party definition, dropping
+  edges into the maintainer's own projects, and dropping edges made only by
+  index files all give the same counts. By size, projects with at least 16
+  files: human 1 of 25, AI 2 of 96; smaller ones: human 1 of 46, AI 0 of 71.
+- Who wrote the import lines. For each of the 9 cross-party edges, the first
+  commit adding the import: 8 are by the archive maintainer's account (7 in
+  the commit that imported the consuming project into the archive, 1 in a
+  build-cost refactor), 1 is by the consuming project's own author
+  (`PaperIVCliqueTree` importing the AI-written `BrillNoetherGraphs`). So in
+  this archive a cross-project import mostly records the maintainer's
+  pipeline joining code up, which is the paper's "maintainer-controlled"
+  class. It does not show that the consuming party chose to build on the
+  result. A commit author is also not the same as the decision: the paper
+  records that Feige's authors had copied the isoperimetry code upstream, and
+  the archive turned the copy into an import.
+- My own guess (under 5% in both groups, pilot uninformative) was right. This
+  is the first of six pilot predictions to hold, and it was a prediction of
+  failure.
+- Criterion record: the minimum-size rule worked as intended and stopped a
+  p-value from being read. But the outcome definition did not survive contact
+  with the data: "imported by a project of another party" was meant to
+  capture another party's choice, and in a maintained archive it mostly does
+  not. Criterion failures on first contact stand at 6 of 6 pilots.
+
+*Deviations from the pre-registration, both made before any count was seen.*
+Author names are compared by first and last word, because the cards spell the
+same people differently ("David Barros Hulak", "David Hulak"). A project's
+entry file `LeanPool/<Project>.lean` is attributed to that project, which the
+pre-registration text stated ambiguously; dropping edges that exist only
+through index files leaves every count unchanged.
+
+*Limits.* Review is proxied by authorship, as in the census pilot. One
+repository and one maintainer, at a commit dated 2026-10-07. Copied code and
+repositories outside the archive are not counted. Project age was not
+controlled; the size split is the only stratification. The party of a project
+comes from its card, which is self-declared.
+
+*What an informative pilot needs, and why it was not run here.* Consumers
+that are separate repositories, so that an import is the consumer's own act:
+the dependents of many Lean libraries, read from their source files. That
+needs a package index (Reservoir) or code search across GitHub; neither was
+reachable in this session. It also needs a label for human review that is
+not authorship, for instance a recorded review of an AI-written project, as
+the `sendov-conjecture` card has. No reachable source offered such a label
+for more than a few libraries, so no further corpus was assembled.
+
+*Reproducing.* `python research/question_ledger_pilots.py leanpool DIR`
+fetches the pinned commit (about 600 MB) and the commit history, and prints
+every figure above. Re-run from an empty directory on 2026-12-27.
+
 ### Sources
 
 - Survey, verification gap: https://arxiv.org/html/2608.05179v1
@@ -239,3 +398,8 @@ reproduced every other figure in this ledger.
 - Lean Pool: https://arxiv.org/abs/2609.25199
 
 Most of these are preprints read through search summaries, not in full.
+
+Added 2026-12-27:
+
+- Lean Pool repository: https://github.com/Vilin97/lean-pool
+- Lean Pool paper, read in HTML (sections 1-4, appendices A and G.1, Figure 6): https://arxiv.org/html/2609.25199

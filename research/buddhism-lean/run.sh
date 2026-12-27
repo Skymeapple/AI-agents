@@ -5,7 +5,8 @@ cd "$(dirname "$0")/lean"
 out=$(mktemp -d); trap 'rm -rf "$out"' EXIT
 mkdir "$out/Buddhism"
 export LEAN_PATH="$out"
-for m in Causation Marks NobleTruths Emptiness TwoTruths Karma Path Abhidharma Hetuvidya Mahayana System; do
+for m in Causation Marks NobleTruths Emptiness TwoTruths Karma Path Abhidharma Hetuvidya Mahayana System \
+  Precepts Compassion PureLand BuddhaBodies; do
   lean -DwarningAsError=true -o "$out/Buddhism/$m.olean" "Buddhism/$m.lean"
   echo "ok $m"
 done

@@ -9,3 +9,7 @@ import Buddhism.Abhidharma
 import Buddhism.Hetuvidya
 import Buddhism.Mahayana
 import Buddhism.System
+import Buddhism.Precepts
+import Buddhism.Compassion
+import Buddhism.PureLand
+import Buddhism.BuddhaBodies

@@ -387,7 +387,7 @@ python -m ladder.cli review KEY --verdict rejected --reviewer "Name" --note "kno
 What a pass means, and what it does not:
 
 - **A Mathlib proof is a theorem, and never a discovery.** `ladder/lean`
-  pins Mathlib to Lean 4.22.0 and proves 18 facts (`LadderProofs/Facts.lean`,
+  pins Mathlib to Lean 4.22.0 and proves 24 facts (`LadderProofs/Facts.lean`,
   standard axioms only), such as sigma(n) >= n + tau(n) - 1 and
   phi(n) * 2^omega(n) >= n. Each round's candidates go into one Lean file;
   each is tried for every n >= n0 by evaluating n = 1 and running
@@ -395,8 +395,9 @@ What a pass means, and what it does not:
   so it is filed as `proved_from_known`. Its value is a certificate: the
   sampling test only *suggests* derivability; the proof establishes it. In
   the example run ([`examples/ladder-run/`](examples/ladder-run/REPORT.md)),
-  136 of 18,560 candidates were proved for every n; the 11 survivors were
-  each tried and not proved.
+  136 of 18,560 candidates were proved for every n when the run stopped (with
+  the 18 facts it had then); the 11 survivors were each tried and not proved.
+  A follow-up pass proved those 11 as well (next but one point).
 - **Growing the fact library is how survivors get explained.** Before a
   fact is proved in Lean, its effect is measured: add it to the sampling
   test and count how many survivors become derivable. Of ten true candidate
@@ -425,6 +426,23 @@ What a pass means, and what it does not:
   finds it derivable for only 3 of the 11, and bounds that would help there
   (rad at least the product of the first omega primes, phi / n at least
   prod (1 - 1/p_i)) explained at most 1 more each when measured.
+- **The 11 survivors of the example run were then proved by hand; none was
+  false.** A follow-up pass on that run (no new candidates) proved six more
+  facts in `Facts.lean` for the omega >= 2 case: n <= (omega + 1) phi,
+  2^omega omega <= rad + 2, rad tau <= 2^omega n,
+  3 n 4^omega <= 4 rad sigma, 2 * 2^omega n <= phi rad + 3 omega n and
+  3 rad + 5 <= 3 omega phi + 4 * 2^omega (the last two for n >= 2). The last
+  two need the shape of a set of primes (`prime_set_shape`: up to four
+  primes are x+2, y+3, z+5, v+7; five or more satisfy
+  prod p <= card * prod (p - 1)), which is what `nlinarith` could not
+  supply. With the 24 facts the automatic prover proves 8 of the 11 (three
+  of them are one of the new facts restated); the other 3 have hand-written
+  proofs (`survivor_<key>` in `Facts.lean`), one using
+  `squarefree_or_tau` (rad = n, or 3 * 2^omega <= 2 tau). All 11 are filed
+  as `proved_from_known`: theorems from elementary facts, not discoveries,
+  and the example run now has none awaiting review. The 11 took 396 s
+  through the automatic prover with 24 facts. Two of the new facts are in
+  the catalogue; `catalogue.yaml` says why the other four are not.
 - **The other survivors are checked only below 120 in Lean.** Without a
   proof, L3's outcome is `certified_bounded`: the kernel has checked n < 120
   with definitions independent of the Python code. That gives independence
@@ -435,7 +453,7 @@ What a pass means, and what it does not:
 - **"Awaiting expert review" is not "discovered".** A survivor is true where
   it was checked, sharp, not derivable from the catalogue by the
   random-substitution test, not proved from the fact library, and not in
-  the catalogue. The catalogue holds 21 entries. In practice survivors are
+  the catalogue. The catalogue holds 23 entries. In practice survivors are
   elementary inequalities that the catalogue happens not to cover. Novelty needs OEIS, MathSciNet and a
   person; significance needs a person.
 - **Each filter in L2 and L4 was added because a run without it filled the
@@ -514,6 +532,120 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 ```
 
 The tests that use the real compiler run only when `FORMALIZE_LEAN_PROJECT` is set.
+
+### What has been tested
+
+The unit tests script the model. The request path to the Claude API
+(`formalize.translate.claude`) has never been run: no API key was available.
+
+One fidelity measurement has been made with the model roles played by Claude
+agents outside the module (protocol below, fixed before any draft was scored;
+results follow it).
+
+**Protocol.** Benchmark: miniF2F, the 488 informal statements paired with Lean 4
+statements in `datasets/minif2f.jsonl` of `deepseek-ai/DeepSeek-Prover-V1.5` at
+commit `2c4ba9119eef74d0d611f494261b2c5bae98c69a`. Sample: 40 names drawn with
+`random.Random(20261227).sample(sorted(names), 40)` before any drafting. The
+reference Lean statement of an item was not read until that item's loop had
+finished. `formalize()` itself ran, with `max_rounds=4`, real Lean
+(v4.37.1, Mathlib `v4.37.1`) and an injected `ask` that replays recorded
+answers. Drafts were written by the agent running the experiment under
+`DRAFT_SYSTEM`; read-backs and reviews by fresh agent sessions that received
+only the prompt the module built (`READ_BACK_SYSTEM`/`REVIEW_SYSTEM` plus the
+module's prompt text), in batches.
+
+Outcomes, defined in advance:
+
+1. *Compiles*: the first draft, and the final draft, pass the module's Lean
+   checks.
+2. *Loop verdict*: `faithful` (`ok`), `failed`, or `not_a_proposition`.
+3. *Agreement with the reference*, for every item with a final draft. The
+   reference theorem's type is taken with `type_of%` and Lean is asked for
+   `draft ↔ reference` with a fixed list of cheap tactics. A proof counts as
+   *mechanical* agreement only if the same tactics do not prove the reference
+   by itself, since any two provable statements are equivalent and every miniF2F
+   reference is a theorem. All other items are compared by hand and reported
+   as a separate, weaker class: *same* (identical up to binder order, naming and
+   equivalent encodings of one domain), or *different* with a one-line
+   diagnosis and a note on which side departs from the informal text.
+4. *False accept*: verdict `ok` and meaning different from the reference.
+
+Proportions are reported with 95% Clopper-Pearson intervals.
+
+**Results** (2026-12-27, n = 40).
+
+| Outcome | Count | 95% interval |
+|---|---|---|
+| Declined as `not_a_proposition` (never sent to Lean) | 2/40 | 1% to 17% |
+| First draft passes the Lean checks, of drafts sent to Lean | 38/38 | 91% to 100% |
+| Loop verdict `ok`, in round 1 | 38/40 | 83% to 99% |
+| Loop verdict `failed` | 0/40 | 0% to 9% |
+| `ok` and mechanically equivalent to the reference | 8/38 | 10% to 37% |
+| `ok` and same as the reference by hand | 12/38 | 18% to 49% |
+| `ok` and equivalent to the reference only by an argument | 7/38 | 8% to 34% |
+| `ok` and different in meaning from the reference | 11/38 | 15% to 46% |
+| ...of which the draft, not the reference, departs from the text | 1/38 | 0% to 14% |
+
+The two declined items (`imo_1990_p3`, `imo_1961_p1`) are instructions whose
+informal text contains no answer; their references assert one.
+
+Lean proved `draft ↔ reference` for 21 items, but for 13 of them the same
+tactics prove the reference alone, so only 8 count as mechanical. One reference
+(`induction_pord1p1on2powklt5on2`) does not elaborate on this Mathlib even after
+a syntax-only port (`∑ x in s` to `∑ x ∈ s`, `Complex.abs` to the norm) and is
+counted as same by its evident intention. The class "equivalent only by an
+argument" was not in the protocol; it was added because seven pairs differ in
+form but not in content: `mathd_numbertheory_780` (reference assumes `0 ≤ x`
+and uses `%`), `mathd_numbertheory_690` (reference adds a redundant `0 < a`),
+`mathd_algebra_55` (ℝ variables against a ℚ literal), `mathd_algebra_433` and
+`mathd_algebra_139` (draft requires the defining formula only on its domain),
+`imo_1968_p5_1` (draft adds `0 ≤ f x - f x ^ 2`, which the equation implies),
+`amc12a_2003_p5` (draft adds `0 < A`; `Nat.ofDigits` against the expansion).
+
+The 11 false accepts measured against the reference:
+
+| Item | Diagnosis |
+|---|---|
+| `mathd_numbertheory_320` | Draft: `n` satisfies the conditions iff `n = 34`. Reference: only that any such `n` is 34. Reference weaker. |
+| `mathd_numbertheory_13` | Draft asserts that the two smallest solutions exist; reference takes them as hypotheses. |
+| `mathd_numbertheory_765` | Draft `IsGreatest`; reference only the upper bound. Reference drops attainment. |
+| `amc12a_2020_p15` | Same: reference drops attainment. |
+| `mathd_algebra_28` | Same, and the reference assumes `f x ≤ 0` for some `x`, not a root. |
+| `amc12a_2010_p22` | Draft `IsLeast`; reference only the lower bound. |
+| `amc12a_2020_p10` | Draft states unique existence and requires the logarithms to be defined. Reference has neither and is false at `n = 1` (`log 0 = 0`). |
+| `induction_sum_odd` | Reference is `(∑ 2k) + 1 = n²` with no `0 < n`: false at `n = 2`. |
+| `mathd_numbertheory_343` | Reference parses as `(∏ 2k) + 1`: false. |
+| `mathd_numbertheory_35` | Reference assumes `∀ n, n ∣ Nat.sqrt 196` and sums an arbitrary set: vacuous. |
+| `amc12a_2020_p7` | Both replace the solids by arithmetic. Reference applies `a` to `k ^ 2`: false. The draft, `Σ 6k² − 2 Σ k² = 658`, is a formula derived from the text and not a statement about the tower, and the review accepted it. |
+
+The five defects of references stated as false or vacuous were confirmed in
+Lean. So the disagreement rate with the reference (29%) mostly measures the
+reference. The diagnoses in the last column of the first table were made by the
+agent that wrote the drafts and are not independent.
+
+Two checks were added after the results were seen. The review had accepted all
+38 drafts, so 8 drafts with planted errors (dropped hypothesis, strict for
+non-strict, bound without attainment, ℕ division, swapped terms, dropped
+positivity, ℤ for ℕ, swapped quantifiers) and 2 unchanged drafts went through
+the same loop: the review rejected 8/8 (63% to 100%) with the planted error
+named, accepted 2/2, and the loop returned `ok` in round 2 once the draft was
+corrected (the round-2 read-back and review prompts were byte-identical to
+ones already answered, and those answers were replayed). Four contested drafts
+were also reviewed one per session, with `REVIEW_SYSTEM` appended to the
+session's system prompt; all four were accepted again.
+
+**Limits.** The roles were played by Claude agents in a harness, not by API
+requests from the module: `claude()`, its structured output and its effort
+setting were not exercised. Read-backs and reviews were answered 6 to 10 per
+session, with the module's system text given inside the user message. The
+drafter and both readers are the same model family, and miniF2F is public, so
+the drafter may have seen these statements in training: the figures are an
+upper bound on fidelity for unseen statements. All texts are short competition
+problems; none needed vocabulary parameters or auxiliary definitions. No draft
+failed Lean or review in the main run, so retries were exercised only by the
+planted errors. With n = 40 a true false-accept rate of up to 14% is compatible
+with the one case observed. Recorded answers, prompts and Lean reports were not
+committed; the sample is reproducible from the seed and commit above.
 
 ## Quick start
 

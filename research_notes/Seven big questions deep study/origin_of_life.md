@@ -207,7 +207,7 @@ Shadow biosphere / second genesis
 
 ### Inferences
 - These theories differ in kind. Autocatalytic set theory gives a conditional mathematical result (given enough catalysis, closure is likely); assembly theory offers a detection metric rather than a probability of origin; dissipative adaptation offers a tendency, with its one sharp bound now disputed. None yields a number for P(life | suitable chemistry).
-- Assembly theory is relevant to the report mainly through the second half of the big question, the boundary of "what is life": it proposes an agnostic, measurable criterion (many copies of high-assembly-index molecules). Its own authors concede the threshold is not established across chemistries.
+- Assembly theory is relevant to the report mainly through the second half of the big question, the boundary of "what is life": it proposes an agnostic, measurable criterion (many copies of high-assembly-index molecules). Its own authors concede the threshold is not established across chemistries. [Recheck 27 Dec 2026: misattributed. The sentence that the threshold "deserves additional study" is by the critics, Hazen et al. (PMID 39563497); the theory's authors reply that their threshold of about 15 was measured for organic covalent molecules (PMID 39563496).]
 - Absence of a shadow biosphere is weak evidence: existing life would likely out-compete or consume a second origin, so a null result on Earth does not show abiogenesis happened only once.
 
 ### Gaps

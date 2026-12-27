@@ -10,6 +10,7 @@ This folder is independent of the `sciscout` code in the rest of the repository.
 | Path | Contents |
 | --- | --- |
 | `SUMMARIES.en.md`, `SUMMARIES.zh.md` | All 500 summaries, grouped by field |
+| `ANALYSIS.zh.md` | Chinese analysis of all 500 works: the value of each as a source, and what it suggests for the reader |
 | `decks/en/`, `decks/zh/` | One `.pptx` per work per language, named `W###_Title.pptx` |
 | `data/master_list.txt` | The selection: 10 fields x 50 works |
 | `data/works.json` | Bilingual content for every deck |

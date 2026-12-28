@@ -1,3 +1,4 @@
+import GAOStudy.NoUniversalResolver
 import GAOStudy.ISPLpBridge
 import GAOStudy.DigitSumDensity
 import GAOStudy.DigitSumDensityMulti
@@ -64,3 +65,7 @@ import GAOStudy.QuasinilpotentLimit
 /-- info: 'GAOStudy.ISPLpBridge.openai293_of_ispLp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms GAOStudy.ISPLpBridge.openai293_of_ispLp
+
+/-- info: 'GAOStudy.NoUniversalResolver.no_effective_resolver' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.NoUniversalResolver.no_effective_resolver

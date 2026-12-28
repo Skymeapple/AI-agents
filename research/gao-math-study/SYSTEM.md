@@ -256,6 +256,12 @@ A request to build "a grand unified theory of mathematics" from this study was c
   - The broad unifying programmes, such as Langlands and the links between number theory,
     geometry and representation theory, are open research areas. Nothing in the three labs'
     output settles them.
+  - A theory that "resolves all conjectures" cannot exist in any effective form. This is
+    machine-checked here:
+    [`NoUniversalResolver.lean`](lean/GAOStudy/NoUniversalResolver.lean),
+    `no_effective_resolver`, proves that no computable function correctly decides every
+    conjecture of the form "program c halts". That family includes, for example, "Goldbach's
+    conjecture is false". The proof restates Turing's theorem from Mathlib.
   - Claiming otherwise would break this study's own rule (§3.2 step 7, and §8): a claim must come
     with its evidence.
 - **Already unified, in a narrower and checkable sense.**

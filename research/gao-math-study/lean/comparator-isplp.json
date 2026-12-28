@@ -1,0 +1,14 @@
+{
+  "challenge_module": "GAOChallengeISPLp",
+  "solution_module": "GAOStudy.ISPLpBridge",
+  "theorem_names": [
+    "GAOStudy.ISPLpBridge.openai293_of_ispLp",
+    "GAOStudy.ISPLpBridge.anthropic_of_ispLp"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

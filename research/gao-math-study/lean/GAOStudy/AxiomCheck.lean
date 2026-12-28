@@ -1,3 +1,4 @@
+import GAOStudy.ISPLpBridge
 import GAOStudy.DigitSumDensity
 import GAOStudy.DigitSumDensityMulti
 import GAOStudy.Ramsey183Explicit
@@ -59,3 +60,7 @@ import GAOStudy.QuasinilpotentLimit
 /-- info: 'GAOStudy.Quasinilpotent.fullClaim_of_noInvariant_of_nilpotent_approx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms GAOStudy.Quasinilpotent.fullClaim_of_noInvariant_of_nilpotent_approx
+
+/-- info: 'GAOStudy.ISPLpBridge.openai293_of_ispLp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.ISPLpBridge.openai293_of_ispLp

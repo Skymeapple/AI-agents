@@ -1,3 +1,4 @@
 from_item,to_item,theorem,relation
 anthropic:isp-hilbert-spaces,openai-math:293,GAOStudy.ISPBridge.onL2_bridge,"Anthropic's OnL2 yields an operator on l^2 meeting every conjunct of OpenAI's FullClaim except quasinilpotence; fullClaim_of_quasinilpotent shows quasinilpotence is the only missing piece. Neither statement implies the other as written."
 ten-proofs:I_MulticolorTriangleRamsey,formal-conjectures:ErdosProblems/183,GAOStudy.Erdos183Bridge.erdos_183_iff,"The two repositories' Ramsey numbers are definitionally equal; OpenAI's erdos_183 is the registry's erdos_183, and erdos_problem_183_explicit gives the registry's explicit_lower_bound."
+mathur-gupta:isp-lp,openai-math:293,GAOStudy.ISPLpBridge.openai293_of_ispLp,"Mathur-Gupta OnL2 (DaidipyaMathur/ISP-LP, arXiv:2612.12033) implies OpenAI 293 FullClaim on l^2. Statement bridge only: their proof was not rebuilt here."

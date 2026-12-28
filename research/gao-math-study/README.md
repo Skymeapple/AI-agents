@@ -304,8 +304,14 @@ adapt Anthropic's step lemma and say the main theorem is Lean-verified. We have 
 abstract. What this section adds is:
 - a much shorter route on ℓ² (one extra parameter choice plus an elementary spectral-radius
   lemma);
-- the formal link: through `fullClaim_of_quasinilpotent`, their ℓ² result, if correct, gives
-  OpenAI 293's `FullClaim` on ℓ².
+- the formal link, now proved: [`ISPLpBridge.lean`](lean/GAOStudy/ISPLpBridge.lean) copies their
+  `Statement.OnL2` word for word and proves `openai293_of_ispLp : OnL2 → FullClaim` on ℓ².
+  Comparator accepts it under both kernels (`lean/comparator-isplp.json`).
+
+  So OpenAI family 293 now follows from a published Lean statement, Mathur–Gupta's, rather than
+  from a paper argument. We have not rebuilt their 7,400-line proof (Lean 4.35.0; a second Mathlib
+  did not fit the disk here), so 293 rests on their reported verification. Rebuilding it and
+  running their `comparator.json` would close the gap fully.
 
 **What is machine-checked:** the three Lean theorems above. **What is not:** that the modified
 construction still goes through. That is our reading of the paper. Anthropic's Lean development

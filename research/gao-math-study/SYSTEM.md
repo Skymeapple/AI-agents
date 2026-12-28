@@ -127,13 +127,13 @@ catalogs and verification records. Snapshot from this study:
 | Anthropic | 0 | 0 | 6 | 0 | 0 | 0 | 1 |
 | Google DeepMind | 35 | 3 | 11 | 9 | 0 | 0 | 0 |
 | OpenAI | 127 | 73 | 160 | 13 | 19 | 1 | 1 |
-| this study | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| this study | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
 
 Each item is counted once, at its highest level. For an `openai/math` family, V4 needs every
 Comparator challenge of the family accepted, so a family with one accepted challenge out of two
 (158, the plane-colouring pair) stays at V3. The Anthropic V6 item is ISP: it is V4 (Comparator
 accepted it under both kernels) and V5 (statement read), and the bridge to OpenAI 293 adds V6.
-"this study" counts its two Comparator configs.
+"this study" counts its three Comparator configs.
 
 The OpenAI rows reach V3–V4 only through the families whose Comparator challenges we ran (§5 and
 README §4). Every other formalised family stays at V2, the lab's own report. DeepMind's informal
@@ -149,7 +149,7 @@ step 2.
 | Comparator configs | [`lean/comparator.json`](lean/comparator.json), [`lean/comparator-erdos183.json`](lean/comparator-erdos183.json) (challenge [`GAOChallenge183.lean`](lean/GAOChallenge183.lean)) | all 14 of this study's main theorems; nanoda enabled |
 | Negative control | [`verification/comparator_runs.csv`](verification/comparator_runs.csv) | one perturbed statement (Erdős #125 with digits {0,1,2} in base 4): Comparator rejects it ("Challenge and solution theorem statement do not match") |
 | Axiom guard | [`lean/GAOStudy/AxiomCheck.lean`](lean/GAOStudy/AxiomCheck.lean) | the build fails unless every main theorem uses only the three standard axioms |
-| Bridges (V6) | [`ISPBridge.lean`](lean/GAOStudy/ISPBridge.lean), [`Erdos183Bridge.lean`](lean/GAOStudy/Erdos183Bridge.lean) | Anthropic ISP ↔ OpenAI 293; OpenAI ten-proofs #183 ↔ formal-conjectures #183 |
+| Bridges (V6) | [`ISPBridge.lean`](lean/GAOStudy/ISPBridge.lean), [`ISPLpBridge.lean`](lean/GAOStudy/ISPLpBridge.lean), [`Erdos183Bridge.lean`](lean/GAOStudy/Erdos183Bridge.lean) | Anthropic ISP ↔ OpenAI 293; Mathur–Gupta ℓ² ⇒ OpenAI 293; OpenAI ten-proofs #183 ↔ formal-conjectures #183 |
 | Challenge census | [`tools/openai_challenges.py`](tools/openai_challenges.py) → [`catalog/openai_challenges.csv`](catalog/openai_challenges.csv) | trusted-surface size, proof-closure size, nanoda flag and family for all 473 OpenAI challenges |
 | Ledger | [`tools/ledger.py`](tools/ledger.py) → [`catalog/ledger.csv`](catalog/ledger.csv) | merges catalogs, runs, reviews and bridges into V-levels |
 
@@ -209,9 +209,11 @@ both kernels against `GAOChallenge.lean` (`verification/comparator_runs.csv`).
 
 Ranked by value, then tractability. Each item names what would close it.
 
-1. **Close OpenAI 293 formally** (§6.3). Either bridge Mathur–Gupta's Lean statement for p = 2
-   (arXiv:2612.12033, github.com/DaidipyaMathur/ISP-LP) to `fullClaim_of_quasinilpotent`, or rerun
-   Anthropic's construction with the extra τ condition and prove `T ^ n` decays.
+1. **Close OpenAI 293 fully** (§6.3). Done at the statement level:
+   `GAOStudy.ISPLpBridge.openai293_of_ispLp` proves that Mathur–Gupta's ℓ² statement
+   (arXiv:2612.12033, github.com/DaidipyaMathur/ISP-LP) implies OpenAI 293's `FullClaim`, and
+   Comparator accepts it under both kernels. Still to do: rebuild their proof at Lean 4.35.0 and run
+   their `comparator.json`. This needs about 6 GB of disk more than was free here.
 2. **OpenAI 266, MUB = 3 in dimension 6**: a Lean statement of the headline (attainable n ↔ n ≤ 3),
    not ≤ 5.
 3. **OpenAI 197, torsion-free Kaplansky**: a challenge with a torsion-free hypothesis.

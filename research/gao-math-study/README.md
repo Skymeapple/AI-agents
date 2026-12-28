@@ -95,7 +95,7 @@ original does not make them correct: most have not been refereed.
 | Erdős #146, #180 (compactness and degeneracy conjectures false) | OpenAI ten-proofs | yes, rebuilt by us | explicit counterexample families |
 | Erdős #152 | DeepMind APN | yes, 0 sorry | Local counting identities plus a Sidon comparison between A−A and A+A, giving f(n) ≥ (n² − 100n − 16)/16. The DeepMind pass rated this the one genuinely new APN method. |
 | Erdős #125, lower density | DeepMind APN | yes, rebuilt by us | Multiscale self-similarity. Choose k, m with 4^m ≈ 3^k by Diophantine approximation; high parts of a + b form an element of A + B again; low parts fill ≤ 5/6 of each block. **We generalise this below (§3).** |
-| Invariant subspace problem, negative | Anthropic | yes, 38-line trusted statement checked by us | an operator construction on ℓ² (paper in repo; not yet refereed) |
+| Invariant subspace problem, negative | Anthropic | yes; rebuilt by us, 38-line trusted statement read in full | an operator construction on ℓ² (paper in repo; not yet refereed) |
 | ETH refuted | Anthropic and OpenAI | yes | Subexponential #k-SAT by tensor-network contraction (Anthropic) or interpolation (OpenAI). The constants are astronomically large ([arXiv:2611.00517](https://arxiv.org/abs/2611.00517)). |
 | VP ≠ VNP | Anthropic and OpenAI | yes | tensor "prices" on the asymptotic spectrum |
 | ω ≤ 9/4 | OpenAI 107/379 | yes | independently re-derived over every field ([arXiv:2611.09716](https://arxiv.org/abs/2611.09716), [arXiv:2610.18914](https://arxiv.org/abs/2610.18914)); the matching lower bound ω ≥ 9/4 is not independently checked |
@@ -243,7 +243,7 @@ cache. Builds ran on 4 CPU cores.
 | This study's `lean/` (§3) | Lean 4.32.0, Mathlib v4.32.0 | `lake build`, `#guard_msgs` axiom checks | builds; all main theorems use exactly `[propext, Classical.choice, Quot.sound]` |
 | DeepMind APN, all 9 Erdős files (#12 i/ii, #26, #125, #138, #152, #741 i/ii, #846) | Lean 4.27.0, formal-conjectures `7862bf6a` | `lake env lean` on each file with `#print axioms <ns>.target_theorem_0` appended | 9/9 compile with 0 errors; each `target_theorem_0` uses exactly the 3 standard axioms ([log](verification/apn_erdos_axioms.txt)) |
 | Anthropic `isp-hilbert-spaces` | Lean 4.34.1, Mathlib v4.34.1 | `lake build` (8941 jobs, 40 min); `#print axioms` on `Solution.onL2`, `Solution.not_ISP`, `Solution.hilbert_space_form` | builds; `Solution.not_ISP : ¬ Statement.ISP` uses only the 3 standard axioms; the 38-line `Statement.lean` uses Mathlib's ℓ² and was read in full ([log](verification/isp_axioms.txt)) |
-| OpenAI `ten-proofs` | Lean 4.32.0, Mathlib v4.32.0 | `lake build All`, then `#print axioms` on the 12 declarations in `formalization.yaml` | TENPROOFS_RESULT |
+| OpenAI `ten-proofs` | Lean 4.32.0, Mathlib v4.32.0 | `lake build All`, then `#print axioms` on the 12 declarations in `formalization.yaml` | `Build completed successfully (8666 jobs)`; all 12 main declarations use exactly the 3 standard axioms ([log](verification/tenproofs_axioms.txt)). GapCVP, MetricCodes and QuantumParallelRepetition were first OOM-killed (exit 137) in a parallel run and then built one at a time. |
 
 Not done: Comparator and nanoda runs (the official acceptance checks). We checked axioms and read the
 trusted statements, but did not mechanically compare challenge and solution files.

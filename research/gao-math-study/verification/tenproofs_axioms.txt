@@ -1,0 +1,15 @@
+# openai/ten-proofs @ 94bc0feb6a9f, Lean v4.32.0, Mathlib v4.32.0 (cache)
+# lake build All: Build completed successfully (8666 jobs). GapCVP, MetricCodes, QuantumParallelRepetition rebuilt one at a time after OOM kills in a parallel run (exit 137, memory, not proof errors).
+# then: lake env lean AxiomAudit.lean (imports the 10 modules, #print axioms on the 12 declarations of formalization.yaml)
+'PackingBounds.sharpFullCohnElkiesManuscriptConclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetricCodes.Johnson.binaryRate_lt_mrrw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetricCodes.Spherical.HigherHierarchy.strict_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PermanentFormulaLowerBound.permanent_rational_formula_logarithmic_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoficGroups.SourceTopLevelCompressionFinal.exists_finitelyPresented_nonsofic_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnesRigidity.exists_infinite_pairwise_nonisomorphic_propertyT_icc_groups_with_isomorphic_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ehrhart.Volume.ehrhart_volume_inequality_for_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumParallelRepetition.distributionUniformExponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapCVP.Comparator.gapCVP400IsNPHard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosProblems.MulticolourTriangleRamsey.erdos_problem_183_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompactnessConjecture.quantitativeCompactnessCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoDegenerateGraphs.twoDegenerateExtremalCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound]

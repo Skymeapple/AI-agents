@@ -1,3 +1,4 @@
+import GAOStudy.ErdosRegistryBridges
 import GAOStudy.NoUniversalResolver
 import GAOStudy.ISPLpBridge
 import GAOStudy.DigitSumDensity
@@ -69,3 +70,11 @@ import GAOStudy.QuasinilpotentLimit
 /-- info: 'GAOStudy.NoUniversalResolver.no_effective_resolver' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms GAOStudy.NoUniversalResolver.no_effective_resolver
+
+/-- info: 'GAOStudy.ErdosRegistryBridges.fc_erdos_3_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.ErdosRegistryBridges.fc_erdos_3_of_oai
+
+/-- info: 'GAOStudy.ErdosRegistryBridges.fc_erdos_20_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.ErdosRegistryBridges.fc_erdos_20_of_oai

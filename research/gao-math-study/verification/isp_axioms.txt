@@ -1,0 +1,9 @@
+# anthropics/formal-math isp-hilbert-spaces @ 6bb031d7ecd6, Lean v4.34.1, Mathlib v4.34.1 (cache)
+# lake build: Build completed successfully (8941 jobs). (wall 40m8.637s)
+Minimal/Main.lean:80:0: 'IspMinimal.exists_no_invariant_subspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Minimal/Main.lean:81:0: 'IspMinimal.theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+# separate check file importing Solution:
+'Solution.onL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.not_ISP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.hilbert_space_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.not_ISP : ¬Statement.ISP

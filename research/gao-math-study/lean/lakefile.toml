@@ -1,0 +1,11 @@
+name = "gao_study"
+version = "0.1.0"
+defaultTargets = ["GAOStudy"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.32.0"
+
+[[lean_lib]]
+name = "GAOStudy"

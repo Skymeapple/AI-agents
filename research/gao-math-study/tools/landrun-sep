@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Usage: COMPARATOR_LANDRUN=path/to/landrun-sep (optionally LANDRUN=path/to/real/landrun).
+# Pass Comparator's landrun arguments through unchanged, but insert "--" before the
+# sandboxed command, so landrun (urfave/cli v3) does not swallow a later "--" that
+# belongs to lean4export. The sandbox flags are not altered.
+out=(); args=("$@"); i=0
+while [ $i -lt ${#args[@]} ]; do
+  a=${args[$i]}
+  case "$a" in
+    --) out+=("${args[@]:$i}"); break;;
+    --best-effort|-ldd|-add-exec|--ldd|--add-exec) out+=("$a"); i=$((i+1));;
+    -*) out+=("$a" "${args[$((i+1))]}"); i=$((i+2));;
+    *) out+=("--" "${args[@]:$i}"); break;;
+  esac
+done
+exec "${LANDRUN:-landrun}" "${out[@]}"

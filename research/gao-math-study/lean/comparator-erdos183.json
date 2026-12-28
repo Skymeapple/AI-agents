@@ -1,0 +1,15 @@
+{
+  "challenge_module": "GAOChallenge183",
+  "solution_module": "GAOStudy.Erdos183Bridge",
+  "theorem_names": [
+    "GAOStudy.Erdos183Bridge.multicolourTriangleRamsey_eq",
+    "GAOStudy.Erdos183Bridge.erdos_183_iff",
+    "GAOStudy.Erdos183Bridge.fc_of_oai_explicit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

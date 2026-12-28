@@ -11,7 +11,10 @@ Snapshot: 2026-12-28. Scope: every mathematics release the three labs publish on
    different from the headline?
 
 The study also analyses the methods that look like real advances, adds new Lean-verified
-results built on one of them, and records what we rebuilt ourselves.
+results built on them, and records what we rebuilt ourselves. [SYSTEM.md](SYSTEM.md) compares
+how the three labs produce and check mathematics and proposes one integrated system: a
+verification ledger with acceptance tests, a pipeline and a research loop, with a runnable
+reference implementation in this folder.
 
 Everything here is an audit of public artefacts. Nothing in this directory certifies that any
 of the lab results is correct; where we say "verified" we name exactly what was checked.
@@ -78,7 +81,7 @@ repairs or narrowed statements, and 2 where the Lean statement is weaker than th
 |---|---|---|---|---|
 | ETH is false | family 378 (public 2026-10-26) | `eth/` (public hours later; both report discovery around 2026-10-16) | — | Concurrent, independent methods: OpenAI uses interpolation, Anthropic contracts tensor networks. Anthropic's Lean statement is the more faithful one: one machine for all k, and it states "ETH is false" itself. |
 | VP ≠ VNP | family 379 (internal 2026-11-06, public 2026-11-23) | `vp-vnp/` (public first, 2026-11-23) | — | Near-duplicate, including the idea of tensor "prices" on Strassen's asymptotic spectrum. OpenAI also formalises VF ⊊ VBP ⊊ VP. Anthropic holds the strongest *machine-checked* explicit bound, m^{c(log m)^{1/3}}, because OpenAI's stronger bound is unformalised. |
-| Invariant subspaces | family 293 (hyperinvariant subspaces: commutant transitive) | `isp-hilbert-spaces/` (operator on ℓ² with no nontrivial closed invariant subspace) | — | Anthropic's statement strictly implies OpenAI's. |
+| Invariant subspaces | family 293 (hyperinvariant subspaces: commutant transitive) | `isp-hilbert-spaces/` (operator on ℓ² with no nontrivial closed invariant subspace) | — | Not comparable as stated (proved in §3.4). Anthropic's is stronger on the subspace question; OpenAI's also requires quasinilpotence, which Anthropic's statement does not assert. The first pass of this audit said "strictly implies"; that was wrong. |
 | Riemann zeta | 003 (quasi-RH), 384 (ERH) | `zeta23/` (≥ 2/3 of zeros simple and on the line); Alpöge with Claude on 383/384 | — | OpenAI's own `history.md` credits Alpöge's 2026-12-07 announcement as earlier. |
 | Erdős #138 | family 160, main question, Lean-linked | — | APN: difference variant only | Same problem: OpenAI settled the main question, APN a short variant. |
 
@@ -153,8 +156,8 @@ formal-conjectures):
   palette colourings are not sum-free partitions. Whether palette colourings can be made
   translation-invariant is the natural next question.
 - **Erdős #12(iii), #138 quotient, #741 lower density**: open after the APN partial results.
-- **Erdős #125 for three summand sets**: our proof needs only Σ dᵢ/(pᵢ − 1) < 1, plus a
-  *simultaneous* Diophantine alignment of three bases.
+- **Erdős #125 for three or more summand sets**: settled for lower density in §3.3 (any finite
+  number of summands, Σ dᵢ/(pᵢ − 1) < 1).
 
 ## 2. Analysis of the original methods
 
@@ -233,6 +236,93 @@ existing method.
 `erdos_problem_183_explicit` is weaker than the trivial R(3;k) ≥ 1 throughout that range. It is a
 purely asymptotic theorem, and improving its constant is an open, well-posed follow-up.
 
+### 3.3 Any finite number of summands
+
+[`DigitSumDensityMulti.lean`](lean/GAOStudy/DigitSumDensityMulti.lean), theorem
+`lowerDensity_sum_digitSet_eq_zero`:
+
+> Let p₀, …, pₙ₋₁ ≥ 2 be any bases and Dᵢ digit sets with largest digit at most dᵢ. If
+> Σ dᵢ/(pᵢ − 1) < 1, the set of all sums a₀ + ⋯ + aₙ₋₁, where aᵢ has all base-pᵢ digits in Dᵢ,
+> has lower density 0.
+
+How the two-set proof was generalised:
+- **`Covers S P c s`** abstracts the one property the argument uses: every x ∈ S is y·P + r with
+  y ∈ S and 0 ≤ r ≤ c + s·y. Digit sets have it at every scale P ≤ pᵏ (`covers_digitSet`), it
+  is closed under + (`Covers.add`), so it passes to finite sums (`covers_sum`). The counting step
+  `cnt_le_of_covers` works for any covered set.
+- **Simultaneous alignment.** `exists_simultaneous_aligned` gives arbitrarily large P with
+  P ≤ pᵢ^{kᵢ} ≤ (1 + η)P for all i at once. It is proved from a simultaneous Dirichlet theorem
+  (`exists_common_near_multiple`), shown here by pigeonhole on boxes in [0,1)ⁿ. Mathlib has only
+  the one-number version, which is what limited §3.1 to two bases.
+- **Instances**: `base456_lowerDensity` (digits {0,1} in bases 4, 5, 6; θ = 47/60) and
+  `base4567_lowerDensity` (bases 4, 5, 6, 7; θ = 19/20). In the second, the Hausdorff dimensions
+  log 2/log p sum to about 1.67, far above 1, yet the four-fold sum set has lower density 0.
+
+### 3.4 Anthropic's ISP and OpenAI family 293: a formal comparison
+
+[`ISPBridge.lean`](lean/GAOStudy/ISPBridge.lean) copies both labs' statements word for word:
+Anthropic's `OnL2` (`isp-hilbert-spaces/Statement.lean`) and OpenAI's `FullClaim`
+(`ComparatorChallenges/HyperinvariantSubspaces.lean`). It then proves:
+- `commutant_isClosed_sot`: the commutant of *every* operator is closed in the strong operator
+  topology, so that conjunct of `FullClaim` carries no information;
+- `onL2_bridge`: `OnL2` gives an operator on ℓ² meeting every other conjunct of `FullClaim`
+  except quasinilpotence (T ≠ 0, transitive commutant, commutant ≠ everything);
+- `fullClaim_of_quasinilpotent`: a quasinilpotent operator with no nontrivial closed invariant
+  subspace gives `FullClaim` on ℓ².
+
+So neither published statement implies the other, and the single missing piece is
+quasinilpotence of Anthropic's operator.
+
+### 3.5 Is Anthropic's operator quasinilpotent? A route to OpenAI 293
+
+[`QuasinilpotentLimit.lean`](lean/GAOStudy/QuasinilpotentLimit.lean) proves, in any normed ring
+with ‖1‖ = 1:
+- `norm_add_pow_sub_pow_le`: ‖(a + b)^d − a^d‖ ≤ (‖a‖ + ‖b‖)^d − ‖a‖^d;
+- `tendsto_norm_pow_root_zero_of_nilpotent_approx`: if for every η > 0 some N with N^d = 0 and
+  ‖N‖ ≤ 1 has ‖T − N‖ ≤ 1 and 2^d‖T − N‖ ≤ η^d, then ‖Tⁿ‖^{1/n} → 0;
+- `fullClaim_of_noInvariant_of_nilpotent_approx`: combined with §3.4, such a T on ℓ² with no
+  nontrivial closed invariant subspace satisfies OpenAI's `FullClaim`.
+
+How this applies to Anthropic's paper (§3 of `paper.tex`):
+- T is the norm limit of T̂ₙ, with T̂ₙ^{dim Kₙ} = 0 (each Tₙ is a block and A ↦ Â is a unital
+  homomorphism), ‖T̂ₙ‖ ≤ 1 and ‖T − T̂ₙ‖ ≤ 2τₙ₊₁.
+- The construction bounds τₙ₊₁ only from above (τₙ₊₁ ≤ τₙ/2 and 24Lₙτₙ₊₁ ≤ 2^{−n−3}·min μᵢ), and
+  its Lemma 2 holds for every τ > 0 with ‖t‖ + τ ≤ 1.
+- So the extra choice τₙ₊₁ ≤ 2^{−(n+1)·dim Kₙ − 1} is admissible. It gives 2^d·‖T − T̂ₙ‖ ≤ (2^{−n})^d
+  with d = dim Kₙ, so T is quasinilpotent.
+
+If Anthropic's result is right, the modified operator would therefore:
+- prove OpenAI family 293's `FullClaim` on ℓ²;
+- answer the invariant subspace problem for *quasinilpotent* operators on Hilbert space, a
+  well-known special case. Read's quasinilpotent counterexample (J. London Math. Soc., 1997) lives
+  on ℓ¹.
+
+**This is not new.** Mathur and Gupta,
+[arXiv:2612.12033](https://arxiv.org/abs/2612.12033) (December 2026), already claim a quasinilpotent
+operator with no nontrivial closed invariant subspace on Lᵖ for every 1 < p < ∞, ℓ² included. They
+adapt Anthropic's step lemma and say the main theorem is Lean-verified. We have read only the
+abstract. What this section adds is:
+- a much shorter route on ℓ² (one extra parameter choice plus an elementary spectral-radius
+  lemma);
+- the formal link: through `fullClaim_of_quasinilpotent`, their ℓ² result, if correct, gives
+  OpenAI 293's `FullClaim` on ℓ².
+
+**What is machine-checked:** the three Lean theorems above. **What is not:** that the modified
+construction still goes through. That is our reading of the paper. Anthropic's Lean development
+builds T differently, as a strong limit of TₙPₙ (its `DEVIATIONS.md`), so it has not been checked
+against that code. This is the top item of the research queue in SYSTEM.md §7.
+
+### 3.6 Erdős #183: OpenAI's statement equals the formal-conjectures statement
+
+formal-conjectures (`ErdosProblems/183.lean`) marks #183 solved, citing ten-proofs, but the two
+repositories define R(3;k) separately. [`Erdos183Bridge.lean`](lean/GAOStudy/Erdos183Bridge.lean)
+copies both definitions and proves:
+- they are the same function (`multicolourTriangleRamsey_eq`, by `rfl`);
+- so the registry's `erdos_183` is OpenAI's (`erdos_183_iff`);
+- and OpenAI's explicit theorem gives the registry's `explicit_lower_bound` (`fc_of_oai_explicit`).
+
+It is a small example of the cross-repository bridges SYSTEM.md asks for.
+
 ## 4. What we rebuilt in Lean (verification log)
 
 Toolchains were taken from the official GitHub release assets, and Mathlib from the community
@@ -240,22 +330,41 @@ cache. Builds ran on 4 CPU cores.
 
 | Artefact | Toolchain | What we ran | Result |
 |---|---|---|---|
-| This study's `lean/` (§3) | Lean 4.32.0, Mathlib v4.32.0 | `lake build`, `#guard_msgs` axiom checks | builds; all main theorems use exactly `[propext, Classical.choice, Quot.sound]` |
+| This study's `lean/` (§3) | Lean 4.32.0, Mathlib v4.32.0 | `lake build`, `#guard_msgs` axiom checks; Comparator (Lean kernel + nanoda) against [`GAOChallenge.lean`](lean/GAOChallenge.lean) and [`GAOChallenge183.lean`](lean/GAOChallenge183.lean) | builds; all 14 main theorems use exactly `[propext, Classical.choice, Quot.sound]`; Comparator accepts both configs; a perturbed statement is rejected (negative control) |
 | DeepMind APN, all 9 Erdős files (#12 i/ii, #26, #125, #138, #152, #741 i/ii, #846) | Lean 4.27.0, formal-conjectures `7862bf6a` | `lake env lean` on each file with `#print axioms <ns>.target_theorem_0` appended | 9/9 compile with 0 errors; each `target_theorem_0` uses exactly the 3 standard axioms ([log](verification/apn_erdos_axioms.txt)) |
 | Anthropic `isp-hilbert-spaces` | Lean 4.34.1, Mathlib v4.34.1 | `lake build` (8941 jobs, 40 min); `#print axioms` on `Solution.onL2`, `Solution.not_ISP`, `Solution.hilbert_space_form` | builds; `Solution.not_ISP : ¬ Statement.ISP` uses only the 3 standard axioms; the 38-line `Statement.lean` uses Mathlib's ℓ² and was read in full ([log](verification/isp_axioms.txt)) |
 | OpenAI `ten-proofs` | Lean 4.32.0, Mathlib v4.32.0 | `lake build All`, then `#print axioms` on the 12 declarations in `formalization.yaml` | `Build completed successfully (8666 jobs)`; all 12 main declarations use exactly the 3 standard axioms ([log](verification/tenproofs_axioms.txt)). GapCVP, MetricCodes and QuantumParallelRepetition were first OOM-killed (exit 137) in a parallel run and then built one at a time. |
 
-Not done: Comparator and nanoda runs (the official acceptance checks). We checked axioms and read the
-trusted statements, but did not mechanically compare challenge and solution files.
+**Comparator runs** (the official acceptance check: statement match, axiom whitelist, kernel
+replay). They used Comparator with landrun and, where the config enables it, the nanoda kernel.
+Record: [`verification/comparator_runs.csv`](verification/comparator_runs.csv), excerpts in
+[`verification/comparator_runs.txt`](verification/comparator_runs.txt).
+
+| Artefact | Configs run | Result |
+|---|---|---|
+| OpenAI `ten-proofs`, all 10 results | 12 of 12 (`ComparatorChallenges/*.json`, nanoda on) | 12 accepted by both nanoda and the Lean kernel |
+| Anthropic `isp-hilbert-spaces` | `comparator.json` (nanoda on) | accepted by both kernels |
+| OpenAI `openai/math` | 61 of 473 challenge configs, as OpenAI published them (one of the 61 enables nanoda) | 61 accepted by the Lean kernel (and nanoda for `TraceIdealTransportSupport`, the one sampled config that enables it); 0 rejected |
+| This study | `comparator.json`, `comparator-erdos183.json`, and one negative control | both accepted by both kernels; the perturbed statement is rejected |
+
+The `openai/math` sample is the 61 challenges with the smallest proof closures that need only
+Mathlib, so it is cheap to check, not representative. They were built in a minimal project pinned
+to OpenAI's Mathlib commit (`d13f23b`) with only the needed OAI modules (1,323) copied in.
+Among them are Seymour's second-neighbourhood conjecture (173), the Abhyankar–Sathaye
+counterexample (049) and Crouzeix-type results (325). Their trusted statements were also read in
+full (SYSTEM.md, `verification/fidelity_reviews.csv`). Two workarounds were needed: a `landrun`
+argument wrapper (SYSTEM.md §5), and running as root without `systemd-run`, which is weaker than
+Comparator's recommended setup.
 
 What we did **not** rebuild, and why:
-- `openai/math`: about 256k Lean files and 45M lines, impractical here.
+- `openai/math` as a whole: about 256k Lean files and 45M lines, impractical here. We checked
+  the 61-challenge sample above instead.
 - Anthropic FLT: 60,475 modules.
 - Anthropic `eth`, `vp-vnp`, `lattices`, `zeta23` and `3sum-apsp`: each 70k–900k lines on a
   separate Mathlib.
 - The audit greps (no `sorry`, `axiom` or `native_decide` in the libraries) are file reads, not
-  builds. Independent Comparator runs on the extraordinary claims are the most valuable next step:
-  RH/ERH 384, BSD 386/387, abc 383, ETH, VP ≠ VNP, ISP.
+  builds. Independent Comparator runs on the other extraordinary claims are still the most valuable
+  next step: RH/ERH 384, BSD 386/387, abc 383, ETH, VP ≠ VNP.
 
 ## 5. Conclusions
 
@@ -269,18 +378,29 @@ What we did **not** rebuild, and why:
 2. **Redundancy is concentrated in two places.**
    - Erdős problems, where AI "solutions" are often rediscoveries: 9 of 13 in DeepMind's own
      study.
-   - Same-month duplicates between OpenAI and Anthropic: ETH, VP ≠ VNP, zeta zeros, invariant
-     subspaces.
+   - Same-month duplicates between OpenAI and Anthropic: ETH, VP ≠ VNP, zeta zeros. The
+     invariant-subspace pair looked like one, but the two statements are not comparable as
+     written (§3.4).
 3. **The real trust gap is not `sorry`.** No library we grepped contains `sorry`, `axiom` or
    `native_decide` outside the challenge files. The gap is:
    - statements that are weaker than the headline (OpenAI 197, 266, 380);
    - self-defined models of computation, and large bespoke definition libraries (032, 387);
    - results nobody outside the lab has rebuilt or refereed.
-4. **Where we checked builds, they held.** Everything we rebuilt compiled, and the axiom checks
-   matched the claims (§4).
-5. **One original method carried over cleanly.** DeepMind's multiscale alignment yields a
-   strictly more general theorem (§3.1). The palette method's main open frontier is Schur numbers
-   (#483), where it does not apply directly.
+4. **Where we checked, the proofs held.** Everything we rebuilt compiled, and the axiom checks
+   matched the claims. Comparator accepted every config we ran: 12 ten-proofs configs, Anthropic's
+   ISP, and the 61 `openai/math` challenges sampled (§4).
+5. **Original methods carry over.** DeepMind's multiscale alignment yields a strictly more general
+   theorem for any number of summands (§3.1, §3.3). The palette method's main open frontier is
+   Schur numbers (#483), where it does not apply directly.
+6. **Statements need bridges, not just proofs.** Comparing two labs' statements formally showed
+   three things. A claimed implication was false (§3.4). One conjunct of a published statement is
+   vacuous (§3.4). And a registry statement matches the proved one exactly (§3.6). The route from
+   Anthropic's construction to OpenAI 293 (§3.5) was found this way. It turned out to have been
+   reached already by Mathur–Gupta, which the novelty check caught.
+7. **An integrated system.** [SYSTEM.md](SYSTEM.md) proposes one: DeepMind-style registered
+   statements, Anthropic-style small trusted surfaces checked by two kernels, and OpenAI-style
+   per-result Comparator configs, joined by a V0–V6 ledger
+   ([`catalog/ledger.csv`](catalog/ledger.csv)) and a gap queue.
 
 ## Limitations
 

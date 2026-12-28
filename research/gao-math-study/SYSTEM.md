@@ -241,3 +241,33 @@ Ranked by value, then tractability. Each item names what would close it.
   nothing about the rest.
 - Novelty verdicts remain search-based. The ledger records the search; it cannot certify that a
   result is new.
+
+## 9. What "unification" this research can and cannot support
+
+A request to build "a grand unified theory of mathematics" from this study was considered
+(December 2026). It cannot be completed, and this section records why and what is achievable instead.
+
+- **Not achievable.**
+  - Gödel's incompleteness theorems rule out one consistent, effectively axiomatised theory that
+    proves every true arithmetic statement. A "completed" unified theory in that sense does not
+    exist.
+  - The broad unifying programmes, such as Langlands and the links between number theory,
+    geometry and representation theory, are open research areas. Nothing in the three labs'
+    output settles them.
+  - Claiming otherwise would break this study's own rule (§3.2 step 7, and §8): a claim must come
+    with its evidence.
+- **Already unified, in a narrower and checkable sense.**
+  - Every result in this study, from every lab, is stated in one foundation: Lean 4's dependent
+    type theory with Mathlib, using only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+  - The study's bridge theorems connect formulations across labs and registries: Anthropic ISP ↔
+    OpenAI 293, and OpenAI #183 ↔ formal-conjectures #183.
+  - The ledger (§3.1) puts every claim on one scale of verification.
+  - That combination is a *unified practice*, not a unified theory: a single foundation, explicit
+    bridges between statements, and a single ledger.
+- **How to extend it.**
+  - Grow the bridge graph. Every pair of formulations of the same problem should get a proved
+    equivalence or a proved non-implication.
+  - Abstract each original method into a general Lean theorem, as `Covers` did for multiscale
+    alignment (§6.1).
+  - Work through the queue (§7).
+  - This is open-ended by design. It has no completion point, and the ledger measures progress.

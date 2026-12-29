@@ -309,9 +309,18 @@ abstract. What this section adds is:
   Comparator accepts it under both kernels (`lean/comparator-isplp.json`).
 
   So OpenAI family 293 now follows from a published Lean statement, Mathur–Gupta's, rather than
-  from a paper argument. We have not rebuilt their 7,400-line proof (Lean 4.35.0; a second Mathlib
-  did not fit the disk here), so 293 rests on their reported verification. Rebuilding it and
-  running their `comparator.json` would close the gap fully.
+  from a paper argument.
+- their proof, rebuilt and checked here. `DaidipyaMathur/ISP-LP` at commit `ac770d0` builds from
+  a clean checkout at Lean 4.35.0 with Mathlib v4.35.0 (9065 jobs). Their `comparator.json` was
+  run with Comparator v4.35.0, first as published (Lean kernel) and then with `enable_nanoda`
+  (nanoda + Lean). Both runs accept all 8 theorems, `Solution.onL2` among them
+  (`verification/comparator_runs.csv`, items `external:isp-lp`).
+
+  Their challenge's `L2`, `IsQuasinilpotent` and `OnL2` match the copies in `ISPLpBridge.lean`
+  character for character. So **OpenAI 293 is closed end to end**, with one seam: their proof was
+  checked against Mathlib v4.35.0 and the bridge against v4.32.0. The definitions involved (`lp`,
+  continuous linear maps, `Submodule`) are the same text in both; no single check spans both
+  versions.
 
 **What is machine-checked:** the three Lean theorems above. **What is not:** that the modified
 construction still goes through. That is our reading of the paper. Anthropic's Lean development
@@ -435,6 +444,7 @@ Record: [`verification/comparator_runs.csv`](verification/comparator_runs.csv), 
 | Anthropic `isp-hilbert-spaces` | `comparator.json` (nanoda on) | accepted by both kernels |
 | OpenAI `openai/math`, sample | 61 of 473 challenge configs: first as OpenAI published them (one of the 61 enables nanoda), then rerun with `enable_nanoda` switched on | 61 accepted by the Lean kernel in the first run; all 61 accepted by both nanoda and the Lean kernel in the rerun; 0 rejected |
 | OpenAI `openai/math`, registry-linked proofs | 9 further challenges whose results formal-conjectures links (`CycleDecomposition`, `GaussianMoat`, `PrimeGaps`, `QuantitativeVanDerWaerden`, `AsymptoticallyMinimalLittlewood`, `LittlewoodFiniteFlatness`, `SidorenkoCounterexample`, `Brennan`, `ShortEgyptianFractions`), nanoda on | 9 accepted by both kernels |
+| Mathur–Gupta `ISP-LP` (`ac770d0`), not a G/A/O lab | their `comparator.json`: as published (Lean kernel), and with `enable_nanoda` | 8 of 8 theorems accepted in both runs (Lean 4.35.0, Mathlib v4.35.0, Comparator v4.35.0) |
 | This study | 25 configs: the two original ones (`comparator.json`, `-erdos183`), the ISP–Lᵖ bridge, and 22 registry bridges (§3.7); plus one negative control | all 25 accepted by both kernels; the perturbed statement is rejected |
 
 The `openai/math` sample is the 61 challenges with the smallest proof closures that need only

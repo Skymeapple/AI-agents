@@ -13,9 +13,10 @@ dropped, since this project's Lean has no module system).
 `ℓ²` (the statement copied in `GAOStudy.ISPBridge`). The two quasinilpotence definitions differ
 only in writing `(k : ℝ)⁻¹` for `1 / (k : ℝ)`.
 
-This is a bridge between *statements*. Their proof of `OnL2` was not rebuilt here (a second
-Mathlib at their toolchain, Lean 4.35.0, did not fit the disk). So OpenAI 293 follows from a
-result the authors report as Lean-verified, not from a proof checked in this study.
+This is a bridge between *statements*. Their proof of `OnL2` (commit `ac770d0`) was rebuilt
+separately at their toolchain, Lean 4.35.0 with Mathlib v4.35.0. Comparator v4.35.0 accepted it
+under both kernels, against a challenge whose `L2`, `IsQuasinilpotent` and `OnL2` are the text
+copied below.
 -/
 
 open Filter

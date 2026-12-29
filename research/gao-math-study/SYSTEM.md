@@ -126,6 +126,7 @@ catalogs and verification records. Snapshot from this study:
 |---|---|---|---|---|---|---|---|
 | Anthropic | 0 | 0 | 6 | 0 | 0 | 0 | 1 |
 | Google DeepMind | 35 | 3 | 11 | 9 | 0 | 0 | 0 |
+| Mathur–Gupta (ISP-LP, not a G/A/O lab) | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | OpenAI | 127 | 73 | 153 | 15 | 24 | 1 | 1 |
 | this study | 0 | 0 | 0 | 0 | 25 | 0 | 0 |
 
@@ -219,8 +220,10 @@ Ranked by value, then tractability. Each item names what would close it.
 1. **Close OpenAI 293 fully** (§6.3). Done at the statement level:
    `GAOStudy.ISPLpBridge.openai293_of_ispLp` proves that Mathur–Gupta's ℓ² statement
    (arXiv:2612.12033, github.com/DaidipyaMathur/ISP-LP) implies OpenAI 293's `FullClaim`, and
-   Comparator accepts it under both kernels. Still to do: rebuild their proof at Lean 4.35.0 and run
-   their `comparator.json`. This needs about 6 GB of disk more than was free here.
+   Comparator accepts it under both kernels. **Done end to end:** their proof (`ac770d0`) was
+   rebuilt here at Lean 4.35.0 / Mathlib v4.35.0. Their `comparator.json` was then accepted by
+   Comparator v4.35.0, both as published and with nanoda enabled. The only seam is the Mathlib
+   version: v4.35.0 for their proof, v4.32.0 for the bridge (README §3.5).
 2. **OpenAI 266, MUB = 3 in dimension 6**: a Lean statement of the headline (attainable n ↔ n ≤ 3),
    not ≤ 5. The registry likewise lists `μ(6) = 3` as open. The `≤ 5` bound is now bridged to the
    registry's `upper_five`.

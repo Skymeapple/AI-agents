@@ -207,3 +207,11 @@ import GAOStudy.QuasinilpotentLimit
 /-- info: 'GAOStudy.MUBBridge.fc_mub_upper_five_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms GAOStudy.MUBBridge.fc_mub_upper_five_of_oai
+
+/-- info: 'GAOStudy.BorsukBridge.fc_borsuk_not_nine_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.BorsukBridge.fc_borsuk_not_nine_of_oai
+
+/-- info: 'GAOStudy.KaplanskyBridge.fc_counter_zero_divisor_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.KaplanskyBridge.fc_counter_zero_divisor_of_oai

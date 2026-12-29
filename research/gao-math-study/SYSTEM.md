@@ -126,14 +126,21 @@ catalogs and verification records. Snapshot from this study:
 |---|---|---|---|---|---|---|---|
 | Anthropic | 0 | 0 | 6 | 0 | 0 | 0 | 1 |
 | Google DeepMind | 35 | 3 | 11 | 9 | 0 | 0 | 0 |
-| OpenAI | 127 | 73 | 160 | 13 | 19 | 1 | 1 |
-| this study | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| OpenAI | 127 | 73 | 153 | 15 | 24 | 1 | 1 |
+| this study | 0 | 0 | 0 | 0 | 25 | 0 | 0 |
 
 Each item is counted once, at its highest level. For an `openai/math` family, V4 needs every
 Comparator challenge of the family accepted, so a family with one accepted challenge out of two
 (158, the plane-colouring pair) stays at V3. The Anthropic V6 item is ISP: it is V4 (Comparator
 accepted it under both kernels) and V5 (statement read), and the bridge to OpenAI 293 adds V6.
-"this study" counts its three Comparator configs.
+"this study" counts its 25 Comparator configs, nearly all registry bridges (§7 item 6). Every
+OpenAI run counted here was accepted by both kernels. There are 82 in all:
+- the 12 `ten-proofs` challenges;
+- the 61-challenge `openai/math` sample, rerun with nanoda enabled;
+- 9 further `openai/math` challenges, OpenAI's own proofs of registry-linked results.
+
+A bridge raises an item to V6 only after a human fidelity reading (V5),
+so the registry bridges appear in the ledger's `bridge` column rather than as V6.
 
 The OpenAI rows reach V3–V4 only through the families whose Comparator challenges we ran (§5 and
 README §4). Every other formalised family stays at V2, the lab's own report. DeepMind's informal
@@ -221,24 +228,29 @@ Ranked by value, then tractability. Each item names what would close it.
 4. **Large trusted surfaces**: split the 12 OpenAI challenges over 1,000 trusted lines into a
    reviewed definition module plus a short statement, starting with `EditApproximation`
    (19,169 lines) and `CharacterVarietiesAllSeamsSupport` (22,404).
-5. **nanoda on `openai/math`**: enable the second kernel on the 471 configs that do not use it.
-   It already runs on all of `ten-proofs` and all of Anthropic.
-6. **Bridges for every registry claim.** formal-conjectures links an `openai/math` proof from 56
-   entries (`verification/registry_worklist.csv`). Bridged and Comparator-accepted under both
-   kernels:
+5. **nanoda on `openai/math`.** Done for the 61-challenge sample: rerun with `enable_nanoda` on,
+   all 61 accepted by nanoda and by the Lean kernel (`verification/comparator_runs.csv`). Nine more
+   `openai/math` challenges were run here with nanoda, all accepted. The remaining 401 of OpenAI's
+   471 nanoda-less configs have not been run with the second kernel.
+6. **Bridges for every registry claim.** formal-conjectures links an `openai/math` Lean proof for
+   36 statements in 27 files (`verification/registry_worklist.csv`). 29 are bridged and
+   Comparator-accepted under both kernels:
    - Erdős #3, #20, #138, #183, #184, #304, #431, #508, #952, #968, #970, #978 and #1150;
    - strong sensitivity, Zariski cancellation, circulant Hadamard, Sidorenko, Kaplansky zero
      divisors, Green 94, Gottschalk surjunctivity, Borsuk, Auslander–Reiten, `μ(6) ≤ 5` for
      mutually unbiased bases, and smooth Poincaré in dimension 4 (README §3.6–3.7).
 
-   **Closed end to end** (OpenAI's own proof was also accepted here): #138, #184, #952, #968,
-   #1150 and Sidorenko.
+   **Closed end to end** (OpenAI's own proof was also accepted here): #138, #184, #304, #952,
+   #968, #1150, Sidorenko, strong sensitivity and Zariski cancellation.
 
    **Remaining:**
    - #371 needs a Mathlib with `Nat.maxPrimeFac`.
    - Brennan needs a boundedness argument linking the registry's real-valued `limsup` to OpenAI's
      `EReal` one.
-   - #416 and Green 42 are not attempted.
+   - #416 is not attempted.
+   - Green 42 has a plan but no proof yet. Take `g(x) = f(x/2)` from OpenAI's Schwartz certificate.
+     Decay comes from `SchwartzMap.one_add_le_sup_seminorm_apply` with `δ = 1`. `𝓕g(t) = 4·𝓕f(2t)`
+     comes from `Measure.integral_comp_smul`. Then `g(0)/ĝ(0) = (2/√3)/4 = √3/6`.
 
    **Results the registry lacks:**
    - `fc_monoAP_guarantee_set_nonempty`, finite van der Waerden in the registry's form, from

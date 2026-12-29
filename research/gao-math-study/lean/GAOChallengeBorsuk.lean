@@ -76,7 +76,10 @@ end FC
 open OAI
 
 /-- OpenAI's set refutes Borsuk's conjecture in dimension 9. The statement is the registry's
-`borsuk_conjecture`, word for word. -/
+`borsuk_conjecture.not_nine`, word for word. -/
+theorem fc_borsuk_not_nine_of_oai (h : OAI.MainTheorem) : ¬ FC.BorsukConjecture 9 := sorry
+
+/-- The registry's `borsuk_conjecture`, word for word. -/
 theorem fc_borsuk_of_oai (h : OAI.MainTheorem) :
     ¬ ∀ n, 4 ≤ n → n ≤ 62 → FC.BorsukConjecture n := sorry
 

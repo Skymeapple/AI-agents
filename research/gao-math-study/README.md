@@ -331,8 +331,10 @@ It is a small example of the cross-repository bridges SYSTEM.md asks for.
 
 ### 3.7 Registry bridges: OpenAI's statements imply formal-conjectures'
 
-formal-conjectures (commit `017f9f7`, 2026-12-28) links an `openai/math` Lean proof from
-56 entries; `verification/registry_worklist.csv` lists every one with its status. For each entry
+formal-conjectures (commit `017f9f7`, 2026-12-28) cites `openai/math` in 56 files. 27 of them
+link a Lean proof module, covering 36 statements, and `verification/registry_worklist.csv` lists
+every one with its status: 29 bridged, the rest below. The other 29 files cite only a preprint,
+a documentation page or, for KLS, OpenAI's model-definitions file (`OAI/Analysis/KLS/Model.lean`). For each entry
 bridged here:
 - both sides' definitions are copied word for word;
 - a Lean proof shows that OpenAI's challenge statement implies the registry's statement;
@@ -348,7 +350,7 @@ A theorem whose type is the registry's statement is stated with that statement a
 | #20, sunflower conjecture | `Sunflower` (379) | **open** | `fc_erdos_20_of_oai` | no (0.9M lines) |
 | #138, van der Waerden growth | `QuantitativeVanDerWaerden` (160) | solved, citing OpenAI | `fc_erdos_138_of_oai` | **yes** |
 | #184, Erdős–Gallai cycle decomposition | `CycleDecomposition` (181) | solved, citing OpenAI | `fc_erdos_184_of_oai` | **yes** |
-| #304, short Egyptian fractions `N(b) = O(log log b)` | `ShortEgyptianFractions` (025) | solved, citing OpenAI | `fc_erdos_304_upper_bound_of_oai` | OAI_SEF |
+| #304, short Egyptian fractions `N(b) = O(log log b)` | `ShortEgyptianFractions` (025) | solved, citing OpenAI | `fc_erdos_304_upper_bound_of_oai` | **yes** |
 | #431, Ostmann's inverse Goldbach | `OstmannPrimes` (013) | solved, citing OpenAI | `fc_erdos_431_of_oai` (both statements) | no (0.36M lines) |
 | #508, Hadwiger–Nelson `χ(ℝ²) ≥ 6` | `EuclideanFiveColor` (158) | solved, citing OpenAI | `fc_hadwiger_nelson_at_least_six_of_oai` | not run (disk) |
 | #952, Gaussian moat | `GaussianMoat` (028) | solved, citing OpenAI | `fc_erdos_952_of_oai` | **yes** |
@@ -359,20 +361,20 @@ A theorem whose type is the registry's statement is stated with that statement a
 
 "Yes" means OpenAI's own proof of its challenge passed Comparator here, under nanoda and the
 Lean kernel. Each such problem therefore has a complete, machine-checked chain from axioms to the
-registry's own statement. The five closed end to end are **#138, #184, #952, #968 and #1150**.
+registry's own statement. The six closed end to end are **#138, #184, #304, #952, #968 and #1150**.
 
 **Other registry entries**
 
 | Registry entry | OpenAI challenge (family) | Bridge theorem | Notes |
 |---|---|---|---|
-| strong sensitivity conjecture | `SensitivitySeparation` (132) | `fc_strong_sensitivity_of_oai` | the definitions differ: OpenAI's blocks must be nonempty. They are proved equal, because empty blocks never flip `f`. |
-| Zariski cancellation (two statements) | `ComplexCancellation` (047) | `fc_zariski_of_oai`, `fc_false_complex_four_of_oai` | the registry's `B` is universe-polymorphic, so the bridge lifts `A` with `ULift` |
+| strong sensitivity conjecture | `SensitivitySeparation` (132) | `fc_strong_sensitivity_of_oai` | the definitions differ: OpenAI's blocks must be nonempty. They are proved equal, because empty blocks never flip `f`. **OpenAI's own proof also accepted here, so closed end to end.** |
+| Zariski cancellation (two statements) | `ComplexCancellation` (047) | `fc_zariski_of_oai`, `fc_false_complex_four_of_oai` | the registry's `B` is universe-polymorphic, so the bridge lifts `A` with `ULift`. **OpenAI's own proof also accepted here, so closed end to end.** |
 | circulant Hadamard conjecture | `CirculantHadamard` (179) | `fc_circulant_hadamard_of_oai` | the circulant conventions differ by a transpose |
 | Sidorenko's conjecture | `SidorenkoCounterexample` (161) | `fc_sidorenko_of_oai` | `H` is bipartite with 66 edges; homomorphisms `K₂ → G` are the darts of `G`. **OpenAI's own proof also accepted here (nanoda + Lean), so this is closed end to end.** |
-| Kaplansky zero-divisor conjecture | `TorsionFreeZeroDivisors` (196) | `fc_zero_divisor_of_oai` | |
+| Kaplansky zero-divisor conjecture (two statements) | `TorsionFreeZeroDivisors` (196) | `fc_zero_divisor_of_oai`, `fc_counter_zero_divisor_of_oai` | |
 | Green's problem 94 (both statements) | `DyadicAvoidance` (084) | `fc_green_94_of_oai`, `fc_green_94_outer_measure_of_oai` | |
 | Gottschalk surjunctivity (two statements) | `OddKaplansky` (197) | `fc_gottschalk_of_oai`, `fc_counter_gottschalk_of_oai` | **fills a gap the registry records** (see below) |
-| Borsuk's conjecture | `BorsukNine` (156) | `fc_borsuk_of_oai` | dimension 9, through an explicit isometric embedding into `ℝ⁹` |
+| Borsuk's conjecture (two statements) | `BorsukNine` (156) | `fc_borsuk_of_oai`, `fc_borsuk_not_nine_of_oai` | dimension 9, through an explicit isometric embedding into `ℝ⁹` |
 | Auslander–Reiten conjecture | `AuslanderReiten` (199) | `fc_auslander_reiten_of_oai` | |
 | mutually unbiased bases in `ℂ⁶`, `μ(6) ≤ 5` | `MUBSix` (266) | `fc_mub_upper_five_of_oai` | the registry's bases are unitary matrices; their columns form OpenAI's orthonormal bases |
 | smooth Poincaré, dimension 4 | `SmoothPoincare` (381) | `fc_smooth_dimension_four_of_oai` | the two definitions are the same text |
@@ -417,7 +419,7 @@ cache. Builds ran on 4 CPU cores.
 
 | Artefact | Toolchain | What we ran | Result |
 |---|---|---|---|
-| This study's `lean/` (§3) | Lean 4.32.0, Mathlib v4.32.0 | `lake build`, `#guard_msgs` axiom checks; Comparator (Lean kernel + nanoda) against [`GAOChallenge.lean`](lean/GAOChallenge.lean) and [`GAOChallenge183.lean`](lean/GAOChallenge183.lean) | builds; all 14 main theorems use exactly `[propext, Classical.choice, Quot.sound]`; Comparator accepts both configs; a perturbed statement is rejected (negative control) |
+| This study's `lean/` (§3) | Lean 4.32.0, Mathlib v4.32.0 | `lake build`, `#guard_msgs` axiom checks; Comparator (Lean kernel + nanoda) against [`GAOChallenge.lean`](lean/GAOChallenge.lean), [`GAOChallenge183.lean`](lean/GAOChallenge183.lean) and one `GAOChallenge*.lean` per bridge | builds; all 46 axiom guards in `AxiomCheck.lean` pass (each main theorem uses exactly `[propext, Classical.choice, Quot.sound]`); Comparator accepts all 25 configs; a perturbed statement is rejected (negative control) |
 | DeepMind APN, all 9 Erdős files (#12 i/ii, #26, #125, #138, #152, #741 i/ii, #846) | Lean 4.27.0, formal-conjectures `7862bf6a` | `lake env lean` on each file with `#print axioms <ns>.target_theorem_0` appended | 9/9 compile with 0 errors; each `target_theorem_0` uses exactly the 3 standard axioms ([log](verification/apn_erdos_axioms.txt)) |
 | Anthropic `isp-hilbert-spaces` | Lean 4.34.1, Mathlib v4.34.1 | `lake build` (8941 jobs, 40 min); `#print axioms` on `Solution.onL2`, `Solution.not_ISP`, `Solution.hilbert_space_form` | builds; `Solution.not_ISP : ¬ Statement.ISP` uses only the 3 standard axioms; the 38-line `Statement.lean` uses Mathlib's ℓ² and was read in full ([log](verification/isp_axioms.txt)) |
 | OpenAI `ten-proofs` | Lean 4.32.0, Mathlib v4.32.0 | `lake build All`, then `#print axioms` on the 12 declarations in `formalization.yaml` | `Build completed successfully (8666 jobs)`; all 12 main declarations use exactly the 3 standard axioms ([log](verification/tenproofs_axioms.txt)). GapCVP, MetricCodes and QuantumParallelRepetition were first OOM-killed (exit 137) in a parallel run and then built one at a time. |
@@ -431,8 +433,9 @@ Record: [`verification/comparator_runs.csv`](verification/comparator_runs.csv), 
 |---|---|---|
 | OpenAI `ten-proofs`, all 10 results | 12 of 12 (`ComparatorChallenges/*.json`, nanoda on) | 12 accepted by both nanoda and the Lean kernel |
 | Anthropic `isp-hilbert-spaces` | `comparator.json` (nanoda on) | accepted by both kernels |
-| OpenAI `openai/math` | 61 of 473 challenge configs, as OpenAI published them (one of the 61 enables nanoda) | 61 accepted by the Lean kernel (and nanoda for `TraceIdealTransportSupport`, the one sampled config that enables it); 0 rejected |
-| This study | `comparator.json`, `comparator-erdos183.json`, and one negative control | both accepted by both kernels; the perturbed statement is rejected |
+| OpenAI `openai/math`, sample | 61 of 473 challenge configs: first as OpenAI published them (one of the 61 enables nanoda), then rerun with `enable_nanoda` switched on | 61 accepted by the Lean kernel in the first run; all 61 accepted by both nanoda and the Lean kernel in the rerun; 0 rejected |
+| OpenAI `openai/math`, registry-linked proofs | 9 further challenges whose results formal-conjectures links (`CycleDecomposition`, `GaussianMoat`, `PrimeGaps`, `QuantitativeVanDerWaerden`, `AsymptoticallyMinimalLittlewood`, `LittlewoodFiniteFlatness`, `SidorenkoCounterexample`, `Brennan`, `ShortEgyptianFractions`), nanoda on | 9 accepted by both kernels |
+| This study | 25 configs: the two original ones (`comparator.json`, `-erdos183`), the ISP–Lᵖ bridge, and 22 registry bridges (§3.7); plus one negative control | all 25 accepted by both kernels; the perturbed statement is rejected |
 
 The `openai/math` sample is the 61 challenges with the smallest proof closures that need only
 Mathlib, so it is cheap to check, not representative. They were built in a minimal project pinned

@@ -59,5 +59,10 @@ theorem fc_zero_divisor_of_oai (h : OAI.MainTheorem) :
     ¬ ∀ (K : Type) [Field K] (G : Type) [Group G], FC.Monoid.IsTorsionFree G →
       NoZeroDivisors (MonoidAlgebra K G) := sorry
 
+/-- The registry's `counter_zero_divisor_conjecture`, word for word. -/
+theorem fc_counter_zero_divisor_of_oai (h : OAI.MainTheorem) :
+    ∃ (G : Type) (_ : Group G) (_ : FC.Monoid.IsTorsionFree G) (_ : Group.IsFinitelyPresented G)
+      (α β : MonoidAlgebra (ZMod 2) G), α ≠ 0 ∧ β ≠ 0 ∧ α * β = 0 := sorry
+
 end GAOStudy.KaplanskyBridge
 

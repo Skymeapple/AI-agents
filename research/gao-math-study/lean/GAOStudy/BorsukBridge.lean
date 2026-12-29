@@ -107,10 +107,9 @@ theorem dist_coords {A B : Matrix4} (hA : A ∈ traceOneSymmetric) (hB : B ∈ t
   ring
 
 /-- OpenAI's set refutes Borsuk's conjecture in dimension 9. The statement is the registry's
-`borsuk_conjecture`, word for word. -/
-theorem fc_borsuk_of_oai (h : OAI.MainTheorem) :
-    ¬ ∀ n, 4 ≤ n → n ≤ 62 → FC.BorsukConjecture n := by
-  intro hall
+`borsuk_conjecture.not_nine`, word for word. -/
+theorem fc_borsuk_not_nine_of_oai (h : OAI.MainTheorem) : ¬ FC.BorsukConjecture 9 := by
+  intro h9
   obtain ⟨hcpt, hsub, hdiam, hnot⟩ := h
   set S := projectorSet
   have hed : ∀ x ∈ S, ∀ y ∈ S, edist (coords x) (coords y) = edist x y := by
@@ -141,7 +140,7 @@ theorem fc_borsuk_of_oai (h : OAI.MainTheorem) :
     have := dist_coords (hsub hx) (hsub hy)
     rw [he, dist_self] at this
     exact dist_eq_zero.1 this.symm
-  obtain ⟨c, hcover, hsmall⟩ := hall 9 (by norm_num) (by norm_num) T hTb hTnt
+  obtain ⟨c, hcover, hsmall⟩ := h9 T hTb hTnt
   apply hnot
   refine ⟨fun i => S ∩ coords ⁻¹' c i, fun i => Set.inter_subset_left, ?_, fun i => ?_⟩
   · intro x hx
@@ -153,5 +152,10 @@ theorem fc_borsuk_of_oai (h : OAI.MainTheorem) :
       rw [← hSdiam, ← hT]
       exact lt_of_le_of_lt hle (hsmall i)
     exact ENNReal.toReal_lt_of_lt_ofReal hlt
+
+/-- The registry's `borsuk_conjecture`, word for word. -/
+theorem fc_borsuk_of_oai (h : OAI.MainTheorem) :
+    ¬ ∀ n, 4 ≤ n → n ≤ 62 → FC.BorsukConjecture n := fun hall =>
+  fc_borsuk_not_nine_of_oai h (hall 9 (by norm_num) (by norm_num))
 
 end GAOStudy.BorsukBridge

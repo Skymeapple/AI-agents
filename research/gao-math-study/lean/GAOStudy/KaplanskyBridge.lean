@@ -71,4 +71,11 @@ theorem fc_zero_divisor_of_oai (h : OAI.MainTheorem) :
   · exact hα h0
   · exact hβ h0
 
+/-- The registry's `counter_zero_divisor_conjecture`, word for word. -/
+theorem fc_counter_zero_divisor_of_oai (h : OAI.MainTheorem) :
+    ∃ (G : Type) (_ : Group G) (_ : FC.Monoid.IsTorsionFree G) (_ : Group.IsFinitelyPresented G)
+      (α β : MonoidAlgebra (ZMod 2) G), α ≠ 0 ∧ β ≠ 0 ∧ α * β = 0 := by
+  obtain ⟨G, inst, hfp, htf, -, α, β, hα, hβ, hαβ⟩ := h
+  exact ⟨G, inst, isTorsionFree_of htf, hfp, α, β, hα, hβ, hαβ⟩
+
 end GAOStudy.KaplanskyBridge

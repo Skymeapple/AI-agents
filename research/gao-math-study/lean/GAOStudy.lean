@@ -24,3 +24,7 @@ import GAOStudy.Green94Bridge
 import GAOStudy.SurjunctivityBridge
 import GAOStudy.HadwigerNelsonBridge
 import GAOStudy.BorsukBridge
+import GAOStudy.AuslanderReitenBridge
+import GAOStudy.PoincareBridge
+import GAOStudy.Erdos978Bridge
+import GAOStudy.Erdos304Bridge

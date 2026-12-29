@@ -5,7 +5,7 @@ import Mathlib
 /-!
 # The strong sensitivity conjecture: OpenAI's separation refutes the registry's statement
 
-OpenAI, `openai/math/lean/ComparatorChallenges/SensitivitySeparation.lean` (family 320):
+OpenAI, `openai/math/lean/ComparatorChallenges/SensitivitySeparation.lean` (family 132):
 `quantitative_separation`. For every `d ≥ 1` there is a non-constant Boolean function with
 `bs(f)/s(f)² ≥ 2^d / (4(d+2)²)`.
 

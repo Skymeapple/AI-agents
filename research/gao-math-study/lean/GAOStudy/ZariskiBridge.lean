@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Zariski cancellation: OpenAI's counterexample refutes the registry's statement
 
-OpenAI, `openai/math/lean/ComparatorChallenges/ComplexCancellation.lean` (family 236),
+OpenAI, `openai/math/lean/ComparatorChallenges/ComplexCancellation.lean` (family 047),
 `MainStatement`: an explicit hypersurface ring `A = ℂ[p,s,u,F,J]/(H)` is a finitely generated
 domain of Krull dimension `4`, with `A[X] ≅ ℂ[x₁,…,x₅]` but `A ≇ ℂ[x₁,…,x₄]`.
 

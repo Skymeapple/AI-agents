@@ -1,3 +1,7 @@
+import GAOStudy.Erdos304Bridge
+import GAOStudy.Erdos978Bridge
+import GAOStudy.PoincareBridge
+import GAOStudy.AuslanderReitenBridge
 import GAOStudy.BorsukBridge
 import GAOStudy.HadwigerNelsonBridge
 import GAOStudy.SurjunctivityBridge
@@ -178,3 +182,23 @@ import GAOStudy.QuasinilpotentLimit
 /-- info: 'GAOStudy.BorsukBridge.fc_borsuk_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms GAOStudy.BorsukBridge.fc_borsuk_of_oai
+
+/-- info: 'GAOStudy.AuslanderReitenBridge.fc_auslander_reiten_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.AuslanderReitenBridge.fc_auslander_reiten_of_oai
+
+/-- info: 'GAOStudy.PoincareBridge.fc_smooth_dimension_four_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.PoincareBridge.fc_smooth_dimension_four_of_oai
+
+/-- info: 'GAOStudy.Erdos978Bridge.fc_erdos_978_ii_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.Erdos978Bridge.fc_erdos_978_ii_of_oai
+
+/-- info: 'GAOStudy.Erdos978Bridge.fc_erdos_978_iii_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.Erdos978Bridge.fc_erdos_978_iii_of_oai
+
+/-- info: 'GAOStudy.Erdos304Bridge.fc_erdos_304_upper_bound_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.Erdos304Bridge.fc_erdos_304_upper_bound_of_oai

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "GAOChallengeSurjunctivity",
+  "solution_module": "GAOStudy.SurjunctivityBridge",
+  "theorem_names": [
+    "GAOStudy.SurjunctivityBridge.fc_counter_gottschalk_of_oai",
+    "GAOStudy.SurjunctivityBridge.fc_gottschalk_of_oai"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

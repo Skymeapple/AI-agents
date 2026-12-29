@@ -1,3 +1,12 @@
+import GAOStudy.BorsukBridge
+import GAOStudy.HadwigerNelsonBridge
+import GAOStudy.SurjunctivityBridge
+import GAOStudy.Green94Bridge
+import GAOStudy.KaplanskyBridge
+import GAOStudy.SidorenkoBridge
+import GAOStudy.CirculantHadamardBridge
+import GAOStudy.ZariskiBridge
+import GAOStudy.SensitivityBridge
 import GAOStudy.Erdos138Bridge
 import GAOStudy.Erdos431Bridge
 import GAOStudy.Erdos968Bridge
@@ -121,3 +130,51 @@ import GAOStudy.QuasinilpotentLimit
 /-- info: 'GAOStudy.Erdos138Bridge.fc_erdos_138_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms GAOStudy.Erdos138Bridge.fc_erdos_138_of_oai
+
+/-- info: 'GAOStudy.SensitivityBridge.fc_strong_sensitivity_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.SensitivityBridge.fc_strong_sensitivity_of_oai
+
+/-- info: 'GAOStudy.ZariskiBridge.fc_false_complex_four_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.ZariskiBridge.fc_false_complex_four_of_oai
+
+/-- info: 'GAOStudy.ZariskiBridge.fc_zariski_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.ZariskiBridge.fc_zariski_of_oai
+
+/-- info: 'GAOStudy.CirculantHadamardBridge.fc_circulant_hadamard_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.CirculantHadamardBridge.fc_circulant_hadamard_of_oai
+
+/-- info: 'GAOStudy.SidorenkoBridge.fc_sidorenko_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.SidorenkoBridge.fc_sidorenko_of_oai
+
+/-- info: 'GAOStudy.KaplanskyBridge.fc_zero_divisor_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.KaplanskyBridge.fc_zero_divisor_of_oai
+
+/-- info: 'GAOStudy.Green94Bridge.fc_green_94_outer_measure_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.Green94Bridge.fc_green_94_outer_measure_of_oai
+
+/-- info: 'GAOStudy.Green94Bridge.fc_green_94_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.Green94Bridge.fc_green_94_of_oai
+
+/-- info: 'GAOStudy.SurjunctivityBridge.fc_counter_gottschalk_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.SurjunctivityBridge.fc_counter_gottschalk_of_oai
+
+/-- info: 'GAOStudy.SurjunctivityBridge.fc_gottschalk_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.SurjunctivityBridge.fc_gottschalk_of_oai
+
+/-- info: 'GAOStudy.HadwigerNelsonBridge.fc_hadwiger_nelson_at_least_six_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.HadwigerNelsonBridge.fc_hadwiger_nelson_at_least_six_of_oai
+
+/-- info: 'GAOStudy.BorsukBridge.fc_borsuk_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.BorsukBridge.fc_borsuk_of_oai

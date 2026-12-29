@@ -1,0 +1,13 @@
+{
+  "challenge_module": "GAOChallengeKaplansky",
+  "solution_module": "GAOStudy.KaplanskyBridge",
+  "theorem_names": [
+    "GAOStudy.KaplanskyBridge.fc_zero_divisor_of_oai"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

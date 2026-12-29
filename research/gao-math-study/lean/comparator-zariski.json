@@ -1,0 +1,14 @@
+{
+  "challenge_module": "GAOChallengeZariski",
+  "solution_module": "GAOStudy.ZariskiBridge",
+  "theorem_names": [
+    "GAOStudy.ZariskiBridge.fc_false_complex_four_of_oai",
+    "GAOStudy.ZariskiBridge.fc_zariski_of_oai"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

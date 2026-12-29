@@ -1,0 +1,13 @@
+{
+  "challenge_module": "GAOChallengeBorsuk",
+  "solution_module": "GAOStudy.BorsukBridge",
+  "theorem_names": [
+    "GAOStudy.BorsukBridge.fc_borsuk_of_oai"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

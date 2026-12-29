@@ -1,0 +1,13 @@
+{
+  "challenge_module": "GAOChallengeCirculantHadamard",
+  "solution_module": "GAOStudy.CirculantHadamardBridge",
+  "theorem_names": [
+    "GAOStudy.CirculantHadamardBridge.fc_circulant_hadamard_of_oai"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

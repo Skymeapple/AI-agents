@@ -329,40 +329,57 @@ copies both definitions and proves:
 
 It is a small example of the cross-repository bridges SYSTEM.md asks for.
 
-### 3.7 Erdős #3, #20 and #184: OpenAI's statements imply the registry's
+### 3.7 Erdős problems: OpenAI's statements imply the registry's
 
-`openai/math` contains Comparator challenges for three more Erdős problems. formal-conjectures
-(commit `017f9f7`, 2026-12-28) states each of them independently:
+`openai/math` has Comparator challenges for ten Erdős problems that formal-conjectures (commit
+`017f9f7`, 2026-12-28) also states, independently. For nine of them this study:
+- copied both sides' definitions word for word;
+- proved that OpenAI's statement implies the registry's;
+- had Comparator accept that proof under both kernels.
 
-| Erdős | OpenAI challenge (family) | Registry status | Bridge theorem |
-|---|---|---|---|
-| #3, Erdős–Turán: divergent Σ1/n forces arbitrarily long APs | `ErdosReciprocal` (159) | solved, citing OpenAI | `fc_erdos_3_of_oai` |
-| #20, the sunflower conjecture (Erdős–Rado) | `Sunflower` (379; paper "An exponential bound for sunflowers") | **open** | `fc_erdos_20_of_oai` |
-| #184, Erdős–Gallai: O(n) cycles and edges decompose any graph | `CycleDecomposition` (181) | solved, citing OpenAI | `fc_erdos_184_of_oai` |
+| Erdős | OpenAI challenge (family) | Registry status | Bridge theorem | OpenAI's own proof checked here |
+|---|---|---|---|---|
+| #3, Erdős–Turán | `ErdosReciprocal` (159) | solved, citing OpenAI | `fc_erdos_3_of_oai` | no (1.1M-line closure) |
+| #20, sunflower conjecture | `Sunflower` (379) | **open** | `fc_erdos_20_of_oai` | no (0.9M lines) |
+| #138, van der Waerden growth | `QuantitativeVanDerWaerden` (160) | solved, citing OpenAI | `fc_erdos_138_of_oai` | OAI_QVDW |
+| #184, Erdős–Gallai cycle decomposition | `CycleDecomposition` (181) | solved, citing OpenAI | `fc_erdos_184_of_oai` | **yes**: accepted, nanoda + Lean kernel |
+| #431, Ostmann's inverse Goldbach | `OstmannPrimes` (013) | solved, citing OpenAI | `fc_erdos_431_of_oai` (both registry statements) | no (0.36M lines) |
+| #952, Gaussian moat | `GaussianMoat` (028) | solved, citing OpenAI | `fc_erdos_952_of_oai` | OAI_GM |
+| #968, ratios pₙ/n | `PrimeGaps` (026) | solved, citing OpenAI | `fc_erdos_968_of_oai` | OAI_PG |
+| #970, Jacobsthal's function | `Jacobsthal`, `JacobsthalImproved` (021) | solved, citing OpenAI | `fc_erdos_970_of_oai`, `…_iterated_log_of_oai` | no (0.15M lines) |
+| #1150, Littlewood polynomials | `AsymptoticallyMinimalLittlewood` (076) | solved, citing OpenAI | `fc_erdos_1150_of_oai` | OAI_LW |
 
-Files: [`ErdosRegistryBridges.lean`](lean/GAOStudy/ErdosRegistryBridges.lean) (#3 and #20) and
-[`Erdos184Bridge.lean`](lean/GAOStudy/Erdos184Bridge.lean) (#184). Each file copies both sides'
-definitions word for word and proves that OpenAI's statement implies the registry's. Comparator
-accepts all three under both kernels.
+The tenth, #371 (largest prime factors), is not bridged: both sides use `Nat.maxPrimeFac`, which
+is not in this project's Mathlib (v4.32).
 
-The proofs were not just renamings, because the two sides formulate the problems differently:
-- **#3:** the registry sums over the subtype `A`, while OpenAI uses an indicator function. The
-  registry counts progressions by `ENat.card`, while OpenAI lists their terms.
-- **#20:** the registry defines a threshold `f n k` over `Set (Set α)` with `ncard`, for every `k`.
-  OpenAI fixes `r ≥ 3` and works with `Finset (Finset α)`. The bridge converts the family and
-  handles `k < 3` by taking a sub-sunflower.
-- **#184:** OpenAI works on `Fin n`, with a part given as a set of edges. The registry allows any
-  finite vertex type and asks for subgraphs that are connected and 2-regular or have one edge. The
-  bridge moves the graph to `Fin n`, pulls cycles back, and uses Mathlib's degree-2 lemma for cycle
-  subgraphs.
+Files: [`ErdosRegistryBridges.lean`](lean/GAOStudy/ErdosRegistryBridges.lean) (#3, #20) and
+`lean/GAOStudy/Erdos{138,184,431,952,968,970,1150}Bridge.lean`.
+
+Most bridges are not renamings, because the two sides formulate the problems differently:
+- **#20:** registry thresholds over `Set (Set α)` with `ncard` for every `k`, against OpenAI's fixed
+  `r ≥ 3` with finsets. The bridge converts the family and takes a sub-sunflower when `k < 3`.
+- **#184:** subgraphs that are connected and 2-regular on any finite type, against edge sets of
+  cycles on `Fin n`. The bridge moves the graph to `Fin n` and pulls each cycle back.
+- **#968:** OpenAI indexes primes from 1 and uses an `sSup` density; the registry indexes from 0
+  and uses a `liminf`. The index sets are shifts of each other, so the counts agree exactly.
+- **#1150:** `±1` sign vectors on `Fin N`, against polynomials of degree `n` with a supremum over
+  the circle. The bridge needs `(1 + c/2)√(n+1) ≤ (1 + c)√n` for large `n`.
+- **#952:** a norm bound in `ℤ[i]`, against a distance bound in `ℂ`. Use `|z|² = norm z` and
+  prime ⇒ irreducible.
+- **#138:** the registry's `W(k)` is an `sInf`, which is `0` when no `N` works. So the bridge first
+  proves the **finite van der Waerden theorem in the registry's own form**,
+  `fc_monoAP_guarantee_set_nonempty` (any number of colours, any length). It is derived from
+  Mathlib's Hales–Jewett theorem. The registry lists this statement as solved but gives no proof,
+  so this fills a gap in the registry itself. It then shows every registry witness is an OpenAI
+  witness, so OpenAI's bound `W(k) > k^{k/100000}` gives `W(k)^{1/k} ≥ k^{1/100000} → ∞`.
 
 What this shows:
-- **The registry lags the claims.** formal-conjectures still lists the sunflower conjecture as
-  open, although OpenAI's Comparator challenge, if its proof is sound, settles exactly the
-  registry's statement.
-- **These are statement bridges.** OpenAI's proofs for #3 and #20 have closures of about 1.1M and
-  0.9M lines and were not rebuilt here. The #184 proof (34 modules, 21k lines) was run through
-  Comparator; see §4.
+- **The registry lags the claims.** formal-conjectures still lists the sunflower conjecture as open,
+  yet OpenAI's challenge, if its proof is sound, settles exactly the registry's statement.
+- **Five Erdős problems are now closed end to end in this study, if OpenAI's own proofs pass.**
+  For each, Comparator accepts two things: OpenAI's proof of OpenAI's statement, and our proof that
+  this statement implies the registry's. The five are #184 (accepted) and #138, #952, #968, #1150
+  (see the last column). The other four bridges rest on OpenAI's proofs as published.
 
 ## 4. What we rebuilt in Lean (verification log)
 

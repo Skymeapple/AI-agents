@@ -222,11 +222,11 @@ Ranked by value, then tractability. Each item names what would close it.
    (19,169 lines) and `CharacterVarietiesAllSeamsSupport` (22,404).
 5. **nanoda on `openai/math`**: enable the second kernel on the 471 configs that do not use it.
    It already runs on all of `ten-proofs` and all of Anthropic.
-6. **Bridges for every Erdős claim**: prove that OpenAI's challenge statement for each Erdős result
-   it claims implies the formal-conjectures statement, as done for #183.
-   - **Done:** #3, #20 (sunflower) and #184 (README §3.7), all accepted by Comparator under both
-     kernels.
-   - **Remaining:** #138, #371, #431, #952, #968, #970 and #1150.
+6. **Bridges for every Erdős claim.** Done for #3, #20, #138, #183, #184, #431, #952, #968,
+   #970 and #1150 (README §3.6–3.7), all accepted by Comparator under both kernels.
+   - **Remaining:** #371, which needs a Mathlib with `Nat.maxPrimeFac`.
+   - **Side result:** the #138 bridge proves the registry's unproved
+     `monoAP_guarantee_set_nonempty` (finite van der Waerden) from Mathlib's Hales–Jewett theorem.
 7. **Erdős #125, upper density**: still open. The alignment method gives only liminf. The upper
    density needs positive Lebesgue measure of K₃ + λK₄ at the specific λ the scales realise.
 8. **Erdős #483, Schur numbers**: palette colourings are not sum-free. Can a palette recursion be

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "GAOChallengeHadwigerNelson",
+  "solution_module": "GAOStudy.HadwigerNelsonBridge",
+  "theorem_names": [
+    "GAOStudy.HadwigerNelsonBridge.fc_hadwiger_nelson_at_least_six_of_oai"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

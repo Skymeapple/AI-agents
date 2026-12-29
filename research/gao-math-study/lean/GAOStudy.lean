@@ -15,3 +15,12 @@ import GAOStudy.Erdos1150Bridge
 import GAOStudy.Erdos968Bridge
 import GAOStudy.Erdos431Bridge
 import GAOStudy.Erdos138Bridge
+import GAOStudy.SensitivityBridge
+import GAOStudy.ZariskiBridge
+import GAOStudy.CirculantHadamardBridge
+import GAOStudy.SidorenkoBridge
+import GAOStudy.KaplanskyBridge
+import GAOStudy.Green94Bridge
+import GAOStudy.SurjunctivityBridge
+import GAOStudy.HadwigerNelsonBridge
+import GAOStudy.BorsukBridge

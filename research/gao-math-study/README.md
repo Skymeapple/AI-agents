@@ -368,12 +368,13 @@ registry's own statement. The five closed end to end are **#138, #184, #952, #96
 | strong sensitivity conjecture | `SensitivitySeparation` (132) | `fc_strong_sensitivity_of_oai` | the definitions differ: OpenAI's blocks must be nonempty. They are proved equal, because empty blocks never flip `f`. |
 | Zariski cancellation (two statements) | `ComplexCancellation` (047) | `fc_zariski_of_oai`, `fc_false_complex_four_of_oai` | the registry's `B` is universe-polymorphic, so the bridge lifts `A` with `ULift` |
 | circulant Hadamard conjecture | `CirculantHadamard` (179) | `fc_circulant_hadamard_of_oai` | the circulant conventions differ by a transpose |
-| Sidorenko's conjecture | `SidorenkoCounterexample` (161) | `fc_sidorenko_of_oai` | `H` is bipartite with 66 edges; homomorphisms `K₂ → G` are the darts of `G` |
+| Sidorenko's conjecture | `SidorenkoCounterexample` (161) | `fc_sidorenko_of_oai` | `H` is bipartite with 66 edges; homomorphisms `K₂ → G` are the darts of `G`. **OpenAI's own proof also accepted here (nanoda + Lean), so this is closed end to end.** |
 | Kaplansky zero-divisor conjecture | `TorsionFreeZeroDivisors` (196) | `fc_zero_divisor_of_oai` | |
 | Green's problem 94 (both statements) | `DyadicAvoidance` (084) | `fc_green_94_of_oai`, `fc_green_94_outer_measure_of_oai` | |
 | Gottschalk surjunctivity (two statements) | `OddKaplansky` (197) | `fc_gottschalk_of_oai`, `fc_counter_gottschalk_of_oai` | **fills a gap the registry records** (see below) |
 | Borsuk's conjecture | `BorsukNine` (156) | `fc_borsuk_of_oai` | dimension 9, through an explicit isometric embedding into `ℝ⁹` |
 | Auslander–Reiten conjecture | `AuslanderReiten` (199) | `fc_auslander_reiten_of_oai` | |
+| mutually unbiased bases in `ℂ⁶`, `μ(6) ≤ 5` | `MUBSix` (266) | `fc_mub_upper_five_of_oai` | the registry's bases are unitary matrices; their columns form OpenAI's orthonormal bases |
 | smooth Poincaré, dimension 4 | `SmoothPoincare` (381) | `fc_smooth_dimension_four_of_oai` | the two definitions are the same text |
 
 One quirk of elaboration, seen in #304: an expression such as `∑ n ∈ s, (n : ℚ)⁻¹` with
@@ -402,7 +403,9 @@ Entries not bridged here, and why (all from `verification/registry_worklist.csv`
 - **Brennan's conjecture.** The registry's `integralMeansSpectrum` is a real-valued `limsup`, which
   takes junk values when unbounded, normalised by `|log(1-r)|`. OpenAI's is an `EReal` `limsup` of
   the mean divided by `2π`. Equating them needs a boundedness argument that is not attempted here.
-- **Not attempted:** #416 (totient), Green #42, mutually unbiased bases in dimension 6.
+- **Not attempted:**
+  - #416 (totient): the statement is a large renewal-theory construction.
+  - Green #42: needs Schwartz decay bounds and a Fourier rescaling into the registry's own `fHat`.
 
 Files: `lean/GAOStudy/*Bridge.lean`. Each has a Comparator challenge
 (`lean/GAOChallenge*.lean`) and a config (`lean/comparator-*.json`).

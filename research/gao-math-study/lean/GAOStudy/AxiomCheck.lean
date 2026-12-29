@@ -1,3 +1,4 @@
+import GAOStudy.MUBBridge
 import GAOStudy.Erdos304Bridge
 import GAOStudy.Erdos978Bridge
 import GAOStudy.PoincareBridge
@@ -202,3 +203,7 @@ import GAOStudy.QuasinilpotentLimit
 /-- info: 'GAOStudy.Erdos304Bridge.fc_erdos_304_upper_bound_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms GAOStudy.Erdos304Bridge.fc_erdos_304_upper_bound_of_oai
+
+/-- info: 'GAOStudy.MUBBridge.fc_mub_upper_five_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.MUBBridge.fc_mub_upper_five_of_oai

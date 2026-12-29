@@ -215,7 +215,8 @@ Ranked by value, then tractability. Each item names what would close it.
    Comparator accepts it under both kernels. Still to do: rebuild their proof at Lean 4.35.0 and run
    their `comparator.json`. This needs about 6 GB of disk more than was free here.
 2. **OpenAI 266, MUB = 3 in dimension 6**: a Lean statement of the headline (attainable n ↔ n ≤ 3),
-   not ≤ 5.
+   not ≤ 5. The registry likewise lists `μ(6) = 3` as open. The `≤ 5` bound is now bridged to the
+   registry's `upper_five`.
 3. **OpenAI 197, torsion-free Kaplansky**: a challenge with a torsion-free hypothesis.
 4. **Large trusted surfaces**: split the 12 OpenAI challenges over 1,000 trusted lines into a
    reviewed definition module plus a short statement, starting with `EditApproximation`
@@ -227,17 +228,17 @@ Ranked by value, then tractability. Each item names what would close it.
    kernels:
    - Erdős #3, #20, #138, #183, #184, #304, #431, #508, #952, #968, #970, #978 and #1150;
    - strong sensitivity, Zariski cancellation, circulant Hadamard, Sidorenko, Kaplansky zero
-     divisors, Green 94, Gottschalk surjunctivity, Borsuk, Auslander–Reiten, and smooth Poincaré
-     in dimension 4 (README §3.6–3.7).
+     divisors, Green 94, Gottschalk surjunctivity, Borsuk, Auslander–Reiten, `μ(6) ≤ 5` for
+     mutually unbiased bases, and smooth Poincaré in dimension 4 (README §3.6–3.7).
 
-   **Closed end to end** (OpenAI's own proof was also accepted here): #138, #184, #952, #968 and
-   #1150.
+   **Closed end to end** (OpenAI's own proof was also accepted here): #138, #184, #952, #968,
+   #1150 and Sidorenko.
 
    **Remaining:**
    - #371 needs a Mathlib with `Nat.maxPrimeFac`.
    - Brennan needs a boundedness argument linking the registry's real-valued `limsup` to OpenAI's
      `EReal` one.
-   - #416, Green 42 and MUB-6 are not attempted.
+   - #416 and Green 42 are not attempted.
 
    **Results the registry lacks:**
    - `fc_monoAP_guarantee_set_nonempty`, finite van der Waerden in the registry's form, from

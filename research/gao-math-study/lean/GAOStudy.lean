@@ -8,3 +8,8 @@ import GAOStudy.QuasinilpotentLimit
 import GAOStudy.ISPLpBridge
 import GAOStudy.NoUniversalResolver
 import GAOStudy.ErdosRegistryBridges
+import GAOStudy.Erdos184Bridge
+import GAOStudy.Erdos970Bridge
+import GAOStudy.Erdos952Bridge
+import GAOStudy.Erdos1150Bridge
+import GAOStudy.Erdos968Bridge

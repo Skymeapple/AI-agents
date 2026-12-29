@@ -1,3 +1,8 @@
+import GAOStudy.Erdos968Bridge
+import GAOStudy.Erdos1150Bridge
+import GAOStudy.Erdos952Bridge
+import GAOStudy.Erdos970Bridge
+import GAOStudy.Erdos184Bridge
 import GAOStudy.ErdosRegistryBridges
 import GAOStudy.NoUniversalResolver
 import GAOStudy.ISPLpBridge
@@ -78,3 +83,27 @@ import GAOStudy.QuasinilpotentLimit
 /-- info: 'GAOStudy.ErdosRegistryBridges.fc_erdos_20_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms GAOStudy.ErdosRegistryBridges.fc_erdos_20_of_oai
+
+/-- info: 'GAOStudy.Erdos184Bridge.fc_erdos_184_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.Erdos184Bridge.fc_erdos_184_of_oai
+
+/-- info: 'GAOStudy.Erdos970Bridge.fc_erdos_970_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.Erdos970Bridge.fc_erdos_970_of_oai
+
+/-- info: 'GAOStudy.Erdos970Bridge.fc_erdos_970_iterated_log_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.Erdos970Bridge.fc_erdos_970_iterated_log_of_oai
+
+/-- info: 'GAOStudy.Erdos952Bridge.fc_erdos_952_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.Erdos952Bridge.fc_erdos_952_of_oai
+
+/-- info: 'GAOStudy.Erdos1150Bridge.fc_erdos_1150_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.Erdos1150Bridge.fc_erdos_1150_of_oai
+
+/-- info: 'GAOStudy.Erdos968Bridge.fc_erdos_968_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.Erdos968Bridge.fc_erdos_968_of_oai

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "GAOChallengeErdos138",
+  "solution_module": "GAOStudy.Erdos138Bridge",
+  "theorem_names": [
+    "GAOStudy.Erdos138Bridge.fc_monoAP_guarantee_set_nonempty",
+    "GAOStudy.Erdos138Bridge.fc_erdos_138_of_oai"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

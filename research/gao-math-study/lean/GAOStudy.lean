@@ -13,3 +13,5 @@ import GAOStudy.Erdos970Bridge
 import GAOStudy.Erdos952Bridge
 import GAOStudy.Erdos1150Bridge
 import GAOStudy.Erdos968Bridge
+import GAOStudy.Erdos431Bridge
+import GAOStudy.Erdos138Bridge

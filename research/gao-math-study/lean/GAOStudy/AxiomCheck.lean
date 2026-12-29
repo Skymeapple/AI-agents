@@ -1,3 +1,5 @@
+import GAOStudy.Erdos138Bridge
+import GAOStudy.Erdos431Bridge
 import GAOStudy.Erdos968Bridge
 import GAOStudy.Erdos1150Bridge
 import GAOStudy.Erdos952Bridge
@@ -107,3 +109,15 @@ import GAOStudy.QuasinilpotentLimit
 /-- info: 'GAOStudy.Erdos968Bridge.fc_erdos_968_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms GAOStudy.Erdos968Bridge.fc_erdos_968_of_oai
+
+/-- info: 'GAOStudy.Erdos431Bridge.fc_erdos_431_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.Erdos431Bridge.fc_erdos_431_of_oai
+
+/-- info: 'GAOStudy.Erdos138Bridge.fc_monoAP_guarantee_set_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.Erdos138Bridge.fc_monoAP_guarantee_set_nonempty
+
+/-- info: 'GAOStudy.Erdos138Bridge.fc_erdos_138_of_oai' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GAOStudy.Erdos138Bridge.fc_erdos_138_of_oai

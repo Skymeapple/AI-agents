@@ -1,0 +1,17 @@
+name = "discipline"
+defaultTargets = ["Discipline"]
+# The Mathlib build is shared with the neighbouring project.
+packagesDir = "../undergrad-lean/.lake/packages"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Discipline"
+
+# Results on differential equations, Fourier analysis and so on are reused from there.
+[[require]]
+name = "undergrad"
+path = "../undergrad-lean"

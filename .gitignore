@@ -21,3 +21,5 @@ ai2035/export/_combined.html
 ladder_runs/
 # Mathlib and build products for ladder/lean (several GB; fetched by lake)
 ladder/lean/.lake/
+# Lean build output
+.lake/

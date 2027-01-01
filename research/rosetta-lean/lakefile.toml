@@ -1,0 +1,9 @@
+name = "rosetta"
+defaultTargets = ["Rosetta", "rosetta"]
+
+[[lean_lib]]
+name = "Rosetta"
+
+[[lean_exe]]
+name = "rosetta"
+root = "Main"

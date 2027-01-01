@@ -8,10 +8,11 @@ open Set
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- `e₁, e₂` is a basis of the plane, in which `A` is diagonal with real eigenvalues (nodes, saddles). -/
+/-- `e₁, e₂` are real eigenvectors of `A` (nodes, saddles; lines of equilibria if an eigenvalue is
+zero). -/
 def IsDiag (A : E →L[ℝ] E) (a b : ℝ) (e₁ e₂ : E) : Prop := A e₁ = a • e₁ ∧ A e₂ = b • e₂
 
-/-- `A` is a Jordan block in `e₁, e₂` (degenerate nodes). -/
+/-- `A` is a Jordan block in `e₁, e₂` (degenerate nodes, or parallel lines if `a = 0`). -/
 def IsJordan (A : E →L[ℝ] E) (a : ℝ) (e₁ e₂ : E) : Prop := A e₁ = a • e₁ ∧ A e₂ = a • e₂ + e₁
 
 /-- `A` is a scaled rotation in `e₁, e₂`, with eigenvalues `a ± i b` (foci, centres). -/
@@ -125,8 +126,8 @@ theorem planar_normal_form (h2 : Module.finrank ℝ E = 2) (A : E →L[ℝ] E) :
 
 /-- Entry 80, **phase portraits of planar linear systems** `x' = A x`. In a suitable basis `e₁, e₂` the
 orbits are, for all solutions at once:
-* `x e^{at} e₁ + y e^{bt} e₂` (node if `a b > 0`, saddle if `a b < 0`),
-* `e^{at} ((x + t y) e₁ + y e₂)` (degenerate node), or
+* `x e^{at} e₁ + y e^{bt} e₂` (node if `a b > 0`, saddle if `a b < 0`, degenerate if `a b = 0`),
+* `e^{at} ((x + t y) e₁ + y e₂)` (degenerate node, or parallel lines if `a = 0`), or
 * `e^{at} ((x cos bt - y sin bt) e₁ + (x sin bt + y cos bt) e₂)` with `b > 0` (focus, or centre if
   `a = 0`). -/
 theorem planar_phase_portraits (h2 : Module.finrank ℝ E = 2) (A : E →L[ℝ] E) :

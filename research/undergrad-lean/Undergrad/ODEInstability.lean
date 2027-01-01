@@ -250,10 +250,8 @@ theorem cplx_star (A : E →L[ℝ] E) (w : Fin (Module.finrank ℝ E) → ℂ) :
   funext i
   simp [Matrix.mulVec, dotProduct]
 
-/-- Entry 82, **the linearisation theorem for instability**. If the derivative `A` of `f` at the
-equilibrium `p` has a complex eigenvalue with positive real part, then `p` is unstable: for some `ε`
-there are starting points arbitrarily close to `p` whose solutions do not stay `ε`-close to `p`. -/
-theorem linearisation_unstable {f : E → E} {Ω : Set E} (hf : Field (fun _ => f) (univ ×ˢ Ω))
+/-- Auxiliary form of `linearisation_unstable`, without existence of the solutions. -/
+theorem linearisation_unstable_aux {f : E → E} {Ω : Set E} (hf : Field (fun _ => f) (univ ×ˢ Ω))
     {p : E} (hfp : f p = 0) {A : E →L[ℝ] E} (hA : HasFDerivAt f A p)
     {μ : ℂ} (hμ : Polynomial.aeval μ (A : E →ₗ[ℝ] E).charpoly = 0) (hre : 0 < μ.re) :
     ∃ ε > 0, ∀ δ > 0, ∃ x₀, ‖x₀ - p‖ < δ ∧ ∀ J γ, AMax f Ω 0 x₀ J γ →
@@ -371,5 +369,23 @@ theorem linearisation_unstable {f : E → E} {Ω : Set E} (hf : Field (fun _ => 
   have h2 : σ • x₁ = 0 := toC_injective (by rw [hzero, map_zero])
   rcases smul_eq_zero.1 h2 with h3 | h3
   exacts [hσ0.ne' h3, hx₁ h3]
+
+/-- Entry 82, **the linearisation theorem for instability**. If the derivative `A` of `f` at the
+equilibrium `p ∈ Ω` has a complex eigenvalue with positive real part, then `p` is unstable: for some
+`ε` there are starting points arbitrarily close to `p` whose maximal solutions do not stay `ε`-close
+to `p` for all future times. -/
+theorem linearisation_unstable {f : E → E} {Ω : Set E} (hf : Field (fun _ => f) (univ ×ˢ Ω))
+    (hΩ : IsOpen Ω) {p : E} (hp : p ∈ Ω) (hfp : f p = 0) {A : E →L[ℝ] E} (hA : HasFDerivAt f A p)
+    {μ : ℂ} (hμ : Polynomial.aeval μ (A : E →ₗ[ℝ] E).charpoly = 0) (hre : 0 < μ.re) :
+    ∃ ε > 0, ∀ δ > 0, ∃ x₀ ∈ Ω, ‖x₀ - p‖ < δ ∧ ∃ J γ, AMax f Ω 0 x₀ J γ ∧
+      ¬ (Ici 0 ⊆ J ∧ ∀ t, 0 ≤ t → ‖γ t - p‖ ≤ ε) := by
+  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
+  obtain ⟨ε, hε, h⟩ := linearisation_unstable_aux hf hfp hA hμ hre
+  obtain ⟨r, hr, hb⟩ := Metric.isOpen_iff.1 hΩ p hp
+  refine ⟨ε, hε, fun δ hδ => ?_⟩
+  obtain ⟨x, hx, H⟩ := h (min δ r) (lt_min hδ hr)
+  have hxΩ : x ∈ Ω := hb (by rw [mem_ball, dist_eq_norm]; exact hx.trans_le (min_le_right _ _))
+  obtain ⟨J, γ, hm⟩ := exists_maximal (t₀ := 0) (x₀ := x) hf ⟨mem_univ _, hxΩ⟩
+  exact ⟨x, hxΩ, hx.trans_le (min_le_left _ _), J, γ, hm, H J γ hm⟩
 
 end Undergrad.ODE

@@ -158,6 +158,22 @@ theorem finrank_solSpace (hI : IsOpen I) (hIc : I.OrdConnected) (hA : Continuous
       exact ⟨⟨fun t => γ t, γ, fun _ => rfl, by simpa using h2⟩, h1⟩
   exact ⟨hbij, (LinearEquiv.ofBijective ev hbij).finrank_eq⟩
 
+omit [FiniteDimensional ℝ E] in
+/-- Entry 83: the solutions of the inhomogeneous system are one particular solution plus the solutions
+of the homogeneous system. -/
+theorem solutions_affine {γ₀ : ℝ → E} (h₀ : ∀ t ∈ I, HasDerivAt γ₀ (A t (γ₀ t) + b t) t)
+    (γ : ℝ → E) : (∀ t ∈ I, HasDerivAt γ (A t (γ t) + b t) t) ↔
+      ∀ t ∈ I, HasDerivAt (γ - γ₀) (A t ((γ - γ₀) t)) t := by
+  constructor
+  · intro h t ht
+    refine ((h t ht).sub (h₀ t ht)).congr_deriv ?_
+    rw [Pi.sub_apply, map_sub]; abel
+  · intro h t ht
+    have h1 := (h t ht).add (h₀ t ht)
+    rw [sub_add_cancel] at h1
+    refine h1.congr_deriv ?_
+    rw [Pi.sub_apply, map_sub]; abel
+
 /-- `R` is the resolvent (fundamental solution) of `x' = A(t) x` on `I`: `R t s` carries the value at
 time `s` of a solution to its value at time `t`. -/
 structure IsResolvent (A : ℝ → E →L[ℝ] E) (I : Set ℝ) (R : ℝ → ℝ → E →L[ℝ] E) : Prop where

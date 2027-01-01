@@ -124,6 +124,26 @@ def companionCLM (a : Fin (n + 1) → E →L[ℝ] E) : (Fin (n + 1) → E) →L[
     then ContinuousLinearMap.proj (φ := fun _ : Fin (n + 1) => E) ⟨i + 1, by omega⟩
     else ∑ k, (a k).comp (ContinuousLinearMap.proj (φ := fun _ : Fin (n + 1) => E) k)
 
+theorem companionCLM_continuousOn {I : Set ℝ} {a : Fin (n + 1) → ℝ → E →L[ℝ] E}
+    (ha : ∀ k, ContinuousOn (a k) I) : ContinuousOn (fun t => companionCLM fun k => a k t) I := by
+  let P : Fin (n + 1) → (Fin (n + 1) → E) →L[ℝ] E := fun k =>
+    ContinuousLinearMap.proj (φ := fun _ : Fin (n + 1) => E) k
+  let J : E →L[ℝ] (Fin (n + 1) → E) :=
+    ContinuousLinearMap.single ℝ (fun _ : Fin (n + 1) => E) (Fin.last n)
+  have hA' : (fun t => companionCLM fun k => a k t) = fun t => companionCLM (fun _ : Fin (n + 1) => (0 : E →L[ℝ] E)) +
+      ∑ k, J ∘L (a k t ∘L P k) := by
+    funext t
+    ext x i
+    by_cases hi : (i : ℕ) < n
+    · have hi' : i ≠ Fin.last n := fun h => by simp [h] at hi
+      simp [J, P, companionCLM, hi, Finset.sum_apply, Pi.single_eq_of_ne hi']
+    · have hi' : i = Fin.last n := Fin.ext (by simp; omega)
+      subst hi'
+      simp [J, P, companionCLM, Finset.sum_apply]
+  rw [hA']
+  exact continuousOn_const.add (continuousOn_finsetSum _ fun k _ =>
+    continuousOn_const.clm_comp ((ha k).clm_comp continuousOn_const))
+
 /-- Entry 86, **linear equations of order `n + 1`**: if the coefficients `aₖ` and `b` are continuous on
 the open interval `I`, then `y⁽ⁿ⁺¹⁾ = ∑ aₖ(t) y⁽ᵏ⁾ + b(t)` has, for any initial data at `t₀ ∈ I`, a
 solution on all of `I`, and it is unique there. -/
@@ -142,24 +162,7 @@ theorem order_linear [FiniteDimensional ℝ E] {I : Set ℝ} (hI : IsOpen I) (hI
     by_cases hi : (i : ℕ) < n
     · simp [ODE.companion, A, B, companionCLM, hi]
     · simp [ODE.companion, A, B, companionCLM, hi, hF]
-  have hA : ContinuousOn A I := by
-    let P : Fin (n + 1) → (Fin (n + 1) → E) →L[ℝ] E := fun k =>
-      ContinuousLinearMap.proj (φ := fun _ : Fin (n + 1) => E) k
-    let J : E →L[ℝ] (Fin (n + 1) → E) :=
-      ContinuousLinearMap.single ℝ (fun _ : Fin (n + 1) => E) (Fin.last n)
-    have hA' : A = fun t => companionCLM (fun _ : Fin (n + 1) => (0 : E →L[ℝ] E)) +
-        ∑ k, J ∘L (a k t ∘L P k) := by
-      funext t
-      ext x i
-      by_cases hi : (i : ℕ) < n
-      · have hi' : i ≠ Fin.last n := fun h => by simp [h] at hi
-        simp [A, J, P, companionCLM, hi, Finset.sum_apply, Pi.single_eq_of_ne hi']
-      · have hi' : i = Fin.last n := Fin.ext (by simp; omega)
-        subst hi'
-        simp [A, J, P, companionCLM, Finset.sum_apply]
-    rw [hA']
-    exact continuousOn_const.add (continuousOn_finsetSum _ fun k _ =>
-      continuousOn_const.clm_comp ((ha k).clm_comp continuousOn_const))
+  have hA : ContinuousOn A I := companionCLM_continuousOn ha
   have hB : ContinuousOn B I := by
     rw [continuousOn_pi]
     intro i
@@ -173,5 +176,54 @@ theorem order_linear [FiniteDimensional ℝ E] {I : Set ℝ} (hI : IsOpen I) (hI
     (fun t ht => by have := hz.companion ht; rw [hAB] at this; exact this) h
     ((funext hz0).trans h0.symm) ht
   simpa using congrFun h3 0
+
+theorem companion_homogeneous (a : Fin (n + 1) → ℝ → E →L[ℝ] E) (t : ℝ) (x : Fin (n + 1) → E) :
+    ODE.companion (fun t x => ∑ k, a k t (x k)) t x = companionCLM (fun k => a k t) x := by
+  funext i
+  by_cases hi : (i : ℕ) < n <;> simp [ODE.companion, companionCLM, hi]
+
+/-- The space of solutions on `I` of the homogeneous equation `y⁽ⁿ⁺¹⁾ = ∑ aₖ(t) y⁽ᵏ⁾`. That its members
+are exactly the solutions is `mem_orderSpace`. -/
+noncomputable def orderSpace (a : Fin (n + 1) → ℝ → E →L[ℝ] E) (I : Set ℝ) :
+    Submodule ℝ (I → E) :=
+  LinearMap.range (((LinearMap.proj (R := ℝ) (φ := fun _ : Fin (n + 1) => E) 0).compLeft I).comp
+    (solSpace (fun t => companionCLM fun k => a k t) I).subtype)
+
+theorem mem_orderSpace {a : Fin (n + 1) → ℝ → E →L[ℝ] E} {I : Set ℝ} (hI : IsOpen I) {u : I → E} :
+    u ∈ orderSpace a I ↔
+      ∃ y : ℝ → E, (∀ t : I, y t = u t) ∧ SolvesOrder (fun t x => ∑ k, a k t (x k)) I y := by
+  constructor
+  · rintro ⟨⟨w, x, h1, h2⟩, rfl⟩
+    refine ⟨fun t => x t 0, fun t => congrFun (h1 t) 0, (companion_solves hI fun t ht => ?_).2⟩
+    rw [companion_homogeneous]; exact h2 t ht
+  · rintro ⟨y, h1, h2⟩
+    refine ⟨⟨fun t k => iteratedDeriv k y t, fun t k => iteratedDeriv k y t, fun _ => rfl,
+      fun t ht => ?_⟩, ?_⟩
+    · have := h2.companion ht
+      rw [companion_homogeneous] at this; exact this
+    · funext t
+      rw [← h1]
+      change iteratedDeriv 0 y t = y t
+      rw [iteratedDeriv_zero]
+
+/-- Entry 86: the solutions of a homogeneous linear equation of order `n + 1` form a space of
+dimension `(n + 1) dim E`, hence `n + 1` for scalar equations. -/
+theorem finrank_orderSpace [FiniteDimensional ℝ E] {I : Set ℝ} (hI : IsOpen I) (hIc : I.OrdConnected)
+    {a : Fin (n + 1) → ℝ → E →L[ℝ] E} (ha : ∀ k, ContinuousOn (a k) I) {t₀ : ℝ} (ht₀ : t₀ ∈ I) :
+    Module.finrank ℝ (orderSpace a I) = (n + 1) * Module.finrank ℝ E := by
+  rw [orderSpace, LinearMap.finrank_range_of_inj,
+    (finrank_solSpace hI hIc (companionCLM_continuousOn ha) ht₀).2, Module.finrank_pi_fintype]
+  · simp
+  · rintro ⟨u, x, h1, h2⟩ ⟨w, z, h3, h4⟩ he
+    have he' : ∀ t ∈ I, x t 0 = z t 0 := fun t ht => by
+      rw [h1 ⟨t, ht⟩, h3 ⟨t, ht⟩]; exact congrFun he ⟨t, ht⟩
+    have hx := (companion_solves (F := fun t x => ∑ k, a k t (x k)) hI fun t ht => by
+      rw [companion_homogeneous]; exact h2 t ht).1
+    have hz := (companion_solves (F := fun t x => ∑ k, a k t (x k)) hI fun t ht => by
+      rw [companion_homogeneous]; exact h4 t ht).1
+    ext t k
+    change u t k = w t k
+    rw [← h1, ← h3, ← hx t t.2 k, ← hz t t.2 k]
+    exact (Filter.eventuallyEq_of_mem (hI.mem_nhds t.2) he').iteratedDeriv_eq k
 
 end Undergrad.ODE

@@ -52,7 +52,7 @@ theorem flow_add (hf : Field (fun _ => f) (univ ×ˢ Ω)) (h : AMax f Ω 0 x₀ 
     (t + s ∈ J ↔ t ∈ J') ∧ (t + s ∈ J → γ (t + s) = γ' t) := by
   simpa using orbit_translate hf h h' hs h'.1.mem h'.1.init.symm t
 
-/-- Equilibria are exactly the constant orbits: a maximal solution that meets a zero of `f` is
+/-- The orbit of an equilibrium is constant: a maximal solution that meets a zero of `f` is
 constant and defined for all times. -/
 theorem equilibrium_const (hf : Field (fun _ => f) (univ ×ˢ Ω)) (h : AMax f Ω t₀ x₀ J γ) {s : ℝ}
     (hs : s ∈ J) (h0 : f (γ s) = 0) : J = univ ∧ ∀ t, γ t = x₀ := by

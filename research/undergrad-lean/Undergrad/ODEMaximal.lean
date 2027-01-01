@@ -273,22 +273,18 @@ theorem exit_compact_right [CompleteSpace E] (hv : Field v D) (h : Maximal v D t
   rw [mem_ball, Real.dist_eq, abs_lt]
   constructor <;> linarith [le_csSup hb ht]
 
-/-- Entry 78, consequence: in finite dimension, a maximal solution that stays bounded on a bounded
-interval, for a field defined on all of `ℝ × E`, does not end there. So if `J` is bounded above,
-the solution is unbounded near the end. -/
-theorem blow_up [FiniteDimensional ℝ E] [CompleteSpace E] (hv : Field v univ)
-    (h : Maximal v univ t₀ x₀ J γ) (hb : BddAbove J) (R : ℝ) :
-    ∃ c ∈ J, ∀ t ∈ J, c < t → R < ‖γ t‖ := by
+/-- Entry 78, consequence: in finite dimension, for a field defined on all of `ℝ × E`, the norm of a
+maximal solution tends to infinity at every finite end of its interval. -/
+theorem blow_up [FiniteDimensional ℝ E] (hv : Field v univ) (h : Maximal v univ t₀ x₀ J γ) {b : ℝ}
+    (hb : b ∈ closure J) (hbJ : b ∉ J) : Tendsto (fun t => ‖γ t‖) (𝓝[J] b) atTop := by
+  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
   haveI : ProperSpace E := FiniteDimensional.proper ℝ E
-  obtain ⟨c, hc, h1⟩ := exit_compact_right hv h hb
-    ((isCompact_Icc (a := t₀) (b := sSup J)).prod (isCompact_closedBall (0 : E) R)) (subset_univ _)
-  refine ⟨max c t₀, ?_, fun t ht hct => ?_⟩
-  · rcases max_choice c t₀ with e | e <;> rw [e]
-    exacts [hc, h.1.mem]
-  · by_contra hcon
-    push Not at hcon
-    exact h1 t ht ((le_max_left _ _).trans_lt hct)
-      ⟨⟨((le_max_right _ _).trans_lt hct).le, le_csSup hb ht⟩, by simpa using hcon⟩
+  refine tendsto_atTop.2 fun R => ?_
+  have h1 := exit_compact hv h hb hbJ
+    ((isCompact_closedBall b 1).prod (isCompact_closedBall (0 : E) R)) (subset_univ _)
+  filter_upwards [h1, mem_nhdsWithin_of_mem_nhds (closedBall_mem_nhds b one_pos)] with t h2 h3
+  by_contra hc
+  exact h2 ⟨h3, by simpa using (not_le.1 hc).le⟩
 
 /-- A `C¹` vector field on an open set satisfies the standing hypothesis `Field`. -/
 theorem Field.of_contDiffOn {f : E → E} {Ω : Set E} (hΩ : IsOpen Ω) (hf : ContDiffOn ℝ 1 f Ω) :

@@ -10,6 +10,7 @@ import Undergrad.AlgebraSpectral
 import Undergrad.Distributions
 import Undergrad.DistributionsCauchy
 import Undergrad.DistributionsConvergence
+import Undergrad.DistributionsDensity
 import Undergrad.DistributionsFunctions
 import Undergrad.DistributionsHeat
 import Undergrad.DistributionsLaplace

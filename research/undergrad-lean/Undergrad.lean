@@ -40,6 +40,9 @@ import Undergrad.Distributions
 import Undergrad.DistributionsCauchy
 import Undergrad.DistributionsConvergence
 import Undergrad.DistributionsDensity
+import Undergrad.DistributionsExtra2Ball
+import Undergrad.DistributionsExtra2Convolution
+import Undergrad.DistributionsExtra2Wave2
 import Undergrad.DistributionsExtraConvolution
 import Undergrad.DistributionsExtraDirichlet
 import Undergrad.DistributionsExtraDuhamel
@@ -78,6 +81,9 @@ import Undergrad.GeometrySymmetry
 import Undergrad.Interpolation
 import Undergrad.Iterative
 import Undergrad.Numerical
+import Undergrad.NumericalExtraImplicit
+import Undergrad.NumericalExtraMultistep
+import Undergrad.NumericalExtraRK4
 import Undergrad.ODEAutonomous
 import Undergrad.ODEDependence
 import Undergrad.ODEDifferentiable

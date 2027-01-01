@@ -37,6 +37,8 @@ def IsTriangleCenter (a b m : ℂ) : Prop :=
 
 /-- `p q r s` is a (nondegenerate) square. -/
 structure IsSquare (p q r s : ℂ) : Prop where
+  /-- opposite sides are equal as vectors (a parallelogram; excludes folded figures with `q = s`) -/
+  parallel : r - s = q - p
   pq_qr : dist p q = dist q r
   qr_rs : dist q r = dist r s
   rs_sp : dist r s = dist s p
@@ -130,7 +132,10 @@ theorem thebault {a b c d p q r s : ℂ} (hpar : b - a = c - d) (hor : 0 < orien
   obtain ⟨s1, s2⟩ := hs.re_im
   have h1 : d.re = c.re - b.re + a.re := by have := congrArg re hpar; simp at this; linarith
   have h2 : d.im = c.im - b.im + a.im := by have := congrArg im hpar; simp at this; linarith
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · apply Complex.ext
+    · simp only [sub_re, p1, q1, r1, s1, h1, h2]; ring
+    · simp only [sub_im, p2, q2, r2, s2, h1, h2]; ring
   · rw [dist_eq_iff, p1, p2, q1, q2, r1, r2, h1, h2]; ring
   · rw [dist_eq_iff, q1, q2, r1, r2, s1, s2, h1, h2]; ring
   · rw [dist_eq_iff, p1, p2, r1, r2, s1, s2, h1, h2]; ring
@@ -207,8 +212,7 @@ theorem napoleon {a b c p q r : ℂ} (hp : IsTriangleCenter a b p) (hq : IsTrian
     · simp only [add_re, p1, q1, r1]; ring
     · simp only [add_im, p2, q2, r2]; ring
 
-/-- The outer Napoleon triangle of a nondegenerate triangle is nondegenerate: three times its squared side is half the
-sum of the squares of the sides of `a b c` plus `√3` times twice the area. -/
+/-- The outer Napoleon triangle of a nondegenerate triangle is nondegenerate. -/
 theorem napoleon_ne {a b c p q : ℂ} (hor : 0 < orient a b c) (hp : IsTriangleCenter a b p)
     (hq : IsTriangleCenter b c q) : p ≠ q := by
   obtain ⟨p1, p2⟩ := hp.re_im

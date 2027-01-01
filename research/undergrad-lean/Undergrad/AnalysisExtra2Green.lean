@@ -450,20 +450,123 @@ theorem green_comp (hx : x₁ ≤ x₂) (hy : y₁ ≤ y₂) (hV : IsOpen V) (hR
   · exact intervalIntegral.integral_congr fun y h ↦
       hv x₁ (left_mem_Icc.2 hx) y (by rwa [uIcc_of_ge hy] at h)
 
-/-- Entry 93. **Green's theorem for the image of a rectangle** `R` by a `C^2` map `Φ` which is injective on `R` and
-whose jacobian is nonnegative there (for instance an orientation preserving `C^2` diffeomorphism): the integral
-of `P dx + Q dy` along the boundary of `Φ(R)` is the double integral of `∂Q/∂x - ∂P/∂y` over `Φ(R)`. -/
+/-- Entry 93. **Green's theorem for the image of a rectangle** `R` by a `C^2` map `Φ` which is injective and has a
+nonnegative jacobian in the interior of `R` (for instance an orientation preserving `C^2` diffeomorphism, or
+polar coordinates): the integral of `P dx + Q dy` along the image of the boundary of `R` is the double integral of
+`∂Q/∂x - ∂P/∂y` over `Φ(R)`. -/
 theorem green_image (hx : x₁ ≤ x₂) (hy : y₁ ≤ y₂) (hV : IsOpen V) (hRV : Icc x₁ x₂ ×ˢ Icc y₁ y₂ ⊆ V)
     (hΦ : ContDiffOn ℝ 2 Φ V) (hU : IsOpen U) (hVU : MapsTo Φ V U) (hP : ContDiffOn ℝ 1 P U)
-    (hQ : ContDiffOn ℝ 1 Q U) (hinj : InjOn Φ (Icc x₁ x₂ ×ˢ Icc y₁ y₂))
-    (hJ : ∀ z ∈ Icc x₁ x₂ ×ˢ Icc y₁ y₂, 0 ≤ jacobian Φ z) :
+    (hQ : ContDiffOn ℝ 1 Q U) (hinj : InjOn Φ (Ioo x₁ x₂ ×ˢ Ioo y₁ y₂))
+    (hJ : ∀ z ∈ Ioo x₁ x₂ ×ˢ Ioo y₁ y₂, 0 ≤ jacobian Φ z) :
     boundaryIntegral P Q Φ x₁ x₂ y₁ y₂ = ∫ z in Φ '' (Icc x₁ x₂ ×ˢ Icc y₁ y₂), curl P Q z := by
-  have hm : MeasurableSet (Icc x₁ x₂ ×ˢ Icc y₁ y₂) := measurableSet_Icc.prod measurableSet_Icc
-  rw [green_comp hx hy hV hRV hΦ hU hVU hP hQ, integral_image_eq_integral_abs_det_fderiv_smul volume hm
-    (fun z hz ↦ ((hΦ.differentiableOn two_ne_zero).differentiableAt
-      (hV.mem_nhds (hRV hz))).hasFDerivAt.hasFDerivWithinAt) hinj]
-  refine setIntegral_congr_fun hm fun z hz ↦ ?_
+  rw [green_comp hx hy hV hRV hΦ hU hVU hP hQ]
+  have hsub : Ioo x₁ x₂ ×ˢ Ioo y₁ y₂ ⊆ Icc x₁ x₂ ×ˢ Icc y₁ y₂ :=
+    prod_mono Ioo_subset_Icc_self Ioo_subset_Icc_self
+  have hae : (Ioo x₁ x₂ ×ˢ Ioo y₁ y₂ : Set (ℝ × ℝ)) =ᵐ[volume] Icc x₁ x₂ ×ˢ Icc y₁ y₂ := by
+    rw [Measure.volume_eq_prod]; exact Measure.set_prod_ae_eq Ioo_ae_eq_Icc Ioo_ae_eq_Icc
+  have hd : ∀ z ∈ V, DifferentiableAt ℝ Φ z := fun z hz =>
+    (hΦ.differentiableOn (by norm_num) z hz).differentiableAt (hV.mem_nhds hz)
+  have hnull : volume (Φ '' (Icc x₁ x₂ ×ˢ Icc y₁ y₂ \ Ioo x₁ x₂ ×ˢ Ioo y₁ y₂)) = 0 :=
+    addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero volume
+      (fun z hz => (hd z (hRV hz.1)).differentiableWithinAt) (ae_eq_set.1 hae).2
+  have him : Φ '' (Ioo x₁ x₂ ×ˢ Ioo y₁ y₂) =ᵐ[volume] Φ '' (Icc x₁ x₂ ×ˢ Icc y₁ y₂) :=
+    ae_eq_set.2 ⟨by rw [diff_eq_empty.2 (image_mono hsub)]; exact measure_empty,
+      measure_mono_null (subset_image_sdiff _ _ _) hnull⟩
+  rw [← setIntegral_congr_set hae, ← setIntegral_congr_set him,
+    integral_image_eq_integral_abs_det_fderiv_smul volume (measurableSet_Ioo.prod measurableSet_Ioo)
+      (fun z hz => (hd z (hRV (hsub hz))).hasFDerivAt.hasFDerivWithinAt) hinj]
+  refine setIntegral_congr_fun (measurableSet_Ioo.prod measurableSet_Ioo) fun z hz => ?_
   simp only [jacobian_eq_det, abs_of_nonneg (hJ z hz), smul_eq_mul, mul_comm]
+
+/-- Polar coordinates around `c`. -/
+noncomputable def polarAt (c : ℝ × ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
+  (c.1 + p.1 * Real.cos p.2, c.2 + p.1 * Real.sin p.2)
+
+/-- The closed disc with centre `c` and radius `R`. -/
+def disc (c : ℝ × ℝ) (R : ℝ) : Set (ℝ × ℝ) := {z | (z.1 - c.1) ^ 2 + (z.2 - c.2) ^ 2 ≤ R ^ 2}
+
+theorem contDiff_polarAt (c : ℝ × ℝ) : ContDiff ℝ 2 (polarAt c) := by
+  unfold polarAt; fun_prop
+
+theorem jacobian_polarAt (c z : ℝ × ℝ) : jacobian (polarAt c) z = z.1 := by
+  have h1 : HasFDerivAt (fun p : ℝ × ℝ ↦ p.1) (ContinuousLinearMap.fst ℝ ℝ ℝ) z := hasFDerivAt_fst
+  have h2 : HasFDerivAt (fun p : ℝ × ℝ ↦ p.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) z := hasFDerivAt_snd
+  have h := ((h1.mul h2.cos).const_add c.1).prodMk ((h1.mul h2.sin).const_add c.2)
+  have h' : fderiv ℝ (polarAt c) z = _ := h.fderiv
+  rw [jacobian, h']
+  simp
+  linear_combination z.1 * Real.sin_sq_add_cos_sq z.2
+
+theorem image_polarAt (c : ℝ × ℝ) {R : ℝ} (hR : 0 ≤ R) :
+    polarAt c '' (Icc 0 R ×ˢ Icc 0 (2 * Real.pi)) = disc c R := by
+  ext ⟨x, y⟩
+  simp only [mem_image, mem_prod, mem_Icc, Prod.exists, polarAt, Prod.mk.injEq, disc, mem_setOf_eq]
+  constructor
+  · rintro ⟨r, t, ⟨⟨h0, h1⟩, -⟩, rfl, rfl⟩
+    have : (c.1 + r * Real.cos t - c.1) ^ 2 + (c.2 + r * Real.sin t - c.2) ^ 2 = r ^ 2 := by
+      linear_combination r ^ 2 * Real.sin_sq_add_cos_sq t
+    rw [this]; gcongr
+  · intro h
+    let w : ℂ := ⟨x - c.1, y - c.2⟩
+    have hw : ‖w‖ ^ 2 = (x - c.1) ^ 2 + (y - c.2) ^ 2 := by
+      rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]; ring
+    have hre : ‖w‖ * Real.cos w.arg = x - c.1 := Complex.norm_mul_cos_arg w
+    have him : ‖w‖ * Real.sin w.arg = y - c.2 := Complex.norm_mul_sin_arg w
+    have hle : ‖w‖ ≤ R := by
+      refine (sq_le_sq₀ (norm_nonneg _) hR).1 ?_
+      rw [hw]; exact h
+    have hpi := Real.pi_pos
+    rcases le_total 0 w.arg with ha | ha
+    · exact ⟨‖w‖, w.arg, ⟨⟨norm_nonneg _, hle⟩, ha, by linarith [Complex.arg_le_pi w]⟩,
+        by rw [hre]; ring, by rw [him]; ring⟩
+    · refine ⟨‖w‖, w.arg + 2 * Real.pi, ⟨⟨norm_nonneg _, hle⟩,
+        by linarith [Complex.neg_pi_lt_arg w], by linarith⟩, ?_, ?_⟩
+      · rw [Real.cos_add_two_pi, hre]; ring
+      · rw [Real.sin_add_two_pi, him]; ring
+
+theorem injOn_polarAt (c : ℝ × ℝ) (R : ℝ) :
+    InjOn (polarAt c) (Ioo 0 R ×ˢ Ioo 0 (2 * Real.pi)) := by
+  rintro ⟨r, t⟩ ⟨⟨hr, -⟩, ht0, ht1⟩ ⟨r', t'⟩ ⟨⟨hr', -⟩, ht0', ht1'⟩ h
+  simp only [polarAt, Prod.mk.injEq, add_right_inj] at h hr hr' ht0 ht1 ht0' ht1'
+  obtain ⟨h1, h2⟩ := h
+  have hrr : r = r' := by
+    refine (sq_eq_sq₀ hr.le hr'.le).1 ?_
+    have a := Real.sin_sq_add_cos_sq t
+    have b := Real.sin_sq_add_cos_sq t'
+    calc r ^ 2 = (r * Real.cos t) ^ 2 + (r * Real.sin t) ^ 2 := by linear_combination -r ^ 2 * a
+      _ = r' ^ 2 := by rw [h1, h2]; linear_combination r' ^ 2 * b
+  subst hrr
+  have hc := mul_left_cancel₀ hr.ne' h1
+  have hs := mul_left_cancel₀ hr.ne' h2
+  have hd : Real.cos (t - t') = 1 := by
+    rw [Real.cos_sub, hc, hs]; linear_combination Real.sin_sq_add_cos_sq t'
+  have := (Real.cos_eq_one_iff_of_lt_of_lt (by linarith) (by linarith)).1 hd
+  rw [sub_eq_zero.1 this]
+
+/-- Entry 93. **Green's theorem for a disc**: the integral of `P dx + Q dy` along the circle with centre `c` and
+radius `R`, run once counterclockwise, is the double integral of `∂Q/∂x - ∂P/∂y` over the closed disc. -/
+theorem green_disc (c : ℝ × ℝ) {R : ℝ} (hR : 0 ≤ R) (hU : IsOpen U) (hD : disc c R ⊆ U)
+    (hP : ContDiffOn ℝ 1 P U) (hQ : ContDiffOn ℝ 1 Q U) :
+    pathIntegral P Q (fun t ↦ (c.1 + R * Real.cos t, c.2 + R * Real.sin t)) 0 (2 * Real.pi) =
+      ∫ z in disc c R, curl P Q z := by
+  have him := image_polarAt c hR
+  have h := green_image (Φ := polarAt c) (V := polarAt c ⁻¹' U) hR (by positivity : (0 : ℝ) ≤ 2 * Real.pi)
+    (hU.preimage (contDiff_polarAt c).continuous)
+    (fun z hz ↦ hD (him ▸ mem_image_of_mem _ hz)) (contDiff_polarAt c).contDiffOn hU
+    (mapsTo_preimage _ _) hP hQ (injOn_polarAt c R)
+    (fun z hz ↦ by rw [jacobian_polarAt]; exact hz.1.1.le)
+  rw [him] at h
+  rw [← h, boundaryIntegral]
+  have e1 : (fun x ↦ polarAt c (x, 2 * Real.pi)) = fun x ↦ polarAt c (x, 0) := by
+    funext x; simp [polarAt]
+  have e2 : pathIntegral P Q (fun y ↦ polarAt c (0, y)) (2 * Real.pi) 0 = 0 := by
+    have : (fun y ↦ polarAt c (0, y)) = fun _ ↦ c := by funext y; simp [polarAt]
+    rw [this]; simp [pathIntegral, form]
+  have e3 : pathIntegral P Q (fun x ↦ polarAt c (x, 0)) R 0 =
+      -pathIntegral P Q (fun x ↦ polarAt c (x, 0)) 0 R := intervalIntegral.integral_symm _ _
+  rw [e1, e2, e3]
+  simp only [polarAt]
+  ring
 
 end Image
 

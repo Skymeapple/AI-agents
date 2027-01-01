@@ -26,7 +26,8 @@ def Attracts (A : E →L[ℝ] E) (l l' : Filter ℝ) : Prop :=
 /-- `γ` reaches `0` with a limit direction: `γ / ‖γ‖` has a limit. -/
 def HasLimitDirection (γ : ℝ → E) (l : Filter ℝ) : Prop := ∃ v, Tendsto (fun t => ‖γ t‖⁻¹ • γ t) l (𝓝 v)
 
-/-- `γ` turns around `0` infinitely many times: it goes again and again to both sides of every line through `0`. -/
+/-- `γ` goes again and again to both sides of every line through `0` (this is how "it turns around `0` infinitely
+many times" is expressed here). -/
 def Spirals (γ : ℝ → E) (l : Filter ℝ) : Prop :=
   ∀ ℓ : E →L[ℝ] ℝ, ℓ ≠ 0 → (∃ᶠ t in l, 0 < ℓ (γ t)) ∧ ∃ᶠ t in l, ℓ (γ t) < 0
 
@@ -730,7 +731,8 @@ structure IsHyperbolicEquilibrium [FiniteDimensional ℝ E] (f : E → E) (p : E
   zero : f p = 0
   hyperbolic : ∀ μ : ℂ, Polynomial.aeval μ (fderiv ℝ f p : E →ₗ[ℝ] E).charpoly = 0 → μ.re ≠ 0
 
-/-- Entry 80. An equilibrium `p` of `f` is of type `P` if the linearized system at `p` has the portrait `P`. -/
+/-- Entry 80. `p` is an equilibrium of `f` and the linearized system at `p` has the portrait `P`. For a centre this
+says nothing about the nonlinear system. -/
 def HasPortraitAt (f : E → E) (p : E) (P : Portrait) : Prop := f p = 0 ∧ P.Holds (fderiv ℝ f p)
 
 theorem re_neg_of_stable [FiniteDimensional ℝ E] (h2 : finrank ℝ E = 2) (hd : 0 < detOf A) (ht : trOf A < 0) {μ : ℂ}
@@ -801,7 +803,7 @@ theorem hyperbolic_portrait [FiniteDimensional ℝ E] (h2 : finrank ℝ E = 2) {
 /-- Entry 80. **The nonlinear system near an equilibrium of a given type.** At a stable node or a stable focus of
 the linearization, the solutions of `x' = f x` which start close to `p` exist for all `t ≥ 0` and tend to `p`
 exponentially. At an unstable node, an unstable focus or a saddle, `p` is unstable: some solutions which start
-arbitrarily close to `p` leave a fixed ball. -/
+arbitrarily close to `p` leave a fixed ball or do not exist for all `t ≥ 0`. -/
 theorem portrait_stability (h2 : finrank ℝ E = 2) {f : E → E} {Ω : Set E}
     (hf : Field (fun _ => f) (univ ×ˢ Ω)) (hΩ : IsOpen Ω) {p : E} (hp : p ∈ Ω)
     (hd : DifferentiableAt ℝ f p) :

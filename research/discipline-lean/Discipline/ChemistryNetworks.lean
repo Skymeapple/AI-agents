@@ -304,6 +304,72 @@ theorem horn_jackson_lyapunov (hk : ∀ r, 0 < k r) (hcp : ∀ i, 0 < c i) (hc :
     have h := dissipation_nonpos hk hcp hc (hp t ht)
     exact ⟨_, hd t ht, h.1, fun hne => lt_of_le_of_ne h.1 fun h' => hne (h.2.1.1 h')⟩
 
+/-- Each summand of the pseudo-Helmholtz function is nonnegative and grows at least linearly. -/
+theorem helmholtz_term_ge {c x : ℝ} (hc : 0 < c) (hx : 0 < x) :
+    0 ≤ x * (Real.log x - Real.log c - 1) + c ∧
+    x ≤ x * (Real.log x - Real.log c - 1) + c + c * Real.exp 1 := by
+  have key : ∀ s : ℝ, s * x - c * Real.exp s ≤ x * (Real.log x - Real.log c - 1) := fun s => by
+    have h := mul_le_mul_of_nonneg_left
+      (Real.add_one_le_exp (s - (Real.log x - Real.log c))) hx.le
+    rw [Real.exp_sub, Real.exp_sub, Real.exp_log hx, Real.exp_log hc,
+      show x * (Real.exp s / (x / c)) = c * Real.exp s by field_simp] at h
+    linarith
+  have h0 := key 0
+  have h1 := key 1
+  rw [Real.exp_zero] at h0
+  constructor <;> linarith
+
+/-- Sublevel sets of the pseudo-Helmholtz function in the open orthant are bounded. -/
+theorem le_helmholtz (hcp : ∀ i, 0 < c i) (hx : ∀ i, 0 < x i) (i : ι) :
+    x i ≤ helmholtz c x + c i * Real.exp 1 := by
+  have h1 := Finset.single_le_sum (s := Finset.univ)
+    (f := fun i => x i * (Real.log (x i) - Real.log (c i) - 1) + c i)
+    (fun i _ => (helmholtz_term_ge (hcp i) (hx i)).1) (Finset.mem_univ i)
+  have h2 := (helmholtz_term_ge (hcp i) (hx i)).2
+  simp only [helmholtz] at h1 ⊢
+  linarith
+
+/-- Entry 23, **Horn-Jackson theorem, global solutions**: for a mass action system with a positive
+complex balanced state there is, from every positive initial state, exactly one solution on `[0, ∞)`;
+it stays positive and bounded. So `horn_jackson_lyapunov` applies to a solution through every positive
+state. -/
+theorem horn_jackson_global (hk : ∀ r, 0 < k r) (hcp : ∀ i, 0 < c i) (hc : ComplexBalanced N k c)
+    {x₀ : ι → ℝ} (h0 : ∀ i, 0 < x₀ i) :
+    ∃ x, x 0 = x₀ ∧ IsSol (N.field (N.massAction k)) x ∧
+      (∀ t, 0 ≤ t → ∀ i, 0 < x t i ∧ x t i ≤ helmholtz c x₀ + c i * Real.exp 1) ∧
+      ∀ y, y 0 = x₀ → IsSol (N.field (N.massAction k)) y → ∀ t, 0 ≤ t → y t = x t := by
+  have hf : ContDiff ℝ 1 (N.field (N.massAction k)) := by
+    rw [contDiff_pi]
+    intro i
+    simp only [N.field_apply, massAction]
+    fun_prop
+  -- a priori bounds on a finite interval
+  have bd : ∀ (b : ℝ) (x : ℝ → ι → ℝ), 0 ≤ b → x 0 = x₀ →
+      (∀ t ∈ Icc 0 b, HasDerivWithinAt x (N.field (N.massAction k) (x t)) (Icc 0 b) t) →
+      ∀ i, 0 < x b i ∧ x b i ≤ helmholtz c x₀ + c i * Real.exp 1 := by
+    intro b x hb hx0 hx i
+    have hp := positive N hk hx (by rwa [hx0])
+    have hd := fun t ht => helmholtz_hasDerivWithinAt (c := c) (hx t ht) (hp t ht)
+    have hanti : AntitoneOn (fun t => helmholtz c (x t)) (Icc 0 b) := by
+      refine antitoneOn_of_deriv_nonpos (convex_Icc _ _) (fun t ht => (hd t ht).continuousWithinAt)
+        (fun t ht => ((hd t (interior_subset ht)).mono interior_subset).differentiableWithinAt)
+        (fun t ht => ?_)
+      rw [interior_Icc] at ht
+      rw [((hd t (Ioo_subset_Icc_self ht)).hasDerivAt (Icc_mem_nhds ht.1 ht.2)).deriv]
+      exact (dissipation_nonpos hk hcp hc (hp t (Ioo_subset_Icc_self ht))).1
+    have h1 := hanti ⟨le_rfl, hb⟩ ⟨hb, le_rfl⟩ hb
+    simp only [hx0] at h1
+    have h2 := le_helmholtz hcp (hp b ⟨hb, le_rfl⟩) i
+    exact ⟨hp b ⟨hb, le_rfl⟩ i, by linarith⟩
+  obtain ⟨x, hx0, hx⟩ := exists_isSol hf x₀
+    (C := univ.pi fun i => Icc 0 (helmholtz c x₀ + c i * Real.exp 1))
+    (isCompact_univ_pi fun _ => isCompact_Icc) fun b _ x hx0 hx t ht i _ => by
+      have := bd t x ht.1 hx0
+        (fun u hu => (hx u ⟨hu.1, hu.2.trans_lt ht.2⟩).hasDerivWithinAt) i
+      exact ⟨this.1.le, this.2⟩
+  exact ⟨x, hx0, hx, fun t ht => bd t x ht hx0 fun u hu => (hx u hu.1).mono Icc_subset_Ici_self,
+    fun y hy0 hy => IsSol.unique hf hy hx (by rw [hx0, hy0])⟩
+
 /-- Linear growth of `c e^m - u m`. -/
 theorem exp_sub_linear_ge {c u : ℝ} (hc : 0 < c) (hu : 0 < u) (m : ℝ) :
     u * |m| - |2 * u * (1 - Real.log (2 * u / c))| ≤ c * Real.exp m - u * m := by

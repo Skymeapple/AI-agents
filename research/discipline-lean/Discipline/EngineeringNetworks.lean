@@ -20,7 +20,7 @@ variable (N : Network V) (B : Set V) (g : V → ℝ)
 
 /-- Kirchhoff's laws for the potential `v` and the currents `i x y` from `x` to `y`, when the potential is
 held at `g` on the boundary nodes `B`. The voltage law is built in, since voltages are differences of a
-potential. -/
+potential; `Network.Laws` below states it for the edge voltages. -/
 structure Network.Kirchhoff (v : V → ℝ) (i : V → V → ℝ) : Prop where
   boundary : ∀ x ∈ B, v x = g x
   ohm : ∀ x y, i x y = N.c x y * (v x - v y)
@@ -162,5 +162,90 @@ theorem least_power (hG : N.G.Connected) (hB : B.Nonempty) {v : V → ℝ} {i : 
   have h4 := const_of_power hG (show N.power (u - v) = 0 by linarith) x b
   rw [h2 b hb] at h4
   exact sub_eq_zero.1 h4
+
+/-! ## The voltage law round closed walks -/
+
+/-- The sum of the voltages `e` along a walk. -/
+def voltage {G : SimpleGraph V} (e : V → V → ℝ) {x y : V} (w : G.Walk x y) : ℝ :=
+  (w.darts.map fun d => e d.fst d.snd).sum
+
+omit [Fintype V] in
+/-- The voltage of differences of a potential along a walk is the difference between its ends. -/
+theorem voltage_potential {G : SimpleGraph V} {e : V → V → ℝ} {v : V → ℝ}
+    (h : ∀ x y, G.Adj x y → e x y = v x - v y) {x y : V} (w : G.Walk x y) :
+    voltage e w = v x - v y := by
+  induction w with
+  | nil => simp [voltage]
+  | cons hxy p ih =>
+    unfold voltage at ih ⊢
+    rw [SimpleGraph.Walk.darts_cons, List.map_cons, List.sum_cons, ih, h _ _ hxy]; ring
+
+omit [Fintype V] in
+/-- Entry 55, **the voltage law gives a potential**: if the edge voltages of a connected graph sum to zero
+round every closed walk, they are the differences of a potential. -/
+theorem exists_potential {G : SimpleGraph V} (hG : G.Connected) {e : V → V → ℝ}
+    (kvl : ∀ x (w : G.Walk x x), voltage e w = 0) :
+    ∃ v : V → ℝ, ∀ x y, G.Adj x y → e x y = v x - v y := by
+  obtain ⟨o⟩ := hG.nonempty
+  have p : ∀ x, G.Walk x o := fun x => (hG.preconnected x o).some
+  refine ⟨fun x => voltage e (p x), fun x y h => ?_⟩
+  have a := kvl o ((p x).reverse.append (.cons h (p y)))
+  have b := kvl o ((p x).reverse.append (p x))
+  simp only [voltage, SimpleGraph.Walk.darts_append, List.map_append, List.sum_append,
+    SimpleGraph.Walk.darts_cons, List.map_cons, List.sum_cons] at a b ⊢
+  linarith
+
+/-- Kirchhoff's laws for the edge voltages `e` and the currents `i`, when sources hold the boundary nodes
+`B` at the potentials `g`: the voltages sum to zero round every closed walk, and to the prescribed
+difference along every walk between boundary nodes. -/
+structure Network.Laws (N : Network V) (B : Set V) (g : V → ℝ) (e i : V → V → ℝ) : Prop where
+  /-- voltages are recorded on the edges only -/
+  edges : ∀ x y, ¬ N.G.Adj x y → e x y = 0
+  closed : ∀ x (w : N.G.Walk x x), voltage e w = 0
+  boundary : ∀ x ∈ B, ∀ y ∈ B, ∀ w : N.G.Walk x y, voltage e w = g x - g y
+  ohm : ∀ x y, i x y = N.c x y * e x y
+  current : ∀ x ∉ B, ∑ y, i x y = 0
+
+/-- Entry 55, **Kirchhoff's laws for edge voltages** have exactly one solution on a finite connected
+network with a nonempty set of nodes at prescribed potentials. -/
+theorem laws_unique (hG : N.G.Connected) (hB : B.Nonempty) (g : V → ℝ) :
+    ∃! s : (V → V → ℝ) × (V → V → ℝ), N.Laws B g s.1 s.2 := by
+  classical
+  obtain ⟨⟨v, i⟩, hv, huniq⟩ := kirchhoff_unique (N := N) hG hB g
+  simp only at hv
+  let e : V → V → ℝ := fun x y => if N.G.Adj x y then v x - v y else 0
+  have he : ∀ x y, N.G.Adj x y → e x y = v x - v y := fun x y h => if_pos h
+  refine ⟨(e, i), ⟨fun x y h => if_neg h, fun x w => ?_, fun x hx y hy w => ?_, fun x y => ?_,
+    hv.current⟩, ?_⟩
+  · rw [voltage_potential he, sub_self]
+  · rw [voltage_potential he, hv.boundary x hx, hv.boundary y hy]
+  · change i x y = N.c x y * e x y
+    rw [hv.ohm]
+    by_cases h : N.G.Adj x y
+    · rw [he x y h]
+    · rw [N.zero x y h, zero_mul, zero_mul]
+  · rintro ⟨e', i'⟩ h
+    change N.Laws B g e' i' at h
+    obtain ⟨v₀, hv₀⟩ := exists_potential hG h.closed
+    obtain ⟨b, hb⟩ := hB
+    have hv₁ : ∀ x y, N.G.Adj x y → e' x y = (v₀ x + (g b - v₀ b)) - (v₀ y + (g b - v₀ b)) :=
+      fun x y hxy => by rw [hv₀ x y hxy]; ring
+    have h1 := huniq (fun x => v₀ x + (g b - v₀ b), i') ⟨fun x hx => by
+      obtain ⟨w⟩ := hG.preconnected x b
+      have h2 := h.boundary x hx b hb w
+      rw [voltage_potential hv₀] at h2
+      simp only; linarith, fun x y => by
+      change i' x y = N.c x y * ((v₀ x + (g b - v₀ b)) - (v₀ y + (g b - v₀ b)))
+      rw [h.ohm]
+      by_cases hxy : N.G.Adj x y
+      · rw [hv₁ x y hxy]
+      · rw [N.zero x y hxy, zero_mul, zero_mul], h.current⟩
+    obtain ⟨h2, h3⟩ := Prod.mk.inj h1
+    refine Prod.ext (funext fun x => funext fun y => ?_) h3
+    by_cases hxy : N.G.Adj x y
+    · change e' x y = e x y
+      rw [hv₁ x y hxy, he x y hxy, ← h2]
+    · change e' x y = e x y
+      rw [h.edges x y hxy]; exact (if_neg hxy).symm
 
 end Discipline.Resistors

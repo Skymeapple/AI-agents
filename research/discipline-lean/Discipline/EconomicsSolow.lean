@@ -39,6 +39,24 @@ theorem cobbDouglas {α : ℝ} (h0 : 0 < α) (h1 : α < 1) : Neoclassical fun k 
     filter_upwards [eventually_gt_atTop 0] with k hk
     rw [(Real.hasDerivAt_rpow_const (Or.inl (ne_of_gt hk))).deriv, neg_sub]
 
+/-- Entry 62, **capital per effective worker**: let capital obey `K' = s F(K, A L) - δ K`, let technology
+and labour grow at the rates `g` and `n`, and let `F` have constant returns to scale. Then `k = K / (A L)`
+obeys `k' = s f(k) - (n + g + δ) k` with `f(k) = F(k, 1)`. -/
+theorem per_effective_worker {F : ℝ → ℝ → ℝ} (hF : ∀ c K N, 0 < c → F (c * K) (c * N) = c * F K N)
+    {s δ n g t : ℝ} {K A L : ℝ → ℝ} (hA0 : 0 < A t) (hL0 : 0 < L t)
+    (hK : HasDerivAt K (s * F (K t) (A t * L t) - δ * K t) t)
+    (hA : HasDerivAt A (g * A t) t) (hL : HasDerivAt L (n * L t) t) :
+    HasDerivAt (fun t => K t / (A t * L t))
+      (s * F (K t / (A t * L t)) 1 - (n + g + δ) * (K t / (A t * L t))) t := by
+  have hN : 0 < A t * L t := mul_pos hA0 hL0
+  have h1 := hF (A t * L t) (K t / (A t * L t)) 1 hN
+  rw [mul_div_cancel₀ _ hN.ne', mul_one] at h1
+  refine (hK.div (hA.mul hL) hN.ne').congr_deriv ?_
+  simp only [Pi.mul_apply]
+  rw [h1]
+  field_simp
+  ring
+
 variable {f : ℝ → ℝ} (hf : Neoclassical f)
 include hf
 

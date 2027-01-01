@@ -250,4 +250,87 @@ theorem attack_rate {R₀ : ℝ} (h0 : 0 < R₀) :
       (by rw [one_mul, sub_sub_cancel, e'])
     linarith
 
+/-- Entry 29, **the attack rate is the limit of the final size for few initial infections**: consider
+epidemics in a population of size `1` with a fraction `ε` infected and `1 - ε` susceptible at time `0`,
+and let `x ε` be the final number of susceptibles (the limit of `S` at infinity, see `final_size`). As
+`ε → 0`, the fraction `1 - x ε` ever infected tends to the solution `z ∈ (0, 1)` of the attack rate
+equation if `R₀ = β / g > 1`, and to `0` if `R₀ ≤ 1`. -/
+theorem attack_rate_limit (hβ : 0 < β) (hg : 0 < g) {z : ℝ}
+    (hz : (1 < β / g ∧ z ∈ Ioo 0 1 ∧ 1 - z = Real.exp (-(β / g) * z)) ∨ (β / g ≤ 1 ∧ z = 0))
+    {S I R : ℝ → ℝ → ℝ} {x : ℝ → ℝ}
+    (h : ∀ ε ∈ Ioo 0 1, Model β g (S ε) (I ε) (R ε) ∧ S ε 0 = 1 - ε ∧ I ε 0 = ε ∧ R ε 0 = 0)
+    (hx : ∀ ε ∈ Ioo 0 1, Tendsto (S ε) atTop (𝓝 (x ε))) :
+    Tendsto (fun ε => 1 - x ε) (𝓝[>] 0) (𝓝 z) := by
+  set ρ := β / g with hρd
+  have hρ : 0 < ρ := div_pos hβ hg
+  -- strict convexity of the exponential
+  have conv : ∀ a b, 0 < a → a < b →
+      b * Real.exp (-ρ * a) < a * Real.exp (-ρ * b) + (b - a) := by
+    intro a b ha hab
+    have hb : 0 < b := ha.trans hab
+    have hc := strictConvexOn_exp.2 (mem_univ (-ρ * b)) (mem_univ 0)
+      (by nlinarith [mul_pos hρ hb] : -ρ * b ≠ 0) (div_pos ha hb)
+      (div_pos (sub_pos.2 hab) hb) (by field_simp; ring)
+    simp only [smul_eq_mul, mul_zero, add_zero, Real.exp_zero, mul_one] at hc
+    rw [show a / b * (-ρ * b) = -ρ * a by field_simp] at hc
+    have := mul_lt_mul_of_pos_left hc hb
+    rwa [mul_add, ← mul_assoc, mul_div_cancel₀ _ hb.ne', mul_div_cancel₀ _ hb.ne'] at this
+  have z0 : 0 ≤ z := by rcases hz with h | h; exacts [h.2.1.1.le, h.2.ge]
+  -- beyond `z` the function `1 - w - e^{-ρ w}` is negative
+  have above : ∀ w, z < w → 1 - w - Real.exp (-ρ * w) < 0 := by
+    intro w hw
+    rcases hz with ⟨-, hz, e⟩ | ⟨h1, rfl⟩
+    · have := conv z w hz.1 hw
+      rw [← e] at this
+      have h3 : 0 < z * (Real.exp (-ρ * w) - (1 - w)) := by linarith
+      have := pos_of_mul_pos_right h3 hz.1.le
+      linarith
+    · have := Real.add_one_lt_exp (show -ρ * w ≠ 0 by nlinarith [mul_pos hρ hw])
+      nlinarith
+  -- the equation for the final size
+  have eq : ∀ ε ∈ Ioo (0 : ℝ) 1, 0 < x ε ∧ x ε < 1 ∧
+      x ε = (1 - ε) * Real.exp (-ρ * (1 - x ε)) := by
+    intro ε hε
+    obtain ⟨hm, e1, e2, e3⟩ := h ε hε
+    obtain ⟨-, y, hy, -, ⟨hy1, hy2⟩, -⟩ := final_size hβ hg hm (by rw [e1]; linarith [hε.2])
+      (by rw [e2]; exact hε.1) e3.ge
+    rw [e1, e2, sub_add_cancel] at hy1 hy2
+    rw [tendsto_nhds_unique (hx ε hε) hy]
+    exact ⟨hy1.1, hy1.2, hy2⟩
+  have low : ∀ ε ∈ Ioo (0 : ℝ) 1, z ≤ 1 - x ε := by
+    intro ε hε
+    obtain ⟨a1, a2, a3⟩ := eq ε hε
+    by_contra hlt
+    push Not at hlt
+    rcases hz with ⟨-, hz, e⟩ | ⟨-, rfl⟩
+    · have := conv _ z (sub_pos.2 a2) hlt
+      rw [← e] at this
+      have h3 : 0 < z * (x ε - Real.exp (-ρ * (1 - x ε))) := by linarith
+      have h4 := pos_of_mul_pos_right h3 hz.1.le
+      have h5 := mul_pos hε.1 (Real.exp_pos (-ρ * (1 - x ε)))
+      linarith
+    · linarith
+  rw [Metric.tendsto_nhdsWithin_nhds]
+  intro η hη
+  -- a uniform negative bound on `[z + η, 1]`
+  obtain ⟨m, hm, hmb⟩ : ∃ m > 0, ∀ w ∈ Icc (z + η) 1, 1 - w - Real.exp (-ρ * w) ≤ -m := by
+    rcases (Icc (z + η) 1).eq_empty_or_nonempty with he | hne
+    · exact ⟨1, one_pos, by simp [he]⟩
+    · obtain ⟨w, hw, hmax⟩ := isCompact_Icc.exists_isMaxOn hne
+        (f := fun w => 1 - w - Real.exp (-ρ * w)) (by fun_prop)
+      exact ⟨-(1 - w - Real.exp (-ρ * w)), neg_pos.2 (above w (by linarith [hw.1])),
+        fun u hu => by rw [neg_neg]; exact hmax hu⟩
+  refine ⟨min m 1, lt_min hm one_pos, fun {ε} hε hd => ?_⟩
+  have hε0 : 0 < ε := hε
+  rw [dist_zero_right, Real.norm_of_nonneg hε0.le, lt_min_iff] at hd
+  obtain ⟨a1, a2, a3⟩ := eq ε ⟨hε0, hd.2⟩
+  rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.2 (low ε ⟨hε0, hd.2⟩))]
+  by_contra hge
+  push Not at hge
+  have h1 := hmb (1 - x ε) ⟨by linarith, by linarith⟩
+  have h2 : Real.exp (-ρ * (1 - x ε)) ≤ 1 :=
+    Real.exp_le_one_iff.2 (by nlinarith [mul_pos hρ (sub_pos.2 a2)])
+  have h3 := mul_le_mul_of_nonneg_left h2 hε0.le
+  linarith
+
 end Discipline.SIR

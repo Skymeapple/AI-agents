@@ -86,13 +86,17 @@ theorem truthful_dominant {win : (N → ℝ) → N} (hw : IsHighest win) (v : �
 
 omit [DecidableEq N] [Nontrivial N] in
 /-- Entry 69, with truthful bids the object goes to a bidder who values it most, so the allocation is
-efficient: no random or deterministic assignment `q` of the object has a larger total value. -/
+efficient: no random or deterministic assignment `q` of the object has a larger total value. If the values
+are nonnegative, this includes assignments that may leave the object unsold (`∑ q ≤ 1`). -/
 theorem vickrey_efficient {win : (N → ℝ) → N} (hw : IsHighest win) (v : N → ℝ) :
     (∀ j, v j ≤ v (win v)) ∧
-    ∀ q : N → ℝ, (∀ j, 0 ≤ q j) → ∑ j, q j = 1 → ∑ j, q j * v j ≤ v (win v) := by
-  refine ⟨hw v, fun q h0 h1 => ?_⟩
-  calc ∑ j, q j * v j ≤ ∑ j, q j * v (win v) := by gcongr with j; exacts [h0 j, hw v j]
-    _ = _ := by rw [← sum_mul, h1, one_mul]
+    (∀ q : N → ℝ, (∀ j, 0 ≤ q j) → ∑ j, q j = 1 → ∑ j, q j * v j ≤ v (win v)) ∧
+    ((∀ j, 0 ≤ v j) → ∀ q : N → ℝ, (∀ j, 0 ≤ q j) → ∑ j, q j ≤ 1 → ∑ j, q j * v j ≤ v (win v)) := by
+  have key : ∀ q : N → ℝ, (∀ j, 0 ≤ q j) → ∑ j, q j * v j ≤ (∑ j, q j) * v (win v) := fun q h0 => by
+    rw [sum_mul]; gcongr with j; exacts [h0 j, hw v j]
+  refine ⟨hw v, fun q h0 h1 => ?_, fun hv q h0 h1 => ?_⟩
+  · simpa [h1] using key q h0
+  · exact (key q h0).trans (mul_le_of_le_one_left (hv _) h1)
 
 end SecondPrice
 
@@ -158,8 +162,7 @@ theorem vcg {choose : (N → X → ℝ) → X} (hc : IsEfficientChoice choose) (
     rw [hx]
     linarith
 
-/-- Entry 69, the second-price auction is the VCG mechanism for outcomes "`x` gets the object": with
-nonnegative bids the pivot payment of the winner is the highest other bid, that of the losers is `0`. -/
+/-- For outcomes "`x` gets the object" and nonnegative bids the pivot payment of the winner is the highest other bid, that of the losers is `0`. -/
 theorem vcg_single_object [Nontrivial N] {win : (N → ℝ) → N} (hw : IsHighest win) (b : N → ℝ)
     (hb : ∀ i, 0 ≤ b i) (i : N) :
     (pivot i fun j x => if x = j then b j else 0) -
@@ -181,6 +184,18 @@ theorem vcg_single_object [Nontrivial N] {win : (N → ℝ) → N} (hw : IsHighe
   · simp only [mem_erase, mem_univ, and_true, ne_eq, h, not_false_eq_true, if_true, if_false]
     rw [sub_eq_zero]
     exact le_antisymm (sup'_le _ _ fun j _ => hw b j) (le_sup' b (mem_erase.2 ⟨h, mem_univ _⟩))
+
+/-- The valuation of the outcomes "`x` gets the object" by a bidder `j` who bids `b j` for it. -/
+def report (b : N → ℝ) : N → N → ℝ := fun j x => if x = j then b j else 0
+
+/-- Entry 69, **the Vickrey auction is the VCG mechanism for one object**: if the outcomes are "`x` gets
+the object" and the bids are nonnegative, a VCG mechanism gives the object to a highest bidder, who pays
+the highest bid of the others, and the losers pay nothing. -/
+theorem vcg_is_vickrey [Nontrivial N] {choose : (N → N → ℝ) → N} (hc : IsEfficientChoice choose) :
+    IsHighest (fun b => choose (report b)) ∧ ∀ b : N → ℝ, (∀ i, 0 ≤ b i) → ∀ i,
+      payment choose pivot (report b) i = if choose (report b) = i then highestOther b i else 0 := by
+  have hw : IsHighest (fun b => choose (report b)) := fun b j => by simpa [report] using hc (report b) j
+  exact ⟨hw, fun b hb i => vcg_single_object hw b hb i⟩
 
 end VCG
 

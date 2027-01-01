@@ -175,14 +175,123 @@ theorem threshold (hμ : 0 < μ) (hβ : 0 < β) (hσ : 0 < σ) (hg : 0 < g) :
       linarith
     · exact h z (by push_cast; exact h1)
 
+/-- Solutions with `S ≥ 0` that start with `E, I > 0` keep `E, I > 0`. -/
+theorem infected_pos (hβ : 0 < β) (hσ : 0 < σ) {γ : ℝ → Fin 4 → ℝ}
+    (hγ : ∀ t, 0 ≤ t → HasDerivAt γ (field μ β σ g (γ t)) t) (hS : ∀ t, 0 ≤ t → 0 ≤ γ t 0)
+    (e0 : 0 < γ 0 1) (i0 : 0 < γ 0 2) : ∀ t, 0 ≤ t → 0 < γ t 1 ∧ 0 < γ t 2 := by
+  have dE : ∀ t, 0 ≤ t → HasDerivAt (fun t => γ t 1) (β * γ t 0 * γ t 2 - (σ + μ) * γ t 1) t :=
+    fun t ht => hasDerivAt_pi.1 (hγ t ht) 1
+  have dI : ∀ t, 0 ≤ t → HasDerivAt (fun t => γ t 2) (σ * γ t 1 - (g + μ) * γ t 2) t :=
+    fun t ht => hasDerivAt_pi.1 (hγ t ht) 2
+  have cE : ContinuousOn (fun t => γ t 1) (Ici 0) := fun t ht =>
+    (dE t ht).continuousAt.continuousWithinAt
+  have cI : ContinuousOn (fun t => γ t 2) (Ici 0) := fun t ht =>
+    (dI t ht).continuousAt.continuousWithinAt
+  intro t₁ ht₁
+  by_contra hcon
+  rw [← lt_min_iff, not_lt] at hcon
+  -- the first time `T` at which one of them vanishes
+  have cm : ContinuousOn (fun t => min (γ t 1) (γ t 2)) (Icc 0 t₁) :=
+    (cE.inf cI).mono Icc_subset_Ici_self
+  have hZ : IsCompact (Icc 0 t₁ ∩ (fun t => min (γ t 1) (γ t 2)) ⁻¹' Iic 0) :=
+    isCompact_Icc.of_isClosed_subset (cm.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic)
+      inter_subset_left
+  obtain ⟨T, ⟨hT, hT0⟩, hmin⟩ := hZ.exists_isLeast ⟨t₁, ⟨ht₁, le_rfl⟩, hcon⟩
+  have hT0 : min (γ T 1) (γ T 2) ≤ 0 := hT0
+  have hpos : ∀ t ∈ Ico 0 T, 0 < γ t 1 ∧ 0 < γ t 2 := fun t ht => by
+    by_contra hj
+    rw [← lt_min_iff, not_lt] at hj
+    exact absurd (hmin ⟨⟨ht.1, ht.2.le.trans hT.2⟩, hj⟩) ht.2.not_ge
+  -- up to `T`, both grow after removing the decay
+  have grow : ∀ (u u' : ℝ → ℝ) (r : ℝ), (∀ t, 0 ≤ t → HasDerivAt u (u' t - r * u t) t) →
+      (∀ t ∈ Ico 0 T, 0 ≤ u' t) → 0 < u 0 → 0 < u T := by
+    intro u u' r hu hu' u0
+    have hd : ∀ t, 0 ≤ t → HasDerivAt (fun t => u t * Real.exp (r * t)) (u' t * Real.exp (r * t)) t :=
+      fun t ht => ((hu t ht).mul ((hasDerivAt_id t).const_mul r).exp).congr_deriv
+        (by simp only [id]; ring)
+    have mono : MonotoneOn (fun t => u t * Real.exp (r * t)) (Icc 0 T) := by
+      refine monotoneOn_of_deriv_nonneg (convex_Icc _ _)
+        (fun t ht => (hd t ht.1).continuousAt.continuousWithinAt)
+        (fun t ht => (hd t (interior_subset ht).1).differentiableAt.differentiableWithinAt)
+        (fun t ht => ?_)
+      rw [interior_Icc] at ht
+      rw [(hd t ht.1.le).deriv]
+      exact mul_nonneg (hu' t (Ioo_subset_Ico_self ht)) (Real.exp_pos _).le
+    have := mono ⟨le_rfl, hT.1⟩ ⟨hT.1, le_rfl⟩ hT.1
+    simp only [mul_zero, Real.exp_zero, mul_one] at this
+    exact pos_of_mul_pos_left (u0.trans_le this) (Real.exp_pos _).le
+  have h1 := grow (fun t => γ t 1) (fun t => β * γ t 0 * γ t 2) (σ + μ) dE
+    (fun t ht => mul_nonneg (mul_nonneg hβ.le (hS t ht.1)) (hpos t ht).2.le) e0
+  have h2 := grow (fun t => γ t 2) (fun t => σ * γ t 1) (g + μ) dI
+    (fun t ht => mul_nonneg hσ.le (hpos t ht).1.le) i0
+  exact absurd hT0 (not_le.2 (lt_min h1 h2))
+
+/-- Entry 30, **invasion above the threshold**: if `R₀ > 1`, there is an `ε > 0` such that no solution
+with exposed and infectious individuals present at time `0` stays `ε`-close to the disease-free
+equilibrium. -/
+theorem invasion (hμ : 0 < μ) (hβ : 0 < β) (hσ : 0 < σ) (hg : 0 < g) (h : 1 < R0 μ β σ g) :
+    ∃ ε > 0, ∀ x₀ : Fin 4 → ℝ, 0 < x₀ 1 → 0 < x₀ 2 → ∀ J γ, AMax (field μ β σ g) univ 0 x₀ J γ →
+      ¬ (Ici 0 ⊆ J ∧ ∀ t, 0 ≤ t → ‖γ t - dfe‖ ≤ ε) := by
+  have hq : (σ + μ) * (g + μ) < β * σ := by
+    rwa [R0_eq hμ hβ hσ hg, one_lt_div (by positivity)] at h
+  obtain ⟨κ, hκ, ε, hε, hε1, hκε⟩ : ∃ κ > 0, ∃ ε > 0, ε ≤ 1 ∧
+      (σ + μ + κ) * (g + μ + κ) ≤ β * (1 - ε) * σ := by
+    set d := β * σ - (σ + μ) * (g + μ) with hd
+    have hd0 : 0 < d := by linarith
+    have hw : 0 < σ + μ + (g + μ) + 1 := by positivity
+    have hκ : 0 < min 1 (d / (2 * (σ + μ + (g + μ) + 1))) := by positivity
+    have hε : 0 < min 1 (d / (2 * (β * σ))) := by positivity
+    refine ⟨_, hκ, _, hε, min_le_left _ _, ?_⟩
+    have a1 := min_le_left 1 (d / (2 * (σ + μ + (g + μ) + 1)))
+    have a2 := min_le_right 1 (d / (2 * (σ + μ + (g + μ) + 1)))
+    have a3 := min_le_right 1 (d / (2 * (β * σ)))
+    generalize min 1 (d / (2 * (σ + μ + (g + μ) + 1))) = κ at *
+    generalize min 1 (d / (2 * (β * σ))) = ε at *
+    rw [le_div_iff₀ (by positivity)] at a2 a3
+    nlinarith [mul_le_mul_of_nonneg_left a1 hκ.le]
+  refine ⟨ε, hε, fun x₀ e0 i0 J γ hm ⟨hJ, hstay⟩ => ?_⟩
+  have hγ : ∀ t, 0 ≤ t → HasDerivAt γ (field μ β σ g (γ t)) t := fun t ht => hm.1.deriv t (hJ ht)
+  have hc : ∀ t, 0 ≤ t → ∀ i, |γ t i - dfe i| ≤ ε := fun t ht i =>
+    (norm_le_pi_norm (γ t - dfe) i).trans (hstay t ht)
+  have hS : ∀ t, 0 ≤ t → 1 - ε ≤ γ t 0 := fun t ht => by
+    have := (abs_le.1 (hc t ht 0)).1
+    simp only [dfe, Matrix.cons_val_zero] at this
+    linarith
+  have hE : ∀ t, 0 ≤ t → γ t 1 ≤ ε := fun t ht => by
+    simpa [dfe] using (abs_le.1 (hc t ht 1)).2
+  have hI : ∀ t, 0 ≤ t → γ t 2 ≤ ε := fun t ht => by
+    simpa [dfe] using (abs_le.1 (hc t ht 2)).2
+  have hp := infected_pos hβ hσ hγ (fun t ht => by linarith [hS t ht]) (by rwa [hm.1.init])
+    (by rwa [hm.1.init])
+  -- a weighted number of infected individuals grows exponentially
+  have hV : ∀ t, 0 ≤ t → 0 < σ * γ t 1 + (σ + μ + κ) * γ t 2 := fun t ht => by
+    obtain ⟨a, b⟩ := hp t ht; positivity
+  have hlog : Tendsto (fun t => Real.log (σ * γ t 1 + (σ + μ + κ) * γ t 2)) atTop atTop := by
+    refine Discipline.Flow.tendsto_atTop_of_deriv_ge (T := 0) hκ (fun t ht =>
+      (((hasDerivAt_pi.1 (hγ t ht) 1).const_mul σ).add
+        ((hasDerivAt_pi.1 (hγ t ht) 2).const_mul (σ + μ + κ))).log (hV t ht).ne') fun t ht => ?_
+    change κ ≤ _ / (σ * γ t 1 + (σ + μ + κ) * γ t 2)
+    rw [le_div_iff₀ (hV t ht)]
+    obtain ⟨a, b⟩ := hp t ht
+    have h1 := mul_le_mul_of_nonneg_right hκε b.le
+    have h2 := mul_le_mul_of_nonneg_left (hS t ht) (mul_pos (mul_pos hβ hσ) b).le
+    simp only [field, Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.cons_val]
+    nlinarith
+  obtain ⟨t, ht, ht0⟩ := ((hlog.eventually_gt_atTop
+    (Real.log (σ * ε + (σ + μ + κ) * ε))).and (eventually_ge_atTop 0)).exists
+  have h1 := mul_le_mul_of_nonneg_left (hE t ht0) hσ.le
+  have h2 := mul_le_mul_of_nonneg_left (hI t ht0) (show 0 ≤ σ + μ + κ by positivity)
+  exact absurd (Real.log_le_log (hV t ht0) (add_le_add h1 h2)) (not_le.2 ht)
+
 /-- Entry 30, the threshold for the nonlinear system: if `R₀ < 1` the disease-free equilibrium is
-exponentially stable, and if `R₀ > 1` it is unstable. -/
+exponentially stable, and if `R₀ > 1` it is unstable, already with respect to perturbations within the
+biologically meaningful states (nonnegative fractions that sum to `1`). -/
 theorem nonlinear_threshold (hμ : 0 < μ) (hβ : 0 < β) (hσ : 0 < σ) (hg : 0 < g) :
     (R0 μ β σ g < 1 → ∃ δ > 0, ∃ C > 0, ∃ a > 0, ∀ t₀ x₀ J γ, ‖x₀ - dfe‖ < δ →
       AMax (field μ β σ g) univ t₀ x₀ J γ →
       Ici t₀ ⊆ J ∧ ∀ t, t₀ ≤ t → ‖γ t - dfe‖ ≤ C * Real.exp (-a * (t - t₀)) * ‖x₀ - dfe‖) ∧
-    (1 < R0 μ β σ g → ∃ ε > 0, ∀ δ > 0, ∃ x₀ ∈ (univ : Set (Fin 4 → ℝ)), ‖x₀ - dfe‖ < δ ∧
-      ∃ J γ, AMax (field μ β σ g) univ 0 x₀ J γ ∧
+    (1 < R0 μ β σ g → ∃ ε > 0, ∀ δ > 0, ∃ x₀ : Fin 4 → ℝ, (∀ i, 0 ≤ x₀ i) ∧ ∑ i, x₀ i = 1 ∧
+      ‖x₀ - dfe‖ < δ ∧ ∃ J γ, AMax (field μ β σ g) univ 0 x₀ J γ ∧
         ¬ (Ici 0 ⊆ J ∧ ∀ t, 0 ≤ t → ‖γ t - dfe‖ ≤ ε)) := by
   have hc : ContDiff ℝ 1 (field μ β σ g) := by
     rw [contDiff_pi]
@@ -200,23 +309,17 @@ theorem nonlinear_threshold (hμ : 0 < μ) (hβ : 0 < β) (hσ : 0 < σ) (hg : 0
       show (jacobianL μ β σ g : (Fin 4 → ℝ) →ₗ[ℝ] (Fin 4 → ℝ)).charpoly =
       (jacobian μ β σ g).charpoly by rw [← Matrix.charpoly_toLin']; rfl]
   · intro h
-    have hq : (σ + μ) * (g + μ) < β * σ := by
-      rwa [R0_eq hμ hβ hσ hg, one_lt_div (by positivity)] at h
-    set p := σ + g + 2 * μ
-    set q := (σ + μ) * (g + μ) - β * σ with hqd
-    have hs := Real.sq_sqrt (show 0 ≤ p ^ 2 - 4 * q by nlinarith [sq_nonneg p])
-    have hp : 0 < p := by positivity
-    refine linearisation_unstable hF isOpen_univ (mem_univ _) (field_dfe μ β σ g)
-      (hasFDerivAt_field μ β σ g) (μ := (((-p + √(p ^ 2 - 4 * q)) / 2 : ℝ) : ℂ)) ?_ ?_
-    · rw [aeval_charpoly]
-      have : ((-p + √(p ^ 2 - 4 * q)) / 2) ^ 2 + p * ((-p + √(p ^ 2 - 4 * q)) / 2) + q = 0 := by
-        nlinarith
-      have h2 := congrArg (fun x : ℝ => (x : ℂ)) this
-      simp only [p, hqd] at h2 ⊢
-      push_cast at h2 ⊢
-      rw [h2, mul_zero]
-    · rw [Complex.ofReal_re]
-      have : p < √(p ^ 2 - 4 * q) := Real.lt_sqrt_of_sq_lt (by linarith)
-      linarith
+    obtain ⟨ε, hε, H⟩ := invasion hμ hβ hσ hg h
+    refine ⟨ε, hε, fun δ hδ => ?_⟩
+    obtain ⟨s, hs, hs1, hsδ⟩ : ∃ s > 0, 2 * s ≤ 1 ∧ 2 * s < δ :=
+      ⟨min (1 / 2) (δ / 3), by positivity, by linarith [min_le_left (1 / 2) (δ / 3)],
+        by linarith [min_le_right (1 / 2) (δ / 3)]⟩
+    obtain ⟨J, γ, hm⟩ := exists_maximal (t₀ := 0) (x₀ := ![1 - 2 * s, s, s, 0]) hF (by simp)
+    refine ⟨![1 - 2 * s, s, s, 0], ?_, ?_, ?_, J, γ, hm, H _ (by simpa) (by simpa) J γ hm⟩
+    · intro i; fin_cases i <;> simp <;> linarith
+    · simp [Fin.sum_univ_four]; ring
+    · rw [pi_norm_lt_iff hδ]
+      intro i
+      fin_cases i <;> simp [dfe, abs_of_pos hs] <;> linarith
 
 end Discipline.SEIR

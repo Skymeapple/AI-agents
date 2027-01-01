@@ -400,4 +400,47 @@ theorem kalman_filter (t : ℕ) :
 
 end Filter
 
+/-- The conditions on the noises can hold: on `ℕ` with a probability measure that charges every point, the
+measurement noises `v t = 1_{t}` are pairwise orthogonal and have positive second moments. -/
+noncomputable def exampleSystem (μ : Measure ℕ) [IsFiniteMeasure μ] (hμ : ∀ t, μ {t} ≠ 0) :
+    System μ Unit Unit where
+  F _ := 1
+  H _ := 1
+  x₀ _ _ := 0
+  z₀ _ _ := 0
+  w _ _ _ := 0
+  v t ω _ := ({t} : Set ℕ).indicator (fun _ => 1) ω
+  sq_e i := by simp
+  sq_w t i := by simp
+  sq_v t i := memLp_indicator_const 2 (measurableSet_singleton t).nullMeasurableSet 1 (Or.inr (measure_ne_top _ _))
+  ew t := by ext; simp [mom]
+  ev t := by ext; simp [mom]
+  ww s t _ := by ext; simp [mom]
+  vv s t h := by
+    ext i j
+    have : ∀ ω : ℕ, ({s} : Set ℕ).indicator (fun _ => (1 : ℝ)) ω *
+        ({t} : Set ℕ).indicator (fun _ => 1) ω = 0 := fun ω => by
+      by_cases h1 : ω = s
+      · subst h1; simp [h]
+      · simp [h1]
+    simp only [mom, Matrix.of_apply, this, integral_zero, Matrix.zero_apply]
+  vw s t := by ext; simp [mom]
+  R_pd t := by
+    have h : ∀ ω : ℕ, ({t} : Set ℕ).indicator (fun _ => (1 : ℝ)) ω *
+        ({t} : Set ℕ).indicator (fun _ => 1) ω = ({t} : Set ℕ).indicator (fun _ => 1) ω := fun ω => by
+      by_cases h1 : ω = t <;> simp [h1]
+    have h2 : mom μ (fun ω (_ : Unit) => ({t} : Set ℕ).indicator (fun _ => (1 : ℝ)) ω)
+        (fun ω (_ : Unit) => ({t} : Set ℕ).indicator (fun _ => 1) ω) = Matrix.diagonal fun _ => μ.real {t} := by
+      ext i j
+      simp only [mom, Matrix.of_apply, h]
+      rw [integral_indicator (measurableSet_singleton t)]; simp [measureReal_def]
+    rw [h2]
+    exact Matrix.PosDef.diagonal fun _ => ENNReal.toReal_pos (hμ t) (measure_ne_top _ _)
+
+/-- Such a probability measure exists, so the model is satisfiable. -/
+example : ∃ μ : Measure ℕ, IsProbabilityMeasure μ ∧ Nonempty (System μ Unit Unit) := by
+  refine ⟨ProbabilityTheory.poissonMeasure 1, inferInstance, ⟨exampleSystem _ fun t => ?_⟩⟩
+  rw [ProbabilityTheory.poissonMeasure_singleton]
+  positivity
+
 end Discipline.KalmanFilter

@@ -142,8 +142,9 @@ noncomputable def Model.back (M : Model) (X : List Bool → ℝ) (h : List Bool)
 noncomputable def Model.hedge (M : Model) (X : List Bool → ℝ) (h : List Bool) : ℝ :=
   (X (true :: h) - X (false :: h)) / (M.price h * (M.u - M.d))
 
-/-- One period: wealth `w` and holding `D` replicate the claim exactly when `w` is its value and `D` the
-hedge. -/
+/-- Entry 67, **delta hedging**: after the history `h`, wealth `w` and a holding of `D` shares replicate the
+claim over the next period exactly when `w` is its discounted risk-neutral value and `D` is the hedge
+`(X_up - X_down) / (S (u - d))`. -/
 theorem one_period (X : List Bool → ℝ) (h : List Bool) (w D : ℝ) :
     (∀ b, D * M.price (b :: h) + (1 + M.r) * (w - D * M.price h) = X (b :: h)) ↔
       w = M.back X h ∧ D = M.hedge X h := by

@@ -74,4 +74,37 @@ theorem predictive_monotone {se sp : ℝ} (h1 : 0 < se) (h1' : se < 1) (h2 : 0 <
     rw [npv, npv, div_lt_div_iff₀ (by linarith) (by linarith)]
     nlinarith [mul_pos (mul_pos h2 h3) (sub_pos.2 h)]
 
+theorem npv_eq_ppv (se sp p : ℝ) : npv se sp p = ppv sp se (1 - p) := by
+  unfold npv ppv; ring_nf
+
+/-- The weakly monotone part of `predictive_monotone_le`. -/
+theorem ppv_monotoneOn {se sp : ℝ} (h1 : 0 ≤ se) (h2' : sp ≤ 1) :
+    MonotoneOn (ppv se sp) (Icc 0 1) := by
+  rintro p ⟨hp, hp'⟩ r ⟨hr, hr'⟩ hpr
+  unfold ppv
+  have a1 := mul_nonneg h1 hp
+  have a2 := mul_nonneg h1 hr
+  have b1 := mul_nonneg (sub_nonneg.2 h2') (sub_nonneg.2 hp')
+  have b2 := mul_nonneg (sub_nonneg.2 h2') (sub_nonneg.2 hr')
+  have k : 0 ≤ se * (1 - sp) * (r - p) :=
+    mul_nonneg (mul_nonneg h1 (sub_nonneg.2 h2')) (sub_nonneg.2 hpr)
+  rcases (add_nonneg a1 b1).eq_or_lt with h | h
+  · rw [← h, div_zero]; positivity
+  rcases (add_nonneg a2 b2).eq_or_lt with h' | h'
+  · have e1 : se * r = 0 := by linarith
+    have e2 : se * p = 0 := le_antisymm (e1 ▸ mul_le_mul_of_nonneg_left hpr h1) a1
+    rw [e2]; simp [e1]
+  · rw [div_le_div_iff₀ h h']; nlinarith
+
+/-- Entry 36, **predictive values are monotone in prevalence, all tests**: for sensitivity and
+specificity anywhere in `[0, 1]`, the positive predictive value is nondecreasing and the negative
+predictive value is nonincreasing in the prevalence on `[0, 1]`. (Where a predictive value is `0 / 0`,
+because the test result in question has probability zero, it has the value `0` here.) -/
+theorem predictive_monotone_le {se sp : ℝ} (h1 : 0 ≤ se) (h1' : se ≤ 1) (h2 : 0 ≤ sp) (h2' : sp ≤ 1) :
+    MonotoneOn (ppv se sp) (Icc 0 1) ∧ AntitoneOn (npv se sp) (Icc 0 1) := by
+  refine ⟨ppv_monotoneOn h1 h2', fun p hp q hq h => ?_⟩
+  rw [npv_eq_ppv, npv_eq_ppv]
+  exact ppv_monotoneOn h2 h1' ⟨by linarith [hq.2], by linarith [hq.1]⟩
+    ⟨by linarith [hp.2], by linarith [hp.1]⟩ (by linarith)
+
 end Discipline.Diagnostic

@@ -45,11 +45,21 @@ theorem le_Icc (hr : 0 < r₁) (hK : 0 < K₁) (hα : 0 ≤ α) {b : ℝ}
   rw [he] at h1 ⊢
   exact mul_neg_of_pos_of_neg (by positivity) (by linarith)
 
+theorem Model.pos (h : Model r₁ r₂ K₁ K₂ α β x y) (x0 : 0 < x 0) {t : ℝ} (ht : 0 ≤ t) : 0 < x t :=
+  pos_Icc (fun u hu => (h.dx u hu.1).mono Icc_subset_Ici_self)
+    (fun u hu => (h.dy u hu.1).continuousWithinAt.mono Icc_subset_Ici_self) x0 t ⟨ht, le_rfl⟩
+
+theorem Model.le (hr : 0 < r₁) (hK : 0 < K₁) (hα : 0 ≤ α) (h : Model r₁ r₂ K₁ K₂ α β x y)
+    (x0 : 0 < x 0) (y0 : 0 < y 0) {t : ℝ} (ht : 0 ≤ t) : x t ≤ x 0 + K₁ :=
+  le_Icc hr hK hα (fun u hu => (h.dx u hu.1).mono Icc_subset_Ici_self) x0
+    (fun u hu => h.symm.pos y0 hu.1) t ⟨ht, le_rfl⟩
+
 /-- Entry 33, **competition, well-posedness**: from positive initial values there is a solution on
-`[0, ∞)`; it is unique, positive, and bounded. -/
+`[0, ∞)`; it is unique, stays positive, and is bounded by `x 0 + K₁` and `y 0 + K₂`. -/
 theorem exists_unique (hr₁ : 0 < r₁) (hr₂ : 0 < r₂) (hK₁ : 0 < K₁) (hK₂ : 0 < K₂) (hα : 0 ≤ α)
     (hβ : 0 ≤ β) {x₀ y₀ : ℝ} (hx₀ : 0 < x₀) (hy₀ : 0 < y₀) :
-    (∃ x y, Model r₁ r₂ K₁ K₂ α β x y ∧ x 0 = x₀ ∧ y 0 = y₀) ∧
+    (∃ x y, Model r₁ r₂ K₁ K₂ α β x y ∧ x 0 = x₀ ∧ y 0 = y₀ ∧
+      ∀ t, 0 ≤ t → x t ∈ Ioc 0 (x₀ + K₁) ∧ y t ∈ Ioc 0 (y₀ + K₂)) ∧
     (∀ x y x' y', Model r₁ r₂ K₁ K₂ α β x y → Model r₁ r₂ K₁ K₂ α β x' y' → x 0 = x' 0 →
       y 0 = y' 0 → ∀ t, 0 ≤ t → x t = x' t ∧ y t = y' t) := by
   have hf : ContDiff ℝ 1 (field r₁ r₂ K₁ K₂ α β) := by unfold field; fun_prop
@@ -72,22 +82,20 @@ theorem exists_unique (hr₁ : 0 < r₁) (hr₂ : 0 < r₂) (hK₁ : 0 < K₁) (
         simp only [h0] at bx bdy
         have m : t ∈ Icc 0 t := ⟨ht.1, le_rfl⟩
         exact ⟨⟨(px t m).le, bx t m⟩, (py t m).le, bdy t m⟩
-    exact ⟨fun t => (z t).1, fun t => (z t).2, ⟨fun t ht => (hz t ht).fst, fun t ht => (hz t ht).snd⟩,
-      by simp [h0], by simp [h0]⟩
+    have hm : Model r₁ r₂ K₁ K₂ α β (fun t => (z t).1) (fun t => (z t).2) :=
+      ⟨fun t ht => (hz t ht).fst, fun t ht => (hz t ht).snd⟩
+    have e1 : (z 0).1 = x₀ := by rw [h0]
+    have e2 : (z 0).2 = y₀ := by rw [h0]
+    have p1 : 0 < (z 0).1 := by rwa [e1]
+    have p2 : 0 < (z 0).2 := by rwa [e2]
+    exact ⟨_, _, hm, e1, e2, fun t ht =>
+      ⟨⟨hm.pos p1 ht, e1 ▸ hm.le hr₁ hK₁ hα p1 p2 ht⟩,
+        hm.symm.pos p2 ht, e2 ▸ hm.symm.le hr₂ hK₂ hβ p2 p1 ht⟩⟩
   · intro x y x' y' h h' e1 e2 t ht
     have := IsSol.unique hf (x := fun t => (x t, y t)) (y := fun t => (x' t, y' t))
       (fun t ht => (h.dx t ht).prodMk (h.dy t ht)) (fun t ht => (h'.dx t ht).prodMk (h'.dy t ht))
       (by simp [e1, e2]) t ht
     simpa using this
-
-theorem Model.pos (h : Model r₁ r₂ K₁ K₂ α β x y) (x0 : 0 < x 0) {t : ℝ} (ht : 0 ≤ t) : 0 < x t :=
-  pos_Icc (fun u hu => (h.dx u hu.1).mono Icc_subset_Ici_self)
-    (fun u hu => (h.dy u hu.1).continuousWithinAt.mono Icc_subset_Ici_self) x0 t ⟨ht, le_rfl⟩
-
-theorem Model.le (hr : 0 < r₁) (hK : 0 < K₁) (hα : 0 ≤ α) (h : Model r₁ r₂ K₁ K₂ α β x y)
-    (x0 : 0 < x 0) (y0 : 0 < y 0) {t : ℝ} (ht : 0 ≤ t) : x t ≤ x 0 + K₁ :=
-  le_Icc hr hK hα (fun u hu => (h.dx u hu.1).mono Icc_subset_Ici_self) x0
-    (fun u hu => h.symm.pos y0 hu.1) t ⟨ht, le_rfl⟩
 
 /-- Entry 33, **competitive exclusion**: if `K₁ > α K₂` and `β K₁ > K₂` (species 1 limits species 2 more
 than species 2 limits itself, and species 2 limits species 1 less than species 1 limits itself), then
@@ -210,7 +218,7 @@ theorem exists_not_invading (hr₁ : 0 < r₁) (hr₂ : 0 < r₂) (hK₁ : 0 < K
   have hβε : m + β * ε < K₂ := by
     have h2 : ε * (β + 1) ≤ K₂ - m := (le_div_iff₀ (by linarith)).1 (min_le_right _ _)
     linarith
-  obtain ⟨x, y, h, hx0, hy0⟩ := (exists_unique (r₁ := r₁) (r₂ := r₂) hr₁ hr₂ hK₁ hK₂ hα hβ
+  obtain ⟨x, y, h, hx0, hy0, -⟩ := (exists_unique (r₁ := r₁) (r₂ := r₂) hr₁ hr₂ hK₁ hK₂ hα hβ
     (half_pos hε) hK₂).1
   have x0 : 0 < x 0 := by rw [hx0]; exact half_pos hε
   have y0 : 0 < y 0 := by rw [hy0]; exact hK₂
@@ -266,7 +274,7 @@ theorem exclusion_necessary (hr₁ : 0 < r₁) (hr₂ : 0 < r₂) (hK₁ : 0 < K
     linarith
   · by_contra hcon
     push Not at hcon
-    obtain ⟨x, y, h, hx0, hy0⟩ := (exists_unique (r₁ := r₁) (r₂ := r₂) hr₁ hr₂ hK₁ hK₂ hα hβ
+    obtain ⟨x, y, h, hx0, hy0, -⟩ := (exists_unique (r₁ := r₁) (r₂ := r₂) hr₁ hr₂ hK₁ hK₂ hα hβ
       one_pos one_pos).1
     have y0 : 0 < y 0 := by rw [hy0]; exact one_pos
     obtain ⟨hx, hy⟩ := H x y h (by rw [hx0]; exact one_pos) y0

@@ -286,6 +286,82 @@ theorem Economy.Equilibrium.clears {p : G → ℝ} {x : N → G → ℝ} (h : e.
   rw [Finset.sum_apply, Finset.sum_apply]
   exact (h.feasible g).eq_of_not_lt fun hlt => (hpos g).ne' (h.free g hlt)
 
+variable (e) in
+/-- Strictly convex preferences: if `y` is at least as good as `x ≠ y`, every proper mixture of the two is
+strictly better than `x`. -/
+def Economy.StrictlyConvex : Prop :=
+  ∀ i x y, 0 ≤ x → 0 ≤ y → x ≠ y → e.pref i y x → ∀ t : ℝ, 0 < t → t < 1 →
+    ¬ e.pref i x ((1 - t) • x + t • y)
+
+/-- With strictly convex preferences, more of any single good is strictly better. -/
+theorem strongly_monotone (he : e.Regular) (hs : e.StrictlyConvex) (i : N) (x y : G → ℝ) (hx : 0 ≤ x)
+    (hxy : x < y) : ¬ e.pref i x y := by
+  -- by continuity, `y ≥ x` is at least as good as `x`
+  have weak : ∀ x y : G → ℝ, 0 ≤ x → x ≤ y → e.pref i y x := by
+    intro x y hx hxy
+    have hy := hx.trans hxy
+    have ht : Tendsto (fun n : ℕ => y + fun _ : G => 1 / ((n : ℝ) + 1)) atTop (𝓝 y) := by
+      have : Tendsto (fun n : ℕ => fun _ : G => 1 / ((n : ℝ) + 1)) atTop (𝓝 0) :=
+        tendsto_pi_nhds.2 fun _ => tendsto_one_div_add_atTop_nhds_zero_nat
+      simpa using this.const_add y
+    refine ((he.upper_closed i x hx).mem_of_tendsto ht (.of_forall fun n => ?_)).2
+    have hp : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
+    have hz : 0 ≤ y + fun _ : G => 1 / ((n : ℝ) + 1) := fun g => add_nonneg (hy g) hp.le
+    exact ⟨hz, (he.total i _ x hz hx).resolve_right (he.monotone i x _ hx fun g => by
+      have := hxy g; simp only [Pi.add_apply]; linarith)⟩
+  intro h
+  have hy := hx.trans hxy.le
+  set m : G → ℝ := (1 - 1 / 2 : ℝ) • x + (1 / 2 : ℝ) • y with hm
+  have hmg : ∀ g, m g = (x g + y g) / 2 := fun g => by
+    simp only [hm, Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
+  have hm0 : 0 ≤ m := fun g => by
+    have h1 : 0 ≤ x g := hx g
+    have h2 : 0 ≤ y g := hy g
+    rw [hmg, Pi.zero_apply]; linarith
+  have hmy : m ≤ y := fun g => by rw [hmg]; linarith [hxy.le g]
+  exact hs i x y hx hy hxy.ne (weak x y hx hxy.le) (1 / 2) (by norm_num) (by norm_num)
+    (he.trans i x y m hx hy hm0 h (weak m y hm0 hmy))
+
+/-- Entry 70, **existence of a competitive equilibrium with strictly convex preferences**: if there is at
+least one agent and the preferences are moreover strictly convex, there is an equilibrium in which all
+prices are positive and demand equals the endowment. -/
+theorem exists_equilibrium_strict [Nonempty G] [Nonempty N] (he : e.Regular) (hs : e.StrictlyConvex) :
+    ∃ p x, e.Equilibrium p x ∧ (∀ g, 0 < p g) ∧ ∑ i, x i = ∑ i, e.endow i := by
+  obtain ⟨p, x, h⟩ := exists_equilibrium he
+  obtain ⟨i⟩ := ‹Nonempty N›
+  exact ⟨p, x, h, h.clears ⟨i, strongly_monotone he hs i⟩⟩
+
+/-- All conditions, strict convexity included, are satisfiable: the utility `∑ √(x g)`. -/
+example [Nonempty G] : ∃ e : Economy N G, e.Regular ∧ e.StrictlyConvex := by
+  let u : (G → ℝ) → ℝ := fun x => ∑ g, √(x g)
+  have huc : Continuous u := by fun_prop
+  have hconc : ∀ x y : G → ℝ, 0 ≤ x → 0 ≤ y → ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a + b = 1 →
+      a * u x + b * u y ≤ u (a • x + b • y) := fun x y hx hy a b ha hb hab => by
+    simp only [u, Finset.mul_sum, ← Finset.sum_add_distrib]
+    exact Finset.sum_le_sum fun g _ => Real.strictConcaveOn_sqrt.concaveOn.2 (hx g) (hy g) ha hb hab
+  refine ⟨⟨fun _ x y => u y ≤ u x, fun _ _ => 1⟩, ⟨fun _ x y _ _ => le_total _ _,
+    fun _ x y z _ _ _ h1 h2 => h2.trans h1,
+    fun _ x _ => (isClosed_le continuous_const continuous_id).inter (isClosed_le continuous_const huc),
+    fun _ x _ => (isClosed_le continuous_const continuous_id).inter (isClosed_le huc continuous_const),
+    fun _ x _ y hy z hz a b ha hb hab =>
+      ⟨add_nonneg (smul_nonneg ha hy.1) (smul_nonneg hb hz.1), ?_⟩,
+    fun _ x y hx h => not_le.2 (Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty fun g _ =>
+      Real.sqrt_lt_sqrt (hx g) (h g)), fun _ _ => one_pos⟩, ?_⟩
+  · calc u x = a * u x + b * u x := by rw [← add_mul, hab, one_mul]
+      _ ≤ a * u y + b * u z :=
+        add_le_add (mul_le_mul_of_nonneg_left hy.2 ha) (mul_le_mul_of_nonneg_left hz.2 hb)
+      _ ≤ _ := hconc y z hy.1 hz.1 a b ha hb hab
+  · intro _ x y hx hy hne hxy t ht0 ht1
+    have hxy : u x ≤ u y := hxy
+    refine not_le.2 ?_
+    obtain ⟨g, hg⟩ := Function.ne_iff.1 hne
+    have h1 : (1 - t) * u x + t * u y < u ((1 - t) • x + t • y) := by
+      simp only [u, Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_lt_sum
+        (fun g _ => Real.strictConcaveOn_sqrt.concaveOn.2 (hx g) (hy g) (by linarith) ht0.le (by ring))
+        ⟨g, Finset.mem_univ g, Real.strictConcaveOn_sqrt.2 (hx g) (hy g) hg (by linarith) ht0 (by ring)⟩
+    nlinarith
+
 /-- The conditions are satisfiable: preferences by the total amount of all goods. -/
 example [Nonempty G] : (⟨fun _ x y => ∑ g, y g ≤ ∑ g, x g, fun _ _ => 1⟩ : Economy N G).Regular where
   total _ x y _ _ := le_total _ _

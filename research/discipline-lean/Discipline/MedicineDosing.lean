@@ -17,18 +17,24 @@ structure Regimen (k τ C₀ : ℝ) (c : ℕ → ℝ → ℝ) : Prop where
 
 variable {k τ C₀ : ℝ} {c : ℕ → ℝ → ℝ}
 
-theorem Regimen.decay (h : Regimen k τ C₀ c) (n : ℕ) {s : ℝ} (hs : s ∈ Set.Icc 0 τ) :
-    c n s = c n 0 * Real.exp (-k * s) := by
+/-- First order elimination over one dosing interval. -/
+theorem decay_of {p : ℝ → ℝ}
+    (h : ∀ s ∈ Set.Icc 0 τ, HasDerivWithinAt p (-k * p s) (Set.Icc 0 τ) s) {s : ℝ}
+    (hs : s ∈ Set.Icc 0 τ) : p s = p 0 * Real.exp (-k * s) := by
   have key := constant_of_has_deriv_right_zero (a := 0) (b := τ)
-    (f := fun s => c n s * Real.exp (k * s))
-    (fun s hs => (h.elimination n s hs).continuousWithinAt.mul (by fun_prop))
+    (f := fun s => p s * Real.exp (k * s))
+    (fun s hs => (h s hs).continuousWithinAt.mul (by fun_prop))
     (fun s hs => by
-      have h1 := (h.elimination n s (Ico_subset_Icc_self hs)).mono_of_mem_nhdsWithin
+      have h1 := (h s (Ico_subset_Icc_self hs)).mono_of_mem_nhdsWithin
         (mem_of_superset (Icc_mem_nhdsGE hs.2) (Icc_subset_Icc_left hs.1))
       exact (h1.mul ((hasDerivAt_id s).const_mul k).exp.hasDerivWithinAt).congr_deriv
         (by simp only [id]; ring)) s hs
   simp only [mul_zero, Real.exp_zero, mul_one] at key
   rw [← key, mul_assoc, ← Real.exp_add]; simp
+
+theorem Regimen.decay (h : Regimen k τ C₀ c) (n : ℕ) {s : ℝ} (hs : s ∈ Set.Icc 0 τ) :
+    c n s = c n 0 * Real.exp (-k * s) :=
+  decay_of (h.elimination n) hs
 
 /-- Entry 40, **repeated dosing, superposition**: the concentration is the sum of the contributions
 `C₀ e^{-k u}` of all doses given so far, `u` being the time since the respective dose. -/
@@ -91,8 +97,8 @@ theorem steady_state (hk : 0 < k) (hτ : 0 < τ) (h : Regimen k τ C₀ c) :
   have := key τ ⟨hτ.le, le_rfl⟩
   rwa [div_mul_eq_mul_div] at this
 
-/-- Entry 40, **repeated dosing, the steady state is self-consistent and periodic**: peak times
-`e^{-k τ}` is the trough, and trough plus `C₀` is the peak. -/
+/-- Entry 40, **repeated dosing, steady peak and trough**: peak times `e^{-k τ}` is the trough, and
+trough plus `C₀` is the peak. -/
 theorem steady_peak_trough (hk : 0 < k) (hτ : 0 < τ) :
     C₀ / (1 - Real.exp (-k * τ)) * Real.exp (-k * τ) =
       C₀ * Real.exp (-k * τ) / (1 - Real.exp (-k * τ)) ∧
@@ -102,6 +108,28 @@ theorem steady_peak_trough (hk : 0 < k) (hτ : 0 < τ) :
   generalize Real.exp (-k * τ) = r at hr'
   constructor <;> field_simp
   ring
+
+/-- Entry 40, **repeated dosing, the steady state is periodic**: the limit profile
+`p s = C₀ e^{-k s} / (1 - e^{-k τ})` of `steady_state` repeats itself from dose to dose: it is eliminated
+with rate constant `k` during the dosing interval, and the next dose brings it from `p τ` back to `p 0`.
+It is the only profile on `[0, τ]` with these two properties. -/
+theorem steady_periodic (hk : 0 < k) (hτ : 0 < τ) (p : ℝ → ℝ) :
+    ((∀ s ∈ Set.Icc 0 τ, HasDerivWithinAt p (-k * p s) (Set.Icc 0 τ) s) ∧ p 0 = p τ + C₀) ↔
+      ∀ s ∈ Set.Icc 0 τ, p s = C₀ / (1 - Real.exp (-k * τ)) * Real.exp (-k * s) := by
+  have hr : Real.exp (-k * τ) < 1 := Real.exp_lt_one_iff.2 (by nlinarith [mul_pos hk hτ])
+  have hr' : 1 - Real.exp (-k * τ) ≠ 0 := by linarith
+  constructor
+  · rintro ⟨h1, h2⟩ s hs
+    rw [decay_of h1 ⟨hτ.le, le_rfl⟩] at h2
+    rw [decay_of h1 hs, eq_div_of_mul_eq hr' (by linarith : p 0 * (1 - Real.exp (-k * τ)) = C₀)]
+  · intro h
+    refine ⟨fun s hs => ?_, ?_⟩
+    · refine HasDerivWithinAt.congr_of_mem ?_ h hs
+      rw [h s hs]
+      exact (((hasDerivAt_id s).const_mul (-k)).exp.const_mul _).hasDerivWithinAt.congr_deriv
+        (by simp only [id]; ring)
+    · have := steady_peak_trough (C₀ := C₀) hk hτ
+      rw [h 0 ⟨le_rfl, hτ.le⟩, h τ ⟨hτ.le, le_rfl⟩, this.1, this.2]; simp
 
 /-- Entry 40, **repeated dosing, accumulation ratio**: at every time `s` of the dosing interval, the
 ratio of the concentration after dose `n` to that after the first dose tends to

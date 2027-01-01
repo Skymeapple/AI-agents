@@ -195,7 +195,7 @@ theorem tendsto_neg_ne : Tendsto (fun h : ℝ => -h) (𝓝[≠] 0) (𝓝[≠] 0)
   · filter_upwards [self_mem_nhdsWithin] with h hh
     simpa using hh
 
-/-- Q3527008, **Balian-Low theorem**: let `a, b > 0` with `ab = 1` and let `g ∈ L²(ℝ)` be such that the Gabor system
+/-- Q3527008, **Balian-Low theorem**: let `ab = 1` and let `g ∈ L²(ℝ)` be such that the Gabor system
 `e^{2πimbx} g(x - na)`, `m, n ∈ ℤ`, is an orthonormal basis of `L²(ℝ)`. Then `∫ x² |g(x)|² dx = ∞` or `∫ ξ² |ĝ(ξ)|² dξ = ∞`. -/
 theorem balian_low {a b : ℝ} (hab : a * b = 1) {g : H} (ho : Orthonormal ℂ (gabor a b g))
     (hc : (Submodule.span ℂ (range (gabor a b g))).topologicalClosure = ⊤) :

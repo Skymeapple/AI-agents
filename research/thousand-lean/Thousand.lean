@@ -306,3 +306,8 @@ import Thousand.Probability3QueueingNetworks
 import Thousand.Probability3ShannonHartley
 import Thousand.Probability3SourceCoding
 import Thousand.Probability3Wold
+import Thousand.Probability4CoxModel
+import Thousand.Analysis4Noether
+import Thousand.Analysis4LiouvilleVolume
+import Thousand.Analysis4HilbertSchmidt
+import Thousand.Analysis4Fredholm

@@ -362,4 +362,58 @@ theorem covariance_binormal (m₁ m₂ σ₁ σ₂ : ℝ) (ρ : ℝ) :
   simp only [e3]
   rw [integral_add (i1.const_mul _) (i2.const_mul _), integral_const_mul, integral_const_mul, e1, e2]; ring
 
+/-! ### Derivatives of higher order -/
+
+section Higher
+
+open scoped ContDiff
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- `g` is smooth and all its derivatives have polynomial growth. -/
+def Good (g : ℝ × ℝ → E) : Prop := ContDiff ℝ ∞ g ∧ ∀ k, PolyGrowth (iteratedFDeriv ℝ k g)
+
+theorem Good.fderiv {g : ℝ × ℝ → E} (h : Good g) : Good (fderiv ℝ g) := by
+  refine ⟨h.1.fderiv_right (by simp), fun k => ?_⟩
+  obtain ⟨C, m, hC⟩ := h.2 (k + 1)
+  exact ⟨C, m, fun p => by rw [norm_iteratedFDeriv_fderiv]; exact hC p⟩
+
+theorem Good.growth {g : ℝ × ℝ → E} (h : Good g) : PolyGrowth g := by
+  obtain ⟨C, m, hC⟩ := h.2 0
+  exact ⟨C, m, fun p => by rw [← norm_iteratedFDeriv_zero (𝕜 := ℝ)]; exact hC p⟩
+
+theorem Good.clm {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {g : ℝ × ℝ → E} (h : Good g) (L : E →L[ℝ] F) :
+    Good (fun p => L (g p)) := by
+  refine ⟨L.contDiff.comp h.1, fun k => ?_⟩
+  obtain ⟨C, m, hC⟩ := h.2 k
+  refine ⟨‖L‖ * C, m, fun p => ?_⟩
+  have := L.iteratedFDeriv_comp_left (x := p) (h.1.contDiffAt) (i := k) (by exact_mod_cast le_top)
+  change ‖iteratedFDeriv ℝ k (L ∘ g) p‖ ≤ _
+  rw [this, mul_assoc]
+  exact (L.norm_compContinuousMultilinearMap_le _).trans (by gcongr; exact hC p)
+
+/-- The mixed derivative `∂²g/∂x∂y`. -/
+noncomputable def D (g : ℝ × ℝ → ℝ) (p : ℝ × ℝ) : ℝ := _root_.fderiv ℝ (_root_.fderiv ℝ g) p (1, 0) (0, 1)
+
+theorem Good.D {g : ℝ × ℝ → ℝ} (h : Good g) : Good (D g) :=
+  (h.fderiv.fderiv.clm (ContinuousLinearMap.apply ℝ _ ((1 : ℝ), (0 : ℝ)))).clm (ContinuousLinearMap.apply ℝ ℝ ((0 : ℝ), (1 : ℝ)))
+
+/-- Q2733672, **Price's theorem** for the derivative of any order: if `g` is smooth and all its derivatives have polynomial growth, then
+`dⁿ/dρⁿ E g(X, Y) = (σ₁ σ₂)ⁿ E (∂²ⁿg/∂xⁿ∂yⁿ)(X, Y)` for `|ρ| < 1`. -/
+theorem price_n (m₁ m₂ σ₁ σ₂ : ℝ) (n : ℕ) : ∀ {g : ℝ × ℝ → ℝ}, Good g → ∀ {ρ : ℝ}, |ρ| < 1 →
+    iteratedDeriv n (fun ρ => ∫ p, g p ∂binormal m₁ m₂ σ₁ σ₂ ρ) ρ =
+      (σ₁ * σ₂) ^ n * ∫ p, D^[n] g p ∂binormal m₁ m₂ σ₁ σ₂ ρ := by
+  induction n with
+  | zero => intro g _ ρ _; simp
+  | succ n ih =>
+    intro g hg ρ hρ
+    have he : deriv (fun ρ => ∫ p, g p ∂binormal m₁ m₂ σ₁ σ₂ ρ) =ᶠ[𝓝 ρ]
+        fun ρ => (σ₁ * σ₂) * ∫ p, D g p ∂binormal m₁ m₂ σ₁ σ₂ ρ := by
+      filter_upwards [(isOpen_lt continuous_abs continuous_const).mem_nhds hρ] with r hr
+      exact (price (hg.1.of_le (WithTop.coe_le_coe.2 le_top)) hg.growth hg.fderiv.growth hg.fderiv.fderiv.growth m₁ m₂ σ₁ σ₂ hr).deriv
+    rw [iteratedDeriv_succ', he.iteratedDeriv_eq, iteratedDeriv_const_mul_field, ih hg.D hρ, Function.iterate_succ_apply]
+    ring
+
+end Higher
+
 end Thousand.Price

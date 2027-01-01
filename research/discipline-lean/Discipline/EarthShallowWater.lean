@@ -39,6 +39,83 @@ theorem wave_equation {g H : ℝ} (hg : 0 < g) (hH : 0 < H) {η : ST → ℝ} {u
   simp only [dt, dx] at h3 h4 ⊢
   rw [h3, h4]; ring
 
+/-- Entry 44, the velocity of a `C²` solution: `∂²u_i/∂t² = g H ∂(div u)/∂x_i`. -/
+theorem velocity_equation {g H : ℝ} {η : ST → ℝ} {u : Fin 2 → ST → ℝ} (hη : ContDiff ℝ 2 η)
+    (hu : ∀ i, ContDiff ℝ 2 (u i)) (h : Solves g H η u) (i : Fin 2) (p : ST) :
+    dt (dt (u i)) p = g * H * (dx i (dx 0 (u 0)) p + dx i (dx 1 (u 1)) p) := by
+  have h1 : dt η = fun q => -H * (dx 0 (u 0) q + dx 1 (u 1) q) := funext fun q => by
+    linarith [h.mass q]
+  have h2 : dt (u i) = fun q => -g * dx i η q := funext (h.momentum i)
+  rw [h2, dt, D_const_mul (differentiable_D hη _)]
+  simp only [dx]
+  rw [D_comm hη, show D (1, 0) η = _ from h1,
+    D_const_mul ((differentiable_D (hu 0) _).fun_add (differentiable_D (hu 1) _)),
+    D_add (differentiable_D (hu 0) _) (differentiable_D (hu 1) _)]
+  ring
+
+theorem hasDerivAt_time {f : ST → ℝ} (hf : Differentiable ℝ f) (t : ℝ) (x : Fin 2 → ℝ) :
+    HasDerivAt (fun s => f (s, x)) (dt f (t, x)) t := by
+  have h1 : HasDerivAt (fun s : ℝ => ((s, x) : ST)) (1, 0) t :=
+    (hasDerivAt_id t).prodMk (hasDerivAt_const t x)
+  exact (hf (t, x)).hasFDerivAt.comp_hasDerivAt t h1
+
+/-- The vorticity of a `C²` solution does not depend on time. -/
+theorem vorticity_const {g H : ℝ} {η : ST → ℝ} {u : Fin 2 → ST → ℝ} (hη : ContDiff ℝ 2 η)
+    (hu : ∀ i, ContDiff ℝ 2 (u i)) (h : Solves g H η u) (t s : ℝ) (x : Fin 2 → ℝ) :
+    dx 0 (u 1) (t, x) - dx 1 (u 0) (t, x) = dx 0 (u 1) (s, x) - dx 1 (u 0) (s, x) := by
+  have h2 : ∀ i j p, dt (dx j (u i)) p = -g * dx j (dx i η) p := fun i j p => by
+    rw [dt, dx, D_comm (hu i), show D (1, 0) (u i) = fun q => -g * dx i η q from
+      funext (h.momentum i), D_const_mul (differentiable_D hη _)]
+  have hd : ∀ t, HasDerivAt (fun t => dx 0 (u 1) (t, x) - dx 1 (u 0) (t, x)) 0 t := fun t => by
+    have hdiff : ∀ i j, Differentiable ℝ (dx j (u i)) := fun i j => differentiable_D (hu i) _
+    have e : ∀ i j, HasDerivAt (fun t => dx j (u i) (t, x)) (dt (dx j (u i)) (t, x)) t := fun i j =>
+      hasDerivAt_time (hdiff i j) t x
+    refine ((e 1 0).fun_sub (e 0 1)).congr_deriv ?_
+    rw [h2, h2, dx, dx, dx, dx, D_comm hη]; ring
+  exact is_const_of_deriv_eq_zero (fun t => (hd t).differentiableAt) (fun t => (hd t).deriv) t s
+
+/-- Entry 44, **wave equation for the velocity**: for a `C²` solution that is irrotational at the time `0`
+(it then is at all times) each velocity component satisfies `∂²u_i/∂t² = c² Δu_i` with `c = √(g H)`.
+Without this condition the equation holds for the elevation but not for `u`: steady shear flows with
+`η = 0` are solutions. -/
+theorem wave_equation_velocity {g H : ℝ} (hg : 0 < g) (hH : 0 < H) {η : ST → ℝ} {u : Fin 2 → ST → ℝ}
+    (hη : ContDiff ℝ 2 η) (hu : ∀ i, ContDiff ℝ 2 (u i)) (h : Solves g H η u)
+    (hirr : ∀ x, dx 0 (u 1) (0, x) = dx 1 (u 0) (0, x)) (i : Fin 2) (p : ST) :
+    dt (dt (u i)) p = √(g * H) ^ 2 * (dx 0 (dx 0 (u i)) p + dx 1 (dx 1 (u i)) p) := by
+  have hrot : dx 0 (u 1) = dx 1 (u 0) := funext fun ⟨t, x⟩ => by
+    have := vorticity_const hη hu h t 0 x
+    rw [hirr x, sub_self] at this; linarith
+  rw [Real.sq_sqrt (by positivity), velocity_equation hη hu h]
+  simp only [dx] at hrot ⊢
+  fin_cases i
+  · simp only [Fin.zero_eta]
+    rw [D_comm (hu 1) (0, Pi.single 0 1) (0, Pi.single 1 1), hrot]
+  · simp only [Fin.mk_one]
+    rw [D_comm (hu 0) (0, Pi.single 1 1) (0, Pi.single 0 1), ← hrot]
+
+/-- A steady shear flow over an undisturbed surface solves the equations, and its velocity does not satisfy
+the wave equation. -/
+example (g H : ℝ) : Solves g H (fun _ => 0) ![fun p => p.2 1 ^ 2, fun _ => 0] ∧
+    dt (dt fun p => p.2 1 ^ 2) 0 = 0 ∧ dx 1 (dx 1 fun p => p.2 1 ^ 2) 0 = 2 := by
+  have hc : ∀ (v p : ST), HasFDerivAt (fun p : ST => p.2 1)
+      ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => ℝ) 1).comp
+        (ContinuousLinearMap.snd ℝ ℝ _)) p := fun v p =>
+    ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => ℝ) 1).comp
+        (ContinuousLinearMap.snd ℝ ℝ _)).hasFDerivAt
+  have h1 : ∀ v : ST, D v (fun p : ST => p.2 1 ^ 2) = fun p => 2 * v.2 1 * p.2 1 := fun v => by
+    funext p
+    rw [D, ((hc v p).pow 2).fderiv]; simp; ring
+  have h2 : ∀ v : ST, D v (fun p : ST => p.2 1) = fun _ => v.2 1 := fun v => by
+    funext p
+    rw [D, (hc v p).fderiv]; simp
+  have hd : Differentiable ℝ fun p : ST => p.2 1 := fun p => (hc 0 p).differentiableAt
+  refine ⟨⟨fun p => ?_, fun i p => ?_⟩, ?_, ?_⟩
+  · simp [dt, dx, h1]
+  · fin_cases i <;> simp [dt, dx, h1]
+  · simp [dt, h1]
+  · simp only [dx, h1]
+    rw [D_const_mul hd, h2]; simp
+
 /-- Entry 44, **plane waves travel at speed `√(g H)`**: for a unit vector `n` and any differentiable
 profile `f`, the wave `η = f (n · x - c t)`, `u = (g / c) f (n · x - c t) n` with `c = √(g H)` solves the
 linearised shallow water equations. -/
@@ -81,12 +158,6 @@ theorem plane_wave {g H : ℝ} (hg : 0 < g) (hH : 0 < H) {n : Fin 2 → ℝ} (hn
 /-- The energy of the water (kinetic plus potential) per unit density at time `t`. -/
 noncomputable def energy (g H : ℝ) (η : ST → ℝ) (u : Fin 2 → ST → ℝ) (t : ℝ) : ℝ :=
   ∫ x : Fin 2 → ℝ, (H * (u 0 (t, x) ^ 2 + u 1 (t, x) ^ 2) + g * η (t, x) ^ 2) / 2
-
-theorem hasDerivAt_time {f : ST → ℝ} (hf : Differentiable ℝ f) (t : ℝ) (x : Fin 2 → ℝ) :
-    HasDerivAt (fun s => f (s, x)) (dt f (t, x)) t := by
-  have h1 : HasDerivAt (fun s : ℝ => ((s, x) : ST)) (1, 0) t :=
-    (hasDerivAt_id t).prodMk (hasDerivAt_const t x)
-  exact (hf (t, x)).hasFDerivAt.comp_hasDerivAt t h1
 
 theorem hasDerivAt_density {a b c : ℝ → ℝ} {a' b' c' t g H : ℝ} (ha : HasDerivAt a a' t)
     (hb : HasDerivAt b b' t) (hc : HasDerivAt c c' t) :

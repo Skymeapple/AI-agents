@@ -11,6 +11,15 @@ nature, patients or markets is not something a proof can show.
 `entries/*.csv` records the state of each row with the statuses of `../undergrad-lean` (`mathlib`,
 `proved`, `partial`, `open`); only the first two count as done.
 
+## Result
+
+All 84 rows are resolved: 83 proved here, 1 in Mathlib (the halting problem and Rice's theorem). The
+audit covers 289 declarations. A second AI agent compared every statement with its row and looked for
+empty or restrictive definitions; its findings were applied. Limits are in the `note` column.
+
+This does not mean that the undergraduate core of these disciplines is finished: it means that this
+list is.
+
 ## Check
 
 The Mathlib build is shared with `../undergrad-lean`; run `lake exe cache get` there first.

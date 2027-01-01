@@ -50,7 +50,8 @@ theorem hasDerivAt_time (ha : 0 < a) (hb : 0 < b) (x : ℝ) : HasDerivAt (time a
   refine h.congr_deriv ?_
   rw [angle₁, angle₂, ← neg_sub x d, neg_div, arctan_neg, sin_neg, sub_zero]; ring
 
-/-- Entry 46, **Snell's law from Fermat's principle**. Let the points `(0, a)` and `(d, -b)` lie on
+/-- Entry 46, **Snell's law from Fermat's principle**, in the plane of incidence (for space see
+`snell_space`). Let the points `(0, a)` and `(d, -b)` lie on
 opposite sides of the interface `y = 0` between two media with speeds of light `v₁` and `v₂`. Among the
 paths made of a segment in each medium there is exactly one of least travel time, and a path is the one
 of least time if and only if `sin θ₁ / v₁ = sin θ₂ / v₂`. -/
@@ -108,5 +109,58 @@ theorem snell (ha : 0 < a) (hb : 0 < b) (h₁ : 0 < v₁) (h₂ : 0 < v₂) :
   refine ⟨?_, fun x => (hmin x).trans (by rw [hg]; exact sub_eq_zero)⟩
   obtain ⟨x, hx⟩ := hex
   exact ⟨x, (hmin x).2 hx, fun y hy => hmono.injective (((hmin y).1 hy).trans hx.symm)⟩
+
+/-- Time of travel in space from `(0, 0, a)` to `(d, 0, -b)` along the broken line through the point
+`(x, y, 0)` of the plane interface `z = 0`. -/
+noncomputable def timeSpace (a b d v₁ v₂ x y : ℝ) : ℝ :=
+  dist !₂[(0 : ℝ), 0, a] !₂[x, y, 0] / v₁ + dist !₂[x, y, 0] !₂[d, 0, -b] / v₂
+
+theorem timeSpace_eq (a b d v₁ v₂ x y : ℝ) : timeSpace a b d v₁ v₂ x y =
+    √(x ^ 2 + y ^ 2 + a ^ 2) / v₁ + √((x - d) ^ 2 + y ^ 2 + b ^ 2) / v₂ := by
+  simp [timeSpace, EuclideanSpace.dist_eq, Fin.sum_univ_three, Real.dist_eq, sq_abs]
+
+theorem timeSpace_zero (x : ℝ) : timeSpace a b d v₁ v₂ x 0 = time a b d v₁ v₂ x := by
+  simp [timeSpace_eq, time_eq]
+
+/-- Leaving the plane of incidence costs time. -/
+theorem time_lt_timeSpace (h₁ : 0 < v₁) (h₂ : 0 < v₂) (x : ℝ) {y : ℝ} (hy : y ≠ 0) :
+    time a b d v₁ v₂ x < timeSpace a b d v₁ v₂ x y := by
+  have hy2 : 0 < y ^ 2 := by positivity
+  rw [timeSpace_eq, time_eq]
+  have e1 : √(x ^ 2 + a ^ 2) < √(x ^ 2 + y ^ 2 + a ^ 2) := sqrt_lt_sqrt (by positivity) (by linarith)
+  have e2 : √((x - d) ^ 2 + b ^ 2) < √((x - d) ^ 2 + y ^ 2 + b ^ 2) :=
+    sqrt_lt_sqrt (by positivity) (by linarith)
+  gcongr
+
+/-- Entry 46, **Snell's law in space**. Let `(0, 0, a)` and `(d, 0, -b)` lie on opposite sides of the plane
+interface `z = 0`, and let the ray cross it at any point `(x, y, 0)`. Exactly one crossing point gives the
+least travel time; a crossing point does so if and only if it lies in the plane of incidence (`y = 0`) and
+`sin θ₁ / v₁ = sin θ₂ / v₂`. -/
+theorem snell_space (ha : 0 < a) (hb : 0 < b) (h₁ : 0 < v₁) (h₂ : 0 < v₂) :
+    (∃! z : ℝ × ℝ, ∀ w : ℝ × ℝ, timeSpace a b d v₁ v₂ z.1 z.2 ≤ timeSpace a b d v₁ v₂ w.1 w.2) ∧
+      ∀ x y, (∀ x' y', timeSpace a b d v₁ v₂ x y ≤ timeSpace a b d v₁ v₂ x' y') ↔
+        y = 0 ∧ sin (angle₁ a x) / v₁ = sin (angle₂ b d x) / v₂ := by
+  have hle : ∀ x y, time a b d v₁ v₂ x ≤ timeSpace a b d v₁ v₂ x y := fun x y => by
+    by_cases hy : y = 0
+    · rw [hy, timeSpace_zero]
+    · exact (time_lt_timeSpace h₁ h₂ x hy).le
+  obtain ⟨⟨x₀, hx₀, huniq⟩, hiff⟩ := snell (d := d) ha hb h₁ h₂
+  have hmin : ∀ x y, (∀ x' y', timeSpace a b d v₁ v₂ x y ≤ timeSpace a b d v₁ v₂ x' y') ↔
+      y = 0 ∧ ∀ x', time a b d v₁ v₂ x ≤ time a b d v₁ v₂ x' := fun x y => by
+    constructor
+    · intro h
+      have hy : y = 0 := by
+        by_contra hy
+        have := h x 0
+        rw [timeSpace_zero] at this
+        exact (time_lt_timeSpace h₁ h₂ x hy).not_ge this
+      subst hy
+      exact ⟨rfl, fun x' => by simpa only [timeSpace_zero] using h x' 0⟩
+    · rintro ⟨rfl, h⟩ x' y'
+      rw [timeSpace_zero]; exact (h x').trans (hle x' y')
+  refine ⟨⟨(x₀, 0), fun w => (hmin x₀ 0).2 ⟨rfl, hx₀⟩ w.1 w.2, fun z hz => ?_⟩,
+    fun x y => (hmin x y).trans (and_congr_right fun _ => hiff x)⟩
+  obtain ⟨h0, h1⟩ := (hmin z.1 z.2).1 fun x' y' => hz (x', y')
+  exact Prod.ext (huniq z.1 h1) h0
 
 end Discipline.Snell

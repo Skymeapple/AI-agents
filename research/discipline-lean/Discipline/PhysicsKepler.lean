@@ -13,7 +13,7 @@ open scoped InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- A solution `r`, with velocity `v`, of the inverse-square equation `r'' = -μ r / |r|³` on the open
-interval `J`; it does not meet the centre `0`, where the force is undefined. -/
+interval `J` (attraction for `μ > 0`, repulsion for `μ < 0`); it does not meet the centre `0`, where the force is undefined. -/
 structure Motion (μ : ℝ) (J : Set ℝ) (r v : ℝ → E) : Prop where
   isOpen : IsOpen J
   conn : J.OrdConnected
@@ -80,7 +80,7 @@ theorem Motion.energy_const (h : Motion μ J r v) {t t' : ℝ} (ht : t ∈ J) (h
     ((hasDerivAt_const t μ).fun_div (h.hasDerivAt_norm ht) this.ne')).congr_deriv ?_
   field_simp; ring
 
-theorem Motion.eccVec_const (hμ : 0 < μ) (h : Motion μ J r v) {t t' : ℝ} (ht : t ∈ J) (ht' : t' ∈ J) :
+theorem Motion.eccVec_const (hμ : μ ≠ 0) (h : Motion μ J r v) {t t' : ℝ} (ht : t ∈ J) (ht' : t' ∈ J) :
     eccVec μ (r t) (v t) = eccVec μ (r t') (v t') := by
   refine Central.const_on h.isOpen h.conn (f := fun t => eccVec μ (r t) (v t)) (fun t ht => ?_) ht ht'
   have hp := h.norm_pos ht
@@ -141,7 +141,7 @@ theorem finrank_plane {x y : E} (hℓ : angSq x y ≠ 0) :
     ext z; simp [Fin.exists_fin_two, eq_comm, or_comm]
   rw [← e, finrank_span_eq_card h]; simp
 
-theorem norm_eccVec_sq (hμ : 0 < μ) {x y : E} (hx : x ≠ 0) :
+theorem norm_eccVec_sq (hμ : μ ≠ 0) {x y : E} (hx : x ≠ 0) :
     ‖eccVec μ x y‖ ^ 2 = 1 + 2 * energy μ x y * angSq x y / μ ^ 2 := by
   have hp : 0 < ‖x‖ := norm_pos_iff.2 hx
   rw [← real_inner_self_eq_norm_sq, eccVec]
@@ -149,7 +149,7 @@ theorem norm_eccVec_sq (hμ : 0 < μ) {x y : E} (hx : x ≠ 0) :
     real_inner_self_eq_norm_sq, real_inner_comm x y, angSq, energy]
   field_simp; ring
 
-theorem inner_eccVec (hμ : 0 < μ) {x y : E} (hx : x ≠ 0) :
+theorem inner_eccVec (hμ : μ ≠ 0) {x y : E} (hx : x ≠ 0) :
     ⟪eccVec μ x y, x⟫_ℝ = angSq x y / μ - ‖x‖ := by
   have hp : 0 < ‖x‖ := norm_pos_iff.2 hx
   rw [eccVec]
@@ -179,8 +179,9 @@ interval `J` with nonzero angular momentum `ℓ`, and let `E` be its energy (per
 lies in a plane `P` through the centre and on a conic of that plane with a focus at the centre and
 eccentricity `ε = √(1 + 2 E ℓ² / μ²)`: if `ε = 0` it is the circle of radius `ℓ² / μ` about the centre, and if
 `ε ≠ 0` there is a line `D` of `P` (the directrix, which misses the focus) such that the distance to the centre is
-`ε` times the distance to `D`. -/
-theorem kepler_first (hμ : 0 < μ) (h : Motion μ J r v) {t₀ : ℝ} (ht₀ : t₀ ∈ J)
+`ε` times the distance to `D`. The force may be attractive (`μ > 0`) or repulsive (`μ < 0`); in the
+repulsive case `ε > 1`, see `one_lt_eccentricity`. -/
+theorem kepler_first (hμ : μ ≠ 0) (h : Motion μ J r v) {t₀ : ℝ} (ht₀ : t₀ ∈ J)
     (hℓ : angSq (r t₀) (v t₀) ≠ 0) :
     ∃ (P : Submodule ℝ E) (ε : ℝ), Module.finrank ℝ P = 2 ∧
       ε = √(1 + 2 * energy μ (r t₀) (v t₀) * angSq (r t₀) (v t₀) / μ ^ 2) ∧
@@ -202,10 +203,24 @@ theorem kepler_first (hμ : 0 < μ) (h : Motion μ J r v) {t₀ : ℝ} (ht₀ : 
       (Submodule.smul_mem _ _ h2))) (Submodule.smul_mem _ _ h1)
   refine ⟨_, ‖e‖, finrank_plane hℓ, hε, hplane, fun h0 t ht => ?_, fun h0 => ?_⟩
   · rw [dist_zero_right, hpolar t ht, norm_eq_zero.1 h0, inner_zero_left, sub_zero]
-  · refine ⟨e, heP, norm_ne_zero_iff.1 h0, angSq (r t₀) (v t₀) / μ, div_ne_zero hℓ hμ.ne',
+  · refine ⟨e, heP, norm_ne_zero_iff.1 h0, angSq (r t₀) (v t₀) / μ, div_ne_zero hℓ hμ,
       fun t ht => ?_⟩
     rw [infDist_line heP (norm_ne_zero_iff.1 h0) _ (hplane t ht), ← hpolar t ht, abs_norm,
       dist_zero_right]
+
+/-- Entry 2, in a repulsive inverse-square field the orbits with nonzero angular momentum are hyperbolic:
+the eccentricity is larger than `1`. -/
+theorem one_lt_eccentricity (hμ : μ < 0) {x y : E} (hx : x ≠ 0) (hℓ : angSq x y ≠ 0) :
+    1 < √(1 + 2 * energy μ x y * angSq x y / μ ^ 2) := by
+  have hE : 0 < energy μ x y := by
+    have h1 : μ / ‖x‖ < 0 := div_neg_of_neg_of_pos hμ (norm_pos_iff.2 hx)
+    have h2 := sq_nonneg ‖y‖
+    rw [energy]; linarith
+  have h3 := angSq_pos hℓ
+  have h4 : 0 < 2 * energy μ x y * angSq x y / μ ^ 2 := by
+    have := hμ.ne
+    positivity
+  rw [lt_sqrt zero_le_one]; linarith
 
 /-- The semi-major axis `a = -μ / (2 E)` of an orbit of negative energy. -/
 noncomputable def semiMajor (μ : ℝ) (r v : E) : ℝ := -μ / (2 * energy μ r v)
@@ -230,6 +245,55 @@ theorem Motion.norm_le (hμ : 0 < μ) (h : Motion μ J r v) {t₀ : ℝ} (ht₀ 
     rw [this]; linarith
   rwa [div_le_div_iff_of_pos_left hμ (by linarith) hp] at h3
 
+/-- Entry 3, **bounded orbits are those of negative energy**: in an attractive inverse-square field a
+solution on the whole time axis is bounded if and only if its energy is negative. -/
+theorem bounded_iff (hμ : 0 < μ) (h : Motion μ univ r v) :
+    (∃ M, ∀ t, ‖r t‖ ≤ M) ↔ energy μ (r 0) (v 0) < 0 := by
+  refine ⟨fun ⟨M, hM⟩ => ?_, fun hE => ⟨_, fun t => h.norm_le hμ (mem_univ 0) hE (mem_univ t)⟩⟩
+  by_contra hE
+  push Not at hE
+  have hM0 : 0 < M := (h.norm_pos (mem_univ 0)).trans_le (hM 0)
+  have hc : 0 < μ / M := by positivity
+  -- virial identity: `(r · v)' = 2 E + μ / |r| ≥ μ / M`
+  have h1 : ∀ t, μ / M ≤ ‖v t‖ ^ 2 - μ / ‖r t‖ := fun t => by
+    have e1 := h.energy_const (mem_univ t) (mem_univ 0)
+    have e2 : energy μ (r t) (v t) = ‖v t‖ ^ 2 / 2 - μ / ‖r t‖ := rfl
+    have e3 : μ / M ≤ μ / ‖r t‖ := div_le_div_of_nonneg_left hμ.le (h.norm_pos (mem_univ t)) (hM t)
+    linarith
+  set f0 := ⟪r 0, v 0⟫_ℝ with hf0
+  have h2 : ∀ t, 0 ≤ t → f0 + μ / M * t ≤ ⟪r t, v t⟫_ℝ := fun t ht => by
+    have hd : ∀ t, HasDerivAt (fun t => ⟪r t, v t⟫_ℝ - μ / M * t) (‖v t‖ ^ 2 - μ / ‖r t‖ - μ / M) t :=
+      fun t => by
+        simpa using (h.hasDerivAt_inner (mem_univ t)).fun_sub ((hasDerivAt_id t).const_mul (μ / M))
+    have hm := monotone_of_deriv_nonneg (fun t => (hd t).differentiableAt) (fun t => by
+      rw [(hd t).deriv]; linarith [h1 t]) ht
+    simp only [mul_zero, sub_zero, ← hf0] at hm; linarith
+  have h3 : ∀ t, 0 ≤ t → 2 * f0 * t + μ / M * t ^ 2 ≤ M ^ 2 := fun t ht => by
+    have hd : ∀ t, HasDerivAt (fun t => ‖r t‖ ^ 2 - (2 * f0 * t + μ / M * t ^ 2))
+        (2 * ⟪r t, v t⟫_ℝ - (2 * f0 + μ / M * (2 * t))) t := fun t => by
+      refine ((h.velocity t (mem_univ t)).norm_sq.fun_sub (((hasDerivAt_id t).const_mul (2 * f0)).fun_add
+        (((hasDerivAt_id t).fun_pow 2).const_mul (μ / M)))).congr_deriv ?_
+      simp
+    have hm : MonotoneOn (fun t => ‖r t‖ ^ 2 - (2 * f0 * t + μ / M * t ^ 2)) (Ici 0) := by
+      refine monotoneOn_of_deriv_nonneg (convex_Ici 0)
+        (fun t _ => (hd t).continuousAt.continuousWithinAt)
+        (fun t _ => (hd t).differentiableAt.differentiableWithinAt) fun t ht => ?_
+      rw [interior_Ici] at ht
+      rw [(hd t).deriv]; linarith [h2 t (le_of_lt ht)]
+    have h4 := hm (mem_Ici.2 le_rfl) (mem_Ici.2 ht) ht
+    have h5 : ‖r t‖ ^ 2 ≤ M ^ 2 := pow_le_pow_left₀ (norm_nonneg _) (hM t) 2
+    have h6 := sq_nonneg ‖r 0‖
+    simp only at h4; linarith
+  obtain ⟨t, ht⟩ : ∃ t, t = (M ^ 2 + 1 + 2 * |f0|) / (μ / M) + 1 := ⟨_, rfl⟩
+  have ht1 : 1 ≤ t := by
+    have : 0 ≤ (M ^ 2 + 1 + 2 * |f0|) / (μ / M) := by positivity
+    linarith
+  have h7 : M ^ 2 + 1 ≤ 2 * f0 + μ / M * t := by
+    have e1 : μ / M * t = M ^ 2 + 1 + 2 * |f0| + μ / M := by rw [ht]; field_simp
+    linarith [neg_abs_le f0]
+  have h8 := h3 t (by linarith)
+  nlinarith [sq_nonneg M]
+
 /-- Entries 2 and 3, for negative energy and nonzero angular momentum the orbit lies on the **ellipse** with
 foci at the centre and at `-2 a e` (`e` the eccentricity vector, `|e| < 1`), with semi-major axis
 `a = -μ / (2 E)`: the sum of the distances to the foci is `2 a`, and the distance of the foci is `2 a |e|`. -/
@@ -242,7 +306,7 @@ theorem orbit_ellipse (hμ : 0 < μ) (h : Motion μ J r v) {t₀ : ℝ} (ht₀ :
   have hle := fun t ht => h.norm_le hμ ht₀ hE (t := t) ht
   set a := semiMajor μ (r t₀) (v t₀)
   have hr0 := h.ne_zero t₀ ht₀
-  have hsq := norm_eccVec_sq hμ (y := v t₀) hr0
+  have hsq := norm_eccVec_sq hμ.ne' (y := v t₀) hr0
   have hℓ0 := angSq_pos hℓ
   rw [hE2] at hsq
   have hs2 : ‖eccVec μ (r t₀) (v t₀)‖ ^ 2 = 1 - angSq (r t₀) (v t₀) / (μ * a) := by
@@ -252,7 +316,7 @@ theorem orbit_ellipse (hμ : 0 < μ) (h : Motion μ J r v) {t₀ : ℝ} (ht₀ :
     have h1 : ‖eccVec μ (r t₀) (v t₀)‖ ^ 2 < 1 ^ 2 := by linarith
     exact lt_of_pow_lt_pow_left₀ 2 zero_le_one h1
   · have hin : ⟪eccVec μ (r t₀) (v t₀), r t⟫_ℝ = angSq (r t₀) (v t₀) / μ - ‖r t‖ := by
-      rw [h.eccVec_const hμ ht₀ ht, inner_eccVec hμ (h.ne_zero t ht), h.angSq_const ht ht₀]
+      rw [h.eccVec_const hμ.ne' ht₀ ht, inner_eccVec hμ.ne' (h.ne_zero t ht), h.angSq_const ht ht₀]
     have h2 : dist (r t) (-(2 * a) • eccVec μ (r t₀) (v t₀)) = 2 * a - ‖r t‖ := by
       rw [← sq_eq_sq₀ dist_nonneg (by linarith [hle t ht]), dist_eq_norm, neg_smul, sub_neg_eq_add,
         norm_add_sq_real, inner_smul_right, real_inner_comm, hin, norm_smul, mul_pow, hs2,
@@ -287,7 +351,8 @@ theorem rotation {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {S σ : 
 
 /-- Entry 3, **Kepler's third law**. Let `r` be a solution on the whole time axis of the inverse-square
 equation with negative energy and nonzero angular momentum (a bound orbit, see `orbit_ellipse`, which also
-says that `a` is the semi-major axis). Then `r` is periodic, and its smallest positive period `T` satisfies
+says that `a` is the semi-major axis). Here `μ > 0` (attraction); by `bounded_iff` negative energy means
+that the orbit is bounded. Then `r` is periodic, and its smallest positive period `T` satisfies
 `T² = 4 π² a³ / μ`. Bound solutions do exist on the whole axis by `bound_global`. -/
 theorem kepler_third (hμ : 0 < μ) (h : Motion μ univ r v) (hℓ : angSq (r 0) (v 0) ≠ 0)
     (hE : energy μ (r 0) (v 0) < 0) :
@@ -345,7 +410,7 @@ theorem kepler_third (hμ : 0 < μ) (h : Motion μ univ r v) (hℓ : angSq (r 0)
       have hp := hρ t
       refine (((h.hasDerivAt_norm (mem_univ t)).div_const k).fun_smul
         (h.newton t (mem_univ t))).congr_deriv ?_
-      rw [he, h.eccVec_const hμ (mem_univ 0) (mem_univ t), eccVec, hen, hμk]
+      rw [he, h.eccVec_const hμ.ne' (mem_univ 0) (mem_univ t), eccVec, hen, hμk]
       match_scalars <;> field_simp <;> ring)
   have hnorm := rotation (F := ℝ) (k := k) (z := fun t => ‖r t‖ - a) (w := fun t => ⟪r t, v t⟫_ℝ / k)
     hS hS0
@@ -451,7 +516,7 @@ theorem bound_global [FiniteDimensional ℝ E] (hμ : 0 < μ) {x y : E} (hx : x 
     have hp := hmot.norm_pos ht
     have h1 : m ≤ ‖(γ t).1‖ := by
       have h2 : ⟪eccVec μ (γ 0).1 (γ 0).2, (γ t).1⟫_ℝ = angSq (γ 0).1 (γ 0).2 / μ - ‖(γ t).1‖ := by
-        rw [hmot.eccVec_const hμ hs.mem ht, inner_eccVec hμ (hmot.ne_zero t ht),
+        rw [hmot.eccVec_const hμ.ne' hs.mem ht, inner_eccVec hμ.ne' (hmot.ne_zero t ht),
           hmot.angSq_const ht hs.mem]
       have h3 := (abs_le.1 (abs_real_inner_le_norm (eccVec μ (γ 0).1 (γ 0).2) (γ t).1)).2
       rw [div_le_iff₀ (by positivity)]; linarith

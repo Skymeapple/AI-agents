@@ -17,7 +17,7 @@
 | 人审每一条陈述 | 约 76 年 | 11–303 年 |
 
    第一行与 Lean 社区七位专家“[三年内，可能更快](https://xenaproject.wordpress.com/2026/10/16/how-to-formalize-all-of-mathematics/)，大部分数学可以形式化”的判断相符。想在 3 年内做到第二行，中位假设下约需 6,100 名半职审查者；Mathlib 目前有 65 名。
-6. **其他学科还缺“完成清单”。** 物理、化学、生物、工程、经济都没有找到公认的应证定理列表，算不出完成率。先列清单是最便宜、也最该先做的一步。
+6. **其他学科还缺“完成清单”。** 物理、化学、生物、工程、经济都没有找到公认的应证定理列表，算不出完成率。本仓库自拟了一份 84 条的核心定理清单并[全部机检](../research/discipline-lean/README.md)（83 条在这里证明，1 条 Mathlib 已有）。清单由我选定，不代表这些学科的 L1 已经完成；命题也未经人审。
 
 这些年数是条件推算，不是预测。20 个输入中有 14 个是我的假设，见[第四节](#四时间是怎么算的)。
 
@@ -43,15 +43,15 @@
 | 学科 | L1 | L2 | L3 | 最大缺口 | 可证明部分的最快时间 |
 |---|---|---|---|---|---|
 | [数学](../research_notes/Formal%20verification%20by%20discipline/mathematics.md) | Mathlib ≥70%（399/566）；缺口已在本仓库机检补齐，待人审 | 中到高；26 本教材样本为 71% | 约 0.5% | 人工审查；把补齐的部分并入 Mathlib | L1 3–12 个月；L2 约 2 年；L3 见上表 |
-| [计算机](../research_notes/Formal%20verification%20by%20discipline/computer_science.md) | 高，但未补齐 | 密码学最接近；其他只有单个样板 | 极低 | 规约、设备与并发模型 | L2 约 2.5 年；L3 无可信日期 |
-| [物理](../research_notes/Formal%20verification%20by%20discipline/physics_chemistry.md) | 中；量子信息最好 | 低 | 个别前沿点 | 无清单；无界算符等公共底座 | L1 1–2 年；主要 L2 3–7 年 |
-| [化学与材料](../research_notes/Formal%20verification%20by%20discipline/physics_chemistry.md) | 低 | 极低 | 极低 | 未找到端到端验证的量子化学程序 | L1 2–3 年 |
-| [生物](../research_notes/Formal%20verification%20by%20discipline/life_earth.md) | 低 | 极低 | 极低 | 群体遗传等基础定理未找到 | L1 1–2 年；L2 3–7 年 |
-| [医学](../research_notes/Formal%20verification%20by%20discipline/life_earth.md) | 中（器械逻辑、试验统计） | 低 | 未见公开证据 | 在售器械固件无公开的完整证明 | 单个开源控制内核数月至 1 年 |
-| [地球与气候](../research_notes/Formal%20verification%20by%20discipline/life_earth.md) | 低 | 个别参数化方案 | 极低 | 未找到经验证的动力框架 | 浅水方程求解器 1–3 年；完整模式无日期 |
-| [工程与控制](../research_notes/Formal%20verification%20by%20discipline/engineering.md) | 中 | 轨道、航空已部署，多为演绎验证或抽象解释 | 低 | 建筑规范、CAD 内核未找到先例 | 关键部件可逐个做；整体无日期 |
-| [经济与金融](../research_notes/Formal%20verification%20by%20discipline/social_humanities.md) | 高（博弈、社会选择、拍卖） | 低；智能合约例外 | 几十篇论文 | 均衡存在性、计量方法库 | 理论核心以年计 |
-| [法律](../research_notes/Formal%20verification%20by%20discipline/social_humanities.md) | 中 | 税务等计算型条款有样本 | 只有结构层可覆盖 | “法条到代码”的忠实性不可证明 | 无日期 |
+| [计算机](../research_notes/Formal%20verification%20by%20discipline/computer_science.md) | 高，但未补齐；自拟核心清单 10 条已机检（[清单](../research/discipline-lean/README.md)），待人审 | 密码学最接近；其他只有单个样板 | 极低 | 规约、设备与并发模型 | L2 约 2.5 年；L3 无可信日期 |
+| [物理](../research_notes/Formal%20verification%20by%20discipline/physics_chemistry.md) | 中；量子信息最好；自拟核心清单 15 条已机检（[清单](../research/discipline-lean/README.md)），待人审 | 低 | 个别前沿点 | 无清单；无界算符等公共底座 | L1 1–2 年；主要 L2 3–7 年 |
+| [化学与材料](../research_notes/Formal%20verification%20by%20discipline/physics_chemistry.md) | 低；自拟核心清单 8 条已机检（[清单](../research/discipline-lean/README.md)），待人审 | 极低 | 极低 | 未找到端到端验证的量子化学程序 | L1 2–3 年 |
+| [生物](../research_notes/Formal%20verification%20by%20discipline/life_earth.md) | 低；自拟核心清单 12 条已机检（[清单](../research/discipline-lean/README.md)），待人审 | 极低 | 极低 | 无公认清单；已有成果中未找到群体遗传等基础定理，本仓库补了一部分 | L1 1–2 年；L2 3–7 年 |
+| [医学](../research_notes/Formal%20verification%20by%20discipline/life_earth.md) | 中（器械逻辑、试验统计）；自拟核心清单 5 条已机检（[清单](../research/discipline-lean/README.md)），待人审 | 低 | 未见公开证据 | 在售器械固件无公开的完整证明 | 单个开源控制内核数月至 1 年 |
+| [地球与气候](../research_notes/Formal%20verification%20by%20discipline/life_earth.md) | 低；自拟核心清单 7 条已机检（[清单](../research/discipline-lean/README.md)），待人审 | 个别参数化方案 | 极低 | 未找到经验证的动力框架 | 浅水方程求解器 1–3 年；完整模式无日期 |
+| [工程与控制](../research_notes/Formal%20verification%20by%20discipline/engineering.md) | 中；自拟核心清单 9 条已机检（[清单](../research/discipline-lean/README.md)），待人审 | 轨道、航空已部署，多为演绎验证或抽象解释 | 低 | 建筑规范、CAD 内核未找到先例 | 关键部件可逐个做；整体无日期 |
+| [经济与金融](../research_notes/Formal%20verification%20by%20discipline/social_humanities.md) | 高（博弈、社会选择、拍卖）；自拟核心清单 14 条已机检（[清单](../research/discipline-lean/README.md)），待人审 | 低；智能合约例外 | 几十篇论文 | 计量方法库；均衡存在性此前未找到，本仓库证了纯交换经济的情形 | 理论核心以年计 |
+| [法律](../research_notes/Formal%20verification%20by%20discipline/social_humanities.md) | 中；法律与语言合计 4 条已机检（[清单](../research/discipline-lean/README.md)），待人审 | 税务等计算型条款有样本 | 只有结构层可覆盖 | “法条到代码”的忠实性不可证明 | 无日期 |
 | [语言学、哲学、社会科学](../research_notes/Formal%20verification%20by%20discipline/social_humanities.md) | 形式语言、逻辑、投票理论较好 | 少数名篇、个别辖区 | 不适用 | 多数成果不是定理 | 不适用 |
 
 ## 三、已完成的关键工作
@@ -120,7 +120,7 @@
 
 **0–3 个月：定标准**
 
-1. 每个学科列出 L1、L2 定理清单，逐条标明可证明、作为假设、不可证明。数学部分已先做：Mathlib 本科清单缺的 167 条，146 条在[本仓库](../research/undergrad-lean/README.md)证明，21 条发现 Mathlib 已有。
+1. 每个学科列出 L1、L2 定理清单，逐条标明可证明、作为假设、不可证明。数学部分已先做：Mathlib 本科清单缺的 167 条，146 条在[本仓库](../research/undergrad-lean/README.md)证明，21 条发现 Mathlib 已有。其他学科先做了一份 [84 条的自拟清单](../research/discipline-lean/README.md)，还需要各学科的专家增删认可。
 2. 统一验收门槛：无 `sorry`；只用标准公理，或列出全部假设；用 comparator 比对命题；两个独立内核复核。
 3. 实测每条陈述的人工审查时间和漏检率。这是上面估算里最关键、也最缺的数据。
 
@@ -153,6 +153,7 @@
 ## 六、这份报告没有做到的
 
 - **本科清单的补齐只经过内核检查和 AI 审查。** 没有数学家确认命题忠实于原条目；部分条目只覆盖常见情形，限制写在登记表的备注里。
+- **84 条跨学科定理证明的是“模型成立则结论成立”。** 模型是否符合现实不在证明范围内；清单是自拟的，命题只经过 AI 审查，没有各学科专家看过。
 - **没有重新编译任何大型证明。** “完成”指论文或仓库的声明，加上文中写明的第三方核查。标“自计”的是数文件或行数得到的。
 - 本报告正文的主要数字核对过原文或原仓库；部分规模数字由分组检索从仓库计得。项目清单中有 7 条标为 `unverified`、6 条标为 `secondary`，不支撑主结论。
 - MAP 项目（据称目标是 3 万本书、400 万篇论文）的网站当天停用，没有采用它的数字。AFP 官网未能打开，改用 GitHub 镜像。

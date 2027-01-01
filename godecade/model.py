@@ -72,6 +72,9 @@ def load_inputs(
             record(milestone["p_never"], f"{context}.p_never")
             if not str(milestone.get("criterion", "")).strip():
                 raise ValueError(f"{context}: a milestone needs a criterion")
+    for key, node in params["inside_view"].items():
+        record(node, f"inside_view.{key}")
+        record(node["p_never"], f"inside_view.{key}.p_never")
     for name, case in params["backtests"].items():
         for stage, node in case["observed"].items():
             record(node, f"backtests.{name}.observed.{stage}")
@@ -146,17 +149,28 @@ def simulate(
     return {n: simulate_domain(params, n, shared, seed, lag_group) for n in params["domains"]}
 
 
-def quantile_year(dates: np.ndarray, q: float, horizon: float) -> float | None:
-    """A quantile of the date, or ``None`` when it falls beyond the horizon."""
-    value = float(np.quantile(dates, q, method="inverted_cdf"))
-    return round(value, 1) if value < horizon + 1 else None
+def inside_view(params: dict, key: str, draws: int = 40_000, seed: int = 2016) -> np.ndarray:
+    """Dates for a milestone already under way, judged on direct evidence."""
+    node = params["inside_view"][key]
+    index = list(params["inside_view"]).index(key)
+    rng = np.random.default_rng([seed, 2000 + index])
+    dates = split_normal(rng.standard_normal(draws), *node["value"])
+    never = rng.random(draws) < node["p_never"]["value"]
+    dates = np.where(never, np.inf, dates)
+    return dates[dates >= params["model"]["forecast_start"]["value"]]
 
 
-def summarise(dates: np.ndarray, horizon: float) -> dict:
+def summarise(dates: np.ndarray) -> dict:
+    """Whether it happens, and when it does -- two questions, kept apart.
+
+    The quantiles are over draws in which the milestone ever happens, so they say
+    "if it comes, around then"; ``by`` is the unconditional probability.
+    """
+    low, mid, high = np.quantile(dates[np.isfinite(dates)], [0.1, 0.5, 0.9])
     return {
-        "p10": quantile_year(dates, 0.1, horizon),
-        "p50": quantile_year(dates, 0.5, horizon),
-        "p90": quantile_year(dates, 0.9, horizon),
+        "p10": round(float(low), 1),
+        "p50": round(float(mid), 1),
+        "p90": round(float(high), 1),
         # "by 2030" means by the end of 2030.
         "by": {str(y): round(float(np.mean(dates < y + 1)), 3) for y in (2030, 2035, 2040)},
     }

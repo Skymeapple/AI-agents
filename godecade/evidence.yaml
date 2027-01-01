@@ -1877,6 +1877,19 @@ sport:
     retrieved: '2027-01-01'
     needs_review: true
   caveat: 累计注册而非活跃用户；增长也受疫情、影视剧与直播推动。
+- id: sp_labour_pwc
+  claim: 普华永道2026年5月调查517位体育业高管：未来3-5年（约2029-2031年）全球体育产业年均增长7.4%。
+  value: 7.4
+  unit: '% per year'
+  year: 2031
+  attribution: forecast
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.pwc.co.uk/press-room/press-releases/research-commentary/2026/global-sports-sector-set-for-more-measured-growth-as-media-right.html
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 高管预期；说明人类参赛的产品价值未被预期受AI侵蚀，这一解读为编者推论。
 - id: sp_bn_humanpref
   claim: MLB对3A球员与教练的内部调查：仅8%支持全自动判罚，54%选择挑战制，38%选择传统人工裁判。
   value: 8

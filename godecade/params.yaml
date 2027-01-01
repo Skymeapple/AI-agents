@@ -1050,3 +1050,44 @@ backtests:
           grade: assumed
           detail: 人数与收入均上升，预言未兑现（RA10、RA11）
           needs_review: false
+
+# Added after the first model run, and the only inputs that were. Four
+# milestones have direct evidence that a generic lag cannot see. All four moved
+# the date earlier. Reports show these next to the untouched model output.
+inside_view:
+  drug.approval:
+    value: [2029.3, 2031.8, 2038.0]
+    p_never:
+      value: 0.1
+      source: {grade: assumed, detail: 与模型参数相同, needs_review: false}
+    source:
+      grade: assumed
+      detail: 首个 AI 靶点加 AI 分子的药物 2026 年已进三期，给药 52 周，最早约 2029 年获批；较早的一份 2027-2031 趋势报告给出 2030 年底前约 30%
+      needs_review: false
+  sport.lines:
+    value: [2027.4, 2029.2, 2034.0]
+    p_never:
+      value: 0.08
+      source: {grade: assumed, detail: 仅剩一项赛事，长期拒绝的可能性小, needs_review: false}
+    source:
+      grade: assumed
+      detail: 四大满贯中只剩法网保留人工司线，赛事总监称 2027 年再议（sp_bn_rg）
+      needs_review: false
+  robotics.million:
+    value: [2030.2, 2033.0, 2039.0]
+    p_never:
+      value: 0.07
+      source: {grade: assumed, detail: 机构预测方向一致，只是快慢不同, needs_review: false}
+    source:
+      grade: assumed
+      detail: 2026 年上半年出货同比约增三倍；机构对 2030 年的预测从 13.6 万到 120 万台，对 2035 年从 70 万到 200 万台以上（mf_fc_humanoid，待核）
+      needs_review: false
+  sport.boom:
+    value: [2030.0, 2032.5, 2038.0]
+    p_never:
+      value: 0.2
+      source: {grade: assumed, detail: 与模型参数相同, needs_review: false}
+    source:
+      grade: assumed
+      detail: 行业高管预计未来 3-5 年名义年增 7.4%（sp_labour_pwc，待核）；扣除约 3% 通胀，约 6 年累计实际增长 30%
+      needs_review: false

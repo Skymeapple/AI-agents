@@ -1,0 +1,36 @@
+id,path,status,decls,note
+Q2993319,Mirsky–Newman theorem,proved,Thousand.CombShort.mirsky_newman,
+Q273037,Bondy–Chvátal theorem,proved,Thousand.CombShort.bondy_chvatal Thousand.CombShort.bondy_chvatal_step Thousand.CombShort.reach_closure,closure = smallest closed supergraph; also shown to be reached by adding edges one at a time
+Q3443426,Bondy's theorem,proved,Thousand.CombShort.bondy,
+Q7824894,Topkis's theorem,proved,Thousand.Decision.topkis Thousand.Decision.topkis_sublattice Thousand.Decision.topkis_greatest Thousand.Decision.topkis_least,
+Q4454919,Aumann's agreement theorem,proved,Thousand.Decision.aumann Thousand.Decision.commonKnowledge_iff,countable partitions with measurable non-null cells
+Q1423818,Euler's theorem in geometry,proved,Thousand.TriangleCentres.euler Thousand.TriangleCentres.euler_inequality,OI^2 = R(R-2r)
+Q2190744,Feuerbach's theorem,proved,Thousand.TriangleCentres.feuerbach,nine-point circle against the incircle (internal) and the three excircles (external); incircle/excircles/nine-point circle of Mathlib
+Q377047,Butterfly theorem,proved,Thousand.Chords.butterfly,
+Q1425308,Brahmagupta theorem,proved,Thousand.Chords.brahmagupta,the theorem on cyclic quadrilaterals with perpendicular diagonals
+Q2981012,Monge's theorem,proved,Thousand.TangentCircles.monge,three different circles; the points are the intersections of the two common external tangents (Mathlib commonExtTangents)
+Q1370316,Casey's theorem,proved,Thousand.TangentCircles.casey,"four circles touching a circle from inside, t_ij = length of the common external tangents; the converse and the variants with external tangency are not stated"
+Q1196538,Descartes's theorem,proved,Thousand.TangentCircles.descartes Thousand.TangentCircles.descartes_enclosing Thousand.TangentCircles.descartes_line,"real form for four circles touching externally, for three circles inside the fourth, and for three circles and a line; the complex version (centres) is not stated"
+Q1631992,Steiner–Lehmus theorem,proved,Thousand.Cevians.steiner_lehmus,
+Q1789863,Routh's theorem,proved,Thousand.Cevians.routh,signed area as half of the determinant; points strictly inside the sides
+Q31838822,Kirchberger's theorem,proved,Thousand.PointSets.kirchberger,"compact sets in a finite-dimensional real normed space, subsets of at most d+2 points; iff"
+Q3526982,Erdős–Anning theorem,proved,Thousand.PointSets.erdos_anning,
+Q119450,Brianchon's theorem,proved,Thousand.Brianchon.brianchon,projective plane over any field of characteristic not 2; conic = zero set of a quadratic form that contains no line; six different points of contact
+Q2449984,Miquel's theorem,proved,Thousand.Miquel.miquel,"pivot theorem for a triangle, points on the sides or their extensions, different from the vertices; includes tangent circles; the quadrilateral and pentagon versions are not stated"
+Q7524563,Sinkhorn's theorem,proved,Thousand.Sinkhorn.sinkhorn,"existence, and uniqueness up to one scalar; the convergence of the alternating scaling is not stated"
+Q504843,Mycielski's theorem,proved,Thousand.Mycielski.mycielski Thousand.Mycielski.chromaticNumber_mycielskian Thousand.Mycielski.triangle_free,the theorem on triangle-free graphs of large chromatic number
+Q1322892,Dirac's theorem on chordal graphs,proved,Thousand.Chordal.chordal_iff Thousand.Chordal.exists_simplicial,finite simple graphs: chordal iff every minimal separator is a clique; a non-complete chordal graph has two nonadjacent simplicial vertices
+Q17001601,2-factor theorem,proved,Thousand.TwoFactor.two_factor,finite simple graphs (no multigraphs)
+Q2226624,Bruck–Chowla–Ryser theorem,proved,Thousand.Designs.bruck_chowla_ryser,"symmetric designs with 2 <= k < v; both parities; the regularity k(k-1)=l(v-1) is derived, not assumed"
+Q5278348,Galvin's theorem,proved,Thousand.Galvin.galvin,finite bipartite multigraphs: list chromatic index = chromatic index = maximal degree
+Q5385323,Erdős–Gallai theorem,proved,Thousand.DegreeSequences.erdos_gallai,"degree sequences of simple graphs, both directions"
+Q7043732,Kuhn's theorem,proved,Thousand.Kuhn.kuhn Thousand.Kuhn.kuhn_profile,"finite extensive games (trees with information sets, chance as a player); mixed and behavioural strategies equivalent under perfect recall, both directions"
+Q6722024,MacMahon Master theorem,proved,Thousand.MacMahon.macMahon Thousand.MacMahon.macMahon_mul,matrices over any commutative ring; inverse taken in MvPowerSeries
+Q5609384,Grinberg's theorem,proved,Thousand.Grinberg.PlaneMap.grinberg,"plane graphs as combinatorial maps (planarity = Euler formula); the division of the faces into two sides of the cycle is proved, not assumed"
+Q790236,Baranyai's theorem,proved,Thousand.Baranyai.baranyai,r >= 1 divides n; classes indexed by Fin ((n-1).choose (r-1))
+Q3527004,BEST theorem,proved,Thousand.BEST.best,finite directed multigraphs with in-degree = out-degree >= 1 everywhere; circuits are cyclic permutations of the edges (i.e. up to rotation)
+Q2226606,Beckman–Quarles theorem,proved,Thousand.BeckmanQuarles.beckman_quarles,"EuclideanSpace R (Fin n), n >= 2; no continuity assumed"
+Q12524,Schwenk's theorem,proved,Thousand.Schwenk.schwenk,"1 <= m <= n, both directions; tours are cyclic permutations of Fin m x Fin n; 3 x 6 and 3 x 8 by kernel-checked search"
+Q721695,Szemerédi–Trotter theorem,proved,Thousand.SzemerediTrotter.szemeredi_trotter,"explicit bound 5 (m n)^(2/3) + 6 m + n, points and lines in the Euclidean plane; via a crossing inequality proved here"
+Q646523,Pick's theorem,proved,Thousand.Pick.pick,"any simple closed lattice polygon; interior = even-odd rule (ray crossings), shown to be a union of components of the complement (subset_interior); area = Lebesgue measure"
+Q5385325,Erdős–Pósa theorem,proved,Thousand.ErdosPosa.erdos_posa,"finite simple graphs; existence of the bound f(k) (explicit in the proof, not optimal and not stated)"

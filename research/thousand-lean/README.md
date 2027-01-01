@@ -13,11 +13,12 @@ neither a declaration nor an external link. This project works them off.
 - `Thousand/`: the Lean proofs. `python check.py` builds everything and audits every named declaration; only
   propext, Classical.choice and Quot.sound are allowed as assumptions.
 
-State after the first two batches (the third is in progress, and so are some later entries of the second):
-202 of the 949 entries are complete (177 proved here, 25 found in Mathlib) and 8 are partial, with 395
+State after the first two batches (the third is in progress):
+237 of the 949 entries are complete (212 proved here, 25 found in Mathlib) and 8 are partial, with 444
 audited declarations. An independent AI review found one wrong definition (a "square" that allowed a folded
 figure), which is corrected, and readings that were too narrow, which are marked `partial` or completed. The
 same review covered the 52 entries of `triaged.csv`, which match titles with existing declarations.
+The 35 entries of `combinatorics_geometry2.csv` are not reviewed yet.
 
 The list gives titles only. Which statement a title stands for is our reading, given in the docstring and the note.
 The statements are written and reviewed by AI agents; no human expert has checked them.

@@ -1,5 +1,7 @@
 import Undergrad.AlgebraAbelianRepresentations
 import Undergrad.AlgebraCharacters
+import Undergrad.AlgebraExtraNormal
+import Undergrad.AlgebraExtraSmallGroups
 import Undergrad.AlgebraJordan
 import Undergrad.AlgebraLinear
 import Undergrad.AlgebraOrthogonal
@@ -55,6 +57,9 @@ import Undergrad.FourierFejer
 import Undergrad.FourierSpherical
 import Undergrad.GeometryAffine
 import Undergrad.GeometryConics
+import Undergrad.GeometryExtraCube
+import Undergrad.GeometryExtraIsometryTypes
+import Undergrad.GeometryExtraQuadricTypes
 import Undergrad.GeometryIsometries
 import Undergrad.GeometryPlane
 import Undergrad.GeometryPlaneAngles

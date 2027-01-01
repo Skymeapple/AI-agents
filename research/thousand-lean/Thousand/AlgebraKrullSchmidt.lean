@@ -612,6 +612,244 @@ theorem krull_schmidt {G : Type*} [Group G] (hG : FiniteChains G) :
     change ((y i * s * (y i)⁻¹ : H i) : G) = e y * (s : G) * (e y)⁻¹
     rw [← he i, h3, map_mul, map_mul, map_inv, he]
 
+section ExchangeProperty
+
+variable {G : Type*} [Group G]
+
+/-- The factors of an internal product inherit the chain conditions. -/
+theorem IsInternalProduct.finiteChains (hG : FiniteChains G) {ι : Type} [DecidableEq ι] {H : ι → Subgroup G}
+    (hH : IsInternalProduct H) (i : ι) : FiniteChains (H i) := by
+  obtain ⟨-, e, he⟩ := hH
+  refine hG.of_injective (H i).subtype (H i).subtype_injective fun S hS => ⟨?_⟩
+  rintro _ ⟨s, hs, rfl⟩ g
+  obtain ⟨y, rfl⟩ := e.surjective g
+  refine ⟨y i * s * (y i)⁻¹, hS.conj_mem _ hs _, ?_⟩
+  have h3 : Pi.mulSingle i (y i * s * (y i)⁻¹) = y * Pi.mulSingle i s * y⁻¹ := by
+    funext k
+    by_cases hk : k = i
+    · subst hk; simp
+    · simp [Pi.mulSingle_eq_of_ne hk]
+  change ((y i * s * (y i)⁻¹ : H i) : G) = e y * (s : G) * (e y)⁻¹
+  rw [← he i, h3, map_mul, map_mul, map_inv, he]
+
+theorem IsInternalProduct.reindex {ι κ : Type} [DecidableEq ι] [DecidableEq κ] {H : ι → Subgroup G}
+    (hH : IsInternalProduct H) (τ : κ ≃ ι) : IsInternalProduct fun k => H (τ k) := by
+  obtain ⟨h1, e, he⟩ := hH
+  obtain ⟨r, hr⟩ := AlgebraKrullSchmidt.reindex (fun i => H i) τ
+  refine ⟨fun k => h1 _, r.trans e, fun k x => ?_⟩
+  change e (r (Pi.mulSingle k x)) = x
+  rw [hr, he]
+
+/-- Replacement of one factor: if the projection of the normal subgroup `N j` to the factor `M j` is
+bijective, then `M j` can be replaced by `N j`. -/
+theorem replace {ι : Type} [DecidableEq ι] {M N : ι → Subgroup G} (hM : ∀ i, (M i).Normal)
+    (e : (∀ i, M i) ≃* G) (he : ∀ i (x : M i), e (Pi.mulSingle i x) = x) (j : ι) (hNj : (N j).Normal)
+    (hN : ∀ k, k ≠ j → N k = M k) (hb : Function.Bijective fun a : N j => e.symm (a : G) j) :
+    IsInternalProduct N := by
+  let q : G →* M j := (Pi.evalMonoidHom (fun i => M i) j).comp e.symm.toMonoidHom
+  have hq (g : G) : q g = e.symm g j := rfl
+  have hone (a : N j) (ha : q a = 1) : a = 1 := hb.1 (show q a = q (1 : N j) by rw [ha]; exact (map_one q).symm)
+  have hdis : Disjoint (N j) q.ker := by
+    rw [disjoint_iff, eq_bot_iff]
+    rintro a ⟨ha, ha'⟩
+    exact Subgroup.mem_bot.2 (congrArg Subtype.val (hone ⟨a, ha⟩ ha'))
+  let z : (∀ k, N k) →* ∀ k, M k :=
+    { toFun := fun x k => if h : k = j then 1 else ⟨x k, hN k h ▸ (x k).2⟩
+      map_one' := by funext k; by_cases h : k = j <;> simp [h]
+      map_mul' := fun x y => by funext k; by_cases h : k = j <;> simp [h] }
+  have hzj (x) : z x j = 1 := dif_pos rfl
+  have hzk (x) (k) (h : k ≠ j) : (z x k : G) = x k := congrArg Subtype.val (dif_neg h)
+  have hzq (x) : e (z x) ∈ q.ker := by rw [MonoidHom.mem_ker, hq, e.symm_apply_apply, hzj]
+  have hcomm (a : N j) (x) : (a : G) * e (z x) = e (z x) * a :=
+    Subgroup.commute_of_normal_of_disjoint (N j) q.ker hNj inferInstance hdis a _ a.2 (hzq x)
+  let Φ : (∀ k, N k) →* G :=
+    { toFun := fun x => x j * e (z x)
+      map_one' := by simp
+      map_mul' := fun x y => by
+        rw [map_mul z, map_mul e, Pi.mul_apply, Subgroup.coe_mul]
+        exact Commute.mul_mul_mul_comm (hcomm (y j) x) _ _ }
+  have hΦ (x) : Φ x = x j * e (z x) := rfl
+  have hinj : Function.Injective Φ := by
+    rw [injective_iff_map_eq_one]
+    intro x hx
+    rw [hΦ] at hx
+    have h1 : x j = 1 := hone _ (by
+      have := congrArg q hx
+      rwa [map_mul, (hzq x : q (e (z x)) = 1), mul_one, map_one] at this)
+    rw [h1, Subgroup.coe_one, one_mul, e.map_eq_one_iff] at hx
+    funext k
+    by_cases hk : k = j
+    · subst hk; exact h1
+    · refine Subtype.ext ?_
+      rw [← hzk x k hk, hx]; rfl
+  have hsur : Function.Surjective Φ := by
+    intro g
+    obtain ⟨a, ha⟩ := hb.2 (q g)
+    have ha' : q a = q g := ha
+    set w := e.symm ((a : G)⁻¹ * g) with hw
+    have hwj : w j = 1 := by
+      rw [hw, ← hq, map_mul, map_inv, ha', inv_mul_cancel]
+    let x : ∀ k, N k := fun k => if h : k = j then h ▸ a else ⟨w k, (hN k h).symm ▸ (w k).2⟩
+    have hxj : x j = a := dif_pos rfl
+    have hxk (k) (h : k ≠ j) : (x k : G) = w k := congrArg Subtype.val (dif_neg h)
+    have hzx : z x = w := by
+      funext k
+      by_cases hk : k = j
+      · subst hk; rw [hzj, hwj]
+      · exact Subtype.ext ((hzk x k hk).trans (hxk k hk))
+    refine ⟨x, ?_⟩
+    rw [hΦ, hxj, hzx, hw, e.apply_symm_apply, mul_inv_cancel_left]
+  refine ⟨fun k => ?_, MulEquiv.ofBijective Φ ⟨hinj, hsur⟩, fun k x => ?_⟩
+  · by_cases hk : k = j
+    · subst hk; exact hNj
+    · rw [hN k hk]; exact hM k
+  · change Φ (Pi.mulSingle k x) = x
+    rw [hΦ]
+    by_cases hk : k = j
+    · subst hk
+      have : z (Pi.mulSingle k x) = 1 := by
+        funext l
+        by_cases hl : l = k
+        · subst hl; exact hzj _
+        · refine Subtype.ext ((hzk _ l hl).trans ?_)
+          rw [Pi.mulSingle_eq_of_ne hl]; rfl
+      rw [this, map_one, mul_one, Pi.mulSingle_eq_same]
+    · have : z (Pi.mulSingle k x) = Pi.mulSingle k ⟨x, hN k hk ▸ x.2⟩ := by
+        funext l
+        by_cases hl : l = k
+        · subst hl
+          refine Subtype.ext ((hzk _ l hk).trans ?_)
+          rw [Pi.mulSingle_eq_same, Pi.mulSingle_eq_same]
+        · rw [Pi.mulSingle_eq_of_ne hl]
+          by_cases hlj : l = j
+          · subst hlj; exact hzj _
+          · refine Subtype.ext ((hzk _ l hlj).trans ?_)
+            rw [Pi.mulSingle_eq_of_ne hl]; rfl
+      rw [this, he, Pi.mulSingle_eq_of_ne (Ne.symm hk), Subgroup.coe_one, one_mul]
+
+/-- The factors `H i` for `i < r` and `K (σ i)` for `i ≥ r`. -/
+def mix {m n : ℕ} (H : Fin m → Subgroup G) (K : Fin n → Subgroup G) (σ : Fin m ≃ Fin n) (r : ℕ) (i : Fin m) :
+    Subgroup G := if (i : ℕ) < r then H i else K (σ i)
+
+/-- One exchange: a factor `H i` can replace a factor `M j`, and `M j` is not one of the other `H k`. -/
+theorem exchange_step (hG : FiniteChains G) {ι : Type} [Fintype ι] [DecidableEq ι] {H M : ι → Subgroup G}
+    (hH : IsInternalProduct H) (hHi : ∀ i, Indecomposable (H i)) (hM : IsInternalProduct M)
+    (hMi : ∀ i, Indecomposable (M i)) (i : ι) : ∃ j, (∀ k, k ≠ i → M j ≠ H k) ∧ Nonempty (H i ≃* M j) ∧
+      ∀ N : ι → Subgroup G, N j = H i → (∀ k, k ≠ j → N k = M k) → IsInternalProduct N := by
+  have hc := hH.finiteChains hG i
+  obtain ⟨hH1, f, hf⟩ := hH
+  obtain ⟨hM1, e, he⟩ := hM
+  let E := f.trans e.symm
+  obtain ⟨j, hj⟩ := exists_bijective E i (hHi i) hc
+  have hv := toB_symm_bijective E i (hHi i).1 (hMi j) hj
+  have hu : Function.Bijective (toB E i j) := by
+    have h1 : (through E i {j} : H i → H i) = toB E.symm j i ∘ toB E i j := funext (through_singleton E i j)
+    rw [h1] at hj
+    exact (Function.Bijective.of_comp_iff' hv _).1 hj
+  have hu' (x : H i) : toB E i j x = e.symm (x : G) j := by
+    change e.symm (f (Pi.mulSingle i x)) j = _
+    rw [hf]
+  refine ⟨j, fun k hk h => ?_, ⟨MulEquiv.ofBijective _ hu⟩, fun N h1 h2 => ?_⟩
+  · obtain ⟨y, hy⟩ := @exists_ne _ (hMi j).1 1
+    refine hy (hv.1 ((?_ : toB E.symm j i y = 1).trans (map_one _).symm))
+    change f.symm (e (Pi.mulSingle j y)) i = 1
+    have h3 : (y : G) = f (Pi.mulSingle k ⟨y, h ▸ y.2⟩) := (hf k ⟨y, h ▸ y.2⟩).symm
+    rw [he, h3, f.symm_apply_apply, Pi.mulSingle_eq_of_ne (Ne.symm hk)]
+  · refine replace hM1 e he j (h1 ▸ hH1 i) h2 ?_
+    have h3 : (fun a : N j => e.symm (a : G) j) = toB E i j ∘ MulEquiv.subgroupCongr h1 := by
+      funext a; exact (hu' (MulEquiv.subgroupCongr h1 a)).symm
+    rw [h3]
+    exact hu.comp (MulEquiv.bijective _)
+
+/-- Q2226709, **Krull-Schmidt theorem**, the exchange property: let `G` be a group that satisfies the
+ascending and the descending chain condition on normal subgroups, and let `G` be the internal direct product
+of the indecomposable subgroups `H 0, …, H (m - 1)` and also of the indecomposable subgroups
+`K 0, …, K (n - 1)`. Then the `K j` can be renumbered by a bijection `σ` such that `H i` is isomorphic to
+`K (σ i)` for all `i`, and such that for every `r` the group `G` is the internal direct product of the `H i`
+with `i < r` and the `K (σ i)` with `i ≥ r`. -/
+theorem krull_schmidt_exchange (hG : FiniteChains G) {m n : ℕ} {H : Fin m → Subgroup G}
+    {K : Fin n → Subgroup G} (hH : IsInternalProduct H) (hHi : ∀ i, Indecomposable (H i))
+    (hK : IsInternalProduct K) (hKi : ∀ j, Indecomposable (K j)) :
+    ∃ σ : Fin m ≃ Fin n, (∀ i, Nonempty (H i ≃* K (σ i))) ∧
+      ∀ r : ℕ, IsInternalProduct fun i : Fin m => if (i : ℕ) < r then H i else K (σ i) := by
+  have key : ∀ r ≤ m, ∃ σ : Fin m ≃ Fin n, (∀ i : Fin m, (i : ℕ) < r → Nonempty (H i ≃* K (σ i))) ∧
+      ∀ s ≤ r, IsInternalProduct (mix H K σ s) := by
+    intro r
+    induction r with
+    | zero =>
+      intro _
+      obtain ⟨σ, -⟩ := (krull_schmidt hG).2 m n H K hH hHi hK hKi
+      refine ⟨σ, fun i hi => absurd hi (Nat.not_lt_zero _), fun s hs => ?_⟩
+      have : mix H K σ s = fun i => K (σ i) := funext fun i => if_neg (by omega)
+      rw [this]; exact hK.reindex σ
+    | succ r ih =>
+      intro hr
+      obtain ⟨σ, h1, h2⟩ := ih (by omega)
+      let i : Fin m := ⟨r, hr⟩
+      have hMi (k) : Indecomposable (mix H K σ r k) := by
+        by_cases hk : (k : ℕ) < r
+        · rw [show mix H K σ r k = H k from if_pos hk]; exact hHi k
+        · rw [show mix H K σ r k = K (σ k) from if_neg hk]; exact hKi _
+      obtain ⟨j, hj, ⟨ε⟩, hrep⟩ := exchange_step hG hH hHi (h2 r le_rfl) hMi i
+      have hjr : r ≤ j := by
+        by_contra h
+        refine hj j (fun h' => h (by rw [h'])) (if_pos (by omega))
+      let τ := Equiv.swap i j
+      have hτ (k : Fin m) (hk : (k : ℕ) < r) : τ k = k :=
+        Equiv.swap_apply_of_ne_of_ne (fun h => by rw [h] at hk; exact lt_irrefl r hk)
+          (fun h => by rw [h] at hk; omega)
+      have hτ' (k : Fin m) (hk : r ≤ k) : r ≤ τ k := by
+        by_contra h
+        have h3 := hτ (τ k) (by omega)
+        rw [Equiv.swap_apply_self] at h3
+        rw [← h3] at h; omega
+      have hmix (s : ℕ) (hs : s ≤ r) : mix H K (τ.trans σ) s = fun k => mix H K σ s (τ k) := by
+        funext k
+        unfold mix
+        by_cases hk : (k : ℕ) < r
+        · rw [Equiv.trans_apply, hτ k hk]
+        · have := hτ' k (by omega)
+          rw [if_neg (by omega), if_neg (by omega)]; rfl
+      refine ⟨τ.trans σ, fun k hk => ?_, fun s hs => ?_⟩
+      · by_cases hk' : (k : ℕ) < r
+        · rw [Equiv.trans_apply, hτ k hk']; exact h1 k hk'
+        · have hki : k = i := Fin.ext (by change (k : ℕ) = r; omega)
+          rw [hki, Equiv.trans_apply, Equiv.swap_apply_left]
+          have h3 : mix H K σ r j = K (σ j) := if_neg (by omega)
+          exact ⟨ε.trans (MulEquiv.subgroupCongr h3)⟩
+      · rcases Nat.lt_or_ge r s with h | h
+        · obtain rfl : s = r + 1 := by omega
+          have h3 : IsInternalProduct fun k => mix H K (τ.trans σ) (r + 1) (τ k) := by
+            refine hrep _ ?_ fun k hk => ?_
+            · change mix H K (τ.trans σ) (r + 1) (Equiv.swap i j j) = H i
+              rw [Equiv.swap_apply_right]
+              exact if_pos (Nat.lt_succ_self r)
+            · have h4 : mix H K σ r k = mix H K (τ.trans σ) r (τ k) := by
+                rw [hmix r le_rfl]
+                change _ = mix H K σ r (Equiv.swap i j (Equiv.swap i j k))
+                rw [Equiv.swap_apply_self]
+              have h5 : τ k ≠ i := fun h5 => hk (by
+                have := congrArg τ h5
+                rwa [Equiv.swap_apply_self, Equiv.swap_apply_left] at this)
+              have h6 : ((τ k : Fin m) : ℕ) ≠ r := fun h6 => h5 (Fin.ext h6)
+              change mix H K (τ.trans σ) (r + 1) (τ k) = _
+              rw [h4]
+              exact if_congr (by omega) rfl rfl
+          have h4 := h3.reindex τ
+          simp only [τ, Equiv.swap_apply_self] at h4
+          exact h4
+        · rw [hmix s h]
+          exact (h2 s h).reindex τ
+  obtain ⟨σ, h1, h2⟩ := key m le_rfl
+  refine ⟨σ, fun i => h1 i i.2, fun r => ?_⟩
+  rcases le_total r m with h | h
+  · exact h2 r h
+  · have h3 : (fun i : Fin m => if (i : ℕ) < r then H i else K (σ i)) = H :=
+      funext fun i => if_pos (i.2.trans_le h)
+    rw [h3]; exact hH
+
+end ExchangeProperty
+
 /-- The chain conditions hold in particular for finite groups. -/
 theorem finiteChains_of_finite (G : Type*) [Group G] [Finite G] : FiniteChains G :=
   ⟨inferInstance, inferInstance⟩

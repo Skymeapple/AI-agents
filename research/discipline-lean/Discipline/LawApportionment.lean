@@ -19,7 +19,7 @@ noncomputable def quota (p : ι → ℕ) (h : ℕ) (i : ι) : ℝ := h * p i / �
 def SatisfiesQuota (p : ι → ℕ) (h : ℕ) (a : ι → ℕ) : Prop :=
   ∀ i, ⌊quota p h i⌋₊ ≤ a i ∧ a i ≤ ⌈quota p h i⌉₊
 
-/-- **Population monotonicity** (Balinski and Young). Let `a` and `a'` be apportionments for the positive
+/-- **Population monotonicity**, modelled after Balinski and Young (the book was not checked). Let `a` and `a'` be apportionments for the positive
 populations `p` and `p'`. If state `i` has not lost ground relative to state `j`, that is
 `p' i / p' j ≥ p i / p j`, then it does not happen that `i` loses seats while `j` gains seats, except for a
 tie: the ratios are equal, and with `a' i` and `a' j` in place of `a i` and `a j`, `a` is an apportionment
@@ -484,5 +484,22 @@ theorem balinski_young (hι : 4 ≤ Fintype.card ι) {h : ℕ} (hh : 7 ≤ h) (M
       push_cast at this
       exact this
     exact hlt'.ne (hmono _ _ _ _ _ _ i j hp hp' ha ha' hlt'.le hi hj).1
+
+/-- Entry 84, a stronger form: monotonicity at the single house size `h` is already impossible. -/
+theorem balinski_young_one_house (hι : 4 ≤ Fintype.card ι) {h : ℕ} (hh : 7 ≤ h) (M : Method ι)
+    (hne : ∀ p, (∀ i, 0 < p i) → (M p h).Nonempty)
+    (hsum : ∀ p, (∀ i, 0 < p i) → ∀ a ∈ M p h, ∑ i, a i = h)
+    (hquota : ∀ p, (∀ i, 0 < p i) → ∀ a ∈ M p h, SatisfiesQuota p h a) :
+    ¬ ∀ (p p' : ι → ℕ) (a a' : ι → ℕ) (i j : ι), (∀ k, 0 < p k) → (∀ k, 0 < p' k) →
+    a ∈ M p h → a' ∈ M p' h → (p i : ℝ) / p j ≤ (p' i : ℝ) / p' j → a' i < a i → a j < a' j →
+    (p i : ℝ) / p j = (p' i : ℝ) / p' j ∧
+      Function.update (Function.update a i (a' i)) j (a' j) ∈ M p h := by
+  intro H
+  refine balinski_young hι hh (fun p k => {a | k = h ∧ a ∈ M p h}) (fun p hp => ?_)
+    (fun p hp a ha => hsum p hp a ha.2) (fun p hp a ha => hquota p hp a ha.2) ?_
+  · obtain ⟨a, ha⟩ := hne p hp; exact ⟨a, rfl, ha⟩
+  · rintro p p' k k' a a' i j hp hp' ⟨e, ha⟩ ⟨-, ha'⟩ hr hi hj
+    obtain ⟨x, y⟩ := H p p' a a' i j hp hp' ha ha' hr hi hj
+    exact ⟨x, e, y⟩
 
 end Discipline.Apportionment

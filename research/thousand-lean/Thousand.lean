@@ -85,3 +85,10 @@ import Thousand.Analysis2OrliczPettis
 import Thousand.Analysis2Picone
 import Thousand.Analysis2Tools
 import Thousand.Geometry2Thebault
+import Thousand.Analysis2AnalyticFredholm
+import Thousand.Analysis2BendixsonDulac
+import Thousand.Analysis2HartmanGrobman
+import Thousand.Analysis2Kaplansky
+import Thousand.Analysis2PoincareBendixson
+import Thousand.Analysis2RyllNardzewski
+import Thousand.Analysis2Stone

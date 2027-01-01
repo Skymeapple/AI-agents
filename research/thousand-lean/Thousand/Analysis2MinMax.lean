@@ -4,7 +4,7 @@ import Mathlib.Analysis.Normed.Operator.Compact.Basic
 /-! # The min-max theorem of Courant, Fischer and Weyl -/
 
 open scoped InnerProductSpace
-open Module End Submodule
+open Module End Submodule Filter Topology
 
 namespace Thousand.MinMax
 
@@ -127,6 +127,131 @@ lemma exists_unit {U : Submodule 𝕜 H} (hU : finrank 𝕜 U = k + 1) (L : H �
   have hx0' : (x : H) ≠ 0 := fun h => hx0 (Subtype.ext h)
   refine ⟨((‖(x : H)‖ : 𝕜)⁻¹) • (x : H), U.smul_mem _ x.2, norm_smul_inv_norm hx0', ?_⟩
   rw [map_smul, show L x = 0 from hx, smul_zero]
+
+/-- A compact self-adjoint operator whose form is positive somewhere has a largest eigenvalue, and it is
+positive. -/
+lemma exists_max_eigenvalue [CompleteSpace H] (hT : (T : H →ₗ[𝕜] H).IsSymmetric) (hc : IsCompactOperator T)
+    {x : H} (hx : 0 < RCLike.re ⟪T x, x⟫_𝕜) : ∃ (μ : ℝ) (v : H), 0 < μ ∧ ‖v‖ = 1 ∧ T v = (μ : 𝕜) • v ∧
+      ∀ (ν : ℝ) (w : H), w ≠ 0 → T w = (ν : 𝕜) • w → ν ≤ μ := by
+  let S : Set ℝ := {ν | 0 < ν ∧ ∃ w : H, ‖w‖ = 1 ∧ T w = (ν : 𝕜) • w}
+  have hS : ∀ (ν : ℝ) (w : H), 0 < ν → w ≠ 0 → T w = (ν : 𝕜) • w → ν ∈ S := fun ν w hν hw h =>
+    ⟨hν, ((‖w‖ : 𝕜)⁻¹) • w, norm_smul_inv_norm hw, by rw [map_smul, h, smul_comm]⟩
+  have hne : S.Nonempty := by
+    by_contra hem
+    rw [Set.not_nonempty_iff_eq_empty] at hem
+    have := form_le hT (ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot hc hT) (c := 0)
+      (fun ν w hw h => by
+        by_contra hlt
+        push Not at hlt
+        have := hS ν w hlt hw h
+        rw [hem] at this; exact this) x
+    linarith
+  have hbd : BddAbove S := ⟨‖T‖, by
+    rintro ν ⟨hν, w, hw, h⟩
+    have := T.le_opNorm w
+    rw [h, norm_smul, hw, RCLike.norm_ofReal, abs_of_pos hν, mul_one, mul_one] at this; exact this⟩
+  have hm : 0 < sSup S := by
+    obtain ⟨ν, hν⟩ := hne
+    exact hν.1.trans_le (le_csSup hbd hν)
+  -- the supremum is attained, by compactness
+  obtain ⟨u, -, hu, huS⟩ := exists_seq_tendsto_sSup hne hbd
+  choose hu0 w hw hTw using huS
+  obtain ⟨y, -, φ, hφ, hy⟩ := (hc.isCompact_closure_image_closedBall 1).tendsto_subseq
+    (x := fun n => T (w n)) fun n => subset_closure ⟨w n, by rw [mem_closedBall_zero_iff, hw n], rfl⟩
+  have hwlim : Tendsto (fun n => w (φ n)) atTop (𝓝 (((sSup S : ℝ) : 𝕜)⁻¹ • y)) := by
+    have h1 : Tendsto (fun n => ((u (φ n) : ℝ) : 𝕜)⁻¹) atTop (𝓝 ((sSup S : ℝ) : 𝕜)⁻¹) :=
+      ((RCLike.continuous_ofReal.tendsto _).comp (hu.comp hφ.tendsto_atTop)).inv₀
+        (RCLike.ofReal_ne_zero.2 hm.ne')
+    refine (h1.smul hy).congr fun n => ?_
+    change ((u (φ n) : ℝ) : 𝕜)⁻¹ • T (w (φ n)) = w (φ n)
+    rw [hTw, inv_smul_smul₀ (RCLike.ofReal_ne_zero.2 (hu0 _).ne')]
+  refine ⟨sSup S, ((sSup S : ℝ) : 𝕜)⁻¹ • y, hm, ?_, ?_, fun ν z hz h => ?_⟩
+  · refine tendsto_nhds_unique hwlim.norm ?_
+    simp only [hw]; exact tendsto_const_nhds
+  · rw [smul_inv_smul₀ (RCLike.ofReal_ne_zero.2 hm.ne')]
+    exact tendsto_nhds_unique ((T.continuous.tendsto _).comp hwlim) hy
+  · rcases le_or_gt ν 0 with h0 | h0
+    · exact h0.trans hm.le
+    · exact le_csSup hbd (hS ν z h0 hz h)
+
+/-- **Existence of the top eigenvectors**: if the form `⟨T x, x⟩` of a compact self-adjoint operator is positive
+on the nonzero vectors of some subspace `W` of dimension at least `k + 1` (equivalently, `T` has at least
+`k + 1` positive eigenvalues with multiplicity), then there is a system of `k + 1` eigenvectors for the `k + 1`
+largest eigenvalues, and these eigenvalues are positive. -/
+theorem exists_isTop [CompleteSpace H] (hT : (T : H →ₗ[𝕜] H).IsSymmetric) (hc : IsCompactOperator T)
+    (k : ℕ) {W : Submodule 𝕜 H} (hW : k + 1 ≤ finrank 𝕜 W)
+    (hpos : ∀ x ∈ W, x ≠ 0 → 0 < RCLike.re ⟪T x, x⟫_𝕜) :
+    ∃ (e : Fin (k + 1) → H) (lam : Fin (k + 1) → ℝ), IsTop T k e lam ∧ ∀ i, 0 < lam i := by
+  haveI : FiniteDimensional 𝕜 W := FiniteDimensional.of_finrank_pos (by omega)
+  induction k with
+  | zero =>
+    obtain ⟨x, hx⟩ := (finrank_pos_iff_exists_ne_zero (R := 𝕜) (M := W)).1 (by omega)
+    obtain ⟨μ, v, h0, h1, h2, h3⟩ := exists_max_eigenvalue hT hc
+      (hpos x x.2 fun h => hx (Subtype.ext h))
+    refine ⟨fun _ => v, fun _ => μ, ⟨⟨fun _ => h1, fun i j hij => absurd (Fin.ext (by omega)) hij⟩,
+      fun _ => h2, fun _ _ _ => le_rfl, fun ν w hw h _ => h3 ν w hw h⟩, fun _ => h0⟩
+  | succ k ih =>
+    obtain ⟨e, lam, h, hlam⟩ := ih (by omega)
+    let K : Submodule 𝕜 H := (span 𝕜 (Set.range e))ᗮ
+    have hK : ∀ y, y ∈ K ↔ ∀ i, ⟪e i, y⟫_𝕜 = 0 := fun y => by
+      rw [Submodule.mem_orthogonal]
+      constructor
+      · exact fun h i => h _ (subset_span ⟨i, rfl⟩)
+      · intro h u hu
+        induction hu using Submodule.span_induction with
+        | mem _ hm => obtain ⟨i, rfl⟩ := hm; exact h i
+        | zero => simp
+        | add _ _ _ _ h1 h2 => rw [inner_add_left, h1, h2, add_zero]
+        | smul _ _ _ h1 => rw [inner_smul_left, h1, mul_zero]
+    have hinv : ∀ y ∈ K, T y ∈ K := fun y hy => (hK _).2 fun i => by
+      have h1 : ⟪T (e i), y⟫_𝕜 = ⟪e i, T y⟫_𝕜 := hT (e i) y
+      rw [← h1, h.eigen, inner_smul_left, (hK y).1 hy i, mul_zero]
+    haveI : CompleteSpace K := (Submodule.isClosed_orthogonal _).completeSpace_coe
+    let S : K →L[𝕜] K := (T.comp K.subtypeL).codRestrict K fun y => hinv y y.2
+    have hS : (S : K →ₗ[𝕜] K).IsSymmetric := fun y z => hT y z
+    have hSc : IsCompactOperator S :=
+      IsCompactOperator.codRestrict (f := (T.comp K.subtypeL : K →ₗ[𝕜] H)) (hc.comp_clm K.subtypeL)
+        (fun y => hinv y y.2) (Submodule.isClosed_orthogonal _)
+    -- a vector of `W` orthogonal to the eigenvectors found so far
+    obtain ⟨x, hxW, hx0, hxK⟩ : ∃ x ∈ W, x ≠ 0 ∧ x ∈ K := by
+      let L : H →ₗ[𝕜] (Fin (k + 1) → 𝕜) := LinearMap.pi fun i => (innerₛₗ 𝕜 (e i) : H →ₗ[𝕜] 𝕜)
+      have h1 : LinearMap.ker (L.comp W.subtype) ≠ ⊥ :=
+        LinearMap.ker_ne_bot_of_finrank_lt (by rw [finrank_fin_fun]; omega)
+      obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h1
+      exact ⟨x, x.2, fun h => hx0 (Subtype.ext h), (hK _).2 fun i => congrFun (show L x = 0 from hx) i⟩
+    obtain ⟨μ, v, h0, h1, h2, h3⟩ := exists_max_eigenvalue hS hSc (x := ⟨x, hxK⟩) (hpos x hxW hx0)
+    have hv : ∀ i, ⟪e i, (v : H)⟫_𝕜 = 0 := (hK v).1 v.2
+    have hv1 : ‖(v : H)‖ = 1 := h1
+    have hTv : T v = (μ : 𝕜) • (v : H) := congrArg Subtype.val h2
+    have hμ : μ ≤ lam (Fin.last k) := h.top μ v (fun h => by rw [h, norm_zero] at hv1; exact zero_ne_one hv1) hTv hv
+    refine ⟨Fin.snoc e (v : H), Fin.snoc lam μ, ⟨⟨fun i => ?_, fun i j hij => ?_⟩, fun i => ?_, fun i j hij => ?_,
+      fun ν w hw hνw ho => ?_⟩, fun i => ?_⟩
+    · refine Fin.lastCases ?_ (fun i => ?_) i
+      · rw [Fin.snoc_last]; exact hv1
+      · rw [Fin.snoc_castSucc]; exact h.orthonormal.1 i
+    · revert hij
+      refine Fin.lastCases ?_ (fun i => ?_) i <;> refine Fin.lastCases ?_ (fun j => ?_) j <;> intro hij
+      · exact absurd rfl hij
+      · rw [Fin.snoc_last, Fin.snoc_castSucc, ← inner_conj_symm, hv, map_zero]
+      · rw [Fin.snoc_last, Fin.snoc_castSucc, hv]
+      · rw [Fin.snoc_castSucc, Fin.snoc_castSucc]
+        exact h.orthonormal.2 fun h => hij (by rw [h])
+    · refine Fin.lastCases ?_ (fun i => ?_) i
+      · rw [Fin.snoc_last, Fin.snoc_last]; exact hTv
+      · rw [Fin.snoc_castSucc, Fin.snoc_castSucc]; exact h.eigen i
+    · revert hij
+      refine Fin.lastCases ?_ (fun i => ?_) i <;> refine Fin.lastCases ?_ (fun j => ?_) j <;> intro hij
+      · exact le_rfl
+      · exact absurd hij (Fin.castSucc_lt_last j).not_ge
+      · rw [Fin.snoc_last, Fin.snoc_castSucc]; exact hμ.trans (h.antitone (Fin.le_last i))
+      · rw [Fin.snoc_castSucc, Fin.snoc_castSucc]; exact h.antitone (Fin.castSucc_le_castSucc_iff.1 hij)
+    · rw [Fin.snoc_last]
+      have hwK : w ∈ K := (hK w).2 fun i => by
+        have := ho i.castSucc; rwa [Fin.snoc_castSucc] at this
+      exact h3 ν ⟨w, hwK⟩ (fun h => hw (congrArg Subtype.val h)) (Subtype.ext hνw)
+    · refine Fin.lastCases ?_ (fun i => ?_) i
+      · rw [Fin.snoc_last]; exact h0
+      · rw [Fin.snoc_castSucc]; exact hlam i
 
 /-- Q4454958, **min-max theorem** (Courant, Fischer, Weyl), for a compact self-adjoint operator `T` on a real
 or complex Hilbert space: if `lam 0 ≥ … ≥ lam k` are the `k + 1` largest eigenvalues with multiplicity, then

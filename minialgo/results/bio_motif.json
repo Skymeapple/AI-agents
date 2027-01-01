@@ -1,0 +1,44 @@
+{
+  "key": "bio_motif",
+  "discipline": "分子生物学",
+  "task": "判断一条 40 bp 序列里是否含有带突变的 TATAAT 基序",
+  "metric": "分类错误率",
+  "shift": "训练段每碱基突变率 0.10、背景等概率；留出段突变率 0.22、GC 含量升至 0.62",
+  "falsifier": "若极简规则在留出段的错误率高于最好基线，判为失败",
+  "tolerance": 1.0,
+  "minimal": {
+    "train": 0.11333333333333333,
+    "holdout": 0.17083333333333334
+  },
+  "baselines": {
+    "常数": {
+      "train": 0.49666666666666665,
+      "holdout": 0.5041666666666667
+    },
+    "线性分类": {
+      "train": 0.22666666666666666,
+      "holdout": 0.4325
+    },
+    "k近邻": {
+      "train": 0.235,
+      "holdout": 0.43
+    },
+    "小型神经网络": {
+      "train": 0.0,
+      "holdout": 0.44
+    },
+    "4-mer+神经网络": {
+      "train": 0.0,
+      "holdout": 0.31833333333333336
+    }
+  },
+  "best_baseline": "4-mer+神经网络",
+  "complexity": {
+    "bytes": 294,
+    "ast_nodes": 102,
+    "numeric_literals": 12
+  },
+  "passed": true,
+  "notes": [],
+  "seconds": 3.81
+}

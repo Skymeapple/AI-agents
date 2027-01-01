@@ -1,0 +1,35 @@
+id,path,status,decls,note
+134,Numerical Analysis > Solving systems of linear inequalities > conditioning,proved,Undergrad.Iterative.cond_rhs Undergrad.Iterative.cond_operator Undergrad.Iterative.one_le_cond,Operator norm of any invertible operator; matrices are the finite-dimensional case
+135,Numerical Analysis > Solving systems of linear inequalities > Gershgorin-Hadamard theorem,mathlib,eigenvalue_mem_ball det_ne_zero_of_sum_row_lt_diag det_ne_zero_of_sum_col_lt_diag,
+136,Numerical Analysis > Solving systems of linear inequalities > Gauss’s pivot,proved,Undergrad.Factorization.gauss_pivot Undergrad.Factorization.gauss_solve Undergrad.Factorization.gauss_det,Square matrices over a field; rows permuted
+137,Numerical Analysis > Solving systems of linear inequalities > LU decomposition,proved,Undergrad.Factorization.lu_decomposition,Existence and uniqueness
+138,Numerical Analysis > Iterative methods > Jacobian,proved,Undergrad.Iterative.jacobi_tendsto Undergrad.Iterative.jacobi_tendsto_real Undergrad.Iterative.jacobi_step,Strictly diagonally dominant systems
+139,Numerical Analysis > Iterative methods > Gauss-Seidel,proved,Undergrad.Iterative.seidel_tendsto Undergrad.Iterative.seidel_tendsto_real Undergrad.Iterative.seidel_step,Strictly diagonally dominant systems
+140,Numerical Analysis > Iterative methods > convergence analysis,proved,Undergrad.Iterative.iter_tendsto_iff Undergrad.Iterative.pow_tendsto_zero,
+141,Numerical Analysis > Iterative methods > spectral ray,proved,spectralRadius spectrum.pow_norm_pow_one_div_tendsto_nhds_spectralRadius Undergrad.Iterative.spectralLtOne_iff,Entry read as spectral radius (rayon spectral)
+142,Numerical Analysis > Iterative methods > singular value decomposition,proved,Undergrad.Factorization.svd Undergrad.Factorization.svd_map,
+143,Numerical Analysis > Iterative methods > example of discretisation matrix by finite differences of the laplacian in one dimension,proved,Undergrad.Factorization.lap_mulVec Undergrad.Factorization.lap_eigenvector Undergrad.Factorization.lap_spectrum Undergrad.Factorization.lap_posDef Undergrad.Factorization.lap_consistency,
+144,Numerical Analysis > Iterative methods of solving systems of real and vector-valued equations > linear systems case,proved,Undergrad.Iterative.splitting_tendsto_iff,
+145,Numerical Analysis > Iterative methods of solving systems of real and vector-valued equations > proper element search,proved,Undergrad.Iterative.power_method,Entry read as search for eigen-elements (recherche d'elements propres); needs an eigenbasis and one strictly dominant eigenvalue
+146,Numerical Analysis > Iterative methods of solving systems of real and vector-valued equations > brute force method,proved,Undergrad.Iterative.power_method,"Entry read as the power method (methode de la puissance), which the English list renders as brute force"
+147,Numerical Analysis > Iterative methods of solving systems of real and vector-valued equations > optimization of convex function in finite dimension,proved,Undergrad.Optimization.gradient_descent Undergrad.Optimization.isMin_iff,Strongly convex with Lipschitz gradient
+148,Numerical Analysis > Iterative methods of solving systems of real and vector-valued equations > gradient descent square root,proved,Undergrad.Optimization.least_squares_iff Undergrad.Optimization.least_squares_descent Undergrad.Optimization.exists_lower_bound Undergrad.Optimization.heron,"Wording is ambiguous; both readings proved: gradient descent for least squares, and an iteration for square roots"
+149,Numerical Analysis > Iterative methods of solving systems of real and vector-valued equations > nonlinear problems with real and vector values,proved,Undergrad.Optimization.newton_system,
+150,Numerical Analysis > Iterative methods of solving systems of real and vector-valued equations > bisection method,proved,Undergrad.Numerical.bisection,
+151,Numerical Analysis > Iterative methods of solving systems of real and vector-valued equations > Picard method,mathlib,ContractingWith.tendsto_iterate_fixedPoint ContractingWith.apriori_dist_iterate_fixedPoint_le ContractingWith.fixedPoint_unique,Picard iteration of a contraction
+152,Numerical Analysis > Iterative methods of solving systems of real and vector-valued equations > Newton’s method,proved,Undergrad.Numerical.newton_converges,
+153,Numerical Analysis > Iterative methods of solving systems of real and vector-valued equations > rate of convergence and estimation of error,proved,Undergrad.Numerical.newton_step_error Undergrad.Numerical.newton_converges ContractingWith.aposteriori_dist_iterate_fixedPoint_le,
+154,Numerical Analysis > Numerical integration > Rectangle method,proved,Undergrad.Quadrature.rectangle_error,Left rectangle rule
+155,Numerical Analysis > Numerical integration > error estimation,proved,Undergrad.Quadrature.rectangle_error trapezoidal_error_le_of_c2,
+156,Numerical Analysis > Numerical integration > Monte Carlo method,proved,Undergrad.Quadrature.monte_carlo Undergrad.Quadrature.monte_carlo_variance,
+157,Numerical Analysis > Numerical integration > rate of convergence,proved,Undergrad.Quadrature.rectangle_tendsto Undergrad.Quadrature.rectangle_error,
+158,Numerical Analysis > Numerical integration > application to the calculation of multiple integrals,proved,Undergrad.Quadrature.rectangle_double_error Undergrad.Quadrature.monte_carlo,Product rule in two dimensions; Monte Carlo in any dimension
+159,Numerical Analysis > Approximation of numerical functions > estimation of the error,proved,Undergrad.Interpolation.interpolation_error Undergrad.Interpolation.interpolation_error_le,Entry read as the error of polynomial interpolation
+160,Numerical Analysis > Ordinary differential equations > numerical aspects of Cauchy's problem,proved,Undergrad.Euler.euler_tendsto dist_le_of_approx_trajectories_ODE,Umbrella entry: convergence of a scheme and sensitivity to data
+161,Numerical Analysis > Ordinary differential equations > explicit Euler method,proved,Undergrad.Euler.euler Undergrad.Euler.convergence,
+162,Numerical Analysis > Ordinary differential equations > consistency,proved,Undergrad.Euler.consistency,
+163,Numerical Analysis > Ordinary differential equations > stability,proved,Undergrad.Euler.stability,
+164,Numerical Analysis > Ordinary differential equations > convergence,proved,Undergrad.Euler.convergence Undergrad.Euler.euler_tendsto,
+165,Numerical Analysis > Ordinary differential equations > order,proved,Undergrad.Euler.consistency Undergrad.Euler.convergence Undergrad.Euler.order_sharp,
+166,Numerical Analysis > Fourier transform > discrete Fourier transform on a finite abelian group,mathlib,ZMod.dft ZMod.dft_apply ZMod.dft_dft AddChar.complexBasis,
+167,Numerical Analysis > Fourier transform > fast Fourier transform,proved,Undergrad.FFT.fft_eq Undergrad.FFT.fft_cost Undergrad.FFT.fft_eq_dft,Radix-2

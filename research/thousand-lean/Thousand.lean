@@ -144,3 +144,4 @@ import Thousand.Probability2LeCam
 import Thousand.Probability2Sklar
 import Thousand.Probability2Skorokhod
 import Thousand.Probability2Smoothing
+import Thousand.Matched

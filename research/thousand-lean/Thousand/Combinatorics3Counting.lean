@@ -64,6 +64,30 @@ theorem star_of_david {n k : ℕ} (hk : 1 ≤ k) (hn : k + 1 ≤ n) :
     · rw [show (b : ℤ) = c' - T by linarith]; exact hc.sub hT
     · rw [show (c : ℤ) = T + b' by linarith]; exact hT.add hb
 
+/-- The **Star of David theorem** for products: the products of the corners of the two triangles are equal. -/
+theorem star_of_david_prod {n k : ℕ} (hk : 1 ≤ k) (hn : k + 1 ≤ n) :
+    (n - 1).choose (k - 1) * n.choose (k + 1) * (n + 1).choose k = (n - 1).choose k * n.choose (k - 1) * (n + 1).choose (k + 1) := by
+  obtain ⟨k, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+  obtain ⟨m, rfl⟩ : ∃ j, n = (k + 1) + (j + 1) := ⟨n - (k + 2), by omega⟩
+  simp only [Nat.add_sub_cancel, show k + 1 + (m + 1) - 1 = k + m + 1 by omega, show k + 1 + (m + 1) = k + m + 2 by omega]
+  have f : ∀ {n k j : ℕ}, n = k + j → (n.choose k : ℚ) * (k.factorial * j.factorial) = n.factorial := by
+    rintro n k j rfl; rw [← mul_assoc]; have := Nat.choose_mul_factorial_mul_factorial (Nat.le_add_right k j); rw [Nat.add_sub_cancel_left] at this; exact_mod_cast this
+  have a1 := f (show k + m + 1 = k + (m + 1) by omega)
+  have a2 := f (show k + m + 2 = (k + 1 + 1) + m by omega)
+  have a3 := f (show k + m + 2 + 1 = (k + 1) + (m + 2) by omega)
+  have b1 := f (show k + m + 1 = (k + 1) + m by omega)
+  have b2 := f (show k + m + 2 = k + (m + 2) by omega)
+  have b3 := f (show k + m + 2 + 1 = (k + 1 + 1) + (m + 1) by omega)
+  have p : ∀ n : ℕ, (n.factorial : ℚ) ≠ 0 := fun n => by exact_mod_cast n.factorial_ne_zero
+  have h : ((k + m + 1).choose k * (k + m + 2).choose (k + 1 + 1) * (k + m + 2 + 1).choose (k + 1) : ℚ) *
+      ((k.factorial * (m + 1).factorial) * ((k + 1 + 1).factorial * m.factorial) * ((k + 1).factorial * (m + 2).factorial)) =
+      ((k + m + 1).choose (k + 1) * (k + m + 2).choose k * (k + m + 2 + 1).choose (k + 1 + 1) : ℚ) *
+      ((k.factorial * (m + 1).factorial) * ((k + 1 + 1).factorial * m.factorial) * ((k + 1).factorial * (m + 2).factorial)) := by
+    calc _ = ((k + m + 1).factorial : ℚ) * (k + m + 2).factorial * (k + m + 2 + 1).factorial := by rw [← a1, ← a2, ← a3]; ring
+      _ = _ := by rw [← b1, ← b2, ← b3]; ring
+  have := mul_right_cancel₀ (by simp [p]) h
+  exact_mod_cast this
+
 /-! ### Ugly duckling -/
 
 open Finset in

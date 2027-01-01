@@ -284,8 +284,8 @@ theorem descartes [Fact (finrank ℝ V = 2)] {S : Fin 4 → Sphere P} (hr : ∀ 
     (∑ i, 1 / (S i).radius) ^ 2 = 2 * ∑ i, (1 / (S i).radius) ^ 2 :=
   descartes_signed (z := fun i => (S i).center) (fun i => (hr i).ne') fun i j hij => by rw [(h i j hij).dist_center]
 
-/-- Q1196538, **Descartes's theorem** when the circle `S 0` contains the other three circles and touches them from
-outside (the other three touch each other externally): the curvature of `S 0` is counted negative. -/
+/-- Q1196538, **Descartes's theorem** when the circle `S 0` contains the other three circles, which touch it from
+inside (the other three touch each other externally): the curvature of `S 0` is counted negative. -/
 theorem descartes_enclosing [Fact (finrank ℝ V = 2)] {S : Fin 4 → Sphere P} (hr : ∀ i, 0 < (S i).radius)
     (h₀ : ∀ i, i ≠ 0 → (S i).IsIntTangent (S 0)) (h : ∀ i j, i ≠ 0 → j ≠ 0 → i ≠ j → (S i).IsExtTangent (S j)) :
     (-1 / (S 0).radius + 1 / (S 1).radius + 1 / (S 2).radius + 1 / (S 3).radius) ^ 2 =

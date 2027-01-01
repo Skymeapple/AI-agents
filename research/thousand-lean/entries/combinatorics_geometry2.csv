@@ -3,9 +3,9 @@ Q2993319,Mirsky–Newman theorem,proved,Thousand.CombShort.mirsky_newman,
 Q273037,Bondy–Chvátal theorem,proved,Thousand.CombShort.bondy_chvatal Thousand.CombShort.bondy_chvatal_step Thousand.CombShort.reach_closure,closure = smallest closed supergraph; also shown to be reached by adding edges one at a time
 Q3443426,Bondy's theorem,proved,Thousand.CombShort.bondy,
 Q7824894,Topkis's theorem,proved,Thousand.Decision.topkis Thousand.Decision.topkis_sublattice Thousand.Decision.topkis_greatest Thousand.Decision.topkis_least,
-Q4454919,Aumann's agreement theorem,proved,Thousand.Decision.aumann Thousand.Decision.commonKnowledge_iff,countable partitions with measurable non-null cells
+Q4454919,Aumann's agreement theorem,proved,Thousand.Decision.aumann Thousand.Decision.commonKnowledge_iff,countable partitions with measurable non-null cells; common knowledge = all iterates of 'both know'
 Q1423818,Euler's theorem in geometry,proved,Thousand.TriangleCentres.euler Thousand.TriangleCentres.euler_inequality,OI^2 = R(R-2r)
-Q2190744,Feuerbach's theorem,proved,Thousand.TriangleCentres.feuerbach,nine-point circle against the incircle (internal) and the three excircles (external); incircle/excircles/nine-point circle of Mathlib
+Q2190744,Feuerbach's theorem,proved,Thousand.TriangleCentres.feuerbach,nine-point circle against the incircle (internal; equal to it for an equilateral triangle) and the three excircles (external); incircle/excircles/nine-point circle of Mathlib
 Q377047,Butterfly theorem,proved,Thousand.Chords.butterfly,
 Q1425308,Brahmagupta theorem,proved,Thousand.Chords.brahmagupta,the theorem on cyclic quadrilaterals with perpendicular diagonals
 Q2981012,Monge's theorem,proved,Thousand.TangentCircles.monge,three different circles; the points are the intersections of the two common external tangents (Mathlib commonExtTangents)
@@ -32,5 +32,5 @@ Q3527004,BEST theorem,proved,Thousand.BEST.best,finite directed multigraphs with
 Q2226606,Beckman–Quarles theorem,proved,Thousand.BeckmanQuarles.beckman_quarles,"EuclideanSpace R (Fin n), n >= 2; no continuity assumed"
 Q12524,Schwenk's theorem,proved,Thousand.Schwenk.schwenk,"1 <= m <= n, both directions; tours are cyclic permutations of Fin m x Fin n; 3 x 6 and 3 x 8 by kernel-checked search"
 Q721695,Szemerédi–Trotter theorem,proved,Thousand.SzemerediTrotter.szemeredi_trotter,"explicit bound 5 (m n)^(2/3) + 6 m + n, points and lines in the Euclidean plane; via a crossing inequality proved here"
-Q646523,Pick's theorem,proved,Thousand.Pick.pick,"any simple closed lattice polygon; interior = even-odd rule (ray crossings), shown to be a union of components of the complement (subset_interior); area = Lebesgue measure"
+Q646523,Pick's theorem,proved,Thousand.Pick.pick,"any simple closed lattice polygon; interior = even-odd rule (ray crossings), shown to be a union of components of the complement (subset_interior), not proved to be the bounded component of the Jordan curve theorem; area = Lebesgue measure"
 Q5385325,Erdős–Pósa theorem,proved,Thousand.ErdosPosa.erdos_posa,"finite simple graphs; existence of the bound f(k) (explicit in the proof, not optimal and not stated)"

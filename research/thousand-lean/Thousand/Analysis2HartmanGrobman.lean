@@ -155,6 +155,8 @@ theorem transfer {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {A : E �
     have := hp t ht
     rwa [show ((-t : ℝ) : ℂ) • Λ A = (t : ℂ) • -Λ A by push_cast; rw [smul_neg, neg_smul]]
 
+/-- A hyperbolic operator (no complex root of the characteristic polynomial has real part zero) on a finite-dimensional
+real space has an exponential dichotomy. -/
 theorem exists_dichotomy [FiniteDimensional ℝ E] (A : E →L[ℝ] E)
     (h : ∀ μ : ℂ, Polynomial.aeval μ (A : E →ₗ[ℝ] E).charpoly = 0 → μ.re ≠ 0) :
     ∃ S U C a, Dichotomy A S U C a := by
@@ -465,7 +467,7 @@ theorem global_linearization {S U : E →L[ℝ] E} {C a : ℝ} (h : Dichotomy A 
     (hsmall : 2 * C / a * ε ≤ 1 / 2)
     (hL : ∀ x y, ‖g x - g y‖ ≤ ε * ‖x - y‖) (hM : ∀ x, ‖g x‖ ≤ M) (h0 : g 0 = 0) {Ψ : E → ℝ → E}
     (hΨ : ∀ x, AMax (fun x => A x + g x) univ 0 x univ (Ψ x)) :
-    ∃ H : E ≃ₜ E, H 0 = 0 ∧ ∀ x t, H (Ψ x t) = exp (t • A) (H x) := by
+    ∃ H : E ≃ₜ E, H 0 = 0 ∧ (∀ x t, H (Ψ x t) = exp (t • A) (H x)) ∧ ∀ x, ‖H x - x‖ ≤ 2 * C / a * M := by
   haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
   haveI : ProperSpace E := FiniteDimensional.proper ℝ E
   have hF := field_lin (A := A) hε hL
@@ -589,7 +591,11 @@ theorem global_linearization {S U : E →L[ℝ] E} {C a : ℝ} (h : Dichotomy A 
     have h2 := hZb x 0
     change ‖x‖ - _ ≤ ‖x - Z x 0‖
     linarith
-  refine ⟨(Equiv.ofBijective H ⟨hinj, hsurj⟩).toHomeomorphOfContinuousClosed hHc hproper.isClosedMap, ?_, hconj⟩
+  refine ⟨(Equiv.ofBijective H ⟨hinj, hsurj⟩).toHomeomorphOfContinuousClosed hHc hproper.isClosedMap, ?_, hconj,
+    fun x => ?_⟩
+  swap
+  · change ‖x - Z x 0 - x‖ ≤ _
+    rw [sub_sub_cancel_left, norm_neg]; exact hZb x 0
   change H 0 = 0
   have h1 : ∀ t, Ψ 0 t = 0 := fun t => by
     have := huniq (fun _ => 0) (fun t => by simpa [h0] using hasDerivAt_const t (0 : E)) t
@@ -692,7 +698,7 @@ theorem hartman_grobman [FiniteDimensional ℝ E] {f : E → E} {Ω : Set E} (h�
   have hε : 0 ≤ 2 * κ := by positivity
   have hfg : ∀ x : E, ‖x‖ ≤ δ → f (p + x) = A x + g x := fun x hx => by rw [hgr x hx]; simp [hr]
   obtain ⟨Ψ, hΨ⟩ := exists_global_flow (A := A) hε hgL hgM
-  obtain ⟨H₀, hH0, hconj⟩ := global_linearization hdich hε (by rw [hκ]; field_simp; norm_num) hgL hgM hg0 hΨ
+  obtain ⟨H₀, hH0, hconj, -⟩ := global_linearization hdich hε (by rw [hκ]; field_simp; norm_num) hgL hgM hg0 hΨ
   let H : OpenPartialHomeomorph E E :=
     ((Homeomorph.subRight p).trans H₀).toOpenPartialHomeomorph.restrOpen (Metric.ball p δ) Metric.isOpen_ball
   have hHs : H.source = Metric.ball p δ := by simp [H]

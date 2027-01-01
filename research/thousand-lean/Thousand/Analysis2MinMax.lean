@@ -176,8 +176,8 @@ lemma exists_max_eigenvalue [CompleteSpace H] (hT : (T : H →ₗ[𝕜] H).IsSym
 
 /-- **Existence of the top eigenvectors**: if the form `⟨T x, x⟩` of a compact self-adjoint operator is positive
 on the nonzero vectors of some subspace `W` of dimension at least `k + 1` (equivalently, `T` has at least
-`k + 1` positive eigenvalues with multiplicity), then there is a system of `k + 1` eigenvectors for the `k + 1`
-largest eigenvalues, and these eigenvalues are positive. -/
+`k + 1` positive eigenvalues with multiplicity; `W` has to be finite-dimensional, as Mathlib's `finrank` is `0`
+otherwise), then there is a system of `k + 1` eigenvectors for the `k + 1` largest eigenvalues, and these eigenvalues are positive. -/
 theorem exists_isTop [CompleteSpace H] (hT : (T : H →ₗ[𝕜] H).IsSymmetric) (hc : IsCompactOperator T)
     (k : ℕ) {W : Submodule 𝕜 H} (hW : k + 1 ≤ finrank 𝕜 W)
     (hpos : ∀ x ∈ W, x ≠ 0 → 0 < RCLike.re ⟪T x, x⟫_𝕜) :

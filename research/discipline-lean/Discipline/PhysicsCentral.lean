@@ -329,7 +329,7 @@ theorem area_sector_of_injOn (h : Motion J r v a) {s t t₀ : ℝ} (hst : s ≤ 
 /-- Entry 1, **Kepler's second law** in the plane, with the true area (Lebesgue measure) of the swept
 sector: as long as the radius vector turns by at most one full turn, the sector swept between the times
 `s ≤ t` has the area `½ |x y' - y x'| (t - s)`, where `x y' - y x'` is the constant angular momentum. For
-angular momentum `0` the motion is on a line through the centre, and the formula gives the area `0`. -/
+angular momentum `0` the motion is radial (on a line as long as it does not meet the centre), and the area is `0`. -/
 theorem area_sector (h : Motion J r v a) {s t t₀ : ℝ} (hst : s ≤ t) (hs : s ∈ J) (ht : t ∈ J)
     (ht₀ : t₀ ∈ J) (hang : |turnedAngle r v s t| ≤ 2 * Real.pi) :
     volume (sector r s t) = ENNReal.ofReal (1 / 2 * |angMom (r t₀) (v t₀)| * (t - s)) := by

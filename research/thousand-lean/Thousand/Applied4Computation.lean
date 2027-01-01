@@ -26,7 +26,7 @@ noncomputable def scheme (γ : ℤ →₀ ℝ) (u : ℤ → ℝ) (j : ℤ) : ℝ
 def MonotonicityPreserving (γ : ℤ →₀ ℝ) : Prop := ∀ u : ℤ → ℝ, Monotone u → Monotone (scheme γ u)
 
 /-- The scheme is accurate of the order `p` for the advection equation `u_t + c u_x = 0`. `ν = c Δt / Δx` is the Courant number, which is kept fixed. The exact solution at the time `Δt`
-is `u (x - c Δt) = u (x - ν h)` with the mesh size `h = Δx`. For smooth initial values `u` the error of one step is `O(h ^ (p + 1))`. -/
+is `u (x - c Δt) = u (x - ν h)` with the mesh size `h = Δx`. For analytic initial values `u` (so this is a weaker condition than the one for all smooth initial values) the error of one step is `O(h ^ (p + 1))`. -/
 def Accurate (γ : ℤ →₀ ℝ) (ν : ℝ) (p : ℕ) : Prop :=
   ∀ u : ℝ → ℝ, ContDiff ℝ ⊤ u → ∀ x : ℝ, (fun h : ℝ => scheme γ (fun j => u (x + j * h)) 0 - u (x - ν * h)) =O[𝓝 0] fun h => h ^ (p + 1)
 
@@ -246,8 +246,8 @@ inductive Input (V M : Type*)
 /-- A protocol: each node has a state; on every input it changes its state, sends messages to other nodes, and possibly answers the client: `some (some v)` is the answer `v` to a read request,
 `some none` the confirmation of a write request. -/
 structure Protocol (N V : Type*) where
-  State : Type
-  Msg : Type
+  State : Type*
+  Msg : Type*
   init : N → State
   next : N → State → Input V Msg → State
   send : N → State → Input V Msg → List (N × Msg)
@@ -270,7 +270,7 @@ def IsRequest {M : Type*} (e : ℕ → N × Input V M) (t : ℕ) (r : Request V)
 def Protocol.Answered [DecidableEq N] (e : ℕ → N × Input V P.Msg) (t s : ℕ) (o : Option V) : Prop :=
   t ≤ s ∧ (e s).1 = (e t).1 ∧ P.out e s = some o ∧ ∀ s', t ≤ s' → s' < s → (e s').1 = (e t).1 → P.out e s' = none
 
-/-- The possible histories in an asynchronous network that can lose messages: a message that arrives has been sent before (but a message that has been sent need not arrive); a client waits for
+/-- The possible histories in an asynchronous network that can lose messages: a message that arrives has been sent before (but a message that has been sent need not arrive, and it may arrive more than once); a client waits for
 the answer before the next request to the same node; and every node makes infinitely many steps (no node crashes). -/
 structure Protocol.Possible [DecidableEq N] (e : ℕ → N × Input V P.Msg) : Prop where
   sent : ∀ t m, (e t).2 = Input.message m → ∃ s < t, ((e t).1, m) ∈ P.send (e s).1 (P.state e (e s).1 s) (e s).2

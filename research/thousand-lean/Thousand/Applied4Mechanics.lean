@@ -258,24 +258,25 @@ theorem Span.slope {l EI : ℝ} {y θ M μ : ℝ → ℝ} (h : Span l EI y θ M 
 
 /-- Q7782348, **Theorem of three moments** (Clapeyron): `A`, `B`, `C` are three consecutive supports of a continuous beam. The left span is described by the
 distance `x` from `A`, the right span by the distance from `C`; the deflection and the slope are continuous at `B` (the slope changes its
-sign with the direction of `x`), and the bending moments `M₁ l₁ = M₂ l₂` agree there. `a₁` and `a₂` are the areas of the moment diagrams of
-the simply supported spans, and `x₁` and `x₂` are the distances of their centroids from `A` and `C`. The theorem includes different
+sign with the direction of `x`), and the bending moments `M₁ l₁ = M₂ l₂` agree there. The integrals
+are the first moments of the moment diagrams of the simply supported spans, that is, `a₁ x₁` and `a₂ x₂` with the areas `a₁`, `a₂` of the diagrams and the
+distances `x₁`, `x₂` of their centroids from `A` and `C`. The theorem includes different
 stiffnesses and settlements of the supports. -/
 theorem three_moments {l₁ l₂ EI₁ EI₂ : ℝ} {y₁ θ₁ M₁ μ₁ y₂ θ₂ M₂ μ₂ : ℝ → ℝ} (h₁ : Span l₁ EI₁ y₁ θ₁ M₁ μ₁) (h₂ : Span l₂ EI₂ y₂ θ₂ M₂ μ₂)
-    (hy : y₁ l₁ = y₂ l₂) (hθ : θ₁ l₁ = -θ₂ l₂) (hM : M₁ l₁ = M₂ l₂) {a₁ a₂ x₁ x₂ : ℝ} (_ha₁ : a₁ = ∫ x in (0 : ℝ)..l₁, μ₁ x)
-    (_ha₂ : a₂ = ∫ x in (0 : ℝ)..l₂, μ₂ x) (hx₁ : a₁ * x₁ = ∫ x in (0 : ℝ)..l₁, x * μ₁ x) (hx₂ : a₂ * x₂ = ∫ x in (0 : ℝ)..l₂, x * μ₂ x) :
+    (hy : y₁ l₁ = y₂ l₂) (hθ : θ₁ l₁ = -θ₂ l₂) (hM : M₁ l₁ = M₂ l₂) :
     M₁ 0 * (l₁ / EI₁) + 2 * M₁ l₁ * (l₁ / EI₁ + l₂ / EI₂) + M₂ 0 * (l₂ / EI₂) =
-      -(6 * a₁ * x₁ / (l₁ * EI₁)) - 6 * a₂ * x₂ / (l₂ * EI₂) + 6 * ((y₁ 0 - y₁ l₁) / l₁ + (y₂ 0 - y₂ l₂) / l₂) := by
+      -(6 * (∫ x in (0 : ℝ)..l₁, x * μ₁ x) / (l₁ * EI₁)) - 6 * (∫ x in (0 : ℝ)..l₂, x * μ₂ x) / (l₂ * EI₂) + 6 * ((y₁ 0 - y₁ l₁) / l₁ + (y₂ 0 - y₂ l₂) / l₂) := by
   have s₁ := h₁.slope
   have s₂ := h₂.slope
-  rw [← hx₁] at s₁
-  rw [← hx₂, ← hM] at s₂
+  rw [← hM] at s₂
+  set m₁ := ∫ x in (0 : ℝ)..l₁, x * μ₁ x
+  set m₂ := ∫ x in (0 : ℝ)..l₂, x * μ₂ x
   have p₁ := h₁.l_pos.ne'; have p₂ := h₂.l_pos.ne'; have q₁ := h₁.EI_pos.ne'; have q₂ := h₂.EI_pos.ne'
-  have e₁ : θ₁ l₁ = ((a₁ * x₁ + M₁ 0 * l₁ ^ 2 / 6 + M₁ l₁ * l₁ ^ 2 / 3) / EI₁ + (y₁ l₁ - y₁ 0)) / l₁ := by rw [eq_div_iff p₁]; linear_combination s₁
-  have e₂ : θ₂ l₂ = ((a₂ * x₂ + M₂ 0 * l₂ ^ 2 / 6 + M₁ l₁ * l₂ ^ 2 / 3) / EI₂ + (y₂ l₂ - y₂ 0)) / l₂ := by rw [eq_div_iff p₂]; linear_combination s₂
+  have e₁ : θ₁ l₁ = ((m₁ + M₁ 0 * l₁ ^ 2 / 6 + M₁ l₁ * l₁ ^ 2 / 3) / EI₁ + (y₁ l₁ - y₁ 0)) / l₁ := by rw [eq_div_iff p₁]; linear_combination s₁
+  have e₂ : θ₂ l₂ = ((m₂ + M₂ 0 * l₂ ^ 2 / 6 + M₁ l₁ * l₂ ^ 2 / 3) / EI₂ + (y₂ l₂ - y₂ 0)) / l₂ := by rw [eq_div_iff p₂]; linear_combination s₂
   rw [e₁, e₂] at hθ
-  have key : 6 * (((a₁ * x₁ + M₁ 0 * l₁ ^ 2 / 6 + M₁ l₁ * l₁ ^ 2 / 3) / EI₁ + (y₁ l₁ - y₁ 0)) / l₁ +
-      ((a₂ * x₂ + M₂ 0 * l₂ ^ 2 / 6 + M₁ l₁ * l₂ ^ 2 / 3) / EI₂ + (y₂ l₂ - y₂ 0)) / l₂) = 0 := by rw [hθ]; ring
+  have key : 6 * (((m₁ + M₁ 0 * l₁ ^ 2 / 6 + M₁ l₁ * l₁ ^ 2 / 3) / EI₁ + (y₁ l₁ - y₁ 0)) / l₁ +
+      ((m₂ + M₂ 0 * l₂ ^ 2 / 6 + M₁ l₁ * l₂ ^ 2 / 3) / EI₂ + (y₂ l₂ - y₂ 0)) / l₂) = 0 := by rw [hθ]; ring
   have e3 : ∀ a b c d l E : ℝ, l ≠ 0 → E ≠ 0 → 6 * (((a + b * l ^ 2 / 6 + c * l ^ 2 / 3) / E + d) / l) =
       6 * a / (l * E) + b * (l / E) + 2 * c * (l / E) + 6 * (d / l) := by
     intro a b c d l E hl hE; field_simp; ring

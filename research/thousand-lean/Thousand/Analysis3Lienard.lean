@@ -1133,7 +1133,7 @@ lemma fromPlane (hf : ∀ x, HasDerivAt F (f x) x) {x y : ℝ → ℝ} {t : ℝ}
 (so that `p` is its only positive zero) and that `F(x) → ∞` for `x → ∞`. Then `x'' + f(x) x' + g(x) = 0` has a limit cycle
 in the phase plane of the points `(x, x')` that is
 * a simple closed orbit (the points `(x(t), v(t))`, `0 ≤ t < T`, are distinct, and `(x, v)` has the period `T`);
-* around the origin: a connected set that contains the origin and does not meet the cycle is bounded;
+* around the origin: it does not pass through the origin, and a connected set that contains the origin and does not meet the cycle is bounded;
 * unique: each periodic solution other than `x = 0` is a translate in time of this one;
 * stable: each solution for `t > 0` other than `x = 0` approaches the cycle for `t → ∞`. Moreover the solution exists
 for all `t ≥ 0` for arbitrary initial values. -/
@@ -1143,7 +1143,7 @@ theorem lienard (hf : Continuous f) (hg : ContDiff ℝ 1 g) (hfe : ∀ x, f (-x)
     (hF4 : Tendsto (fun x => ∫ s in (0 : ℝ)..x, f s) atTop atTop) :
     ∃ (x v : ℝ → ℝ) (T : ℝ), 0 < T ∧ IsSolution f g x v univ ∧
       Function.Periodic x T ∧ Function.Periodic v T ∧ InjOn (fun t => (x t, v t)) (Ico 0 T) ∧
-      (∀ S : Set (ℝ × ℝ), IsPreconnected S → (0, 0) ∈ S → Disjoint S (range fun t => (x t, v t)) → Bornology.IsBounded S) ∧
+      (∀ t, (x t, v t) ≠ (0, 0)) ∧ (∀ S : Set (ℝ × ℝ), IsPreconnected S → (0, 0) ∈ S → Disjoint S (range fun t => (x t, v t)) → Bornology.IsBounded S) ∧
       (∀ (x₁ v₁ : ℝ → ℝ) (T₁ : ℝ), 0 < T₁ → IsSolution f g x₁ v₁ univ → Function.Periodic x₁ T₁ → (∃ t, x₁ t ≠ 0) →
         ∃ c, ∀ t, x₁ t = x (t + c)) ∧
       (∀ x₁ v₁ : ℝ → ℝ, IsSolution f g x₁ v₁ (Ioi 0) → (∃ t > 0, x₁ t ≠ 0) →
@@ -1192,12 +1192,16 @@ theorem lienard (hf : Continuous f) (hg : ContDiff ℝ 1 g) (hfe : ∀ x, f (-x)
   have hxc : Continuous x := continuous_iff_continuousAt.2 fun t => (hxy t).1.continuousAt
   have hyc : Continuous y := continuous_iff_continuousAt.2 fun t => (hxy t).2.continuousAt
   refine ⟨x, fun t => y t - F (x t), T, hT, fun t _ => fromPlane hFd (hxy t).1 (hxy t).2, hpx,
-    fun t => by simp only [hpx t, hpy t], fun s hs t ht h => hinj hs ht ?_, ?_, ?_, ?_, ?_⟩
+    fun t => by simp only [hpx t, hpy t], fun s hs t ht h => hinj hs ht ?_, fun t h => ?_, ?_, ?_, ?_, ?_⟩
   · have h1 : x s = x t := congrArg Prod.fst h
     have h2 : y s - F (x s) = y t - F (x t) := congrArg Prod.snd h
     refine Prod.ext h1 ?_
     change y s = y t
     rw [h1] at h2; linarith
+  · have h1 : x t = 0 := congrArg Prod.fst h
+    have h2 : y t - F (x t) = 0 := congrArg Prod.snd h
+    rw [h1, C.F_zero, sub_zero] at h2
+    exact hne t h1 h2
   -- around the origin
   · intro S hS h0 hdis
     obtain ⟨B, hB⟩ := surrounds C hxy hT hpx hpy hne

@@ -415,4 +415,49 @@ theorem poncelet_steiner {o : ℂ} {r : ℝ} (hr : 0 < r) {S : Set ℂ} (ho : o 
       | circle_circle _ _ _ _ _ _ h1 h2 h3 ia ib ic id ie ig => exact .circle_circle ia ib ic id ie ig h1 h2 h3
     exact poncelet_steiner_aux hr (hsub ho) (x := x) (q := q - o) (hsub (by simpa [x] using hy)) (by simp) hq.1 hq.2 mono
 
+/-- Points that are constructed from constructed points are constructed. -/
+theorem Constr.cut {S T : Set ℂ} (hT : ∀ s ∈ T, Constr S s) {p : ℂ} (h : Constr T p) : Constr S p := by
+  induction h with
+  | given h => exact hT _ h
+  | line_line _ _ _ _ h1 h2 h3 h4 h5 a b c d => exact .line_line a b c d h1 h2 h3 h4 h5
+  | line_circle _ _ _ _ _ h1 h2 h3 a b c d e => exact .line_circle a b c d e h1 h2 h3
+  | circle_circle _ _ _ _ _ _ h1 h2 h3 a b c d e f => exact .circle_circle a b c d e f h1 h2 h3
+
+/-- Every open set contains points that can be constructed from `o` and `o + r` -/
+theorem exists_constr_mem_open {o : ℂ} {r : ℝ} (hr : 0 < r) {S : Set ℂ} (h0 : o ∈ S) (h1 : o + r ∈ S) {U : Set ℂ} (hU : IsOpen U) (hne : U.Nonempty) :
+    ∃ q ∈ U, Constr S q := by
+  have hr' : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
+  let f : ℝ × ℝ → ℂ := fun x => ((x.1 : ℂ) + x.2 * I - (-o / r)) * r
+  have hf : Continuous f := by fun_prop
+  have hne' : (f ⁻¹' U).Nonempty := by
+    obtain ⟨u, hu⟩ := hne
+    refine ⟨(((u - o) / r).re, ((u - o) / r).im), ?_⟩
+    have : f (((u - o) / r).re, ((u - o) / r).im) = u := by
+      simp only [f, re_add_im]; field_simp; ring
+    rw [Set.mem_preimage, this]; exact hu
+  have hd : DenseRange (Prod.map ((↑) : ℚ → ℝ) ((↑) : ℚ → ℝ)) := (Rat.denseRange_cast (𝕜 := ℝ)).prodMap (Rat.denseRange_cast (𝕜 := ℝ))
+  obtain ⟨y, hx⟩ := hd.exists_mem_open (hU.preimage hf) hne'
+  refine ⟨_, hx, ?_⟩
+  have hc : Con (((y.1 : ℝ) : ℂ) + ((y.2 : ℝ) : ℂ) * I) := by
+    refine (by simpa using con_ratCast y.1 : Con _).add (by simpa using (con_ratCast y.2).mul con_I)
+  refine Constr.cut ?_ (hc.map (-o / r) r hr')
+  rintro _ ⟨z, rfl | rfl, rfl⟩
+  · convert Constr.given h0 using 1; field_simp; ring
+  · convert Constr.given h1 using 1; field_simp; ring
+
+/-- The converse of the **Poncelet–Steiner theorem**: the rule `choose` gives nothing new. If a point of the circle is among the given points (which fixes the circle), then every construction
+with the straightedge and the circle can be done with compass and straightedge -/
+theorem SteinerConstr.constr {o : ℂ} {r : ℝ} (hr : 0 < r) {S : Set ℂ} {p : ℂ} (h : SteinerConstr o r S p) (h0 : o ∈ S) (h1 : o + r ∈ S) : Constr S p := by
+  induction h with
+  | given h => exact .given h
+  | line_line _ _ _ _ e1 e2 e3 e4 e5 a b c d => exact .line_line (a h0 h1) (b h0 h1) (c h0 h1) (d h0 h1) e1 e2 e3 e4 e5
+  | line_circle _ _ e1 e2 e3 a b =>
+    exact .line_circle (a h0 h1) (b h0 h1) (.given h0) (.given h1) (.given h0) e1 e2 (by rw [e3]; simp [abs_of_pos hr])
+  | choose hU hne _ ih =>
+    obtain ⟨q, hq, hc⟩ := exists_constr_mem_open hr h0 h1 hU hne
+    refine Constr.cut ?_ (ih q hq (Set.mem_insert_of_mem _ h0) (Set.mem_insert_of_mem _ h1))
+    rintro s (rfl | hs)
+    · exact hc
+    · exact .given hs
+
 end Thousand.Constructible

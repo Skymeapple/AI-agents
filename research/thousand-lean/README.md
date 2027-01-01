@@ -16,8 +16,8 @@ neither a declaration nor an external link. This project works them off.
 State after the first two batches (the third is in progress, and so are some later entries of the second):
 201 of the 949 entries are complete (172 proved here, 29 found in Mathlib) and 9 are partial, with 382
 audited declarations. An independent AI review found one wrong definition (a "square" that allowed a folded
-figure), which is corrected, and readings that were too narrow, which are marked `partial` or completed. The newest
-24 entries (`complex_probability2.csv`) have not been reviewed yet.
+figure), which is corrected, and readings that were too narrow, which are marked `partial` or completed. The 52
+entries of `triaged.csv`, which match titles with existing declarations, have not had this review yet.
 
 The list gives titles only. Which statement a title stands for is our reading, given in the docstring and the note.
 The statements are written and reviewed by AI agents; no human expert has checked them.

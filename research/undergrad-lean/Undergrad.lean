@@ -42,6 +42,7 @@ import Undergrad.DistributionsWave
 import Undergrad.DistributionsWaveFundamental
 import Undergrad.DistributionsWeak
 import Undergrad.Euler
+import Undergrad.EulerOneStep
 import Undergrad.FFT
 import Undergrad.Factorization
 import Undergrad.FourierConvolution
@@ -59,9 +60,11 @@ import Undergrad.Interpolation
 import Undergrad.Iterative
 import Undergrad.Numerical
 import Undergrad.ODEAutonomous
+import Undergrad.ODEDependence
 import Undergrad.ODEExp
 import Undergrad.ODEInstability
 import Undergrad.ODELinear
+import Undergrad.ODELiouville
 import Undergrad.ODEMaximal
 import Undergrad.ODEOrder
 import Undergrad.ODEPlane

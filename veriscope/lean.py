@@ -8,7 +8,7 @@ accepting its verdict happen here.
   it needs (an API key in the caller's environment stays out of reach), and a
   timeout kills the whole process group: under ``lake env`` Lean is a child of
   lake and would otherwise keep running. This is not a sandbox.
-* **Accepting.** An allowlist of axioms, never a blocklist. Since Lean 4.36
+* **Accepting.** An allowlist of axioms, never a blocklist. Since Lean 4.29
   ``native_decide`` adds an axiom named after the theorem
   (``t._native.native_decide.ax_1_1``), which a list of known bad names misses.
 * **Checking twice.** :func:`second_kernel` hands the compiled proof to nanoda,
@@ -96,6 +96,11 @@ def strict_accept(output: str, name: str, start: int = 1,
     errs = [int(m.group(1)) for m in re.finditer(r"^[^\n:]*\.lean:(\d+):\d+: error", output, re.M)]
     if any(start <= e <= end for e in errs):
         return False, "Lean error inside the theorem"
+    return axioms_accept(output, name)
+
+
+def axioms_accept(output: str, name: str) -> tuple[bool, str]:
+    """The axiom half of :func:`strict_accept`, for a theorem known to have compiled."""
     m = re.search(rf"'{re.escape(name)}' depends on axioms: \[(.*?)\]", output, re.S)
     if m:
         ax = {a.strip() for a in m.group(1).replace("\n", " ").split(",") if a.strip()}

@@ -23,6 +23,7 @@ airadar = "airadar.cli:main"
 leanpaper = "leanpaper.cli:main"
 ladder = "ladder.cli:main"
 theoryforge = "theoryforge.cli:main"
+veriscope = "veriscope.cli:main"
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -39,6 +40,7 @@ worldsim = ["*.yaml"]
 leanpaper = ["lean/Extract.lean", "lean/lean-toolchain", "static/*", "static/katex/*", "static/katex/fonts/*"]
 ladder = ["catalogue.yaml"]
 theoryforge = ["known.yaml"]
+veriscope = ["*.yaml", "results.json", "scenarios/*/Model.lean"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

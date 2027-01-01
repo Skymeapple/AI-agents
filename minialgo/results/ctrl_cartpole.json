@@ -1,0 +1,40 @@
+{
+  "key": "ctrl_cartpole",
+  "discipline": "控制工程",
+  "task": "倒立摆稳定：每 20 ms 给一次正负恒力，让杆子 8 秒内不倒、小车不出界",
+  "metric": "失败率（未坚持满 8 秒的回合占比）",
+  "shift": "训练段杆重 0.1 kg、半长 0.5 m、初始扰动 ±0.05；留出段 0.5 kg、1.0 m、扰动 ±0.15",
+  "falsifier": "若极简规则在留出段的失败率高于最好基线，判为失败",
+  "tolerance": 1.0,
+  "minimal": {
+    "train": 0.0,
+    "holdout": 0.0
+  },
+  "baselines": {
+    "恒向出力": {
+      "train": 1.0,
+      "holdout": 1.0
+    },
+    "仅看角度": {
+      "train": 1.0,
+      "holdout": 1.0
+    },
+    "随机出力": {
+      "train": 1.0,
+      "holdout": 1.0
+    },
+    "神经控制器": {
+      "train": 0.0,
+      "holdout": 0.36666666666666664
+    }
+  },
+  "best_baseline": "神经控制器",
+  "complexity": {
+    "bytes": 132,
+    "ast_nodes": 46,
+    "numeric_literals": 4
+  },
+  "passed": true,
+  "notes": [],
+  "seconds": 2.64
+}

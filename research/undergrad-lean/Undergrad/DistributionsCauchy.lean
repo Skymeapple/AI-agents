@@ -479,4 +479,37 @@ theorem laplace_impulse (hn : P.natDegree = n + 1) {y : ℝ → ℂ} (hy : IsImp
   refine ⟨by simpa using integrableOn_laplace (hc 0 (by omega)) (hb 0 (by omega)) hp, h6, ?_⟩
   exact eq_inv_of_mul_eq_one_right hP
 
+/-- Entry 128, **the Laplace transform solves the equation**: let `P` have degree `n + 1` with impulse
+response `y`, and let `f` be continuous with `‖f(t)‖ ≤ C e^{Kt}` for `t ≥ 0`. Then the solution
+`u(x) = ∫₀ˣ y(x - s) f(s) ds` of `P(d/dx) u = f` with zero data at `0` satisfies, for `Re p` large,
+`L(u)(p) = L(f)(p) / P(p)`; the integral defining `L(u)(p)` converges and `P(p) ≠ 0`. -/
+theorem laplace_causalConv (hn : P.natDegree = n + 1) {y : ℝ → ℂ} (hy : IsImpulse P n y)
+    {f : ℝ → ℂ} (hf : Continuous f) {C K : ℝ} (hb : ∀ t, 0 ≤ t → ‖f t‖ ≤ C * Real.exp (K * t)) :
+    ∃ K' : ℝ, ∀ p : ℂ, K' < p.re →
+      IntegrableOn (fun t : ℝ => Complex.exp (-p * t) * causalConv y f t) (Ioi 0) ∧
+        P.eval p ≠ 0 ∧ laplace (causalConv y f) p = laplace f p / P.eval p := by
+  obtain ⟨K₁, h₁⟩ := laplace_impulse hn hy
+  refine ⟨max K K₁, fun p hp => ?_⟩
+  obtain ⟨hiy, hP, hL⟩ := h₁ p ((le_max_right _ _).trans_lt hp)
+  have hif := integrableOn_laplace hf hb ((le_max_left _ _).trans_lt hp)
+  have e : ∀ x : ℝ, ∫ t in (0 : ℝ)..x, ContinuousLinearMap.mul ℝ ℂ (Complex.exp (-p * t) * f t)
+      (Complex.exp (-p * ((x - t : ℝ) : ℂ)) * y (x - t)) =
+      Complex.exp (-p * x) * causalConv y f x := fun x => by
+    rw [causalConv, ← intervalIntegral.integral_const_mul]
+    refine intervalIntegral.integral_congr fun t _ => ?_
+    have h : Complex.exp (-p * x) =
+        Complex.exp (-p * t) * Complex.exp (-p * ((x - t : ℝ) : ℂ)) := by
+      rw [← Complex.exp_add]; congr 1; push_cast; ring
+    simp only [ContinuousLinearMap.mul_apply', h]
+    ring
+  refine ⟨?_, hP, ?_⟩
+  · have h := integrable_posConvolution hif hiy (ContinuousLinearMap.mul ℝ ℂ)
+    rw [posConvolution, integrable_indicator_iff measurableSet_Ioi] at h
+    exact h.congr (ae_of_all _ fun x => e x)
+  · have h := integral_posConvolution hif hiy (ContinuousLinearMap.mul ℝ ℂ)
+    simp only [e] at h
+    rw [ContinuousLinearMap.mul_apply'] at h
+    rw [laplace, h, div_eq_mul_inv, ← hL]
+    rfl
+
 end Undergrad.CauchyODE

@@ -31,6 +31,8 @@ import Undergrad.DistributionsConvergence
 import Undergrad.DistributionsDensity
 import Undergrad.DistributionsFunctions
 import Undergrad.DistributionsHeat
+import Undergrad.DistributionsHeatFundamental
+import Undergrad.DistributionsHeatUnique
 import Undergrad.DistributionsLaplace
 import Undergrad.DistributionsODE
 import Undergrad.DistributionsPeriodic

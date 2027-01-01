@@ -1,0 +1,617 @@
+# What formal methods have reached in each domain. Each result names a source that was opened
+# on 2027-01-01, mostly at abstract level; its wording claims no more than the source does.
+# `objects`, `methods` and `gap` are this study's own judgement (assumed).
+- id: pure_math
+  name: 纯数学
+  group: science
+  objects: 定义、定理与证明本身就是形式对象，可在证明助手中完整陈述并由内核检查。
+  methods:
+  - theorem_proving
+  - smt
+  - interval_arithmetic
+  results:
+  - claim: 开普勒猜想（三维等球最密堆积）的形式证明已在 HOL Light 与 Isabelle 的组合中完成（Flyspeck 项目）。
+    reference: https://arxiv.org/abs/1501.02155
+    title: A formal proof of the Kepler conjecture
+  - claim: 液体张量实验已在 Lean 3 中完成对 Scholze 所提挑战 Theorem 1.1 的形式验证（2022 年 7 月 14 日完成）。
+    reference: https://github.com/leanprover-community/lean-liquid/blob/master/README.md
+    title: Liquid Tensor Experiment
+  gap: 机器检查只保证证明符合形式陈述，陈述是否忠实于原意仍须人工审查；一般命题的可证性不可判定，大量现代数学尚未进入形式库。
+- id: numerical_analysis
+  name: 数值分析
+  group: science
+  objects: 离散格式、截断误差、舍入误差与解的包络都可写成关于实数和浮点数的定理。
+  methods:
+  - theorem_proving
+  - smt
+  - interval_arithmetic
+  results:
+  - claim: 一个求解一维声波方程的 C 程序，其方法误差与舍入误差界已用 Frama-C 结合 SMT 求解器、Gappa 和 Coq 完成机器检查。
+    reference: https://arxiv.org/abs/1112.1795
+    title: 'Wave Equation Numerical Resolution: a Comprehensive Mechanized Proof of a C Program'
+  - claim: Gappa 用区间算术为含舍入算子的表达式给出误差界，并生成可由 Coq 或 HOL Light 检查的证明。
+    reference: https://arxiv.org/abs/cs/0701186
+    title: Certification of bounds on expressions involving rounded operators
+  - claim: Isabelle 形式证明档案中的 ODE 条目形式化了 Picard-Lindelöf 定理，并提供基于 Runge-Kutta 与仿射算术、计算解包络的严格数值算法，以及按 Tucker 证明检查洛伦兹系统 C1 信息的已验证算法。
+    reference: https://github.com/isabelle-prover/mirror-afp-devel/blob/master/metadata/entries/Ordinary_Differential_Equations.toml
+    title: Ordinary Differential Equations
+  gap: 已有成果集中于特定格式和特定程序；大规模并行求解器、自适应网格与三维非线性 PDE 代码的端到端误差证明仍罕见，且数值正确不等于所选方程符合现实。
+- id: classical_physics
+  name: 经典物理
+  group: science
+  objects: 在给定公理（时空公理、运动方程、量纲体系）之后，其数学推论可以形式陈述并证明。
+  methods:
+  - theorem_proving
+  - interval_arithmetic
+  results:
+  - claim: Lean 4 中已形式化量纲分析：证明量纲在乘法下构成阿贝尔群，并实现了 Buckingham Pi 定理。
+    reference: https://arxiv.org/abs/2509.13142
+    title: Formalizing dimensional analysis using the Lean theorem prover
+  - claim: 在一阶逻辑的相对论公理下，Isabelle 已验证定理“惯性观察者不能超光速运动”。
+    reference: https://arxiv.org/abs/1211.6468
+    title: Using Isabelle to verify special relativity, with application to hypercomputation theory
+  - claim: 一篇 2026 年预印本报告在 Lean 4 中形式化了无外力三维 Navier-Stokes 方程 Leray-Hopf 解不唯一性的计算机辅助证明，并在 Lean 内核中检查了超过 11.7 万个数值证书。
+    reference: https://arxiv.org/abs/2612.04720
+    title: Formalizing Leray-Hopf Nonuniqueness for the Unforced Navier-Stokes Equations
+  gap: 形式方法只能证明“若公理成立则结论成立”，不能证明物理定律与自然相符；湍流闭合、本构关系等经验输入仍只能靠实验检验。
+- id: quantum_physics
+  name: 量子物理
+  group: science
+  objects: 希尔伯特空间、算子、势函数稳定性与量子信息不等式均可作为数学对象陈述。
+  methods:
+  - theorem_proving
+  results:
+  - claim: 广义量子 Stein 引理已按 Hayashi 与 Yamasaki（2024）的证明在 Lean 中形式化，过程中修正了原证明的若干小的不精确之处。
+    reference: https://arxiv.org/abs/2510.08672
+    title: A Formalization of the Generalized Quantum Stein's Lemma in Lean
+  - claim: 在 Lean 中形式化双希格斯二重态模型势的稳定性时，发现 2006 年一篇被广泛引用的论文的论证存在错误，使其主定理失效。
+    reference: https://arxiv.org/abs/2603.08139
+    title: 'Formalizing the stability of the two Higgs doublet model potential into Lean: identifying an error in the literature'
+  - claim: HepLean 用 Lean 4 数字化了高能物理的三个领域：CKM 矩阵、局域反常消除和希格斯物理。
+    reference: https://arxiv.org/abs/2405.08863
+    title: 'HepLean: Digitalising high energy physics'
+  gap: 现有工作多覆盖有限维或代数结构清晰的部分；四维相互作用量子场论的严格构造在数学上仍未解决，模型参数与理论是否符合自然只能由实验判断。
+- id: quantum_computing
+  name: 量子计算
+  group: science
+  objects: 量子线路、酉矩阵语义、编译优化的等价性与算法正确性可以精确陈述。
+  methods:
+  - theorem_proving
+  - model_checking
+  - smt
+  results:
+  - claim: VOQC 是用 Coq 编写的量子线路优化器，其优化变换相对于 SQIR 程序语义被证明正确。
+    reference: https://arxiv.org/abs/1912.02250
+    title: A Verified Optimizer for Quantum Circuits
+  - claim: SQIR 框架中已用机械化证明验证了 Grover 算法和量子相位估计等量子算法的正确性。
+    reference: https://arxiv.org/abs/2010.01240
+    title: Proving Quantum Programs Correct
+  gap: 这些证明以理想语义为准；真实硬件的噪声、串扰与校准漂移是否符合噪声模型只能靠实验表征，从算法到脉冲控制的全栈验证尚未见到。
+- id: chemistry
+  name: 化学
+  group: science
+  objects: 给定前提后的吸附等温式推导、反应网络动力学与数据分析算法可以形式陈述。
+  methods:
+  - theorem_proving
+  - model_checking
+  results:
+  - claim: Langmuir 与 BET 吸附理论的推导已在 Lean 中形式化，并暴露出原文未写明的数学约束条件。
+    reference: https://arxiv.org/abs/2210.12150
+    title: Formalizing Chemical Physics using the Lean Theorem Prover
+  - claim: LeanBET 在 Lean 4 中实现了可执行的 BET 比表面积分析流程：正确性证明针对实数，计算使用浮点数；19 条等温线中有 18 条与 BETSI 参考方法一致到机器精度。
+    reference: https://arxiv.org/abs/2605.16169
+    title: 'LeanBET: Formally-verified surface area calculations in Lean'
+  - claim: Ripple 在 Lean 4 中形式化了化学反应网络的计算理论，包括 Kurtz 平均场定理的三个机器检查版本。
+    reference: https://arxiv.org/abs/2607.13531
+    title: 'Ripple: An Open, AI-Formalized Lean 4 Framework for Computing with CRNs'
+  gap: 反应机理、速率常数和吸附假设是否适用于真实体系无法由证明得出；LeanBET 的证明在实数上成立，浮点执行的误差并未因此得到证明。
+- id: materials_molecular_sim
+  name: 材料与分子模拟
+  group: science
+  objects: 势函数、周期边界条件、能量计算以及密度泛函近似应满足的精确条件可写成数学性质。
+  methods:
+  - theorem_proving
+  - smt
+  - interval_arithmetic
+  results:
+  - claim: LeanLJ 在 Lean 中实现并证明了周期边界条件下的 Lennard-Jones 能量计算，其执行结果与 NIST 基准一致；证明针对理想化实数，程序在浮点数上执行。
+    reference: https://arxiv.org/abs/2505.09095
+    title: Benchmarking Energy Calculations Using Formal Proofs
+  - claim: XCVerifier 对 Libxc 库中 5 个密度泛函近似和 7 个精确条件进行检查，对多数“泛函/条件”组合能够验证成立或找到违反之处。
+    reference: https://arxiv.org/abs/2408.05316
+    title: Towards Verifying Exact Conditions for Implementations of Density Functional Approximations
+  gap: 完整分子动力学引擎（积分器、长程力、并行）的端到端验证在本次检索中未找到；势函数和泛函对真实材料的精度只能靠实验或更高精度计算评估。
+- id: systems_biology
+  name: 系统生物学
+  group: science
+  objects: 信号通路与基因调控网络可建模为马尔可夫链、布尔网络或规则系统，并用时序逻辑描述其性质。
+  methods:
+  - model_checking
+  - smt
+  - abstract_interpretation
+  - theorem_proving
+  results:
+  - claim: PDGF 信号通路已被建模并用概率模型检查器 PRISM 进行定量分析。
+    reference: https://arxiv.org/abs/1109.1367
+    title: A Study of the PDGF Signaling Pathway with PRISM
+  - claim: 对 Wagner 加权基因调控网络模型，已用符号有界模型检查与 SMT 求解综合出满足给定线性时序逻辑性质的参数约束。
+    reference: https://arxiv.org/abs/1410.7704
+    title: Model Checking Gene Regulatory Networks
+  - claim: 已有基于 SAT 有界模型检查的算法用于计算同步布尔网络（基因调控网络的一类模型）的吸引子。
+    reference: https://arxiv.org/abs/0901.4448
+    title: A SAT-Based Algorithm for Computing Attractors in Synchronous Boolean Networks
+  gap: 验证的是模型而非细胞：网络结构和速率参数往往不完整或不确定；状态空间爆炸也限制了可穷举分析的规模。
+- id: epidemiology
+  name: 流行病学
+  group: science
+  objects: 仓室模型的常微分方程与随机马尔可夫版本，其守恒、单调性、阈值条件和概率性质可形式陈述。
+  methods:
+  - theorem_proving
+  - model_checking
+  results:
+  - claim: 封闭人群 SIR 常微分方程的全局存在唯一性、非负性、守恒性及阈值比条件已在 Isabelle/HOL 中机器检查；作者说明未形式化稳定性、最终规模与渐近理论。
+    reference: https://arxiv.org/abs/2605.02474
+    title: Certified Qualitative Analysis of the SIR ODE and Reusable Scalar Lemmas in Isabelle/HOL
+  - claim: 某些随机仓室模型可编码为有界概率计数器机并以 PRISM 语言描述，作者据此用概率模型检查器分析了一个比利时 COVID-19 模型。
+    reference: https://arxiv.org/abs/2402.09121
+    title: 'Inform: From Compartmental Models to Stochastic Bounded Counter Machines'
+  - claim: 一个类 SARS-CoV-2 传播的马尔可夫模型可在现有模型检查器中建模，但受工具表达能力和小规模人群下即已庞大的状态空间严重限制。
+    reference: https://arxiv.org/abs/2211.00605
+    title: 'Verifying a stochastic model for the spread of a SARS-CoV-2-like infection: opportunities and limitations'
+  gap: 传播率、接触结构与行为变化须由数据估计，形式证明不能保证预测准确；异质人群、大规模随机模型的验证仍受状态空间限制。
+- id: neuroscience
+  name: 神经科学
+  group: science
+  objects: 简化神经元（如泄漏积分发放模型）及小型回路的离散动态性质可形式陈述。
+  methods:
+  - theorem_proving
+  - model_checking
+  results:
+  - claim: 7 种基本神经元回路原型已在 Coq（Rocq）中建模，并对其中 6 种各证明了一条代表性动态性质。
+    reference: https://arxiv.org/abs/2505.05362
+    title: Modelling and Verifying Neuronal Archetypes in Rocq
+  gap: 证据较少，成果限于高度简化的小回路；生物真实神经元、大规模网络以及认知或行为层面的断言缺乏公认的形式规约，须靠实验。
+- id: earth_climate
+  name: 地球与气候科学
+  group: science
+  objects: 参数化方案代码的等价性、守恒性与内存及并行安全可作为程序性质陈述。
+  methods:
+  - model_checking
+  - smt
+  - interval_arithmetic
+  - abstract_interpretation
+  - theorem_proving
+  results:
+  - claim: 一个案例研究用 CIVL 模型检查器形式验证了海洋混合参数化方案中的一处缺陷修复。
+    reference: https://arxiv.org/abs/2510.13425
+    title: 'Specification and Verification for Climate Modeling: Formalization Leading to Impactful Tooling'
+  gap: 证据较少，只见局部代码的案例研究，未见整个地球系统模式的形式验证；次网格参数化是否符合真实气候只能由观测检验，混沌性也限制了长期轨迹的保证。
+- id: astronomy_space
+  name: 天文与航天
+  group: science
+  objects: 简化天体力学方程的轨道存在性、星载指令安全和天体物理模拟代码的守恒性可形式陈述。
+  methods:
+  - theorem_proving
+  - model_checking
+  - smt
+  - interval_arithmetic
+  - runtime_monitoring
+  results:
+  - claim: 对太阳-木星平面限制性圆型三体问题（奥特玛彗星参数值），已有使用严格区间计算的计算机辅助证明，证明两条 Lyapunov 轨道之间存在同宿与异宿环；这不是证明助手内核检查的证明。
+    reference: https://arxiv.org/abs/math/0201278
+    title: Heteroclinic Connections between Periodic Orbits in Planar Restricted Circular Three Body Problem - A Computer Assisted Proof
+  - claim: 针对 Flash-X 多物理模拟框架的新云中粒子（CIC）沉积算法，在抽取出的小型 C 模型上用 CIVL 证明了质量守恒与沉积位置性质；未在完整框架内验证。
+    reference: https://arxiv.org/abs/2609.31964
+    title: Developing a Numerical Algorithm with CIVL Model Checking in the Loop
+  - claim: REDFIN 航天处理核的语义已用嵌入 Haskell 的元语言形式化，并演示了对一个简单控制程序的验证。
+    reference: https://arxiv.org/abs/1802.01738
+    title: Formal Verification of Spacecraft Control Programs Using a Metalanguage for State Transformers
+  gap: 真实 N 体历表、摄动力模型和宇宙学假设依赖观测，不能由证明确立；大型天体物理模拟代码与整套飞行软件的端到端验证仍属少见。
+- id: statistics
+  name: 统计学
+  group: science
+  objects: 概率空间、估计量、极限定理与浓度不等式均可在测度论基础上形式陈述。
+  methods:
+  - theorem_proving
+  - interval_arithmetic
+  results:
+  - claim: 中心极限定理已在 Isabelle 证明助手中得到形式验证，证明使用特征函数。
+    reference: https://arxiv.org/abs/1405.7012
+    title: A formally verified proof of the Central Limit Theorem
+  - claim: Lean 4 中已形式化基于经验过程的统计学习理论，包括高斯 Lipschitz 浓度、次高斯过程的 Dudley 熵积分定理及其在最小二乘（稀疏）回归上的应用。
+    reference: https://arxiv.org/abs/2602.02285
+    title: 'AI4SLT: Empirical Processes in Lean 4 for Formal Statistical Learning Theory'
+  gap: 独立同分布、模型设定正确、无混杂等假设是否在数据上成立无法由证明保证；常用统计软件的数值实现大多没有与定理相连的机器证明。
+- id: machine_learning
+  name: 机器学习
+  group: science
+  objects: 已训练网络在给定输入域上的鲁棒性、安全输出范围等输入输出规约可精确陈述。
+  methods:
+  - smt
+  - interval_arithmetic
+  - abstract_interpretation
+  - theorem_proving
+  - runtime_monitoring
+  results:
+  - claim: β-CROWN 以带神经元切分约束的界传播结合分支定界，可对神经网络做完备的鲁棒性验证。
+    reference: https://arxiv.org/abs/2103.06624
+    title: 'Beta-CROWN: Efficient Bound Propagation with Per-neuron Split Constraints for Complete and Incomplete Neural Network Robustness Verification'
+  - claim: 2022 年国际神经网络验证竞赛 VNN-COMP 有 11 支队伍参加，在 12 个计分基准上比较了验证工具。
+    reference: https://arxiv.org/abs/2212.10376
+    title: 'The Third International Verification of Neural Networks Competition (VNN-COMP 2022): Summary and Results'
+  - claim: 已在 Imandra 中实现一个使用无限精度实数算术的神经网络验证证明检查器；论文发表时对检查器自身正确性的验证尚未完成。
+    reference: https://arxiv.org/abs/2307.06299
+    title: Towards a Certified Proof Checker for Deep Neural Network Verification
+  gap: “识别正确”“有用无害”等目标没有完整形式规约，分布外泛化也无法证明；可验证规模远小于前沿大模型，且验证器自身的实现与浮点可靠性仍是信任缺口。
+- id: economics_game_theory
+  name: 经济学与博弈论
+  group: science
+  objects: 偏好、机制、均衡与社会选择规则可公理化，其存在性、不可能性与激励性质可形式证明。
+  methods:
+  - theorem_proving
+  - model_checking
+  - smt
+  results:
+  - claim: 组合 VCG 拍卖已在 Isabelle 中形式化，证明了分配与定价函数良定义、每件物品不会重复分配且价格非负，这些性质对自动提取的 Scala 代码同样成立。
+    reference: https://github.com/isabelle-prover/mirror-afp-devel/blob/master/metadata/entries/Vickrey_Clarke_Groves.toml
+    title: VCG - Combinatorial Vickrey-Clarke-Groves Auctions
+  - claim: 阿罗不可能定理的两种证明已在 Isabelle 中形式化，并由此导出 Gibbard-Satterthwaite 定理。
+    reference: https://github.com/isabelle-prover/mirror-afp-devel/blob/master/metadata/entries/ArrowImpossibilityGS.toml
+    title: Arrow and Gibbard-Satterthwaite
+  - claim: 从 Scarf 定理到 Brouwer 不动点定理再到有限博弈混合纳什均衡存在性的完整路线已在 Lean 4 中形式化。
+    reference: https://arxiv.org/abs/2607.05987
+    title: Formalizing Scarf, Brouwer, and Nash in Lean
+  gap: 理性、偏好与信息结构等行为假设是否成立属于经验问题；宏观经济关系和市场预测没有可证明的定律，形式方法只能检查模型内部推论。
+- id: operating_systems
+  name: 操作系统内核
+  group: industry
+  objects: 内核 C 实现对抽象规约的精化(功能正确性)、能力权限不变量、信息流完整性与机密性、锁算法在弱内存模型下的互斥。
+  methods:
+  - theorem_proving
+  - model_checking
+  - smt
+  results:
+  - claim: 论文基于经形式化验证的 seL4 微内核限制 AI 智能体权限,并明确说明 seL4 的证明只针对特定的已验证配置与平台,假设硬件正确、启动正确,且不覆盖时序信道。
+    reference: "https://arxiv.org/abs/2611.38113"
+    title: Taming AI Agents with seL4
+  - claim: 用依赖/保证(rely/guarantee)推理验证了 seL4 微内核所用锁算法,处理了线程间通信和弱内存模型带来的微并行;文中同时指出 seL4 最初的正确性证明基本假设单核执行。
+    reference: "https://arxiv.org/abs/2407.20559"
+    title: Practical Rely/Guarantee Verification of an Efficient Lock for seL4 on Multicore Architectures
+  gap: 硬件正确性、启动过程和时序信道都在现有证明的假设之外;锁算法的证明不等于整个多核内核已被证明,通用大型内核的全量验证仍不现实。
+- id: compilers
+  name: 编译器
+  group: industry
+  objects: 源程序与目标汇编之间的语义保持(后向模拟),以及各优化遍的逐遍正确性。
+  methods:
+  - theorem_proving
+  - smt
+  results:
+  - claim: CompCert4Lean 把 CompCert 3.17 的已验证编译器核心从 Rocq 移植到 Lean,覆盖带类型的 CompCert C 到 x86-64 汇编,完成全部 4,908 条所记录的证明义务且不引入项目专用公理。
+    reference: "https://arxiv.org/abs/2611.21084"
+    title: "CompCert4Lean: Porting a Verified C Compiler to Lean in Six Weeks with Parallel Coding Agents"
+  - claim: Framatome 的 TELEPERM XS 核安全仪控平台在软件生产工具链中使用 CompCert 认证编译器,论文讨论其对产品安全论证的贡献。
+    reference: "https://arxiv.org/abs/2609.34871"
+    title: Certified Compilation in the TELEPERM XS Nuclear Safety I&C Platform
+  gap: 源语言与目标语言语义、预处理器到链接器中未验证的部分仍属可信基;主流工业编译器(如 LLVM、GCC)没有端到端的正确性证明。
+- id: cryptography
+  name: 密码学实现与协议
+  group: industry
+  objects: 密码原语的机器码或源码与数学规约一致、常量时间性质,以及在给定敌手模型下的协议安全性。
+  methods:
+  - theorem_proving
+  - smt
+  - model_checking
+  results:
+  - claim: 在 HOL Light 中形式化了面向真实机器码模型的关系霍尔逻辑,并在 s2n-bignum 库上证明了常量时间性质以及优化例程与便于验证的例程之间的等价性。
+    reference: "https://arxiv.org/abs/2505.14348"
+    title: Relational Hoare Logic for Realistically Modelled Machine Code
+  - claim: 用 Coq 与 Verifiable C 的分离逻辑,机器证明了比特币所用 libsecp256k1 库中一种模逆(safegcd)实现的正确性。
+    reference: "https://arxiv.org/abs/2507.17956"
+    title: Formal Verification of the Safegcd Implementation
+  - claim: CryptoProver 在给定 API 契约与固定可信库的前提下,为 curve25519-dalek 生成新的 Verus 检查证明,并按 RFC 8439 规约验证了 RustCrypto 的 chacha20 实现。
+    reference: "https://arxiv.org/abs/2608.00965"
+    title: An AI Approach to Verified Production Cryptographic Libraries
+  gap: 底层困难性假设(如离散对数难解)不能由形式验证证明;功耗、电磁、推测执行等物理侧信道通常在机器模型之外。
+- id: distributed_cloud
+  name: 分布式系统与云服务
+  group: industry
+  objects: 共识与复制协议的安全性和活性、客户端一致性模型、授权策略的语义性质。
+  methods:
+  - theorem_proving
+  - model_checking
+  - smt
+  - runtime_monitoring
+  results:
+  - claim: 授权策略语言 Cedar 用 Lean 建模并证明了其设计的重要性质;其设计允许可靠且完备的逻辑编码,从而支持精确的策略分析。
+    reference: "https://arxiv.org/abs/2403.04651"
+    title: "Cedar: A New Language for Expressive, Fast, Safe, and Analyzable Authorization (Extended Version)"
+  - claim: 对支撑微软 Azure Confidential Ledger 的 CCF,把 TLA+ 规约与 C++ 实现绑定并接入 CI,在影响生产之前发现了六个细微的设计与实现缺陷。
+    reference: "https://arxiv.org/abs/2406.17455"
+    title: Smart Casual Verification of the Confidential Consortium Framework
+  - claim: 为 ZooKeeper 编写了协议、系统、测试三级 TLA+ 规约,帮助发现实现中的关键深层缺陷,规约已并入 Apache ZooKeeper 官方项目;作者说明首要目标是可用性与自动化而非完全验证。
+    reference: "https://arxiv.org/abs/2302.02703"
+    title: Leveraging TLA+ Specifications to Improve the Reliability of the ZooKeeper Coordination Service
+  gap: 工业上多是对有限实例或执行轨迹做检查,模型与实现之间的一致性主要靠测试而非证明;网络、时钟与故障模型的真实性只能靠运行经验支持。
+- id: chips_hardware
+  name: 芯片与硬件设计
+  group: industry
+  objects: RTL 与参考模型的等价、指令实现对 ISA 规约的正确性、浮点单元的正确舍入。
+  methods:
+  - theorem_proving
+  - model_checking
+  - smt
+  results:
+  - claim: Centaur Technology 在一个结合定理证明器、已验证符号模拟器和 SAT 求解器的框架内证明 x86 指令实现的正确性,覆盖译码、微操作翻译、微码 ROM 与执行单元;作者同时指出工业设计的完全验证尚未实现。
+    reference: "https://arxiv.org/abs/1912.10285"
+    title: Verifying x86 Instruction Implementations
+  - claim: 提出直接在 RTL 与 RTL 黄金参考模型之间做模型检查来验证浮点运算的方法,以分治方式用辅助断言和引理共同证明主正确性定理。
+    reference: "https://arxiv.org/abs/2512.06850"
+    title: "Formal that \"Floats\" High: Formal Verification of Floating Point Arithmetic"
+  - claim: 综述指出大模型辅助硬件验证时,工具接受并不等于验证正确,因为断言、测试、修复或证明可能通过检查却没有忠实刻画完整设计意图。
+    reference: "https://arxiv.org/abs/2610.10580"
+    title: A Survey on LLM-Integrated Hardware Design Verification
+  gap: 整颗处理器的完全验证尚未实现;制造缺陷、时序与物理效应超出 RTL 逻辑模型,规约是否完整表达设计意图也无法由工具自身判定。
+- id: aerospace
+  name: 航空航天
+  group: industry
+  objects: 飞控软件无运行时错误、低层需求与代码一致、防撞策略在运动学模型下不发生碰撞。
+  methods:
+  - theorem_proving
+  - model_checking
+  - smt
+  - abstract_interpretation
+  results:
+  - claim: 基于抽象解释的静态分析器被用于证明周期同步安全关键嵌入式 C 程序的机器级数据操作可靠性,主要对象是约 13.2 万行的真实程序,误报从 1,200 条降至 11 条(在某些程序版本上为 3 条)。
+    reference: "https://arxiv.org/abs/cs/0701193"
+    title: A Static Analyzer for Large Safety-Critical Software
+  - claim: 用微分博弈逻辑证明了对抗式 ACAS X 模型中制胜策略的存在,从而在所给符号条件下总存在可避免两机相撞的本机机动。
+    reference: "https://arxiv.org/abs/2106.02030"
+    title: Formally Verified Next-Generation Airborne Collision Avoidance Games in ACAS X
+  - claim: 慕尼黑公司 ESG 用 ACSL 形式化了真实航电项目中一小部分软件的低层规约,并用 Frama-C/WP 对相应源码做了部分验证;论文指出形式方法已纳入 DO-178C 的补充文件 DO-333。
+    reference: "https://arxiv.org/abs/1508.03894"
+    title: An experimental Study using ACSL and Frama-C to formulate and verify Low-Level Requirements from a DO-178C compliant Avionics Project
+  gap: 证明只对给定的运动学与飞行员响应模型成立,模型是否贴合真实飞行仍需试飞和数据支持;多数验证只覆盖特定性质或局部代码。
+- id: railway
+  name: 轨道交通
+  group: industry
+  objects: 联锁与列车自动防护软件的安全不变量、从抽象模型到代码的逐步精化、线路数据对规则的满足。
+  methods:
+  - theorem_proving
+  - model_checking
+  - smt
+  results:
+  - claim: 巴黎地铁 14 号线(Météor)无人驾驶系统使用 B 方法,超过 11 万行 B 模型翻译为 8.6 万行 Ada;ClearSy 作者称证明完成后至论文发表未发现缺陷。
+    reference: "https://arxiv.org/abs/2005.07190"
+    title: "Applying a Formal Method in Industry: a 25-Year Trajectory"
+  - claim: SafeCap 工具用自动定理证明器和求解器全自动验证联锁数据的安全性质,两年内验证了 26 个真实干线联锁,当时以辅助角色补充人工检查与测试。
+    reference: "https://arxiv.org/abs/2108.10091"
+    title: Industrial-Strength Verification of Solid State Interlocking Programs
+  - claim: 报告了用 B/Event-B 数学语言书写规约、用 ProB 模型检查器验证铁路大规模数据集的工业经验。
+    reference: "https://arxiv.org/abs/1210.6815"
+    title: Formally Checking Large Data Sets in the Railways
+  gap: 证明保证软件满足规约,但不保证需求完整,也不覆盖传感器、轮轨粘着和人工操作等环境假设;无缺陷记录多来自供应商自述。
+- id: automotive
+  name: 汽车电子与自动驾驶
+  group: industry
+  objects: 故障切换仲裁逻辑、车载操作系统规约、控制器时序与安全状态可达性。
+  methods:
+  - model_checking
+  - smt
+  - theorem_proving
+  - runtime_monitoring
+  results:
+  - claim: 按 ISO 26262 要求用模型检查验证了高度自动驾驶的故障可运行仲裁逻辑,并检测出其他分析会遗漏的失效。
+    reference: "https://arxiv.org/abs/2101.07307"
+    title: Formal Verification of a Fail-Operational Automotive Driving System
+  - claim: 对汽车操作系统规约建模并做模型检查,再用已验证模型对实现做基于模型的测试;该方法已引入一家汽车系统供应商和一家操作系统厂商,并发现了常规评审与测试未检出的缺陷。
+    reference: "https://arxiv.org/abs/2310.00973"
+    title: Model-Checking in the Loop Model-Based Testing for Automotive Operating Systems
+  gap: 已有成果集中在仲裁逻辑和操作系统等离散部件;学习型感知与开放道路场景缺乏可写全的规约,整车安全仍依赖测试与统计证据。
+- id: medical_devices
+  name: 医疗器械
+  group: industry
+  objects: 输注泵、透析机等设备软件的状态机安全不变量、报警与剂量限值、无运行时错误。
+  methods:
+  - theorem_proving
+  - model_checking
+  - smt
+  - runtime_monitoring
+  results:
+  - claim: 把架构模型中的高层需求自动导出为软件组件环境中的需求观察器以支持形式验证,并在一台医用输注泵和一个飞机机轮刹车系统上做了评估。
+    reference: "https://arxiv.org/abs/1603.02130"
+    title: From Design Contracts to Component Requirements Verification
+  - claim: 对通用输注泵模型加以精化并用 SPARK Ada 实现了 T34 注射泵原型,作者报告各基础包达到 Silver 级,即证明无运行时错误;图形界面库的违规被排除在外。
+    reference: "https://arxiv.org/abs/2509.16681"
+    title: "Verifying User Interfaces using SPARK Ada: A Case Study of the T34 Syringe Driver"
+  - claim: 用 Event-B 与 Rodin 为血液透析设备的一个子系统建立了形式化精化模型,属在研项目的初步结果与经验总结。
+    reference: "https://arxiv.org/abs/1706.06376"
+    title: Model-Driven Development of High-Assurance Active Medical Devices
+  gap: 所见成果多为原型或参考模型,不是已上市产品的全量验证;人体生理响应和临床有效性只能靠临床证据支持。
+- id: clinical_guidelines
+  name: 临床指南与诊疗路径
+  group: industry
+  objects: 指南规则之间的矛盾与冗余、诊疗计划对指南的遵循、时序治疗步骤的安全性质。
+  methods:
+  - theorem_proving
+  - model_checking
+  - smt
+  - runtime_monitoring
+  results:
+  - claim: 用归结定理证明器 Otter 与有限模型搜索程序 Mace 检查指南质量要求,并以一份真实的 2 型糖尿病指南为对象。
+    reference: "https://arxiv.org/abs/0806.0250"
+    title: Checking the Quality of Clinical Guidelines using Automated Reasoning Tools
+  - claim: MedLean 以 Lean 4 和 Z3 处理四份 NCCN 与 CSCO 肿瘤指南(1,861 条可执行规则),在线验证内核由 23 条机器检查定理支撑,静态审计发现了已发布指南中的矛盾。
+    reference: "https://arxiv.org/abs/2612.06157"
+    title: "MedLean: A Modest Step Toward Reviving Formal Medical Verification as a Safety World Model in the Era of MLLMs"
+  - claim: 用多智能体把 12 份 SGLT2 抑制剂指南译成符号逻辑并由 SAT 求解器检测冲突,报告 90.6% 的冲突属于由合并症交叉引起的局部冲突,检测 F1 为 0.861。
+    reference: "https://arxiv.org/abs/2604.17340"
+    title: Neuro-Symbolic Resolution of Recommendation Conflicts in Multimorbidity Clinical Guidelines
+  gap: 逻辑检查只能说明规则之间一致或计划符合规则,不能证明疗法有效;自然语言到逻辑的翻译仍会出错,且所见均为研究评估而非常规临床部署。
+- id: pharma_manufacturing
+  name: 制药生产
+  group: industry
+  objects: 批次配方步骤的互锁与顺序、关键工艺参数限值、放行条件和批记录完整性均可写成状态机与时序性质。
+  methods:
+  - model_checking
+  - smt
+  - runtime_monitoring
+  results: []
+  gap: 本次检索没有找到可打开核实的制药生产(GMP、批次控制)形式验证实例,只见到实验室批处理装置等相邻工作的检索摘要;工艺与药品质量之间的关系属经验规律,只能靠工艺验证与检验支持。
+- id: finance_trading
+  name: 金融交易
+  group: industry
+  objects: 撮合规则(价格时间优先、公平、统一价、个体理性)、成交日志合规检查、订单处理逻辑。
+  methods:
+  - theorem_proving
+  - smt
+  - runtime_monitoring
+  results:
+  - claim: 用 Coq 验证了 O(n log n) 时间的连续双向拍卖撮合实现,并提取出经验证的 OCaml 程序,可作为检查交易所成交日志是否违反撮合规则的自动检查器。
+    reference: "https://arxiv.org/abs/2412.08624"
+    title: Efficient and Verified Continuous Double Auctions
+  - claim: 在 Coq 中形式化了双边拍卖撮合的公平、统一与个体理性等性质,并验证了两类重要双边拍卖的性质,未添加额外公理。
+    reference: "https://arxiv.org/abs/1907.07885"
+    title: Formal verification of trading in financial markets
+  - claim: 系统描述论文称自动推理系统 Imandra 已被 Goldman Sachs、Itiviti 和 OneChronos 等金融业公司使用;这是工具作者的陈述,文中未给出具体系统的证明细节。
+    reference: "https://arxiv.org/abs/2004.10263"
+    title: The Imandra Automated Reasoning System (system description)
+  gap: 撮合规则可以证明,但价格走势、流动性和风险模型参数是经验性的;真实交易所生产系统的完整证明很少公开,难以独立核查。
+- id: smart_contracts
+  name: 智能合约与去中心化金融
+  group: industry
+  objects: 合约字节码或源码的功能正确性、资产守恒、访问控制以及自动做市商的经济性质。
+  methods:
+  - theorem_proving
+  - model_checking
+  - smt
+  results:
+  - claim: 用 Dafny 给出以太坊 2.0 存款合约所用增量默克尔树算法的机器可检查完全正确性证明,并得到可证明正确的优化。
+    reference: "https://arxiv.org/abs/2105.06009"
+    title: Verification of the Incremental Merkle Tree Algorithm with Dafny
+  - claim: 用 Dafny 给出以太坊虚拟机的形式化可执行语义,并提供对字节码做形式推理的框架。
+    reference: "https://arxiv.org/abs/2303.00152"
+    title: Formal and Executable Semantics of the Ethereum Virtual Machine in Dafny
+  - claim: 在 Lean 4 中形式化了恒定乘积自动做市商,并机器证明了套利等关键经济性质。
+    reference: "https://arxiv.org/abs/2402.06064"
+    title: Formalizing Automated Market Makers in the Lean 4 Theorem Prover
+  gap: 合约代码可证明,但预言机数据、治理行为、跨协议组合和市场博弈多在规约之外;性质写漏时,通过验证的合约仍可能被攻击。
+- id: tax_law_regulation
+  name: 税法与法规计算
+  group: industry
+  objects: 税额与福利金计算规则、一般规则与例外的优先关系、程序与条文的对应。
+  methods:
+  - theorem_proving
+  - smt
+  results:
+  - claim: Catala 语言把法条系统地翻译为可执行实现,其编译器核心编译步骤的正确性用 F* 证明;作者在法国家庭福利的形式化中发现官方实现的一个缺陷。
+    reference: "https://arxiv.org/abs/2103.03198"
+    title: "Catala: A Programming Language for the Law"
+  - claim: CUTECat 对 Catala 程序做基于 SMT 的混合符号执行,为法国住房补贴和美国税法第 132 节的实现生成数十万个覆盖所有分支的测试用例。
+    reference: "https://arxiv.org/abs/2410.18212"
+    title: "CUTECat: Concolic Execution for Computational Law"
+  - claim: 为法国所得税计算系统给出形式语义并开发 Mlang 编译器,以税务机关的私有测试集验证;论文称 DGFiP 正式向 Mlang 过渡用于生产系统。
+    reference: "https://arxiv.org/abs/2011.07966"
+    title: A Modern Compiler for the French Tax Code
+  gap: 只适用于近似算法的条文;含“合理”“善意”等开放概念的法律需要人来解释,形式化文本是否等于立法本意无法由机器证明。
+- id: energy_grid_nuclear
+  name: 能源、电网与核电
+  group: industry
+  objects: 核安全仪控软件的编译与功能正确性、电网可靠性指标的概率推导、保护逻辑互锁。
+  methods:
+  - theorem_proving
+  - model_checking
+  - smt
+  results:
+  - claim: Framatome 的 TELEPERM XS 核安全仪控平台在工具链中采用 CompCert 认证编译器;论文用形式方法解决目标代码的性能问题,同时缩小编译器的可信计算基。
+    reference: "https://arxiv.org/abs/2609.34871"
+    title: Certified Compilation in the TELEPERM XS Nuclear Safety I&C Platform
+  - claim: 用 HOL4 形式化因果后果图,并对 IEEE 39 节点电网模型做了形式化可靠性分析。
+    reference: "https://arxiv.org/abs/2101.07174"
+    title: Formal FT-based Cause-Consequence Reliability Analysis using Theorem Proving
+  - claim: 用 HOL4 形式化事件树分析,以电网为例逐步推导并得出系统平均停电频率指标 SAIFI。
+    reference: "https://arxiv.org/abs/2004.14384"
+    title: A Formally Verified HOL4 Algebra for Event Trees
+  gap: 电网结果是对标准算例的可靠性推导,不是对运行中电网的验证;设备失效率、负荷与天气等输入来自经验数据,反应堆物理也须靠实验支持。
+- id: industrial_control_plc
+  name: 工业控制与 PLC
+  group: industry
+  objects: PLC 程序在所有输入与配置下满足联锁、时序和安全要求。
+  methods:
+  - model_checking
+  - smt
+  - abstract_interpretation
+  - runtime_monitoring
+  results:
+  - claim: CERN 开发了 PLC 程序模型检查平台 PLCverif,2019 年内部发布,2020 年 9 月起以开源许可公开,并改进了对西门子 PLC 语言和 CBMC 后端的支持。
+    reference: "https://arxiv.org/abs/2203.17253"
+    title: "PLCverif: Status of a Formal Verification Tool for Programmable Logic Controller"
+  - claim: 把 PLCverif 用于 CERN 的 SPS 人员保护系统,这是一个高度可配置的 PLC 程序,其安全性质须在任何可能配置下成立。
+    reference: "https://arxiv.org/abs/2203.16148"
+    title: "Applying Model Checking to Highly-Configurable Safety Critical Software: The SPS-PPS PLC Program"
+  - claim: CERN 以服务方式为 GSI 粒子加速器的一处安全关键装置做 PLC 形式验证,并扩展到含时间行为且受专有保护的组件建模。
+    reference: "https://arxiv.org/abs/2502.19150"
+    title: "Formal Verification of PLCs as a Service: A CERN-GSI Safety-Critical Case Study (extended version)"
+  gap: 验证对象是程序逻辑模型,PLC 运行时、通信故障和被控物理过程多以假设处理;与连续工艺耦合的性质仍难以自动验证。
+- id: robotics
+  name: 机器人
+  group: industry
+  objects: 机器人控制器与连续运动组成的混成系统不发生碰撞,以及任务可达等活性性质。
+  methods:
+  - theorem_proving
+  - model_checking
+  - smt
+  - runtime_monitoring
+  results:
+  - claim: 用混成系统模型与定理证明验证了地面机器人避障控制器的静态、被动、被动友好和被动朝向等安全性质及活性性质,并证明在传感器不确定和执行器扰动下仍可保证安全。
+    reference: "https://arxiv.org/abs/1605.00604"
+    title: Formal Verification of Obstacle Avoidance and Navigation of Ground Robots
+  gap: 证明依赖运动学模型和传感误差有界的假设,真实摩擦、打滑和感知漏检需实测支持;含学习型策略或灵巧操作的系统尚缺可行规约。
+- id: telecom_networks
+  name: 通信网络
+  group: industry
+  objects: 路由配置的可达性与隔离性、控制平面收敛、认证与密钥协商协议的安全目标。
+  methods:
+  - model_checking
+  - smt
+  - theorem_proving
+  results:
+  - claim: 用 Tamarin 对 3GPP 的 5G AKA 协议做了首个全面的形式化模型与安全评估,发现某些关键安全目标在不补充标准缺失的假设时不成立,并给出可证明安全的修复。
+    reference: "https://arxiv.org/abs/1806.10360"
+    title: A Formal Analysis of 5G Authentication
+  - claim: Plankton 把等价划分与显式状态模型检查结合来验证网络配置,可在工业规模网络上快速验证策略。
+    reference: "https://arxiv.org/abs/1911.02128"
+    title: "Plankton: Scalable network configuration verification through model checking"
+  gap: 模型与设备厂商实际实现之间的差异、固件缺陷和无线信道条件不在证明范围内;协议标准被证明安全不等于基站与终端实现安全。
+- id: ai_agents
+  name: AI 智能体
+  group: industry
+  objects: 工具调用策略、信息流与权限约束、由确定性外壳执行的合规守卫。
+  methods:
+  - theorem_proving
+  - smt
+  - model_checking
+  - runtime_monitoring
+  results:
+  - claim: 对 38 项研究的系统综述发现,运行时监控是最成熟的执行策略但保证只覆盖单步或短时域,且没有方法同时做到可靠、完备、可扩展、语义落地并保持效用。
+    reference: "https://arxiv.org/abs/2608.14590"
+    title: "Toward Safe LLM Agents: A Survey of Specification, Verification, and Enforcement"
+  - claim: TAP 把机构标准操作规程写成 Lean 契约,并机器证明守卫恰好放行合规的工具调用,再译成用差分测试验证的插件;作者明言模型本身的行为不能被证明。
+    reference: "https://arxiv.org/abs/2612.19882"
+    title: AI Agent Governance with Formal Verification
+  - claim: Tether 在隔离沙箱中依据系统调用推断动作语义并执行有状态策略,策略以 Lean 4 内嵌语言书写,可形式验证其满足全局安全不变量。
+    reference: "https://arxiv.org/abs/2611.25599"
+    title: "Tether: Verified Stateful Policy Engine for System-Level Monitoring of Agents"
+  gap: 可证明的是外壳与策略,不是大模型的行为;自然语言意图到规约的翻译和整个计划层面的保证仍是开放问题。
+- id: supply_chain_logistics
+  name: 供应链与物流
+  group: industry
+  objects: 多台搬运机器人的互斥与任务完成、物料输送路由的无死锁与可达性、库存守恒。
+  methods:
+  - model_checking
+  - smt
+  - runtime_monitoring
+  results:
+  - claim: 为智能体语言 vGOAL 建立自动化 CTL 与 PCTL 模型检查流程(NuSMV 与 Storm),并在一个含三台自主移动机器人的真实自主物流系统上做了实验。
+    reference: "https://arxiv.org/abs/2406.17206"
+    title: Model Checking of vGOAL
+  gap: "证据较薄:只核实到小规模仓内物流的模型检查,没有找到端到端供应链的形式验证;需求波动、运输延误与现实货物和账面的一致性只能靠数据与审计支持。"

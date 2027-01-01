@@ -582,6 +582,32 @@ does show is that each level removes something the levels below let through.
 - *"Real experiments"* (the user's level 5) do not apply to pure arithmetic.
   The dossier records this rather than skipping it silently.
 
+## veriscope: evidence-graded formal verification across domains
+
+`veriscope/` checks requirements from eight areas of science and industry (an
+oscillator integrator, reaction balancing, an SIR epidemic model, multiple
+testing, an infusion pump, a payment ledger, tank level control, two-phase
+commit) and says how strong the evidence for each claim is. It also maps what
+formal methods have and have not reached in 35 domains.
+
+```bash
+scripts/install_lean.sh               # the pinned Lean 4.36.0
+python -m veriscope.cli check         # grade every scenario
+```
+
+- **Grades are computed, never entered.** `proved` needs Lean, an axiom allowlist,
+  a second kernel (nanoda), every hypothesis registered as an assumption, and an
+  example showing the hypotheses can hold together. Without Lean: `not_run`.
+- **Faults are planted.** Each scenario has a deliberately broken model that the
+  proof and the tests must both notice.
+- **A proof is about the model.** The Python code is compared with the Lean model on
+  samples only, so each scenario as a whole is graded `tested`. Whether the model
+  fits the world, and whether the statement says what was meant, is not proved.
+
+`formalize`, `theoryforge`, `ladder` and `leanpaper` run Lean through
+`veriscope/lean.py`. Study, results and design (in Chinese):
+[`docs/FORMAL_VERIFICATION.md`](docs/FORMAL_VERIFICATION.md).
+
 ## Quick start
 
 ```bash
@@ -715,6 +741,13 @@ autoscout/
   gate.py                paired-bootstrap acceptance gate
   loop.py                the self-iteration cycle
   cli.py                 init / cycle / run / status / queue / label
+veriscope/
+  lean.py                runs Lean and decides whether to accept (shared by four packages)
+  claims.py, check.py    evidence grades, and the checks that produce them
+  registry.yaml          claims, assumptions, examples and planted faults
+  domain_map.yaml        what is verified in 35 domains, with sources, and the gaps
+  scenarios/             one Lean model and one Python implementation each
+docs/FORMAL_VERIFICATION.md  the study behind veriscope (Chinese)
 docs/RESEARCH_PLAN.md    research questions, results, roadmap for autoscout
 ladder/
   conjecture.py          whitelisted grammar, exact evaluation, Lean rendering

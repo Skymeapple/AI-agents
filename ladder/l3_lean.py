@@ -14,7 +14,8 @@ Two Lean runs per candidate, both on self-contained core Lean (no Mathlib):
    expression evaluator or numpy cannot produce a pass.
 
 After each run ``#print axioms`` is inspected: a proof that rests on
-``sorryAx`` or on compiler trust (``Lean.ofReduceBool``) is not accepted.
+anything but Lean's three standard axioms (``sorryAx``, compiler trust from
+``native_decide``) is not accepted.
 
 Outcomes, strongest first: ``proved_general``, ``certified_bounded``,
 ``refuted_by_lean`` (Lean evaluated the statement as false: Python and Lean
@@ -25,12 +26,13 @@ treated as a pass) and ``unavailable`` (no Lean binary).
 from __future__ import annotations
 
 import os
-import shutil
 import subprocess
 import tempfile
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from veriscope import lean as veriscope_lean
 
 from .conjecture import Conjecture
 
@@ -75,23 +77,11 @@ GENERAL_TACTICS = (
     "(simp only [nt_sigma, nt_tau, nt_phi, nt_omega, nt_rad] at *; omega)",
     "(simp only [nt_sigma, nt_tau, nt_phi, nt_omega, nt_rad] at *; grind)",
 )
-BAD_AXIOMS = ("sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler")
-
-
-def _runs(lean: str) -> bool:
-    try:
-        p = subprocess.run([lean, "--version"], capture_output=True, text=True, timeout=30)
-    except (OSError, subprocess.TimeoutExpired):
-        return False
-    return p.returncode == 0 and "Lean (version 4" in p.stdout
 
 
 def find_lean() -> str | None:
     """LADDER_LEAN, then ``lean`` on PATH, then the elan default -- the first that runs."""
-    for cand in (os.environ.get("LADDER_LEAN"), shutil.which("lean"), str(Path.home() / ".elan" / "bin" / "lean")):
-        if cand and Path(cand).exists() and _runs(cand):
-            return cand
-    return None
+    return veriscope_lean.find_lean("LADDER_LEAN")
 
 
 @dataclass
@@ -138,17 +128,16 @@ def bounded_source(c: Conjecture, bound: int) -> str:
     )
 
 
-def _run(lean: str, source: str, timeout: float) -> tuple[bool, str, float]:
+def _run(lean: str, source: str, name: str, timeout: float) -> tuple[bool, str, float]:
     t0 = time.monotonic()
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / "Conj.lean"
         f.write_text(source)
-        try:
-            p = subprocess.run([lean, str(f)], capture_output=True, text=True, timeout=timeout)
-        except subprocess.TimeoutExpired:
-            return False, "timeout", time.monotonic() - t0
+        p = veriscope_lean.run([lean, str(f)], timeout)
+    if p.timed_out:
+        return False, "timeout", time.monotonic() - t0
     out = (p.stdout + p.stderr).strip()
-    ok = p.returncode == 0 and "error" not in out and not any(a in out for a in BAD_AXIOMS)
+    ok = p.returncode == 0 and veriscope_lean.strict_accept(out, name)[0]
     return ok, out, time.monotonic() - t0
 
 
@@ -156,12 +145,12 @@ def check(c: Conjecture, bound: int = 120, timeout: float = 120.0, lean: str | N
     lean = lean or find_lean()
     if lean is None:
         return LeanResult("unavailable", detail="no Lean 4 binary found (set LADDER_LEAN)")
-    ok, out, s1 = _run(lean, general_source(c), timeout)
+    ok, out, s1 = _run(lean, general_source(c), "conj_general", timeout)
     if ok:
         return LeanResult("proved_general", bound=0, general=True, detail=out[-2000:], seconds=s1,
                           lean_source=general_source(c))
     src = bounded_source(c, bound)
-    ok, out2, s2 = _run(lean, src, timeout)
+    ok, out2, s2 = _run(lean, src, "conj_bounded", timeout)
     if ok:
         return LeanResult("certified_bounded", bound=bound, detail=out2[-2000:], seconds=s1 + s2, lean_source=src)
     if "is false" in out2:
@@ -322,23 +311,15 @@ def mathlib_batch(cands: list[Conjecture], timeout: float = 900.0, heartbeats: i
         sources[c.key] = head + thm
         chunks.append(thm)
     t0 = time.monotonic()
-    env = {**os.environ, "PATH": bin_dir + os.pathsep + os.environ.get("PATH", "")}
+    env = veriscope_lean.clean_env(PATH=bin_dir + os.pathsep + os.environ.get("PATH", ""))
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / "Batch.lean"
         f.write_text(head + "".join(chunks))
-        try:
-            p = subprocess.run([str(Path(bin_dir) / "lake"), "env", "lean", str(f)], capture_output=True, text=True,
-                               timeout=timeout, cwd=proj, env=env)
-            out = p.stdout + p.stderr
-        except subprocess.TimeoutExpired:
-            return MathlibBatch({c.key: False for c in cands}, sources, time.monotonic() - t0, "timeout")
-    err_lines = [int(m) for m in __import__("re").findall(r"Batch\.lean:(\d+):\d+: error", out)]
-    proved = {}
-    for key, (a, b, name) in spans.items():
-        ax = __import__("re").search(rf"'{name}' depends on axioms: \[([^\]]*)\]", out)
-        clean = ax is not None and not any(x in ax.group(1) for x in BAD_AXIOMS)
-        no_axioms = f"'{name}' does not depend on any axioms" in out
-        proved[key] = (clean or no_axioms) and not any(a <= e <= b for e in err_lines)
+        p = veriscope_lean.run([str(Path(bin_dir) / "lake"), "env", "lean", str(f)], timeout, cwd=proj, env=env)
+    if p.timed_out:
+        return MathlibBatch({c.key: False for c in cands}, sources, time.monotonic() - t0, "timeout")
+    out = p.stdout + p.stderr
+    proved = {key: veriscope_lean.strict_accept(out, name, a, b)[0] for key, (a, b, name) in spans.items()}
     return MathlibBatch(proved, sources, time.monotonic() - t0, out[-3000:],
                         {k: strategy for k, v in proved.items() if v})
 

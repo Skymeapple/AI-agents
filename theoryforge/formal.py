@@ -35,18 +35,15 @@ trusts the compiler, so the strict rule would reject it anyway.
 
 from __future__ import annotations
 
-import functools
-import os
-import re
-import shutil
-import subprocess
 import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from veriscope import lean as veriscope_lean
+from veriscope.lean import strict_accept
+
 from .domain import Claim, Relation, to_lean
 
-STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 ROUTINE = ("omega", "simp", "exact?")
 # Tried in order after ROUTINE; the first to pass is recorded.
 PORTFOLIO = (
@@ -67,24 +64,9 @@ class LeanPolicy:
     max_background: int = 40       # facts offered to the consequence check
 
 
-@functools.lru_cache(maxsize=None)
-def _works(path: str) -> bool:
-    """An executable called lean is not enough: an elan shim with no toolchain
-    installed exists, but tries to download one and fails."""
-    try:
-        p = subprocess.run([path, "--version"], capture_output=True, text=True, timeout=30)
-    except (OSError, subprocess.TimeoutExpired):
-        return False
-    return p.returncode == 0 and p.stdout.startswith("Lean (version 4")
-
-
 def find_lean() -> str | None:
     """THEORYFORGE_LEAN, then `lean` on PATH, then elan's default location."""
-    for cand in (os.environ.get("THEORYFORGE_LEAN"), shutil.which("lean"),
-                 str(Path.home() / ".elan" / "bin" / "lean")):
-        if cand and Path(cand).is_file() and os.access(cand, os.X_OK) and _works(cand):
-            return cand
-    return None
+    return veriscope_lean.find_lean("THEORYFORGE_LEAN")
 
 
 def run_lean(source: str, seconds: int, lean: str) -> tuple[str, str]:
@@ -92,26 +74,10 @@ def run_lean(source: str, seconds: int, lean: str) -> tuple[str, str]:
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "Claim.lean"
         path.write_text(source)
-        try:
-            p = subprocess.run([lean, str(path)], capture_output=True, text=True, timeout=seconds)
-        except subprocess.TimeoutExpired:
-            return "", "timeout"
+        p = veriscope_lean.run([lean, str(path)], seconds)
+    if p.timed_out:
+        return "", "timeout"
     return p.stdout + p.stderr, "ok" if p.returncode == 0 else "error"
-
-
-def strict_accept(output: str, name: str, start: int, end: int) -> tuple[bool, str]:
-    """The audit rule: no error in lines start..end, axioms reported and standard."""
-    errs = [int(m.group(1)) for m in re.finditer(r"^[^\n:]*\.lean:(\d+):\d+: error", output, re.M)]
-    if any(start <= e <= end for e in errs):
-        return False, "Lean error inside the theorem"
-    m = re.search(rf"'{re.escape(name)}' depends on axioms: \[(.*?)\]", output, re.S)
-    if m:
-        ax = {a.strip() for a in m.group(1).replace("\n", " ").split(",") if a.strip()}
-        bad = ax - STANDARD_AXIOMS
-        return (not bad), ("ok" if not bad else f"non-standard axioms {sorted(bad)}")
-    if re.search(rf"'{re.escape(name)}' does not depend on any axioms", output):
-        return True, "ok"
-    return False, "no axiom report"
 
 
 def _swap(t):

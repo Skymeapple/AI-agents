@@ -11,7 +11,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
-# Needed by formalize, and by autoscout's LLM proposer (that agent runs without it).
+# Needed by formalize; optional for autoscout's LLM proposer and leanpaper's
+# Claude backend, which both run without it.
 llm = ["anthropic>=1.8"]
 cosmos = ["scipy>=1.11", "matplotlib>=3.8"]
 
@@ -28,7 +29,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["sciscout*", "autoscout*", "airadar*", "cosmos*", "worldsim*", "leanpaper*", "ladder*", "formalize*", "theoryforge*"]
+include = ["sciscout*", "autoscout*", "airadar*", "cosmos*", "worldsim*", "leanpaper*", "ladder*", "formalize*", "theoryforge*", "veriscope*"]
 
 [tool.setuptools.package-data]
 sciscout = ["priors/*.yaml"]

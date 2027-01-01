@@ -1,6 +1,6 @@
 """Run Lean on a source file and return the extractor's JSON.
 
-This is the only place that starts a Lean process.  It is deliberately small
+This is the only place in leanpaper that starts Lean.  It is deliberately small
 and injectable: everything above it takes a ``run`` callable, so tests can
 replay recorded extractor output and never need Lean installed.
 
@@ -19,10 +19,11 @@ import hashlib
 import json
 import os
 import shutil
-import subprocess
 import tempfile
 from pathlib import Path
 from typing import Any, Callable
+
+from veriscope import lean as lean_tools
 
 EXTRACT = Path(__file__).with_name("Extract.lean")
 Runner = Callable[[str], dict[str, Any]]
@@ -59,8 +60,8 @@ def lean_version() -> str | None:
     if not lean:
         return None
     try:
-        out = subprocess.run([lean, "--version"], capture_output=True, text=True, timeout=60)
-    except (OSError, subprocess.TimeoutExpired):
+        out = lean_tools.run([lean, "--version"], timeout=60)
+    except OSError:
         return None
     return out.stdout.strip() or None
 
@@ -127,11 +128,9 @@ class LeanRunner:
                     raise LeanUnavailable("This is a Lake project but `lake` was not found.")
                 cmd = [lake, "env"] + cmd
             self.calls += 1
-            try:
-                out = subprocess.run(cmd, capture_output=True, text=True, timeout=self.timeout,
-                                     cwd=self.project)
-            except subprocess.TimeoutExpired as e:
-                raise LeanUnavailable(f"Lean did not finish within {self.timeout:.0f}s.") from e
+            out = lean_tools.run(cmd, self.timeout, cwd=self.project)
+            if out.timed_out:
+                raise LeanUnavailable(f"Lean did not finish within {self.timeout:.0f}s.")
             line = next((ln for ln in reversed(out.stdout.splitlines()) if ln.startswith("{")), None)
             if line is None:
                 raise LeanUnavailable(

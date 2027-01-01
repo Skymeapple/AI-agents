@@ -38,17 +38,20 @@ theorem oneStep_stability {Φ : ℝ → E → ℝ → E} {K : NNReal} {t₀ h : 
   exact stability (v := fun t x => Φ t x h) hΦ hh hz hn
 
 /-- **Stability and consistency give convergence**, quantitatively: if each local error is at most
-`h δ`, the global error is at most `(T - t₀) exp (K (T - t₀)) δ`. -/
+`h δ`, the global error is at most `(T - t₀) exp (K (T - t₀)) δ`.
+The Lipschitz condition is only needed at the nodes where a step starts. -/
 theorem oneStep_error {Φ : ℝ → E → ℝ → E} {y : ℝ → E} {K : NNReal} {t₀ T h δ : ℝ} (hh : 0 ≤ h)
-    (hδ : 0 ≤ δ) (hΦ : ∀ t ∈ Icc t₀ T, LipschitzWith K fun x => Φ t x h)
+    (hδ : 0 ≤ δ)
+    (hΦ : ∀ k : ℕ, t₀ + (k + 1) * h ≤ T → LipschitzWith K fun x => Φ (t₀ + k * h) x h)
     (hloc : ∀ k : ℕ, t₀ + (k + 1) * h ≤ T → ‖localError Φ y t₀ h k‖ ≤ h * δ)
     {n : ℕ} (hn : t₀ + n * h ≤ T) :
     ‖y (t₀ + n * h) - oneStep Φ t₀ h (y t₀) n‖ ≤ (T - t₀) * Real.exp (K * (T - t₀)) * δ := by
   have hle : ∀ k : ℕ, k ≤ n → (k : ℝ) * h ≤ n * h := fun k hk =>
     mul_le_mul_of_nonneg_right (by exact_mod_cast hk) hh
   have hs := oneStep_stability (Φ := Φ) (t₀ := t₀) (y₀ := y t₀) (N := n) (K := K)
-    (fun k hk => hΦ _ ⟨by have : 0 ≤ (k : ℝ) * h := by positivity
-                          linarith, by linarith [hle k hk.le]⟩) hh
+    (fun k hk => hΦ k (by
+      have := hle (k + 1) hk
+      push_cast at this; linarith)) hh
     (z := fun k => y (t₀ + k * h)) (ε := localError Φ y t₀ h)
     (fun k _ => by simp only [localError]; push_cast; abel) le_rfl
   have hsum : ∑ k ∈ range n, ‖localError Φ y t₀ h k‖ ≤ n * (h * δ) := by
@@ -71,7 +74,8 @@ theorem oneStep_error {Φ : ℝ → E → ℝ → E} {y : ℝ → E} {K : NNReal
 /-- Entries 164 and 165: a one-step method whose local error is `≤ C h^(p+1)` **converges with order
 `p`**. -/
 theorem oneStep_order {Φ : ℝ → E → ℝ → E} {y : ℝ → E} {K : NNReal} {t₀ T h C : ℝ} {p : ℕ}
-    (hh : 0 ≤ h) (hC : 0 ≤ C) (hΦ : ∀ t ∈ Icc t₀ T, LipschitzWith K fun x => Φ t x h)
+    (hh : 0 ≤ h) (hC : 0 ≤ C)
+    (hΦ : ∀ k : ℕ, t₀ + (k + 1) * h ≤ T → LipschitzWith K fun x => Φ (t₀ + k * h) x h)
     (hloc : ∀ k : ℕ, t₀ + (k + 1) * h ≤ T → ‖localError Φ y t₀ h k‖ ≤ C * h ^ (p + 1))
     {n : ℕ} (hn : t₀ + n * h ≤ T) :
     ‖y (t₀ + n * h) - oneStep Φ t₀ h (y t₀) n‖ ≤
@@ -157,7 +161,9 @@ theorem oneStep_tendsto {v : ℝ → E → E} {Φ : ℝ → E → ℝ → E} {y 
   have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
   have e : t₀ + n * ((T - t₀) / n) = T := by field_simp; ring
   have h3 : 0 ≤ (T - t₀) / n := div_nonneg (by linarith) (Nat.cast_nonneg n)
-  have := oneStep_error h3 (by positivity) (fun t ht => hL t ht _ ⟨h3, h2.le⟩) (hc _ h3 h1) e.le
+  have := oneStep_error h3 (by positivity) (fun k hk =>
+    hL _ ⟨by have : 0 ≤ (k : ℝ) * ((T - t₀) / n) := by positivity
+             linarith, by linarith⟩ _ ⟨h3, h2.le⟩) (hc _ h3 h1) e.le
   rw [e] at this
   rw [dist_comm, dist_eq_norm]
   refine this.trans_lt ?_
@@ -177,7 +183,7 @@ theorem midpoint_lipschitz {v : ℝ → E → E} {K : NNReal} {t h : ℝ} (hh : 
     Real.coe_toNNReal _ (by positivity), mul_assoc]
   exact mul_le_mul_of_nonneg_left (h1.dist_le_mul x z) (by positivity)
 
-/-- Entry 165, the **midpoint method has order two**: if `y' = v t y` on `[t₀, T]`, the function
+/-- Entry 165, **local error of the midpoint method**: if `y' = v t y` on `[t₀, T]`, the function
 `t ↦ v t (y t)` has a derivative `w` that is bounded by `M₂` and `M₃`-Lipschitz (for instance `y`
 of class `C³`), the local error is at most `(M₃ / 6 + M₃ / 8 + K M₂ / 8) h³`. -/
 theorem midpoint_localError {v : ℝ → E → E} {y w : ℝ → E} {K : NNReal} {t₀ T M₂ M₃ h : ℝ}
@@ -245,5 +251,24 @@ theorem midpoint_localError {v : ℝ → E → E} {y w : ℝ → E} {K : NNReal}
   have c2 := mul_le_mul_of_nonneg_left b6 hh
   refine (add_le_add (add_le_add b2 c1) c2).trans_eq ?_
   push_cast; ring
+
+/-- Entry 165, the **midpoint method converges with order two**: under the conditions of
+`midpoint_localError`, the error at every node in `[t₀, T]` is at most a constant times `h²`. -/
+theorem midpoint_order {v : ℝ → E → E} {y w : ℝ → E} {K : NNReal} {t₀ T M₂ M₃ h : ℝ}
+    (hh : 0 ≤ h) (hM₃ : 0 ≤ M₃) (hv : ∀ t ∈ Icc t₀ T, LipschitzWith K (v t))
+    (hy : ∀ t ∈ Icc t₀ T, HasDerivWithinAt y (v t (y t)) (Icc t₀ T) t)
+    (hw : ∀ t ∈ Icc t₀ T, HasDerivWithinAt (fun t => v t (y t)) (w t) (Icc t₀ T) t)
+    (h₂ : ∀ t ∈ Icc t₀ T, ‖w t‖ ≤ M₂)
+    (h₃ : ∀ s ∈ Icc t₀ T, ∀ t ∈ Icc t₀ T, ‖w s - w t‖ ≤ M₃ * |s - t|)
+    {n : ℕ} (hn : t₀ + n * h ≤ T) :
+    ‖y (t₀ + n * h) - oneStep (midpoint v) t₀ h (y t₀) n‖ ≤
+      (T - t₀) * Real.exp ((K * (1 + (h / 2).toNNReal * K) : NNReal) * (T - t₀)) *
+        (M₃ / 6 + M₃ / 8 + K * M₂ / 8) * h ^ 2 := by
+  have hnh : 0 ≤ (n : ℝ) * h := by positivity
+  have hM₂ : 0 ≤ M₂ := (norm_nonneg _).trans (h₂ t₀ ⟨le_rfl, by linarith⟩)
+  refine oneStep_order hh (by positivity) (fun k hk => ?_)
+    (fun k hk => midpoint_localError hh hv hy hw h₂ h₃ hk) hn
+  have hkh : 0 ≤ (k : ℝ) * h := by positivity
+  exact midpoint_lipschitz hh (hv _ ⟨by linarith, by linarith⟩) (hv _ ⟨by linarith, by linarith⟩)
 
 end Undergrad.Euler

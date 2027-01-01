@@ -2,7 +2,7 @@ import Undergrad.ODEAutonomous
 
 /-! # Dependence of the solution on the initial value (entries 77 and 79)
 
-For a field that is continuous and locally Lipschitz in space, the maximal solution through a nearby
+In finite dimension, for a field that is continuous and locally Lipschitz in space, the maximal solution through a nearby
 initial value exists at least on any given compact interval of the reference solution, and depends
 on the initial value in a Lipschitz way, uniformly on this interval. In particular the domain of the
 flow is open and the flow is continuous. -/
@@ -191,7 +191,7 @@ theorem Maximal.rev (h : Maximal v D t₀ x₀ J γ) : Maximal (rev v)
 
 /-- Entries 77 and 79, **dependence on the initial value**: let `γ` be the maximal solution of
 `x' = v(t, x)`, `x(t₀) = x₀`, on `J`, and let `[a, b] ⊆ J` contain `t₀`. The maximal solutions through
-all initial values `x` near `x₀` exist on `[a, b]`, and there `|γₓ(t) - γ(t)| ≤ L |x - x₀|`. -/
+all initial values `x` near `x₀` are defined on `[a, b]` (they exist by `exists_maximal`), and there `|γₓ(t) - γ(t)| ≤ L |x - x₀|`. -/
 theorem continuous_dependence [FiniteDimensional ℝ E] (hv : Field v D) (h : Maximal v D t₀ x₀ J γ)
     {a b : ℝ} (ha : a ∈ J) (hb : b ∈ J) :
     ∃ δ > 0, ∃ L : ℝ, ∀ x J' γ', dist x x₀ < δ → Maximal v D t₀ x J' γ' →

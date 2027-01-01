@@ -567,7 +567,7 @@ lemma hasDerivAt_sphMean (c : ℝ) {f : E → ℝ} (hf : ContDiff ℝ 1 f) (x : 
   refine ((hasDerivAt_id t).mul d1).congr_deriv ?_
   simp
 
-/-- Entry 133: **Kirchhoff's formula**, the mean over the sphere of radius `c|t|` about `x`:
+/-- Entry 133: **Kirchhoff's formula**, the mean over the sphere of radius `|ct|` about `x`:
 `u(x, t) = σ(S²)⁻¹ ∫_{S²} (f(z) + ct Df(z)ω + t g(z)) dσ(ω)`, `z = x + ctω`. -/
 noncomputable def kirchhoff (c : ℝ) (f g : E → ℝ) (x : E) (t : ℝ) : ℝ :=
   ((surf E).real univ)⁻¹ * ∫ ξ : sphere (0 : E) 1, (f (x + (c * t) • (ξ : E)) +

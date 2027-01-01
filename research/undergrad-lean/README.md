@@ -8,7 +8,7 @@ Lean 4.37.1 and Mathlib v4.37.1.
 ## Result
 
 All 167 entries are resolved: 146 proved here, 21 found in Mathlib (the list is out of date). The
-audit covers 720 declarations. The other 399 entries were audited too: 396 name a declaration, and the
+audit covers 723 declarations. The other 399 entries were audited too: 396 name a declaration, and the
 3 that only link to a file are given declarations in `check_listed.py`. So every one of the 566
 entries points to declarations that pass the audit.
 

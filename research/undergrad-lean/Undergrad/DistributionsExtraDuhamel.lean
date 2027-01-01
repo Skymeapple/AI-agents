@@ -114,7 +114,8 @@ def IsJBC (g : E → ℝ → ℝ) : Prop :=
   (Continuous fun p : E × ℝ => g p.1 p.2) ∧ ∃ M, ∀ x s, |g x s| ≤ M
 
 /-- The class of **source terms**: `g(x, s)` is of class `C²` in `x`, and `g` and its first and second
-partial derivatives in `x` are bounded and continuous in `(x, s)`. -/
+partial derivatives in `x` are bounded and continuous in `(x, s)`, for all real `s`. See `IsSourceOn` for
+a bounded time interval. -/
 structure IsSource (g : E → ℝ → ℝ) : Prop where
   contDiff : ∀ s, ContDiff ℝ 2 fun x => g x s
   zero : IsJBC g
@@ -295,7 +296,8 @@ structure IsBoundedSolutionWith (T : ℝ) (g u : E → ℝ → ℝ) : Prop where
 be of class `C²` in `x`, with `g` and its first and second `x`-derivatives bounded and continuous in
 `(x, t)`. Then
 `u(x, t) = (e^{tΔ} f)(x) + ∫₀ᵗ (e^{(t-s)Δ} g(·, s))(x) ds`
-is the unique bounded classical solution on `E × [0, T]` of `∂u/∂t = Δu + g`, `u(x, 0) = f(x)`. -/
+is the unique bounded classical solution on `E × [0, T]` of `∂u/∂t = Δu + g`, `u(x, 0) = f(x)`. Here `g` is
+defined for all real times; see `duhamel_existsUnique_on` for a source on `[0, T]`. -/
 theorem duhamel_existsUnique {f : E → ℝ} {M : ℝ} (hf : Continuous f) (hM : ∀ x, |f x| ≤ M)
     (h : IsSource g) (T : ℝ) :
     (IsBoundedSolutionWith T g (fun x t => heatFlow f x t + duhamel g x t) ∧
@@ -340,5 +342,76 @@ theorem duhamel_existsUnique {f : E → ℝ} {M : ℝ} (hf : Continuous f) (hM :
     simpa using this
   have := heat_unique hsub hz (fun x => by rw [hu0, hvdef]; simp only [h0, sub_self]) x t ht
   exact sub_eq_zero.1 this
+
+/-- The source terms on a bounded time interval: for `0 ≤ s ≤ T`, `g(x, s)` is of class `C²` in `x`, and
+`g` and its first and second partial derivatives in `x` are bounded and continuous on `E × [0, T]`. -/
+structure IsSourceOn (T : ℝ) (g : E → ℝ → ℝ) : Prop where
+  contDiff : ∀ s ∈ Icc 0 T, ContDiff ℝ 2 fun x => g x s
+  zero : ContinuousOn (fun p : E × ℝ => g p.1 p.2) (univ ×ˢ Icc 0 T) ∧
+    ∃ M, ∀ x, ∀ s ∈ Icc 0 T, |g x s| ≤ M
+  one : ∀ v, ContinuousOn (fun p : E × ℝ => fderiv ℝ (fun y => g y p.2) p.1 v) (univ ×ˢ Icc 0 T) ∧
+    ∃ M, ∀ x, ∀ s ∈ Icc 0 T, |fderiv ℝ (fun y => g y s) x v| ≤ M
+  two : ∀ v w, ContinuousOn
+    (fun p : E × ℝ => fderiv ℝ (fun z => fderiv ℝ (fun y => g y p.2) z v) p.1 w) (univ ×ˢ Icc 0 T) ∧
+    ∃ M, ∀ x, ∀ s ∈ Icc 0 T, |fderiv ℝ (fun z => fderiv ℝ (fun y => g y s) z v) x w| ≤ M
+
+/-- Time cut off to `[0, T]`. -/
+def clampT (T s : ℝ) : ℝ := max 0 (min T s)
+
+lemma clampT_mem {T : ℝ} (hT : 0 ≤ T) (s : ℝ) : clampT T s ∈ Icc 0 T :=
+  ⟨le_max_left _ _, max_le hT (min_le_left _ _)⟩
+
+lemma clampT_eq {T s : ℝ} (hs : s ∈ Icc 0 T) : clampT T s = s := by
+  rw [clampT, min_eq_right hs.2, max_eq_right hs.1]
+
+lemma isJBC_clamp {T : ℝ} (hT : 0 ≤ T) {k : E → ℝ → ℝ}
+    (h : ContinuousOn (fun p : E × ℝ => k p.1 p.2) (univ ×ˢ Icc 0 T) ∧
+      ∃ M, ∀ x, ∀ s ∈ Icc 0 T, |k x s| ≤ M) : IsJBC fun x s => k x (clampT T s) := by
+  obtain ⟨hc, M, hM⟩ := h
+  have hcl : Continuous (clampT T) := by unfold clampT; fun_prop
+  exact ⟨hc.comp_continuous (f := fun p : E × ℝ => (p.1, clampT T p.2)) (by fun_prop)
+    fun p => ⟨trivial, clampT_mem hT _⟩, M, fun x s => hM x _ (clampT_mem hT s)⟩
+
+lemma IsSourceOn.clamp {T : ℝ} (hT : 0 ≤ T) (h : IsSourceOn T g) :
+    IsSource fun x s => g x (clampT T s) where
+  contDiff s := h.contDiff _ (clampT_mem hT s)
+  zero := isJBC_clamp hT h.zero
+  one v := isJBC_clamp hT (k := fun x s => fderiv ℝ (fun y => g y s) x v) (h.one v)
+  two v w := isJBC_clamp hT
+    (k := fun x s => fderiv ℝ (fun z => fderiv ℝ (fun y => g y s) z v) x w) (h.two v w)
+
+lemma IsBoundedSolutionWith.congr {T : ℝ} {g g' u u' : E → ℝ → ℝ} (h : IsBoundedSolutionWith T g u)
+    (hg : ∀ x, ∀ t ∈ Icc 0 T, g' x t = g x t) (hu : ∀ x, ∀ t ∈ Icc 0 T, u' x t = u x t) :
+    IsBoundedSolutionWith T g' u' where
+  bounded := by
+    obtain ⟨M, hM⟩ := h.bounded
+    exact ⟨M, fun x t ht => by rw [hu x t ht]; exact hM x t ht⟩
+  continuousOn := h.continuousOn.congr fun p hp => hu p.1 p.2 hp.2
+  contDiff t ht := by
+    have e : (fun x => u' x t) = fun x => u x t := funext fun x => hu x t (Ioc_subset_Icc_self ht)
+    rw [e]; exact h.contDiff t ht
+  heat x t ht := by
+    have ht' := Ioc_subset_Icc_self ht
+    have e : (fun x => u' x t) = fun x => u x t := funext fun x => hu x t ht'
+    rw [e, hg x t ht']
+    exact (h.heat x t ht).congr (fun s hs => hu x s hs) (hu x t ht')
+
+/-- Entry 132, **Duhamel's formula for a source on `[0, T]`**: as `duhamel_existsUnique`, with conditions
+on `g` only for the times `0 ≤ s ≤ T`. -/
+theorem duhamel_existsUnique_on {f : E → ℝ} {M T : ℝ} (hT : 0 ≤ T) (hf : Continuous f)
+    (hM : ∀ x, |f x| ≤ M) (h : IsSourceOn T g) :
+    (IsBoundedSolutionWith T g (fun x t => heatFlow f x t + duhamel g x t) ∧
+      ∀ x, heatFlow f x 0 + duhamel g x 0 = f x) ∧
+    ∀ u : E → ℝ → ℝ, IsBoundedSolutionWith T g u → (∀ x, u x 0 = f x) →
+      ∀ x, ∀ t ∈ Icc 0 T, u x t = heatFlow f x t + duhamel g x t := by
+  have hd : ∀ x, ∀ t ∈ Icc 0 T, duhamel (fun x s => g x (clampT T s)) x t = duhamel g x t := by
+    intro x t ht
+    refine intervalIntegral.integral_congr fun s hs => ?_
+    rw [uIcc_of_le ht.1] at hs
+    simp only [clampT_eq ⟨hs.1, hs.2.trans ht.2⟩]
+  obtain ⟨⟨h1, h2⟩, h3⟩ := duhamel_existsUnique hf hM (h.clamp hT) T
+  refine ⟨⟨h1.congr (fun x t ht => by rw [clampT_eq ht]) fun x t ht => by rw [hd x t ht],
+    fun x => by rw [← hd x 0 ⟨le_rfl, hT⟩]; exact h2 x⟩, fun u hu hu0 x t ht => ?_⟩
+  rw [h3 u (hu.congr (fun x t ht => by rw [clampT_eq ht]) fun _ _ _ => rfl) hu0 x t ht, hd x t ht]
 
 end Undergrad.Heat

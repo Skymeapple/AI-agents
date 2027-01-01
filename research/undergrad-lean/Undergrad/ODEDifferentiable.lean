@@ -3,7 +3,7 @@ import Undergrad.ODELinear
 
 /-! # Differentiability of the solution in the initial value (entries 77, 79)
 
-For a field `f` of class `C¹`, the map `x ↦ Φ(t, x)` is differentiable, and its derivative
+In finite dimension, for a field `f` of class `C¹`, the map `x ↦ Φ(t, x)` is differentiable, and its derivative
 solves the variational equation `W' = f'(γ(t)) W`, `W(0) = 1`. -/
 
 namespace Undergrad.ODE

@@ -15,7 +15,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
   [NormedSpace ℝ F] {a b c d : ℝ}
 
 /-- Entry 93. The integral `∫_γ f ds = ∫_a^b ‖γ'(t)‖ f (γ t) dt` of a function `f` along a path
-`γ : [a, b] → E`. -/
+`γ : [a, b] → E`, for `a ≤ b`. -/
 noncomputable def scalarIntegral (f : E → F) (γ : ℝ → E) (a b : ℝ) : F :=
   ∫ t in a..b, ‖derivWithin γ (Icc a b) t‖ • f (γ t)
 

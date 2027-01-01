@@ -12,6 +12,11 @@ import Undergrad.AlgebraSpectral
 import Undergrad.AnalysisConvex
 import Undergrad.AnalysisDirichlet
 import Undergrad.AnalysisDirichletProblem
+import Undergrad.AnalysisExtra2Closed
+import Undergrad.AnalysisExtra2Flow
+import Undergrad.AnalysisExtra2Green
+import Undergrad.AnalysisExtra2Portraits
+import Undergrad.AnalysisExtra2Position
 import Undergrad.AnalysisExtraImproper
 import Undergrad.AnalysisExtraLaguerre
 import Undergrad.AnalysisExtraLineIntegral

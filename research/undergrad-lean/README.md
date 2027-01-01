@@ -14,7 +14,7 @@ entries points to declarations that pass the audit.
 
 This is not the same as "undergraduate mathematics is finished". Some entries cover the standard cases
 only; the `note` column states the limit (for example explicit one-step methods only for
-numerical schemes, Green's theorem on rectangles only, the Dirichlet problem solved on discs only).
+numerical schemes, Green's theorem not for an arbitrary piecewise smooth closed curve, the Dirichlet problem solved on discs only).
 
 ## Registry
 

@@ -1,1 +1,14 @@
+import Discipline.ComputingCrypto
+import Discipline.ComputingDijkstra
+import Discipline.ComputingHoare
+import Discipline.ComputingHuffman
+import Discipline.ComputingMaxFlow
+import Discipline.ComputingPaxos
+import Discipline.ComputingRecurrences
+import Discipline.ComputingSorting
+import Discipline.ComputingTypeSafety
+import Discipline.LanguagePumping
+import Discipline.LawApportionment
+import Discipline.LawDeontic
+import Discipline.LawTax
 import Mathlib

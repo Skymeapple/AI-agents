@@ -349,7 +349,8 @@ theorem Reachable.inv {quorum : Set (Set A)} {s : State A L V} (h : Reachable qu
 
 /-- Entry 77, **consensus safety**: in every reachable state of single-decree Paxos, over a network that
 may lose, duplicate and reorder messages, all values decided by any learners are equal. The only
-assumption is that any two quorums have a common acceptor. -/
+assumption on quorums is that any two of them have a common acceptor. The model itself assumes that agents
+keep their state, that no message is forged, and that each ballot proposes at most one value. -/
 theorem agreement {quorum : Set (Set A)}
     (hquorum : ∀ Q ∈ quorum, ∀ Q' ∈ quorum, (Q ∩ Q').Nonempty)
     {s : State A L V} (hs : Reachable quorum s) {l l' : L} {v v' : V}
@@ -391,14 +392,18 @@ theorem agreement_majority [Fintype A] {s : State A L V} (hs : Reachable (majori
     {v v' : V} (h : v ∈ s.decided l) (h' : v' ∈ s.decided l') : v = v' :=
   agreement majorities_inter hs h h'
 
-/-- The statement is not void: with one acceptor, any value can be decided. -/
+/-- The statement is not void: with three acceptors, a majority of two can decide any value. The run uses
+the duplication of a message. -/
 theorem can_decide (v : V) (l : L) :
-    ∃ s : State Unit L V, Reachable (majorities Unit) s ∧ v ∈ s.decided l := by
-  have hQ : (Set.univ : Set Unit) ∈ majorities Unit := by simp [majorities, Set.ncard_univ]
-  refine ⟨_, ((((((Relation.ReflTransGen.refl.tail (.prepare _ 0)).tail
-    (.promise _ () 0 0 rfl ?_)).tail (.collect _ () 0 none 0 rfl)).tail
-    (.propose _ 0 v Set.univ (fun _ => none) hQ rfl ?_ (.inl fun _ _ => rfl))).tail
-    (.vote _ () 0 v 0 rfl ?_)).tail (.hear _ l () 0 v 0 rfl)).tail
-    (.decide _ l 0 v Set.univ hQ ?_), ?_⟩ <;> simp [init]
+    ∃ s : State (Fin 3) L V, Reachable (majorities (Fin 3)) s ∧ v ∈ s.decided l := by
+  have hQ : ({0, 1} : Set (Fin 3)) ∈ majorities (Fin 3) := by simp [majorities, Set.ncard_pair]
+  refine ⟨_, ((((((((((((Relation.ReflTransGen.refl.tail (.prepare _ 0)).tail
+    (.promise _ 0 0 0 rfl ?_)).tail (.collect _ 0 0 none 0 rfl)).tail (.prepare _ 0)).tail
+    (.promise _ 1 0 0 rfl ?_)).tail (.collect _ 1 0 none 0 rfl)).tail
+    (.propose _ 0 v {0, 1} (fun _ => none) hQ rfl ?_ (.inl fun _ _ => rfl))).tail
+    (.duplicate _ (.accept 0 v) ?_)).tail
+    (.vote _ 0 0 v (.accept 0 v ::ₘ 0) rfl ?_)).tail (.hear _ l 0 0 v (.accept 0 v ::ₘ 0) rfl)).tail
+    (.vote _ 1 0 v 0 rfl ?_)).tail (.hear _ l 1 0 v 0 rfl)).tail
+    (.decide _ l 0 v {0, 1} hQ ?_), ?_⟩ <;> simp [init]
 
 end Discipline.Paxos

@@ -19,10 +19,6 @@ noncomputable def quota (p : ι → ℕ) (h : ℕ) (i : ι) : ℝ := h * p i / �
 def SatisfiesQuota (p : ι → ℕ) (h : ℕ) (a : ι → ℕ) : Prop :=
   ∀ i, ⌊quota p h i⌋₊ ≤ a i ∧ a i ≤ ⌈quota p h i⌉₊
 
-/-- The method is symmetric: renaming the states renames the seats, nothing else. -/
-def Symmetric (M : Method ι) : Prop :=
-  ∀ p h a (π : Equiv.Perm ι), a ∈ M p h → a ∘ π ∈ M (p ∘ π) h
-
 /-- **Population monotonicity** (Balinski and Young). Let `a` and `a'` be apportionments for the positive
 populations `p` and `p'`. If state `i` has not lost ground relative to state `j`, that is
 `p' i / p' j ≥ p i / p j`, then it does not happen that `i` loses seats while `j` gains seats, except for a
@@ -128,12 +124,6 @@ theorem divisorMethod_populationMonotone (D : Criterion) :
     · simp only [Function.update_of_ne hkj, Function.update_of_ne hki]
       exact ha k
 
-omit [DecidableEq ι] in
-/-- Divisor methods are symmetric. -/
-theorem divisorMethod_symmetric (D : Criterion) : Symmetric (divisorMethod D : Method ι) := by
-  rintro p h a π ⟨hsum, x, hx, ha⟩
-  exact ⟨(Equiv.sum_comp π a).trans hsum, x, hx, fun i => ha (π i)⟩
-
 /-- One more seat can always be assigned: it goes to a state with the largest `p i / d (a i)`. -/
 theorem divisorMethod_succ [Nonempty ι] (D : Criterion) {p : ι → ℕ} (hp : ∀ i, 0 < p i) {h : ℕ}
     {a : ι → ℕ} (ha : a ∈ divisorMethod D p h) : (divisorMethod D p (h + 1)).Nonempty := by
@@ -187,101 +177,312 @@ theorem divisorMethod_nonempty [Nonempty ι] (D : Criterion) {p : ι → ℕ} (h
                                             exact not_lt.1 h0)
     simpa using this
 
-/-! ### The impossibility theorem -/
+/-! ### The impossibility theorem
+
+One state `o` is large. For each other state `j` there is a critical ratio `τ j` of its population to that
+of `o`: above it `j` has a seat when `o` has at least `h - 2` seats, and below it `j` has no seat when `o`
+has at most `h - 3`. Quota forces the sum of the critical ratios to be at least `2 / (h - 2)`, and the sum
+without any one of them to be at most `1 / (h - 3)`, which is impossible. The states need not be treated
+alike. -/
+
+/-- Rational numbers above given real numbers, with a prescribed larger sum. -/
+theorem exists_rat_above (S : Finset ι) (t : ι → ℝ) (ht : ∀ i ∈ S, 0 ≤ t i) {R : ℚ} (hS : S.Nonempty)
+    (hR : ∑ i ∈ S, t i < R) : ∃ q : ι → ℚ, (∀ i ∈ S, t i < q i) ∧ ∑ i ∈ S, q i = R := by
+  have hc : (0 : ℝ) < S.card := by exact_mod_cast hS.card_pos
+  set η : ℝ := (R - ∑ i ∈ S, t i) / S.card
+  have hη : 0 < η := div_pos (by linarith) hc
+  choose s hs using fun i => exists_rat_btwn (lt_add_of_pos_right (t i) hη)
+  have hs0 : ∀ i ∈ S, 0 < s i := fun i hi => by exact_mod_cast (ht i hi).trans_lt (hs i).1
+  have hpos : 0 < ∑ i ∈ S, s i := sum_pos hs0 hS
+  have hlt : ∑ i ∈ S, s i < R := by
+    have h1 : (∑ i ∈ S, (s i : ℝ)) < ∑ i ∈ S, (t i + η) := sum_lt_sum_of_nonempty hS fun i _ => (hs i).2
+    rw [sum_add_distrib, sum_const, nsmul_eq_mul, mul_div_cancel₀ _ hc.ne'] at h1
+    have h2 : (∑ i ∈ S, (s i : ℝ)) < R := by linarith
+    exact_mod_cast h2
+  refine ⟨fun i => s i * (R / ∑ i ∈ S, s i), fun i hi => (hs i).1.trans ?_, ?_⟩
+  · have h1 : 1 < R / ∑ i ∈ S, s i := (one_lt_div hpos).2 hlt
+    exact_mod_cast lt_mul_of_one_lt_right (hs0 i hi) h1
+  · rw [← sum_mul, mul_div_cancel₀ _ hpos.ne']
+
+/-- Positive rational numbers below given positive real numbers, with a prescribed smaller sum. -/
+theorem exists_rat_below (S : Finset ι) (t : ι → ℝ) (ht : ∀ i ∈ S, 0 < t i) {R : ℚ} (hR0 : 0 < R)
+    (hR : (R : ℝ) < ∑ i ∈ S, t i) :
+    ∃ q : ι → ℚ, (∀ i ∈ S, 0 < q i ∧ (q i : ℝ) < t i) ∧ ∑ i ∈ S, q i = R := by
+  have hS : S.Nonempty := by
+    by_contra h
+    rw [not_nonempty_iff_eq_empty.1 h, sum_empty] at hR
+    have : (0 : ℝ) < R := by exact_mod_cast hR0
+    linarith
+  have hc : (0 : ℝ) < S.card := by exact_mod_cast hS.card_pos
+  set η : ℝ := (∑ i ∈ S, t i - R) / S.card
+  have hη : 0 < η := div_pos (by linarith) hc
+  have hex : ∀ i, ∃ s : ℚ, i ∈ S → (max 0 (t i - η) < s ∧ (s : ℝ) < t i) := fun i => by
+    by_cases hi : i ∈ S
+    · obtain ⟨s, hs⟩ := exists_rat_btwn (max_lt (ht i hi) (sub_lt_self (t i) hη))
+      exact ⟨s, fun _ => hs⟩
+    · exact ⟨0, fun h => absurd h hi⟩
+  choose s hs using hex
+  have hs0 : ∀ i ∈ S, 0 < s i := fun i hi => by exact_mod_cast (le_max_left _ _).trans_lt (hs i hi).1
+  have hpos : 0 < ∑ i ∈ S, s i := sum_pos hs0 hS
+  have hlt : R < ∑ i ∈ S, s i := by
+    have h1 : ∑ i ∈ S, (t i - η) < ∑ i ∈ S, (s i : ℝ) := sum_lt_sum_of_nonempty hS fun i hi =>
+      (le_max_right _ _).trans_lt (hs i hi).1
+    rw [sum_sub_distrib, sum_const, nsmul_eq_mul, mul_div_cancel₀ _ hc.ne'] at h1
+    have h2 : (R : ℝ) < ∑ i ∈ S, (s i : ℝ) := by linarith
+    exact_mod_cast h2
+  refine ⟨fun i => s i * (R / ∑ i ∈ S, s i), fun i hi =>
+    ⟨mul_pos (hs0 i hi) (div_pos hR0 hpos), lt_trans ?_ (hs i hi).2⟩, ?_⟩
+  · have h1 : R / ∑ i ∈ S, s i < 1 := (div_lt_one hpos).2 hlt
+    exact_mod_cast mul_lt_of_lt_one_right (hs0 i hi) h1
+  · rw [← sum_mul, mul_div_cancel₀ _ hpos.ne']
+
+/-- Shares: positive rational numbers with sum `h`. -/
+def Shares (h : ℕ) (q : ι → ℚ) : Prop := (∀ i, 0 < q i) ∧ ∑ i, q i = h
+
+/-- The core of the theorem, for a function `G` that turns shares into seats. -/
+theorem no_quota_monotone (hι : 4 ≤ Fintype.card ι) {h : ℕ} (hh : 7 ≤ h) (G : (ι → ℚ) → ι → ℕ)
+    (hsum : ∀ q, Shares h q → ∑ i, G q i = h)
+    (hlo : ∀ q, Shares h q → ∀ i, ∀ n : ℕ, (n : ℚ) ≤ q i → n ≤ G q i)
+    (hhi : ∀ q, Shares h q → ∀ i, ∀ n : ℕ, q i ≤ n → G q i ≤ n)
+    (hmono : ∀ q q', Shares h q → Shares h q' → ∀ i j, G q' i < G q i → G q j < G q' j →
+      ¬ q i / q j < q' i / q' j) : False := by
+  obtain ⟨g, rfl⟩ : ∃ g, h = g + 3 := ⟨h - 3, by omega⟩
+  have hg : 4 ≤ g := by omega
+  obtain ⟨o⟩ : Nonempty ι := Fintype.card_pos_iff.1 (by omega)
+  set S : Finset ι := univ.erase o
+  have hcard : S.card + 1 = Fintype.card ι := by rw [card_erase_add_one (mem_univ o), card_univ]
+  have hS3 : 3 ≤ S.card := by omega
+  have hSne : S.Nonempty := card_pos.1 (by omega)
+  have hnoto : ∀ j ∈ S, j ≠ o := fun j hj => (mem_erase.1 hj).1
+  -- shares with a given share of `o`
+  have mk : ∀ (c : ℚ) (q : ι → ℚ), 0 < c → (∀ i ∈ S, 0 < q i) → c + ∑ i ∈ S, q i = (g + 3 : ℕ) →
+      Shares (g + 3) (Function.update q o c) := by
+    intro c q hc hq hs
+    refine ⟨fun i => ?_, ?_⟩
+    · by_cases hi : i = o
+      · subst hi; simpa using hc
+      · simpa [hi] using hq i (mem_erase.2 ⟨hi, mem_univ _⟩)
+    · rw [← add_sum_erase _ _ (mem_univ o), Function.update_self, ← hs]
+      congr 1
+      exact sum_congr rfl fun i hi => Function.update_of_ne (hnoto i hi) _ _
+  -- the critical ratios
+  let L : ι → Set ℝ := fun j => {x | x = 0 ∨ ∃ q, Shares (g + 3) q ∧ ((g + 1 : ℕ) : ℚ) ≤ q o ∧
+    G q j = 0 ∧ x = ((q j / q o : ℚ) : ℝ)}
+  have hL0 : ∀ j, (0 : ℝ) ∈ L j := fun j => .inl rfl
+  have hLb : ∀ j, BddAbove (L j) := by
+    refine fun j => ⟨(g + 3 : ℕ), ?_⟩
+    rintro x (rfl | ⟨q, hq, hqo, -, rfl⟩)
+    · positivity
+    · have h1 : q j ≤ (g + 3 : ℕ) := hq.2 ▸ single_le_sum (fun i _ => (hq.1 i).le) (mem_univ j)
+      have h2 : (1 : ℚ) ≤ q o := le_trans (by push_cast; linarith [(Nat.cast_nonneg g : (0 : ℚ) ≤ g)]) hqo
+      have h3 : q j / q o ≤ (g + 3 : ℕ) := (div_le_self (hq.1 j).le h2).trans h1
+      exact_mod_cast h3
+  let τ : ι → ℝ := fun j => sSup (L j)
+  have hτ0 : ∀ j, 0 ≤ τ j := fun j => le_csSup (hLb j) (hL0 j)
+  have above : ∀ q, Shares (g + 3) q → ((g + 1 : ℕ) : ℚ) ≤ q o → ∀ j, G q j = 0 →
+      (q j : ℝ) ≤ τ j * q o := by
+    intro q hq hqo j hj
+    have h1 : ((q j / q o : ℚ) : ℝ) ≤ τ j := le_csSup (hLb j) (.inr ⟨q, hq, hqo, hj, rfl⟩)
+    have h2 : (0 : ℝ) < q o := by exact_mod_cast hq.1 o
+    push_cast at h1
+    rwa [div_le_iff₀ h2] at h1
+  have below : ∀ q', Shares (g + 3) q' → q' o ≤ (g : ℕ) → ∀ j, 0 < G q' j →
+      τ j * q' o ≤ (q' j : ℝ) := by
+    intro q' hq' hqo' j hj
+    have h2 : (0 : ℝ) < q' o := by exact_mod_cast hq'.1 o
+    rw [← le_div_iff₀ h2]
+    refine csSup_le ⟨0, hL0 j⟩ ?_
+    have h3 : (0 : ℝ) < q' j := by exact_mod_cast hq'.1 j
+    rintro x (rfl | ⟨q, hq, hqo, hj0, rfl⟩)
+    · positivity
+    · by_contra hcon
+      push Not at hcon
+      have h4 : q' j / q' o < q j / q o := by exact_mod_cast hcon
+      refine hmono q q' hq hq' o j ?_ (by omega) ?_
+      · have h5 := hlo q hq o _ hqo
+        have h6 := hhi q' hq' o _ hqo'
+        omega
+      · rw [div_lt_div_iff₀ (hq'.1 o) (hq.1 o)] at h4
+        rw [div_lt_div_iff₀ (hq.1 j) (hq'.1 j)]
+        linarith
+  have hgR : (4 : ℝ) ≤ g := by exact_mod_cast hg
+  -- (1) the critical ratios are not small
+  have hA : 2 ≤ (∑ j ∈ S, τ j) * (g + 1 : ℕ) := by
+    by_contra hcon
+    push Not at hcon
+    rw [sum_mul] at hcon
+    obtain ⟨q, hq, hqs⟩ := exists_rat_above S (fun j => τ j * (g + 1 : ℕ))
+      (fun j _ => mul_nonneg (hτ0 j) (Nat.cast_nonneg _)) (R := 2) hSne (by exact_mod_cast hcon)
+    have hsh := mk (g + 1 : ℕ) q (by positivity) (fun i hi => by
+      have : (0 : ℝ) < q i := (mul_nonneg (hτ0 i) (Nat.cast_nonneg _)).trans_lt (hq i hi)
+      exact_mod_cast this) (by rw [hqs]; push_cast; ring)
+    set Q := Function.update q o ((g + 1 : ℕ) : ℚ)
+    have hQo : Q o = (g + 1 : ℕ) := Function.update_self _ _ _
+    obtain ⟨j, hj, hj0⟩ : ∃ j ∈ S, G Q j = 0 := by
+      by_contra hno
+      push Not at hno
+      have h1 : S.card • 1 ≤ ∑ i ∈ S, G Q i :=
+        card_nsmul_le_sum _ _ _ fun i hi => Nat.one_le_iff_ne_zero.2 (hno i hi)
+      have h2 := hsum Q hsh
+      rw [← add_sum_erase _ _ (mem_univ o)] at h2
+      have h3 := hlo Q hsh o _ hQo.ge
+      rw [smul_eq_mul] at h1
+      change G Q o + ∑ i ∈ S, G Q i = _ at h2
+      omega
+    have h1 := above Q hsh hQo.ge j hj0
+    have hQj : Q j = q j := Function.update_of_ne (hnoto j hj) _ _
+    rw [hQo, hQj] at h1
+    have h2 := hq j hj
+    push_cast at h1 h2
+    linarith
+  -- (2) at most one critical ratio is zero
+  have hZ : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → τ i = 0 → 0 < τ j := by
+    intro i hi j hj hij hi0
+    by_contra hcon
+    have hj0 : τ j = 0 := le_antisymm (not_lt.1 hcon) (hτ0 j)
+    have hc : (0 : ℚ) < S.card := by exact_mod_cast hSne.card_pos
+    have hsh := mk (g + 2 : ℕ) (fun _ => 1 / S.card) (by positivity) (fun _ _ => by positivity) (by
+      rw [sum_const, nsmul_eq_mul, mul_one_div_cancel hc.ne']; push_cast; ring)
+    set Q := Function.update (fun _ : ι => (1 / S.card : ℚ)) o ((g + 2 : ℕ) : ℚ)
+    have hQo : Q o = (g + 2 : ℕ) := Function.update_self _ _ _
+    have hseat : ∀ k ∈ S, τ k = 0 → 0 < G Q k := by
+      intro k hk hk0
+      by_contra h0
+      have h1 := above Q hsh (by rw [hQo]; push_cast; linarith) k (by omega)
+      rw [hk0, zero_mul] at h1
+      have h2 : (0 : ℝ) < Q k := by exact_mod_cast hsh.1 k
+      linarith
+    have h1 := hseat i hi hi0
+    have h2 := hseat j hj hj0
+    have h3 := hlo Q hsh o _ hQo.ge
+    have h4 := hsum Q hsh
+    have hji : j ∈ S.erase i := mem_erase.2 ⟨hij.symm, hj⟩
+    rw [← add_sum_erase _ _ (mem_univ o), ← add_sum_erase _ _ hi, ← add_sum_erase _ _ hji] at h4
+    omega
+  -- (3) without the smallest critical ratio, the others are small
+  obtain ⟨k, hk, hkmin⟩ := S.exists_min_image τ hSne
+  have hposτ : ∀ j ∈ S.erase k, 0 < τ j := by
+    intro j hj
+    obtain ⟨hjk, hjS⟩ := mem_erase.1 hj
+    by_contra hcon
+    have hj0 : τ j = 0 := le_antisymm (not_lt.1 hcon) (hτ0 j)
+    have hk0 : τ k = 0 := le_antisymm (hj0 ▸ hkmin j hjS) (hτ0 k)
+    exact hcon (hZ k hk j hjS hjk.symm hk0)
+  have hB : (∑ j ∈ S.erase k, τ j) * (g : ℕ) ≤ 1 := by
+    by_contra hcon
+    push Not at hcon
+    rw [sum_mul] at hcon
+    obtain ⟨q, hq, hqs⟩ := exists_rat_below (S.erase k) (fun j => τ j * (g : ℕ))
+      (fun j hj => mul_pos (hposτ j hj) (by linarith)) (R := 1) one_pos (by exact_mod_cast hcon)
+    have hk2 : ∀ i ∈ S.erase k, Function.update q k 2 i = q i := fun i hi =>
+      Function.update_of_ne (mem_erase.1 hi).1 _ _
+    have hsh := mk (g : ℕ) (Function.update q k 2) (by exact_mod_cast (by omega : 0 < g))
+      (fun i hi => by
+        by_cases hik : i = k
+        · subst hik; simp
+        · rw [Function.update_of_ne hik]; exact (hq i (mem_erase.2 ⟨hik, hi⟩)).1)
+      (by rw [← add_sum_erase _ _ hk, sum_congr rfl hk2, hqs, Function.update_self]; push_cast; ring)
+    set Q := Function.update (Function.update q k 2) o ((g : ℕ) : ℚ)
+    have hQo : Q o = (g : ℕ) := Function.update_self _ _ _
+    have hQk : Q k = (2 : ℕ) := by
+      simp only [Q]; rw [Function.update_of_ne (hnoto k hk), Function.update_self]; norm_num
+    obtain ⟨j, hj, hj0⟩ : ∃ j ∈ S.erase k, 0 < G Q j := by
+      by_contra hno
+      push Not at hno
+      have h2 := hsum Q hsh
+      rw [← add_sum_erase _ _ (mem_univ o), ← add_sum_erase _ _ hk,
+        sum_eq_zero fun i hi => Nat.le_zero.1 (hno i hi)] at h2
+      have h3 := hhi Q hsh o _ hQo.le
+      have h4 := hhi Q hsh k _ hQk.le
+      omega
+    have h1 := below Q hsh hQo.le j hj0
+    have hQj : Q j = q j := by
+      simp only [Q]; rw [Function.update_of_ne (hnoto j (mem_erase.1 hj).2), hk2 j hj]
+    rw [hQo, hQj] at h1
+    have h2 := (hq j hj).2
+    push_cast at h1 h2
+    linarith
+  -- the two bounds contradict each other
+  have hsplit : ∑ j ∈ S, τ j = τ k + ∑ j ∈ S.erase k, τ j := (add_sum_erase _ _ hk).symm
+  have hkle : τ k * 2 ≤ ∑ j ∈ S.erase k, τ j := by
+    have h1 : (S.erase k).card • τ k ≤ ∑ j ∈ S.erase k, τ j :=
+      card_nsmul_le_sum _ _ _ fun i hi => hkmin i (mem_erase.1 hi).2
+    have h2 : 2 ≤ (S.erase k).card := by have := card_erase_add_one hk; omega
+    have h3 : (2 : ℝ) ≤ (S.erase k).card := by exact_mod_cast h2
+    rw [nsmul_eq_mul] at h1
+    nlinarith [hτ0 k]
+  rw [hsplit] at hA
+  push_cast at hA hB
+  generalize ∑ j ∈ S.erase k, τ j = B at *
+  have hB4 : B * 4 ≤ 1 := by
+    have h0 : 0 ≤ B := by linarith [hτ0 k]
+    nlinarith
+  nlinarith
+
+/-- Rational shares are realised by integer populations. -/
+theorem exists_populations (q : ι → ℚ) (hq : ∀ i, 0 < q i) :
+    ∃ p : ι → ℕ, (∀ i, 0 < p i) ∧ ∃ D : ℚ, 0 < D ∧ ∀ i, (p i : ℚ) = D * q i := by
+  have hD : 0 < ∏ i, (q i).den := prod_pos fun i _ => (q i).den_pos
+  have hD' : (0 : ℚ) < (∏ i, (q i).den : ℕ) := by exact_mod_cast hD
+  have hex : ∀ i, ∃ n : ℕ, (n : ℚ) = (∏ i, (q i).den : ℕ) * q i := by
+    intro i
+    obtain ⟨m, hm⟩ : (q i).den ∣ ∏ i, (q i).den := dvd_prod_of_mem _ (mem_univ i)
+    refine ⟨m * (q i).num.toNat, ?_⟩
+    have h1 : (((q i).num.toNat : ℤ) : ℚ) = (q i).num := by
+      rw [Int.toNat_of_nonneg (Rat.num_pos.2 (hq i)).le]
+    have h2 : (q i).den * q i = (q i).num := Rat.den_mul_eq_num (q i)
+    rw [hm]
+    push_cast at h1 ⊢
+    rw [h1, ← h2]
+    ring
+  choose p hp using hex
+  refine ⟨p, fun i => ?_, _, hD', hp⟩
+  have : (0 : ℚ) < p i := hp i ▸ mul_pos hD' (hq i)
+  exact_mod_cast this
 
 /-- Entry 84, **theorem of Balinski and Young**: for at least four states and at least seven seats, no
-symmetric apportionment method satisfies quota and is population monotone. Quota and the existence of an
-apportionment are only used for the given number `h` of seats. -/
+apportionment method satisfies quota and is population monotone. Nothing is assumed about equal treatment
+of the states. Quota and the existence of an apportionment are only used for the given number `h` of
+seats. -/
 theorem balinski_young (hι : 4 ≤ Fintype.card ι) {h : ℕ} (hh : 7 ≤ h) (M : Method ι)
-    (hsymm : Symmetric M) (hne : ∀ p, (∀ i, 0 < p i) → (M p h).Nonempty)
+    (hne : ∀ p, (∀ i, 0 < p i) → (M p h).Nonempty)
     (hsum : ∀ p, (∀ i, 0 < p i) → ∀ a ∈ M p h, ∑ i, a i = h)
     (hquota : ∀ p, (∀ i, 0 < p i) → ∀ a ∈ M p h, SatisfiesQuota p h a) : ¬ PopulationMonotone M := by
+  classical
   intro hmono
-  obtain ⟨m, hm⟩ : ∃ m, Fintype.card ι = m + 2 := ⟨Fintype.card ι - 2, by omega⟩
-  obtain ⟨g, rfl⟩ : ∃ g, h = g + 3 := ⟨h - 3, by omega⟩
-  have hm2 : 2 ≤ m := by omega
-  have hg4 : 4 ≤ g := by omega
-  obtain ⟨o, k, hok⟩ := Fintype.exists_pair_of_one_lt_card (by omega : 1 < Fintype.card ι)
-  have hk : k ∈ univ.erase o := mem_erase.2 ⟨hok.symm, mem_univ _⟩
-  have split : ∀ f : ι → ℕ, ∑ i, f i = f o + (f k + ∑ i ∈ (univ.erase o).erase k, f i) := fun f => by
-    rw [add_sum_erase _ _ hk, add_sum_erase _ _ (mem_univ o)]
-  have hcard1 : (univ.erase o).card = m + 1 := by rw [card_erase_of_mem (mem_univ o), card_univ]; omega
-  have hcard2 : ((univ.erase o).erase k).card = m := by rw [card_erase_of_mem hk]; omega
-  -- first census: the large state has the share `h - 2`, the others divide the share `2` equally
-  let p : ι → ℕ := fun i => if i = o then (g + 1) * (m + 1) else 2
-  have hp : ∀ i, 0 < p i := fun i => by simp only [p]; split_ifs <;> positivity
-  have hpo : p o = (g + 1) * (m + 1) := if_pos rfl
-  have hpn : ∀ i, i ≠ o → p i = 2 := fun i hi => if_neg hi
-  have hptot : ∑ i, p i = (g + 3) * (m + 1) := by
-    rw [← add_sum_erase _ _ (mem_univ o), sum_congr rfl fun i hi => hpn i (mem_erase.1 hi).1, sum_const,
-      hcard1, hpo, smul_eq_mul]
-    ring
-  obtain ⟨a, ha⟩ := hne p hp
-  have hao : g + 1 ≤ a o := by
-    have h1 := (hquota p hp a ha o).1
-    have h2 : quota p (g + 3) o = ((g + 1 : ℕ) : ℝ) := by
-      rw [quota, ← Nat.cast_sum, hptot, hpo]; push_cast; field_simp
-    rwa [h2, Nat.floor_natCast] at h1
-  obtain ⟨j, hj, haj⟩ : ∃ j ∈ univ.erase o, a j = 0 := by
-    by_contra hcon
-    push Not at hcon
-    have h1 : (univ.erase o).card • 1 ≤ ∑ i ∈ univ.erase o, a i :=
-      card_nsmul_le_sum _ _ _ fun i hi => Nat.one_le_iff_ne_zero.2 (hcon i hi)
-    have h2 := hsum p hp a ha
-    rw [← add_sum_erase _ _ (mem_univ o)] at h2
-    rw [hcard1, smul_eq_mul] at h1
-    omega
-  -- second census: shares `h - 3` and `2`, and the remaining states divide the share `1` equally
-  let p' : ι → ℕ := fun i => if i = o then g * m else if i = k then 2 * m else 1
-  have hp' : ∀ i, 0 < p' i := fun i => by simp only [p']; split_ifs <;> positivity
-  have hpo' : p' o = g * m := if_pos rfl
-  have hpk' : p' k = 2 * m := by simp only [p', if_neg hok.symm, if_true]
-  have hpn' : ∀ i, i ≠ o → i ≠ k → p' i = 1 := fun i h1 h2 => by simp only [p', if_neg h1, if_neg h2]
-  have hptot' : ∑ i, p' i = (g + 3) * m := by
-    rw [split, sum_congr rfl fun i hi => hpn' i (mem_erase.1 (mem_erase.1 hi).2).1 (mem_erase.1 hi).1,
-      sum_const, hcard2, hpo', hpk', smul_eq_mul]
-    ring
-  have hm0 : (0 : ℝ) < m := by exact_mod_cast (by omega : 0 < m)
-  obtain ⟨a', ha'⟩ := hne p' hp'
-  have hao' : a' o ≤ g := by
-    have h1 := (hquota p' hp' a' ha' o).2
-    have h2 : quota p' (g + 3) o = ((g : ℕ) : ℝ) := by
-      rw [quota, ← Nat.cast_sum, hptot', hpo']; push_cast; field_simp
-    rwa [h2, Nat.ceil_natCast] at h1
-  have hak' : a' k ≤ 2 := by
-    have h1 := (hquota p' hp' a' ha' k).2
-    have h2 : quota p' (g + 3) k = ((2 : ℕ) : ℝ) := by
-      rw [quota, ← Nat.cast_sum, hptot', hpk']; push_cast; field_simp
-    rwa [h2, Nat.ceil_natCast] at h1
-  obtain ⟨l, hl, hal⟩ : ∃ l ∈ (univ.erase o).erase k, 0 < a' l := by
-    by_contra hcon
-    push Not at hcon
-    have h2 := hsum p' hp' a' ha'
-    rw [split, sum_eq_zero fun i hi => Nat.le_zero.1 (hcon i hi)] at h2
-    omega
-  have hlo : l ≠ o := (mem_erase.1 (mem_erase.1 hl).2).1
-  have hlk : l ≠ k := (mem_erase.1 hl).1
-  have hjo : j ≠ o := (mem_erase.1 hj).1
-  -- by symmetry, `l` may receive nothing in the first census
-  have hb := hsymm p (g + 3) a (Equiv.swap j l) ha
-  have hpp : p ∘ Equiv.swap j l = p := by
-    funext i
-    simp only [Function.comp_apply, Equiv.swap_apply_def]
-    split_ifs with h1 h2
-    · rw [h1, hpn _ hlo, hpn _ hjo]
-    · rw [h2, hpn _ hlo, hpn _ hjo]
-    · rfl
-  rw [hpp] at hb
-  have hbo : (a ∘ Equiv.swap j l) o = a o := by
-    rw [Function.comp_apply, Equiv.swap_apply_of_ne_of_ne hjo.symm hlo.symm]
-  have hbl : (a ∘ Equiv.swap j l) l = 0 := by rw [Function.comp_apply, Equiv.swap_apply_right, haj]
-  have hlt : (p o : ℝ) / p l < (p' o : ℝ) / p' l := by
-    rw [hpo, hpn l hlo, hpo', hpn' l hlo hlk]
-    have : (g + 1) * (m + 1) < 2 * (g * m) := by nlinarith [Nat.mul_le_mul hg4 hm2]
-    have : ((g + 1 : ℝ)) * (m + 1) < 2 * (g * m) := by exact_mod_cast this
-    push_cast
-    rw [div_one, div_lt_iff₀ (by norm_num)]
-    linarith
-  exact hlt.ne (hmono p p' _ _ _ a' o l hp hp' hb ha' hlt.le (by omega) (by omega)).1
+  have hex : ∀ q : ι → ℚ, ∃ (p : ι → ℕ) (D : ℚ) (a : ι → ℕ), Shares h q →
+      (∀ i, 0 < p i) ∧ 0 < D ∧ (∀ i, (p i : ℚ) = D * q i) ∧ a ∈ M p h := by
+    intro q
+    by_cases hq : Shares h q
+    · obtain ⟨p, hp, D, hD, e⟩ := exists_populations q hq.1
+      obtain ⟨a, ha⟩ := hne p hp
+      exact ⟨p, D, a, fun _ => ⟨hp, hD, e, ha⟩⟩
+    · exact ⟨0, 0, 0, fun h => absurd h hq⟩
+  choose p D G hG using hex
+  have hquot : ∀ q, Shares h q → ∀ i, quota (p q) h i = (q i : ℝ) := by
+    intro q hq i
+    obtain ⟨-, hD, e, -⟩ := hG q hq
+    have e' : ∀ i, (p q i : ℝ) = D q * q i := fun i => by exact_mod_cast e i
+    have hD' : (D q : ℝ) ≠ 0 := by exact_mod_cast hD.ne'
+    have hh0 : (h : ℝ) ≠ 0 := by exact_mod_cast (by omega : h ≠ 0)
+    have hs : ∑ i, (q i : ℝ) = h := by exact_mod_cast hq.2
+    rw [quota, sum_congr rfl fun i _ => e' i, ← mul_sum, hs, e']
+    field_simp
+  refine no_quota_monotone hι hh G (fun q hq => hsum _ (hG q hq).1 _ (hG q hq).2.2.2)
+    (fun q hq i n hn => ?_) (fun q hq i n hn => ?_) fun q q' hq hq' i j hi hj hlt => ?_
+  · refine le_trans (Nat.le_floor ?_) (hquota _ (hG q hq).1 _ (hG q hq).2.2.2 i).1
+    rw [hquot q hq]; exact_mod_cast hn
+  · refine (hquota _ (hG q hq).1 _ (hG q hq).2.2.2 i).2.trans (Nat.ceil_le.2 ?_)
+    rw [hquot q hq]; exact_mod_cast hn
+  · obtain ⟨hp, hD, e, ha⟩ := hG q hq
+    obtain ⟨hp', hD', e', ha'⟩ := hG q' hq'
+    have r : (p q i : ℚ) / p q j = q i / q j := by rw [e, e, mul_div_mul_left _ _ hD.ne']
+    have r' : (p q' i : ℚ) / p q' j = q' i / q' j := by rw [e', e', mul_div_mul_left _ _ hD'.ne']
+    rw [← r, ← r'] at hlt
+    have hlt' : (p q i : ℝ) / p q j < (p q' i : ℝ) / p q' j := by
+      have := (Rat.cast_lt (K := ℝ)).2 hlt
+      push_cast at this
+      exact this
+    exact hlt'.ne (hmono _ _ _ _ _ _ i j hp hp' ha ha' hlt'.le hi hj).1
 
 end Discipline.Apportionment

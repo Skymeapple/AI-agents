@@ -10,6 +10,10 @@ import Undergrad.AlgebraSpectral
 import Undergrad.AnalysisConvex
 import Undergrad.AnalysisDirichlet
 import Undergrad.AnalysisDirichletProblem
+import Undergrad.AnalysisExtraImproper
+import Undergrad.AnalysisExtraLaguerre
+import Undergrad.AnalysisExtraLineIntegral
+import Undergrad.AnalysisExtraTaylor
 import Undergrad.AnalysisGeometry
 import Undergrad.AnalysisImproper
 import Undergrad.AnalysisLength
@@ -61,6 +65,7 @@ import Undergrad.Iterative
 import Undergrad.Numerical
 import Undergrad.ODEAutonomous
 import Undergrad.ODEDependence
+import Undergrad.ODEDifferentiable
 import Undergrad.ODEExp
 import Undergrad.ODEInstability
 import Undergrad.ODELinear

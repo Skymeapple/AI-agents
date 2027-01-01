@@ -734,7 +734,7 @@ theorem jacobi_four_square {n : ℕ} (hn : 1 ≤ n) :
     have h2 : (R4 (2 ^ (k + 1) * m)).card = 24 * ∑ d ∈ m.divisors, d := by zify; exact this
     rw [h2]; ring
 
-/-- The usual form for odd numbers and for even numbers. -/
+/-- The usual form for odd numbers. -/
 theorem jacobi_odd {n : ℕ} (hn : n % 2 = 1) :
     Nat.card {v : ℤ × ℤ × ℤ × ℤ // v.1 ^ 2 + v.2.1 ^ 2 + v.2.2.1 ^ 2 + v.2.2.2 ^ 2 = n} =
       8 * ∑ d ∈ n.divisors, d := by

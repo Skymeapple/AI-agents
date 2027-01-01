@@ -379,7 +379,8 @@ def InSum (μ : Measure α) (p₀ p₁ : ℝ≥0∞) (f : α → ℂ) : Prop :=
 
 /-- `T` is a linear operator defined on `L^p₀(μ) + L^p₁(μ)`, acting on functions, where the values are
 determined up to null sets, and it maps `L^p₀(μ)` to `L^q₀(ν)` with norm at most `M₀` and `L^p₁(μ)` to
-`L^q₁(ν)` with norm at most `M₁`. -/
+`L^q₁(ν)` with norm at most `M₁`. That `T f` is measurable is not a separate field: `eLpNorm` is `∞` for functions
+which are not almost everywhere strongly measurable, so it follows from the bounds. -/
 structure IsBoundedPair (μ : Measure α) (ν : Measure β) (p₀ p₁ q₀ q₁ : ℝ≥0∞) (M₀ M₁ : ℝ≥0)
     (T : (α → ℂ) → β → ℂ) : Prop where
   add : ∀ f g, InSum μ p₀ p₁ f → InSum μ p₀ p₁ g → T (f + g) =ᵐ[ν] T f + T g

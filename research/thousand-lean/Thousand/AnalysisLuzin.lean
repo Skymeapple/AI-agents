@@ -10,11 +10,8 @@ open scoped ENNReal
 
 namespace Thousand.Luzin
 
-/-- Q1361393, **Luzin's theorem**: let `μ` be a Radon measure on a Hausdorff space `X` (every measurable
-set of finite measure is approximated from inside by compact sets), `f : X → Y` a measurable function
-into a second countable space, and `A` a measurable set of finite measure. For every `ε > 0` there is a
-compact set `E ⊆ A` with `μ (A \ E) < ε` such that the restriction of `f` to `E` is continuous. -/
-theorem luzin {X Y : Type*} [TopologicalSpace X] [T2Space X] [MeasurableSpace X] [BorelSpace X]
+/-- Luzin's theorem for Borel measurable functions. -/
+theorem luzin_borel {X Y : Type*} [TopologicalSpace X] [T2Space X] [MeasurableSpace X] [BorelSpace X]
     {μ : Measure X} [μ.InnerRegularCompactLTTop]
     [TopologicalSpace Y] [SecondCountableTopology Y] [MeasurableSpace Y] [BorelSpace Y]
     {f : X → Y} (hf : Measurable f) {A : Set X} (hA : MeasurableSet A) (hμA : μ A ≠ ∞)
@@ -71,9 +68,32 @@ theorem luzin {X Y : Type*} [TopologicalSpace X] [T2Space X] [MeasurableSpace X]
     · rintro ⟨hxL, hxE⟩
       exact ⟨(hKs n ((mem_iInter.1 hxE n).resolve_right hxL)).2, hxE⟩
 
-/-- The classical form of Luzin's theorem: a measurable function on `[a, b]` agrees with a continuous
+/-- Q1361393, **Luzin's theorem**: let `μ` be a Radon measure on a Hausdorff space `X` (every measurable
+set of finite measure is approximated from inside by compact sets), `f : X → Y` a `μ`-measurable function (equal to a
+Borel function outside a null set; for instance a Lebesgue measurable function on `ℝ`) into a second countable space, and `A` a measurable set of finite measure. For every `ε > 0` there is a
+compact set `E ⊆ A` with `μ (A \ E) < ε` such that the restriction of `f` to `E` is continuous. -/
+theorem luzin {X Y : Type*} [TopologicalSpace X] [T2Space X] [MeasurableSpace X] [BorelSpace X]
+    {μ : Measure X} [μ.InnerRegularCompactLTTop]
+    [TopologicalSpace Y] [SecondCountableTopology Y] [MeasurableSpace Y] [BorelSpace Y]
+    {f : X → Y} (hf : AEMeasurable f μ) {A : Set X} (hA : MeasurableSet A) (hμA : μ A ≠ ∞)
+    {ε : ℝ≥0∞} (hε : ε ≠ 0) : ∃ E ⊆ A, IsCompact E ∧ μ (A \ E) < ε ∧ ContinuousOn f E := by
+  obtain ⟨g, hg, hfg⟩ := hf
+  obtain ⟨N, hsub, hN, hN0⟩ := exists_measurable_superset_of_null (ae_iff.1 hfg)
+  obtain ⟨E, hEA, hE, hlt, hc⟩ := luzin_borel hg (hA.diff hN)
+    (ne_top_of_le_ne_top hμA (measure_mono diff_subset)) hε
+  refine ⟨E, hEA.trans diff_subset, hE, lt_of_le_of_lt ?_ hlt, hc.congr fun x hx => ?_⟩
+  · calc μ (A \ E) ≤ μ (((A \ N) \ E) ∪ N) := measure_mono fun x hx => by
+          by_cases h : x ∈ N
+          · exact Or.inr h
+          · exact Or.inl ⟨⟨hx.1, h⟩, hx.2⟩
+      _ ≤ μ ((A \ N) \ E) + μ N := measure_union_le _ _
+      _ = μ ((A \ N) \ E) := by rw [hN0, add_zero]
+  · by_contra h
+    exact (hEA hx).2 (hsub h)
+
+/-- The classical form of Luzin's theorem: a Lebesgue measurable function on `[a, b]` agrees with a continuous
 function on a compact set whose complement in `[a, b]` has Lebesgue measure less than `ε`. -/
-theorem luzin_Icc {a b : ℝ} {f : ℝ → ℝ} (hf : Measurable f) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+theorem luzin_Icc {a b : ℝ} {f : ℝ → ℝ} (hf : AEMeasurable f volume) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ E ⊆ Icc a b, IsCompact E ∧ volume (Icc a b \ E) < ε ∧ ∃ g : ℝ → ℝ, Continuous g ∧ EqOn f g E := by
   obtain ⟨E, hE, hc, hμ, hcont⟩ := luzin (μ := volume) hf (measurableSet_Icc (a := a) (b := b))
     (by simp) hε

@@ -1,0 +1,1488 @@
+{
+ "disciplines": {
+  "rule": "same_step",
+  "chosen_on_targets_before": 2026,
+  "mean_abs_log_error": {
+   "same_level": {
+    "early": 0.269,
+    "held_out": 0.2273
+   },
+   "same_step": {
+    "early": 0.1044,
+    "held_out": 0.0517
+   },
+   "same_growth": {
+    "early": 0.1072,
+    "held_out": 0.0937
+   },
+   "log_trend": {
+    "early": 0.1094,
+    "held_out": 0.0665
+   },
+   "damped_growth": {
+    "early": 0.1242,
+    "held_out": 0.0829
+   }
+  },
+  "held_out_bias": -0.0046,
+  "coverage_80": 0.776,
+  "all_fields": {
+   "ai": {
+    "2018": 1.34,
+    "2019": 1.97,
+    "2020": 2.66,
+    "2021": 3.43,
+    "2022": 4.38,
+    "2023": 5.29,
+    "2024": 6.61,
+    "2025": 8.39,
+    "2026": 9.66
+   },
+   "narrow": {
+    "2018": 1.3,
+    "2019": 1.91,
+    "2020": 2.57,
+    "2021": 3.3,
+    "2022": 4.2,
+    "2023": 5.04,
+    "2024": 6.26,
+    "2025": 7.76,
+    "2026": 8.74
+   },
+   "genai": {
+    "2018": 0.01,
+    "2019": 0.02,
+    "2020": 0.02,
+    "2021": 0.03,
+    "2022": 0.05,
+    "2023": 0.18,
+    "2024": 0.48,
+    "2025": 0.92,
+    "2026": 1.6
+   }
+  },
+  "all_fields_every_source": {
+   "2018": 1.1,
+   "2019": 1.52,
+   "2020": 2.04,
+   "2021": 2.62,
+   "2022": 3.3,
+   "2023": 3.99,
+   "2024": 5.17,
+   "2025": 6.91,
+   "2026": 8.88
+  },
+  "all_fields_2027": [
+   10.2,
+   11.4,
+   13.3
+  ],
+  "speeding_up": [
+   "Arts and Humanities",
+   "Biochemistry, Genetics and Molecular Biology",
+   "Chemical Engineering",
+   "Chemistry",
+   "Dentistry",
+   "Earth and Planetary Sciences",
+   "Environmental Science",
+   "Immunology and Microbiology",
+   "Materials Science",
+   "Mathematics",
+   "Nursing",
+   "Pharmacology, Toxicology and Pharmaceutics",
+   "Physics and Astronomy",
+   "Psychology",
+   "Social Sciences",
+   "Veterinary"
+  ],
+  "speeding_up_on_both_vocabularies": [
+   "Arts and Humanities",
+   "Biochemistry, Genetics and Molecular Biology",
+   "Chemical Engineering",
+   "Chemistry",
+   "Dentistry",
+   "Earth and Planetary Sciences",
+   "Environmental Science",
+   "Immunology and Microbiology",
+   "Materials Science",
+   "Mathematics",
+   "Nursing",
+   "Psychology",
+   "Social Sciences"
+  ],
+  "countries": {
+   "us": {
+    "2018": 1.26,
+    "2019": 1.96,
+    "2020": 2.56,
+    "2021": 3.29,
+    "2022": 3.93,
+    "2023": 4.73,
+    "2024": 6.12,
+    "2025": 7.79,
+    "2026": 8.44
+   },
+   "china": {
+    "2018": 1.98,
+    "2019": 2.78,
+    "2020": 3.81,
+    "2021": 4.76,
+    "2022": 5.88,
+    "2023": 6.81,
+    "2024": 7.96,
+    "2025": 9.83,
+    "2026": 11.33
+   },
+   "eu": {
+    "2018": 1.04,
+    "2019": 1.55,
+    "2020": 2.16,
+    "2021": 2.9,
+    "2022": 3.65,
+    "2023": 4.37,
+    "2024": 5.28,
+    "2025": 6.6,
+    "2026": 7.67
+   }
+  },
+  "fields": {
+   "Medicine": {
+    "shares": {
+     "2018": 0.458,
+     "2019": 0.795,
+     "2020": 1.115,
+     "2021": 1.612,
+     "2022": 2.071,
+     "2023": 2.735,
+     "2024": 3.603,
+     "2025": 4.776,
+     "2026": 5.794
+    },
+    "step_prev": 1.174,
+    "step_last": 1.018,
+    "growth_prev": 32.6,
+    "growth_last": 21.3,
+    "p10": 6.38,
+    "p50": 7.08,
+    "p90": 8.28
+   },
+   "Engineering": {
+    "shares": {
+     "2018": 2.398,
+     "2019": 3.233,
+     "2020": 4.422,
+     "2021": 5.666,
+     "2022": 7.059,
+     "2023": 8.238,
+     "2024": 9.691,
+     "2025": 11.726,
+     "2026": 13.149
+    },
+    "step_prev": 2.036,
+    "step_last": 1.423,
+    "growth_prev": 21.0,
+    "growth_last": 12.1,
+    "p10": 13.65,
+    "p50": 15.15,
+    "p90": 17.7
+   },
+   "Biochemistry, Genetics and Molecular Biology": {
+    "shares": {
+     "2018": 0.79,
+     "2019": 1.108,
+     "2020": 1.456,
+     "2021": 1.97,
+     "2022": 2.461,
+     "2023": 3.016,
+     "2024": 3.767,
+     "2025": 4.82,
+     "2026": 6.038
+    },
+    "step_prev": 1.053,
+    "step_last": 1.217,
+    "growth_prev": 28.0,
+    "growth_last": 25.3,
+    "p10": 6.8,
+    "p50": 7.54,
+    "p90": 8.82
+   },
+   "Social Sciences": {
+    "shares": {
+     "2018": 0.648,
+     "2019": 0.955,
+     "2020": 1.332,
+     "2021": 1.536,
+     "2022": 2.286,
+     "2023": 3.001,
+     "2024": 4.965,
+     "2025": 7.438,
+     "2026": 10.036
+    },
+    "step_prev": 2.473,
+    "step_last": 2.598,
+    "growth_prev": 49.8,
+    "growth_last": 34.9,
+    "p10": 11.84,
+    "p50": 13.14,
+    "p90": 15.35
+   },
+   "Materials Science": {
+    "shares": {
+     "2018": 0.421,
+     "2019": 0.704,
+     "2020": 1.057,
+     "2021": 1.433,
+     "2022": 1.889,
+     "2023": 2.351,
+     "2024": 2.907,
+     "2025": 4.129,
+     "2026": 5.532
+    },
+    "step_prev": 1.222,
+    "step_last": 1.403,
+    "growth_prev": 42.0,
+    "growth_last": 34.0,
+    "p10": 6.5,
+    "p50": 7.21,
+    "p90": 8.43
+   },
+   "Agricultural and Biological Sciences": {
+    "shares": {
+     "2018": 0.505,
+     "2019": 0.787,
+     "2020": 1.154,
+     "2021": 1.497,
+     "2022": 2.114,
+     "2023": 2.667,
+     "2024": 3.378,
+     "2025": 4.435,
+     "2026": 5.391
+    },
+    "step_prev": 1.057,
+    "step_last": 0.956,
+    "growth_prev": 31.3,
+    "growth_last": 21.5,
+    "p10": 5.95,
+    "p50": 6.6,
+    "p90": 7.71
+   },
+   "Environmental Science": {
+    "shares": {
+     "2018": 1.229,
+     "2019": 1.66,
+     "2020": 2.393,
+     "2021": 3.041,
+     "2022": 3.899,
+     "2023": 4.626,
+     "2024": 5.696,
+     "2025": 7.217,
+     "2026": 8.822
+    },
+    "step_prev": 1.521,
+    "step_last": 1.605,
+    "growth_prev": 26.7,
+    "growth_last": 22.2,
+    "p10": 9.77,
+    "p50": 10.84,
+    "p90": 12.67
+   },
+   "Physics and Astronomy": {
+    "shares": {
+     "2018": 0.925,
+     "2019": 1.55,
+     "2020": 2.183,
+     "2021": 3.254,
+     "2022": 3.995,
+     "2023": 4.971,
+     "2024": 5.759,
+     "2025": 6.888,
+     "2026": 8.02
+    },
+    "step_prev": 1.129,
+    "step_last": 1.132,
+    "growth_prev": 19.6,
+    "growth_last": 16.4,
+    "p10": 8.57,
+    "p50": 9.52,
+    "p90": 11.12
+   },
+   "Computer Science": {
+    "shares": {
+     "2018": 12.211,
+     "2019": 17.671,
+     "2020": 23.28,
+     "2021": 27.919,
+     "2022": 32.015,
+     "2023": 34.96,
+     "2024": 38.872,
+     "2025": 43.13,
+     "2026": 43.629
+    },
+    "step_prev": 4.258,
+    "step_last": 0.499,
+    "growth_prev": 11.0,
+    "growth_last": 1.2,
+    "p10": 41.35,
+    "p50": 45.88,
+    "p90": 53.62
+   },
+   "Chemistry": {
+    "shares": {
+     "2018": 0.424,
+     "2019": 0.587,
+     "2020": 0.827,
+     "2021": 1.234,
+     "2022": 1.718,
+     "2023": 2.088,
+     "2024": 2.807,
+     "2025": 3.904,
+     "2026": 5.19
+    },
+    "step_prev": 1.097,
+    "step_last": 1.287,
+    "growth_prev": 39.1,
+    "growth_last": 33.0,
+    "p10": 6.07,
+    "p50": 6.73,
+    "p90": 7.87
+   },
+   "Earth and Planetary Sciences": {
+    "shares": {
+     "2018": 1.013,
+     "2019": 1.682,
+     "2020": 2.262,
+     "2021": 3.194,
+     "2022": 3.936,
+     "2023": 4.971,
+     "2024": 5.978,
+     "2025": 7.487,
+     "2026": 9.099
+    },
+    "step_prev": 1.509,
+    "step_last": 1.612,
+    "growth_prev": 25.3,
+    "growth_last": 21.5,
+    "p10": 10.04,
+    "p50": 11.14,
+    "p90": 13.01
+   },
+   "Psychology": {
+    "shares": {
+     "2018": 0.687,
+     "2019": 0.855,
+     "2020": 1.142,
+     "2021": 1.099,
+     "2022": 1.522,
+     "2023": 1.976,
+     "2024": 2.632,
+     "2025": 4.009,
+     "2026": 5.397
+    },
+    "step_prev": 1.377,
+    "step_last": 1.388,
+    "growth_prev": 52.3,
+    "growth_last": 34.6,
+    "p10": 6.36,
+    "p50": 7.06,
+    "p90": 8.24
+   },
+   "Neuroscience": {
+    "shares": {
+     "2018": 2.475,
+     "2019": 3.158,
+     "2020": 3.659,
+     "2021": 4.464,
+     "2022": 5.224,
+     "2023": 6.058,
+     "2024": 6.76,
+     "2025": 8.058,
+     "2026": 8.294
+    },
+    "step_prev": 1.298,
+    "step_last": 0.236,
+    "growth_prev": 19.2,
+    "growth_last": 2.9,
+    "p10": 7.99,
+    "p50": 8.87,
+    "p90": 10.37
+   },
+   "Mathematics": {
+    "shares": {
+     "2018": 0.551,
+     "2019": 0.716,
+     "2020": 1.148,
+     "2021": 1.703,
+     "2022": 1.968,
+     "2023": 2.037,
+     "2024": 2.242,
+     "2025": 2.652,
+     "2026": 3.286
+    },
+    "step_prev": 0.411,
+    "step_last": 0.634,
+    "growth_prev": 18.3,
+    "growth_last": 23.9,
+    "p10": 3.67,
+    "p50": 4.08,
+    "p90": 4.76
+   },
+   "Immunology and Microbiology": {
+    "shares": {
+     "2018": 0.114,
+     "2019": 0.21,
+     "2020": 0.3,
+     "2021": 0.443,
+     "2022": 0.65,
+     "2023": 0.892,
+     "2024": 1.277,
+     "2025": 1.862,
+     "2026": 2.668
+    },
+    "step_prev": 0.585,
+    "step_last": 0.806,
+    "growth_prev": 45.8,
+    "growth_last": 43.3,
+    "p10": 3.25,
+    "p50": 3.61,
+    "p90": 4.22
+   },
+   "Energy": {
+    "shares": {
+     "2018": 1.061,
+     "2019": 1.444,
+     "2020": 1.883,
+     "2021": 2.561,
+     "2022": 3.108,
+     "2023": 3.639,
+     "2024": 4.308,
+     "2025": 5.559,
+     "2026": 6.634
+    },
+    "step_prev": 1.251,
+    "step_last": 1.076,
+    "growth_prev": 29.0,
+    "growth_last": 19.3,
+    "p10": 7.22,
+    "p50": 8.02,
+    "p90": 9.37
+   },
+   "Business, Management and Accounting": {
+    "shares": {
+     "2018": 0.844,
+     "2019": 1.409,
+     "2020": 2.101,
+     "2021": 2.69,
+     "2022": 3.645,
+     "2023": 4.343,
+     "2024": 6.865,
+     "2025": 10.928,
+     "2026": 13.196
+    },
+    "step_prev": 4.062,
+    "step_last": 2.269,
+    "growth_prev": 59.2,
+    "growth_last": 20.8,
+    "p10": 14.49,
+    "p50": 16.08,
+    "p90": 18.79
+   },
+   "Economics, Econometrics and Finance": {
+    "shares": {
+     "2018": 0.584,
+     "2019": 0.93,
+     "2020": 1.217,
+     "2021": 1.657,
+     "2022": 2.001,
+     "2023": 2.541,
+     "2024": 3.906,
+     "2025": 5.744,
+     "2026": 7.052
+    },
+    "step_prev": 1.838,
+    "step_last": 1.307,
+    "growth_prev": 47.0,
+    "growth_last": 22.8,
+    "p10": 7.83,
+    "p50": 8.69,
+    "p90": 10.16
+   },
+   "Arts and Humanities": {
+    "shares": {
+     "2018": 0.623,
+     "2019": 0.84,
+     "2020": 1.099,
+     "2021": 1.082,
+     "2022": 1.58,
+     "2023": 2.186,
+     "2024": 3.393,
+     "2025": 5.555,
+     "2026": 8.646
+    },
+    "step_prev": 2.162,
+    "step_last": 3.091,
+    "growth_prev": 63.7,
+    "growth_last": 55.6,
+    "p10": 11.0,
+    "p50": 12.2,
+    "p90": 14.26
+   },
+   "Health Professions": {
+    "shares": {
+     "2018": 1.828,
+     "2019": 2.689,
+     "2020": 3.9,
+     "2021": 4.854,
+     "2022": 6.17,
+     "2023": 7.432,
+     "2024": 9.861,
+     "2025": 11.689,
+     "2026": 11.538
+    },
+    "step_prev": 1.827,
+    "step_last": -0.15,
+    "growth_prev": 18.5,
+    "growth_last": -1.3,
+    "p10": 10.67,
+    "p50": 11.84,
+    "p90": 13.84
+   },
+   "Decision Sciences": {
+    "shares": {
+     "2018": 3.068,
+     "2019": 3.999,
+     "2020": 5.39,
+     "2021": 6.55,
+     "2022": 8.646,
+     "2023": 10.551,
+     "2024": 15.135,
+     "2025": 19.912,
+     "2026": 23.397
+    },
+    "step_prev": 4.777,
+    "step_last": 3.484,
+    "growth_prev": 31.6,
+    "growth_last": 17.5,
+    "p10": 25.19,
+    "p50": 27.95,
+    "p90": 32.66
+   },
+   "Chemical Engineering": {
+    "shares": {
+     "2018": 0.615,
+     "2019": 0.934,
+     "2020": 1.227,
+     "2021": 1.878,
+     "2022": 2.089,
+     "2023": 2.333,
+     "2024": 3.199,
+     "2025": 4.815,
+     "2026": 6.536
+    },
+    "step_prev": 1.616,
+    "step_last": 1.721,
+    "growth_prev": 50.5,
+    "growth_last": 35.8,
+    "p10": 7.74,
+    "p50": 8.59,
+    "p90": 10.03
+   },
+   "Dentistry": {
+    "shares": {
+     "2018": 0.2,
+     "2019": 0.366,
+     "2020": 0.644,
+     "2021": 1.224,
+     "2022": 1.707,
+     "2023": 2.163,
+     "2024": 2.925,
+     "2025": 4.094,
+     "2026": 5.995
+    },
+    "step_prev": 1.169,
+    "step_last": 1.902,
+    "growth_prev": 40.0,
+    "growth_last": 46.4,
+    "p10": 7.4,
+    "p50": 8.21,
+    "p90": 9.59
+   },
+   "Pharmacology, Toxicology and Pharmaceutics": {
+    "shares": {
+     "2018": 2.225,
+     "2019": 3.028,
+     "2020": 3.885,
+     "2021": 5.362,
+     "2022": 6.254,
+     "2023": 7.474,
+     "2024": 9.865,
+     "2025": 12.331,
+     "2026": 14.891
+    },
+    "step_prev": 2.466,
+    "step_last": 2.559,
+    "growth_prev": 25.0,
+    "growth_last": 20.8,
+    "p10": 16.35,
+    "p50": 18.14,
+    "p90": 21.2
+   },
+   "Nursing": {
+    "shares": {
+     "2018": 0.102,
+     "2019": 0.135,
+     "2020": 0.221,
+     "2021": 0.322,
+     "2022": 0.389,
+     "2023": 0.464,
+     "2024": 0.782,
+     "2025": 1.483,
+     "2026": 2.226
+    },
+    "step_prev": 0.7,
+    "step_last": 0.743,
+    "growth_prev": 89.5,
+    "growth_last": 50.1,
+    "p10": 2.78,
+    "p50": 3.09,
+    "p90": 3.61
+   },
+   "Veterinary": {
+    "shares": {
+     "2018": 0.169,
+     "2019": 0.142,
+     "2020": 0.212,
+     "2021": 0.494,
+     "2022": 0.486,
+     "2023": 0.757,
+     "2024": 0.81,
+     "2025": 1.368,
+     "2026": 1.993
+    },
+    "step_prev": 0.558,
+    "step_last": 0.625,
+    "growth_prev": 68.9,
+    "growth_last": 45.7,
+    "p10": 2.45,
+    "p50": 2.72,
+    "p90": 3.18
+   }
+  }
+ },
+ "capability": {
+  "year_end": {
+   "2023": {
+    "us": 122.63,
+    "china": 110.21,
+    "lag_months": 9.6
+   },
+   "2024": {
+    "us": 141.04,
+    "china": 131.52,
+    "lag_months": 3.6
+   },
+   "2025": {
+    "us": 157.24,
+    "china": 146.03,
+    "lag_months": 8.5
+   },
+   "2026": {
+    "us": 176.46,
+    "china": 161.21,
+    "lag_months": 8.3
+   }
+  },
+  "gain_2026": 19.2,
+  "gain_2025": 16.2,
+  "backtest_errors": [
+   3.0,
+   4.8,
+   -0.8,
+   4.3,
+   -2.2
+  ],
+  "p10": 186.0,
+  "p50": 196.0,
+  "p90": 206.0,
+  "interval_note": "assumed: +/-10 points, wider than any of the five overlapping backtest errors",
+  "curve": {
+   "us": [
+    [
+     "2024-01-28",
+     124.27
+    ],
+    [
+     "2024-02-28",
+     124.27
+    ],
+    [
+     "2024-03-28",
+     125.87
+    ],
+    [
+     "2024-04-28",
+     126.4
+    ],
+    [
+     "2024-05-28",
+     128.55
+    ],
+    [
+     "2024-06-28",
+     130.0
+    ],
+    [
+     "2024-07-28",
+     130.0
+    ],
+    [
+     "2024-08-28",
+     130.0
+    ],
+    [
+     "2024-09-28",
+     135.16
+    ],
+    [
+     "2024-10-28",
+     135.16
+    ],
+    [
+     "2024-11-28",
+     135.16
+    ],
+    [
+     "2024-12-28",
+     141.04
+    ],
+    [
+     "2025-01-28",
+     141.04
+    ],
+    [
+     "2025-02-28",
+     141.32
+    ],
+    [
+     "2025-03-28",
+     141.32
+    ],
+    [
+     "2025-04-28",
+     146.92
+    ],
+    [
+     "2025-05-28",
+     146.92
+    ],
+    [
+     "2025-06-28",
+     147.3
+    ],
+    [
+     "2025-07-28",
+     147.3
+    ],
+    [
+     "2025-08-28",
+     150.0
+    ],
+    [
+     "2025-09-28",
+     150.0
+    ],
+    [
+     "2025-10-28",
+     151.46
+    ],
+    [
+     "2025-11-28",
+     152.72
+    ],
+    [
+     "2025-12-28",
+     157.24
+    ],
+    [
+     "2026-01-28",
+     157.24
+    ],
+    [
+     "2026-02-28",
+     157.24
+    ],
+    [
+     "2026-03-28",
+     161.02
+    ],
+    [
+     "2026-04-28",
+     163.14
+    ],
+    [
+     "2026-05-28",
+     163.14
+    ],
+    [
+     "2026-06-28",
+     163.77
+    ],
+    [
+     "2026-07-28",
+     164.52
+    ],
+    [
+     "2026-08-28",
+     164.52
+    ],
+    [
+     "2026-09-28",
+     169.69
+    ],
+    [
+     "2026-10-28",
+     169.69
+    ],
+    [
+     "2026-11-28",
+     172.61
+    ],
+    [
+     "2026-12-28",
+     176.46
+    ]
+   ],
+   "china": [
+    [
+     "2024-01-28",
+     110.21
+    ],
+    [
+     "2024-02-28",
+     110.21
+    ],
+    [
+     "2024-03-28",
+     110.21
+    ],
+    [
+     "2024-04-28",
+     110.21
+    ],
+    [
+     "2024-05-28",
+     120.65
+    ],
+    [
+     "2024-06-28",
+     122.66
+    ],
+    [
+     "2024-07-28",
+     122.66
+    ],
+    [
+     "2024-08-28",
+     122.66
+    ],
+    [
+     "2024-09-28",
+     127.54
+    ],
+    [
+     "2024-10-28",
+     127.54
+    ],
+    [
+     "2024-11-28",
+     127.54
+    ],
+    [
+     "2024-12-28",
+     131.52
+    ],
+    [
+     "2025-01-28",
+     138.6
+    ],
+    [
+     "2025-02-28",
+     138.6
+    ],
+    [
+     "2025-03-28",
+     138.6
+    ],
+    [
+     "2025-04-28",
+     138.6
+    ],
+    [
+     "2025-05-28",
+     140.83
+    ],
+    [
+     "2025-06-28",
+     140.83
+    ],
+    [
+     "2025-07-28",
+     143.59
+    ],
+    [
+     "2025-08-28",
+     143.59
+    ],
+    [
+     "2025-09-28",
+     143.59
+    ],
+    [
+     "2025-10-28",
+     144.58
+    ],
+    [
+     "2025-11-28",
+     145.75
+    ],
+    [
+     "2025-12-28",
+     146.03
+    ],
+    [
+     "2026-01-28",
+     148.5
+    ],
+    [
+     "2026-02-28",
+     149.89
+    ],
+    [
+     "2026-03-28",
+     149.89
+    ],
+    [
+     "2026-04-28",
+     151.51
+    ],
+    [
+     "2026-05-28",
+     154.42
+    ],
+    [
+     "2026-06-28",
+     154.42
+    ],
+    [
+     "2026-07-28",
+     158.48
+    ],
+    [
+     "2026-08-28",
+     158.48
+    ],
+    [
+     "2026-09-28",
+     158.48
+    ],
+    [
+     "2026-10-28",
+     161.21
+    ],
+    [
+     "2026-11-28",
+     161.21
+    ],
+    [
+     "2026-12-28",
+     161.21
+    ]
+   ]
+  }
+ },
+ "adoption": {
+  "us_series": {
+   "2025-11-17": 17.3,
+   "2025-12-01": 17.2,
+   "2025-12-15": 17.8,
+   "2025-12-29": 17.7,
+   "2026-01-12": 18.2,
+   "2026-01-26": 18.9,
+   "2026-02-09": 17.5,
+   "2026-02-23": 18.2,
+   "2026-03-09": 18.9,
+   "2026-03-23": 19.1,
+   "2026-04-06": 19.8,
+   "2026-04-20": 19.8,
+   "2026-05-04": 19.5,
+   "2026-05-18": 20.6,
+   "2026-06-01": 20.6,
+   "2026-06-15": 20.6,
+   "2026-06-29": 21.7,
+   "2026-07-13": 21.5,
+   "2026-07-27": 21.8,
+   "2026-08-10": 22.4,
+   "2026-08-24": 23.2,
+   "2026-09-07": 23.8,
+   "2026-09-21": 23.8,
+   "2026-10-05": 24.6,
+   "2026-10-19": 24.2,
+   "2026-11-02": 25.0,
+   "2026-11-16": 24.6,
+   "2026-11-30": 24.7
+  },
+  "us_slope_per_year": 8.1,
+  "us_slope_first_half_per_year": 6.1,
+  "us_slope_second_half_per_year": 9.4,
+  "expectation_surprise_mean": 0.63,
+  "expectation_surprise_range": [
+   -0.7,
+   2.3
+  ],
+  "us_mid_2027": [
+   28.3,
+   29.6,
+   31.3
+  ],
+  "us_end_2027": {
+   "p10": 28.8,
+   "p50": 32.9,
+   "p90": 36.9,
+   "note": "assumed: half to one and a half times the observed slope"
+  },
+  "us_sectors": {
+   "Construction": {
+    "start": 9.2,
+    "end": 16.4
+   },
+   "Manufacturing": {
+    "start": 12.4,
+    "end": 23.3
+   },
+   "Wholesale": {
+    "start": 13.6,
+    "end": 22.4
+   },
+   "Retail": {
+    "start": 12.6,
+    "end": 19.2
+   },
+   "Transport and warehousing": {
+    "start": 7.6,
+    "end": 11.6
+   },
+   "Information": {
+    "start": 37.7,
+    "end": 47.6
+   },
+   "Finance and insurance": {
+    "start": 30.4,
+    "end": 39.4
+   },
+   "Real estate": {
+    "start": 23.5,
+    "end": 31.0
+   },
+   "Professional services": {
+    "start": 34.2,
+    "end": 42.2
+   },
+   "Administrative support": {
+    "start": 16.6,
+    "end": 22.2
+   },
+   "Education": {
+    "start": 30.6,
+    "end": 39.4
+   },
+   "Health care": {
+    "start": 20.7,
+    "end": 25.7
+   },
+   "Arts and recreation": {
+    "start": 17.5,
+    "end": 20.4
+   },
+   "Accommodation and food": {
+    "start": 8.0,
+    "end": 12.2
+   },
+   "Other services": {
+    "start": 9.8,
+    "end": 14.1
+   }
+  },
+  "eu": {
+   "C-F": {
+    "label": "Manufacturing, electricity, gas, steam and air conditioning supply; water supply and construction",
+    "2021": 6.17,
+    "2023": 5.51,
+    "2024": 8.92,
+    "2025": 14.75
+   },
+   "C-E": {
+    "label": "Manufacturing, electricity, gas, steam and air conditioning; water supply, sewerage, waste management and remediation activities",
+    "2021": 7.05,
+    "2023": 6.91,
+    "2024": 10.69,
+    "2025": 17.32
+   },
+   "C": {
+    "label": "Manufacturing",
+    "2021": 6.93,
+    "2023": 6.79,
+    "2024": 10.57,
+    "2025": 17.27
+   },
+   "C10-S951_X_K": {
+    "label": "All activities (except agriculture, forestry and fishing, and mining and quarrying), without financial sector",
+    "2021": 7.65,
+    "2023": 8.06,
+    "2024": 13.48,
+    "2025": 19.95
+   },
+   "C10-C18": {
+    "label": "Manufacture of products based on: food, beverages, tobacco, textile, leather, wood, pulp and paper; publishing and printing",
+    "2021": 5.05,
+    "2023": 5.02,
+    "2024": 7.27,
+    "2025": 13.17
+   },
+   "C10-C12": {
+    "label": "Manufacture of food products; beverages and tobacco products",
+    "2021": 5.04,
+    "2023": 5.42,
+    "2024": 6.79,
+    "2025": 12.47
+   },
+   "C13-C15": {
+    "label": "Manufacture of textiles, wearing apparel, leather and related products",
+    "2021": 3.66,
+    "2023": 4.16,
+    "2024": 5.98,
+    "2025": 12.01
+   },
+   "C16-C18": {
+    "label": "Manufacture of wood, paper, printing and reproduction",
+    "2021": 6.35,
+    "2023": 5.04,
+    "2024": 9.37,
+    "2025": 15.63
+   },
+   "C19-C23": {
+    "label": "Manufacture of coke, refined petroleum, chemical and basic pharmaceutical products, rubber and plastics, other non-metallic mineral products",
+    "2021": 8.7,
+    "2023": 8.84,
+    "2024": 13.62,
+    "2025": 20.35
+   },
+   "C19": {
+    "label": "Manufacture of coke and refined petroleum products",
+    "2021": 17.81,
+    "2023": 13.92,
+    "2024": 20.35,
+    "2025": 30.41
+   },
+   "C20": {
+    "label": "Manufacture of chemicals and chemical products",
+    "2021": 9.77,
+    "2023": 11.07,
+    "2024": 16.7,
+    "2025": 28.45
+   },
+   "C21": {
+    "label": "Manufacture of basic pharmaceutical products and pharmaceutical preparations",
+    "2021": 15.73,
+    "2023": 17.32,
+    "2024": 25.82,
+    "2025": 41.32
+   },
+   "C22_C23": {
+    "label": "Manufacture of rubber and plastic products and other non-metallic mineral products",
+    "2021": 7.91,
+    "2023": 7.68,
+    "2024": 11.98,
+    "2025": 16.77
+   },
+   "C24_C25": {
+    "label": "Manufacture of basic metals and fabricated metal products, except machinery and equipment",
+    "2021": 5.94,
+    "2023": 5.68,
+    "2024": 8.59,
+    "2025": 14.33
+   },
+   "C26-C33": {
+    "label": "Manufacture of computers, electric and optical products, electrical equipment, machinery and equipment n.e.c, motor vehicles, other transport equipment, furniture, other manufacturing, repair and installation of machinery and equipment",
+    "2021": 9.04,
+    "2023": 8.7,
+    "2024": 14.39,
+    "2025": 22.73
+   },
+   "C26": {
+    "label": "Manufacture of computer, electronic and optical products",
+    "2021": 16.83,
+    "2023": 16.89,
+    "2024": 25.29,
+    "2025": 37.44
+   },
+   "C27_C28": {
+    "label": "Manufacture of electrical equipment, machinery and equipment n.e.c.",
+    "2021": 11.45,
+    "2023": 10.05,
+    "2024": 15.26,
+    "2025": 25.57
+   },
+   "C27": {
+    "label": "Manufacture of electrical equipment",
+    "2021": 10.39,
+    "2023": 10.64,
+    "2024": 16.37,
+    "2025": 25.9
+   },
+   "C28": {
+    "label": "Manufacture of machinery and equipment n.e.c.",
+    "2021": 11.85,
+    "2023": 9.83,
+    "2024": 14.85,
+    "2025": 25.45
+   },
+   "C29_C30": {
+    "label": "Manufacture of motor vehicles, trailers, semi-trailers and of other transport equipment",
+    "2021": 11.39,
+    "2023": 11.58,
+    "2024": 14.59,
+    "2025": 23.86
+   },
+   "C31-C33": {
+    "label": "Manufacture of furniture; jewellery, musical instruments, toys; repair and installation of machinery and equipment",
+    "2021": 4.7,
+    "2023": 5.21,
+    "2024": 11.45,
+    "2025": 17.16
+   },
+   "D_E": {
+    "label": "Electricity, gas, steam and air conditioning supply; water supply; sewerage, waste management and remediation activities",
+    "2021": 8.86,
+    "2023": 8.79,
+    "2024": 12.62,
+    "2025": 18.16
+   },
+   "D": {
+    "label": "Electricity, gas, steam and air conditioning supply",
+    "2021": 17.66,
+    "2023": 18.43,
+    "2024": 25.68,
+    "2025": 33.57
+   },
+   "D35": {
+    "label": "Electricity, gas, steam and air conditioning supply",
+    "2021": 17.66,
+    "2023": 18.43,
+    "2024": 25.68,
+    "2025": 33.57
+   },
+   "E": {
+    "label": "Water supply; sewerage, waste management and remediation activities",
+    "2021": 6.11,
+    "2023": 5.65,
+    "2024": 8.38,
+    "2025": 13.12
+   },
+   "F": {
+    "label": "Construction",
+    "2021": 4.62,
+    "2023": 3.2,
+    "2024": 6.09,
+    "2025": 10.79
+   },
+   "G": {
+    "label": "Wholesale and retail trade; repair of motor vehicles and motorcycles",
+    "2021": 6.18,
+    "2023": 6.74,
+    "2024": 12.11,
+    "2025": 18.62
+   },
+   "G45-S951_X_K": {
+    "label": "Services, without financial sector",
+    "2021": 8.51,
+    "2023": 9.57,
+    "2024": 16.12,
+    "2025": 22.96
+   },
+   "G45": {
+    "label": "Wholesale and retail trade and repair of motor vehicles and motorcycles",
+    "2021": 5.75,
+    "2023": 5.2,
+    "2024": 8.65,
+    "2025": 14.35
+   },
+   "G46": {
+    "label": "Wholesale trade, except of motor vehicles and motorcycles",
+    "2021": 6.51,
+    "2023": 7.92,
+    "2024": 14.08,
+    "2025": 23.42
+   },
+   "G47": {
+    "label": "Retail trade, except of motor vehicles and motorcycles",
+    "2021": 6.0,
+    "2023": 6.08,
+    "2024": 11.29,
+    "2025": 15.46
+   },
+   "H": {
+    "label": "Transportation and storage",
+    "2021": 5.22,
+    "2023": 5.26,
+    "2024": 8.13,
+    "2025": 11.15
+   },
+   "I": {
+    "label": "Accommodation and food service activities",
+    "2021": 3.27,
+    "2023": 3.81,
+    "2024": 6.09,
+    "2025": 11.98
+   },
+   "I55": {
+    "label": "Accommodation",
+    "2021": 5.03,
+    "2023": 6.32,
+    "2024": 12.32,
+    "2025": 21.31
+   },
+   "J": {
+    "label": "Information and communication",
+    "2021": 25.37,
+    "2023": 29.53,
+    "2024": 48.72,
+    "2025": 62.52
+   },
+   "J58-J60": {
+    "label": "Publishing, motion picture, video, television programme production; sound recording, programming and broadcasting activities",
+    "2021": 17.97,
+    "2023": 21.33,
+    "2024": 39.68,
+    "2025": 56.2
+   },
+   "J61": {
+    "label": "Telecommunications",
+    "2021": 19.83,
+    "2023": 19.16,
+    "2024": 27.06,
+    "2025": 39.76
+   },
+   "J62_J63": {
+    "label": "Computer programming, consultancy, and information service activities",
+    "2021": 28.17,
+    "2023": 32.5,
+    "2024": 52.63,
+    "2025": 65.7
+   },
+   "L_M": {
+    "label": "Real estate activities; professional, scientific and technical activities",
+    "2021": 15.81,
+    "2023": 17.13,
+    "2024": 28.25,
+    "2025": 38.16
+   },
+   "L": {
+    "label": "Real estate activities",
+    "2021": 7.11,
+    "2023": 8.5,
+    "2024": 15.45,
+    "2025": 24.76
+   },
+   "L68": {
+    "label": "Real estate activities",
+    "2021": 7.11,
+    "2023": 8.5,
+    "2024": 15.45,
+    "2025": 24.76
+   },
+   "M": {
+    "label": "Professional, scientific and technical activities",
+    "2021": 17.39,
+    "2023": 18.66,
+    "2024": 30.53,
+    "2025": 40.43
+   },
+   "M69-M71": {
+    "label": "Legal and accounting activities; activities of head offices; management consultancy activities; architectural and engineering activities; technical testing and analysis",
+    "2021": 18.08,
+    "2023": 18.13,
+    "2024": 29.18,
+    "2025": 37.92
+   },
+   "M72": {
+    "label": "Scientific research and development",
+    "2021": 25.4,
+    "2023": 27.36,
+    "2024": 40.29,
+    "2025": 52.08
+   },
+   "M73-M75": {
+    "label": "Advertising and market research; other professional, scientific and technical activities; veterinary activities",
+    "2021": 12.5,
+    "2023": 18.58,
+    "2024": 33.66,
+    "2025": 48.02
+   },
+   "N77-N82_X_N79": {
+    "label": "Activities for rental and leasing, employment, security and investigation, services to buildings and landscape, office administrative, office support and other business support",
+    "2021": 7.11,
+    "2023": 8.19,
+    "2024": 13.83,
+    "2025": 19.05
+   },
+   "N": {
+    "label": "Administrative and support service activities",
+    "2021": 7.19,
+    "2023": 8.33,
+    "2024": 14.33,
+    "2025": 19.86
+   },
+   "N79": {
+    "label": "Travel agency, tour operator and other reservation service and related activities",
+    "2021": 8.37,
+    "2023": 11.35,
+    "2024": 24.39,
+    "2025": 34.96
+   },
+   "S951": {
+    "label": "Repair of computers and communication equipment",
+    "2021": 8.88,
+    "2023": 6.83,
+    "2024": 14.07,
+    "2025": 24.5
+   },
+   "ICT": {
+    "label": "Information and Communication Technology - total",
+    "2021": 24.72,
+    "2023": 28.66,
+    "2024": 46.58,
+    "2025": 60.13
+   }
+  }
+ },
+ "productivity": {
+  "p10": 0.22,
+  "p50": 0.39,
+  "p90": 0.62,
+  "mean": 0.41,
+  "prob_above_half_point": 0.26,
+  "variance_share": {
+   "hours_saved_rise": 0.39,
+   "pass_through": 0.31,
+   "automation": 0.3
+  },
+  "variance_share_assumed": 1.0
+ },
+ "past_forecasts": {
+  "resolved": 5,
+  "unresolved": 1,
+  "brier": 0.191,
+  "brier_always_half": 0.25,
+  "mean_probability": 0.45,
+  "share_happened": 0.2
+ }
+}

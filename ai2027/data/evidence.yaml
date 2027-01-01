@@ -1,0 +1,2813 @@
+# Every outside figure cited in REPORT.md. needs_review: read only as a search-result excerpt.
+- id: epoch_eci
+  region: us
+  value: 176.46
+  value_unit: ECI
+  period: '2026-12-31'
+  finding: Best publicly accessible US model; series in official.json
+  caveat: The top public score belongs to a model made by Anthropic, which also made the author of this report
+  source:
+    grade: observed
+    detail: 'Epoch 能力指数: ECI scores'
+    reference: https://epoch.ai/data/eci_scores.csv
+    retrieved: '2027-01-01'
+- id: metr_q4
+  region: global
+  value: 3.61
+  low: 2.08
+  high: 4.94
+  value_unit: months to double the 50% time horizon
+  period: 2026-11
+  finding: METR's own composite index shows no strong acceleration; agents have worse judgment than experts where
+    feedback is unclear
+  caveat: low and high are the 95% interval
+  source:
+    grade: sourced
+    detail: 'METR: Q4 2026 capability update'
+    reference: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+    retrieved: '2027-01-01'
+- id: eci_trend_post2024
+  region: global
+  metric: Linear growth rate of the Epoch Capabilities Index frontier since September 2024
+  value: 14
+  value_unit: ECI points/year
+  period: 2024-09 to 2026-06
+  caveat: Linear, i.e. steady rather than accelerating since reasoning models; non-reasoning models about 6/year.
+    A DataHub analysis of the index shows OpenAI gaining 16 points in 2025 and 20 in 2026, Anthropic 18 and 24,
+    but Google slowing from 22 to 18.
+  source:
+    grade: sourced
+    detail: 'Epoch AI: ECI frontier trend'
+    reference: https://epoch.ai/data-insights/eci-frontier-trend
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: rli_top
+  region: global
+  metric: 'Remote Labor Index: share of 240 real freelance projects automated to acceptable quality (Fable 5)'
+  value: 41.3
+  value_unit: '%'
+  period: '2026-11-10'
+  previous:
+  - period: 2025-10
+    value: 2.5
+  finding: 2.5% in October 2025 and 15.8% in July 2026; the next model on the board scored about 21%
+  caveat: Top score is a model made by Anthropic
+  source:
+    grade: sourced
+    detail: 'CAIS: Remote Labor Index update'
+    reference: https://x.com/CAIS/status/2119949247948972441
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: mck_agents_scaling_large
+  region: global
+  metric: Respondents at organisations with revenue above $1bn reporting scaling AI agents (n=1,719 total, 97 countries)
+  value: 40
+  value_unit: '%'
+  period: '2026'
+  previous:
+  - period: '2025'
+    value: 27
+  caveat: Self-selected panel, n=1,719
+  source:
+    grade: sourced
+    detail: 'McKinsey: The state of AI in 2026: On the road to ROI'
+    reference: https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai
+    retrieved: '2027-01-01'
+    published: 2026-08
+    needs_review: true
+- id: gartner_agents_deployed
+  region: global
+  metric: 'Gartner CIO and Technology Executive Survey: organisations that have deployed AI agents (n=2,002, May-July
+    2026)'
+  value: 37
+  value_unit: '%'
+  period: '2026'
+  previous:
+  - period: '2025'
+    value: 17
+  caveat: Secondary report. A Gartner agentic hype-cycle summary still quotes 17%, which appears to be the prior-year
+    value.
+  source:
+    grade: sourced
+    detail: 'Stan Ventures (reporting Gartner): AI agent adoption doubled in a year, says Gartner report'
+    reference: https://www.stanventures.com/news/ai-agent-adoption-doubled-in-a-year-says-gartner-report-7843/
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: sinch_agent_rollback
+  region: global
+  metric: Enterprises that have rolled back or shut down a customer-facing AI agent after deployment (n=2,527 decision
+    makers, 10 countries)
+  value: 74
+  value_unit: '%'
+  period: '2026'
+  caveat: Vendor survey with commercial interest; a rollback can be one agent of many. 62% have agents live in customer
+    communications.
+  source:
+    grade: sourced
+    detail: 'Sinch (via UC Today): 74% of Enterprises Have Rolled Back AI Agents'
+    reference: https://www.uctoday.com/?p=651431
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: cursor_arr
+  region: global
+  metric: Cursor annualised revenue
+  value: 4
+  value_unit: USD bn
+  period: 2026-06
+  previous:
+  - period: 2026-02
+    value: 2
+  - period: 2026-04
+    value: 3
+  caveat: Run rate, from unnamed sources and estimates, not audited; Sacra dates it May, Forbes (as relayed) 8 June.
+  source:
+    grade: sourced
+    detail: 'Sacra: Cursor'
+    reference: https://sacra.com/c/cursor
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: epoch_compute_doubling
+  region: global
+  metric: Doubling time of computing power of AI chips newly sold
+  value: 9
+  value_unit: months
+  period: 2024-2026
+  caveat: About 2.5x per year since 2024, slower than the 2023 surge; spending rises partly through prices, so compute
+    and capex growth diverge.
+  source:
+    grade: sourced
+    detail: 'Epoch AI: AI computing capacity additions doubling'
+    reference: https://epoch.ai/data-insights/ai-computing-capacity-additions-doubling
+    retrieved: '2027-01-01'
+    published: 2026-10
+    needs_review: true
+- id: nvda_dc_fy
+  region: global
+  metric: Nvidia data-centre segment revenue, fiscal year ending late January
+  value: 193.737
+  value_unit: USD bn
+  period: FY2026 (to 2026-01)
+  previous:
+  - period: FY2020
+    value: 2.983
+  - period: FY2021
+    value: 6.696
+  - period: FY2022
+    value: 10.613
+  - period: FY2023
+    value: 15.005
+  - period: FY2024
+    value: 47.525
+  - period: FY2025
+    value: 115.186
+  caveat: FMP standardised values; Quartr was unavailable and the original filing was not opened. Fiscal 2026 is
+    mostly calendar 2025.
+  source:
+    grade: sourced
+    detail: 'Financial Modeling Prep (standardised from SEC filings): revenue-product-segmentation NVDA annual'
+    reference: https://financialmodelingprep.com/stable/
+    retrieved: '2027-01-01'
+- id: nvda_dc_q3fy27
+  region: global
+  metric: Nvidia data-centre revenue, quarter
+  value: 107.6
+  value_unit: USD bn
+  period: FY2027 Q3 (to 2026-10)
+  previous:
+  - period: FY2027 Q1
+    value: 75.2
+  - period: FY2027 Q2
+    value: 89.0
+  caveat: 'Year-on-year growth 92%, 117%, 110% over the three quarters: very fast but no longer clearly accelerating.'
+  source:
+    grade: sourced
+    detail: 'Nvidia (via Morningstar/GlobeNewswire): NVIDIA Announces Financial Results for Third Quarter Fiscal
+      2027'
+    reference: https://www.morningstar.com/news/globe-newswire/9879852/nvidia-announces-financial-results-for-third-quarter-fiscal-2027
+    retrieved: '2027-01-01'
+    published: '2026-11-17'
+    needs_review: true
+- id: big4_capex_guidance_2026
+  region: us
+  metric: 'Sum of calendar-2026 capex guidance after Q3 reports: Microsoft about 170, Alphabet 195-205, Amazon about
+    220, Meta 135-145'
+  low: 720
+  high: 740
+  value_unit: USD bn
+  period: '2026'
+  previous:
+  - period: 2025 (press-reported, Yahoo Finance)
+    value: 410
+  caveat: Mixed definitions (Microsoft and Meta include leases). Microsoft cut from about 175 because capacity slipped
+    into 2027.
+  source:
+    grade: sourced
+    detail: 'Beta Finch: Big Tech AI Capex After Q3 2026'
+    reference: https://betafinch.com/blog/big-tech-capex-q3-2026-2027-outlook
+    retrieved: '2027-01-01'
+    published: 2026-11
+    needs_review: true
+- id: iea_dc_twh
+  region: global
+  metric: World data-centre electricity consumption (IEA)
+  value: 485
+  value_unit: TWh
+  period: '2025'
+  previous:
+  - period: '2024'
+    value: 415
+  caveat: Two publication vintages, though consistent with the stated 17% growth (AI-focused sites +50%); no 2026
+    actual or earlier comparable points found.
+  source:
+    grade: sourced
+    detail: 'IEA: Key questions on energy and AI'
+    reference: https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: pjm_shortfall
+  region: us
+  metric: PJM capacity auction shortfall against reliability requirement
+  value: 16.313
+  value_unit: GW
+  period: 2028/29 auction (held 2026-07)
+  previous:
+  - period: prior auction
+    value: 6.8
+  caveat: Data centres are a main but not the only driver; prices hit the cap. Delivery-year label comes from the
+    digest.
+  source:
+    grade: sourced
+    detail: 'Utility Dive: PJM capacity auction: price cap, reserve shortfall grows'
+    reference: https://www.utilitydive.com/news/pjm-capacity-auction-price-cap-reserve-shortfall-grows/825282/
+    retrieved: '2027-01-01'
+    published: 2026-07
+    needs_review: true
+- id: us_dc_delay_synmax
+  region: us
+  metric: US data-centre projects due this year likely to miss target by more than three months (SynMax)
+  value: 40
+  value_unit: '%'
+  period: '2026'
+  caveat: '''Nearly 40%''; a Bloomberg-derived headline says about half delayed or cancelled, using another method.'
+  source:
+    grade: sourced
+    detail: 'Stacker: Tech companies need more data centers. So why are nearly half of all planned projects delayed
+      or canceled?'
+    reference: https://stacker.com/stories/technology/tech-companies-need-more-data-centers-so-why-are-nearly-half-all-planned
+    retrieved: '2027-01-01'
+    published: 2026-10
+    needs_review: true
+- id: epoch_open_lag
+  region: global
+  metric: Lag of best open-weight model behind closed frontier on ECI
+  value: 4
+  value_unit: months
+  period: 2026-01 to 2026-05
+  previous:
+  - period: 2023-01 to 2025-10
+    value: 3
+  caveat: About 8 ECI points; widened slightly, not closing. UK AISI gives 4-7 months and Epoch's cyber index 6-7
+    months.
+  source:
+    grade: sourced
+    detail: 'Epoch AI: Open-closed ECI gap'
+    reference: https://epoch.ai/data-insights/open-closed-eci-gap
+    retrieved: '2027-01-01'
+    published: 2026-05
+    needs_review: true
+- id: openrouter_cn_tokens
+  region: china
+  metric: 'Tokens processed on OpenRouter by Chinese models, one week (US models: 14.2)'
+  value: 62.22
+  value_unit: trillion tokens/week
+  period: 2026-09-21 to 09-27
+  previous:
+  - period: 2026-02-09 to 02-15
+    value: 4.12
+  caveat: OpenRouter is a small price-sensitive developer channel; open models were 78% of tokens there but only
+    about a quarter of spend (FourWeekMBA).
+  source:
+    grade: sourced
+    detail: 'China Daily HK: China Daily HK 2026-09-29'
+    reference: https://www.chinadailyhk.com/article/640290
+    retrieved: '2027-01-01'
+    published: '2026-09-29'
+    needs_review: true
+- id: humanoid_h1_2026
+  region: global
+  metric: Humanoid robot shipments, half year (Smart Analytics Global)
+  value: 19100
+  value_unit: units
+  period: 2026-H1
+  previous:
+  - period: 2025-H1
+    value: 5100
+  caveat: Counterpoint counts over 22,000 with a lower Chinese share (86%); definitions differ and many units go
+    to research, rental and demonstrations.
+  source:
+    grade: sourced
+    detail: 'TechRepublic: Humanoid Robot Shipments Surge 272% as Chinese Vendors Capture 97% Share'
+    reference: https://techrepublic.com/article/news-humanoid-robot-shipments-chinese-vendors
+    retrieved: '2027-01-01'
+    published: 2026-08
+    needs_review: true
+- id: ifr_installs
+  region: global
+  metric: Industrial robot installations (IFR)
+  value: 603307
+  value_unit: units
+  period: '2025'
+  previous:
+  - period: '2024'
+    value: 542000
+  caveat: IFR forecasts 655,000 for 2026 (+9%); growth follows four years flat at about 550,000, so no AI-style
+    acceleration.
+  source:
+    grade: sourced
+    detail: 'IFR: Executive Summary World Robotics 2026 - Industrial Robots'
+    reference: https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf
+    retrieved: '2027-01-01'
+    published: '2026-09-24'
+    needs_review: true
+- id: math_imo_ai_score
+  region: global
+  metric: Best AI score at International Mathematical Olympiad, points out of 42
+  value: 42
+  value_unit: points of 42
+  period: 2026-07
+  previous:
+  - period: '2025'
+    value: 35
+  caveat: Most scores are developer-announced; reports differ on how many systems reached 42/42 (Huawei and Xiaohongshu
+    in most reports, more in others). The metric is now at its ceiling.
+  source:
+    grade: sourced
+    detail: 'AFP via The Standard: AI catches up with humans to score 100pc at top maths contest'
+    reference: https://www.standardmedia.co.ke/health/sci-tech/article/2001553533/ai-catches-up-with-humans-to-score-100pc-at-top-maths-contest
+    retrieved: '2027-01-01'
+    published: 2026-07
+    needs_review: true
+- id: math_riemann
+  region: global
+  metric: Millennium problem claim
+  period: 2026-11
+  finding: Alpoge, working with Claude, released a Lean proof of the Riemann hypothesis and GRH for Dirichlet L-functions
+    on 20 Nov 2026; Lean FRO and the Mathlib Initiative stated on 21 Nov that statement and formal proof are correct.
+    No human-readable proof accompanied it.
+  caveat: Machine-certified, not journal-refereed; the Association for Human Mathematics says no human can yet claim
+    to understand it. Division of labour between Alpoge and Claude undisclosed.
+  source:
+    grade: sourced
+    detail: 'The Next Web: Lean and Mathlib certify Alpoge''s Claude-assisted Riemann hypothesis proof'
+    reference: https://thenextweb.com/news/lean-mathlib-certify-riemann-hypothesis-proof-alpoge-claude
+    retrieved: '2027-01-01'
+    published: 2026-11
+    needs_review: true
+- id: math_erdos_formal_agent
+  region: global
+  metric: Open Erdos problems autonomously resolved by best DeepMind formal-proof agent out of 353 attempted
+  value: 9
+  value_unit: problems of 353
+  period: 2026-05
+  caveat: About 2.5% hit rate; cost a few hundred USD per problem; also proved 44 of 492 OEIS conjectures. Developer-authored.
+  source:
+    grade: sourced
+    detail: 'arXiv: Advancing Mathematics Research with AI-Driven Formal Proof Search'
+    reference: https://arxiv.org/abs/2605.22763
+    retrieved: '2027-01-01'
+    published: '2026-05-21'
+- id: openalex
+  region: global
+  value: 9.66
+  value_unit: '% of core-journal works'
+  period: 2026 Jan-Sep
+  finding: Series in disciplines.json
+  source:
+    grade: observed
+    detail: 'OpenAlex: Works grouped by primary topic field'
+    reference: https://api.openalex.org/works
+    retrieved: '2027-01-01'
+- id: phys_theophyseval
+  region: global
+  metric: Best agent accuracy on 50 unpublished research-level theoretical physics problems (GPT-6-Astra in Codex)
+  value: 98
+  value_unit: '%'
+  period: 2026-10
+  caveat: Under USD 3 per problem; problems have checkable answers, and the authors explicitly discuss the 'current
+    lack of agent-led breakthroughs in theoretical physics'.
+  source:
+    grade: sourced
+    detail: 'arXiv: TheoPhysEval: Assessing AI agents at autonomous theoretical physics problem solving'
+    reference: https://arxiv.org/abs/2610.16733
+    retrieved: '2027-01-01'
+    published: '2026-10-09'
+- id: chem_sim2bench_gap
+  region: global
+  metric: LLM agent success on comparable optimization tasks on physical lab hardware
+  value: 7
+  value_unit: '%'
+  period: 2026-12
+  caveat: Versus 87% in simulation (separate condition, not an earlier period); nine models, 4,303 real experiments;
+    no model diagnosed an instrument fault.
+  source:
+    grade: sourced
+    detail: 'arXiv: AI Scientists'' Last Exam: Nature as the Last Verifier'
+    reference: https://arxiv.org/abs/2612.09490
+    retrieved: '2027-01-01'
+    published: '2026-12-06'
+- id: chem_alab_nasicon
+  region: us
+  metric: Promising NASICON compositions identified in 78 autonomous A-Lab trials
+  value: 18
+  value_unit: compositions in 78 trials
+  period: 2026-09
+  caveat: Substitution within a known structure family, not new material classes; only two were fast conductors.
+  source:
+    grade: sourced
+    detail: 'arXiv: Optimization of multicomponent NASICON fast ionic conductors in a self-driving laboratory'
+    reference: https://arxiv.org/abs/2609.29344
+    retrieved: '2027-01-01'
+    published: '2026-09-24'
+- id: bio_vcbench
+  region: global
+  metric: Virtual cell models versus simple baselines
+  period: 2026-04
+  finding: Across nine virtual-cell models tested on unseen cell lines, donors and perturbations, complex models
+    do not consistently surpass simple linear baselines; perturbation-specific effects remain hard to recover.
+  caveat: Independent benchmark; later 2026 preprints claim gains over linear baselines (e.g. arXiv 2612.33491),
+    so the picture is contested.
+  source:
+    grade: sourced
+    detail: 'arXiv: VCBench: Benchmarking virtual cell models for in-the-wild perturbation response'
+    reference: https://arxiv.org/abs/2604.27646
+    retrieved: '2027-01-01'
+    published: '2026-04-30'
+- id: med_kenya_rct
+  region: other:Kenya
+  metric: Treatment failure with LLM decision support in cluster-randomised trial (adjusted OR 0.77, 95% CI 0.55-1.08,
+    P=0.13)
+  value: 2.2
+  value_unit: '%'
+  period: 2025-04/2025-07
+  caveat: Control arm 2.0%; null on patient outcome (about 9,300 analysed) although documentation and treatment
+    plans improved; trial underpowered for rare events.
+  source:
+    grade: sourced
+    detail: 'University of Oxford / Nature Medicine: LLM clinical decision support cluster-randomised trial, Kenya'
+    reference: https://www.tropicalmedicine.ox.ac.uk/publication/2440047
+    retrieved: '2027-01-01'
+    published: '2026-06-26'
+    needs_review: true
+- id: med_masai_interval
+  region: eu
+  metric: Interval cancers per 1,000 women with AI-supported mammography (MASAI, 105,934 randomised)
+  value: 1.55
+  value_unit: per 1000 women
+  period: 2026-01
+  caveat: Control 1.76 (82 vs 93 cases); non-inferiority design with overlapping CIs; one country, one AI system.
+    Interim analysis showed 44% less reading workload.
+  source:
+    grade: sourced
+    detail: 'ASCO Post / Lancet 2026;407:505-514: Randomized Trial Shows AI-Supported Mammography Improves Sensitivity
+      and Lowers Interval Cancer Rate'
+    reference: https://ascopost.com/articles/2026/02-february/randomized-trial-shows-ai-supported-mammography-improves-sensitivity-and-lowers-interval-cancer-rate/
+    retrieved: '2027-01-01'
+    published: 2026-02
+    needs_review: true
+- id: fda_ai_devices_2026_ytd
+  region: us
+  metric: AI-enabled medical devices authorised by FDA, January-September
+  value: 276
+  value_unit: devices
+  period: 2026-01/2026-09
+  caveat: Secondary source; its headline says growth slowed from 51% in 2025 to 7% in 2026 YTD; partial year and
+    listing lag can understate 2026.
+  source:
+    grade: sourced
+    detail: 'FourWeekMBA (citing FDA list): FDA AI Device Clearances Grew 51% Last Year. This Year: 7%'
+    reference: https://fourweekmba.com/ai-fda-ai-device-clearances-grew-51-last-year-this-year-7/
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: wx_aifs_gain
+  region: eu
+  metric: Medium-range error reduction of AIFS Single/ENS relative to IFS control/ensemble, typical range
+  low: 5
+  high: 15
+  value_unit: '%'
+  period: '2025'
+  caveat: Operator's own verification; tropical cyclone position errors are also reduced, but intensity errors are
+    generally larger.
+  source:
+    grade: sourced
+    detail: 'ECMWF: Newsletter 187: Forecast performance 2025'
+    reference: https://www.ecmwf.int/en/newsletter/187/news/forecast-performance-2025
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: wx_records
+  region: global
+  metric: AI weather models on record-breaking extremes
+  period: '2026'
+  finding: A Science Advances study found ECMWF's physics-based HRES consistently outperformed GraphCast, Pangu-Weather
+    and FuXi on record-breaking heat, cold and wind events in 2020.
+  caveat: Tests first-generation (2022-23) deterministic models, not AIFS v2, GenCast or FGN; publication month
+    approximate.
+  source:
+    grade: sourced
+    detail: 'Carbon Brief: Traditional models still ''outperform AI'' for extreme weather forecasts'
+    reference: https://carbonbrief.org/traditional-models-still-outperform-ai-for-extreme-weather-forecasts
+    retrieved: '2027-01-01'
+    published: 2026-05
+    needs_review: true
+- id: cs_neurips_subs
+  region: global
+  metric: NeurIPS main track valid submissions
+  value: 30709
+  value_unit: submissions
+  period: '2026'
+  previous:
+  - period: '2025'
+    value: 21575
+  caveat: Volume reflects field growth and resubmission as well as AI assistance.
+  source:
+    grade: sourced
+    detail: 'NeurIPS: Reflections on the NeurIPS 2026 Main Track Review Process'
+    reference: https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/
+    retrieved: '2027-01-01'
+    published: '2026-12-04'
+    needs_review: true
+- id: cs_mlreplicate
+  region: global
+  metric: Share of automatically accepted AI-written manuscripts whose reviews contained fabricated or unsupported
+    claims (MLReplicate, 6 systems)
+  value: 59
+  value_unit: '%'
+  period: 2026-05
+  caveat: Abstract wording is '59% of accepted automated reviews'; automated review accepted 10 of 37, while humans
+    found flaws across all systems.
+  source:
+    grade: sourced
+    detail: 'arXiv: MLReplicate: Benchmarking Autonomous Research Systems for ML Reproducibility'
+    reference: https://arxiv.org/abs/2605.16616
+    retrieved: '2027-01-01'
+    published: '2026-05-15'
+- id: eng_cad_bench
+  region: global
+  metric: Best overall mean task reward on Parametric CAD Bench v3 (100 tasks; Claude Code with Opus 5.5)
+  value: 61.03
+  value_unit: '%'
+  period: '2026-09-24'
+  caveat: Continuous reward, not task success; drawing-to-CAD scores far higher (84.66%) than the overall mean.
+  source:
+    grade: sourced
+    detail: 'arXiv: Parametric CAD Bench v3'
+    reference: https://arxiv.org/abs/2611.02659
+    retrieved: '2027-01-01'
+    published: '2026-11-02'
+- id: eng_mature_scaled
+  region: other:US, UK and Germany
+  metric: 'Same survey: organisations with mature, scaled AI programmes (reported as less than 10%)'
+  value: 10
+  value_unit: '%'
+  period: 2026-02
+  caveat: Upper bound ('less than 10%'); only 8% routinely let AI make autonomous pass/fail decisions at design
+    gates.
+  source:
+    grade: sourced
+    detail: 'SimScale: State of Engineering AI 2026'
+    reference: https://explore.simscale.com/hubfs/resources/reports/state-of-engineering-ai-2026.pdf
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: soc_repro_llm
+  region: global
+  metric: Behavioural/social studies where LLM reanalysis reached the original qualitative conclusion (of 169 viable
+    from 180)
+  value: 80
+  value_unit: '%'
+  period: 2026-06
+  caveat: Only 24% recovered the effect size within 0.05 d; in the overlap subset humans scored 28% and LLM 40%
+    on that criterion.
+  source:
+    grade: sourced
+    detail: 'arXiv: Automated reproducibility assessments in the social and behavioral sciences using LLMs'
+    reference: https://arxiv.org/abs/2606.13670
+    retrieved: '2027-01-01'
+    published: '2026-06-11'
+- id: soc_pew_silicon
+  region: us
+  metric: Mean absolute difference between AI 'digital twin' and human survey estimates across nearly 300 questions
+  value: 12
+  value_unit: percentage points
+  period: 2026-09
+  caveat: Used GPT-5.1 and Claude Opus 4.6; later models untested. Pew says it has no plans to use AI respondents.
+  source:
+    grade: sourced
+    detail: 'Pew Research Center: Can AI Stand In for Human Survey-Takers? Not Really'
+    reference: https://www.pewresearch.org/data-labs/2026/09/30/can-ai-stand-in-for-human-survey-takers-not-really.md
+    retrieved: '2027-01-01'
+    published: '2026-09-30'
+    needs_review: true
+- id: hum_scholar_scepticism
+  region: global
+  metric: Arts and humanities researchers' attitude to AI
+  period: '2026'
+  finding: Oxford University Press's survey of 2,606 researchers suggests a greater proportion of AI sceptics in
+    arts and humanities, with scientists more likely to use AI regularly.
+  caveat: Conflicts with Springer Nature's finding that humanities and social science researchers were more enthusiastic
+    about AI-assisted publishing; no discipline percentages seen.
+  source:
+    grade: sourced
+    detail: 'Times Higher Education: Researchers ''not fully disclosing'' AI use, OUP survey reveals'
+    reference: https://www.timeshighereducation.com/news/researchers-not-fully-disclosing-ai-use-oup-survey-reveals
+    retrieved: '2027-01-01'
+    published: 2026-09
+    needs_review: true
+- id: jb_agents_weekly
+  region: global
+  metric: 'JetBrains: professional developers using AI coding agents at work at least weekly (n>15,000, May-Jul
+    2026)'
+  value: 90
+  value_unit: '%'
+  period: 2026-05/07
+  caveat: JetBrains sells developer tools; 68% report daily use. Higher than the Stack Overflow estimate.
+  source:
+    grade: sourced
+    detail: 'JetBrains Research: AI coding agent adoption 2026'
+    reference: https://blog.jetbrains.com/research/2026/08/ai-coding-agent-adoption-2026/
+    retrieved: '2027-01-01'
+    published: '2026-08-18'
+    needs_review: true
+- id: nber_agents_commits
+  region: global
+  metric: 'Demirer, Musolff and Yang: cumulative effect on commits after autonomous coding-agent adoption (>100,000
+    GitHub developers, event study)'
+  value: 180
+  value_unit: '%'
+  period: to 2026
+  caveat: Observational. Autocomplete 40%, interactive agents 140%; gains shrink downstream at review and release.
+  source:
+    grade: sourced
+    detail: 'NBER: Working paper 35275'
+    reference: https://www.nber.org/system/files/working_papers/w35275/w35275.pdf
+    retrieved: '2027-01-01'
+    published: 2026-05
+    needs_review: true
+- id: metr_2026_update
+  region: us
+  metric: 'METR follow-up: change in task time for returning developers (negative = faster; CI -38 to +9)'
+  value: -18
+  value_unit: '%'
+  period: 2025-08 onwards
+  caveat: The -18% and CI came from a secondary summary. CI includes zero and METR calls the data an unreliable
+    signal because developers refused to work without AI.
+  source:
+    grade: sourced
+    detail: 'METR: Uplift update'
+    reference: https://metr.org/blog/2026-02-24-uplift-update/
+    retrieved: '2027-01-01'
+    published: '2026-02-24'
+    needs_review: true
+- id: census_btos
+  region: us
+  value: 24.7
+  value_unit: '% of employer firms using AI in any business function'
+  period: two weeks from 2026-11-30
+  finding: 17.3% in the cycle starting 2025-11-17; series in official.json
+  caveat: Question reworded in October 2026; standard error about 0.3
+  source:
+    grade: observed
+    detail: '美国普查局 BTOS: National.xlsx and Sector.xlsx'
+    reference: https://www.census.gov/hfp/btos/downloads/
+    retrieved: '2027-01-01'
+- id: evident_new_use_cases
+  region: global
+  metric: 'Evident: new AI use cases announced by 50 index banks in the quarter'
+  value: 93
+  value_unit: count
+  period: 2026-Q2
+  caveat: Up 45% on the previous quarter; public announcements only. 16 of 50 banks now quantify group-wide AI value.
+  source:
+    grade: sourced
+    detail: 'Evident Insights: AI Use Case Trends in Banking Q2 2026'
+    reference: https://evidentinsights.com/insights/banking-use-case-trends-q2-2026/
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: jpm_efficiencies
+  region: us
+  metric: JPMorgan identified efficiencies, only partly AI-related
+  value: 0.6
+  value_unit: USD bn
+  period: 2026-02
+  caveat: Conflicts with a USD 2bn AI savings figure attributed to Dimon by another outlet.
+  source:
+    grade: sourced
+    detail: 'Zacks: JPMorgan tops AI rankings again: can its spending boost returns?'
+    reference: https://www.zacks.com/stock/news/3001953/jpmorgan-tops-ai-rankings-again-can-its-spending-boost-returns
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: eurostat_api
+  region: eu
+  value: 19.95
+  value_unit: '% of enterprises with 10+ staff'
+  period: '2025'
+  finding: Sector series 2021-2025 in official.json
+  source:
+    grade: observed
+    detail: '欧盟统计局: isoc_eb_ain2'
+    reference: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ain2?format=JSON&geo=EU27_2020&unit=PC_ENT&indic_is=E_AI_TANY
+    retrieved: '2027-01-01'
+- id: scribe_rct_ucla
+  region: us
+  metric: Change in time-in-note vs usual care, Nabla arm (RCT, 238 outpatient physicians, 14 specialties)
+  value: -9.5
+  value_unit: '%'
+  period: '2025'
+  caveat: Single system; HealthDay snippet reports significance for Nabla (P=0.02) only; occasional inaccuracies
+    noted.
+  source:
+    grade: sourced
+    detail: 'NEJM AI / UCLA (via HealthDay): Ambient AI Scribes in Clinical Practice: A Randomized Trial'
+    reference: https://pubmed.ncbi.nlm.nih.gov/41497288/
+    retrieved: '2027-01-01'
+    published: 2025-11
+    needs_review: true
+- id: med_aidrug_ph2
+  region: global
+  metric: Phase II progression rate of AI-derived drug candidates (7 of 25)
+  value: 28
+  value_unit: '%'
+  period: to 2026
+  caveat: 'Benchmark 32%, so no advantage. Conflicts with Oliver Wyman 45% (next-phase definition) and with a 129-asset
+    analysis giving 19.5%. Same audit: Phase I success 71% (35/49) vs 54% industry median.'
+  source:
+    grade: sourced
+    detail: 'MDPI: Independent audit of 107 AI-derived clinical candidates'
+    reference: https://mdpi.com/3042-6723/1/4/23
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: ai_drug_deals_h1_2026
+  region: global
+  metric: Headline value of AI drug-discovery partnerships, H1 2026 (DealForma)
+  value: 45.9
+  value_unit: USD bn
+  period: 2026-H1
+  caveat: Only USD 1.9bn was upfront; Q1 USD 35.8bn (38 deals) vs Q2 USD 10.1bn (32 deals), i.e. a slowdown within
+    the half; attribution of snippet to this page is probable, not confirmed.
+  source:
+    grade: sourced
+    detail: 'DealForma (via Clinical Leader guest column): The Pharma R&D AI Sourcing Map: Partnerships, Concentration,
+      Inflection'
+    reference: https://www.clinicalleader.com/doc/the-pharma-r-d-ai-sourcing-map-partnerships-concentration-inflection-0001
+    retrieved: '2027-01-01'
+    published: '2026-11-09'
+    needs_review: true
+- id: deloitte_mfg_usecases_scaled
+  region: global
+  metric: Share of manufacturers' AI use cases that are scaled (84% report measurable value)
+  value: 20
+  value_unit: '%'
+  period: '2026'
+  caveat: n of about 140; self-reported value; sample likely skews to large European firms.
+  source:
+    grade: sourced
+    detail: 'Deloitte: AI in Manufacturing'
+    reference: https://www.deloitte.com/ch/en/Industries/industrial-construction/perspectives/ai-in-manufacturing.html
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: pdm_evidence_gap
+  region: global
+  metric: Measured downtime reduction from AI predictive maintenance
+  value_unit: n/a
+  period: '2026'
+  finding: No independent 2026 measured study found. Claims range from 15% (Deloitte-attributed) to 30-50% (vendor
+    guides, Siemens-attributed) to 90-95% (vendor outlier); do not use as a point estimate.
+  caveat: Absence in one search is not proof of absence.
+  source:
+    grade: sourced
+    detail: 'Multiple vendors/trade press: Predictive maintenance case studies (search set)'
+    reference: https://www.plantservices.com/roundup/article/55339354/top-5-predictive-maintenance-case-studies-from-plant-services-in-2025
+    retrieved: '2027-01-01'
+    published: '2025'
+    needs_review: true
+- id: adobe_ai_traffic_cm
+  region: us
+  metric: Year-on-year growth in AI-referred traffic to US retail sites on Cyber Monday
+  value: 91
+  value_unit: '% YoY'
+  period: '2026-11-30'
+  previous:
+  - period: '2025-12-01'
+    value: 670
+  caveat: Covers clicks from AI services to US retail sites; share of total traffic not disclosed in snippet; low
+    base. Growth decelerated sharply from 670%, though the absolute increase can still be larger. Full 2025 season
+    was +693.4%; 2026 full-season actual not yet published.
+  source:
+    grade: sourced
+    detail: 'Adobe Analytics: U.S. Cyber Monday Hits Record $15.6 Billion Online with AI Traffic to Retail Sites
+      Up 91% YoY'
+    reference: https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record
+    retrieved: '2027-01-01'
+    published: '2026-12-01'
+    needs_review: true
+- id: openai_instant_checkout_failure
+  region: us
+  metric: Walmart conversion for items sold inside ChatGPT Instant Checkout relative to click-through to walmart.com
+  value: 0.33
+  value_unit: ratio
+  period: 2026-03
+  finding: 'OpenAI phased out Instant Checkout in favour of merchant-run app checkout in March 2026: referral works,
+    in-chat purchase did not.'
+  caveat: '''Three times lower'' rendered as 0.33; about 200,000 items; one retailer.'
+  source:
+    grade: sourced
+    detail: 'Search Engine Land (citing Wired): Walmart: ChatGPT checkout converted worse'
+    reference: https://searchengineland.com/walmart-chatgpt-checkout-converted-worse-472071
+    retrieved: '2027-01-01'
+    published: 2026-03
+    needs_review: true
+- id: hepi_assess
+  region: other:UK
+  metric: 'HEPI/Savanta: full-time undergraduates using generative AI for assessed work (n=1,054)'
+  value: 94
+  value_unit: '%'
+  period: 2025-12 (2026 edition)
+  previous:
+  - period: 2024 edition
+    value: 53
+  - period: 2025 edition
+    value: 88
+  caveat: 'Saturated: no meaningful room left on this metric.'
+  source:
+    grade: sourced
+    detail: 'HEPI: Student Generative AI Survey 2026'
+    reference: https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/
+    retrieved: '2027-01-01'
+    published: 2026-03
+    needs_review: true
+- id: gallup_teachers
+  region: us
+  metric: 'Gallup: K-12 educators who used AI tools for work in the school year (n=1,952; "about three in five")'
+  value: 60
+  value_unit: '%'
+  period: 2025-26 school year
+  previous:
+  - period: 2024-25 school year
+    value: 60
+  caveat: 'Same as the 2024-25 figure: a plateau, though the samples (teachers vs educators) may differ.'
+  source:
+    grade: sourced
+    detail: 'Gallup: Teachers using AI say it frees up time for what matters most'
+    reference: https://news.gallup.com/poll/715364/teachers-using-say-frees-up-time-for-what-matters-most.aspx
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: khanmigo_rct
+  region: us
+  metric: 'Khanmigo two-year cluster RCT, 18 Tennessee middle schools: maths gain per school year'
+  low: 0.06
+  high: 0.08
+  value_unit: SD
+  period: 2024-2026 (approx.)
+  caveat: Authors say the gain is similar to the same platform without AI; students used the tutor rarely. Trial
+    dates approximate.
+  source:
+    grade: sourced
+    detail: 'NBER: One Click Away: AI Tutoring with Khanmigo in a Two-Year School Experiment'
+    reference: https://www.nber.org/papers/w35620
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: tr_orgwide
+  region: global
+  metric: 'Thomson Reuters: professional-services organisations using AI organisation-wide (n>1,500, 27 countries)'
+  value: 40
+  value_unit: '%'
+  period: '2026'
+  previous:
+  - period: '2025'
+    value: 22
+  caveat: Vendor of AI tools; only 15% use agentic AI.
+  source:
+    grade: sourced
+    detail: 'Thomson Reuters Institute: 2026 AI in Professional Services Report'
+    reference: https://www.thomsonreuters.com/en/institute/reports/2026-ai-in-professional-services-report
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: tr_roi
+  region: global
+  metric: 'Thomson Reuters: respondents whose organisation tracks ROI of AI tools'
+  value: 18
+  value_unit: '%'
+  period: '2026'
+  caveat: Shows adoption running ahead of measurement.
+  source:
+    grade: sourced
+    detail: 'Thomson Reuters Institute: AI in Professional Services Report 2026'
+    reference: https://www.thomsonreuters.com/en-us/posts/technology/ai-in-professional-services-report-2026
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: halluc_cases_us
+  region: us
+  metric: 'Charlotin database: US cases involving AI-hallucinated authority (about 720 federal + 340 state)'
+  value: 1060
+  value_unit: count
+  period: 2026-06
+  previous:
+  - period: 2025-10
+    value: 342
+  caveat: Only detected cases. Another result suggests the pace of new cases eased in late 2025.
+  source:
+    grade: sourced
+    detail: 'UNC Law Library: Handling Hallucinations: A Reflection on the Last Three Years'
+    reference: https://library.law.unc.edu/2026/06/handling-hallucinations-a-reflection/
+    retrieved: '2027-01-01'
+    published: 2026-06
+    needs_review: true
+- id: graphite_articles
+  region: global
+  metric: 'Graphite: new English-language web articles primarily AI-generated (55,400 Common Crawl articles)'
+  value: 49.9
+  value_unit: '%'
+  period: 2026-Q1
+  previous:
+  - period: 2024-11
+    value: 50.3
+  - period: 2025-Q4
+    value: 50.9
+  caveat: Plateau around half since early 2025; depends on AI detectors.
+  source:
+    grade: sourced
+    detail: 'Axios: AI hasn''t overtaken human writers online'
+    reference: https://axios.com/2026/05/15/human-vs-ai-written-articles
+    retrieved: '2027-01-01'
+    published: '2026-05-15'
+    needs_review: true
+- id: deezer_streams
+  region: global
+  metric: 'Deezer: AI-generated tracks as share of total streams'
+  low: 1
+  high: 3
+  value_unit: '%'
+  period: 2026-04
+  caveat: 'Supply is not demand: 44-50% of uploads but 1-3% of listening, and most of those streams were flagged
+    fraudulent (up to 85% in 2025).'
+  source:
+    grade: sourced
+    detail: 'Deezer: AI-generated tracks now represent 44% of all new uploaded music'
+    reference: https://newsroom-deezer.com/2026/04/ai-generated-tracks-represent-44-of-new-uploaded-music/
+    retrieved: '2027-01-01'
+    published: 2026-04
+    needs_review: true
+- id: nvidia_telco_budget
+  region: global
+  metric: 'NVIDIA telecom survey: respondents expecting a larger AI budget in the next 12 months (n>1,000)'
+  value: 89
+  value_unit: '%'
+  period: 2025-09/11 (2026 edition)
+  previous:
+  - period: 2025 edition
+    value: 65
+  caveat: Vendor survey; only about a quarter of respondents are operators.
+  source:
+    grade: sourced
+    detail: 'NVIDIA: Survey Reveals AI Advances in Telecom'
+    reference: https://blogs.nvidia.com/blog/ai-in-telco-survey-2026
+    retrieved: '2027-01-01'
+    published: '2026-02-19'
+    needs_review: true
+- id: ct_smart_revenue
+  region: china
+  metric: China Telecom "intelligent" revenue
+  value: 31.1
+  value_unit: CNY bn
+  period: 2026-H1
+  caveat: Up only 7.1% year on year while total revenue fell 3.9% and profit 14.9%; page attribution among several
+    search results not confirmed.
+  source:
+    grade: sourced
+    detail: 'C114 (reporting interim results): 中国电信 2026 中期业绩'
+    reference: https://m.c114.com.cn/w117-1316033.html
+    retrieved: '2027-01-01'
+    published: '2026-08-20'
+    needs_review: true
+- id: waymo_weekly_rides
+  region: us
+  metric: Waymo paid rides per week
+  value: 925000
+  value_unit: rides/week
+  period: 2026-12
+  previous:
+  - period: 2023-02 (approx.)
+    value: 10000
+  - period: 2024-05
+    value: 50000
+  - period: 2024-08
+    value: 100000
+  - period: 2025-02
+    value: 200000
+  - period: 2025-04
+    value: 250000
+  - period: 2026-03
+    value: 500000
+  caveat: The December post says "rides"; the March figure was "paid rides". Missed its target of 1 million by year-end
+  source:
+    grade: sourced
+    detail: 'Waymo: 2026 Year in Review'
+    reference: https://waymo.com/blog/2026/12/2026-year-in-review/
+    retrieved: '2027-01-01'
+    published: 2026-12
+    needs_review: true
+- id: apollo_go_q2_2026
+  region: china
+  metric: Apollo Go fully driverless operational rides per quarter, Q2 (about)
+  value: 1.0
+  value_unit: million rides
+  period: 2026-Q2
+  previous:
+  - period: 2025-Q2
+    value: 2.2
+  - period: 2025-Q3
+    value: 3.0
+  - period: 2026-Q1
+    value: 3.2
+  caveat: Fall attributed to 'operational adjustments in certain domestic cities due to regulatory considerations';
+    Q3 2026 total ride count was not disclosed in any result found.
+  source:
+    grade: sourced
+    detail: 'Baidu (Q2 2026 call/summary): Baidu (BIDU) Q2 2026 Earnings Call Transcript'
+    reference: https://www.webull.com/news/15426688205497344
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: waymo_safety
+  region: us
+  metric: Reduction in injury-causing crashes vs human benchmark, rider-only miles
+  value: 84
+  value_unit: '%'
+  period: cumulative to 2026-09
+  previous:
+  - period: 2026-06
+    value: 82
+  caveat: Company analysis over 339.1m miles (latest peer-reviewed version covers 56.7m); NHTSA/NTSB probes on school
+    buses and a recall of 3,067 vehicles ran in parallel. Austin ISD logged 23 illegal school-bus passes by Jan
+    2026.
+  source:
+    grade: sourced
+    detail: 'Waymo Safety Impact Hub: Waymo Safety Impact'
+    reference: https://waymo.com/safety/impact
+    retrieved: '2027-01-01'
+    published: 2026-12
+    needs_review: true
+- id: capgemini_utilities
+  region: global
+  metric: Share of utilities deploying AI today (Capgemini)
+  value: 24
+  value_unit: '%'
+  period: '2026'
+  caveat: Exact title and sample not seen; conflicts with Cisco's 62%.
+  source:
+    grade: sourced
+    detail: 'Capgemini: [exact title not seen] Capgemini utilities AI survey'
+    reference: https://www.capgemini.com/au-en/?p=550428
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: mckinsey_farmers_genai
+  region: global
+  metric: Share of farmers worldwide using gen AI for farm-related tasks (Global Farmer Insights 2026)
+  value: 17
+  value_unit: '%'
+  period: '2026'
+  caveat: Only 4% pay for it (11% in the US); sample skews to commercial farms.
+  source:
+    grade: sourced
+    detail: 'McKinsey: Global Farmer Insights 2026'
+    reference: https://www.mckinsey.com/industries/agriculture/our-insights/global-farmer-insights
+    retrieved: '2027-01-01'
+    published: 2026-09
+    needs_review: true
+- id: deere_herbicide_savings
+  region: us
+  metric: Average reduction in non-residual herbicide use with See & Spray (nearly)
+  value: 50
+  value_unit: '%'
+  period: 2025 season
+  previous:
+  - period: '2024'
+    value: 59
+  caveat: 'Lower than 2024; 2024 figure covers corn, soy and cotton trials so bases differ; independent trials:
+    Arkansas 43-59%, Iowa State 76%; depends on weed pressure.'
+  source:
+    grade: sourced
+    detail: 'John Deere: See & Spray Technology Across 5 Million Acres'
+    reference: https://www.deere.com/en/news/all-news/see-spray-technology-across-5-million-acres/
+    retrieved: '2027-01-01'
+    published: '2025-11-04'
+    needs_review: true
+- id: rics_construction_regular_use
+  region: global
+  metric: Share of construction respondents whose organisation uses AI regularly
+  value: 19
+  value_unit: '%'
+  period: '2026'
+  previous:
+  - period: '2025'
+    value: 12
+  caveat: Professional-body membership sample; snippet does not confirm whether 12 to 19 refers to construction
+    only or both sectors; 39% in early pilots; 45% reported no AI in 2025 and that fell by over a third.
+  source:
+    grade: sourced
+    detail: 'RICS: AI in Commercial Property and Construction Report 2026'
+    reference: https://www.rics.org/news-insights/ai-in-commercial-property-and-construction-report-2026
+    retrieved: '2027-01-01'
+    published: 2026-08
+    needs_review: true
+- id: jll_goals_achieved
+  region: global
+  metric: Share of corporate real estate occupiers that achieved all AI programme goals (about 90% piloting)
+  value: 5
+  value_unit: '%'
+  period: '2025'
+  caveat: '47% achieved two to three goals; 2026 investor survey (different sample): 80% report tangible benefits,
+    43% struggle to reach goals.'
+  source:
+    grade: sourced
+    detail: 'JLL: Real estate''s AI reality check: 90% of companies piloting, only 5% achieved all AI goals'
+    reference: https://www.jll.com/en-ca/newsroom/real-estates-ai-reality-check-companies-piloting-only-achieved-all-ai-goals
+    retrieved: '2027-01-01'
+    published: '2025-10-28'
+    needs_review: true
+- id: us_ai_inventory
+  region: us
+  metric: 'US federal AI use-case inventory: total reported use cases'
+  value: 3611
+  value_unit: count
+  period: '2025'
+  previous:
+  - period: '2024'
+    value: 2133
+  caveat: Reporting rules changed (OMB M-25-21), sources disagree on agency count (41 vs 56). Title paraphrased.
+    No 2026 inventory yet.
+  source:
+    grade: sourced
+    detail: 'CDT: Analysis of the 2025 federal AI use case inventories'
+    reference: https://cdt.org/?p=11461
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: cn_gov_bids
+  region: china
+  metric: Government-sector large-model tender wins, growth in number of projects
+  value: 593
+  value_unit: '%'
+  period: '2025'
+  caveat: From a low base; disclosed value rose 275%, so average project size fell.
+  source:
+    grade: sourced
+    detail: 'China News: 政务大模型应用提速 “AI+治理”成新焦点'
+    reference: https://www.chinanews.com.cn/cj/2026/01-16/10553026.shtml
+    retrieved: '2027-01-01'
+    published: '2026-01-16'
+    needs_review: true
+- id: dawg_request_fy27
+  region: us
+  metric: FY2027 budget request for Defense Autonomous Warfare Group (DAWG)
+  value: 54.6
+  value_unit: USD bn
+  period: FY2027 request
+  previous:
+  - period: FY2026
+    value: 0.226
+  caveat: 'Request, not appropriation: USD 53.6bn depends on a reconciliation bill reported as stalled in December
+    2026.'
+  source:
+    grade: sourced
+    detail: 'DefenseScoop: DOD plans largest-ever investment in drones, anti-drone weapons'
+    reference: https://defensescoop.com/2026/04/21/dod-plans-largest-ever-investment-drones-anti-drone-weapons/
+    retrieved: '2027-01-01'
+    published: '2026-04-21'
+    needs_review: true
+- id: genai_mil_users
+  region: us
+  metric: Cumulative GenAI.mil users (376 million prompts since Dec 2025 launch)
+  value: 2.0
+  value_unit: million users
+  period: 2026-12
+  previous:
+  - period: early 2026
+    value: 1.1
+  - period: 2026-06
+    value: 1.5
+  - period: 2026-09
+    value: 1.7
+  caveat: Out of 3-3.5 million personnel; about 600,000 'power users'; points mix 'ever used' and 'using'. The same
+    DoD review leaves effect on productivity, work quality and cost unclear.
+  source:
+    grade: sourced
+    detail: 'Military Times / Defense News: Pentagon embraces generative AI but results remain unclear, review says'
+    reference: https://www.militarytimes.com/news/2026/12/21/pentagon-embraces-generative-ai-but-results-remain-unclear/
+    retrieved: '2027-01-01'
+    published: '2026-12-21'
+    needs_review: true
+- id: genai_mil_outcome
+  region: us
+  metric: Review of GenAI.mil outcomes
+  period: 2026-12
+  finding: Nearly 2 million users and 300 million queries, but the review found it unclear whether productivity
+    or work quality improved.
+  caveat: Press account of the review.
+  source:
+    grade: sourced
+    detail: 'Military Times: Pentagon embraces generative AI but results remain unclear, review says'
+    reference: https://www.militarytimes.com/news/2026/12/21/pentagon-embraces-generative-ai-but-results-remain-unclear/
+    retrieved: '2027-01-01'
+    published: '2026-12-21'
+    needs_review: true
+- id: us_prod_q3_2026_yoy
+  region: us
+  metric: Nonfarm business labor productivity, change from same quarter a year earlier
+  value: 2.4
+  value_unit: '%'
+  period: 2026-Q3
+  caveat: Year-on-year growth is below the 3.0 annual average BLS reported for 2024, so the strong quarter is not
+    yet an acceleration.
+  source:
+    grade: sourced
+    detail: 'BLS: Productivity and Costs, Third Quarter 2026, Revised'
+    reference: https://www.bls.gov/news.release/archives/prod2_12082026.htm
+    retrieved: '2027-01-01'
+    published: '2026-12-08'
+    needs_review: true
+- id: firm_exec_prod_effect_3y
+  region: other:multi-country
+  metric: 'Executives report: effect of AI on annual labour productivity growth over the last 3 years (about 9000
+    executives, summer 2026 survey)'
+  value: 0.2
+  value_unit: percentage points per year
+  period: 2023-2026
+  caveat: Self-reported; the same executives expect 0.6 per year over the next three years. Essentially no net employment
+    effect reported.
+  source:
+    grade: sourced
+    detail: 'NBER: Firm Data on AI (WP 34836, revised)'
+    reference: https://nber.org/papers/w34836
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: gallup_daily
+  region: us
+  metric: 'Gallup: US employees using AI daily'
+  value: 16
+  value_unit: '%'
+  period: 2026-Q3
+  previous:
+  - period: 2024-Q2
+    value: 4
+  - period: 2025-Q2
+    value: 8
+  - period: 2025-Q3
+    value: 10
+  - period: 2026-Q1
+    value: 13
+  caveat: Self-reported. A "don't know" option was added in 2025-Q3, so earlier points are not strictly comparable.
+  source:
+    grade: sourced
+    detail: 'Gallup: Indicator: Artificial Intelligence'
+    reference: https://www.gallup.com/699797/indicator-artificial-intelligence.aspx
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: canaries_gap_2026
+  region: us
+  metric: Employment gap of workers aged 22-25 in highly AI-exposed occupations versus less-exposed peers (ADP payroll)
+  value: 19
+  value_unit: '% below counterfactual'
+  period: 2026-06
+  previous:
+  - period: 2025-07
+    value: 15
+  caveat: Descriptive not causal; gap shrinks with education controls and some trends predate generative AI; larger
+    in ADP than in national surveys.
+  source:
+    grade: sourced
+    detail: 'Stanford Digital Economy Lab: Canaries in the Coal Mine, August 2026 update'
+    reference: https://digitaleconomy.stanford.edu/news/canariesaug26/
+    retrieved: '2027-01-01'
+    published: '2026-08-12'
+    needs_review: true
+- id: yale_no_effect_2026
+  region: us
+  metric: Yale Budget Lab tracking of occupational mix and AI exposure
+  period: '2026-12-17'
+  finding: No clear sign of an aggregate labour-market effect in data to November 2026
+  caveat: Latest dated update seen is spring 2026; provisional by its own account.
+  source:
+    grade: sourced
+    detail: 'Yale Budget Lab: AI labor market tracker'
+    reference: https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/?tab=current-update
+    retrieved: '2027-01-01'
+    published: '2026-03-19'
+    needs_review: true
+- id: ai_vc_fy2025
+  region: global
+  metric: Venture funding to AI startups, full year (Crunchbase)
+  value: 211
+  value_unit: USD bn
+  period: '2025'
+  previous:
+  - period: '2023'
+    value: 55.6
+  - period: '2024'
+    value: 114
+  caveat: OECD counts 258.7bn (61% of VC) for 2025 with another method; Crunchbase revises history.
+  source:
+    grade: sourced
+    detail: 'Crunchbase News: Big funding trends, end of year 2025'
+    reference: https://news.crunchbase.com/ai/big-funding-trends-charts-eoy-2025/
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: ai_vc_q3_2026
+  region: global
+  metric: Venture funding to AI startups (Crunchbase)
+  value: 102
+  value_unit: USD bn
+  period: 2026-Q3
+  caveat: 64% of 159bn global total; total fell 25% from Q2 though up 53% year on year; few mega-rounds dominate.
+  source:
+    grade: sourced
+    detail: 'Crunchbase News: Q3 2026 global startup funding'
+    reference: https://news.crunchbase.com/venture/q3-2026-global-startup-funding-ai-billion-dollar-rounds-exits-data/
+    retrieved: '2027-01-01'
+    published: 2026-10
+    needs_review: true
+- id: amazon_ttm_fcf_2026q1
+  region: us
+  metric: Amazon trailing twelve-month free cash flow
+  value: 1.2
+  value_unit: USD bn
+  period: 2026-Q1 TTM
+  previous:
+  - period: 2025-Q1 TTM
+    value: 26
+  caveat: FactSet expects FY26 free cash flow near zero or negative for all big five except Alphabet and Microsoft.
+  source:
+    grade: sourced
+    detail: 'The Next Web: Big Tech AI capex free cash flow pressure'
+    reference: https://thenextweb.com/news/big-tech-ai-capex-free-cash-flow-pressure
+    retrieved: '2027-01-01'
+    published: '2026-07-22'
+    needs_review: true
+- id: eu_omnibus_2026
+  region: eu
+  metric: Digital Omnibus on AI, Regulation (EU) 2026/1744
+  period: '2026-07-27'
+  finding: Published 24 July 2026, in force 27 July 2026. Stand-alone (Annex III) high-risk rules move from 2 Aug
+    2026 to 2 Dec 2027; product-embedded high-risk to 2 Aug 2028.
+  caveat: Law-firm summaries, Official Journal text not read; most transparency obligations were not postponed.
+  source:
+    grade: sourced
+    detail: 'White & Case: EU AI Omnibus enters into force, amending the AI Act'
+    reference: https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act
+    retrieved: '2027-01-01'
+    published: 2026-07
+    needs_review: true
+- id: us_state_ai_laws_ncsl
+  region: us
+  metric: State AI bills enacted (NCSL)
+  value: 280
+  value_unit: bills
+  period: 2026 to early Oct
+  previous:
+  - period: '2025'
+    value: 227
+  caveat: 1,539 introduced against 1,262 in 2025; broad definition, only two comprehensive laws (CO SB 189, CT SB
+    5).
+  source:
+    grade: sourced
+    detail: 'NCSL: New trends emerge as states refine AI legislation'
+    reference: https://www.ncsl.org/press-room/details/new-trends-emerge-as-states-refine-ai-legislation
+    retrieved: '2027-01-01'
+    published: 2026-10
+    needs_review: true
+- id: cn_ai_law_2026
+  region: china
+  metric: 'Comprehensive AI law: legislative stage'
+  period: '2026-12-28'
+  finding: First reading at the NPC Standing Committee; six chapters, 81 articles
+  caveat: One source dates the submission 21 December; text not seen; normally three readings before a vote.
+  source:
+    grade: sourced
+    detail: '新华网: 人工智能法草案首次提请审议'
+    reference: https://www.news.cn/20261228/f895464153e04f6c82c9b9446caace8a/c.html
+    retrieved: '2027-01-01'
+    published: 2026-12
+    needs_review: true
+- id: aisi_cyber_doubling_feb2026
+  region: global
+  metric: Doubling time of frontier models 80%-reliability cyber time horizon (2.5M token limit)
+  value: 4.7
+  value_unit: months
+  period: 2026-02
+  previous:
+  - period: 2025-11
+    value: 8
+  caveat: Lower is faster; narrow task suite, now close to saturation; Claude Mythos Preview and GPT-5.5 outperformed
+    the trend.
+  source:
+    grade: sourced
+    detail: 'UK AI Security Institute: How fast is autonomous AI cyber capability advancing?'
+    reference: https://aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing
+    retrieved: '2027-01-01'
+    published: 2026-05
+    needs_review: true
+- id: ibm_ai_breaches_2026
+  region: global
+  metric: Share of malicious breaches that were AI-enabled (602 organisations)
+  value: 25
+  value_unit: '%'
+  period: 2026 report
+  caveat: Vendor-sponsored sample; reported as 56% above the prior year.
+  source:
+    grade: sourced
+    detail: 'GCN citing IBM Cost of a Data Breach 2026: AI tools drove one in four malicious breaches'
+    reference: https://gcn.com/ai-tools-drove-one-four-malicious/21961/
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: fbi_ai_fraud
+  region: us
+  metric: 'FBI IC3: reported losses in complaints referencing AI'
+  value: 893
+  value_unit: USD million
+  period: '2025'
+  caveat: First year tracked, 22,364 complaints, keyword based and likely an undercount; about 4% of USD 20.877bn
+    total losses.
+  source:
+    grade: sourced
+    detail: 'PYMNTS (reporting FBI): FBI Flags $893 Million in AI-Driven Scams'
+    reference: https://www.pymnts.com/news/security-and-risk/2026/fbi-flags-893-million-in-ai-driven-scams/
+    retrieved: '2027-01-01'
+    published: 2026-04
+    needs_review: true
+- id: reuters_genai_daily_2026
+  region: other:six countries
+  metric: Daily use of any generative AI (Reuters Institute)
+  value: 28
+  value_unit: '%'
+  period: '2026'
+  previous:
+  - period: '2024'
+    value: 7
+  - period: '2025'
+    value: 16
+  caveat: Same online-sample caveat.
+  source:
+    grade: sourced
+    detail: 'Reuters Institute: Generative AI and News Report 2026'
+    reference: https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2026-standalone-tools-information-infrastructure
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: pew_concern_2026
+  region: us
+  metric: US adults more concerned than excited about increased AI use in daily life (Pew)
+  value: 52
+  value_unit: '%'
+  period: 2026-06
+  previous:
+  - period: '2021'
+    value: 37
+  - period: '2025'
+    value: 50
+  caveat: Change from 2025 is small; 9% are more excited.
+  source:
+    grade: sourced
+    detail: 'Pew Research Center: Key findings about how Americans view artificial intelligence'
+    reference: https://www.pewresearch.org/?p=274575
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: google_electricity_2025
+  region: global
+  metric: Google electricity demand, annual growth
+  value: 37
+  value_unit: '%'
+  period: '2025'
+  caveat: Company stresses a 2% fall in operational emissions (market-based).
+  source:
+    grade: sourced
+    detail: 'Google: 2026 Environmental Report'
+    reference: https://blog.google/company-news/outreach-and-initiatives/sustainability/2026-environmental-report/
+    retrieved: '2027-01-01'
+    published: '2026-06-30'
+    needs_review: true
+- id: google_water_2025
+  region: global
+  metric: Google water consumption
+  value: 10.9
+  value_unit: billion gallons
+  period: '2025'
+  caveat: Up 34% on the year; covers 2025, not 2026; replenishment about 7.7bn gallons.
+  source:
+    grade: sourced
+    detail: 'Axios: Google AI boom sends emissions, power use soaring'
+    reference: https://axios.com/2026/06/30/google-ai-boom-emissions-power-use
+    retrieved: '2027-01-01'
+    published: '2026-06-30'
+    needs_review: true
+- id: rs_elsevier_use
+  region: global
+  metric: Researchers using AI tools in their work (Elsevier, over 3,200 in 113 countries)
+  value: 58
+  value_unit: '%'
+  period: '2025'
+  previous:
+  - period: '2024'
+    value: 37
+  caveat: Publisher survey; no 2026 wave found, so the 2026 change in this series is unknown.
+  source:
+    grade: sourced
+    detail: 'Elsevier: Researcher of the Future'
+    reference: https://www.elsevier.com/en-us/insights/confidence-in-research/researcher-of-the-future
+    retrieved: '2027-01-01'
+    published: 2025-11
+    needs_review: true
+- id: rs_fabref_rate
+  region: global
+  metric: PubMed Central papers with at least one fabricated reference, per 10,000 papers (1 in 277)
+  value: 36.1
+  value_unit: per 10000 papers
+  period: 2026-01/2026-02
+  previous:
+  - period: '2023'
+    value: 3.5
+  - period: '2025'
+    value: 21.8
+  caveat: First seven weeks of 2026 only. Press also quotes 56.9 per 10,000 from the same study, apparently a different
+    numerator (fabricated references rather than affected papers).
+  source:
+    grade: sourced
+    detail: 'Retraction Watch (Lancet letter, Topaz et al.): One in 277 PubMed-indexed papers in 2026 shows fabricated
+      references, says analysis'
+    reference: https://retractionwatch.com/2026/05/07/one-in-277-pubmed-indexed-papers-in-2026-shows-fabricated-references-says-analysis/
+    retrieved: '2027-01-01'
+    published: '2026-05-07'
+    needs_review: true
+- id: rs_hao_topics
+  region: global
+  metric: Change in volume of scientific topics studied associated with AI adoption (41.3m papers, 1980-2025)
+  value: -4.63
+  value_unit: '%'
+  period: 1980/2025
+  caveat: Observational; AI users publish 3.02 times more papers and get 4.84 times more citations, but scientists'
+    engagement falls 22%.
+  source:
+    grade: sourced
+    detail: 'Nature: Artificial intelligence tools expand scientists'' impact but contract science''s focus'
+    reference: https://pubmed.ncbi.nlm.nih.gov/41535462
+    retrieved: '2027-01-01'
+    published: '2026-01-14'
+    needs_review: true
+- id: rs_genesis_initial
+  region: us
+  metric: DOE initial Genesis Mission investments announced
+  value: 0.32
+  value_unit: USD bn
+  period: 2025-12
+  caveat: '''Over $320 million''; the executive order itself committed no new appropriations. A USD 293m request
+    for applications followed in March 2026 and USD 159m of Phase II awards later in 2026.'
+  source:
+    grade: sourced
+    detail: 'US Department of Energy: Energy Department Advances Investments in AI for Science'
+    reference: https://www.energy.gov/node/4855500
+    retrieved: '2027-01-01'
+    published: 2025-12
+    needs_review: true
+- id: metr_th
+  region: global
+  value: 17.4
+  value_unit: hours at 50% success
+  period: 2026-04
+  finding: The same model reaches about 3.1 hours at 80% success; values read from the Epoch copy of the METR data
+  source:
+    grade: sourced
+    detail: 'METR: Time horizons, TH1.1'
+    reference: https://metr.org/time-horizons/
+    retrieved: '2027-01-01'
+- id: epoch_cost_decline
+  region: global
+  metric: Decline in cost of achieving a given benchmark performance level, average over the past three years
+  value: 47
+  value_unit: '% per quarter'
+  period: 2023-2026
+  caveat: About 13x per year; slows with age of capability, from 66% per quarter at debut to 32% two years later.
+    Pre-2023 is extrapolated.
+  source:
+    grade: sourced
+    detail: 'Epoch AI (read via Tom''s Hardware and others): The plunging price of thought'
+    reference: https://epoch.ai/publications/the-plunging-price-of-thought
+    retrieved: '2027-01-01'
+    published: '2026-09-22'
+    needs_review: true
+- id: frontier_repriced_up
+  region: global
+  metric: Direction of list prices at the newest frontier
+  period: '2026'
+  finding: Argues the discount applies to trailing capability while the frontier repriced upward in 2026.
+  caveat: Investor commentary; conflicts with a simple 'AI is getting cheaper' reading.
+  source:
+    grade: sourced
+    detail: 'Wing VC: Who Makes Money When Inference Gets 10x Cheaper?'
+    reference: https://www.wing.vc/content/who-makes-money-when-inference-gets-10x-cheaper
+    retrieved: '2027-01-01'
+    published: 2026-08
+    needs_review: true
+- id: mck_agents_scaling_small
+  region: global
+  metric: Respondents at smaller organisations reporting scaling AI agents
+  value: 22
+  value_unit: '%'
+  period: '2026'
+  previous:
+  - period: '2025'
+    value: 22
+  caveat: 'Flat year on year: diffusion is concentrated in large firms.'
+  source:
+    grade: sourced
+    detail: 'McKinsey: The state of AI in 2026: On the road to ROI'
+    reference: https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai
+    retrieved: '2027-01-01'
+    published: 2026-08
+    needs_review: true
+- id: wsts_market
+  region: global
+  metric: World semiconductor sales
+  value: 1800
+  value_unit: USD bn
+  period: 2026 (WSTS autumn forecast)
+  previous:
+  - period: '2021'
+    value: 555.9
+  - period: '2022'
+    value: 574.1
+  - period: '2023'
+    value: 526.8
+  - period: '2024'
+    value: 630.5
+  - period: '2025'
+    value: 795.6
+  caveat: '2026 is an estimate including about 127% growth, driven mostly by memory prices rather than volume: memory
+    share rises from 28.9% (2025) to 56.7%.'
+  source:
+    grade: sourced
+    detail: 'WSTS (via DQ India); history SIA/WSTS: Global semiconductor market more than doubles to $1.8T in 2026,
+      projected to reach $2.6T in 2027'
+    reference: https://www.dqindia.com/semiconductors/global-semiconductor-market-more-than-doubles-to-18t-in-2026-projected-to-reach-26t-in-2027-12859593
+    retrieved: '2027-01-01'
+    published: '2026-12-01'
+    needs_review: true
+- id: wsts_2027_dissent
+  region: global
+  value: 2.33
+  value_unit: USD trillion
+  period: 2027 (forecast)
+  source:
+    grade: sourced
+    detail: '24/7 Wall St: Semiconductor growth in 2027 will not meet the WSTS forecast'
+    reference: https://247wallst.com/technology-3/2026/12/08/semiconductor-growth-in-2027-wont-meet-wsts-forecast-of-44-1/
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: nvda_china_share_idc
+  region: china
+  metric: Nvidia share of China data-centre AI chip shipments, units (IDC)
+  value: 34
+  value_unit: '%'
+  period: 2026-H1
+  previous:
+  - period: '2025'
+    value: 55
+  caveat: Conflicts with Nvidia's CEO saying its share had fallen to zero; Huawei 28% (572,000 units) against Nvidia
+    678,000.
+  source:
+    grade: sourced
+    detail: 'Yahoo Finance (citing Reuters/IDC): The market Nvidia once owned is slipping'
+    reference: https://finance.yahoo.com/markets/stocks/articles/market-nvidia-once-owned-slipping-211700421.html
+    retrieved: '2027-01-01'
+    published: 2026-10
+    needs_review: true
+- id: huawei_compute_ratio
+  region: china
+  metric: Huawei AI compute production as share of Nvidia's (upper bound, Epoch AI)
+  value: 4
+  value_unit: '%'
+  period: '2026'
+  caveat: Estimate; shows unit shares greatly overstate Chinese compute.
+  source:
+    grade: sourced
+    detail: 'Epoch AI: Huawei''s roadmap to 2031'
+    reference: https://epoch.ai/publications/huaweis-roadmap-to-2031
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: nvda_china_q3fy27
+  region: china
+  metric: Nvidia revenue from H200 and related data-centre products in China
+  value: 2.4
+  value_unit: USD bn
+  period: quarter to 2026-10-25
+  caveat: Nvidia has since stopped H200 sales to China and guides to no China data-centre compute revenue for the
+    January quarter.
+  source:
+    grade: sourced
+    detail: 'CNBC: Commerce approved sales of more than 879,000 AI chips to China'
+    reference: https://www.cnbc.com/2026/11/19/nvidia-amd-china-chip-sales-congress.html
+    retrieved: '2027-01-01'
+    published: '2026-11-19'
+    needs_review: true
+- id: dram_price_1q27
+  region: global
+  metric: TrendForce forecast, conventional DRAM contract price change quarter on quarter
+  low: 3
+  high: 8
+  value_unit: '% qoq'
+  period: 2027-Q1
+  caveat: Clear deceleration from 10-15% in Q4 2026; TrendForce base case is flat in H2 2027 and falling in 2028.
+  source:
+    grade: sourced
+    detail: 'TrendForce: Press Center 2026-12-29'
+    reference: https://www.trendforce.com/presscenter/news/20261229-13376.html
+    retrieved: '2027-01-01'
+    published: '2026-12-29'
+    needs_review: true
+- id: iea_dc_2030_weo
+  region: global
+  value: 1000
+  value_unit: TWh
+  period: 2030 (projection)
+  caveat: '"Up to" in the press report; an earlier 2026 IEA report had about 950'
+  source:
+    grade: sourced
+    detail: 'Euronews，引 IEA: Data centre energy consumption could double by 2030'
+    reference: https://www.euronews.com/2026/11/19/data-centre-energy-consumption-could-double-by-2030-straining-grids-iea-warns
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: gallup_dc_opposition
+  region: us
+  metric: Americans who would oppose a new AI data centre in their area (Gallup)
+  value: 71
+  value_unit: '%'
+  period: 2026-05
+  caveat: Second-hand; single wave.
+  source:
+    grade: sourced
+    detail: 'Fast Company citing Gallup: The backlash against AI in 4 charts'
+    reference: https://www.fastcompany.com/91553925/the-backlash-against-ai-in-4-charts
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: us_cn_gap_caisi
+  region: china
+  metric: Lag of DeepSeek V4 Pro behind US frontier (NIST CAISI)
+  value: 8
+  value_unit: months
+  period: 2026-04
+  caveat: US government evaluator using private benchmarks; critics dispute the method.
+  source:
+    grade: sourced
+    detail: 'NIST CAISI: CAISI Evaluation of DeepSeek V4 Pro'
+    reference: https://www.nist.gov/news-events/news/2026/05/caisi-evaluation-deepseek-v4-pro
+    retrieved: '2027-01-01'
+    published: 2026-05
+    needs_review: true
+- id: us_cn_gap_arena
+  region: china
+  metric: Lead of top US over top Chinese model, Arena score (Stanford AI Index)
+  value: 2.7
+  value_unit: '%'
+  period: 2026-03
+  caveat: Human-preference Elo (1,503 v 1,464) compresses differences; conflicts with CAISI and Epoch.
+  source:
+    grade: sourced
+    detail: 'Stanford HAI: AI Index Report 2026, technical performance'
+    reference: https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance
+    retrieved: '2027-01-01'
+    published: 2026-04
+    needs_review: true
+- id: us_cn_gap_bi
+  region: china
+  metric: US-China top-model performance gap (Bloomberg Intelligence)
+  value: 3
+  value_unit: '%'
+  period: 2026-10
+  previous:
+  - period: 2026-early
+    value: 15
+  - period: 2026-05
+    value: 9
+  caveat: Chinese state media relay; benchmark basket not stated; opposite direction to Epoch.
+  source:
+    grade: sourced
+    detail: 'China Daily (citing Bloomberg Intelligence): China Daily HK 2026-10-09'
+    reference: https://www.chinadailyhk.com/hk/article/640782
+    retrieved: '2027-01-01'
+    published: '2026-10-09'
+    needs_review: true
+- id: hf_cn_share
+  region: china
+  metric: Chinese-developed models' share of Hugging Face downloads
+  value: 41
+  value_unit: '%'
+  period: 2025-02 to 2026-02
+  caveat: US 36.5%; only geographically identifiable models, downloads include automated pulls, ModelScope excluded.
+  source:
+    grade: sourced
+    detail: 'Hugging Face: State of Open Source on Hugging Face: Spring 2026'
+    reference: https://huggingface.co/blog/huggingface/state-of-os-hf-spring-2026
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: humanoid_idc
+  region: global
+  value: 25000
+  value_unit: units
+  period: 2026-H1
+  caveat: Highest of three trackers
+  source:
+    grade: sourced
+    detail: 'IDC: IDC data on humanoid shipments'
+    reference: https://roboticsandautomationnews.com/2026/10/02/idc-data-shows-agibot-led-global-humanoid-robot-shipments-in-h1-2026/105463/
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: ifr_china_share
+  region: china
+  metric: China share of global industrial robot installations
+  value: 59
+  value_unit: '%'
+  period: '2025'
+  previous:
+  - period: '2023'
+    value: 51
+  - period: '2024'
+    value: 54
+  caveat: Shares for earlier years come from IFR's 2024 and 2025 editions and may have been revised.
+  source:
+    grade: sourced
+    detail: 'International Federation of Robotics: World Robotics 2026 - Industrial Robots, Executive Summary'
+    reference: https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf
+    retrieved: '2027-01-01'
+    published: '2026-09-24'
+    needs_review: true
+- id: math_riemann_lean
+  region: global
+  period: '2026-11-21'
+  finding: Statement and formal proof checked; no confirmed flaw by year-end; not journal-published
+  source:
+    grade: sourced
+    detail: 'Lean 社区: Riemann hypothesis'
+    reference: https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
+    retrieved: '2027-01-01'
+- id: navier_dispute
+  region: global
+  period: 2026-10
+  finding: Argues that the Lean proof does not match the natural-language proof
+  source:
+    grade: sourced
+    detail: 'arXiv 2610.08144: On the Navier-Stokes formalisation'
+    reference: https://arxiv.org/abs/2610.08144
+    retrieved: '2027-01-01'
+- id: phys_tokamak_rl_cn
+  region: china
+  metric: Tracking error of RL vertical-position controller on the EXL-50U tokamak (7 representative discharges,
+    mean absolute error range)
+  low: 1
+  high: 5
+  value_unit: mm
+  period: 2026-08
+  caveat: Comparable to, not better than, the operational PID controller, with less actuator effort; about ten discharges.
+    EXL-50U's location in China is background knowledge, not stated in the abstract.
+  source:
+    grade: sourced
+    detail: 'arXiv: Reinforcement learning for vertical position control on the EXL-50U spherical tokamak'
+    reference: https://arxiv.org/abs/2608.20901
+    retrieved: '2027-01-01'
+    published: '2026-08-21'
+- id: bio_ai_antibody_fih
+  region: us
+  metric: AI-designed biologics entering humans
+  period: 2026-09
+  finding: BigHat dosed the first patient with BHB810, described as the first molecule from its AI platform to reach
+    human testing; Absci's AI-designed ABS-201 had already been dosed.
+  caveat: Companies' definition of 'AI-designed' varies; Absci's full proof-of-concept readout slipped to 2Q 2027.
+  source:
+    grade: sourced
+    detail: 'Clinical Trials Arena: First patient receives BHB810 in BigHat study'
+    reference: https://www.clinicaltrialsarena.com/news/first-patient-receives-bhb810-bighat-study/
+    retrieved: '2027-01-01'
+    published: 2026-09
+    needs_review: true
+- id: masai_interval_cancer
+  region: other:Sweden
+  metric: Interval cancers per 1,000 women, AI-supported mammography vs double reading (RCT, n=105,915)
+  value: 1.55
+  value_unit: per 1000
+  period: 2021-2022 cohort, published 2026
+  caveat: 'Control arm 1.76; ratio 0.88 (95% CI 0.65-1.18, p=0.41): non-inferior, not proven superior; 44% reading-workload
+    cut is from the 2023 interim report.'
+  source:
+    grade: sourced
+    detail: 'The Lancet 2026;407:505-514: Interval cancer, sensitivity, and specificity comparing AI-supported mammography
+      screening with standard double reading (MASAI)'
+    reference: https://www.eurekalert.org/news-releases/1114399
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: llm_public_medical_rct
+  region: other:UK
+  metric: Share of participants using an LLM who identified relevant condition (RCT, n=1,298; models alone scored
+    94.9%) - upper bound
+  value: 34.5
+  value_unit: '%'
+  period: published 2026-02
+  caveat: 'Null result: no better than control; tested older models (GPT-4o, Llama 3, Command R+).'
+  source:
+    grade: sourced
+    detail: 'Nature Medicine / Oxford: Reliability of LLMs as medical assistants for the general public: a randomized
+      preregistered study'
+    reference: https://pubmed.ncbi.nlm.nih.gov/41663592/
+    retrieved: '2027-01-01'
+    published: 2026-02
+    needs_review: true
+- id: med_aidrug_ph2_ow
+  region: global
+  metric: Phase II success of AI-enabled programmes by progression (46 programmes)
+  value: 45
+  value_unit: '%'
+  period: 2026-10
+  caveat: Consultancy; BIO benchmark 29%; roughly half the sample still ongoing. Conflicts with the 28% audit figure
+    and with IQVIA, which finds Phase II on par with peers.
+  source:
+    grade: sourced
+    detail: 'Oliver Wyman: Biopharma''s AI investment brings results and new challenges'
+    reference: https://www.oliverwyman.com/our-expertise/perspectives/health/2026/oct/biopharma-ai-drug-development-challenges.html
+    retrieved: '2027-01-01'
+    published: 2026-10
+    needs_review: true
+- id: zasocitinib_status
+  region: global
+  metric: Regulatory status of the computationally designed TYK2 inhibitor zasocitinib
+  value_unit: n/a
+  period: 2026-09
+  finding: FDA accepted the NDA under priority review in Sept 2026; decision expected Q1 2027; about 70% of Phase
+    3 patients reached sPGA 0/1 at week 16. Not approved as of the latest coverage.
+  caveat: The snippets did not themselves describe it as AI-discovered; that label is disputed and needs separate
+    sourcing.
+  source:
+    grade: sourced
+    detail: '武田: FDA priority review for zasocitinib'
+    reference: https://www.takeda.com/newsroom/newsreleases/2026/fda-priority-review-zasocitinib-psoriasis/
+    retrieved: '2027-01-01'
+    published: '2026-09-14'
+    needs_review: true
+- id: eng_copilot_adoption
+  region: other:US, UK and Germany
+  metric: Senior engineering leaders (n=350, firms over 1,000 staff) reporting AI copilots/assistants across engineering
+    workflows
+  value: 69
+  value_unit: '%'
+  period: 2026-02
+  caveat: Vendor-commissioned survey of leaders, not engineers; 76% in simulation/CAE.
+  source:
+    grade: sourced
+    detail: 'SimScale: State of Engineering AI 2026'
+    reference: https://explore.simscale.com/hubfs/resources/reports/state-of-engineering-ai-2026.pdf
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: rs_disclosure
+  region: global
+  metric: Papers explicitly disclosing AI use among about 75,000 full texts published since 2023
+  value: 0.1
+  value_unit: '%'
+  period: 2023/2025
+  caveat: 76 papers; 70% of 5,114 journals had AI policies and growth did not differ by policy.
+  source:
+    grade: sourced
+    detail: 'arXiv: Academic journals'' AI policies fail to curb the surge in AI-assisted academic writing'
+    reference: https://arxiv.org/abs/2512.06705
+    retrieved: '2027-01-01'
+    published: '2025-12-07'
+- id: eurostat_ent_ai
+  region: eu
+  metric: 'Eurostat: share of EU enterprises with 10+ employees using at least one AI technology'
+  value: 32.5
+  value_unit: '%'
+  period: '2026'
+  previous:
+  - period: '2021'
+    value: 7.7
+  - period: '2023'
+    value: 8.0
+  - period: '2024'
+    value: 13.5
+  - period: '2025'
+    value: 20.0
+  caveat: Not asked in 2022; Eurostat flags series breaks; the 2026 value was seen only via press reports of the
+    December 2026 release.
+  source:
+    grade: sourced
+    detail: 'Brussels Times (reporting Eurostat): EU businesses see surge in AI adoption, doubling growth within
+      a year'
+    reference: https://www.brusselstimes.com/2451418/eu-businesses-see-surge-in-ai-adoption-doubling-growth-within-a-year
+    retrieved: '2027-01-01'
+    published: 2026-12
+    needs_review: true
+- id: cnnic_users
+  region: china
+  metric: 'CNNIC: generative-AI users'
+  value: 711
+  value_unit: million persons
+  period: 2026-09
+  previous:
+  - period: 2025-12
+    value: 602
+  caveat: 'Population survey with a broad definition of use. Growth of 18.1% in nine months follows +141.7% in 2025:
+    a clear slowdown.'
+  source:
+    grade: sourced
+    detail: 'ifeng (reporting CNNIC 58th report): 我国生成式AI用户规模达7.11亿人、普及率50.6%'
+    reference: https://tech.ifeng.com/c/8z5gVtryNQA
+    retrieved: '2027-01-01'
+    published: '2026-12-23'
+    needs_review: true
+- id: cn_mfg_ai
+  region: china
+  metric: 'MIIT: AI technology application rate among above-scale manufacturing enterprises (reported as "over 30%")'
+  value: 30
+  value_unit: '%'
+  period: 2026-H1
+  caveat: Lower bound, definition unpublished; large firms only, so not comparable with BTOS or Eurostat.
+  source:
+    grade: sourced
+    detail: 'Eastmoney (reporting MIIT briefing): 工信部:上半年规模以上制造业企业AI技术应用普及率超过30%'
+    reference: https://finance.eastmoney.com/a/202607203812370648.html
+    retrieved: '2027-01-01'
+    published: '2026-07-20'
+    needs_review: true
+- id: china_tokens_day
+  region: china
+  metric: China average daily token calls (National Data Administration)
+  value: 1200
+  value_unit: trillion tokens/day
+  period: 2026-11
+  previous:
+  - period: 2024-early
+    value: 0.1
+  - period: 2026-03
+    value: 140
+  - period: 2026-06
+    value: 500
+  caveat: '''Exceeded''; counting method not published; agents and video generation inflate tokens relative to users.'
+  source:
+    grade: sourced
+    detail: 'CGTN (citing NDA): China''s daily token usage tops 1.2 quadrillion'
+    reference: https://news.cgtn.com/news/2026-12-27/China-s-daily-token-usage-tops-1-2-quadrillion-1Tdvzwvkw92/p.html
+    retrieved: '2027-01-01'
+    published: '2026-12-27'
+    needs_review: true
+- id: icbc_llm_scenarios
+  region: china
+  metric: 'ICBC: cumulative large-model application scenarios (reported as "over 600")'
+  value: 600
+  value_unit: count
+  period: 2026-H1
+  caveat: Self-defined scenario counts, not comparable across banks; Bank of Communications reports 420+.
+  source:
+    grade: sourced
+    detail: '10jqka (reporting 2026 interim reports): 六大行人工智能部署实现规模化落地'
+    reference: https://stock.10jqka.com.cn/20260908/c679689454.shtml
+    retrieved: '2027-01-01'
+    published: '2026-09-08'
+    needs_review: true
+- id: scribe_epic_hospitals
+  region: us
+  metric: Share of US hospitals on Epic that had adopted ambient AI documentation tools (nearly two-thirds)
+  value: 66
+  value_unit: '%'
+  period: 2025-06
+  caveat: '''Nearly two-thirds'' rendered as 66; hospital-level adoption, not share of clinicians using it; Epic
+    hospitals only.'
+  source:
+    grade: sourced
+    detail: 'Becker''s (citing Am J Managed Care, Jan 2026): Ambient AI scales across health systems as burnout
+      data emerges'
+    reference: https://www.beckershospitalreview.com/healthcare-information-technology/ai/ambient-ai-scales-across-health-systems-as-burnout-data-emerges/
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: scribe_coding_cost
+  region: us
+  metric: Estimated additional health care spending tied to more intensive AI-enabled coding (Blue Health Intelligence)
+  value: 2.3
+  value_unit: USD bn
+  period: 2026 report
+  caveat: Payer-affiliated estimate with an interest in the result; measurement period not seen; a July 2026 NBER
+    paper on one network argues gains are real work, not upcoding; GAO (July 2026) calls overall spending effect
+    uncertain.
+  source:
+    grade: sourced
+    detail: 'Healthcare Dive: How AI scribes are shifting coding intensity, reimbursement'
+    reference: https://www.healthcaredive.com/news/How-AI-scribes-are-shifting-coding-intensity-reimbursement/883654/
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: cn_smart_factories_lead
+  region: china
+  metric: Cumulative leading-level (领航级) smart factories in cultivation
+  value: 49
+  value_unit: factories
+  period: 2026-11
+  previous:
+  - period: 2026-02
+    value: 15
+  caveat: 'Government designation; not evidence of AI-driven productivity. Feb 2026 tiers: 500+ excellent, 8,000+
+    advanced, 35,000+ basic (secondary).'
+  source:
+    grade: sourced
+    detail: '工信部等 (新浪财经转载): 新一批34家领航级智能工厂培育名单公布'
+    reference: https://finance.sina.cn/2026-11-20/detail-inizkctf5625749.d.html
+    retrieved: '2027-01-01'
+    published: '2026-11-20'
+    needs_review: true
+- id: adobe_ai_conversion_cm
+  region: us
+  metric: Conversion advantage of AI-referred over non-AI traffic, Cyber Monday
+  value: 72
+  value_unit: '% better'
+  period: '2026-11-30'
+  previous:
+  - period: '2025-12-01'
+    value: 17
+  caveat: 'Selection effect: AI-referred shoppers have higher intent; not causal.'
+  source:
+    grade: sourced
+    detail: 'Adobe Analytics: U.S. Cyber Monday Hits Record $15.6 Billion Online with AI Traffic to Retail Sites
+      Up 91% YoY'
+    reference: https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record
+    retrieved: '2027-01-01'
+    published: '2026-12-01'
+    needs_review: true
+- id: alibaba_qwen_shopping_users
+  region: china
+  metric: Users with a first AI-driven shopping experience through the Qwen app
+  value: 250
+  value_unit: million users
+  period: 2026-08
+  caveat: Driven by heavy subsidies (120m orders in six days at Chinese New Year 2026); no GMV or conversion disclosed;
+    no Double 11 2026 AI order figure found.
+  source:
+    grade: sourced
+    detail: 'Alibaba (via Inside Retail): Why is Alibaba making more profit from its shopping business'
+    reference: https://insideretail.com.au/business/why-is-alibaba-making-more-profit-from-its-shopping-business-202611
+    retrieved: '2027-01-01'
+    published: 2026-11
+    needs_review: true
+- id: ai_tutor_africa
+  region: other:West Africa
+  metric: 'RCTs in Ghana, Nigeria and Sierra Leone: AI tutor versus comparison groups'
+  value: -0.04
+  value_unit: SD
+  period: to 2026
+  caveat: Null result; a Turkish trial of about 1,000 pupils also found no exam advantage.
+  source:
+    grade: sourced
+    detail: 'IZA: Discussion Paper 19025'
+    reference: https://docs.iza.org/dp19025.pdf
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: cn_learning_penalty
+  region: china
+  metric: 'Stromberg, Lei and Wu: change in monthly exam scores six months after AI homework-tool adoption (about
+    26,800 pupils, one county)'
+  value: -20
+  value_unit: '%'
+  period: 30-month panel
+  caveat: Working paper, observational, one county; homework scores rose 18% while time fell from 64 to 45 minutes.
+  source:
+    grade: sourced
+    detail: 'SCMP: AI homework tools cut exam scores by 20%, study of 26,000 Chinese students finds'
+    reference: https://scmp.com/news/china/science/article/3360396/ai-homework-tools-cut-exam-scores-20-study-26000-chinese-students-finds
+    retrieved: '2027-01-01'
+    published: 2026-07
+    needs_review: true
+- id: accenture_fy26
+  region: global
+  metric: Accenture fiscal 2026 revenue
+  value: 74.2
+  value_unit: USD bn
+  period: FY2026
+  caveat: Up 5% in local currency; Accenture stopped disclosing AI bookings separately after Q1, and headcount has
+    not fallen because of AI.
+  source:
+    grade: sourced
+    detail: 'Constellation Research: Accenture''s Q4 results indicate enterprise AI broadening'
+    reference: https://www.constellationr.com/insights/news/accentures-q4-results-indicate-enterprise-ai-broadening
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: hum_deezer_share
+  region: global
+  metric: AI-generated share of daily new music deliveries to Deezer
+  value: 50
+  value_unit: '%'
+  period: 2026-06
+  previous:
+  - period: 2025-01
+    value: 10
+  - period: 2025-04
+    value: 18
+  - period: 2025-09
+    value: 28
+  - period: 2025-11
+    value: 34
+  - period: 2026-01
+    value: 39
+  - period: 2026-04
+    value: 44
+  caveat: '''More than 50%'' at a June peak by Deezer''s own detector; AI music is only 1-3% of streams (as of April
+    2026), much of it fraudulent.'
+  source:
+    grade: sourced
+    detail: 'Deezer: AI music has surpassed 50% of new music uploads for the first time'
+    reference: https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/
+    retrieved: '2027-01-01'
+    published: '2026-07-21'
+    needs_review: true
+- id: iab_video
+  region: us
+  metric: 'IAB: share of digital video ads built or enhanced with generative AI (buyer-reported)'
+  value: 33
+  value_unit: '%'
+  period: '2026'
+  previous:
+  - period: '2025'
+    value: 24
+  caveat: Buyer estimate. Undershot the 40% that buyers projected for 2026 a year earlier; they now project 43%
+    for 2027.
+  source:
+    grade: sourced
+    detail: 'Marketing Brew (reporting IAB): CTV ad investment and IAB report'
+    reference: https://www.marketingbrew.com/stories/ctv-ad-investment-interactive-capabilities-limitations-IAB-report
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: cn_ai_drama_top100
+  region: china
+  metric: 'DataEye: AI photoreal dramas as share of the top-100 comic-drama chart'
+  value: 38
+  value_unit: '%'
+  period: 2026-01
+  previous:
+  - period: '2025'
+    value: 7
+  caveat: One chart, one month; which of several result pages carried the figure was not confirmed.
+  source:
+    grade: sourced
+    detail: 'The Paper (reporting DataEye): AI短剧 (newsDetail_forward_34769120)'
+    reference: https://www.thepaper.cn/newsDetail_forward_34769120
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: telco_layoffs_ai
+  region: us
+  metric: Role of AI in US operator job cuts
+  period: 2026-Q3
+  finding: About 8,000 jobs went at the two operators in one quarter, but Light Reading finds little evidence that
+    AI caused operator job losses.
+  caveat: Analyst judgement.
+  source:
+    grade: sourced
+    detail: 'Light Reading: AT&T and Verizon normalize layoffs as 8,000 jobs go in a quarter'
+    reference: https://lightreading.com/ai-machine-learning/at-t-and-verizon-normalize-layoffs-as-8-000-jobs-go-in-a-quarter
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: waymo_fleet
+  region: us
+  metric: Waymo driverless fleet (more than)
+  value: 7000
+  value_unit: vehicles
+  period: 2026-12
+  previous:
+  - period: early 2026
+    value: 3000
+  - period: 2026-09
+    value: 4000
+  caveat: Below the 8,000 it had aimed for; 15 cities vs five at start of year; target 20,000 by end-2027. Early-2026
+    and September points are rounded press figures.
+  source:
+    grade: sourced
+    detail: 'Waymo: 2026 Year in Review'
+    reference: https://waymo.com/blog/2026/12/2026-year-in-review/
+    retrieved: '2027-01-01'
+    published: 2026-12
+    needs_review: true
+- id: china_robotaxi_freeze
+  region: china
+  metric: Regulatory freeze on new L4 robotaxi permits
+  value: 3
+  value_unit: months (approx.)
+  period: 2026-04/2026-07
+  finding: Over 100 Apollo Go cars stalled in Wuhan on 2026-03-31; China paused new permits in April and resumed
+    in July after a safety review.
+  caveat: Based on unnamed sources; resumption is city by city.
+  source:
+    grade: sourced
+    detail: 'Automotive World (citing Bloomberg): China resumes robotaxi permits after three-month freeze'
+    reference: https://www.automotiveworld.com/news/china-resumes-robotaxi-permits-after-three-month-freeze/
+    retrieved: '2027-01-01'
+    published: 2026-07
+    needs_review: true
+- id: aurora_driverless_trucks
+  region: us
+  metric: Aurora driverless trucks built and entering the fleet (more than)
+  value: 20
+  value_unit: trucks
+  period: 2026-Q3
+  caveat: A year earlier it guided to 'hundreds' of driverless trucks by end-2026 and production is six weeks behind;
+    Q3 revenue USD 3m; target above 1,000 by end-2027.
+  source:
+    grade: sourced
+    detail: 'Aurora Innovation: Aurora Announces Third Quarter 2026 Results'
+    reference: https://www.morningstar.com/news/business-wire/20261028134683/aurora-announces-third-quarter-2026-results
+    retrieved: '2027-01-01'
+    published: '2026-10-28'
+    needs_review: true
+- id: cisco_utilities
+  region: global
+  metric: Share of utility firms actively deploying AI at scale (Cisco)
+  value: 62
+  value_unit: '%'
+  period: '2026'
+  caveat: Vendor survey; snippet components (45% broad, 23% early) do not sum to 62; conflicts with Capgemini 24%
+    and Census 15%.
+  source:
+    grade: sourced
+    detail: 'Cisco: 2026 State of Industrial AI Report: Utilities'
+    reference: https://www.cisco.com/c/dam/en/us/solutions/networking/industrial-iot/2026-state-of-industrial-ai-report-utilities.pdf
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: aramco_trv
+  region: other:Saudi Arabia
+  metric: Aramco Technology Realized Value from AI, digital and other technology
+  value: 5.3
+  value_unit: USD bn
+  period: '2025'
+  previous:
+  - period: '2024'
+    value: 4.0
+  caveat: Roughly half attributed to AI (USD 1.8bn in 2024); method undisclosed and not audited; largest quantified
+    oil and gas claim found.
+  source:
+    grade: sourced
+    detail: 'Aramco: Annual Report 2025'
+    reference: https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/sections/ara-2025-results-english.pdf
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: cn_gov_guideline
+  region: china
+  metric: CAC and NDRC guideline on government large-model deployment
+  period: 2025-10
+  finding: Counties and below should in principle reuse higher-level compute and models and not build their own
+    government models.
+  caveat: May cap the count of separate deployments without capping use.
+  source:
+    grade: sourced
+    detail: 'Cyberspace Administration of China: 政务领域人工智能大模型部署应用指引'
+    reference: https://www.cac.gov.cn/2025-10/10/c_1761819469929310.htm
+    retrieved: '2027-01-01'
+    published: '2025-10-10'
+    needs_review: true
+- id: ukraine_ai_strikes
+  region: other:Ukraine
+  metric: Strike success rate with AI autonomy in navigation/targeting vs 10-20% without (expert estimate)
+  low: 70
+  high: 80
+  value_unit: '%'
+  period: '2025'
+  caveat: No sample or method; a Ukrainian unit commander says AI targeting often fails in clutter; most drones
+    remain human-controlled. Brave1 claimed AI-homing strikes rose tenfold within a year.
+  source:
+    grade: sourced
+    detail: 'Breaking Defense (citing CSIS, K. Bondar): Trained on classified battlefield data, AI multiplies effectiveness
+      of Ukraine''s drones: report'
+    reference: https://breakingdefense.com/2025/03/trained-on-classified-battlefield-data-ai-multiplies-effectiveness-of-ukraines-drones-report/
+    retrieved: '2027-01-01'
+    published: 2025-03
+    needs_review: true
+- id: fed_hours_saved
+  region: us
+  value: 2.2
+  value_unit: '% of work hours saved'
+  period: 2026-Q2
+  finding: 1.6% at the start of the tracker
+  source:
+    grade: sourced
+    detail: '圣路易斯联储: Does generative AI save time at work?'
+    reference: https://fredblog.stlouisfed.org/2026/08/does-generative-ai-save-time-at-work/
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: us_ai_gdp_ms_q3_2026
+  region: us
+  metric: Morgan Stanley estimate of AI spending contribution to annualized real GDP growth
+  value: 0.9
+  value_unit: percentage points
+  period: 2026-Q3
+  caveat: Method differs from the BEA category sum (1.46) and the net-of-imports estimate (0.14).
+  source:
+    grade: sourced
+    detail: 'Crypto Briefing citing Morgan Stanley: AI spending adds 0.9 points to US GDP'
+    reference: https://cryptobriefing.com/ai-spending-adds-0-9-points-us-gdp/
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: us_ai_gdp_net_imports_2026
+  region: us
+  metric: Fed economists estimate of AI buildout contribution to GDP growth after subtracting imports
+  value: 0.14
+  value_unit: percentage points
+  period: 2026-07 analysis
+  caveat: Gross figure in the same analysis is about 0.73; exact reference period not seen in the snippet.
+  source:
+    grade: sourced
+    detail: 'Axios: Imports mute AI boost to GDP'
+    reference: https://axios.com/2026/07/28/ai-boom-imports-gdp
+    retrieved: '2027-01-01'
+    published: '2026-07-28'
+    needs_review: true
+- id: fc_imf_world_2027
+  region: global
+  metric: 'FORECAST: world real GDP growth (WEO Oct 2026)'
+  value: 3.4
+  value_unit: '%'
+  period: '2027'
+  caveat: '2026 is put at 3.1. Downside: if AI gains disappoint, US equities -20% and world output 1.1% below baseline
+    by 2028.'
+  source:
+    grade: sourced
+    detail: 'NBC citing IMF: IMF forecast: world growth, risks, AI boom, debt'
+    reference: https://www.nbcnewyork.com/news/national-international/imf-forecast-world-growth-risks-ai-boom-debt/6558681/
+    retrieved: '2027-01-01'
+    published: 2026-10
+    needs_review: true
+- id: fc_imf_us_2027
+  region: us
+  metric: 'FORECAST: US real GDP growth (WEO Oct 2026)'
+  value: 2.3
+  value_unit: '%'
+  period: '2027'
+  caveat: Goldman later cut its own US forecast to 2.0 (Q4/Q4).
+  source:
+    grade: sourced
+    detail: 'IBTimes citing IMF: The AI Boom is Fueling the Global Economy but the IMF Warns'
+    reference: https://www.ibtimes.com/ai-boom-fueling-global-economy-imf-warns-bumpy-road-ahead-3808534
+    retrieved: '2027-01-01'
+    published: 2026-10
+    needs_review: true
+- id: fc_imf_cn_2027
+  region: china
+  metric: 'FORECAST: China real GDP growth (WEO Oct 2026)'
+  value: 4.0
+  value_unit: '%'
+  period: '2027'
+  caveat: 2026 is put at 4.5.
+  source:
+    grade: sourced
+    detail: 'IBTimes citing IMF: The AI Boom is Fueling the Global Economy but the IMF Warns'
+    reference: https://www.ibtimes.com/ai-boom-fueling-global-economy-imf-warns-bumpy-road-ahead-3808534
+    retrieved: '2027-01-01'
+    published: 2026-10
+    needs_review: true
+- id: challenger_ai_ytd_2026
+  region: us
+  metric: Announced US job cuts for which employers cited AI, January-November
+  value: 142393
+  value_unit: job cuts
+  period: 2026-01/2026-11
+  finding: 54,694 in the same months of 2025
+  caveat: Announced, employer-stated reasons, so possible AI-washing; about 21% of 692,510 total cuts, and total
+    cuts are down 41% on the year.
+  source:
+    grade: sourced
+    detail: 'CFO Dive，引 Challenger: AI-related job cuts resurge'
+    reference: https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/
+    retrieved: '2027-01-01'
+    published: 2026-12
+    needs_review: true
+- id: mck_workforce_actual
+  region: global
+  metric: 'McKinsey: respondents reporting an AI-related workforce reduction over the past year'
+  value: 14
+  value_unit: '%'
+  period: '2026'
+  caveat: Self-selected online panel (1,719 respondents, 4 May-8 June 2026), respondent-level not firm-level; consultancy
+    sells AI services. In 2025, 32% had expected reductions, more than double the realised share.
+  source:
+    grade: sourced
+    detail: 'McKinsey: AI job losses fall short of forecasts'
+    reference: https://www.mckinsey.com/featured-insights/charts/ai-job-losses-fall-short-of-forecasts
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: cn_youth_unemp_nov2026
+  region: china
+  metric: Urban surveyed unemployment rate, ages 16-24 excluding students
+  value: 16.7
+  value_unit: '%'
+  period: 2026-11
+  previous:
+  - period: 2025-11
+    value: 16.9
+  - period: 2026-08
+    value: 18.9
+  - period: 2026-09
+    value: 18.0
+  - period: 2026-10
+    value: 17.2
+  caveat: 'Seasonal: compare November with November; no evidence links it to AI.'
+  source:
+    grade: sourced
+    detail: 'NBS via Guangming Online: 11月全国城镇不包含在校生16-24岁劳动力失业率为16.7%'
+    reference: https://m.gmw.cn/2026-12/17/content_1304596086.htm
+    retrieved: '2027-01-01'
+    published: '2026-12-17'
+    needs_review: true
+- id: big4_capex_q3_2026
+  region: us
+  metric: Cash capex of Alphabet, Amazon, Meta and Microsoft, quarter to September
+  value: 201.923
+  value_unit: USD bn
+  period: 2026-Q3
+  previous:
+  - period: 2026-Q1
+    value: 129.75
+  - period: 2026-Q2
+    value: 165.05
+  caveat: FMP standardised values; Quartr was unavailable and the original filing was not opened. Alphabet, Amazon
+    and Meta each had negative free cash flow in the quarter (-9.1, -34.8, -1.2).
+  source:
+    grade: sourced
+    detail: 'Financial Modeling Prep (standardised from SEC filings): cashflow-statement GOOGL/AMZN/META/MSFT quarter'
+    reference: https://financialmodelingprep.com/stable/
+    retrieved: '2027-01-01'
+- id: hyperscaler_bonds_2026
+  region: us
+  metric: Hyperscaler global bond issuance, year to date (Goldman estimate)
+  value: 296
+  value_unit: USD bn
+  period: 2026 YTD (about early Nov)
+  caveat: Not full year; scope differs from FactSet (121bn in 2025, 159bn to end-May 2026).
+  source:
+    grade: sourced
+    detail: '456x Research citing Goldman Sachs: The AI Buildout Enters the Debt Era'
+    reference: https://456xresearch.substack.com/p/the-ai-buildout-enters-the-debt-era
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: anthropic_runrate
+  region: us
+  metric: Anthropic annualised revenue run rate (gross of cloud-partner sales)
+  value: 81
+  value_unit: USD bn
+  period: 2026-10
+  previous:
+  - period: 2023-01
+    value: 0.1
+  - period: 2025-01
+    value: 1
+  - period: 2025-12
+    value: 9
+  - period: 2026-02
+    value: 14
+  - period: 2026-04
+    value: 30
+  - period: 2026-05
+    value: 47
+  - period: 2026-07
+    value: 65
+  caveat: Gross accounting, not comparable with OpenAI's net figure; earlier points are company statements or sourced
+    press.
+  source:
+    grade: sourced
+    detail: 'FourWeekMBA (citing filing): OpenAI vs Anthropic Run-Rates in 2026: $50B vs $81B, Charted'
+    reference: https://fourweekmba.com/ai-openai-vs-anthropic-run-rates-in-2026-50b-vs-81b-charted/
+    retrieved: '2027-01-01'
+    published: 2026-12
+    needs_review: true
+- id: openai_runrate
+  region: us
+  metric: OpenAI annualised revenue run rate (net basis)
+  value: 50
+  value_unit: USD bn
+  period: 2026-11
+  previous:
+  - period: '2023'
+    value: 2
+  - period: '2024'
+    value: 6
+  - period: 2025-12
+    value: 20
+  - period: 2026-02
+    value: 25
+  - period: 2026-08
+    value: 40
+  - period: 2026-09
+    value: 50
+  caveat: Flat for two months and nearly 20% below internal Q4 outlook; Axios reported almost 70 in September on
+    a gross-style measure. History combines CFO statement and press.
+  source:
+    grade: sourced
+    detail: 'TechCrunch (citing WSJ): OpenAI''s annualized revenue reportedly hovers at $50B'
+    reference: https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/
+    retrieved: '2027-01-01'
+    published: '2026-12-04'
+    needs_review: true
+- id: openai_runrate_gross
+  region: us
+  metric: OpenAI annual recurring revenue as reported by Axios
+  value: 70
+  value_unit: USD bn
+  period: 2026-09
+  caveat: Conflicts with the net figure of about 50 reported by FT and WSJ.
+  source:
+    grade: sourced
+    detail: 'Axios: Scoop: OpenAI''s annual recurring revenue nears $70B'
+    reference: https://axios.com/2026/09/29/scoop-openais-annual-recurring-revenue-nears-70b
+    retrieved: '2027-01-01'
+    published: '2026-09-29'
+    needs_review: true
+- id: capex_2027_goldman
+  region: us
+  metric: Goldman Sachs forecast, AI infrastructure spending of five largest US hyperscalers
+  value: 1200
+  value_unit: USD bn
+  period: '2027'
+  previous:
+  - period: 2026 (forecast)
+    value: 800
+  caveat: Forecast; comparable calls are Stifel 1,100 (four firms), JPMorgan 1,270 (five, cash) and Moody's about
+    1,000 (six).
+  source:
+    grade: sourced
+    detail: 'PYMNTS (citing Goldman Sachs): Goldman Sachs Projects Big Tech AI Infrastructure Spending to Hit $1.2
+      Trillion in 2027'
+    reference: https://www.pymnts.com/?p=4233514
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: capex_2027_ms
+  region: us
+  value: 1.6
+  value_unit: USD trillion
+  period: 2027 (forecast)
+  caveat: A later version including leases is 1.7
+  source:
+    grade: sourced
+    detail: 'TIKR，引摩根士丹利: 1.6 trillion in hyperscaler capex in 2027'
+    reference: https://www.tikr.com/blog/1-6-trillion-in-hyperscaler-capex-in-2027-up-from-about-1-trillion-per-morgan-stanleys-mike-gapen
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: us_state_ai_laws_fpf
+  region: us
+  metric: State AI laws enacted relevant to private sector (FPF, narrow scope)
+  value: 47
+  value_unit: laws
+  period: 2026 to Nov
+  previous:
+  - period: '2025'
+    value: 25
+  caveat: Much narrower than NCSL; both series rise.
+  source:
+    grade: sourced
+    detail: 'Future of Privacy Forum: The State of State AI 2026'
+    reference: https://fpf.org/blog/the-state-of-state-ai-legislative-approaches-to-ai-in-2026/
+    retrieved: '2027-01-01'
+    published: 2026-12
+    needs_review: true
+- id: cn_ai_plus_target
+  region: china
+  metric: 'State Council AI+ target: penetration of new-generation smart terminals, agents and similar applications
+    (over 70%)'
+  value: 70
+  value_unit: '%'
+  period: 2027 (target)
+  caveat: TARGET, not a measurement; 90% for 2030. No official 2026 progress value on this metric was found.
+  source:
+    grade: sourced
+    detail: 'State Council (via Yicai): 关于深入实施“人工智能+”行动的意见 (国发〔2025〕11号)'
+    reference: https://www.yicai.com/news/102794683.html
+    retrieved: '2027-01-01'
+    published: 2025-08
+    needs_review: true
+- id: cn_rare_earth_suspension
+  region: china
+  metric: Suspension of October 2025 rare-earth export rules
+  period: '2026-11-09'
+  finding: Suspension extended from 10 November 2026 to 10 January 2027; US affiliates-rule suspension reportedly
+    extended to the same date.
+  caveat: Two-month extension only; April 2025 controls on seven elements stay in force; no further extension found
+    as of 1 Jan 2027.
+  source:
+    grade: sourced
+    detail: 'S&P Global: China extends rare earth export suspension to January 2027'
+    reference: https://www.spglobal.com/energy/en/news-research/latest-news/metals/110926-china-extends-rare-earth-export-suspension-to-january-2027
+    retrieved: '2027-01-01'
+    published: '2026-11-09'
+    needs_review: true
+- id: midterm_ai_ads_2026
+  region: us
+  metric: Political ads generated or enhanced by AI in the 2026 midterms (about)
+  value: 300
+  value_unit: ads
+  period: '2026'
+  caveat: Counts vary (220 in another tracker); post-election analysis found little measurable sway and no wide-scale
+    deceptive deepfake problem.
+  source:
+    grade: sourced
+    detail: 'PolitiFact: Artificial intelligence ads in the 2026 midterm election'
+    reference: https://politifact.com/article/2026/nov/09/artificial-intelligence-ads-2026-midterm-election/
+    retrieved: '2027-01-01'
+    published: '2026-11-09'
+    needs_review: true
+- id: teens_emotional_support
+  region: us
+  metric: US teens 13-17 who used chatbots for emotional support or advice (Pew)
+  value: 12
+  value_unit: '%'
+  period: 2025-09/2025-10
+  caveat: Common Sense Media found 72% had used AI companions in spring 2025 with a much broader definition.
+  source:
+    grade: sourced
+    detail: 'Pew Research Center: How teens use and view AI'
+    reference: https://www.pewresearch.org/internet/2026/02/24/how-teens-use-and-view-ai/
+    retrieved: '2027-01-01'
+    published: '2026-02-24'
+    needs_review: true
+- id: google_ghg_2025
+  region: global
+  metric: Google total greenhouse gas emissions, annual growth
+  value: 18
+  value_unit: '%'
+  period: '2025'
+  caveat: Conflicts in framing with the company headline of -2% because supply-chain emissions are included.
+  source:
+    grade: sourced
+    detail: 'Trellis: Google AI expansion weighs heavily on climate goals'
+    reference: https://trellis.net/article/googles-ai-expansion-weighs-heavily-on-climate-goals/
+    retrieved: '2027-01-01'
+    published: '2026'
+    needs_review: true
+- id: mck_high_perf
+  region: global
+  metric: 'McKinsey: AI high performers (>=5% of EBIT attributed to AI plus significant value)'
+  value: 6
+  value_unit: '%'
+  period: '2026'
+  caveat: Self-selected online panel (1,719 respondents, 4 May-8 June 2026), respondent-level not firm-level; consultancy
+    sells AI services. No increase from last year.
+  source:
+    grade: sourced
+    detail: 'McKinsey: The state of AI in 2026: On the road to ROI'
+    reference: https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai
+    retrieved: '2027-01-01'
+    published: 2026-08
+    needs_review: true
+- id: mck_ebit_any
+  region: global
+  value: 37
+  value_unit: '% of respondents reporting any EBIT impact'
+  period: '2026'
+  finding: 39% in 2025; described as essentially unchanged
+  caveat: Self-selected panel, n=1,719
+  source:
+    grade: sourced
+    detail: '麦肯锡: The state of AI'
+    reference: https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: arxiv_api
+  region: global
+  value: 72048
+  value_unit: math submissions
+  period: 2026 Jan-Nov
+  finding: 45,283 in the same months of 2025; series in arxiv.json
+  source:
+    grade: observed
+    detail: 'arXiv: Submission counts'
+    reference: https://export.arxiv.org/api/query
+    retrieved: '2027-01-01'

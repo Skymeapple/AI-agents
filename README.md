@@ -482,6 +482,7 @@ cosmos/                  data and simulations for ten open problems in cosmology
 open-problems-sim/       numerical experiments for ten open mathematical problems
 aisci-verifiers/         verifier suite and autonomous-science prototypes
 world-understanding/     study: how learning machines model a complex world
+ai2027/                  2026 AI progress across fields and industries, 2027 forecasts (Chinese)
 ai2035/                  20 foundational AI science questions for 2035
 research/                AI-100 question papers and Human Frontier Mission projects
 experiments/             discovery validated on real titles

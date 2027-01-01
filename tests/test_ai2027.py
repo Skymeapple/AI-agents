@@ -117,3 +117,20 @@ def test_figures_are_current(results, tmp_path, monkeypatch):
         draw(results)
         name = f"{draw.__name__}.svg"
         assert (tmp_path / "figures" / name).read_text() == (ROOT / "ai2027" / "figures" / name).read_text()
+
+
+def test_revised_probabilities_show_old_value_reason_and_evidence(study, evidence):
+    known = {e["id"] for e in evidence}
+    section = REPORT.split("## 12 月刷新")[1].split("\n## ")[0]
+    revised = [f for f in study["forecasts"] if "revision" in f]
+    assert revised and f"改了 {len(revised)} 条" in section
+    for f in revised:
+        r = f["revision"]
+        assert r["previous_probability"] != f["probability"] and r["reason"]
+        assert r["evidence"] and set(r["evidence"]) <= known
+        row = next(line for line in section.splitlines() if f"（{f['id']}） |" in line)
+        assert f"| {r['previous_probability']:.0%} | {f['probability']:.0%} |" in row
+    assert sum(s["revision"]["previous_probability"] for s in study["scenarios"]) == pytest.approx(1)
+    for s in study["scenarios"]:
+        r = s["revision"]
+        assert f"| {s['name']} | {r['previous_probability']:.0%} | {s['probability']:.0%} |" in section

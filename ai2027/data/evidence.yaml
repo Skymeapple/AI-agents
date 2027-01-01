@@ -1591,6 +1591,259 @@
     retrieved: '2027-01-01'
     published: 2025-12
     needs_review: true
+- id: dec_export_law
+  region: us
+  finding: Senate passed S. 6088 on 20 December by unanimous consent, House 331-0 on 21 December; on 27 December
+    Trump said he would neither sign nor veto it
+  caveat: Expected to take effect around 2027-01-01; enactment itself not confirmed when this was written. Most
+    chip provisions need implementing rules.
+  source:
+    grade: sourced
+    detail: 'CNBC: Trump says he will let export control bill become law without his signature'
+    reference: https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html
+    retrieved: '2027-01-01'
+    published: '2026-12-27'
+    needs_review: true
+- id: dec_nvda_china_exit
+  region: china
+  finding: Nvidia stopped shipping licensed Hopper products to China and guides to no China data-centre compute
+    revenue
+  source:
+    grade: sourced
+    detail: 'Yahoo Finance: Nvidia is not pursuing licenses for an H200 successor in China'
+    reference: https://finance.yahoo.com/markets/stocks/articles/nvidia-not-pursuing-licenses-h200-090552645.html
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: dec_micron
+  region: global
+  finding: 2027 HBM output fully committed; DRAM and NAND demand above supply in calendar 2027 and 2028
+  caveat: A supplier describing its own market
+  source:
+    grade: sourced
+    detail: '美光电话会摘要: Micron Q1 FY2027 earnings call summary'
+    reference: https://finance.yahoo.com/markets/stocks/articles/micron-technology-inc-q1-2027-133000669.html
+    retrieved: '2027-01-01'
+    published: '2026-12-17'
+    needs_review: true
+- id: nvda_fy28_guide
+  region: us
+  value: 75
+  value_unit: '% revenue growth, company outlook'
+  period: FY2028 (to 2028-01)
+  finding: Fiscal 2028 growth outlook raised from about 70% to about 75%; the average quarter in the report is our
+    arithmetic on a fiscal 2027 base of about 423 billion
+  caveat: Total revenue, not only data centre
+  source:
+    grade: sourced
+    detail: 'Zacks: Nvidia Q3 earnings call details higher growth outlook'
+    reference: https://www.zacks.com/stock/news/3031845/nvidia-q3-earnings-call-details-higher-growth-outlook
+    retrieved: '2027-01-01'
+    published: '2026-11-18'
+    needs_review: true
+- id: dec_jefferies
+  region: us
+  value: 44
+  value_unit: USD bn
+  period: '2027'
+  finding: Possible loss from restrictions on remote access by Chinese customers
+  caveat: Another summary of the same analysis gives 44-62; Nvidia disputes the size
+  source:
+    grade: sourced
+    detail: 'Yahoo Finance，引杰富瑞: $44 billion of Nvidia data center revenue is at risk'
+    reference: https://finance.yahoo.com/markets/stocks/articles/44-billion-nvidia-data-center-151248458.html
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: wsts_market
+  region: global
+  metric: World semiconductor sales
+  value: 1800
+  value_unit: USD bn
+  period: 2026 (WSTS autumn forecast)
+  previous:
+  - period: '2021'
+    value: 555.9
+  - period: '2022'
+    value: 574.1
+  - period: '2023'
+    value: 526.8
+  - period: '2024'
+    value: 630.5
+  - period: '2025'
+    value: 795.6
+  caveat: '2026 is an estimate including about 127% growth, driven mostly by memory prices rather than volume: memory
+    share rises from 28.9% (2025) to 56.7%.'
+  source:
+    grade: sourced
+    detail: 'WSTS (via DQ India); history SIA/WSTS: Global semiconductor market more than doubles to $1.8T in 2026,
+      projected to reach $2.6T in 2027'
+    reference: https://www.dqindia.com/semiconductors/global-semiconductor-market-more-than-doubles-to-18t-in-2026-projected-to-reach-26t-in-2027-12859593
+    retrieved: '2027-01-01'
+    published: '2026-12-01'
+    needs_review: true
+- id: wsts_2027_dissent
+  region: global
+  value: 2.33
+  value_unit: USD trillion
+  period: 2027 (forecast)
+  source:
+    grade: sourced
+    detail: '24/7 Wall St: Semiconductor growth in 2027 will not meet the WSTS forecast'
+    reference: https://247wallst.com/technology-3/2026/12/08/semiconductor-growth-in-2027-wont-meet-wsts-forecast-of-44-1/
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: dec_sag_cut
+  region: global
+  value: -32
+  value_unit: '% change in 2027 forecast'
+  period: '2027'
+  finding: 2027 shipment forecast cut by 32% and 2028 by 52%; 2026 estimate 60,200 units
+  caveat: One summary gives the new 2027 figure as 88,300 units, another could not confirm it, so only the percentage
+    is used
+  source:
+    grade: sourced
+    detail: 'Humanoid MegaHub，引 SAG: 2027 and 2028 humanoid robot forecasts cut in half'
+    reference: https://www.humanoidmegahub.com/news/2027-and-2028-humanoid-robot-forecasts
+    retrieved: '2027-01-01'
+    published: 2026-12
+    needs_review: true
+- id: dec_waymo_freeway
+  region: us
+  value: 4488
+  value_unit: vehicles recalled
+  period: 2026-11
+  finding: Commercial freeway rides paused nationwide from November after cars entered closed lanes; no restart
+    date in late December
+  source:
+    grade: sourced
+    detail: 'Robotaxi Atlas: Waymo freeway rides: which cities allow highway trips'
+    reference: https://www.robotaxiatlas.com/waymo-freeways/
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: dec_ndx
+  region: us
+  value: -11.8
+  value_unit: '% from record close'
+  period: '2026-12-30'
+  finding: Record close 31,224.47 on 6 October 2026; 27,555.18 on 30 December; the further fall needed to reach
+    the 30% mark is our arithmetic
+  caveat: Third-party site; the exchange figure was not read
+  source:
+    grade: sourced
+    detail: 'History of Market: Nasdaq 100 in 2026'
+    reference: https://historyofmarket.com/nasdaq/years/2026/
+    retrieved: '2027-01-01'
+    needs_review: true
+- id: dec_fed
+  region: us
+  value: 4.6
+  value_unit: '% federal funds rate, median projection'
+  period: end-2027
+  finding: Target range raised to 4.00%-4.25%; the median projection for end-2027 rises to 4.6% from 4.1%
+  source:
+    grade: sourced
+    detail: '嘉信理财: Fed hikes rates, signals more aggressive path'
+    reference: https://www.schwab.com/learn/story/fomc-meeting
+    retrieved: '2027-01-01'
+    published: '2026-12-09'
+    needs_review: true
+- id: dec_cn_law_consult
+  region: china
+  finding: Draft opened for public comment on 31 December 2026
+  caveat: Closing date not found
+  source:
+    grade: sourced
+    detail: '科技日报: 人工智能法（草案）公开征求意见'
+    reference: https://www.stdaily.com/web/gdxw/2027-01/01/content_639523.html
+    retrieved: '2027-01-01'
+    published: '2027-01-01'
+    needs_review: true
+- id: dec_ndaa_stall
+  region: us
+  finding: The defence bill stalled and chip provisions were passed separately
+  caveat: Final status of the defence bill not confirmed
+  source:
+    grade: sourced
+    detail: 'Townhall: After NDAA stalls, Senate passes AI security package'
+    reference: https://townhall.com/news/frank-camp/2026/12/20/after-ndaa-stalls-senate-unanimously-passes-fast-tracked-ai-security-package-n2688399
+    retrieved: '2027-01-01'
+    published: '2026-12-20'
+    needs_review: true
+- id: dec_ndaa_text
+  region: us
+  finding: No clause preempting or pausing state AI laws found in H.R. 11244 (8 December), the House-passed H.R.
+    8800 or the reported Senate text
+  source:
+    grade: sourced
+    detail: 'Lobbied: Federal limits on state AI laws'
+    reference: https://lobbied.org/provisions/state-ai-moratorium
+    retrieved: '2027-01-01'
+    published: 2026-12
+    needs_review: true
+- id: dec_bi_cut
+  region: us
+  value: -11
+  value_unit: '% change, Microsoft forecast'
+  period: '2026-12-07'
+  finding: Microsoft forecast trimmed 11% and Amazon 2%; 2027-2030 neocloud capex cut to 754.8 billion from 1.27
+    trillion; still about 40% combined growth in 2027
+  source:
+    grade: sourced
+    detail: 'Blockspace，引彭博行业研究: Bloomberg Intelligence cuts neocloud capex forecast 40%'
+    reference: https://blockspace.media/insight/bloomberg-cuts-neocloud-capex-forecast/
+    retrieved: '2027-01-01'
+    published: '2026-12-07'
+    needs_review: true
+- id: dec_visible_alpha
+  region: us
+  value: 1029
+  value_unit: USD bn, four firms
+  period: 2027 (consensus)
+  finding: Alphabet 357, Amazon 319, Microsoft 189, Meta 164, Oracle 95; the four-firm total is our sum. Only one
+    of the five is shown with positive 2027 free cash flow
+  caveat: Fiscal and calendar years are mixed and lease treatment differs; Microsoft including leases is higher
+  source:
+    grade: sourced
+    detail: '24/7 Wall St，引 Visible Alpha: Big Tech 2027 spending'
+    reference: https://247wallst.com/investing/2026/12/31/big-techs-1-2-trillion-spending-bill-for-2027-beats-the-rest-of-the-sp-500-put-together/
+    retrieved: '2027-01-01'
+    published: '2026-12-31'
+    needs_review: true
+- id: dec_pjm
+  region: us
+  finding: Warned of possible controlled outages from summer 2027 in Maryland, Washington and Northern Virginia,
+    and asked for powers to curtail data centres first
+  caveat: A risk warning, not a plan; PJM notice itself not read
+  source:
+    grade: sourced
+    detail: 'T&D World: PJM warns load-shedding risks could emerge in 2027'
+    reference: https://www.tdworld.com/policy/news/55426460/reliability-crossroads-pjm-warns-load-shedding-risks-from-data-centers-could-emerge-in-2027-13-state-ferc-complaint-seeks-grid-control
+    retrieved: '2027-01-01'
+    published: 2026-12
+    needs_review: true
+- id: dec_hormuz
+  region: global
+  value: -80
+  value_unit: '% versus pre-war transits'
+  period: 2026-12-17/2026-12-23
+  finding: Transits 17-23 December about 80% below pre-war levels
+  source:
+    grade: sourced
+    detail: 'Straits.live: Strait of Hormuz transit tracker'
+    reference: https://straits.live/
+    retrieved: '2027-01-01'
+    published: '2027-01-01'
+    needs_review: true
+- id: dec_semi_holiday
+  region: us
+  finding: Holidays lower a year-end reading built on a trailing 28-day window
+  caveat: Concerns Anthropic, which made the author of this report
+  source:
+    grade: sourced
+    detail: 'Yahoo Finance，引 SemiAnalysis: Anthropic year-end run rate takes the biggest hit from holidays'
+    reference: https://finance.yahoo.com/technology/ai/articles/anthropic-end-run-rate-takes-050041706.html
+    retrieved: '2027-01-01'
+    published: 2026-12
+    needs_review: true
 - id: metr_th
   region: global
   value: 17.4
@@ -1646,44 +1899,6 @@
     reference: https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai
     retrieved: '2027-01-01'
     published: 2026-08
-    needs_review: true
-- id: wsts_market
-  region: global
-  metric: World semiconductor sales
-  value: 1800
-  value_unit: USD bn
-  period: 2026 (WSTS autumn forecast)
-  previous:
-  - period: '2021'
-    value: 555.9
-  - period: '2022'
-    value: 574.1
-  - period: '2023'
-    value: 526.8
-  - period: '2024'
-    value: 630.5
-  - period: '2025'
-    value: 795.6
-  caveat: '2026 is an estimate including about 127% growth, driven mostly by memory prices rather than volume: memory
-    share rises from 28.9% (2025) to 56.7%.'
-  source:
-    grade: sourced
-    detail: 'WSTS (via DQ India); history SIA/WSTS: Global semiconductor market more than doubles to $1.8T in 2026,
-      projected to reach $2.6T in 2027'
-    reference: https://www.dqindia.com/semiconductors/global-semiconductor-market-more-than-doubles-to-18t-in-2026-projected-to-reach-26t-in-2027-12859593
-    retrieved: '2027-01-01'
-    published: '2026-12-01'
-    needs_review: true
-- id: wsts_2027_dissent
-  region: global
-  value: 2.33
-  value_unit: USD trillion
-  period: 2027 (forecast)
-  source:
-    grade: sourced
-    detail: '24/7 Wall St: Semiconductor growth in 2027 will not meet the WSTS forecast'
-    reference: https://247wallst.com/technology-3/2026/12/08/semiconductor-growth-in-2027-wont-meet-wsts-forecast-of-44-1/
-    retrieved: '2027-01-01'
     needs_review: true
 - id: nvda_china_share_idc
   region: china

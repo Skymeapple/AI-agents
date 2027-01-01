@@ -8,13 +8,13 @@ Lean 4.37.1 and Mathlib v4.37.1.
 ## Result
 
 All 167 entries are resolved: 146 proved here, 21 found in Mathlib (the list is out of date). The
-audit covers 641 declarations. The other 399 entries were audited too: 396 name a declaration, and the
+audit covers 720 declarations. The other 399 entries were audited too: 396 name a declaration, and the
 3 that only link to a file are given declarations in `check_listed.py`. So every one of the 566
 entries points to declarations that pass the audit.
 
 This is not the same as "undergraduate mathematics is finished". Some entries cover the standard cases
-only; the `note` column states the limit (for example explicit Euler only for the stability of
-numerical schemes, one space dimension for the wave equation, no Laguerre polynomials).
+only; the `note` column states the limit (for example explicit one-step methods only for
+numerical schemes, Green's theorem on rectangles only, the Dirichlet problem solved on discs only).
 
 ## Registry
 

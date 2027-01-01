@@ -35,6 +35,11 @@ import Undergrad.Distributions
 import Undergrad.DistributionsCauchy
 import Undergrad.DistributionsConvergence
 import Undergrad.DistributionsDensity
+import Undergrad.DistributionsExtraConvolution
+import Undergrad.DistributionsExtraDirichlet
+import Undergrad.DistributionsExtraDuhamel
+import Undergrad.DistributionsExtraHeatSmooth
+import Undergrad.DistributionsExtraWave3
 import Undergrad.DistributionsFunctions
 import Undergrad.DistributionsHeat
 import Undergrad.DistributionsHeatFundamental

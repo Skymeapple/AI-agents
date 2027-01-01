@@ -588,7 +588,7 @@ theorem defect_small (hM : M.Consistent) {v : ℝ → E → E} {y : ℝ → E} {
 explicit linear multistep method be consistent and zero-stable, `v` Lipschitz in space uniformly on
 `[t₀, T]`, and `y` a solution of `y' = v t y` on `[t₀, T]` with continuous derivative. If the step
 and the errors of the starting values tend to `0`, then the error tends to `0`, uniformly over all
-nodes in `[t₀, T]`. -/
+nodes in `[t₀, T]`. (If `N < k - 1`, the condition on the starting values also concerns `y` beyond the node `N`.) -/
 theorem dahlquist (hM : M.Consistent) (h0 : M.ZeroStable) {v : ℝ → E → E} {y : ℝ → E} {K : NNReal}
     {t₀ T : ℝ} (hv : ∀ t ∈ Icc t₀ T, LipschitzWith K (v t))
     (hy : ∀ t ∈ Icc t₀ T, HasDerivWithinAt y (v t (y t)) (Icc t₀ T) t)

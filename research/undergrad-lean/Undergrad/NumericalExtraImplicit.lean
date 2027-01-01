@@ -257,6 +257,22 @@ theorem euler_not_A_stable (n : ℕ) :
   | zero => simp [euler]
   | succ n ih => rw [euler, ih, pow_succ]; simp only [smul_eq_mul]; ring
 
+/-- **Existence of the first `N` steps of the implicit Euler method** for `h K < 1`, with conditions on the field
+at the nodes `t₁, …, t_N` only. -/
+theorem implicitEuler_exists [CompleteSpace E]
+    {v : ℝ → E → E} {K : NNReal} {t₀ h : ℝ} (hh : 0 ≤ h) (hK : h * K < 1) (y₀ : E) (N : ℕ)
+    (hv : ∀ k < N, LipschitzWith K (v (t₀ + (k + 1) * h))) :
+    ∃ u : ℕ → E, u 0 = y₀ ∧ IsImplicitEuler v t₀ h N u := by
+  induction N with
+  | zero => exact ⟨fun _ => y₀, rfl, fun k hk => absurd hk (by omega)⟩
+  | succ N ih =>
+    obtain ⟨u, h0, hu⟩ := ih fun k hk => hv k (by omega)
+    obtain ⟨z, hz, -⟩ := implicit_step (hv N (by omega)) hh hK (u N)
+    refine ⟨Function.update u (N+1) z, by simp [h0], fun k hk => ?_⟩
+    rcases Nat.lt_succ_iff_lt_or_eq.1 hk with h1 | rfl
+    · rw [Function.update_of_ne (by omega), Function.update_of_ne (by omega)]; exact hu k h1
+    · rw [Function.update_self, Function.update_of_ne (by omega)]; exact hz
+
 end Implicit
 
 end Undergrad.Euler

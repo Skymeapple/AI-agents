@@ -253,7 +253,8 @@ theorem midpoint_localError {v : ℝ → E → E} {y w : ℝ → E} {K : NNReal}
   push_cast; ring
 
 /-- Entry 165, the **midpoint method converges with order two**: under the conditions of
-`midpoint_localError`, the error at every node in `[t₀, T]` is at most a constant times `h²`. -/
+`midpoint_localError`, the error at every node in `[t₀, T]` is at most `h²` times a factor which stays
+bounded for bounded `h`. -/
 theorem midpoint_order {v : ℝ → E → E} {y w : ℝ → E} {K : NNReal} {t₀ T M₂ M₃ h : ℝ}
     (hh : 0 ≤ h) (hM₃ : 0 ≤ M₃) (hv : ∀ t ∈ Icc t₀ T, LipschitzWith K (v t))
     (hy : ∀ t ∈ Icc t₀ T, HasDerivWithinAt y (v t (y t)) (Icc t₀ T) t)

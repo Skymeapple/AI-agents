@@ -3,6 +3,7 @@ import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.LinearAlgebra.Matrix.Adjugate
+import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Tactic
 
 /-! # Kirchhoff's matrix tree theorem
@@ -289,5 +290,76 @@ theorem kirchhoff_minor {n : ℕ} (G : SimpleGraph (Fin (n + 1))) [DecidableRel 
     (-1) ^ (i + j : ℕ) * ((G.lapMatrix ℤ).submatrix i.succAbove j.succAbove).det =
       Nat.card {T : SimpleGraph (Fin (n + 1)) // T ≤ G ∧ T.IsTree} := by
   rw [← kirchhoff G j i, adjugate_fin_succ_eq_det_submatrix]
+
+/-! ### The form with the eigenvalues -/
+
+/-- The trace of the adjugate of a real symmetric matrix is the sum of the products of all eigenvalues but one. -/
+theorem trace_adjugate {A : Matrix V V ℝ} (hA : A.IsHermitian) :
+    A.adjugate.trace = ∑ i, ∏ j ∈ univ.erase i, hA.eigenvalues j := by
+  have h1 := hA.spectral_theorem
+  rw [Unitary.conjStarAlgAut_apply] at h1
+  set U : Matrix V V ℝ := (hA.eigenvectorUnitary : Matrix V V ℝ) with hU
+  have h2 : star U * U = 1 := Unitary.coe_star_mul_self hA.eigenvectorUnitary
+  conv_lhs => rw [h1]
+  rw [adjugate_mul_distrib, adjugate_mul_distrib, ← Matrix.mul_assoc, Matrix.trace_mul_comm, ← Matrix.mul_assoc,
+    ← adjugate_mul_distrib, h2, adjugate_one, Matrix.one_mul, adjugate_diagonal, trace_diagonal]
+  rfl
+
+/-- The real Laplacian is symmetric. -/
+theorem lap_hermitian (G : SimpleGraph V) [DecidableRel G.Adj] : (G.lapMatrix ℝ).IsHermitian :=
+  isHermitian_lapMatrix ℝ G
+
+theorem sum_prod_eigenvalues (G : SimpleGraph V) [DecidableRel G.Adj] :
+    ∑ i, ∏ j ∈ univ.erase i, (lap_hermitian G).eigenvalues j =
+      Fintype.card V * Nat.card {T : SimpleGraph V // T ≤ G ∧ T.IsTree} := by
+  have h1 : G.lapMatrix ℝ = (Int.castRingHom ℝ).mapMatrix (G.lapMatrix ℤ) := by
+    ext i j
+    have h : ∀ (R : Type) [Ring R], G.lapMatrix R i j =
+        (if i = j then (G.degree i : R) else 0) - if G.Adj i j then 1 else 0 := fun R _ => by
+      simp [lapMatrix, degMatrix, diagonal_apply, adjMatrix_apply]
+    change G.lapMatrix ℝ i j = ((G.lapMatrix ℤ i j : ℤ) : ℝ)
+    rw [h ℝ, h ℤ]
+    split_ifs <;> simp
+  have h2 : (G.lapMatrix ℝ).adjugate.trace = ∑ i, ((G.lapMatrix ℤ).adjugate i i : ℝ) := by
+    rw [h1, ← RingHom.map_adjugate]; rfl
+  rw [← trace_adjugate, h2]
+  simp [kirchhoff]
+
+/-- Q2226691, **Kirchhoff's theorem** with eigenvalues: 0 is an eigenvalue `λ i₀` of the Laplacian matrix of `G`, and
+the product of all the other eigenvalues (counted with multiplicity) is `n` times the number of spanning trees. -/
+theorem kirchhoff_eigenvalues [Nonempty V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+    ∃ i₀, (lap_hermitian G).eigenvalues i₀ = 0 ∧ ∏ i ∈ univ.erase i₀, (lap_hermitian G).eigenvalues i =
+      Fintype.card V * Nat.card {T : SimpleGraph V // T ≤ G ∧ T.IsTree} := by
+  have h1 : (G.lapMatrix ℝ).det = 0 := by
+    refine Matrix.exists_mulVec_eq_zero_iff.1 ⟨1, one_ne_zero, lapMatrix_mulVec_one_eq_zero ℝ G⟩
+  rw [(lap_hermitian G).det_eq_prod_eigenvalues, prod_eq_zero_iff] at h1
+  obtain ⟨i₀, -, h0⟩ := h1
+  have h0 : (lap_hermitian G).eigenvalues i₀ = 0 := by simpa using h0
+  refine ⟨i₀, h0, ?_⟩
+  rw [← sum_prod_eigenvalues, sum_eq_single i₀ (fun i _ hi => ?_) (by simp)]
+  exact prod_eq_zero (mem_erase.2 ⟨hi.symm, mem_univ _⟩) h0
+
+/-- Q2226691, **Kirchhoff's theorem** for a connected graph: `n` times the number of spanning trees is the product of the
+nonzero eigenvalues of the Laplacian matrix. -/
+theorem kirchhoff_nonzero_eigenvalues (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) :
+    (Fintype.card V * Nat.card {T : SimpleGraph V // T ≤ G ∧ T.IsTree} : ℝ) =
+      ∏ i with (lap_hermitian G).eigenvalues i ≠ 0, (lap_hermitian G).eigenvalues i := by
+  have := hG.nonempty
+  obtain ⟨i₀, h0, h1⟩ := kirchhoff_eigenvalues G
+  have h2 : 0 < Nat.card {T : SimpleGraph V // T ≤ G ∧ T.IsTree} := by
+    obtain ⟨T, h3, h4⟩ := hG.exists_isTree_le
+    have : Nonempty {T : SimpleGraph V // T ≤ G ∧ T.IsTree} := ⟨⟨T, h3, h4⟩⟩
+    exact Nat.card_pos
+  have h3 : ∏ i ∈ univ.erase i₀, (lap_hermitian G).eigenvalues i ≠ 0 := by
+    rw [h1]
+    have : 0 < Fintype.card V := Fintype.card_pos
+    positivity
+  rw [← h1]
+  refine prod_congr ?_ fun _ _ => rfl
+  ext i
+  simp only [mem_erase, mem_univ, and_true, mem_filter, true_and]
+  constructor
+  · intro hi; exact prod_ne_zero_iff.1 h3 i (mem_erase.2 ⟨hi, mem_univ _⟩)
+  · rintro hi rfl; exact hi h0
 
 end Thousand.Kirchhoff

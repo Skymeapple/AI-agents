@@ -62,6 +62,84 @@ theorem double_count {m n s t : ℕ} (hs : s ≤ m) (ht : 1 ≤ t) (N : Fin n �
     _ = (t - 1) * (m + 1 - s) ^ s * m.descFactorial s := by
         rw [Nat.descFactorial_eq_factorial_mul_choose]; ring
 
+/-- The power mean step: bound for the sum of the sizes of subsets `N w` of an `m`-set such that no `s` elements are in
+`t` of them. -/
+theorem sum_card_le {m n s t : ℕ} (hs1 : 1 ≤ s) (hs : s ≤ m) (ht : 1 ≤ t) (N : Fin n → Finset (Fin m))
+    (hN : ∀ A : Finset (Fin m), #A = s → #(univ.filter fun w => A ⊆ N w) < t) :
+    (∑ w, #(N w) : ℝ) ≤
+      ((t : ℝ) - 1) ^ (1 / s : ℝ) * ((m : ℝ) - s + 1) * (n : ℝ) ^ (1 - 1 / s : ℝ) + ((s : ℝ) - 1) * n := by
+  have hs1' : (1 : ℝ) ≤ s := by exact_mod_cast hs1
+  have hs' : (s : ℝ) ≤ m := by exact_mod_cast hs
+  have ht' : (1 : ℝ) ≤ t := by exact_mod_cast ht
+  have hpos : 0 ≤ ((t : ℝ) - 1) ^ (1 / s : ℝ) * ((m : ℝ) - s + 1) * (n : ℝ) ^ (1 - 1 / s : ℝ) :=
+    mul_nonneg (mul_nonneg (Real.rpow_nonneg (by linarith) _) (by linarith)) (by positivity)
+  have hcount := double_count (s := s) (t := t) hs ht N hN
+  -- power mean inequality
+  set X : ℝ := ∑ w, ((#(N w) + 1 - s : ℕ) : ℝ) with hX
+  have hX0 : 0 ≤ X := by positivity
+  have hpow : X ^ s ≤ (n : ℝ) ^ (s - 1) * (((t : ℝ) - 1) * ((m : ℝ) - s + 1) ^ s) := by
+    rcases Nat.eq_zero_or_pos n with rfl | hn
+    · simp only [hX, univ_eq_empty, sum_empty]
+      rw [zero_pow (by omega)]
+      exact mul_nonneg (by positivity) (mul_nonneg (by linarith) (pow_nonneg (by linarith) _))
+    have h1 := pow_sum_div_card_le_sum_pow (s := (univ : Finset (Fin n))) (f := fun w => ((#(N w) + 1 - s : ℕ) : ℝ))
+      (fun _ _ => by positivity) (s - 1)
+    rw [Nat.sub_add_cancel hs1, card_univ, Fintype.card_fin, div_le_iff₀ (by positivity), mul_comm] at h1
+    refine h1.trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
+    have h2 : ((∑ w, (#(N w) + 1 - s) ^ s : ℕ) : ℝ) ≤ (((t - 1) * (m + 1 - s) ^ s : ℕ) : ℝ) := by
+      exact_mod_cast hcount
+    push_cast [Nat.cast_sub ht, Nat.cast_sub (show s ≤ m + 1 by omega)] at h2
+    rw [show (m : ℝ) - s + 1 = m + 1 - s by ring]
+    exact h2
+  have hXle : X ≤ ((t : ℝ) - 1) ^ (1 / s : ℝ) * ((m : ℝ) - s + 1) * (n : ℝ) ^ (1 - 1 / s : ℝ) := by
+    refine le_of_pow_le_pow_left₀ (n := s) (by omega) hpos (hpow.trans (le_of_eq ?_))
+    have hs0 : (s : ℝ) ≠ 0 := by positivity
+    rw [mul_pow, mul_pow, ← Real.rpow_natCast (((t : ℝ) - 1) ^ (1 / s : ℝ)), ← Real.rpow_mul (by linarith),
+      one_div_mul_cancel hs0, Real.rpow_one, ← Real.rpow_natCast ((n : ℝ) ^ (1 - 1 / s : ℝ)),
+      ← Real.rpow_mul (by positivity),
+      show (1 - 1 / s : ℝ) * s = ((s - 1 : ℕ) : ℝ) by push_cast [Nat.cast_sub hs1]; field_simp, Real.rpow_natCast]
+    ring
+  have hsum : (∑ w, #(N w) : ℝ) ≤ X + ((s : ℝ) - 1) * n := by
+    rw [hX]
+    have h1 : ((s : ℝ) - 1) * n = ∑ _w : Fin n, ((s : ℝ) - 1) := by simp; ring
+    rw [h1, ← sum_add_distrib]
+    refine sum_le_sum fun w _ => ?_
+    have h2 : #(N w) + 1 ≤ (#(N w) + 1 - s) + s := by omega
+    have h3 : ((#(N w) + 1 : ℕ) : ℝ) ≤ (((#(N w) + 1 - s) + s : ℕ) : ℝ) := by exact_mod_cast h2
+    push_cast at h3
+    linarith
+  linarith
+
+open Classical in
+/-- Q8066611, **Kővári–Sós–Turán theorem** in the one-sided form of Zarankiewicz's problem: let `E` be the edges of a
+bipartite graph between `V` (with `m` vertices) and `W` (with `n` vertices). If there are no `s` vertices of `V` and
+`t` vertices of `W` that are all joined, then the number of edges is at most
+`(t - 1)^(1/s) (m - s + 1) n^(1 - 1/s) + (s - 1) n` (`1 ≤ s ≤ m`, `1 ≤ t`). The other orientation (`t` vertices of `V`
+and `s` of `W`) is allowed. -/
+theorem kovari_sos_turan_bipartite {V W : Type*} [Fintype V] [Fintype W] (E : V → W → Prop) {s t : ℕ} (hs1 : 1 ≤ s)
+    (hs : s ≤ Fintype.card V) (ht : 1 ≤ t)
+    (hfree : ¬ ∃ (A : Finset V) (B : Finset W), #A = s ∧ #B = t ∧ ∀ v ∈ A, ∀ w ∈ B, E v w) :
+    (#(univ.filter fun e : V × W => E e.1 e.2) : ℝ) ≤
+      ((t : ℝ) - 1) ^ (1 / s : ℝ) * ((Fintype.card V : ℝ) - s + 1) * (Fintype.card W : ℝ) ^ (1 - 1 / s : ℝ) +
+        ((s : ℝ) - 1) * Fintype.card W := by
+  let e := Fintype.equivFin V
+  let f := Fintype.equivFin W
+  have h1 := sum_card_le hs1 hs ht (fun w => univ.filter fun v => E (e.symm v) (f.symm w)) (by
+    intro A hA
+    by_contra hcon
+    push Not at hcon
+    obtain ⟨B, hB, hBt⟩ := exists_subset_card_eq hcon
+    refine hfree ⟨A.map e.symm.toEmbedding, B.map f.symm.toEmbedding, by simp [hA], by simp [hBt], ?_⟩
+    intro v hv w hw
+    obtain ⟨v', hv', rfl⟩ := Finset.mem_map.1 hv
+    obtain ⟨w', hw', rfl⟩ := Finset.mem_map.1 hw
+    exact (mem_filter.1 ((mem_filter.1 (hB hw')).2 hv')).2)
+  refine le_trans (le_of_eq ?_) h1
+  rw [← Nat.cast_sum, Nat.cast_inj]
+  simp only [card_filter]
+  rw [Fintype.sum_prod_type, sum_comm, ← Equiv.sum_comp f.symm]
+  exact sum_congr rfl fun w _ => (Equiv.sum_comp e.symm _).symm
+
 /-- Q8066611, **Kővári–Sós–Turán theorem**, for bipartite graphs: a bipartite graph with classes of `m` and `n`
 vertices that contains no complete bipartite graph `K_{s,t}` has at most
 `(t - 1)^(1/s) (m - s + 1) n^(1 - 1/s) + (s - 1) n` edges (`1 ≤ s ≤ m`, `1 ≤ t`). `zarankiewicz m n s t` is Mathlib's
@@ -98,54 +176,20 @@ theorem zarankiewicz_le {m n s t : ℕ} (hs1 : 1 ≤ s) (hs : s ≤ m) (ht : 1 �
         intro h; have := hG h; simp at this
     change G.degree (Sum.inr w) = _
     rw [← card_neighborFinset_eq_degree, h1, card_map]
-  have hcount := double_count (s := s) (t := t) hs ht N (by
-    intro A hA
-    by_contra hcon
-    push Not at hcon
-    obtain ⟨B, hB, hBt⟩ := exists_subset_card_eq hcon
-    apply hfree
-    rw [completeBipartiteGraph_isContained_iff]
-    refine ⟨A.map Function.Embedding.inl, B.map Function.Embedding.inr, by simp [hA], by simp [hBt], ?_⟩
-    intro x hx y hy
-    obtain ⟨v, hv, rfl⟩ := Finset.mem_map.1 (mem_coe.1 hx)
-    obtain ⟨w, hw, rfl⟩ := Finset.mem_map.1 (mem_coe.1 hy)
-    have h1 := (mem_filter.1 (hB hw)).2 hv
-    exact (mem_filter.1 h1).2)
-  -- power mean inequality
-  set X : ℝ := ∑ w, ((#(N w) + 1 - s : ℕ) : ℝ) with hX
-  have hX0 : 0 ≤ X := by positivity
-  have hpow : X ^ s ≤ (n : ℝ) ^ (s - 1) * (((t : ℝ) - 1) * ((m : ℝ) - s + 1) ^ s) := by
-    rcases Nat.eq_zero_or_pos n with rfl | hn
-    · simp only [hX, univ_eq_empty, sum_empty]
-      rw [zero_pow (by omega)]
-      exact mul_nonneg (by positivity) (mul_nonneg (by linarith) (pow_nonneg (by linarith) _))
-    have h1 := pow_sum_div_card_le_sum_pow (s := (univ : Finset (Fin n))) (f := fun w => ((#(N w) + 1 - s : ℕ) : ℝ))
-      (fun _ _ => by positivity) (s - 1)
-    rw [Nat.sub_add_cancel hs1, card_univ, Fintype.card_fin, div_le_iff₀ (by positivity), mul_comm] at h1
-    refine h1.trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
-    have h2 : ((∑ w, (#(N w) + 1 - s) ^ s : ℕ) : ℝ) ≤ (((t - 1) * (m + 1 - s) ^ s : ℕ) : ℝ) := by
-      exact_mod_cast hcount
-    push_cast [Nat.cast_sub ht, Nat.cast_sub (show s ≤ m + 1 by omega)] at h2
-    rw [show (m : ℝ) - s + 1 = m + 1 - s by ring]
-    exact h2
-  have hXle : X ≤ ((t : ℝ) - 1) ^ (1 / s : ℝ) * ((m : ℝ) - s + 1) * (n : ℝ) ^ (1 - 1 / s : ℝ) := by
-    refine le_of_pow_le_pow_left₀ (n := s) (by omega) hpos (hpow.trans (le_of_eq ?_))
-    have hs0 : (s : ℝ) ≠ 0 := by positivity
-    rw [mul_pow, mul_pow, ← Real.rpow_natCast (((t : ℝ) - 1) ^ (1 / s : ℝ)), ← Real.rpow_mul (by linarith),
-      one_div_mul_cancel hs0, Real.rpow_one, ← Real.rpow_natCast ((n : ℝ) ^ (1 - 1 / s : ℝ)),
-      ← Real.rpow_mul (by positivity),
-      show (1 - 1 / s : ℝ) * s = ((s - 1 : ℕ) : ℝ) by push_cast [Nat.cast_sub hs1]; field_simp, Real.rpow_natCast]
-    ring
-  have hsum : (#G.edgeFinset : ℝ) ≤ X + ((s : ℝ) - 1) * n := by
-    rw [hedge, hX]; push_cast
-    have h1 : ((s : ℝ) - 1) * n = ∑ _w : Fin n, ((s : ℝ) - 1) := by simp; ring
-    rw [h1, ← sum_add_distrib]
-    refine sum_le_sum fun w _ => ?_
-    have h2 : #(N w) + 1 ≤ (#(N w) + 1 - s) + s := by omega
-    have h3 : ((#(N w) + 1 : ℕ) : ℝ) ≤ (((#(N w) + 1 - s) + s : ℕ) : ℝ) := by exact_mod_cast h2
-    push_cast at h3
-    linarith
-  linarith
+  rw [hedge]; push_cast
+  refine sum_card_le hs1 hs ht N ?_
+  intro A hA
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨B, hB, hBt⟩ := exists_subset_card_eq hcon
+  apply hfree
+  rw [completeBipartiteGraph_isContained_iff]
+  refine ⟨A.map Function.Embedding.inl, B.map Function.Embedding.inr, by simp [hA], by simp [hBt], ?_⟩
+  intro x hx y hy
+  obtain ⟨v, hv, rfl⟩ := Finset.mem_map.1 (mem_coe.1 hx)
+  obtain ⟨w, hw, rfl⟩ := Finset.mem_map.1 (mem_coe.1 hy)
+  have h1 := (mem_filter.1 (hB hw)).2 hv
+  exact (mem_filter.1 h1).2
 
 /-- Q8066611, **Kővári–Sós–Turán theorem**, for arbitrary graphs: a graph with `n ≥ s` vertices that contains no
 `K_{s,t}` has at most `((t - 1)^(1/s) (n - s + 1) n^(1 - 1/s) + (s - 1) n) / 2` edges. -/

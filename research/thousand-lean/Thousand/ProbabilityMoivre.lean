@@ -20,6 +20,10 @@ namespace Thousand.Moivre
 /-- The binomial probability of `k` successes in `n` trials. -/
 noncomputable def binom (p : ℝ) (n k : ℕ) : ℝ := n.choose k * p ^ k * (1 - p) ^ (n - k)
 
+/-- `binom p n k` is the mass of the binomial law `Bin(n, p)` at `k`. -/
+theorem binomial_real_singleton_eq_binom (p : I) (n k : ℕ) : Bin(n, p).real {k} = binom p n k :=
+  binomial_real_singleton n k p
+
 /-- The normal approximation `(2π n p q)^(-1/2) exp (-(k - n p)² / (2 n p q))`, `q = 1 - p`. -/
 noncomputable def normalApprox (p : ℝ) (n k : ℕ) : ℝ :=
   (√(2 * Real.pi * n * p * (1 - p)))⁻¹ * Real.exp (-(k - n * p) ^ 2 / (2 * n * p * (1 - p)))

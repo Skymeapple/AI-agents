@@ -39,17 +39,33 @@ theorem eventually_norm_sub_lt (hG : IsOpen G) (hF : ∀ k, DifferentiableOn ℂ
   rw [dist_comm, dist_eq_norm] at h2
   exact h2.trans_le (hmin hz)
 
+/-- A holomorphic function on a disc without zeros on a smaller concentric circle has only finitely many zeros
+inside that circle. -/
+theorem finite_zeros {g : ℂ → ℂ} {ρ ρ₀ : ℝ} (hρ : 0 < ρ) (hρ' : ρ < ρ₀)
+    (hg : DifferentiableOn ℂ g (ball z₀ ρ₀)) (h0 : ∀ z ∈ sphere z₀ ρ, g z ≠ 0) :
+    {z ∈ ball z₀ ρ | g z = 0}.Finite := by
+  by_contra hinf
+  have hcl : closedBall z₀ ρ ⊆ ball z₀ ρ₀ := closedBall_subset_ball hρ'
+  obtain ⟨x, hx, hacc⟩ := Set.Infinite.exists_accPt_of_subset_isCompact hinf (isCompact_closedBall z₀ ρ)
+    fun z hz => ball_subset_closedBall hz.1
+  have han : AnalyticOnNhd ℂ g (ball z₀ ρ₀) := fun z hz => hg.analyticAt (isOpen_ball.mem_nhds hz)
+  have hz := han.eqOn_zero_of_preconnected_of_frequently_eq_zero (convex_ball _ _).isPreconnected (hcl hx)
+    ((accPt_iff_frequently_nhdsNE.1 hacc).mono fun z hz => hz.2)
+  obtain ⟨y, hy⟩ := NormedSpace.sphere_nonempty (x := z₀).2 hρ.le
+  exact h0 y hy (hz (hcl (sphere_subset_closedBall hy)))
+
 /-- Q1136043, **Hurwitz's theorem**: let `F k` be holomorphic functions on the connected open set `G` which
 converge, uniformly on compact subsets of `G`, to a function `f` that is not identically zero on `G`. If
 `f` has a zero of order `m` at `z₀ ∈ G`, then for every small enough `ρ > 0` and all sufficiently large
-`k` (depending on `ρ`), `F k` has precisely `m` zeros in the disc `|z - z₀| < ρ`, counted with
-multiplicity. Furthermore these zeros converge to `z₀`: for each `ε > 0` all of them satisfy
+`k` (depending on `ρ`), `F k` has only finitely many zeros in the disc `|z - z₀| < ρ`, and precisely `m`
+of them counted with multiplicity (in particular none if `m = 0`). Furthermore these zeros converge to `z₀`: for each `ε > 0` all of them satisfy
 `|z - z₀| < ε` once `k` is large. -/
 theorem hurwitz (hG : IsOpen G) (hGc : IsPreconnected G) (hF : ∀ k, DifferentiableOn ℂ (F k) G)
     (hlim : TendstoLocallyUniformlyOn F f atTop G) (hne : ∃ z ∈ G, f z ≠ 0) (hz₀ : z₀ ∈ G) {m : ℕ}
     (hm : analyticOrderAt f z₀ = m) :
     ∃ ρ₀ > 0, ball z₀ ρ₀ ⊆ G ∧ ∀ ρ, 0 < ρ → ρ < ρ₀ →
-      (∀ᶠ k in atTop, zerosIn (F k) (ball z₀ ρ) = m) ∧
+      (∀ᶠ k in atTop, {z ∈ ball z₀ ρ | F k z = 0}.Finite ∧ zerosIn (F k) (ball z₀ ρ) = m ∧
+        (m = 0 → ∀ z ∈ ball z₀ ρ, F k z ≠ 0)) ∧
       ∀ ε > 0, ∀ᶠ k in atTop, ∀ z ∈ ball z₀ ρ, F k z = 0 → dist z z₀ < ε := by
   have hf : DifferentiableOn ℂ f G := hlim.differentiableOn (Eventually.of_forall hF) hG
   have han : AnalyticOnNhd ℂ f G := fun z hz => hf.analyticAt (hG.mem_nhds hz)
@@ -64,7 +80,19 @@ theorem hurwitz (hG : IsOpen G) (hGc : IsPreconnected G) (hF : ∀ k, Differenti
     have h1 := eventually_norm_sub_lt hG hF hlim (isCompact_sphere z₀ ρ)
       (fun z hz => (hball z (hcl (sphere_subset_closedBall hz))).2)
       (fun z hz => (hball z (hcl (sphere_subset_closedBall hz))).1 (ne_of_mem_sphere hz hρ.ne'))
-    filter_upwards [h1] with k hk
+    have h2 : m = 0 → ∀ᶠ k in atTop, ∀ z ∈ closedBall z₀ ρ, ‖F k z - f z‖ < ‖f z‖ := fun hm0 =>
+      eventually_norm_sub_lt hG hF hlim (isCompact_closedBall z₀ ρ) (fun z hz => (hball z (hcl hz)).2)
+        fun z hz => by
+          by_cases h : z = z₀
+          · subst h; exact (han z hz₀).analyticOrderAt_eq_zero.1 (by simpa [hm0] using hm)
+          · exact (hball z (hcl hz)).1 h
+    filter_upwards [h1, eventually_imp_distrib_left.2 h2] with k hk hk0
+    refine ⟨finite_zeros hρ hρ' ((hF k).mono fun z hz => (hball z hz).2) ?_,
+      ?_, fun hm0 z hz h => ?_⟩
+    · intro z hz h
+      simpa [h] using hk z hz
+    swap
+    · simpa [h] using hk0 hm0 z (ball_subset_closedBall hz)
     rw [rouche_ball hρ hG (fun z hz => (hball z (hcl hz)).2) (hF k) hf
         fun z hz => (hk z hz).trans_le (le_add_of_nonneg_left (norm_nonneg _)),
       zerosIn_eq_of_only_zero (mem_ball_self hρ)
@@ -100,6 +128,7 @@ theorem hurwitz_nonvanishing (hG : IsOpen G) (hGc : IsPreconnected G)
     exact h0 k z (hsub (ball_subset_ball (by linarith) hz))
       (apply_eq_zero_of_analyticOrderNatAt_ne_zero hcon)
   rw [h1] at hk
+  replace hk := hk.2.1
   have h2 := Nat.cast_analyticOrderNatAt htop
   rw [← hk] at h2
   exact (han z₀ hz₀).analyticOrderAt_eq_zero.1 h2.symm hfz₀

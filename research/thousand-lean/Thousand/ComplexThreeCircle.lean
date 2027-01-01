@@ -165,4 +165,136 @@ theorem three_circle (h0 : 0 ≤ r₁) (hf : DifferentiableOn ℂ f (annulus r�
     refine h2.trans (le_of_eq ?_)
     field_simp; ring
 
+theorem isPreconnected_annulus (h0 : 0 ≤ r₁) : IsPreconnected (annulus r₁ r₃) := by
+  have himg : annulus r₁ r₃ = exp '' (re ⁻¹' {t : ℝ | r₁ < Real.exp t ∧ Real.exp t < r₃}) := by
+    ext z
+    constructor
+    · intro hz
+      have hz0 : 0 < ‖z‖ := h0.trans_lt hz.1
+      refine ⟨log z, ?_, exp_log (norm_pos_iff.1 hz0)⟩
+      show r₁ < Real.exp (log z).re ∧ Real.exp (log z).re < r₃
+      rw [log_re, Real.exp_log hz0]; exact hz
+    · rintro ⟨ζ, hζ, rfl⟩
+      simpa [annulus, mem_ofPred_eq, norm_exp] using hζ
+  have hord : OrdConnected {t : ℝ | r₁ < Real.exp t ∧ Real.exp t < r₃} :=
+    ⟨fun a ha b hb c hc => ⟨ha.1.trans_le (Real.exp_le_exp.2 hc.1),
+      (Real.exp_le_exp.2 hc.2).trans_lt hb.2⟩⟩
+  rw [himg]
+  exact ((hord.convex.linear_preimage reLm).isPreconnected).image _ continuous_exp.continuousOn
+
+/-- The case of equality: if `log M` touches one of its chords at an interior point, then `f` is a constant
+multiple of an integer power of `z`. -/
+theorem eq_zpow_of_touch (h0 : 0 ≤ r₁) (hf : DifferentiableOn ℂ f (annulus r₁ r₃))
+    (hpos : ∀ r, r₁ < r → r < r₃ → 0 < M f r) {u v w A α : ℝ} (hu : r₁ < Real.exp u)
+    (hv : Real.exp v < r₃) (huw : u < w) (hwv : w < v)
+    (hle : ∀ t ∈ Ioo u v, Real.log (M f (Real.exp t)) ≤ A + α * t)
+    (heq : Real.log (M f (Real.exp w)) = A + α * w) :
+    ∃ (c : ℂ) (k : ℤ), ∀ z ∈ annulus r₁ r₃, f z = c * z ^ k := by
+  have hc := hf.continuousOn
+  have hopen : IsOpen (annulus r₁ r₃) :=
+    (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)
+  have hin {t : ℝ} (ht : t ∈ Ioo u v) : r₁ < Real.exp t ∧ Real.exp t < r₃ :=
+    ⟨hu.trans (Real.exp_lt_exp.2 ht.1), (Real.exp_lt_exp.2 ht.2).trans hv⟩
+  set S : Set ℂ := re ⁻¹' Ioo u v
+  have hSo : IsOpen S := isOpen_Ioo.preimage continuous_re
+  have hSc : IsPreconnected S := ((convex_Ioo u v).linear_preimage reLm).isPreconnected
+  have hmaps {ζ : ℂ} (h : ζ ∈ S) : exp ζ ∈ annulus r₁ r₃ := by
+    rw [annulus, mem_ofPred_eq, norm_exp]; exact hin h
+  let g : ℂ → ℂ := fun ζ => f (exp ζ) * exp (-(A + α * ζ))
+  have hnorm (ζ : ℂ) : ‖exp (-(A + α * ζ))‖ = Real.exp (-(A + α * ζ.re)) := by
+    rw [norm_exp]; simp
+  have hgd : DifferentiableOn ℂ g S :=
+    (hf.comp differentiable_exp.differentiableOn fun ζ hζ => hmaps hζ).mul (by fun_prop)
+  have hg1 : ∀ ζ ∈ S, ‖g ζ‖ ≤ 1 := fun ζ hζ => by
+    have h1 : ‖f (exp ζ)‖ ≤ Real.exp (A + α * ζ.re) := by
+      have h2 := norm_le_M hc (exp_ne_zero ζ) (hmaps hζ)
+      rw [norm_exp] at h2
+      exact h2.trans ((Real.log_le_iff_le_exp (hpos _ (hin hζ).1 (hin hζ).2)).1 (hle _ hζ))
+    calc ‖g ζ‖ = ‖f (exp ζ)‖ * Real.exp (-(A + α * ζ.re)) := by rw [norm_mul, hnorm]
+      _ ≤ Real.exp (A + α * ζ.re) * Real.exp (-(A + α * ζ.re)) := by gcongr
+      _ = 1 := by rw [← Real.exp_add]; simp
+  have hw := hin ⟨huw, hwv⟩
+  obtain ⟨z₀, hz₀, hzM⟩ := (isGreatest_M hc (Real.exp_pos w) hw.1 hw.2).1
+  rw [mem_sphere_zero_iff_norm] at hz₀
+  have hz0 : z₀ ≠ 0 := norm_pos_iff.1 (hz₀ ▸ Real.exp_pos w)
+  have hre : (log z₀).re = w := by rw [log_re, hz₀, Real.log_exp]
+  have hS₀ : log z₀ ∈ S := by show (log z₀).re ∈ Ioo u v; rw [hre]; exact ⟨huw, hwv⟩
+  have hg₀ : ‖g (log z₀)‖ = 1 := by
+    have h1 : ‖f z₀‖ = Real.exp (A + α * w) := by
+      rw [← heq, Real.exp_log (hpos _ hw.1 hw.2)]; exact hzM
+    show ‖f (exp (log z₀)) * _‖ = 1
+    rw [norm_mul, hnorm, exp_log hz0, h1, hre, ← Real.exp_add]; simp
+  have hconst := Complex.eqOn_of_isPreconnected_of_isMaxOn_norm hSc hSo hgd hS₀
+    (fun ζ hζ => by simpa [hg₀] using hg1 ζ hζ)
+  obtain ⟨C, hCg⟩ : ∃ C, C = g (log z₀) := ⟨_, rfl⟩
+  rw [← hCg] at hconst hg₀
+  have hC : C ≠ 0 := norm_pos_iff.1 (by rw [hg₀]; exact one_pos)
+  have hfS : ∀ ζ ∈ S, f (exp ζ) = C * exp (A + α * ζ) := fun ζ hζ => by
+    have h1 : f (exp ζ) * exp (-(A + α * ζ)) = C := hconst hζ
+    rw [← h1, mul_assoc, ← exp_add]; simp
+  have hS₁ : log z₀ + 2 * Real.pi * I ∈ S := by
+    show (log z₀ + 2 * Real.pi * I).re ∈ Ioo u v
+    have : (log z₀ + 2 * Real.pi * I).re = (log z₀).re := by simp
+    rw [this]; exact hS₀
+  have hper : exp (α * (2 * Real.pi * I)) = 1 := by
+    have h1 := hfS _ hS₁
+    rw [exp_periodic (log z₀), hfS _ hS₀] at h1
+    have h2 := mul_left_cancel₀ hC h1
+    rw [show (A : ℂ) + α * (log z₀ + 2 * Real.pi * I) = (A + α * log z₀) + α * (2 * Real.pi * I) by ring,
+      exp_add (A + α * log z₀)] at h2
+    exact (mul_eq_left₀ (exp_ne_zero _)).1 h2.symm
+  obtain ⟨n, hn⟩ := exp_eq_one_iff.1 hper
+  have hαn : (α : ℂ) = n := mul_right_cancel₀ two_pi_I_ne_zero hn
+  refine ⟨C * exp A, n, ?_⟩
+  have han : AnalyticOnNhd ℂ f (annulus r₁ r₃) := fun z hz => hf.analyticAt (hopen.mem_nhds hz)
+  have hpow : AnalyticOnNhd ℂ (fun z => C * exp A * z ^ n) (annulus r₁ r₃) := fun z hz =>
+    analyticAt_const.mul (analyticAt_id.zpow (norm_pos_iff.1 (h0.trans_lt hz.1)))
+  refine han.eqOn_of_preconnected_of_eventuallyEq hpow (isPreconnected_annulus h0)
+    (z₀ := z₀) (by rw [annulus, mem_ofPred_eq, hz₀]; exact hw) ?_
+  have hnear : ∀ᶠ z in 𝓝 z₀, ‖z‖ ∈ Ioo (Real.exp u) (Real.exp v) :=
+    continuous_norm.continuousAt.eventually_mem (Ioo_mem_nhds
+      (hz₀ ▸ Real.exp_lt_exp.2 huw) (hz₀ ▸ Real.exp_lt_exp.2 hwv))
+  filter_upwards [hnear] with z hz
+  have hz' : 0 < ‖z‖ := (Real.exp_pos u).trans hz.1
+  have h1 := hfS (log z) (by
+    show (log z).re ∈ Ioo u v
+    rw [log_re]
+    exact ⟨(Real.lt_log_iff_exp_lt hz').2 hz.1, (Real.log_lt_iff_lt_exp hz').2 hz.2⟩)
+  rw [exp_log (norm_pos_iff.1 hz')] at h1
+  rw [h1, exp_add, hαn, exp_int_mul, exp_log (norm_pos_iff.1 hz'), mul_assoc]
+
+/-- Q729359, **Hadamard three-circle theorem**, strict form: if `f` is holomorphic on the annulus
+`r₁ < |z| < r₃` and is not of the form `c z ^ k` there with a constant `c` and an integer `k`, then
+`log (M r)` is a strictly convex function of `log r`. -/
+theorem three_circle_strict (h0 : 0 ≤ r₁) (hf : DifferentiableOn ℂ f (annulus r₁ r₃))
+    (hne : ¬ ∃ (c : ℂ) (k : ℤ), ∀ z ∈ annulus r₁ r₃, f z = c * z ^ k) :
+    StrictConvexOn ℝ {t : ℝ | r₁ < Real.exp t ∧ Real.exp t < r₃}
+      (fun t => Real.log (M f (Real.exp t))) := by
+  have hne' : ∃ z ∈ annulus r₁ r₃, f z ≠ 0 := by
+    by_contra! h
+    exact hne ⟨0, 0, fun z hz => by simp [h z hz]⟩
+  have hconv := (three_circle h0 hf hne').1
+  refine LinearOrder.strictConvexOn_of_lt hconv.1 fun u hu v hv huv a b ha hb hab => ?_
+  have hlt : u < v := huv
+  refine (hconv.2 hu hv ha.le hb.le hab).lt_of_ne fun heq => hne ?_
+  simp only [smul_eq_mul] at heq
+  set φ : ℝ → ℝ := fun t => Real.log (M f (Real.exp t))
+  have hd : v - u ≠ 0 := (sub_pos.2 hlt).ne'
+  have ha' : a = 1 - b := by linarith
+  refine eq_zpow_of_touch h0 hf (fun r => M_pos h0 hf hne') (w := a * u + b * v)
+    (A := φ u - (φ v - φ u) / (v - u) * u) (α := (φ v - φ u) / (v - u)) hu.1 hv.2
+    (by subst ha'; nlinarith) (by subst ha'; nlinarith) (fun t ht => ?_) ?_
+  · have h1 := hconv.2 hu hv 
+      (show 0 ≤ (v - t) / (v - u) from div_nonneg (by linarith [ht.2]) (by linarith))
+      (show 0 ≤ (t - u) / (v - u) from div_nonneg (by linarith [ht.1]) (by linarith))
+      (by field_simp; ring)
+    simp only [smul_eq_mul] at h1
+    rw [show (v - t) / (v - u) * u + (t - u) / (v - u) * v = t by field_simp; ring] at h1
+    refine h1.trans (le_of_eq ?_)
+    change (v - t) / (v - u) * φ u + (t - u) / (v - u) * φ v = _
+    field_simp; ring
+  · refine heq.trans ?_
+    change a * φ u + b * φ v = _
+    subst ha'; field_simp; ring
+
 end Thousand.ThreeCircle

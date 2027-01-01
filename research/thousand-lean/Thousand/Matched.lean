@@ -41,7 +41,8 @@ theorem compProd_eq [IsFiniteMeasure μ] (hπ : Measurable π) {κ : Kernel X Y}
 /-- Q5282247, **disintegration theorem**: let `X` and `Y` be standard Borel spaces, `μ` a finite measure on `Y`,
 `π : Y → X` measurable and `ν = π_* μ`. Then there is a family `κ x`, `x ∈ X`, of probability measures on `Y`,
 depending measurably on `x`, such that `κ x` is concentrated on the fibre `π⁻¹ x` for `ν`-almost all `x` and
-`∫ f dμ = ∫ (∫ f dκ x) dν(x)` for every measurable `f ≥ 0`. It is unique: every family with these properties agrees
+`∫ f dμ = ∫ (∫ f dκ x) dν(x)` for every measurable `f ≥ 0`. It is unique: every family of finite
+measures (a finite kernel) that is concentrated on the fibres and satisfies the formula for indicator functions agrees
 with `κ` for `ν`-almost all `x`. -/
 theorem disintegration [Nonempty Y] [IsFiniteMeasure μ] (hπ : Measurable π) :
     ∃ κ : Kernel X Y, IsMarkovKernel κ ∧ (∀ᵐ x ∂μ.map π, κ x (π ⁻¹' {x})ᶜ = 0) ∧

@@ -14,11 +14,10 @@ neither a declaration nor an external link. This project works them off.
   propext, Classical.choice and Quot.sound are allowed as assumptions.
 
 State after the first two batches (the third is in progress, and so are some later entries of the second):
-200 of the 949 entries are complete (175 proved here, 25 found in Mathlib) and 10 are partial, with 392
+202 of the 949 entries are complete (177 proved here, 25 found in Mathlib) and 8 are partial, with 395
 audited declarations. An independent AI review found one wrong definition (a "square" that allowed a folded
 figure), which is corrected, and readings that were too narrow, which are marked `partial` or completed. The
-same review covered the 52 entries of `triaged.csv`, which match titles with existing declarations; two of them now
-point to proofs written afterwards (`Thousand/Matched.lean`), which are not reviewed yet.
+same review covered the 52 entries of `triaged.csv`, which match titles with existing declarations.
 
 The list gives titles only. Which statement a title stands for is our reading, given in the docstring and the note.
 The statements are written and reviewed by AI agents; no human expert has checked them.

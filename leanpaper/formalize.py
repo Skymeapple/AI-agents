@@ -233,7 +233,8 @@ def parse_statement(text: str) -> tuple[str, str] | None:
                 pending += re.split(r"[\s,]+", lean)
             elif declare and " ∈ " in lean and re.fullmatch(r"[\w\s,]+ ∈ \S+", lean):
                 names, ty = lean.split(" ∈ ")
-                binders.append(f"({' '.join(re.split(r'[\s,]+', names.strip()))} : {ty})")
+                names = " ".join(re.split(r"[\s,]+", names.strip()))
+                binders.append(f"({names} : {ty})")
             else:
                 conclusion = lean
         if pending and word_type:

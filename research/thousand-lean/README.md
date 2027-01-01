@@ -13,5 +13,11 @@ neither a declaration nor an external link. This project works them off.
 - `Thousand/`: the Lean proofs. `python check.py` builds everything and audits every named declaration; only
   propext, Classical.choice and Quot.sound are allowed as assumptions.
 
+State after the first two batches (the third is in progress, and so are some later entries of the second):
+201 of the 949 entries are complete (172 proved here, 29 found in Mathlib) and 9 are partial, with 382
+audited declarations. An independent AI review found one wrong definition (a "square" that allowed a folded
+figure), which is corrected, and readings that were too narrow, which are marked `partial` or completed. The newest
+24 entries (`complex_probability2.csv`) have not been reviewed yet.
+
 The list gives titles only. Which statement a title stands for is our reading, given in the docstring and the note.
 The statements are written and reviewed by AI agents; no human expert has checked them.

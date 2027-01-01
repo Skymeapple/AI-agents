@@ -57,11 +57,12 @@ theorem consistency {v : ℝ → E → E} {y : ℝ → E} {t₀ T M h : ℝ} (hh
   rw [truncation, hch, ← hc, ← sub_sub]
   exact this
 
-/-- Entry 163, **stability**. If `v` is `K`-Lipschitz in space, two sequences that follow the
+/-- Entry 163, **stability**. If `v` is `K`-Lipschitz in space at the nodes, two sequences that follow the
 Euler scheme up to perturbations `ε k` and `0` stay within
 `(‖initial gap‖ + ∑ ‖ε k‖) exp (n h K)` of each other. -/
-theorem stability {v : ℝ → E → E} {K : NNReal} (hv : ∀ t, LipschitzWith K (v t)) {t₀ h : ℝ}
-    (hh : 0 ≤ h) {y₀ : E} {z ε : ℕ → E} {N : ℕ}
+theorem stability {v : ℝ → E → E} {K : NNReal} {t₀ h : ℝ} {N : ℕ}
+    (hv : ∀ k < N, LipschitzWith K (v (t₀ + k * h)))
+    (hh : 0 ≤ h) {y₀ : E} {z ε : ℕ → E}
     (hz : ∀ k < N, z (k + 1) = z k + h • v (t₀ + k * h) (z k) + ε k) {n : ℕ} (hn : n ≤ N) :
     ‖z n - euler v t₀ h y₀ n‖ ≤
       (‖z 0 - y₀‖ + ∑ k ∈ range n, ‖ε k‖) * Real.exp (n * (h * K)) := by
@@ -81,7 +82,7 @@ theorem stability {v : ℝ → E → E} {K : NNReal} (hv : ∀ t, LipschitzWith 
       rw [this]
       refine (norm_add_le _ _).trans (add_le_add_left ((norm_add_le _ _).trans ?_) _)
       rw [norm_smul, Real.norm_of_nonneg hh, add_mul, one_mul, mul_assoc]
-      exact add_le_add_right (mul_le_mul_of_nonneg_left ((hv _).norm_sub_le _ _) hh) _
+      exact add_le_add_right (mul_le_mul_of_nonneg_left ((hv n (by omega)).norm_sub_le _ _) hh) _
     have h2 : 1 + h * K ≤ Real.exp (h * K) := by linarith [Real.add_one_le_exp (h * (K : ℝ))]
     have h3 : Real.exp ((n + 1 : ℕ) * (h * K)) = Real.exp (n * (h * K)) * Real.exp (h * K) := by
       rw [← Real.exp_add]; congr 1; push_cast; ring
@@ -98,18 +99,23 @@ theorem stability {v : ℝ → E → E} {K : NNReal} (hv : ∀ t, LipschitzWith 
       _ = _ := by ring
 
 /-- Entries 164 and 165, **the Euler method converges with order one**. Let `y` solve
-`y' = v t y`, `y t₀ = y₀` on `[t₀, T]`, with `v` `K`-Lipschitz in space and `t ↦ v t (y t)`
+`y' = v t y`, `y t₀ = y₀` on `[t₀, T]`, with `v t` `K`-Lipschitz in space for `t ∈ [t₀, T]` and `t ↦ v t (y t)`
 `M`-Lipschitz. With step `h`, the global error at every node in `[t₀, T]` is at most
 `(T - t₀) exp (K (T - t₀)) M / 2 · h`. -/
 theorem convergence {v : ℝ → E → E} {y : ℝ → E} {K : NNReal} {t₀ T M h : ℝ} (hh : 0 ≤ h)
-    (hv : ∀ t, LipschitzWith K (v t))
+    (hv : ∀ t ∈ Icc t₀ T, LipschitzWith K (v t))
     (hy : ∀ t ∈ Icc t₀ T, HasDerivWithinAt y (v t (y t)) (Icc t₀ T) t)
     (hM0 : 0 ≤ M) (hM : ∀ s ∈ Icc t₀ T, ∀ t ∈ Icc t₀ T, ‖v s (y s) - v t (y t)‖ ≤ M * |s - t|)
     {n : ℕ} (hn : t₀ + n * h ≤ T) :
     ‖y (t₀ + n * h) - euler v t₀ h (y t₀) n‖ ≤
       (T - t₀) * Real.exp (K * (T - t₀)) * M / 2 * h := by
-  have hs := stability (v := v) (t₀ := t₀) (y₀ := y t₀) hv hh
-    (z := fun k => y (t₀ + k * h)) (ε := truncation v y t₀ h) (N := n)
+  have hnode : ∀ k < n, LipschitzWith K (v (t₀ + k * h)) := fun k hk => by
+    have h1 : 0 ≤ (k : ℝ) * h := by positivity
+    have h2 : (k : ℝ) ≤ n := by exact_mod_cast hk.le
+    exact hv _ ⟨by linarith, by nlinarith⟩
+  have hs := stability (v := v) (t₀ := t₀) (y₀ := y t₀) (N := n)
+    hnode hh
+    (z := fun k => y (t₀ + k * h)) (ε := truncation v y t₀ h)
     (fun k _ => by simp only [truncation]; push_cast; abel) le_rfl
   have hsum : ∑ k ∈ range n, ‖truncation v y t₀ h k‖ ≤ n * (M * h ^ 2 / 2) := by
     refine (Finset.sum_le_sum fun k hk => consistency hh hy hM ?_).trans_eq (by simp)
@@ -130,7 +136,7 @@ theorem convergence {v : ℝ → E → E} {y : ℝ → E} {K : NNReal} {t₀ T M
 
 /-- Entry 164, convergence at the final time as the number of steps tends to infinity. -/
 theorem euler_tendsto {v : ℝ → E → E} {y : ℝ → E} {K : NNReal} {t₀ T M : ℝ} (hT : t₀ ≤ T)
-    (hv : ∀ t, LipschitzWith K (v t))
+    (hv : ∀ t ∈ Icc t₀ T, LipschitzWith K (v t))
     (hy : ∀ t ∈ Icc t₀ T, HasDerivWithinAt y (v t (y t)) (Icc t₀ T) t)
     (hM0 : 0 ≤ M) (hM : ∀ s ∈ Icc t₀ T, ∀ t ∈ Icc t₀ T, ‖v s (y s) - v t (y t)‖ ≤ M * |s - t|) :
     Tendsto (fun n : ℕ => euler v t₀ ((T - t₀) / n) (y t₀) n) atTop (𝓝 (y T)) := by

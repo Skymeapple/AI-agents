@@ -405,4 +405,90 @@ theorem power_method {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [N
   simp only [Function.comp, Pi.div_apply, norm_smul, norm_inv, norm_pow]
   rw [pow_succ]; field_simp
 
+/-- The normalised power iteration `xₖ₊₁ = T xₖ / ‖T xₖ‖`, which uses no unknown quantity. -/
+noncomputable def powerIter {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    (T : E →ₗ[𝕜] E) (x : E) (k : ℕ) : E := (fun y => ((‖T y‖ : 𝕜))⁻¹ • T y)^[k] x
+
+/-- Entries 145 and 146, **the power method as it is run**. Under the hypotheses of `power_method`,
+the normalised iterates satisfy `T xₖ - μ xₖ → 0`, so they become unit eigenvectors in the limit,
+and for every continuous linear form `φ` not vanishing on the dominant eigenvector (for instance a
+coordinate) the computable quotients `φ (T xₖ) / φ xₖ` converge to the eigenvalue `μ i₀` itself. -/
+theorem power_method_normalised {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    [Fintype ι] (T : E →ₗ[𝕜] E) (b : Module.Basis ι 𝕜 E) {μ : ι → 𝕜} (hT : ∀ i, T (b i) = μ i • b i)
+    {i₀ : ι} (hdom : ∀ i ≠ i₀, ‖μ i‖ < ‖μ i₀‖) (h0 : μ i₀ ≠ 0) {x : E} (hx : b.repr x i₀ ≠ 0) :
+    (∀ k, 0 < k → ‖powerIter T x k‖ = 1) ∧
+    Tendsto (fun k => T (powerIter T x k) - μ i₀ • powerIter T x k) atTop (𝓝 0) ∧
+    ∀ φ : E →L[𝕜] 𝕜, φ (b i₀) ≠ 0 →
+      Tendsto (fun k => φ (T (powerIter T x k)) / φ (powerIter T x k)) atTop (𝓝 (μ i₀)) := by
+  obtain ⟨hlim, -, hne, -⟩ := power_method T b hT hdom h0 hx
+  -- no iterate vanishes, because the dominant coordinate survives
+  have hcoord : ∀ k : ℕ, b.repr ((T ^ k) x) i₀ = μ i₀ ^ k * b.repr x i₀ := fun k => by
+    have h1 : b.coord i₀ ∘ₗ T = μ i₀ • b.coord i₀ := b.ext fun i => by
+      by_cases h : i = i₀
+      · subst h; simp [hT]
+      · simp [hT, h]
+    have h2 : ∀ y, b.repr (T y) i₀ = μ i₀ * b.repr y i₀ := fun y => LinearMap.congr_fun h1 y
+    induction k with
+    | zero => simp
+    | succ k ih => rw [pow_succ', mul_apply_eq_comp, h2, ih, pow_succ']; ring
+  have hTk : ∀ k : ℕ, (T ^ k) x ≠ 0 := fun k h => by
+    have := hcoord k
+    rw [h] at this
+    simp only [map_zero, Finsupp.coe_zero, Pi.zero_apply] at this
+    exact mul_ne_zero (pow_ne_zero k h0) hx this.symm
+  have hx0 : x ≠ 0 := by simpa using hTk 0
+  have hiter : ∀ k : ℕ, ∃ c : 𝕜, c ≠ 0 ∧ powerIter T x k = c • (T ^ k) x ∧
+      (0 < k → ‖powerIter T x k‖ = 1) := fun k => by
+    induction k with
+    | zero => exact ⟨1, one_ne_zero, by simp [powerIter], by simp⟩
+    | succ k ih =>
+      obtain ⟨c, hc, h, -⟩ := ih
+      have hs : powerIter T x (k + 1) =
+          ((‖T (powerIter T x k)‖ : 𝕜))⁻¹ • T (powerIter T x k) := by
+        simp only [powerIter, Function.iterate_succ_apply']
+      have hT' : T (powerIter T x k) = c • (T ^ (k + 1)) x := by
+        rw [h, map_smul, pow_succ', mul_apply_eq_comp]
+      have hn : T (powerIter T x k) ≠ 0 := by rw [hT']; exact smul_ne_zero hc (hTk _)
+      have hn' : ((‖T (powerIter T x k)‖ : ℝ) : 𝕜) ≠ 0 := by
+        exact_mod_cast norm_ne_zero_iff.2 hn
+      refine ⟨((‖T (powerIter T x k)‖ : 𝕜))⁻¹ * c, mul_ne_zero (inv_ne_zero hn') hc,
+        by rw [hs, ← smul_smul, ← hT'], fun _ => ?_⟩
+      rw [hs, norm_smul, norm_inv, RCLike.norm_ofReal, abs_norm,
+        inv_mul_cancel₀ (norm_ne_zero_iff.2 hn)]
+  set L := b.repr x i₀ • b i₀ with hL
+  let y : ℕ → E := fun k => (μ i₀ ^ k)⁻¹ • (T ^ k) x
+  have hy : Tendsto y atTop (𝓝 L) := hlim
+  have hTy : Tendsto (fun k => T (y k)) atTop (𝓝 (μ i₀ • L)) := by
+    have h1 := (hlim.comp (tendsto_add_atTop_nat 1)).const_smul (μ i₀)
+    refine h1.congr fun k => ?_
+    simp only [Function.comp, y, map_smul, smul_smul]
+    rw [pow_succ' T, mul_apply_eq_comp, pow_succ]
+    congr 1; field_simp
+  have hyne : ∀ k, y k ≠ 0 := fun k => smul_ne_zero (inv_ne_zero (pow_ne_zero k h0)) (hTk k)
+  have hpy : ∀ k, ∃ c : 𝕜, c ≠ 0 ∧ powerIter T x k = c • y k := fun k => by
+    obtain ⟨c, hc, h, -⟩ := hiter k
+    refine ⟨c * μ i₀ ^ k, mul_ne_zero hc (pow_ne_zero k h0), ?_⟩
+    rw [h, smul_smul, mul_assoc, mul_inv_cancel₀ (pow_ne_zero k h0), mul_one]
+  clear_value y
+  refine ⟨fun k hk => (hiter k).choose_spec.2.2 hk, ?_, fun φ hφ => ?_⟩
+  · rw [tendsto_zero_iff_norm_tendsto_zero]
+    have h1 : Tendsto (fun k => ‖T (y k) - μ i₀ • y k‖ / ‖y k‖) atTop (𝓝 0) := by
+      have := ((hTy.sub (hy.const_smul (μ i₀))).norm).div hy.norm (norm_ne_zero_iff.2 hne)
+      simpa [Pi.div_def] using this
+    refine h1.congr' ?_
+    filter_upwards [eventually_gt_atTop 0] with k hk
+    obtain ⟨c, hc, h⟩ := hpy k
+    have hone := (hiter k).choose_spec.2.2 hk
+    rw [h, norm_smul] at hone
+    rw [h, T.map_smul c (y k), smul_comm (μ i₀) c, ← smul_sub, norm_smul,
+      div_eq_iff (norm_ne_zero_iff.2 (hyne k))]
+    linear_combination (-‖T (y k) - μ i₀ • y k‖) * hone
+  · have hφL : φ L ≠ 0 := by rw [hL, map_smul, smul_eq_mul]; exact mul_ne_zero hx hφ
+    have h1 := ((φ.continuous.tendsto _).comp hTy).div ((φ.continuous.tendsto _).comp hy) hφL
+    rw [map_smul, smul_eq_mul, mul_div_cancel_right₀ _ hφL] at h1
+    refine h1.congr fun k => ?_
+    obtain ⟨c, hc, h⟩ := hpy k
+    simp only [Function.comp, Pi.div_apply, h, map_smul, smul_eq_mul]
+    rw [mul_div_mul_left _ _ hc]
+
 end Undergrad.Iterative

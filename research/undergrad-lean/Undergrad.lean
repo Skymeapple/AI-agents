@@ -4,5 +4,13 @@ import Undergrad.Factorization
 import Undergrad.Interpolation
 import Undergrad.Iterative
 import Undergrad.Numerical
+import Undergrad.ODEAutonomous
+import Undergrad.ODEExp
+import Undergrad.ODEInstability
+import Undergrad.ODELinear
+import Undergrad.ODEMaximal
+import Undergrad.ODEOrder
+import Undergrad.ODEPlane
+import Undergrad.ODEStability
 import Undergrad.Optimization
 import Undergrad.Quadrature

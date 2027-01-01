@@ -153,4 +153,70 @@ theorem fft_eq_dft (k : ℕ) (f : ZMod (2 ^ k) → ℂ) (j : ℕ) (hj : j < 2 ^ 
   rw [this, ZMod.stdAddChar_coe, ← Complex.exp_nat_mul]
   congr 1; push_cast; ring
 
+/-- Entry 167, cost of the FFT for all inputs at once. In `Rⁿ`, `n = 2 ^ k`, the coordinate vectors
+stand for the unknown inputs, and the vectors `(ω ^ (i j))ᵢ` for the linear forms giving the outputs.
+At most `3 k 2 ^ k / 2` sums, differences and products by constants lead from the former to
+the latter. The constants, powers of `ω`, are taken as known. -/
+theorem dft_circuit (k : ℕ) (ω : R) (hω : ∀ m, k = m + 1 → ω ^ 2 ^ m = -1) :
+    ∃ c T, 2 * c = 3 * k * 2 ^ k ∧
+      Reach R c (Set.range fun i : Fin (2 ^ k) => (Pi.single i 1 : Fin (2 ^ k) → R)) T ∧
+      ∀ j < 2 ^ k, (fun i : Fin (2 ^ k) => ω ^ ((i : ℕ) * j)) ∈ T := by
+  let e : ℕ → Fin (2 ^ k) → R := fun i => if h : i < 2 ^ k then Pi.single ⟨i, h⟩ 1 else 0
+  obtain ⟨c, T, hc, hT, h⟩ := fft_cost k ω e
+    (Set.range fun i : Fin (2 ^ k) => (Pi.single i 1 : Fin (2 ^ k) → R))
+    (fun i hi => ⟨⟨i, hi⟩, by simp [e, hi]⟩)
+  refine ⟨c, T, hc, hT, fun j hj => ?_⟩
+  have h1 := h j hj
+  rw [fft_eq k ω e hω j hj] at h1
+  convert h1 using 1
+  rw [← Fin.sum_univ_eq_sum_range (fun i => ω ^ (i * j) • e i) (2 ^ k)]
+  funext l
+  rw [Finset.sum_apply, Finset.sum_eq_single l]
+  · simp [e]
+  · intro b _ hb
+    simp [e, Pi.single_eq_of_ne hb.symm]
+  · simp
+
+/-! ## The discrete Fourier transform on a finite abelian group (166) -/
+
+section Dual
+
+variable {G : Type*} [AddCommGroup G] [Fintype G]
+
+/-- Entry 166, the Fourier transform of `f : G → ℂ` at a character `χ` of `G`. -/
+noncomputable def dftG (f : G → ℂ) (χ : AddChar G ℂ) : ℂ := ∑ x, (starRingEnd ℂ) (χ x) * f x
+
+/-- Entry 166, **Fourier inversion** on a finite abelian group. -/
+theorem dftG_inversion (f : G → ℂ) (x : G) :
+    f x = (Fintype.card G : ℂ)⁻¹ * ∑ χ : AddChar G ℂ, dftG f χ * χ x := by
+  classical
+  have hcard : (Fintype.card G : ℂ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
+  have h1 : ∑ χ : AddChar G ℂ, dftG f χ * χ x =
+      ∑ y, f y * ∑ χ : AddChar G ℂ, χ (x - y) := by
+    simp only [dftG, Finset.sum_mul, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun χ _ => ?_
+    rw [sub_eq_add_neg, AddChar.map_add_eq_mul, AddChar.map_neg_eq_conj]; ring
+  rw [h1]
+  simp only [AddChar.sum_apply_eq_ite, sub_eq_zero]
+  rw [Finset.sum_eq_single x]
+  · rw [if_pos rfl]; field_simp
+  · intro y _ hy; rw [if_neg hy.symm, mul_zero]
+  · simp
+
+/-- Entry 166, **Parseval's identity** on a finite abelian group. -/
+theorem dftG_parseval (f g : G → ℂ) :
+    ∑ χ : AddChar G ℂ, (starRingEnd ℂ) (dftG f χ) * dftG g χ =
+      Fintype.card G * ∑ x, (starRingEnd ℂ) (f x) * g x := by
+  have hcard : (Fintype.card G : ℂ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
+  have h1 : ∀ x, (starRingEnd ℂ) (f x) * g x = (Fintype.card G : ℂ)⁻¹ *
+      ∑ χ : AddChar G ℂ, (starRingEnd ℂ) (dftG f χ) * ((starRingEnd ℂ) (χ x) * g x) := fun x => by
+    conv_lhs => rw [dftG_inversion f x]
+    simp only [map_mul, map_inv₀, map_natCast, map_sum, Finset.sum_mul, mul_assoc]
+  simp only [h1]
+  rw [← Finset.mul_sum, ← mul_assoc, mul_inv_cancel₀ hcard, one_mul, Finset.sum_comm]
+  simp only [dftG, Finset.mul_sum]
+
+end Dual
+
 end Undergrad.FFT

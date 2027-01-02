@@ -35,7 +35,7 @@ def learn(cache):
     sp = loop.split()
     old, teacher = loop.LLM(cache, OLD), loop.LLM(cache, TEACHER)
     notes, history = loop.evolve(old, teacher, sp["hard_propose"], sp["hard_gate"])
-    save("notes", {"learned": notes, "prior": teacher(loop.PRIOR)["text"],
+    save("notes", {"learned": notes, "prior": teacher(loop.PRIOR.format(subset=loop.SUBSET))["text"],
                    "history": history})
 
 

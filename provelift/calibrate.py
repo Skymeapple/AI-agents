@@ -139,6 +139,8 @@ def random_java(rng: random.Random) -> str:
         if r < .65:
             return f"({cond(d + 1)} ? {a} : {expr(d + 1)})"
         op = rng.choice(("add", "subtract", "multiply", "remainder", "min", "max"))
+        if rng.random() < .05:
+            return f"{rng.choice(names)}.pow({rng.randint(0, 3)})"
         return f"{a}.{op}({expr(d + 1)})"
 
     def cond(d=0):
@@ -156,7 +158,9 @@ def random_java(rng: random.Random) -> str:
             return f"if ({cond()}) {{ {stmt(d + 1)} }} else {{ {stmt(d + 1)} }}"
         if r < .9:
             return f"if ({cond()}) {{ return; }}"
-        return f"for (int i{d} = 0; i{d} < {rng.randint(1, 3)}; i{d}++) {{ {stmt(d + 1)} }}"
+        out = f"if ({cond()}) break; " if rng.random() < .5 else ""
+        return (f"for (int i{d} = 0; i{d} < {rng.randint(1, 3)}; i{d}++) "
+                f"{{ {stmt(d + 1)} {out}{stmt(d + 1)} }}")
 
     body = "\n    ".join(stmt() for _ in range(rng.randint(2, 4)))
     return f"""import java.math.BigDecimal;

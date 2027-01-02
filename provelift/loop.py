@@ -23,6 +23,13 @@ CORPUS = ROOT / "corpus"
 MODEL = os.environ.get("PROVELIFT_MODEL", "claude-haiku-5-5")
 REPAIRS = 2
 
+SUBSET = """- static helper methods, static final constants, BigDecimal / int / String / boolean locals, if/else, for and while loops with a fixed small number of iterations, ternaries, return, break
+- new BigDecimal("literal") or of an int, BigDecimal.valueOf(int), ZERO, ONE, TEN; int + - * / %
+- add, subtract, multiply, divide(x, scale, RoundingMode), setScale(n, RoundingMode), remainder, abs, negate, min, max, pow(constant), intValue, signum, compareTo (the last two only compared with 0)
+- String equals with one-character strings
+- imports of java.math only; no switch, arrays, collections, exceptions, records or other classes
+"""
+
 TASK = """Translate this COBOL subprogram to Java. The Java must leave every field of the record with exactly the value the COBOL (GnuCOBOL 3.1, default flags) leaves in it, for every input the PICTUREs admit. A prover checks this.
 
 Record class, already defined:
@@ -30,12 +37,7 @@ Record class, already defined:
 {rec}```
 
 Write one class `T` with `static void run(Rec r)` that updates `r` in place. Numeric fields are BigDecimal and always arrive within their PICTURE; PIC X fields are one-character Strings. The prover reads this subset of Java only:
-- static helper methods, static final constants, BigDecimal / int / String / boolean locals, if/else, for and while loops with a fixed small number of iterations, ternaries, return
-- new BigDecimal("literal") or of an int, BigDecimal.valueOf(int), ZERO, ONE, TEN; int + - * / %
-- add, subtract, multiply, divide(x, scale, RoundingMode), setScale(n, RoundingMode), remainder, abs, negate, min, max, intValue, signum, compareTo (the last two only compared with 0)
-- String equals with one-character strings
-- imports of java.math only; no switch, arrays, collections, exceptions, records or other classes
-{lessons}
+{subset}{lessons}
 COBOL:
 ```cobol
 {cobol}```
@@ -54,11 +56,17 @@ Current notes:
 
 Below are first attempts from the latest batch that the prover rejected, each with the evidence. Work out the general cause behind each rejection and rewrite the notes. Keep what is still useful, merge duplicates, state rules that apply to any program rather than facts about these ones, and include short Java snippets where they help. At most 450 words.
 
+The prover can read only the following Java, so the notes must not recommend anything else:
+{subset}
 {cases}
 
 Reply with the new notes only."""
 
-PRIOR = """Write notes that a COBOL-to-Java translator will read before each job. The notes should make its first attempt pass a prover that checks that the Java leaves every numeric field with exactly the value GnuCOBOL 3.1 (default flags) would, for every input the PICTUREs admit. The Java uses BigDecimal. State general rules and include short Java snippets where they help. At most 450 words. Reply with the notes only."""
+PRIOR = """Write notes that a COBOL-to-Java translator will read before each job. The notes should make its first attempt pass a prover that checks that the Java leaves every numeric field with exactly the value GnuCOBOL 3.1 (default flags) would, for every input the PICTUREs admit. The Java uses BigDecimal. State general rules and include short Java snippets where they help. At most 450 words.
+
+The prover can read only the following Java, so the notes must not recommend anything else:
+{subset}
+Reply with the notes only."""
 
 
 def load(name) -> cobol.Program:
@@ -179,7 +187,7 @@ def explain(prog, v, counterexample=True):
 
 
 def prompt_for(prog, lessons=""):
-    return TASK.format(rec=runtime.rec_class(prog), cobol=prog.source,
+    return TASK.format(subset=SUBSET, rec=runtime.rec_class(prog), cobol=prog.source,
                        lessons=LESSONS.format(text=lessons) if lessons else "")
 
 
@@ -202,7 +210,7 @@ def translate(llm, name, lessons="", repairs=REPAIRS, counterexample=True, draw=
     return attempts
 
 
-def batch(llm, jobs, workers=10):
+def batch(llm, jobs, workers=20):
     """jobs: [(name, kwargs)] -> [attempts]"""
     with ThreadPoolExecutor(workers) as ex:
         return list(ex.map(lambda j: translate(llm, j[0], **j[1]), jobs))
@@ -234,7 +242,7 @@ def evolve(llm, teacher, propose, gate, generations=3, draws=2, log=print):
         cases = "\n\n".join(
             f"### Case {i}\n```cobol\n{load(n).source}```\n```java\n{a['source']}```\n{a['why']}"
             for i, (n, a) in enumerate(fails, 1))
-        cand = teacher(DISTIL.format(old=lessons or "(none yet)", cases=cases), g)["text"]
+        cand = teacher(DISTIL.format(subset=SUBSET, old=lessons or "(none yet)", cases=cases), g)["text"]
         s = score(cand)
         ok = s > best
         history.append({**entry, "gate": s, "of": len(jobs), "accepted": ok,

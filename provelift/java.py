@@ -161,6 +161,9 @@ class Parser:
             e = None if self.peek() == ";" else self.expr()
             self.need(";")
             return ("return", e)
+        if self.take("break"):
+            self.need(";")
+            return ("break",)
         s = self.simple()
         self.need(";")
         return s
@@ -289,7 +292,7 @@ class Interp:
         if self.depth > 20:
             raise Unsupported("recursion")
         env = {n: a for (_, n), a in zip(m.params, args)}
-        env.update({"$ret": False, "$val": None})
+        env.update({"$ret": False, "$brk": False, "$val": None})
         env = self.block(m.body, self._with_rec(env), g)
         self._split(env)
         self.depth -= 1
@@ -305,9 +308,10 @@ class Interp:
     def block(self, stmts, env, g):
         outer = env
         for s in stmts:
-            if env["$ret"] is True:
+            gone = Or(env["$ret"], env["$brk"])
+            if gone is True:
                 break
-            live, before = Not(env["$ret"]), env
+            live, before = Not(gone), env
             new = self.stmt(s, env, And(g, live))
             if live is not True:
                 keep = {k: before.get(k, new[k]) for k in new}
@@ -323,6 +327,8 @@ class Interp:
         self.top = s[at] if at else None
         if k == "block":
             return self.block(s[1], env, g)
+        if k == "break":
+            return {**env, "$brk": True}
         if k == "locals":
             for one in s[1]:
                 env = self.stmt(one, env, g)
@@ -349,11 +355,11 @@ class Interp:
                          lambda: self.block(s[3], env, And(g, Not(c))))
         inner = self.stmt(s[1], env, g) if s[1] else env
         inner = self._for(s, inner, g, 0)
-        return {k: inner[k] for k in env}
+        return {**{k: inner[k] for k in env}, "$brk": False}
 
     def _for(self, s, env, g, n):
         c = self.ev(s[2], env, g)
-        c = settle(And(c, Not(env["$ret"])), [*self.domain, g])
+        c = settle(And(c, Not(Or(env["$ret"], env["$brk"]))), [*self.domain, g])
         if c is False:
             return env
         if n >= MAX_LOOP:
@@ -499,6 +505,14 @@ class Interp:
             v = sem.rescale(a, 0)
             if v.lo < -INT or v.hi >= INT:
                 raise Unsupported("intValue may overflow")
+            return v
+        if name == "pow" and n == 1:
+            k = self.const_int(args[0])
+            if not 0 <= k <= 20:
+                raise Unsupported("pow outside 0 to 20")
+            v = num(1)
+            for _ in range(k):
+                v = sem.mul(v, a)
             return v
         if name == "setScale" and n == 2 and isinstance(args[1], Mode):
             return sem.rescale(a, self.const_int(args[0]), args[1].name)

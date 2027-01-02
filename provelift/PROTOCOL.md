@@ -62,3 +62,18 @@ is unsound, and will be reported as such.
 
 Every first attempt the checker refuted is also run on 1,000 uniformly random
 inputs, to count how many wrong translations such a test would have passed.
+
+## Amendment 1, before any test-split program was translated
+
+The first learning run was stopped after one generation. Its notes recommended
+`BigDecimal.TEN.pow(n)`, which the checker could not read, so 13 of 16 gate
+attempts came back unreadable rather than right or wrong. The author of the notes
+had never been told which Java the prover reads. Two changes:
+
+- The authors of both the learned and the prior notes are now given the same
+  description of the readable subset as the translator.
+- The checker reads `pow` with a constant and `break`, both seen in
+  translations of the training split. Java calibration was repeated with them.
+
+That run scored 0/16 on the gate without notes and 0/16 with them. The arms,
+splits, measures and number of generations are unchanged.

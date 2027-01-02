@@ -41,6 +41,7 @@ from their sum vectors. Memory is (micro-clusters x vocabulary) rather than
 
 from __future__ import annotations
 
+import heapq
 import math
 import re
 from collections import Counter
@@ -376,10 +377,13 @@ def _distinctive_terms(
     return [vocabulary[i] for i in order if distinctiveness[i] > 0]
 
 
-# Above this many works the dense similarity matrix stops being reasonable:
-# memory grows as n^2 (25k works is roughly 5GB) and clustering time with it.
-# Past it, discovery switches to micro-clusters instead of grinding or dying on
-# an allocation.
+# Exact clustering keeps only above-floor pairs, not an n x n matrix, so this
+# limit is not about memory. It stays because quality is not established above
+# it: on a synthetic benchmark, single-pass clustering at the default floor
+# fused directions sharing a third of their vocabulary more often as the corpus
+# grew (ARI 0.985 at 12k, 0.963 at 30k, 0.87 at 120k). Past it, discovery
+# switches to micro-clusters. Raise it only with evidence that exact clustering
+# holds up at the larger size.
 MAX_WORKS_DENSE = 12_000
 
 # The scalable path's memory is (micro-clusters x vocabulary), so both are capped.
@@ -427,18 +431,243 @@ def _micro_cluster(features: _Features, n_clusters: int, iterations: int = 8) ->
     return labels
 
 
+def _ranges(starts: np.ndarray, ends: np.ndarray) -> np.ndarray:
+    """Concatenation of ``arange(s, e)`` for each pair, without a Python loop."""
+    lengths = ends - starts
+    total = int(lengths.sum())
+    if total == 0:
+        return np.zeros(0, dtype=np.int64)
+    offsets = np.repeat(np.cumsum(lengths) - lengths, lengths)
+    return np.repeat(starts, lengths) + (np.arange(total) - offsets)
+
+
+def _candidate_pairs(
+    features: _Features, threshold: float, block_cells: int = 32_000_000
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Every pair of works whose similarity reaches ``threshold``.
+
+    Returns ``(a, b, similarity)`` with ``a < b``. Similarities are computed a
+    block of rows at a time and only pairs at or above the floor are kept, so
+    memory is bounded by the block, not by ``n^2``.
+
+    Columns are split by document frequency. Frequent ones -- the shared
+    methods vocabulary that gives almost every pair a small non-zero
+    similarity -- go through a dense matrix product, which BLAS does fastest.
+    Rare ones, the topical terms and references, go through their postings
+    lists: a column used by k works can only connect those k works, so its
+    cost is k^2 however large the corpus.
+
+    A tiny tolerance below the floor makes the result a superset: summation
+    order differs from the dense product, and a pair sitting exactly on the
+    floor must not be dropped by rounding.
+    """
+    n, n_cols = features.n_rows, features.n_cols
+    floor = threshold - 1e-9
+    empty = (np.zeros(0, np.int64), np.zeros(0, np.int64), np.zeros(0))
+    if n < 2 or n_cols == 0:
+        return empty
+
+    indptr, indices, data = features.indptr, features.indices, features.data
+    df = np.bincount(indices, minlength=n_cols)
+    frequent = np.where(df > max(32, n // 50))[0]
+    if len(frequent) > 2048:
+        frequent = frequent[np.argsort(-df[frequent], kind="stable")[:2048]]
+    column_of = np.full(n_cols, -1, dtype=np.int64)
+    column_of[frequent] = np.arange(len(frequent))
+
+    row_of_entry = np.repeat(np.arange(n), np.diff(indptr))
+    mask = column_of[indices] >= 0
+    dense = np.zeros((n, len(frequent)))
+    dense[row_of_entry[mask], column_of[indices[mask]]] = data[mask]
+
+    # Postings for rare columns: the works using each one, and their weights.
+    rare_entries = np.where(~mask)[0]
+    order = rare_entries[np.argsort(indices[rare_entries], kind="stable")]
+    posting_doc = row_of_entry[order]
+    posting_weight = data[order]
+    posting_ptr = np.zeros(n_cols + 1, dtype=np.int64)
+    np.cumsum(np.bincount(indices[order], minlength=n_cols), out=posting_ptr[1:])
+
+    rows_per_block = max(16, block_cells // n)
+    found_a: list[np.ndarray] = []
+    found_b: list[np.ndarray] = []
+    found_s: list[np.ndarray] = []
+    for start in range(0, n - 1, rows_per_block):
+        stop = min(n, start + rows_per_block)
+        # Only columns from ``start`` on: the pair (a, b) with a < b is found
+        # in a's block.
+        width = n - start
+        sims = dense[start:stop] @ dense[start:].T
+
+        lo, hi = indptr[start], indptr[stop]
+        entry = np.arange(lo, hi)[~mask[lo:hi]]
+        if len(entry):
+            cols = indices[entry]
+            take = _ranges(posting_ptr[cols], posting_ptr[cols + 1])
+            counts = posting_ptr[cols + 1] - posting_ptr[cols]
+            local_row = np.repeat(row_of_entry[entry] - start, counts)
+            weight = np.repeat(data[entry], counts) * posting_weight[take]
+            column = posting_doc[take] - start
+            keep = column >= 0
+            flat = local_row[keep] * width + column[keep]
+            sims += np.bincount(flat, weights=weight[keep], minlength=sims.size).reshape(
+                sims.shape
+            )
+
+        r, c = np.nonzero(sims >= floor)
+        upper = c > r
+        r, c = r[upper], c[upper]
+        found_a.append(r + start)
+        found_b.append(c + start)
+        found_s.append(sims[r, c])
+
+    if not found_a:
+        return empty
+    return np.concatenate(found_a), np.concatenate(found_b), np.concatenate(found_s)
+
+
+def _agglomerate_sparse(
+    features: _Features, threshold: float
+) -> tuple[list[list[int]], dict[int, np.ndarray]]:
+    """:func:`_agglomerate` over every work, without an n x n matrix.
+
+    Gives the same clusters, by two facts about average linkage over dot
+    products:
+
+    * The average similarity between clusters A and B is
+      ``sum(A) . sum(B) / (|A| |B|)``, where ``sum`` adds the members' feature
+      rows. So a cluster only needs its summed vector, not a row of pairwise
+      totals.
+    * An average can only reach the floor if at least one member pair does. So
+      two clusters can only ever merge if some pair of their members is a
+      candidate from :func:`_candidate_pairs`, and every other pair can be
+      skipped, not approximated.
+
+    As in the dense version, each cluster keeps its best partner, the next
+    merge is the highest of those (lowest row first on ties), and the row it
+    came from survives. A heap holds one entry per cluster, tagged with a
+    version so a superseded best is skipped when it surfaces. Returns clusters
+    in the dense version's order, and each multi-member cluster's summed
+    vector, which cohesion reuses.
+    """
+    n, n_cols = features.n_rows, features.n_cols
+    a, b, sims = _candidate_pairs(features, threshold)
+
+    # average[i][k]: average linkage between clusters i and k, held only for
+    # cluster pairs connected by at least one candidate pair of works.
+    average: list[dict[int, float]] = [{} for _ in range(n)]
+    for i, j, s in zip(a.tolist(), b.tolist(), sims.tolist()):
+        average[i][j] = s
+        average[j][i] = s
+
+    best_value = [-math.inf] * n
+    best_partner = [-1] * n
+    version = [0] * n
+    heap: list[tuple[float, int, int]] = []
+
+    def refresh(row: int) -> None:
+        version[row] += 1
+        if not average[row]:
+            best_value[row], best_partner[row] = -math.inf, -1
+            return
+        values = average[row]
+        value = max(values.values())
+        partner = min(k for k, v in values.items() if v == value)
+        best_value[row], best_partner[row] = value, partner
+        if value >= threshold:
+            heapq.heappush(heap, (-value, row, version[row]))
+
+    for row in range(n):
+        refresh(row)
+
+    members: dict[int, list[int]] = {i: [i] for i in range(n)}
+    size = np.ones(n)
+    indptr = features.indptr
+    sum_index = [features.indices[indptr[i] : indptr[i + 1]] for i in range(n)]
+    sum_value = [features.data[indptr[i] : indptr[i + 1]] for i in range(n)]
+    scratch = np.zeros(max(1, n_cols))
+
+    while heap:
+        _, i, tag = heapq.heappop(heap)
+        if tag != version[i] or i not in members:
+            continue
+        j = best_partner[i]
+
+        members[i].extend(members.pop(j))
+        size[i] += size[j]
+        scratch[sum_index[i]] += sum_value[i]
+        scratch[sum_index[j]] += sum_value[j]
+        merged_index = np.union1d(sum_index[i], sum_index[j])
+        sum_index[i], sum_value[i] = merged_index, scratch[merged_index].copy()
+        sum_index[j] = sum_value[j] = None
+
+        around = sorted((average[i].keys() | average[j].keys()) - {i, j})
+        average[j] = {}
+        version[j] += 1
+        new_row: dict[int, float] = {}
+        if around:
+            lengths = np.array([len(sum_index[k]) for k in around])
+            gathered = scratch[np.concatenate([sum_index[k] for k in around])]
+            products = gathered * np.concatenate([sum_value[k] for k in around])
+            # reduceat needs non-empty segments; a cluster with no features has
+            # no candidate pairs, so it is never in ``around``.
+            dots = np.add.reduceat(products, np.cumsum(lengths) - lengths)
+            new_row = dict(zip(around, (dots / (size[i] * size[around])).tolist()))
+        scratch[merged_index] = 0.0
+        average[i] = new_row
+        refresh(i)
+
+        for k, value in new_row.items():
+            row = average[k]
+            row.pop(j, None)
+            row[i] = value
+            # Like the dense version, only rows whose best partner just merged
+            # are refreshed. Row i already holds every new average, so the
+            # next merge is still the global best; this keeps tie-breaking,
+            # and so member order, the same when averages are exactly equal.
+            if best_partner[k] in (i, j):
+                refresh(k)
+
+    sums: dict[int, np.ndarray] = {}
+    for root in members:
+        if len(members[root]) > 1:
+            vector = np.zeros(n_cols)
+            vector[sum_index[root]] = sum_value[root]
+            sums[root] = vector
+    return [members[root] for root in sorted(members)], sums
+
+
+def _lexical_sum(features: _Features, rows: np.ndarray) -> np.ndarray:
+    """Sum of the lexical columns over ``rows``, added in the order given.
+
+    Adding in row order matches numpy's ``mean(axis=0)`` over the dense rows,
+    so labels come out as they did when the matrix was built.
+    """
+    take = _ranges(features.indptr[rows], features.indptr[rows + 1])
+    idx, val = features.indices[take], features.data[take]
+    lexical = idx < features.n_lexical
+    return np.bincount(idx[lexical], weights=val[lexical], minlength=features.n_lexical)
+
+
 def _cluster_dense(features: _Features, threshold: float):
-    """Exact average linkage over every pair of works."""
-    matrix = features.dense()
-    similarity = matrix @ matrix.T
-    groups = _agglomerate(similarity, threshold)
-    lexical = matrix[:, : features.n_lexical]
-    corpus_mean = lexical.mean(axis=0) if features.n_lexical else np.zeros(0)
+    """Exact average linkage over every pair of works.
+
+    Same clusters as :func:`_agglomerate` over the full similarity matrix, but
+    built from the pairs above the floor (see :func:`_agglomerate_sparse`), so
+    memory is no longer n^2.
+    """
+    groups, sums = _agglomerate_sparse(features, threshold)
+    n_rows = features.n_rows
+    corpus_mean = _lexical_sum(features, np.arange(n_rows)) / n_rows
     for members in groups:
         n = len(members)
-        block = similarity[np.ix_(members, members)]
-        cohesion = 1.0 if n < 2 else float((block.sum() - np.trace(block)) / (n * (n - 1)))
-        inside = lexical[members].mean(axis=0) if features.n_lexical else np.zeros(0)
+        rows = np.asarray(members, dtype=np.int64)
+        if n < 2:
+            cohesion = 1.0
+        else:
+            total = sums[members[0]]
+            cohesion = float((total @ total - features.sq_norms[rows].sum()) / (n * (n - 1)))
+        inside = _lexical_sum(features, rows) / n
         yield members, cohesion, inside, corpus_mean
 
 
@@ -514,9 +743,9 @@ def discover(
     if method == "dense" and len(works) > MAX_WORKS_DENSE:
         raise ValueError(
             f"dense clustering was asked for {len(works):,} works, above the "
-            f"{MAX_WORKS_DENSE:,} limit: the similarity matrix alone would need "
-            f"roughly {len(works) ** 2 * 8 / 1e9:.1f}GB. Use method='scalable' "
-            f"(or 'auto'), or discover_by_discipline()"
+            f"{MAX_WORKS_DENSE:,} limit, past which its quality has not been "
+            f"established. Use method='scalable' (or 'auto'), or "
+            f"discover_by_discipline()"
         )
 
     features = _build_features(

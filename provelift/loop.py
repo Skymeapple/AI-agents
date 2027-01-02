@@ -5,6 +5,7 @@ they raise the proved count on programs the lessons were not written from.
 """
 from __future__ import annotations
 
+import ctypes
 import hashlib
 import json
 import multiprocessing
@@ -157,6 +158,8 @@ def verify(prog, source):
 def _child(pipe, prog, source):
     try:
         pipe.send(_verify(prog, source))
+    except (RecursionError, ctypes.ArgumentError):  # how z3 reports the former
+        pipe.send(check.Verdict("unknown", "term too deep for the solver"))
     except Exception as e:
         pipe.send(e)
 

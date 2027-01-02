@@ -482,6 +482,7 @@ cosmos/                  data and simulations for ten open problems in cosmology
 open-problems-sim/       numerical experiments for ten open mathematical problems
 aisci-verifiers/         verifier suite and autonomous-science prototypes
 world-understanding/     study: how learning machines model a complex world
+provelift/               COBOL-to-Java migration gated by an equivalence proof
 ai2035/                  20 foundational AI science questions for 2035
 research/                AI-100 question papers and Human Frontier Mission projects
 experiments/             discovery validated on real titles

@@ -55,6 +55,10 @@ def arms(cache, only=None):
         "hard_prior_draw2": (old, hard, {**one, **P, "draw": 1}),
         "routine_base": (old, routine, one), "routine_learned": (old, routine, {**one, **L}),
         "routine_newer": (new, routine, one),
+        # Not in the protocol; added after its results were known.
+        "routine_prior": (old, routine, {**one, **P}),
+        "routine_newer_learned": (new, routine, {**one, **L}),
+        "hard_newer_learned": (new, hard, L),
     }
     for name, (llm, progs, kw) in plan.items():
         if only and name not in only:
@@ -82,7 +86,7 @@ def _real_differs(job):
 def audit():
     """Run proved pairs on fresh inputs; run refuted ones on uniform inputs."""
     from . import check
-    proved, refuted, seen = [], [], set()
+    proved, undecided, refuted, seen = [], [], [], set()
     for f in sorted(RESULTS.glob("*_*.json")):
         for name, attempts in json.loads(f.read_text()).get("runs", {}).items():
             for i, a in enumerate(attempts):
@@ -91,18 +95,20 @@ def audit():
                     continue
                 seen.add(key)
                 prog = loop.load(name)
-                if a["status"] == "proved":
+                if a["status"] in ("proved", "unknown"):
                     rng = random.Random(99)
                     rows = check.sample(prog, 700, rng) + _uniform(prog, 300, rng)
-                    proved.append((name, a["source"], rows))
+                    (proved if a["status"] == "proved" else undecided).append(
+                        (name, a["source"], rows))
                 elif a["status"] == "refuted" and i == 0:
                     refuted.append((name, a["source"], _uniform(prog, 1000, random.Random(7))))
     with ThreadPoolExecutor(4) as ex:
-        p, r = list(ex.map(_real_differs, proved)), list(ex.map(_real_differs, refuted))
+        p, u, r = (list(ex.map(_real_differs, x)) for x in (proved, undecided, refuted))
     save("audit", {
         "proved_translations": len(p), "proved_but_differ_when_run": sum(x > 0 for x in p),
         "inputs_per_translation": 1000,
         "disagreeing": [j[0] for j, x in zip(proved, p) if x],
+        "undecided_translations": len(u), "undecided_but_differ_when_run": sum(x > 0 for x in u),
         "refuted_first_attempts": len(r),
         "refuted_that_pass_1000_uniform_inputs": sum(x == 0 for x in r),
         "uniform_failures_of_1000": sorted(r)})

@@ -1,0 +1,1918 @@
+# Evidence behind the Go-decade study, one entry per claim.
+# source.needs_review: true means the figure was seen only in a search result,
+# not on the page itself. attribution says how far the claim supports cause.
+go:
+- id: skill_shin_dqi
+  claim: 1950-2021年585.8万手职业棋手决策显示，决策质量在1950-2016年基本平坦，2016-2017年后明显上升（回归中AI后虚拟变量+0.598 DQI点）。
+  value: 0.598
+  unit: DQI点（=胜率百分点；DQI=100%-与AI最优着的胜率差）
+  year: 2017
+  attribution: correlational
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/abs/2303.07462
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 系前后对比，无未受影响的对照组；样本只含每局前60手；0.598来自表1模型1（未控制月度固定效应），且为非新颖手的系数。
+- id: skill_novelty
+  claim: AI之后新颖着法的质量提升比非新颖着法多0.515个DQI点，提升不能仅用背谱解释。
+  value: 0.515
+  unit: DQI点（交互项系数）
+  year: 2017
+  attribution: correlational
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/abs/2303.07462
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 作者明言新颖性到质量的因果链尚待确立；约40%的人类着法与AI最优着一致。
+- id: skill_choi_gap
+  claim: 2017年2月Leela公开发布后，职业棋手前30手与AI最优着的胜率差距由2.47个百分点平均缩小0.756个百分点（约30.5%）。
+  value: 30.5
+  unit: '%（相对发布前差距的缩小）'
+  year: 2017
+  attribution: causal
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/abs/2310.08704
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 主估计为时间趋势前后比较，因果主张靠年龄与国别差分法支撑；发布前已有很小的正趋势（β=0.007/季度，发布后约为其17倍）；只覆盖前30手、749,190手、2015-2019年。
+- id: timing_opensource
+  claim: 人机差距在AlphaGo获胜后到2017年10月间几乎没变，直到Leela Zero等开源工具使棋手看到AI的推理过程后才显著缩小，滞后约1.6年。
+  value: 1.6
+  unit: 年（2016-03到2017-10-25）
+  year: 2017
+  attribution: correlational
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/abs/2012.15035
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 与Choi等把起点定在2017年2月（Leela）不一致；1.6年由两个日期相减得出；附录以有无AI接触机会的棋手作对照，仅在开源工具后显著。
+- id: gap_age
+  claim: Leela发布后，27岁以下棋手的着法质量提升比年长棋手多0.268个百分点（约10.9%）。
+  value: 0.268
+  unit: 百分点
+  year: 2017
+  attribution: causal
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/abs/2310.08704
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 年龄差分法；年长组也受AI影响，故为相对效应；中位年龄原文一处写27岁、一处写28岁。
+- id: gap_top_rest
+  claim: 底部十分位棋手的开局质量差距最多缩小49.3%，顶尖棋手最多44.8%，头部与其余棋手的差距略有收窄。
+  value: 49.3
+  unit: '%（上限）'
+  year: 2019
+  attribution: causal
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/abs/2310.08704
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 变化中变化法估计；指前30手着法质量而非胜率或奖金；两者仅差约4.5个百分点。
+- id: gap_gender_training
+  claim: 一项中国围棋培训机构的自然实验发现，AI教练使男女学员都进步更快且性别差距显著缩小，约5个月后表现相近。
+  value: 5
+  unit: 个月
+  year: 2024
+  attribution: causal
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://pubsonline.informs.org/doi/10.1287/mnsc.2022.02787
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 对象是线上学棋的儿童而非职业棋手；year为论文线上发表的大致年份而非实验年份。
+- id: gap_women_calc
+  claim: 用Beheim公开数据自算，女棋手对男棋手的胜率2012-15年为30.8%，2023-24年为34.9%，仅小幅改善。
+  value: 34.9
+  unit: '%'
+  year: 2024
+  attribution: descriptive
+  source:
+    grade: observed
+    detail: 已打开原文、摘要或数据核对；本研究自行计算
+    reference: https://github.com/babeheim/go-learning-eras
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 本次研究自行计算（680局），不是论文结论，quote是所用数据表头；2021-22年高达47.0%，但其中119局来自仲邑堇一人，受对手强弱与收录偏差影响，不宜作因果解读。
+- id: opening_beheim
+  claim: 对四个世纪逾11.8万局棋的研究认为，AI 对开局分布只造成“温和而短暂”的扰动；近年多样性下降同时伴随棋手网络由众多小团体变成少数大团体。
+  value: 118000
+  unit: 局（分析样本，超过）
+  year: 2024
+  attribution: preexisting_trend
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://www.cambridge.org/core/journals/evolutionary-human-sciences/article/opening-strategies-in-the-game-of-go-from-feudalism-to-superhuman-ai/EB5A1737EC53BD5C642CF4C471668A75
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 已在 OpenAlex 核对论文摘要，正文未打开。
+- id: opening_own_calc
+  claim: 用Beheim公开数据自算，前4手开局的“有效种类数”由1960-79年约226降到2012-15年约44，AI后回升到2017-18年约66、2023-24年约62，同质化主要发生在AI之前。
+  value: 61.7
+  unit: 有效开局种类数（前4手，exp(Shannon熵)，每期随机抽1400局）
+  year: 2024
+  attribution: preexisting_trend
+  source:
+    grade: observed
+    detail: 已打开原文、摘要或数据核对；本研究自行计算
+    reference: https://github.com/babeheim/go-learning-eras
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 本条数值是本次研究自行计算，不是论文结论（quote只是仓库文档中该指标的名称）；数据提交 8be9e120；各时期数据覆盖面不同；前10手口径不支持“回升”：2012-15年973、2017-18年1164、2023-24年953。
+- id: opening_techreview
+  claim: 《麻省理工科技评论》称棋手如今背诵同一套AI推荐开局，顶尖棋手超过三分之一的着法与AI推荐一致。
+  value: 33.3
+  unit: '%（下限，原文为“超过三分之一”）'
+  year: 2023
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://www.technologyreview.com/2026/02/27/1133624/ai-is-rewiring-how-the-worlds-best-go-players-think/
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 与AI吻合率高不等于开局多样性下降，也缺少AI之前的基线；与Beheim的结论方向相反。
+- id: tool_leelazero
+  claim: 开源项目Leela Zero首个版本v0.1于2017年10月25日发布。
+  value: null
+  unit: 日期 2017-10-25
+  year: 2017
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://github.com/leela-zero/leela-zero
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 日期取自git标签时间；与arXiv 2012.15035所载日期一致，标签只说明发布时间，不代表当时棋力。
+- id: tool_katago
+  claim: KataGo v1.0于2019年2月发布，论文称用不到30块GPU训练19天即超过ELF，算力需求降低约50倍。
+  value: 50
+  unit: 倍（训练算力降低）
+  year: 2019
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/abs/1902.10565
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: v1.0日期2019-02-26取自git标签；“19天”对应论文2020年修订版的训练，而非首发版本。
+- id: training_review
+  claim: 申真谞称AI公开后，棋手之间传统的赛后复盘讨论变得几乎没有意义；韩国棋院与国家队用Leela Zero训练。
+  value: null
+  unit: null
+  year: 2021
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/abs/2310.08704
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 论文转引2021年采访，属个人陈述；未给出国家队开始采用的具体日期，亦非道场层面的统计。
+- id: cheat_kim
+  claim: 2020年韩国一名13岁职业棋手因在网络赛中使用AI被禁赛1年，韩国棋院随后增设针对使用AI的处罚规定。
+  value: 1
+  unit: 年（禁赛）
+  year: 2020
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://www.koreatimes.co.kr/sports/20201123/go-player-cheated-using-ai
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 原文称新规可禁赛三年乃至终身；未成年当事人，报告中不具名。
+- id: cheat_li
+  claim: 2022年底一名中国棋手公开指控对手在世界大赛中用AI作弊，中国围棋协会未发现证据，并对指控者禁赛6个月：查无实据的怀疑本身也成了治理难题。
+  value: 6
+  unit: 个月（禁赛，针对指控者）
+  year: 2023
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://globaltimes.cn/page/202301/1283208.shtml
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 指控未获证实，报告中不具名。
+- id: cheat_qin
+  claim: 一名中国职业棋手因2024年12月比赛中藏手机使用AI，被撤销段位并禁赛8年，处罚于2025年2月公布。
+  value: 8
+  unit: 年（禁赛）
+  year: 2025
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://globaltimes.cn/page/202502/1329171.shtml
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 多家媒体摘要一致；quote为标题。与2020年金恩持的1年、2022年Liu Ruizhi的1年相比处罚明显加重，但国别与情节不同。
+- id: gap_shin_katago
+  claim: 2026年7月申真谞在被让两子（约18目优势、贴半目）的条件下以2比1战胜KataGo，这不是分先对局。
+  value: 2
+  unit: 让子数（系列赛2胜1负）
+  year: 2026
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://www.koreatimes.co.kr/lifestyle/people-events/20260721/humans-strike-back-shin-jin-seo-defeats-top-go-ai-katago-2-1
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 三局都是受让两子，不是分先对局；第三局开局时 AI 估计申真谞胜率 99%、领先 18.5 目。申赛后说，仍没有把握在受让两子条件下稳定取胜。
+- id: adv_wang
+  claim: 对抗性策略对超人水平设置的KataGo胜率超过97%，但这些策略本身输给业余棋手。
+  value: 97
+  unit: '%（下限）'
+  year: 2022
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/abs/2211.00241
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 首版2022年11月，97%见2023年7月v4；需对目标网络灰盒访问；针对2022年的KataGo版本。
+- id: kr_top_prize_2014
+  claim: AI 之前,李世石 2014 年已以 14.1 亿韩元居韩国年度奖金榜首,是 2022 年前的韩国纪录。
+  value: 14.1
+  unit: 亿韩元
+  year: 2014
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.hankookilbo.com/news/article/201601081626008449
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 名义值。2022 年前纪录一说来自 2024 年结算报道。单人单年波动极大(次年降至 3.17 亿)。
+- id: kr_top_prize_2025
+  claim: 申真谞 2025 年奖金降至 12.09 亿韩元,第二名卞相壹仅约 4.8 亿,头部差距约 2.5 倍。
+  value: 12.09
+  unit: 亿韩元
+  year: 2025
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://m.baduk.or.kr/news/B01_view.asp?news_no=5652
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 媒体四舍五入为 12.1 亿;下降被归因于未参加中国围甲,与 AI 无关。第二名数字来自其他媒体。
+- id: jp_kiin_revenue_halved
+  claim: 日本棋院 2024 年度经常收益约 28 亿日元,为约 30 年前的一半。
+  value: 28
+  unit: 亿日元
+  year: 2024
+  attribution: preexisting_trend
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://www.tokyo-np.co.jp/article/468233
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 30 年前绝对值未见,只有“一半”的说法;下降跨越 AI 前后,未找到 2015/16 年度值,无法分段。
+- id: jp_kiin_deficit_30y
+  claim: 日本棋院经常收支约 30 年来一直呈赤字基调,早于 AI,报告将一因归为支付棋士的比例上升。
+  value: 30
+  unit: 年(赤字基调持续时间)
+  year: 2025
+  attribution: preexisting_trend
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.nihonkiin.or.jp/news/docs/2025/20250626_keieikaikaku_tyukanhoukoku_zaimu_04.pdf
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 引文亦可能出自同主题的棋院发布页 post_986.html;检索摘录未见委员会把赤字归因于 AI。
+- id: jp_honinbo_cut
+  claim: 日本本因坊战 2023 年宣布自第 79 期起冠军奖金由 2800 万日元降至 850 万日元,并改为一日制五番胜负。
+  value: 850
+  unit: 万日元
+  year: 2023
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://matomame.jp/user/yonepo665/3a89362b42083cf410ab
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 汇总站,金额在其标题中;缩减本身另见 https://www.chunichi.co.jp/article/668427 。主办每日新闻给出的理由是事务与资金负担,不是 AI。
+- id: kr_pop_1992
+  claim: 韩国会下围棋的成年人比例 1992 年为 36.3%,到 2004 年已降至 20.3%,大部分下降早于 AI。
+  value: 20.3
+  unit: '% 成年人会下棋'
+  year: 2004
+  attribution: preexisting_trend
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.hankookilbo.com/news/article/200808010256126594
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 同文 2008 年为 20.5%(约 766 万人)。个别报道称 1992 年为 50%;另有“2000 年 32%”说法。
+- id: kr_pop_2013
+  claim: AlphaGo 之前,韩国会下棋比例已从 2008 年的约 20% 回升到 2013 年的 25%。
+  value: 25
+  unit: '% 成年人会下棋'
+  year: 2013
+  attribution: preexisting_trend
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.hankookilbo.com/news/article/201308301096191376
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 盖洛普调查;报道称 2010 年后逐步回升。
+- id: kr_pop_2016
+  claim: 2016 年 7—8 月(人机大战数月后)韩国会下棋比例为 22.2%,约 921 万人。
+  value: 22.2
+  unit: '% 成年人会下棋'
+  year: 2016
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://www.ilyo.co.kr/?ac=article_view&entry_id=226995
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 1000 人面访,误差 ±3.1 个百分点;与 2013 年 25% 相比未见短期激增。
+- id: kr_interest_2016
+  claim: 2016 年调查中,对围棋产生兴趣的首要契机是李世石—AlphaGo 对局(33.4%),52.8% 的人观看后对围棋印象变好。
+  value: 33.4
+  unit: '% 受访者'
+  year: 2016
+  attribution: correlational
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://www.ilyo.co.kr/?ac=article_view&entry_id=226995
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 自述契机,不等于长期参与;分母口径未核实。
+- id: kr_pop_2023
+  claim: 2023 年韩国会下棋者约占 20%、883 万人,与 2016 年 22.2% 之差处于抽样误差量级。
+  value: 20
+  unit: '% 国民会下棋'
+  year: 2023
+  attribution: correlational
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://www.newspim.com/news/view/20240314000650
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 调查机构(T&O Korea)不同于盖洛普,不宜直接连线;news1 所称 19% 未能打开核实。主要障碍被答为耗时长、规则难、形象陈旧。
+- id: jp_pop_official
+  claim: 日本总务省调查中一年内下过围棋者由 2006 年约 204 万减半至 2021 年约 104 万,同期将棋仅降约 24%。
+  value: 104
+  unit: 万人
+  year: 2021
+  attribution: preexisting_trend
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://www.tokyo-np.co.jp/article/468233
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 起点早于 AI 十年,2011、2016 年中间值未取得,无法判断是否加速;2021 年受疫情影响。
+- id: jp_pop_2025
+  claim: 日本围棋人口 2025 年降至 100 万,为 2015 年的四成;将棋同年为 410 万、2017 年峰值 700 万。
+  value: 100
+  unit: 万人
+  year: 2025
+  attribution: correlational
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://news.yahoo.co.jp/expert/articles/7bd91f898323b47ef2597c99cc24bd944a9359ae
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 将棋同样受 AI 冲击却在 2017 年因藤井聪太回升,说明 AI 不是充分解释;不含 15 岁以下和 80 岁以上。
+- id: kr_myongji
+  claim: 明知大学围棋系(1997 年设立)2024 年 3 月决定废止,自 2025 学年停止招生。
+  value: 2025
+  unit: 停招学年
+  year: 2024
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.newsis.com/view/NISX20240329_0002681089
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 校方理由为法人财务危机、青年棋手减少和专业定位,未见以 AI 为由;最高法院 2024 年 11 月驳回效力停止申请。
+- id: kr_trainee_applicants
+  claim: 韩国棋院研究生选拔赛参加者由 2019 年 298 人降至 2024 年 66 人,降约 78%。
+  value: 66
+  unit: 人
+  year: 2024
+  attribution: correlational
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://news.nate.com/view/20250605n00627
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 无 2016 年前基线,且受少子化与疫情干扰;围棋高中学生同期由 2017 年 105 人降至 67 人。年龄上限由 15 岁放宽到 18 岁仍未回升。
+- id: cn_pro_exam_2024
+  claim: 2024 年全国围棋定段赛 713 人参赛、30 人定段,参赛人数为历史之最。
+  value: 713
+  unit: 人
+  year: 2024
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://sports.sina.com.cn/go/2024-07-12/doc-inccvtuc4761258.shtml
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: “历史之最”来自同次搜索的报道;同年新增 18—25 岁组别,口径可能扩大;未找到 2016 年可比值。
+- id: lee_retire
+  claim: 李世石 2019 年 11 月退役,公开理由之一是 AI“无法被击败”,同时存在与棋士会的会费纠纷。
+  value: 2019
+  unit: 年份
+  year: 2019
+  attribution: causal
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://uk.finance.yahoo.com/news/champion-player-quits-because-ai-114236682.html
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 因果性仅指当事人自述的单一个案;会费纠纷见 https://gizmodo.com/go-champion-realizes-ai-has-rendered-his-life-meaningle-1840068855
+    。
+- id: kejie_2026
+  claim: 柯洁 2026 年 12 月 24 日长文称,棋手多年积累的经验很大一部分短期内价值趋零,而围棋比赛并未因 AI 更精彩。
+  value: null
+  unit: null
+  year: 2026
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://finance.sina.com.cn/jjxw/2026-12-25/doc-inkfikvp7111052.shtml
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 媒体转述微博长文,未见原文全文;属个人观点。
+- id: ai_overlay_98
+  claim: 韩国围棋机构转播后期约 98% 的时长画面上有 AI 胜率图,但仅约 2.63% 的解说句子明确提及 AI。
+  value: 97.99
+  unit: '% 转播时长'
+  year: 2025
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://arxiv.org/abs/2607.28332v1
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 97.99% 来自对 54 场转播的 OCR 检查;只测解说内容,不测观众态度或收视。year 取语料末年。
+- id: lanke_2023
+  claim: 中国 2023 年新设衢州烂柯杯世界公开赛,冠军奖金 180 万元、总奖金 408 万元。
+  value: 180
+  unit: 万元人民币
+  year: 2023
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://sports.sina.cn/others/qipai/2023-06-17/detail-imyxquwm1284733.d.html?vt=4
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 地方文旅政策驱动的可能性大,不能证明是 AI 带动。
+- id: shinhan_2025
+  claim: 新韩银行世界棋仙战 2025 年 12 月创办,冠军奖金 4 亿韩元,为年度制世界大赛最高,第二届 2026 年 10 月启动选拔。
+  value: 4
+  unit: 亿韩元
+  year: 2025
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.cyberoro.com/news/N_news_view.oro?num=532223
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: “最高”仅指每年举办的大赛,四年一届的应氏杯不在其内;首届冠军朴廷桓(2026 年 2 月)。
+chess:
+- id: CH01
+  claim: 1997年5月深蓝以3.5比2.5击败在位世界冠军卡斯帕罗夫，是计算机首次在正式赛制的对抗赛中取胜。
+  value: 3.5
+  unit: points of 6
+  year: 1997
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 只有6局，且是专用超级计算机，不能证明普通软件已超过人类。
+- id: CH02
+  claim: 2006年Deep Fritz以4比2击败世界冠军克拉姆尼克，此时商业软件已达到冠军水平。
+  value: 4
+  unit: points of 6
+  year: 2006
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://en.wikipedia.org/wiki/Fritz_(chess)
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 克拉姆尼克第2局漏看一步杀；2002年同一对手战成4比4。
+- id: CH03
+  claim: 免费开源引擎Stockfish 1.0于2008年11月发布，强引擎的获取成本降为零。
+  value: 0
+  unit: license price
+  year: 2008
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://en.wikipedia.org/wiki/Stockfish_(chess)
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 价格0由同页“free and open-source”推得；该页未说明1.0版相对人类的棋力。
+- id: CH06
+  claim: 2017年自由式终极挑战赛由纯引擎夺冠，最好的人机组合仅列第3；2013年已有评论认为组合的优势难以看出。
+  value: 3
+  unit: rank of best centaur
+  year: 2017
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://en.wikipedia.org/wiki/Advanced_chess
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 单一赛事；“何时不再增值”没有公认日期，2013至2017是区间判断。
+- id: CH07
+  claim: 对1160多万步精英决策的分析显示，四十年间决策质量大体稳步提高，没有明显跃升期，神经网络引擎尚未显著改变顶尖棋手。
+  value: 11.6
+  unit: million decisions analysed
+  year: 2024
+  attribution: correlational
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://eprints.whiterose.ac.uk/id/eprint/220321
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 同一团队较小样本的会议版认为成年精英从神经网络引擎中明显受益，两版结论不一致。
+- id: CH08
+  claim: 2750分以上棋手的和棋率在2017和2018年超过70%。
+  value: 70
+  unit: percent (lower bound)
+  year: 2018
+  attribution: correlational
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://en.wikipedia.org/wiki/Draw_(chess)
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 同页称一般大师对局和棋率稳定在约50%；样本门槛不同，不能归因于引擎。
+- id: CH12
+  claim: Chess.com注册会员2022年12月达1亿，约到2026年2月达2.6亿，机器超越人类后参与人数仍创新高。
+  value: 260
+  unit: million registered members
+  year: 2026
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://en.wikipedia.org/wiki/Chess.com
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 同页参考文献标题写250 million；注册数不等于活跃用户。搜索结果中的里程碑：2010年1百万、2014年1千万、2022年12月1亿、2025年4月2亿。
+- id: CH13
+  claim: 2024年世界冠军赛奖金总额为250万美元，顶层奖金没有随机器超越人类而消失。
+  value: 2.5
+  unit: million USD
+  year: 2024
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://en.wikipedia.org/wiki/World_Chess_Championship_2024
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 仅反映头部；2021年和2023年为200万欧元；未找到可靠的1990年代基准，不能说明实际增减。
+- id: CH14
+  claim: 2022年尼曼事件中，Chess.com报告称其很可能在100多局线上对局中作弊。
+  value: 100
+  unit: online games (lower bound)
+  year: 2022
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://en.wikipedia.org/wiki/Carlsen%E2%80%93Niemann_controversy
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 属平台指控；尼曼承认曾在线上作弊，否认线下作弊，诉讼已和解。
+translation:
+- id: TR01
+  claim: 2016年9月谷歌论文称神经翻译在孤立简单句上比短语系统平均减少60%错误，11月开始上线。
+  value: 60
+  unit: percent error reduction
+  year: 2016
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/abs/1609.08144
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 对比对象是旧系统而不是人类；上线时间见 https://en.wikipedia.org/wiki/Google_Neural_Machine_Translation 。
+- id: TR02
+  claim: 2018年3月微软称其中译英新闻翻译质量达到与专业人工翻译相当。
+  value: null
+  unit: n/a
+  year: 2018
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/abs/1803.05567
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 仅限一个语向、一个体裁、逐句评测，由开发方自行宣布。
+- id: TR03
+  claim: Läubli等复评发现，充分性评测从逐句改为整篇时，对机译的偏好从50%降到37%。
+  value: 37
+  unit: 'percent preferring MT (sentence level: 50)'
+  year: 2018
+  attribution: causal
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/pdf/1808.07048
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 因果仅指评测方式对评分的影响。
+- id: TR06
+  claim: Toral 2019年发现译后编辑文本的词汇多样性和词汇密度均低于人工翻译，是同质化的实验证据。
+  value: null
+  unit: n/a
+  year: 2019
+  attribution: causal
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/pdf/1907.00900
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 引文在分栏处断行（lexical density than HTs）；是数据集比较，不是对市场整体产出的测量。
+- id: TR07
+  claim: 2025年行业汇总显示约60%的受访者、约80%的语言服务商使用机器翻译。
+  value: 60
+  unit: 'percent of respondents (LSPs: 80)'
+  year: 2025
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://slator.com/five-ways-ai-reshaped-translation-industry-2025/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 行业自选样本；使用过不等于主要工作量。另有二手资料称ELIS口径2024年40%、2025年超过50%（mersz.hu教材章节），未核实。
+- id: TR08
+  claim: Frey与Llanos-Paredes估计，谷歌翻译使用率每升1个百分点，译员就业增速约降0.7个百分点，2010至2023年累计少增约2.8万个岗位。
+  value: -0.7
+  unit: pp employment growth per 1pp MT usage
+  year: 2023
+  attribution: causal
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://cepr.org/voxeu/columns/lost-translation-ais-impact-translators-and-foreign-language-skills
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 依赖地区差异的准实验识别，不是随机实验；2.8万是“本可新增”的岗位，不是已消失的岗位。引文为转述。
+- id: TR09
+  claim: 美国劳工统计局OEWS口径的口笔译雇员2020年5月为56920人，较新的页面为51560人。
+  value: 51560
+  unit: 'employees (May 2020: 56,920)'
+  year: null
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.bls.gov/oes/current/oes273091.htm
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 该页年份未能确认；不含自由职业者，且口译和笔译合并，会掩盖笔译下滑；2020年基数受疫情影响。
+- id: TR11
+  claim: 2024年1月英国作家协会调查中，36%的译者称已因生成式AI失去工作，43%称收入下降。
+  value: 43
+  unit: percent reporting lower income value (36% lost work)
+  year: 2024
+  attribution: correlational
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://europeanwriterscouncil.eu/soa-survey-uk-ai-2024/
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 787份自选样本含各类作者，译者子样本更小，且为自述归因。
+- id: TR12
+  claim: 一项arXiv研究估计，ChatGPT发布后线上平台译者的交易量降9.0%、相关收入降29.7%。
+  value: -29.7
+  unit: 'percent earnings on focal jobs (volume: -9.0)'
+  year: 2023
+  attribution: causal
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/pdf/2312.04180
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 双重差分估计，单一平台的短期效应；不代表全行业收入。
+- id: TR13
+  claim: ELIS 2025显示，多数自由译者报告价格下降，为该调查史上首次。
+  value: 654
+  unit: freelancer respondents
+  year: 2025
+  attribution: correlational
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://research.dial.uclouvain.be/bitstreams/149e7a5a-6761-4c67-82e2-215b5fef51da/download
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 二手引用ELIS；自选样本，40%来自三个国家。
+- id: jt_cap_wmt25
+  claim: WMT25人工评测：最佳系统Gemini 2.5 Pro在16个语对中的14个进入第一梯队，并在其中10个语对上持平或超过人工译文。
+  value: 10
+  unit: of 16 language pairs on par with or above human translation
+  year: 2025
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://aclanthology.org/2025.wmt-1.22.pdf
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 参考译文未必出自顶尖译者；评的是段落级通用文本，不含文学、法律定稿和口译。WMT26结果论文已发表但未能读取。
+radiology:
+- id: RA01
+  claim: 2016年辛顿称五年内（或许十年）深度学习会胜过放射科医生，应停止培养，这一预测未按期兑现。
+  value: 5
+  unit: years (alternatively 10)
+  year: 2016
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://radiologybusiness.com/topics/artificial-intelligence/ny-times-revisits-nobel-prize-winners-prediction-ai-will-render-radiologists-obsolete
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 引文出自同次搜索汇总，所列页面是否含全句未核实；辛顿后来承认说得过宽，只指图像分析。
+- id: RA02
+  claim: 2017年11月CheXNet声称在胸片肺炎检测上F1超过4名放射科医生的平均水平。
+  value: 4
+  unit: radiologists compared
+  year: 2017
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/abs/1711.05225
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 单一病种、单一数据集的回顾性评测，不是完整阅片，也不是公开对抗。
+- id: RA05
+  claim: 2020年美国放射学会调查显示约30%的放射科医生在临床中使用AI。
+  value: 30
+  unit: percent of radiologists
+  year: 2020
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://radiologybusiness.com/topics/artificial-intelligence/30-radiologists-artificial-intelligence-practice
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 1427名会员自愿答卷；引文为报道标题。
+- id: RA06
+  claim: 2026年ACR/RBMA调查显示89%的机构以某种形式部署AI，2023年为46%，但以非判读类工具为主。
+  value: 89
+  unit: 'percent of practices (2023: 46)'
+  year: 2026
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://www.acr.org/Clinical-Resources/Publications-and-Research/ACR-Bulletin/2026/2026-acr-rbma-workforce-survey
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 分母为了解本机构AI使用情况的受访者；机构部署不等于医生用于判读。
+- id: RA07
+  claim: MASAI随机试验2023年中期分析显示，AI辅助使乳腺筛查阅片工作量降低44.3%，检出率为每千人6.1例。
+  value: -44.3
+  unit: percent screen readings (46,345 vs 83,231)
+  year: 2023
+  attribution: causal
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://pubmed.ncbi.nlm.nih.gov/37541274/
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 对照为欧洲双人阅片，美国多为单人阅片，降幅不能直接外推。
+- id: RA08
+  claim: MASAI最终结果（2026年1月）显示间期癌为每千人1.55对1.76，达到非劣效，但约12%的降幅不显著。
+  value: 0.88
+  unit: proportion ratio (95% CI 0.65-1.18)
+  year: 2026
+  attribution: causal
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.eurekalert.org/news-releases/1114399
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 非劣效不等于更优；每例仍至少有一名放射科医生阅片。
+- id: RA10
+  claim: 美国登记于联邦医保的放射科医生从2014年的30723人增至2023年的36024人，增长17.3%。
+  value: 17.3
+  unit: percent growth 2014-2023
+  year: 2023
+  attribution: preexisting_trend
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://ctisus.com/learning/journalclub/341142
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 不同来源口径不一（另有研究称2010至2022年增12%）；增长主因是影像需求与人口，不应归因于AI。
+- id: RA11
+  claim: Medscape 2026报告显示美国放射科医生平均年收入约57.1万美元，同比上涨9%。
+  value: 571000
+  unit: USD per year
+  year: 2025
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://radiologybusiness.com/topics/healthcare-management/healthcare-economics/radiologists-earning-average-571000-9-year-over-year
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 自报样本；Doximity同期为609684美元；上涨反映短缺，没有证据显示由AI造成。
+- id: RA12
+  claim: 2022年Oxipit ChestLink获欧盟CE IIb类认证，可对高置信度正常胸片自动出具最终报告，未查到FDA放行同类完全自主阅片。
+  value: 2022
+  unit: year of CE mark
+  year: 2022
+  attribution: descriptive
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.auntminnie.com/imaging-informatics/artificial-intelligence/article/15630635/oxipit-secures-ce-mark-for-autonomous-imaging-ai
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: “首个”为厂商说法；只覆盖正常胸片；FDA一侧为“未检索到”，不等于证明不存在；未找到常规自主使用的规模数据。
+math:
+- id: math_cap_erdos
+  claim: Epoch 的 FrontierMath Erdős 基准含 68 道 2026 年 8 月时仍未解决的问题，到 2026 年 12 月中旬已有 26 道被解决。
+  value: 26
+  unit: of 68 open problems solved (by anyone)
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://epoch.ai/benchmarks/frontiermath-erdos
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 26 道包含外部求解（无论是否用 AI）；问题集中于组合与数论类，不代表提出问题或建立理论的能力；页面人工更新至 2026-12-16。
+- id: math_cap_open_problems
+  claim: Epoch 的 FrontierMath 开放问题集中，曾抵抗专业数学家认真尝试的问题已有 14 道由 AI（8 道）或人机合作（6 道）解决，含标注为“突破级”的四维光滑庞加莱猜想反例。
+  value: 14
+  unit: problems solved with AI (8 AI, 6 human+AI)
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://epoch.ai/frontiermath/open-problems
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 问题须可由程序验证（多为有限构造或反例），偏向 AI 擅长的形式；解法细节未逐一核对。
+- id: math_cap_navier_stokes
+  claim: 2026 年 9 月 OpenAI 宣布其内部系统给出纳维-斯托克斯千禧年问题的证明（166 页）及 Lean 形式化，数学界多认为证明本身正确。
+  value: 166
+  unit: pages of AI-drafted proof
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.npr.org/2026/09/22/nx-s1-5968588/openai-navier-stokes-problem-mathematicians-learn-little
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 证明的是 Clay 表述中的 C/D（含外力）情形，不是无外力情形的爆破；未经同行评审，也未找到 Clay 研究所的裁定；存在优先权争议；Maynard 称目前论文“没教会我们多少”。
+- id: math_adopt_preprints
+  claim: 2026 年 8 月 arXiv 数学预印本中有 25% 声明使用了 AI，而 4 月仅 4%。
+  value: 25
+  unit: '% of arXiv math preprints acknowledging AI'
+  year: 2026
+  attribution: adoption
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://epoch.ai/data-insights/math-preprints-disclosed-ai-use
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 只统计主动声明，是实际使用率的下界；是论文比例，不是数学家比例。
+- id: math_labour_career
+  claim: 2026 年 9 至 10 月对数学研究生与博士后的调查中，69.9% 表示自己毕业或出站后继续留在学术数学界的可能性下降，76.3% 认为 AI 会使获得终身轨职位更难。
+  value: 69.9
+  unit: '% saying probability of staying in academic math decreased (n=266)'
+  year: 2026
+  attribution: labour
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/pdf/2610.40584
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 便利抽样、268 人、非代表性；测的是意向，不是实际就业变化。
+- id: math_fore_grace
+  claim: 2023 年 AI Impacts 对 AI 研究者的调查中位预测：AI 解决千禧年大奖级数学难题约需 27 年（约 2050 年），证明可发表于顶级期刊的定理约需 22 年（约 2045 年）。
+  value: 27
+  unit: years from 2023 (median, 50% probability)
+  year: 2023
+  attribution: forecast
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/pdf/2401.02843
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 2050 与 2045 为 2023 加年数的换算；里程碑要求与实际事件定义不完全一致，但 2026 年的成果显示该预测大幅偏晚，是校准专家预测的重要反例。
+- id: math_bottleneck_review
+  claim: Tao 等人指出数学正从“证明稀缺”转向“证明过剩”，瓶颈转为依赖志愿者的人工审稿与学界接受；同文记述的 First Proof 测试中，10 道未公开研究题有 7 道获专家审稿通过。
+  value: 7
+  unit: of 10 unpublished research problems passing expert refereeing
+  year: 2026
+  attribution: bottleneck
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/pdf/2608.16753
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 7/10 是四个系统合并后的能力数字（至少一个系统通过），不是审稿瓶颈的量化；未找到数学期刊审稿积压的统计。作者归属未在页面逐一核对。
+software:
+- id: se_cap_atcoder
+  claim: 2026 年 AtCoder 世界巡回总决赛表演赛中，OpenAI 系统胜过全部人类决赛选手，算法组五题全解。
+  value: 5
+  unit: of 5 problems solved
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://the-decoder.com/openais-ai-beats-every-human-at-atcoder-a-top-competitive-programming-contest/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 竞赛题定义清晰且自动判分，不说明大型真实软件项目的设计、维护和需求沟通；二手报道。
+- id: se_cap_metr
+  claim: METR 2026 年 5 月测得 Claude Mythos Preview 早期版的 50% 时间跨度至少 16 小时，已达任务集可测上限，且该页自 2026 年 9 月起停止更新。
+  value: 16
+  unit: hours (50% time horizon, lower bound; 95% CI 8.5-55)
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://metr.org/time-horizons/
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 打开页面核对了 16 小时测量上限与更新日期；Mythos 的“至少 16 小时”和置信区间来自搜索摘要。对照是缺乏背景的低上下文人员，不是熟悉代码库的专家。
+- id: se_adopt_so
+  claim: 2026 年 Stack Overflow 开发者调查中 66% 使用编码助手或智能体，仅 17.2% 表示不用 AI 工具，6.6% 愿在重要决策上信任 AI。
+  value: 66
+  unit: '% of respondents using coding assistants/agents'
+  year: 2026
+  attribution: adoption
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 自选样本，17.2% 与 66% 的问题口径不同。
+- id: se_labour_canaries_2026
+  claim: 2026 年 8 月更新版（数据至 2026 年 6 月）据二手报道显示，AI 暴露最高职业中 22 至 25 岁者的就业比低暴露同龄人基准低约 19%。
+  value: -19
+  unit: '% gap vs less-exposed peers (all most-exposed jobs)'
+  year: 2026
+  attribution: labour
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://digitaleconomy.stanford.edu/news/canariesaug26/
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 19% 来自转述该论文的博客，原 PDF 无法访问，引文仅支持数据截止日；口径是所有高暴露职业，不是仅软件开发者，与“近 20%”不可混用。
+- id: se_labour_postings
+  claim: 美国软件开发岗位招聘中要求两年及以下经验的比例从 2022 年初的 19.3% 降到 2026 年初的 14.1%。
+  value: 14.1
+  unit: '% of software-developer postings asking <=2 years experience'
+  year: 2026
+  attribution: labour
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://fortune.com/2026/12/08/young-workers-ai-entry-level-software-jobs-bar-going-up-burning-glass-girls-who-code/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 招聘广告不等于录用；同一报道称软件开发者总就业 2023 年后仍增长。
+- id: se_labour_productivity
+  claim: METR 2025 年随机试验发现 AI 使资深开源开发者慢 19%，2026 年 2 月后续估计原开发者提速约 18%，但置信区间跨零。
+  value: -18
+  unit: '% change in task time (95% CI -38 to +9)'
+  year: 2026
+  attribution: labour
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://metr.org/blog/2026-02-24-uplift-update/
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: METR 自称因选择效应该数据只是非常弱的证据，且真实提速可能更高；新招募开发者仅 -4%（CI -15 至 +9）。
+- id: se_fore_aifutures
+  claim: AI Futures Project 2026 年一季度更新：Kokotajlo 对“自动化程序员”的中位预测由 2029 年末提前到 2028 年中，Lifland 由 2032 年初提前到 2030 年中。
+  value: 2028
+  unit: median year (Kokotajlo; Lifland 2030)
+  year: 2026
+  attribution: forecast
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.lesswrong.com/posts/XLLjqMxETva3ABtsK/q1-2026-timelines-update
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 已有更晚的更新（2026 年 8 月、11 月），二手报道称预测进一步提前，但未能核实新的该里程碑数值；预测者群体偏向短时间线。
+drug:
+- id: drug_cap_smdd
+  claim: 2026 年 5 月的 SMDD-Bench 小分子设计基准上，最强的大模型 GPT-5.4 只解决 40.2% 的任务，除简单先导优化外多类任务成功率接近零。
+  value: 40.2
+  unit: '% of 502 tasks solved'
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/pdf/2605.21740
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 用计算预言机判分，没有湿实验，也没有人类药物化学家对照；未含 2026 下半年的新模型。
+- id: drug_cap_phase3
+  claim: 英矽智能的 AI 发现靶点并设计的 rentosertib 于 2026 年进入三期（预计 320 名 IPF 患者、给药 52 周），尚无三期结果，也未获批。
+  value: 320
+  unit: expected Phase 3 enrolment
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.news-medical.net/news/20260910/Generative-AI-driven-drug-Rentosertib-enters-Phase-III-trial-for-idiopathic-pulmonary-fibrosis.aspx
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 公司口径；进入三期不证明疗效，2a 期的肺功能改善属探索性信号。
+- id: drug_cap_success
+  claim: 奥纬咨询截至 2026 年 6 月的统计显示，AI 药物项目晋级率为一期 74%、二期 45%，而另一项 129 个资产的统计为 77.8% 与 19.5%。
+  value: 45
+  unit: '% Phase II progression (range across studies 19.5-45)'
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.oliverwyman.com/our-expertise/perspectives/health/2026/oct/biopharma-ai-drug-development-challenges.html
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 样本小、定义不同、有选择偏差；不同来源的二期数字相差一倍以上，不能断言 AI 提高了二期成功率；19.5% 出自另一未核对来源。
+- id: drug_fore_isomorphic
+  claim: Hassabis 2026 年 1 月表示 Isomorphic 预计 2026 年底前开始首批临床试验，此前目标为 2025 年底，已推迟一次。
+  value: 2026
+  unit: target year for first clinical trials
+  year: 2026
+  attribution: forecast
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.investing.com/news/stock-market-news/googlebacked-ai-drug-discovery-startup-isomorphic-labs-delays-clinical-trial-timeline-4456134
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 截至 2027-01-01 未找到已启动的证据；2026 年稍后的报道称公司仍在临床前且不愿重申时间。
+- id: drug_bottleneck_loa
+  claim: 2011 至 2020 年的 9,704 个临床项目中，从一期到获批的成功率为 7.9%，二期晋级率仅 28.9%，是最大关口。
+  value: 7.9
+  unit: '% likelihood of approval from Phase I (Phase II advance 28.9%)'
+  year: 2021
+  attribution: bottleneck
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.bio.org/clinical-development-success-rates-and-contributing-factors-2011-2020
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: AI 时代之前的行业基线。
+- id: drug_bottleneck_years
+  claim: 一期项目走到监管批准平均需要 10.5 年，这决定了 2026 年进入一期的药物多在 2030 年代中期才见分晓。
+  value: 10.5
+  unit: years, Phase I to approval (average)
+  year: 2021
+  attribution: bottleneck
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.bio.org/clinical-development-success-rates-and-contributing-factors-2011-2020
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 数字见于对该报告的二手转述；均值，突破性疗法可显著更短；“2030 年代中期”为推算。
+materials:
+- id: mat_cap_omnimat
+  claim: 2026 年 5 月的 OmniMatBench 上最佳模型综合得分 0.372，高于两名材料学博士生的参考基线 0.311，但两者都低。
+  value: 0.372
+  unit: overall score (human reference 0.311)
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/html/2605.29833
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 人类基线仅两名博士生答抽样子集且禁用大模型，不是顶尖专家；测知识与计算题，不测新材料的合成与验证。
+- id: mat_cap_alab
+  claim: Nature 于 2026 年 1 月更正 A-Lab 论文：40 个报告成功中 36 个仍成立、4 个不确定，且“新”仅指对预测平台而言，不是对科学界全新。
+  value: 36
+  unit: of 40 claimed syntheses upheld
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://experts.umn.edu/en/publications/author-correction-an-autonomous-laboratory-for-the-accelerated-sy/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 作者自查结果；外部批评者认为多数产物表征有误，争议更大。
+- id: mat_labour_withdrawn
+  claim: 广为引用的“AI 使材料科学家多发现 44% 新材料”论文已于 2025 年 5 月被 arXiv 因数据可信度问题撤下，不可作为证据。
+  value: null
+  unit: withdrawn study (claimed +44% materials)
+  year: 2025
+  attribution: labour
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/abs/2412.17866
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 列入此条是为防误用；未找到材料领域可信的就业或薪酬效应研究。
+- id: mat_fore_futuresearch
+  claim: FutureSearch 预测，若 2028 年前没有超人 AI，通用 AI 提出的材料打破同行评审纪录的中位时间约在 2030 年末，长尾延至 2040 年。
+  value: 2030
+  unit: median year (conditional forecast)
+  year: 2026
+  attribution: forecast
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://futuresearch.ai/app/p/a/ai-science-more-milestones-if-no-superhuman-ai-2028?idx=0
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 机器生成的预测，方法未核实；具体里程碑定义与条件及对应页面未在原文确认；同系列另一页给出 2029 年中。
+- id: mat_bottleneck_years
+  claim: 材料从发现到部署通常需要 10 至 20 年，这一经验值被材料基因组计划反复引用。
+  value: 20
+  unit: years, upper end (range 10-20)
+  year: 2014
+  attribution: bottleneck
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.energy.gov/sites/default/files/2016/04/f30/QTR2015-6B-Advanced-Materials-Manufacturing.pdf
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 经验法则而非系统统计；JOM 一文追溯其源头仅为九个案例，并给出约一年的反例；引语出自搜索结果中的 MGI 类文件，具体出自哪一份未确认。
+diagnosis:
+- id: dx_cap_ed
+  claim: 2026 年 4 月《科学》论文用 76 例真实急诊病历测试，o1 在分诊阶段给出准确或极接近诊断的比例为 67.1%，两名内科主治医生为 55.3% 与 50.0%。
+  value: 67.1
+  unit: '% exact or very close diagnosis at triage (physicians 55.3 and 50.0)'
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.harvardmagazine.com/ai/ai-outperforms-doctors-harvard-study
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 单中心、仅文本、仅两名内科医生对照（非急诊专科医生），没有测患者结局，也不含查体与影像。
+- id: dx_cap_amie
+  claim: 谷歌 AMIE 在 100 名真实紧急护理门诊患者的前瞻性单臂研究中，鉴别诊断质量与初级保健医生无显著差异（p=0.6），但管理方案的可行性和成本效益不如医生。
+  value: 90
+  unit: '% of cases with final diagnosis in the differential (top-3: 75%)'
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/abs/2603.08448
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 无随机对照，全程有人工安全监督，小样本；“无显著差异”不等于证明等效；对照是初级保健医生而非顶尖专科医生。
+- id: dx_cap_kenya_rct
+  claim: 2026 年 6 月《自然医学》在肯尼亚 16 家诊所的整群随机试验显示，大模型辅助改善了诊疗决策质量，但未显著改变短期患者结局。
+  value: 103
+  unit: clinician clusters randomised
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.birmingham.ac.uk/news/2026/ai-clinical-support-tool-improved-clinician-decisions-in-real-world-primary-care-trial
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 测的是 AI 辅助而非 AI 替代；对象为临床官员而非医生专家；检出适度结局差异可能需超过 10 万患者。
+- id: dx_adopt_ama
+  claim: 美国医学会 2026 年调查中 81% 的医生在工作中使用 AI，2023 年为 38%。
+  value: 81
+  unit: '% of US physicians using AI professionally'
+  year: 2026
+  attribution: adoption
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.ama-assn.org/practice-management/digital-health/more-80-physicians-use-ai-professionally-ama-survey
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 主要用途是文献总结（39%）和文书，不是诊断；另有媒体报道为 72%，口径不一致。
+- id: dx_labour_deskilling
+  claim: 波兰多中心观察研究发现，19 名资深内镜医生长期使用 AI 后，不用 AI 时的腺瘤检出率由 28.4% 降至 22.4%。
+  value: 22.4
+  unit: '% adenoma detection rate without AI after exposure (before: 28.4)'
+  year: 2025
+  attribution: labour
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://wrap.warwick.ac.uk/id/eprint/191005
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 回顾性前后对照，同期检查量大增；有摘要称 2026 年挪威前瞻研究未见显著变化；具体数字来自二手摘要。
+- id: dx_bottleneck_fda
+  claim: 截至 2026 年 9 月 FDA 已授权 1,600 多种 AI 医疗器械，但据二手来源尚无基于生成式 AI 或大模型的器械获授权。
+  value: 1600
+  unit: AI-enabled devices authorized (lower bound)
+  year: 2026
+  attribution: bottleneck
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.fda.gov/medical-devices/digital-health-center-excellence/artificial-intelligence-enabled-medical-devices
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: “无大模型器械”来自二手来源，不在 FDA 页摘要中；多为放射科辅助类窄用途器械。
+education:
+- id: edu_cap_learnlm
+  claim: 英国五所中学 165 名学生的随机试验中，LearnLM 辅导后学生解出后续新题的比例为 66.2%，人类导师组为 60.7%。
+  value: 5.5
+  unit: percentage points vs human tutors alone (66.2 vs 60.7)
+  year: 2025
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/html/2512.23633v1
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 每条 AI 消息都有专家导师监督（76.4% 获批准）；样本小、短期、仅数学、由开发方参与；属在线文字辅导，不是课堂教学。
+- id: edu_cap_khanmigo
+  claim: 田纳西州 18 所初中两年整群随机试验中，Khanmigo 每学年仅提高数学成绩约 0.06 至 0.08 个标准差，与不带 AI 的可汗练习相近。
+  value: 0.07
+  unit: SD per school year (midpoint of 0.06-0.08)
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.nber.org/papers/w35620
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 0.07 为区间中点；为意向处理效应，受学生参与度低影响；AI 的增量贡献可能接近零。
+- id: edu_adopt_students
+  claim: 2026 年 HEPI 调查中 94% 的英国全日制本科生用生成式 AI 辅助计分作业，2025 年为 88%。
+  value: 94
+  unit: '% of UK undergraduates using gen AI for assessed work'
+  year: 2026
+  attribution: adoption
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 仅英国、1,054 人、2025 年 12 月调查。
+- id: edu_labour_bastani
+  claim: Bastani 等 2025 年 PNAS 对近千名高中生的随机试验发现，无护栏的 GPT 辅导撤除后学生成绩比对照组低 17%，带护栏版本基本消除了该损害。
+  value: -17
+  unit: '% exam grade vs control after access removed (GPT Base)'
+  year: 2025
+  attribution: labour
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 一所土耳其高中数学、GPT-4 时代、短期；属学习或训练效应而非就业效应。“练习时成绩提高 48%”未在检索中证实。
+- id: edu_labour_chegg
+  claim: 作业辅导公司 Chegg 2026 年三季度收入为 4,650 万美元，同比下降 40%，公司称 AI 造成实质逆风。
+  value: -40
+  unit: '% YoY revenue, Q3 2026'
+  year: 2026
+  attribution: labour
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://globenewswire.com/news-release/2026/11/03/3394197/0/en/chegg-reports-third-quarter-2026-earnings.html
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 单一公司，还受谷歌流量变化和主动转型影响；不代表教师需求下降。
+- id: edu_bottleneck_teachers
+  claim: 联合国教科文组织称 2030 年前全球需新增 4,400 万名中小学教师，说明约束在师资、经费与照管职能，而不只是教学内容。
+  value: 44
+  unit: million additional teachers needed by 2030
+  year: 2024
+  attribution: bottleneck
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://news.un.org/en/story/2024/02/1147067
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 2026 年 10 月新数为 5,000 万（含 4,400 万中小学）；“照管职能”为本条的解读，不是原文。
+law:
+- id: law_cap_gdpval
+  claim: GDPval中资深律师盲评真实法律交付物，当时最好的模型（GPT-5-high、Claude Opus 4.1）胜或平的比例为46%，略低于50%的平价线。
+  value: 46
+  unit: '% wins or ties vs expert lawyers'
+  year: 2025
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/pdf/2510.04374
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 2025年9月的旧模型，置信区间很宽；一次性任务，不含多轮沟通与责任。未找到2026年新模型的律师分项。
+- id: law_cap_research
+  claim: Vals 2025年10月法律检索评测（210题、9类）中，三款法律AI与ChatGPT全部高于使用传统手工检索的律师基线，四款AI彼此相差不超过4分。
+  value: 210
+  unit: questions in benchmark
+  year: 2025
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.lawnext.com/2025/10/vals-ais-latest-benchmark-finds-legal-and-general-ai-now-outperform-lawyers-in-legal-research-accuracy.html
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 律师基线是普通执业律师而非顶尖专家，且不得用AI；不含诉状起草、策略、出庭、客户沟通。
+- id: law_adopt_biglaw
+  claim: Bloomberg Law 调查中，披露技术使用明细的40家500人以上律所全部称2025年使用了法律专用AI工具，平均78%的律师完成AI培训。
+  value: 100
+  unit: '% of 40 responding firms with >=500 attorneys'
+  year: 2025
+  attribution: adoption
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://news.bloomberglaw.com/before-the-bar/law-firms-adopt-ai-tools-at-unheard-of-pace-as-enthusiasm-grows
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 样本自选；律师个人使用率低于律所层面。
+- id: law_labour_nalp
+  claim: 美国2025届法学毕业生就业率92.8%，为史上第二高，但初级岗位数下降7.7%至32,619个（同期毕业生人数下降7.0%）。
+  value: -7.7
+  unit: '% change in entry-level jobs, class of 2025 vs 2024'
+  year: 2025
+  attribution: labour
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.nalp.org/uploads/Research/Classof2025_SelectedFindings_5Aug2026.pdf
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: NALP未归因于AI；联邦政府岗位减少37%是重要原因。暑期律师人数近两年明显下降，或影响2026届。
+- id: law_fc_bls
+  claim: 美国劳工统计局（2026年8月版）预测律师就业2025-2035年增长5%，律师助理基本持平（0%）。
+  value: 5
+  unit: '% employment growth 2025-2035 (lawyers)'
+  year: 2035
+  attribution: forecast
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.bls.gov/ooh/legal/lawyers.htm
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: BLS方法对技术突变保守；数据表口径为4.7%与-0.3%。
+- id: law_fc_gartner
+  claim: Gartner 2026年5月预测领先法务部门的法律科技预算到2028年翻倍；7月又预测到2030年初级律师招聘减少将成为约束。
+  value: 2
+  unit: x legal tech budget
+  year: 2028
+  attribution: forecast
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.gartner.com/en/newsroom/press-releases/2026-05-26-gartner-predicts-legal-tech-budgets-to-double-by-2028-as-legal-ai-use-expands
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 咨询公司观点，未给概率；初级招聘一条出自2026-07-15新闻稿。
+- id: law_bn_hallucination
+  claim: 截至2026年6月初，美国已有1,058起报告在法庭文书中不当使用生成式AI（虚构判例等）的案件，核验与个人责任仍由律师承担。
+  value: 1058
+  unit: US cases
+  year: 2026
+  attribution: bottleneck
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://library.law.unc.edu/2026/06/handling-hallucinations-a-reflection/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 众包数据库，不完整；计数增长也反映发现力度上升。
+- id: law_bn_licence
+  claim: 英国监管局2025年5月批准首家纯AI律所Garfield，但业务限于1万英镑以内小额债务追讨，且由具名持证律师最终负责。
+  value: 10000
+  unit: GBP claim ceiling
+  year: 2025
+  attribution: bottleneck
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.sra.org.uk/sra/news/press/garfield-ai-authorised/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 美国各州仍适用非法执业规则；AAA-ICDR的AI仲裁员也限于约2.5万美元以下纯书面建筑案件，并由人类仲裁员复核。
+finance:
+- id: fin_cap_agent
+  claim: Vals Finance Agent v2.1（金融分析师检索、计算与建模任务）最高正确率截至2026年12月11日为69.47%。
+  value: 69.47
+  unit: '% accuracy'
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://www.vals.ai/content/best-ai-for-finance
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 没有同题人类专家基线，不能直接说高于或低于分析师；不同版本分数不可比。
+- id: fin_cap_live
+  claim: 实盘小型测试结果不佳：Alpha Arena第一季（2025年10-11月，加密永续合约）6个大模型中仅2个盈利，冠军约+22%。
+  value: 2
+  unit: of 6 models profitable
+  year: 2025
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.gncrypto.news/news/qwen-wins-alpha-arena-season-1-with-22-percent-returns/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 每模型1万美元、约两周，统计上几乎无意义；无同场专业人类对照；两家报道对GPT-5亏损数不一致。
+- id: fin_cap_forecasting
+  claim: Metaculus 2026年夏季赛中，10位职业预测者对前十名机器人团队每题仅领先约0.26分，差异不显著。
+  value: 0.26
+  unit: points per question (pros minus bots)
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.lesswrong.com/posts/aE2tGcQ3gxgWRjkvf/futureeval-summer-2026-results-pros-beat-bots-gap-remains
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 测的是一般事件概率预测，不是投资收益；仅作判断力的相邻指标。
+- id: fin_adopt_hf
+  claim: 高盛2026年6月调查273家对冲基金（约1.2万亿美元资产）：99%使用生成式AI，2024年为26%；73%主要为提效，仅18%为获取投资优势。
+  value: 99
+  unit: '% of surveyed hedge fund firms'
+  year: 2026
+  attribution: adoption
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://hedgeweek.com/news/goldman-survey-finds-hedge-funds-use-ai-mainly-to-improve-efficiency
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 主经纪商客户样本；少数经理称已改善收益。73%/18%来自二手转述。
+- id: fin_labour_junior
+  claim: 麦肯锡负责人称银行把初级分析师招收规模最多削减三分之二，同时约62%的AI人才来自同一批新人。
+  value: -67
+  unit: '% (upper bound of cuts in junior analyst intake)'
+  year: 2026
+  attribution: labour
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://fortune.com/2026/06/07/banks-mass-workforce-cuts-ai-entry-level-jobs-junior-analysts/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 顾问说法且为“最多”，不是行业平均；Revelio数据显示初级人数自2022年（ChatGPT之前）就在下降。
+- id: fin_bn_spiva
+  claim: 2025年79%的美国主动大盘基金跑输标普500：顶尖人类本来也难稳定胜过市场，零和竞争会迅速抹平任何AI优势。
+  value: 79
+  unit: '% of active large-cap US funds underperforming'
+  year: 2025
+  attribution: bottleneck
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-year-end-2025.pdf
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: “零和抹平优势”是本条目编者的推论，不是SPIVA的结论。
+art:
+- id: art_cap_writing
+  claim: 盲评中，在作家全集上微调的ChatGPT写作被28位MFA受训读者认为质量优于专家作家（OR=1.87），而仅靠提示的AI则明显落败（OR=0.13）。
+  value: 1.87
+  unit: odds ratio favouring fine-tuned AI (quality, MFA readers)
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/abs/2510.13939v4
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 只比较模仿既有作家风格的短篇段落，不是长篇原创；也不含顶尖作家的开创性。
+- id: art_cap_film
+  claim: GDPval中，AI在影视剪辑交付物上对专家的胜或平率最高仅17%，在制片与导演任务上最高31%，远低于平价。
+  value: 17
+  unit: '% wins or ties vs experts (film & video editors)'
+  year: 2025
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/pdf/2510.04374
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 2025年9月模型，且当时框架的视频处理工具有限。
+- id: art_adopt_deezer
+  claim: Deezer称2026年6月AI生成曲目首次超过每日新上传音乐的50%（2025年1月为10%），但只占播放量1-3%。
+  value: 50
+  unit: '% of daily uploads (lower bound, >50)'
+  year: 2026
+  attribution: adoption
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 单一平台、自家检测器；AI曲目的播放有约85%被判欺诈（2025年）；供给激增不等于需求。
+- id: art_labour_aoi
+  claim: 英国插画师协会2026年调查：46%的受访者确知客户改用生成式AI而非自己，一年前为32%。
+  value: 46
+  unit: '% of responding illustrators'
+  year: 2026
+  attribution: labour
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.resultsense.com/news/2026-11-04-aoi-illustrators-generative-ai-survey-2026/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 自选样本、自报；二手转述AOI调查。
+- id: art_labour_freelance
+  claim: 《管理科学》论文：ChatGPT发布后自由职业平台写作类招聘帖下降约30%；图像生成工具推出后平面设计与3D建模需求下降约17%。
+  value: -30.37
+  unit: '% change in writing job posts'
+  year: 2023
+  attribution: labour
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://pubsonline.informs.org/doi/fpi/10.1287/mnsc.2024.05420
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 约9个月的短期窗口，单一平台；图像类跌幅另一处摘要写作13%。数字来自媒体对论文的转述。
+- id: art_labour_ifpi
+  claim: 对照：2025年全球录制音乐收入仍增长6.4%至317亿美元，总需求未见萎缩。
+  value: 6.4
+  unit: '% YoY growth'
+  year: 2025
+  attribution: labour
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 是唱片公司收入，不等于中小创作者收入。
+- id: art_bn_authorship
+  claim: 产出侧：美国最高法院2026年3月2日拒绝受理Thaler案，纯AI作品不受版权保护的判决继续有效。
+  value: null
+  unit: null
+  year: 2026
+  attribution: bottleneck
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.mayerbrown.com/en/insights/publications/2026/03/supreme-court-denies-review-in-ai-authorship-case
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 拒绝受理不是实体裁判；人机合作作品需多少人类贡献仍未定。
+media:
+- id: jt_cap_ebu
+  claim: 欧广联/BBC研究（18国、14种语言）：AI助手回答新闻问题时45%至少有一处重大问题，31%有严重信源问题。
+  value: 45
+  unit: '% of answers with significant issue'
+  year: 2025
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.ebu.ch/news/2025/10/ai-s-systemic-distortion-of-news-is-consistent-across-languages-and-territories-international-study-by-public-service-broadcaste
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 测试的是免费版消费级助手；无人类记者对照组；未找到2026年复测。
+- id: jt_labour_elis
+  claim: 2026年欧洲语言行业调查：只有41%的自由译者认为这是可持续职业，2023年为64%；52%认为收入足够，2023年为68%。
+  value: 41
+  unit: '% of freelancers seeing work as sustainable'
+  year: 2026
+  attribution: labour
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://knowledge-centre-translation-interpretation.ec.europa.eu/en/events/european-language-industry-survey-elis-2026-results
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 数字来自LinkedIn二手摘要，所列网址为官方发布页，未在原报告中见到数字；属态度指标而非实际费率。
+- id: jt_labour_frey
+  claim: 牛津研究：美国各地机器翻译使用率每升1个百分点，译者就业增速降约0.7个百分点，2010-2023年累计少增约2.8万个岗位。
+  value: -28000
+  unit: translator positions not created, 2010-2023
+  year: 2023
+  attribution: labour
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.oxfordmartin.ox.ac.uk/publications/lost-in-translation-ais-impact-on-translators-and-foreign-language-skills
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 是反事实少增，不是净减；主要反映谷歌翻译时代而非大模型。
+- id: jt_fc_bls
+  claim: 美国劳工统计局预测2025-2035年口笔译就业增长2%（低于平均），记者与新闻分析师就业下降6%（约减2,800人）。
+  value: -6
+  unit: '% employment change 2025-2035 (journalists)'
+  year: 2035
+  attribution: forecast
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.bls.gov/ooh/media-and-communication/reporters-correspondents-and-broadcast-news-analysts.htm
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 口笔译2%来自另一BLS页面（interpreters-and-translators）；BLS方法保守。
+robotics:
+- id: mf_cap_ubtech
+  claim: 优必选高管称Walker S2人形机器人生产率仅为人类的30%-50%，且限于码箱、质检等窄任务；目标2027年达到80%。
+  value: 50
+  unit: '% of human productivity (upper bound)'
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://e.vnexpress.net/news/tech/tech-news/humanoid-robots-only-half-as-efficient-as-humans-says-third-largest-global-maker-ubtech-5009929.html
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 厂商自报（2026年1月）；80%同时也是一条有日期的公司目标。
+- id: mf_cap_atlas
+  claim: 波士顿动力2026年12月测试：Atlas完成98%的受评零件排序流程，但平均约每20分钟需人工干预一次。
+  value: 20
+  unit: minutes between human interventions
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.eweek.com/news/humanoid-robots-2027-autonomy-reality-check/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 厂商自测、单一任务；未给出与工人的速度对比。
+- id: mf_cap_waymo
+  claim: 对照（机器人出租车）：Waymo称截至2026年6月2.713亿英里无人驾驶里程中，重伤及以上事故比人类基准少95%。
+  value: 95
+  unit: '% fewer serious-injury-or-worse crashes'
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://community.waymo.com/safety/impact/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 公司自报，95%来自二手转述，所见官方页面摘要为较早的94%；限运营区域，且对照普通司机而非职业顶尖司机。
+- id: mf_adopt_ifr
+  claim: IFR《世界机器人2026》：2025年全球新装工业机器人603,307台（+11%），在役5,079,078台，中国占新装约59%。
+  value: 603307
+  unit: units installed
+  year: 2025
+  attribution: adoption
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 传统工业机器人多为预编程，不等于AI机器人。
+- id: mf_adopt_humanoid
+  claim: Counterpoint估计2026年上半年全球人形机器人出货超过2.2万台（同比近+300%），全年预计超过5万台。
+  value: 22000
+  unit: units, H1 2026 (lower bound)
+  year: 2026
+  attribution: adoption
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: SAG同期估计为1.91万台、全年约6万台；出货不等于工厂岗位替代。
+- id: mf_fc_humanoid
+  claim: 人形机器人年出货预测分歧极大：2030年Yole约13.6万、高盛超25万、美银120万台；2035年Interact超70万、Yole逾200万台。
+  value: 136000
+  unit: units in 2030 (Yole, lowest of three)
+  year: 2030
+  attribution: forecast
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.yolegroup.com/product/report/humanoid-robots-2026/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 高盛、美银、Interact数字来自各自报道的搜索摘要；2030年相差约9倍，应作区间使用。
+- id: mf_fc_metaculus
+  claim: Metaculus社区对“可靠通用家用机器人问世”的中位预测为2032年8月（区间2029年4月至2038年6月，53人）。
+  value: 2032
+  unit: median year
+  year: 2032
+  attribution: forecast
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.metaculus.com/questions/24832/diaper-changing-robot-availability-date
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 快照日期未知；该网址是关联题（换尿布机器人，中位2040年），通用家用机器人题的准确网址未取得。
+- id: mf_bn_cost
+  claim: 人形机器人平均售价仍高：Yole估计2025年约7.5万美元，到2035年才降到约2.5万美元。
+  value: 75000
+  unit: USD average selling price
+  year: 2025
+  attribution: bottleneck
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.yolegroup.com/product/report/humanoid-robots-2026/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: IDTechEx估计2024年11.47万、2030年3.7万美元；均不含集成、维护与监护成本。
+sport:
+- id: sp_cap_lines
+  claim: 温网2025年起18片比赛场全部用鹰眼电子司线，结束147年人工司线；约300名司线员减为80名赛事助理。
+  value: 80
+  unit: match assistants retained (from ~300 line judges)
+  year: 2025
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://uk.sports.yahoo.com/news/wimbledon-ditches-line-judges-147-103711298.html
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 首年即发生系统被误关、判罚中断并致歉；未查到官方准确率；80人在系统失灵时接管。
+- id: sp_cap_abs
+  claim: MLB 2026首季自动好坏球挑战制：10,557次挑战推翻5,686次主审判罚，推翻率54%。
+  value: 54
+  unit: '% of challenged calls overturned'
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.news4jax.com/sports/2026/10/02/robot-umpires-flip-54-of-challenged-calls-in-abs-debut-as-teams-learn-to-time-appeals/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 挑战样本经挑选，不代表主审整体错误率；主审整体准确率约94%（UmpScorecards）。
+- id: sp_cap_ace
+  claim: 索尼乒乓球机器人Ace在2025年4月按国际乒联规则对精英选手五场胜三场，论文2026年4月刊于《自然》。
+  value: 3
+  unit: wins out of 5 matches vs elite players
+  year: 2026
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.theregister.com/2026/04/23/ai_bat_away_pingpong_challenge/
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 固定式专用机器人，非人形；精英不等于世界顶尖；索尼称投稿后又胜过职业选手。
+- id: sp_cap_tactics
+  claim: TacticAI（DeepMind与利物浦）：俱乐部专家在90%的情形下更偏好AI给出的角球布置，且无法将其与真实战术区分。
+  value: 90
+  unit: '% preference for AI suggestions'
+  year: 2024
+  attribution: capability
+  source:
+    grade: sourced
+    detail: 已打开原文、摘要或数据核对
+    reference: https://arxiv.org/abs/2310.10553
+    retrieved: '2027-01-01'
+    needs_review: false
+  caveat: 仅5位专家、50个角球，只限定位球；无比赛实战胜率证据。
+- id: sp_labour_chess
+  claim: 对照：机器早已超越人类的国际象棋并未衰落，Chess.com注册会员2022年底1亿，2026年6月30日逾2.67亿。
+  value: 267
+  unit: million registered members
+  year: 2026
+  attribution: labour
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.chess.com/board-reports/2026-q2
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 累计注册而非活跃用户；增长也受疫情、影视剧与直播推动。
+- id: sp_labour_pwc
+  claim: 普华永道2026年5月调查517位体育业高管：未来3-5年（约2029-2031年）全球体育产业年均增长7.4%。
+  value: 7.4
+  unit: '% per year'
+  year: 2031
+  attribution: forecast
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.pwc.co.uk/press-room/press-releases/research-commentary/2026/global-sports-sector-set-for-more-measured-growth-as-media-right.html
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 高管预期；说明人类参赛的产品价值未被预期受AI侵蚀，这一解读为编者推论。
+- id: sp_bn_humanpref
+  claim: MLB对3A球员与教练的内部调查：仅8%支持全自动判罚，54%选择挑战制，38%选择传统人工裁判。
+  value: 8
+  unit: '% preferring full automation'
+  year: 2025
+  attribution: bottleneck
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.npr.org/2025/09/23/nx-s1-5551259/mlb-will-allow-players-to-challenge-balls-and-strikes-starting-in-2026
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 瓶颈是参与者偏好而非技术；内部调查样本量未见。
+- id: sp_bn_rg
+  claim: 法网2026年仍保留人工司线，是唯一未用电子司线的大满贯；赛事总监称2027年“再看”。
+  value: 1
+  unit: of 4 Grand Slams still using human line judges
+  year: 2026
+  attribution: bottleneck
+  source:
+    grade: sourced
+    detail: 只见于搜索结果摘要，未打开原文
+    reference: https://www.skysports.com/tennis/news/12110/13441312/french-open-will-retain-human-line-judges-for-2026-making-it-a-grand-slam-outlier
+    retrieved: '2027-01-01'
+    needs_review: true
+  caveat: 2027年决定未查到；引语来自另一篇2026年赛中报道的摘要。

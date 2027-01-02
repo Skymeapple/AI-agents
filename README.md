@@ -478,6 +478,7 @@ worldsim/
   params.yaml            couplings, lever effects and scenarios, graded by provenance
 data/world/              observed series, manifest, cited report figures, results
 airadar/                 self-tuning radar for the fastest-growing AI apps
+godecade/                ten years of Go after AlphaGo, and dated forecasts for 12 fields
 cosmos/                  data and simulations for ten open problems in cosmology
 open-problems-sim/       numerical experiments for ten open mathematical problems
 aisci-verifiers/         verifier suite and autonomous-science prototypes

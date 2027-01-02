@@ -1,0 +1,1275 @@
+{
+ "domains": {
+  "math": {
+   "label": "数学",
+   "core_task": "独立证明或推翻公认的重大猜想",
+   "human_value": "中：理解与品味仍归人类，但证明本身不是观赏品",
+   "evidence": [
+    "math"
+   ],
+   "friction": {
+    "verify": 0,
+    "feedback": 0,
+    "regulation": 0,
+    "physical": 0,
+    "cost": 1
+   }
+  },
+  "software": {
+   "label": "编程",
+   "core_task": "在大型真实项目中独立交付并长期维护",
+   "human_value": "低：用户只在乎软件能用",
+   "evidence": [
+    "software"
+   ],
+   "friction": {
+    "verify": 1,
+    "feedback": 1,
+    "regulation": 0,
+    "physical": 0,
+    "cost": 0
+   }
+  },
+  "drug": {
+   "label": "生物医药",
+   "core_task": "从靶点到分子的设计优于顶尖药物化学团队",
+   "human_value": "低：病人只在乎疗效",
+   "evidence": [
+    "drug"
+   ],
+   "friction": {
+    "verify": 2,
+    "feedback": 3,
+    "regulation": 3,
+    "physical": 3,
+    "cost": 2
+   }
+  },
+  "materials": {
+   "label": "材料科学",
+   "core_task": "提出并合成性能创纪录的新材料",
+   "human_value": "低：只看性能与成本",
+   "evidence": [
+    "materials"
+   ],
+   "friction": {
+    "verify": 1,
+    "feedback": 2,
+    "regulation": 1,
+    "physical": 3,
+    "cost": 2
+   }
+  },
+  "diagnosis": {
+   "label": "医疗诊断",
+   "core_task": "独立诊断并改善患者结局",
+   "human_value": "中：病人看重信任与陪伴",
+   "evidence": [
+    "diagnosis",
+    "radiology"
+   ],
+   "friction": {
+    "verify": 1,
+    "feedback": 2,
+    "regulation": 3,
+    "physical": 1,
+    "cost": 1
+   }
+  },
+  "education": {
+   "label": "教育",
+   "core_task": "长期学习效果优于一对一真人辅导",
+   "human_value": "高：学校还承担照管与社会化",
+   "evidence": [
+    "education"
+   ],
+   "friction": {
+    "verify": 2,
+    "feedback": 2,
+    "regulation": 2,
+    "physical": 0,
+    "cost": 0
+   }
+  },
+  "law": {
+   "label": "法律",
+   "core_task": "独立办理完整案件，质量高于顶尖律所合伙人",
+   "human_value": "中：法庭与客户信任仍要求人出面",
+   "evidence": [
+    "law"
+   ],
+   "friction": {
+    "verify": 2,
+    "feedback": 2,
+    "regulation": 3,
+    "physical": 0,
+    "cost": 0
+   }
+  },
+  "finance": {
+   "label": "金融",
+   "core_task": "长期稳定地创造超额收益",
+   "human_value": "低：客户看净收益",
+   "evidence": [
+    "finance"
+   ],
+   "friction": {
+    "verify": 1,
+    "feedback": 2,
+    "regulation": 2,
+    "physical": 0,
+    "cost": 1
+   }
+  },
+  "art": {
+   "label": "艺术与内容",
+   "core_task": "长篇作品在盲评中胜过获奖创作者",
+   "human_value": "高：作者身份本身有价值",
+   "evidence": [
+    "art"
+   ],
+   "friction": {
+    "verify": 3,
+    "feedback": 1,
+    "regulation": 1,
+    "physical": 0,
+    "cost": 0
+   }
+  },
+  "media": {
+   "label": "翻译与新闻",
+   "core_task": "专业翻译与新闻写作",
+   "human_value": "中：文学翻译与署名报道仍看人",
+   "evidence": [
+    "media",
+    "translation"
+   ],
+   "friction": {
+    "verify": 1,
+    "feedback": 1,
+    "regulation": 1,
+    "physical": 0,
+    "cost": 0
+   }
+  },
+  "robotics": {
+   "label": "制造与机器人",
+   "core_task": "通用机器人的灵巧操作与自主作业",
+   "human_value": "低：只看产出",
+   "evidence": [
+    "robotics"
+   ],
+   "friction": {
+    "verify": 1,
+    "feedback": 1,
+    "regulation": 2,
+    "physical": 3,
+    "cost": 3
+   }
+  },
+  "sport": {
+   "label": "体育竞技",
+   "core_task": "机器人在正式规则下战胜顶尖运动员",
+   "human_value": "最高：人的参与就是产品",
+   "evidence": [
+    "sport",
+    "chess"
+   ],
+   "friction": {
+    "verify": 0,
+    "feedback": 0,
+    "regulation": 1,
+    "physical": 2,
+    "cost": 1
+   }
+  }
+ },
+ "milestones": [
+  {
+   "key": "math.superhuman",
+   "domain": "math",
+   "kind": "capability",
+   "title": "AI 达到顶尖水平：独立证明或推翻公认的重大猜想",
+   "criterion": "AI 自主完成的证明解决一个千禧年问题或同级猜想，并由顶级期刊评审发表或获克雷研究所认可",
+   "basis": "2026 年已有开放问题被 AI 解决，并有含外力 NS 方程的证明宣布，但未见同行评审结论；2023 年专家调查的 2050 年已明显偏晚",
+   "forecast": {
+    "p10": 2027.4,
+    "p50": 2028.9,
+    "p90": 2033.3,
+    "by": {
+     "2030": 0.736,
+     "2035": 0.98,
+     "2040": 1.0
+    }
+   }
+  },
+  {
+   "key": "math.formal",
+   "domain": "math",
+   "kind": "institution",
+   "stage": "规则重写",
+   "title": "顶级期刊要求 AI 证明可由机器检验",
+   "criterion": "《Annals》《Inventiones》《JAMS》《Acta》《Publ. IHÉS》中至少三家书面要求：以 AI 为主的证明须附形式化或机器可检验版本",
+   "basis": "可能不发生的理由：期刊可能只要求披露，不要求形式化",
+   "forecast": {
+    "p10": 2028.6,
+    "p50": 2031.9,
+    "p90": 2039.5,
+    "by": {
+     "2030": 0.284,
+     "2035": 0.534,
+     "2040": 0.657
+    }
+   }
+  },
+  {
+   "key": "math.train",
+   "domain": "math",
+   "kind": "institution",
+   "stage": "训练重构",
+   "title": "数学博士培养改写",
+   "criterion": "QS 数学前 20 的院系中至少 10 个正式修改博士论文要求，写明 AI 贡献的认定办法，并把选题、解释或形式化列为考核内容",
+   "basis": "可能不发生的理由：院系可能各自非正式处理",
+   "forecast": {
+    "p10": 2030.9,
+    "p50": 2035.5,
+    "p90": 2041.7,
+    "by": {
+     "2030": 0.088,
+     "2035": 0.468,
+     "2040": 0.744
+    }
+   }
+  },
+  {
+   "key": "math.jobs",
+   "domain": "math",
+   "kind": "institution",
+   "stage": "职业重估",
+   "title": "学术数学岗位收缩",
+   "criterion": "美国数学会年度调查中，新博士进入博士授予院系的长期教职人数较 2025 年下降 30% 以上",
+   "basis": "可能不发生的理由：岗位主要由教学需求和经费决定；数学也可能因产出增多而扩张",
+   "forecast": {
+    "p10": 2031.1,
+    "p50": 2036.5,
+    "p90": 2043.7,
+    "by": {
+     "2030": 0.058,
+     "2035": 0.276,
+     "2040": 0.478
+    }
+   }
+  },
+  {
+   "key": "software.superhuman",
+   "domain": "software",
+   "kind": "capability",
+   "title": "AI 达到顶尖水平：在大型真实项目中独立交付并长期维护",
+   "criterion": "独立评测中，AI 在至少 100 小时工作量的真实项目上，验收率与后续维护质量均高于资深工程师团队",
+   "basis": "竞赛已超过人类；METR 测得任务跨度至少 16 小时。Kokotajlo 与 Lifland 对“自动化程序员”的中位预测为 2028 年中与 2030 年中",
+   "forecast": {
+    "p10": 2027.7,
+    "p50": 2029.3,
+    "p90": 2033.2,
+    "by": {
+     "2030": 0.717,
+     "2035": 0.987,
+     "2040": 1.0
+    }
+   }
+  },
+  {
+   "key": "software.entry",
+   "domain": "software",
+   "kind": "institution",
+   "stage": "职业重估",
+   "title": "初级程序员岗位大幅缩水",
+   "criterion": "ADP/斯坦福口径下，美国 22-25 岁软件开发者就业较 2022 年峰值低 40% 以上（2025 年 7 月约为 20%）",
+   "basis": "可能不发生的理由：早期降幅含利率与疫情后回调因素，可能止跌",
+   "forecast": {
+    "p10": 2029.3,
+    "p50": 2034.3,
+    "p90": 2042.8,
+    "by": {
+     "2030": 0.152,
+     "2035": 0.425,
+     "2040": 0.591
+    }
+   }
+  },
+  {
+   "key": "software.train",
+   "domain": "software",
+   "kind": "institution",
+   "stage": "训练重构",
+   "title": "计算机本科教学重构",
+   "criterion": "QS 计算机前 20 的院校中至少 10 所，把规格说明、审查与 AI 协作列为必修主线，并减少手写代码学分",
+   "basis": "可能不发生的理由：方向明确，只是快慢不同",
+   "forecast": {
+    "p10": 2028.9,
+    "p50": 2032.9,
+    "p90": 2039.9,
+    "by": {
+     "2030": 0.274,
+     "2035": 0.652,
+     "2040": 0.837
+    }
+   }
+  },
+  {
+   "key": "software.settle",
+   "domain": "software",
+   "kind": "institution",
+   "stage": "新均衡",
+   "title": "软件业形成新的稳定分工",
+   "criterion": "美国软件开发者总就业连续三年变动不超过 3%，且过半岗位说明以审查、架构或规格为主要职责",
+   "basis": "可能不发生的理由：可能持续动荡或持续收缩",
+   "forecast": {
+    "p10": 2035.2,
+    "p50": 2042.8,
+    "p90": 2057.2,
+    "by": {
+     "2030": 0.015,
+     "2035": 0.098,
+     "2040": 0.303
+    }
+   }
+  },
+  {
+   "key": "drug.superhuman",
+   "domain": "drug",
+   "kind": "capability",
+   "title": "AI 达到顶尖水平：从靶点到分子的设计优于顶尖药物化学团队",
+   "criterion": "前瞻性、盲法的湿实验对比中，AI 设计的分子在至少三个靶点上优于顶尖药化团队",
+   "basis": "湿实验反馈慢，尚无与顶尖化学家的正面比较",
+   "forecast": {
+    "p10": 2029.3,
+    "p50": 2032.2,
+    "p90": 2039.1,
+    "by": {
+     "2030": 0.314,
+     "2035": 0.758,
+     "2040": 0.948
+    }
+   }
+  },
+  {
+   "key": "drug.approval",
+   "domain": "drug",
+   "kind": "institution",
+   "stage": "水平与风格变化",
+   "title": "首个 AI 靶点加 AI 分子的药物获批",
+   "criterion": "FDA、EMA 或 NMPA 批准一款靶点发现与分子生成均以 AI 为主的新药",
+   "basis": "首个 AI 靶点加 AI 分子的药物 2026 年已进三期，给药 52 周，最早约 2029 年获批；较早的一份 2027-2031 趋势报告给出 2030 年底前约 30%",
+   "forecast": {
+    "p10": 2029.3,
+    "p50": 2031.8,
+    "p90": 2038.0,
+    "by": {
+     "2030": 0.305,
+     "2035": 0.729,
+     "2040": 0.877
+    }
+   },
+   "generic": {
+    "p10": 2031.4,
+    "p50": 2040.3,
+    "p90": 2060.5,
+    "by": {
+     "2030": 0.076,
+     "2035": 0.278,
+     "2040": 0.474
+    }
+   }
+  },
+  {
+   "key": "drug.phase2",
+   "domain": "drug",
+   "kind": "institution",
+   "stage": "水平与风格变化",
+   "title": "二期成功率明显提高",
+   "criterion": "行业统计（BIO 或同类口径）显示，AI 来源项目的二期晋级率在 100 个以上项目中达到 45%，高于 2011-2020 年的 28.9%",
+   "basis": "可能不发生的理由：二期失败多因生物学假设错误，AI 未必能解决",
+   "forecast": {
+    "p10": 2035.7,
+    "p50": 2046.0,
+    "p90": 2066.4,
+    "by": {
+     "2030": 0.01,
+     "2035": 0.065,
+     "2040": 0.181
+    }
+   }
+  },
+  {
+   "key": "materials.superhuman",
+   "domain": "materials",
+   "kind": "capability",
+   "title": "AI 达到顶尖水平：提出并合成性能创纪录的新材料",
+   "criterion": "AI 主导提出并合成的材料，在至少三类主要性能上打破经同行评审的世界纪录",
+   "basis": "缺少与顶尖专家的正面比较，也没有强验证手段",
+   "forecast": {
+    "p10": 2029.7,
+    "p50": 2033.1,
+    "p90": 2042.0,
+    "by": {
+     "2030": 0.219,
+     "2035": 0.66,
+     "2040": 0.871
+    }
+   }
+  },
+  {
+   "key": "materials.labs",
+   "domain": "materials",
+   "kind": "institution",
+   "stage": "训练重构",
+   "title": "自主实验室成为主流科研设施",
+   "criterion": "QS 材料前 20 的院系中至少 10 个，常规开放由 AI 规划实验的闭环自主实验室",
+   "basis": "可能不发生的理由：设备昂贵，可能集中于国家平台",
+   "forecast": {
+    "p10": 2033.3,
+    "p50": 2042.7,
+    "p90": 2058.2,
+    "by": {
+     "2030": 0.039,
+     "2035": 0.164,
+     "2040": 0.362
+    }
+   }
+  },
+  {
+   "key": "materials.product",
+   "domain": "materials",
+   "kind": "institution",
+   "stage": "水平与风格变化",
+   "title": "AI 发现的材料大规模商用",
+   "criterion": "一种公开认定由 AI 主导发现的材料，年销售额达到 1 亿美元",
+   "basis": "可能不发生的理由：量产成本与认证可能挡住多数候选",
+   "forecast": {
+    "p10": 2035.2,
+    "p50": 2044.6,
+    "p90": 2060.1,
+    "by": {
+     "2030": 0.01,
+     "2035": 0.101,
+     "2040": 0.279
+    }
+   }
+  },
+  {
+   "key": "diagnosis.superhuman",
+   "domain": "diagnosis",
+   "kind": "capability",
+   "title": "AI 达到顶尖水平：独立诊断并改善患者结局",
+   "criterion": "多中心随机试验中，AI 独立诊疗的患者结局优于专科医生",
+   "basis": "需要以患者结局为终点的大型试验，周期长",
+   "forecast": {
+    "p10": 2028.8,
+    "p50": 2031.7,
+    "p90": 2038.2,
+    "by": {
+     "2030": 0.398,
+     "2035": 0.802,
+     "2040": 0.966
+    }
+   }
+  },
+  {
+   "key": "diagnosis.autonomy",
+   "domain": "diagnosis",
+   "kind": "institution",
+   "stage": "规则重写",
+   "title": "大模型获准独立诊断",
+   "criterion": "FDA、NMPA 或欧盟批准一款生成式 AI，可对常见病独立给出诊断，无需医生逐例签字",
+   "basis": "可能不发生的理由：监管者可能长期坚持医生签发",
+   "forecast": {
+    "p10": 2031.6,
+    "p50": 2040.9,
+    "p90": 2061.4,
+    "by": {
+     "2030": 0.068,
+     "2035": 0.247,
+     "2040": 0.429
+    }
+   }
+  },
+  {
+   "key": "diagnosis.skill",
+   "domain": "diagnosis",
+   "kind": "institution",
+   "stage": "训练重构",
+   "title": "医师考核加入“无 AI”能力项",
+   "criterion": "美国、中国、英国、德国、日本中至少两国，在住院医师或执业考核中正式要求脱离 AI 的独立操作评估",
+   "basis": "可能不发生的理由：内镜研究提示技能退化，但考核改革政治阻力大",
+   "forecast": {
+    "p10": 2031.8,
+    "p50": 2040.3,
+    "p90": 2055.6,
+    "by": {
+     "2030": 0.053,
+     "2035": 0.2,
+     "2040": 0.371
+    }
+   }
+  },
+  {
+   "key": "diagnosis.radiologists",
+   "domain": "diagnosis",
+   "kind": "institution",
+   "stage": "职业重估",
+   "title": "放射科医生人数转为下降",
+   "criterion": "美国在联邦医保登记的放射科医生人数连续三年下降",
+   "basis": "可能不发生的理由：2016 年的同类预言已落空；影像需求与人口老龄化可能继续抵消",
+   "forecast": {
+    "p10": 2037.4,
+    "p50": 2050.3,
+    "p90": 2070.0,
+    "by": {
+     "2030": 0.009,
+     "2035": 0.038,
+     "2040": 0.096
+    }
+   }
+  },
+  {
+   "key": "education.superhuman",
+   "domain": "education",
+   "kind": "capability",
+   "title": "AI 达到顶尖水平：长期学习效果优于一对一真人辅导",
+   "criterion": "5000 人以上、为期一年以上的随机试验中，AI 辅导的成绩提升大于一对一真人辅导",
+   "basis": "需要长期随机试验；瓶颈常在学生动机而不在讲解质量",
+   "forecast": {
+    "p10": 2029.0,
+    "p50": 2032.6,
+    "p90": 2041.5,
+    "by": {
+     "2030": 0.32,
+     "2035": 0.692,
+     "2040": 0.886
+    }
+   }
+  },
+  {
+   "key": "education.exam",
+   "domain": "education",
+   "kind": "institution",
+   "stage": "规则重写",
+   "title": "考试制度为 AI 改写",
+   "criterion": "经合组织过半成员国的高中毕业或大学入学评价，正式取消或大幅降低无监考作业的权重",
+   "basis": "可能不发生的理由：部分国家本就以监考为主",
+   "forecast": {
+    "p10": 2031.1,
+    "p50": 2039.1,
+    "p90": 2056.6,
+    "by": {
+     "2030": 0.073,
+     "2035": 0.265,
+     "2040": 0.427
+    }
+   }
+  },
+  {
+   "key": "education.tutor",
+   "domain": "education",
+   "kind": "institution",
+   "stage": "职业重估",
+   "title": "真人辅导价格下跌",
+   "criterion": "美国或英国一对一学科辅导的实际时薪中位数，较 2025 年下降 30%",
+   "basis": "可能不发生的理由：高端真人辅导可能反而涨价；围棋教学收入下降仍只有初步证据",
+   "forecast": {
+    "p10": 2031.6,
+    "p50": 2040.9,
+    "p90": 2056.6,
+    "by": {
+     "2030": 0.05,
+     "2035": 0.168,
+     "2040": 0.303
+    }
+   }
+  },
+  {
+   "key": "education.curriculum",
+   "domain": "education",
+   "kind": "institution",
+   "stage": "训练重构",
+   "title": "AI 辅导写入国家课程",
+   "criterion": "经合组织至少 10 国在公立中小学课程文件中规定 AI 辅导的固定课时或覆盖率",
+   "basis": "可能不发生的理由：预算与隐私可能拖延",
+   "forecast": {
+    "p10": 2031.0,
+    "p50": 2038.5,
+    "p90": 2051.3,
+    "by": {
+     "2030": 0.084,
+     "2035": 0.309,
+     "2040": 0.524
+    }
+   }
+  },
+  {
+   "key": "law.superhuman",
+   "domain": "law",
+   "kind": "capability",
+   "title": "AI 达到顶尖水平：独立办理完整案件，质量高于顶尖律所合伙人",
+   "criterion": "盲评的完整案件（从接案到结案文书）中，AI 的得分高于美国前 100 律所合伙人",
+   "basis": "任务跨度长，且缺少公开的终局评测",
+   "forecast": {
+    "p10": 2028.7,
+    "p50": 2031.2,
+    "p90": 2037.1,
+    "by": {
+     "2030": 0.484,
+     "2035": 0.853,
+     "2040": 0.982
+    }
+   }
+  },
+  {
+   "key": "law.associate",
+   "domain": "law",
+   "kind": "institution",
+   "stage": "职业重估",
+   "title": "大所初级律师招聘收缩",
+   "criterion": "NALP 口径下，500 人以上律所的应届生入职人数较 2024 届下降 30%",
+   "basis": "可能不发生的理由：2025 届整体岗位降 7.7%，但同期毕业生也少了 7.0%",
+   "forecast": {
+    "p10": 2032.2,
+    "p50": 2042.7,
+    "p90": 2061.0,
+    "by": {
+     "2030": 0.05,
+     "2035": 0.17,
+     "2040": 0.325
+    }
+   }
+  },
+  {
+   "key": "law.billing",
+   "domain": "law",
+   "kind": "institution",
+   "stage": "新均衡",
+   "title": "按小时计费失去主导地位",
+   "criterion": "美国前 100 律所过半收入来自非小时计费",
+   "basis": "可能不发生的理由：小时计费已多次被预言消亡",
+   "forecast": {
+    "p10": 2043.4,
+    "p50": 2059.5,
+    "p90": 2089.6,
+    "by": {
+     "2030": 0.002,
+     "2035": 0.012,
+     "2040": 0.038
+    }
+   }
+  },
+  {
+   "key": "law.licence",
+   "domain": "law",
+   "kind": "institution",
+   "stage": "规则重写",
+   "title": "AI 获准直接提供法律服务",
+   "criterion": "一个二十国集团国家或五个美国州，允许 AI 在无律师负责的情况下向公众提供法律意见",
+   "basis": "可能不发生的理由：英国已批准的 AI 律所仍由持证律师负责",
+   "forecast": {
+    "p10": 2031.7,
+    "p50": 2040.4,
+    "p90": 2060.0,
+    "by": {
+     "2030": 0.054,
+     "2035": 0.209,
+     "2040": 0.367
+    }
+   }
+  },
+  {
+   "key": "finance.superhuman",
+   "domain": "finance",
+   "kind": "capability",
+   "title": "AI 达到顶尖水平：长期稳定地创造超额收益",
+   "criterion": "经审计、完全由 AI 决策的基金，连续五年风险调整后收益位列同类前 10%",
+   "basis": "零和市场里 AI 与 AI 竞争，“超人”未必体现为超额收益",
+   "forecast": {
+    "p10": 2030.0,
+    "p50": 2034.8,
+    "p90": 2048.7,
+    "by": {
+     "2030": 0.167,
+     "2035": 0.544,
+     "2040": 0.714
+    }
+   }
+  },
+  {
+   "key": "finance.analyst",
+   "domain": "finance",
+   "kind": "institution",
+   "stage": "职业重估",
+   "title": "投行初级分析师减半",
+   "criterion": "全球收入前 10 的投行中至少 5 家，初级分析师年招聘人数较 2024 年减少 50%",
+   "basis": "可能不发生的理由：麦肯锡负责人称个别银行最多削减三分之二，但非行业统计",
+   "forecast": {
+    "p10": 2031.5,
+    "p50": 2040.5,
+    "p90": 2055.2,
+    "by": {
+     "2030": 0.064,
+     "2035": 0.216,
+     "2040": 0.391
+    }
+   }
+  },
+  {
+   "key": "finance.herding",
+   "domain": "finance",
+   "kind": "institution",
+   "stage": "水平与风格变化",
+   "title": "AI 策略趋同引发市场事件",
+   "criterion": "金融稳定理事会、美国证监会或英国央行在正式报告中，把一次市场剧烈波动主要归因于 AI 策略趋同",
+   "basis": "可能不发生的理由：归因困难，监管者措辞谨慎",
+   "forecast": {
+    "p10": 2029.1,
+    "p50": 2034.0,
+    "p90": 2045.3,
+    "by": {
+     "2030": 0.168,
+     "2035": 0.393,
+     "2040": 0.516
+    }
+   }
+  },
+  {
+   "key": "art.superhuman",
+   "domain": "art",
+   "kind": "capability",
+   "title": "AI 达到顶尖水平：长篇作品在盲评中胜过获奖创作者",
+   "criterion": "盲评中，AI 独立完成的长篇小说或 60 分钟以上影片，得分高于近十年主要奖项得主的作品",
+   "basis": "长篇的结构与原创性难评，影视制作差距大",
+   "forecast": {
+    "p10": 2028.7,
+    "p50": 2032.1,
+    "p90": 2040.4,
+    "by": {
+     "2030": 0.387,
+     "2035": 0.729,
+     "2040": 0.914
+    }
+   }
+  },
+  {
+   "key": "art.label",
+   "domain": "art",
+   "kind": "institution",
+   "stage": "新均衡",
+   "title": "“真人创作”标识成为行业标准",
+   "criterion": "五大出版集团与三大唱片公司中至少四家，采用统一的真人创作或 AI 参与标识",
+   "basis": "可能不发生的理由：人机混合创作使界线模糊",
+   "forecast": {
+    "p10": 2039.3,
+    "p50": 2051.9,
+    "p90": 2075.4,
+    "by": {
+     "2030": 0.006,
+     "2035": 0.034,
+     "2040": 0.107
+    }
+   }
+  },
+  {
+   "key": "art.income",
+   "domain": "art",
+   "kind": "institution",
+   "stage": "职业重估",
+   "title": "商业插画收入腰斩",
+   "criterion": "英国或美国插画师协会调查中，实际收入中位数较 2022 年下降 40%",
+   "basis": "可能不发生的理由：2026 年已有 46% 的插画师确知客户改用 AI（待核）",
+   "forecast": {
+    "p10": 2030.4,
+    "p50": 2038.5,
+    "p90": 2052.6,
+    "by": {
+     "2030": 0.088,
+     "2035": 0.264,
+     "2040": 0.425
+    }
+   }
+  },
+  {
+   "key": "media.superhuman",
+   "domain": "media",
+   "kind": "capability",
+   "title": "AI 达到顶尖水平：专业翻译与新闻写作",
+   "criterion": "篇章级盲评中，AI 在 16 个主要语对中至少 12 个上显著优于资深专业译者",
+   "basis": "WMT25 中最佳系统在 16 个语对的 10 个上持平或超过人工译文，但参考译文未必出自顶尖译者",
+   "forecast": {
+    "p10": 2027.4,
+    "p50": 2029.0,
+    "p90": 2031.7,
+    "by": {
+     "2030": 0.829,
+     "2035": 0.999,
+     "2040": 1.0
+    }
+   }
+  },
+  {
+   "key": "media.translators",
+   "domain": "media",
+   "kind": "institution",
+   "stage": "职业重估",
+   "title": "受雇译员明显减少",
+   "criterion": "美国劳工统计局口笔译受雇人数降到 4 万以下（最近约 5.2 万，待核）",
+   "basis": "可能不发生的理由：口译需求与新增翻译量可能托底",
+   "forecast": {
+    "p10": 2028.4,
+    "p50": 2033.8,
+    "p90": 2043.8,
+    "by": {
+     "2030": 0.216,
+     "2035": 0.44,
+     "2040": 0.583
+    }
+   }
+  },
+  {
+   "key": "media.school",
+   "domain": "media",
+   "kind": "institution",
+   "stage": "训练重构",
+   "title": "翻译专业改组",
+   "criterion": "欧盟翻译硕士网络（EMT）过半成员项目更名，或把人工翻译改为非核心课程",
+   "basis": "可能不发生的理由：大学调整缓慢，但招生压力大",
+   "forecast": {
+    "p10": 2032.5,
+    "p50": 2038.4,
+    "p90": 2047.6,
+    "by": {
+     "2030": 0.041,
+     "2035": 0.256,
+     "2040": 0.525
+    }
+   }
+  },
+  {
+   "key": "media.press",
+   "domain": "media",
+   "kind": "institution",
+   "stage": "职业重估",
+   "title": "记者岗位再降四分之一",
+   "criterion": "美国记者与新闻分析师受雇人数较 2025 年下降 25%",
+   "basis": "可能不发生的理由：劳工统计局只预计十年降 6%；下降主因也可能是广告与搜索流量",
+   "forecast": {
+    "p10": 2028.4,
+    "p50": 2033.9,
+    "p90": 2044.0,
+    "by": {
+     "2030": 0.186,
+     "2035": 0.372,
+     "2040": 0.494
+    }
+   }
+  },
+  {
+   "key": "robotics.superhuman",
+   "domain": "robotics",
+   "kind": "capability",
+   "title": "AI 达到顶尖水平：通用机器人的灵巧操作与自主作业",
+   "criterion": "独立测试中，同一款通用机器人在至少 20 种未见过的装配与搬运任务上，速度与良率均不低于熟练工",
+   "basis": "Metaculus 对可靠家用机器人的中位预测为 2032 年（待核）；灵巧操作进步慢于软件",
+   "forecast": {
+    "p10": 2032.1,
+    "p50": 2037.1,
+    "p90": 2050.0,
+    "by": {
+     "2030": 0.056,
+     "2035": 0.395,
+     "2040": 0.653
+    }
+   }
+  },
+  {
+   "key": "robotics.million",
+   "domain": "robotics",
+   "kind": "institution",
+   "stage": "工具普及",
+   "title": "人形机器人年出货过百万",
+   "criterion": "国际机器人联合会或两家独立机构统计，人形机器人全球年出货达到 100 万台",
+   "basis": "2026 年上半年出货同比约增三倍；机构对 2030 年的预测从 13.6 万到 120 万台，对 2035 年从 70 万到 200 万台以上（mf_fc_humanoid，待核）",
+   "forecast": {
+    "p10": 2030.2,
+    "p50": 2033.0,
+    "p90": 2039.0,
+    "by": {
+     "2030": 0.167,
+     "2035": 0.689,
+     "2040": 0.89
+    }
+   },
+   "generic": {
+    "p10": 2034.2,
+    "p50": 2044.0,
+    "p90": 2060.7,
+    "by": {
+     "2030": 0.032,
+     "2035": 0.142,
+     "2040": 0.335
+    }
+   }
+  },
+  {
+   "key": "robotics.assemblers",
+   "domain": "robotics",
+   "kind": "institution",
+   "stage": "职业重估",
+   "title": "制造业装配岗位明显减少",
+   "criterion": "中国或美国制造业装配工人数较 2025 年下降 25%，且官方统计把自动化列为主因",
+   "basis": "可能不发生的理由：老龄化和产业转移会混入，归因困难",
+   "forecast": {
+    "p10": 2036.4,
+    "p50": 2049.9,
+    "p90": 2070.9,
+    "by": {
+     "2030": 0.018,
+     "2035": 0.064,
+     "2040": 0.147
+    }
+   }
+  },
+  {
+   "key": "sport.superhuman",
+   "domain": "sport",
+   "kind": "capability",
+   "title": "AI 达到顶尖水平：机器人在正式规则下战胜顶尖运动员",
+   "criterion": "机器人按国际乒联规则，在公开赛制的比赛中战胜世界排名前 10 的选手",
+   "basis": "乒乓球机器人在 2025 年对精英选手五场胜三场（待核），但未胜世界顶尖",
+   "forecast": {
+    "p10": 2028.1,
+    "p50": 2030.1,
+    "p90": 2034.4,
+    "by": {
+     "2030": 0.607,
+     "2035": 0.958,
+     "2040": 0.999
+    }
+   }
+  },
+  {
+   "key": "sport.lines",
+   "domain": "sport",
+   "kind": "institution",
+   "stage": "规则重写",
+   "title": "网球大满贯全部取消人工司线",
+   "criterion": "四大满贯正赛全部使用电子司线（2026 年仅法网保留人工）",
+   "basis": "四大满贯中只剩法网保留人工司线，赛事总监称 2027 年再议（sp_bn_rg）",
+   "forecast": {
+    "p10": 2027.7,
+    "p50": 2029.4,
+    "p90": 2034.2,
+    "by": {
+     "2030": 0.61,
+     "2035": 0.882,
+     "2040": 0.915
+    }
+   },
+   "generic": {
+    "p10": 2028.8,
+    "p50": 2034.6,
+    "p90": 2047.7,
+    "by": {
+     "2030": 0.236,
+     "2035": 0.506,
+     "2040": 0.671
+    }
+   }
+  },
+  {
+   "key": "sport.robotump",
+   "domain": "sport",
+   "kind": "institution",
+   "stage": "规则重写",
+   "title": "职业联赛全自动判罚",
+   "criterion": "MLB、NBA、NFL、英超或同级联赛中至少一家，把一类主要判罚完全交给机器且不保留人工初判",
+   "basis": "可能不发生的理由：MLB 内部调查只有 8% 支持全自动（待核）",
+   "forecast": {
+    "p10": 2028.8,
+    "p50": 2034.7,
+    "p90": 2048.2,
+    "by": {
+     "2030": 0.185,
+     "2035": 0.392,
+     "2040": 0.516
+    }
+   }
+  },
+  {
+   "key": "sport.boom",
+   "domain": "sport",
+   "kind": "institution",
+   "stage": "新均衡",
+   "title": "人类赛事收入不降反升",
+   "criterion": "普华永道或德勤口径下，全球职业体育收入按实际值计算比 2025 年高 30%",
+   "basis": "行业高管预计未来 3-5 年名义年增 7.4%（sp_labour_pwc，待核）；扣除约 3% 通胀，约 6 年累计实际增长 30%",
+   "forecast": {
+    "p10": 2030.0,
+    "p50": 2032.5,
+    "p90": 2038.0,
+    "by": {
+     "2030": 0.179,
+     "2035": 0.636,
+     "2040": 0.782
+    }
+   },
+   "generic": {
+    "p10": 2036.5,
+    "p50": 2047.7,
+    "p90": 2067.6,
+    "by": {
+     "2030": 0.014,
+     "2035": 0.07,
+     "2040": 0.196
+    }
+   }
+  }
+ ],
+ "backtest": [
+  {
+   "case": "chess",
+   "stage": "adoption",
+   "predicted": [
+    1998.5,
+    1999.4,
+    2001.1
+   ],
+   "observed": 2006,
+   "hit": false
+  },
+  {
+   "case": "chess",
+   "stage": "reprice",
+   "predicted": [
+    2001.0,
+    2005.9,
+    2012.0
+   ],
+   "observed": null,
+   "hit": false
+  },
+  {
+   "case": "chess",
+   "stage": "settle",
+   "predicted": [
+    2005.8,
+    2009.1,
+    2015.8
+   ],
+   "observed": 2020,
+   "hit": false
+  },
+  {
+   "case": "translation",
+   "stage": "adoption",
+   "predicted": [
+    2018.1,
+    2019.1,
+    2021.1
+   ],
+   "observed": 2025,
+   "hit": false
+  },
+  {
+   "case": "translation",
+   "stage": "output",
+   "predicted": [
+    2018.0,
+    2019.2,
+    2021.1
+   ],
+   "observed": 2019,
+   "hit": true
+  },
+  {
+   "case": "translation",
+   "stage": "reprice",
+   "predicted": [
+    2021.1,
+    2026.8,
+    2034.0
+   ],
+   "observed": 2024,
+   "hit": true
+  },
+  {
+   "case": "radiology",
+   "stage": "adoption",
+   "predicted": [
+    2019.3,
+    2021.6,
+    2026.0
+   ],
+   "observed": 2024,
+   "hit": true
+  },
+  {
+   "case": "radiology",
+   "stage": "output",
+   "predicted": [
+    2019.2,
+    2021.8,
+    2026.0
+   ],
+   "observed": 2023,
+   "hit": true
+  },
+  {
+   "case": "radiology",
+   "stage": "reprice",
+   "predicted": [
+    2025.1,
+    2036.7,
+    2053.4
+   ],
+   "observed": null,
+   "hit": true
+  }
+ ],
+ "sensitivity": {
+  "能力进展快一倍": {
+   "math.formal": 0.532,
+   "math.train": 0.576,
+   "math.jobs": 0.337,
+   "software.entry": 0.419,
+   "software.train": 0.653,
+   "software.settle": 0.099,
+   "drug.approval": 0.295,
+   "drug.phase2": 0.114,
+   "materials.labs": 0.185,
+   "materials.product": 0.207,
+   "diagnosis.autonomy": 0.244,
+   "diagnosis.skill": 0.201,
+   "diagnosis.radiologists": 0.056,
+   "education.exam": 0.271,
+   "education.tutor": 0.163,
+   "education.curriculum": 0.304,
+   "law.associate": 0.168,
+   "law.billing": 0.012,
+   "law.licence": 0.207,
+   "finance.analyst": 0.214,
+   "finance.herding": 0.404,
+   "art.label": 0.039,
+   "art.income": 0.268,
+   "media.translators": 0.439,
+   "media.school": 0.33,
+   "media.press": 0.359,
+   "robotics.million": 0.208,
+   "robotics.assemblers": 0.089,
+   "sport.lines": 0.508,
+   "sport.robotump": 0.392,
+   "sport.boom": 0.072
+  },
+  "能力进展慢一倍": {
+   "math.formal": 0.532,
+   "math.train": 0.323,
+   "math.jobs": 0.19,
+   "software.entry": 0.419,
+   "software.train": 0.653,
+   "software.settle": 0.099,
+   "drug.approval": 0.24,
+   "drug.phase2": 0.022,
+   "materials.labs": 0.138,
+   "materials.product": 0.029,
+   "diagnosis.autonomy": 0.244,
+   "diagnosis.skill": 0.201,
+   "diagnosis.radiologists": 0.017,
+   "education.exam": 0.271,
+   "education.tutor": 0.163,
+   "education.curriculum": 0.304,
+   "law.associate": 0.168,
+   "law.billing": 0.012,
+   "law.licence": 0.207,
+   "finance.analyst": 0.208,
+   "finance.herding": 0.395,
+   "art.label": 0.039,
+   "art.income": 0.268,
+   "media.translators": 0.441,
+   "media.school": 0.166,
+   "media.press": 0.361,
+   "robotics.million": 0.079,
+   "robotics.assemblers": 0.038,
+   "sport.lines": 0.508,
+   "sport.robotump": 0.392,
+   "sport.boom": 0.072
+  },
+  "各领域摩擦与围棋相同": {
+   "math.formal": 0.567,
+   "math.train": 0.509,
+   "math.jobs": 0.297,
+   "software.entry": 0.577,
+   "software.train": 0.829,
+   "software.settle": 0.275,
+   "drug.approval": 0.803,
+   "drug.phase2": 0.253,
+   "materials.labs": 0.638,
+   "materials.product": 0.292,
+   "diagnosis.autonomy": 0.701,
+   "diagnosis.skill": 0.621,
+   "diagnosis.radiologists": 0.127,
+   "education.exam": 0.61,
+   "education.tutor": 0.47,
+   "education.curriculum": 0.763,
+   "law.associate": 0.603,
+   "law.billing": 0.201,
+   "law.licence": 0.577,
+   "finance.analyst": 0.582,
+   "finance.herding": 0.618,
+   "art.label": 0.346,
+   "art.income": 0.607,
+   "media.translators": 0.633,
+   "media.school": 0.454,
+   "media.press": 0.542,
+   "robotics.million": 0.515,
+   "robotics.assemblers": 0.287,
+   "sport.lines": 0.789,
+   "sport.robotump": 0.607,
+   "sport.boom": 0.38
+  },
+  "只用围棋的时滞": {
+   "math.formal": 0.627,
+   "math.train": 0.705,
+   "math.jobs": 0.219,
+   "software.entry": 0.372,
+   "software.train": 0.898,
+   "software.settle": 0.133,
+   "drug.approval": 0.585,
+   "drug.phase2": 0.118,
+   "materials.labs": 0.377,
+   "materials.product": 0.201,
+   "diagnosis.autonomy": 0.272,
+   "diagnosis.skill": 0.451,
+   "diagnosis.radiologists": 0.02,
+   "education.exam": 0.301,
+   "education.tutor": 0.112,
+   "education.curriculum": 0.639,
+   "law.associate": 0.112,
+   "law.billing": 0.003,
+   "law.licence": 0.233,
+   "finance.analyst": 0.143,
+   "finance.herding": 0.634,
+   "art.label": 0.026,
+   "art.income": 0.204,
+   "media.translators": 0.421,
+   "media.school": 0.537,
+   "media.press": 0.355,
+   "robotics.million": 0.438,
+   "robotics.assemblers": 0.037,
+   "sport.lines": 0.604,
+   "sport.robotump": 0.464,
+   "sport.boom": 0.084
+  }
+ },
+ "inputs": {
+  "total": 106,
+  "assumed_share": 0.991,
+  "evidence_total": 146,
+  "evidence_checked": 62
+ }
+}

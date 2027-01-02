@@ -1,0 +1,1093 @@
+# Inputs to the Go-decade forecast. Every number has a provenance block.
+# Written and committed before the model was first run; see the git history.
+# Date triples are 10th, 50th and 90th percentile; lags are in years.
+# Friction scores run 0 (as in Go) to 3. p_never is the chance that a
+# milestone does not happen at all for structural reasons.
+model:
+  forecast_start:
+    value: 2027.0
+    source:
+      grade: observed
+      detail: 写作日期 2027-01-01
+  horizon: 2040
+  shared_progress_correlation:
+    value: 0.5
+    source:
+      grade: assumed
+      detail: 各领域共用同一批基础模型，能力进展会一起快或一起慢；取中等相关
+      needs_review: false
+friction_weights:
+  verify:
+    value: 0.25
+    source:
+      grade: assumed
+      detail: 结果越难客观判分，AI 训练和用户信任都越慢；围棋胜负一目了然，记 0
+      needs_review: false
+  feedback:
+    value: 0.15
+    source:
+      grade: assumed
+      detail: 反馈从秒级变成数月或数年，会拖慢迭代
+      needs_review: false
+  regulation:
+    value: 0.3
+    source:
+      grade: assumed
+      detail: 许可、责任和审批是放射科没有按预言变化的主要解释之一，权重最高
+      needs_review: false
+  physical:
+    value: 0.25
+    source:
+      grade: assumed
+      detail: 物理实验和设备更新无法随软件加速
+      needs_review: false
+  cost:
+    value: 0.1
+    source:
+      grade: assumed
+      detail: 强工具的获取成本；软件类领域很低
+      needs_review: false
+stage_lags:
+  go:
+    adoption:
+      value:
+      - 0.9
+      - 1.6
+      - 3.0
+      source:
+        grade: assumed
+        detail: 2016-03 起算：2017-02 Leela、2017-10 Leela Zero、2019-02 KataGo（见 tool_*、timing_opensource）
+        needs_review: false
+    output:
+      value:
+      - 0.9
+      - 1.7
+      - 3.0
+      source:
+        grade: assumed
+        detail: 着法质量的改善始于 2017 年 2 月至 10 月之后（skill_choi_gap、timing_opensource）
+        needs_review: false
+    rebuild:
+      value:
+      - 1.5
+      - 3.0
+      - 5.0
+      source:
+        grade: assumed
+        detail: 训练转向 AI：2017 年后逐步发生，2021 年采访已称传统复盘失去意义（training_review）；无统计，为判断
+        needs_review: false
+    rules:
+      value:
+      - 2.0
+      - 4.7
+      - 9.0
+      source:
+        grade: assumed
+        detail: 韩国 2020-11 出台针对 AI 的处罚规定，中国 2025-02 开出 8 年禁赛（cheat_kim、cheat_qin）
+        needs_review: false
+    reprice:
+      value:
+      - 3.0
+      - 7.0
+      - 12.0
+      source:
+        grade: assumed
+        detail: 围棋没有清楚的收入重估证据；教学与学员减少多见于 2019-2024，且早有下降趋势。为判断
+        needs_review: false
+    settle:
+      value:
+      - 7.0
+      - 9.5
+      - 15.0
+      source:
+        grade: assumed
+        detail: 2023-2025 新设多项世界大赛，职业赛仍有赞助；十年时大致成形。为判断
+        needs_review: false
+  pooled:
+    adoption:
+      value:
+      - 1.3
+      - 4.0
+      - 9.0
+      source:
+        grade: assumed
+        detail: 围棋约 1.6 年，国际象棋约 9 年，翻译约 9 年，放射科约 7 年；后两者按摩擦折算后约 2.5-6 年
+        needs_review: false
+    output:
+      value:
+      - 1.0
+      - 3.0
+      - 8.0
+      source:
+        grade: assumed
+        detail: 围棋约 1.7 年，翻译约 3 年，放射科试验约 6 年；国际象棋没有明显断点
+        needs_review: false
+    rebuild:
+      value:
+      - 2.0
+      - 5.0
+      - 10.0
+      source:
+        grade: assumed
+        detail: 围棋约 3 年，国际象棋约 7 年（低置信度），学校与职业考试制度更慢
+        needs_review: false
+    rules:
+      value:
+      - 2.0
+      - 5.0
+      - 12.0
+      source:
+        grade: assumed
+        detail: 围棋约 4.7 年；国际象棋的作弊治理到 2022 年仍是焦点
+        needs_review: false
+    reprice:
+      value:
+      - 2.0
+      - 6.0
+      - 12.0
+      source:
+        grade: assumed
+        detail: 翻译约 7.5 年，按摩擦折算约 5-6 年；国际象棋与放射科没有发生，用 p_never 表示
+        needs_review: false
+    settle:
+      value:
+      - 7.0
+      - 12.0
+      - 22.0
+      source:
+        grade: assumed
+        detail: 围棋约 9.5 年，国际象棋约 23 年，翻译与放射科尚未到来
+        needs_review: false
+domains:
+  math:
+    label: 数学
+    evidence:
+    - math
+    core_task: 独立证明或推翻公认的重大猜想
+    human_value: 中：理解与品味仍归人类，但证明本身不是观赏品
+    friction:
+      value:
+        verify: 0
+        feedback: 0
+        regulation: 0
+        physical: 0
+        cost: 1
+      source:
+        grade: assumed
+        detail: 评分 0-3，围棋各项为 0。证明可用 Lean 机器检验，与围棋最像；算力仍贵
+        needs_review: false
+    useful:
+      value:
+      - 2025.3
+      - 2025.8
+      - 2026.3
+      source:
+        grade: assumed
+        detail: AI 已能证明研究级命题，2026 年 8 月 25% 的 arXiv 数学预印本声明使用 AI
+        needs_review: false
+    superhuman:
+      value:
+      - 2027.2
+      - 2028.2
+      - 2031.5
+      source:
+        grade: assumed
+        detail: 2026 年已有开放问题被 AI 解决，并有含外力 NS 方程的证明宣布，但未见同行评审结论；2023 年专家调查的 2050 年已明显偏晚
+        needs_review: false
+      criterion: AI 自主完成的证明解决一个千禧年问题或同级猜想，并由顶级期刊评审发表或获克雷研究所认可
+    milestones:
+    - id: formal
+      title: 顶级期刊要求 AI 证明可由机器检验
+      stage: rules
+      after: useful
+      criterion: 《Annals》《Inventiones》《JAMS》《Acta》《Publ. IHÉS》中至少三家书面要求：以 AI 为主的证明须附形式化或机器可检验版本
+      p_never:
+        value: 0.3
+        source:
+          grade: assumed
+          detail: 期刊可能只要求披露，不要求形式化
+          needs_review: false
+    - id: train
+      title: 数学博士培养改写
+      stage: rebuild
+      after: superhuman
+      criterion: QS 数学前 20 的院系中至少 10 个正式修改博士论文要求，写明 AI 贡献的认定办法，并把选题、解释或形式化列为考核内容
+      p_never:
+        value: 0.15
+        source:
+          grade: assumed
+          detail: 院系可能各自非正式处理
+          needs_review: false
+    - id: jobs
+      title: 学术数学岗位收缩
+      stage: reprice
+      after: superhuman
+      criterion: 美国数学会年度调查中，新博士进入博士授予院系的长期教职人数较 2025 年下降 30% 以上
+      p_never:
+        value: 0.4
+        source:
+          grade: assumed
+          detail: 岗位主要由教学需求和经费决定；数学也可能因产出增多而扩张
+          needs_review: false
+  software:
+    label: 编程
+    evidence:
+    - software
+    core_task: 在大型真实项目中独立交付并长期维护
+    human_value: 低：用户只在乎软件能用
+    friction:
+      value:
+        verify: 1
+        feedback: 1
+        regulation: 0
+        physical: 0
+        cost: 0
+      source:
+        grade: assumed
+        detail: 评分 0-3，围棋各项为 0。测试可部分判分，但需求与维护难以客观评价
+        needs_review: false
+    useful:
+      value:
+      - 2024.5
+      - 2025.3
+      - 2026.0
+      source:
+        grade: assumed
+        detail: 2026 年调查中 66% 的开发者使用编码助手或智能体
+        needs_review: false
+    superhuman:
+      value:
+      - 2027.4
+      - 2029.0
+      - 2033.0
+      source:
+        grade: assumed
+        detail: 竞赛已超过人类；METR 测得任务跨度至少 16 小时。Kokotajlo 与 Lifland 对“自动化程序员”的中位预测为 2028 年中与 2030 年中
+        needs_review: false
+      criterion: 独立评测中，AI 在至少 100 小时工作量的真实项目上，验收率与后续维护质量均高于资深工程师团队
+    milestones:
+    - id: entry
+      title: 初级程序员岗位大幅缩水
+      stage: reprice
+      after: useful
+      criterion: ADP/斯坦福口径下，美国 22-25 岁软件开发者就业较 2022 年峰值低 40% 以上（2025 年 7 月约为 20%）
+      p_never:
+        value: 0.3
+        source:
+          grade: assumed
+          detail: 早期降幅含利率与疫情后回调因素，可能止跌
+          needs_review: false
+    - id: train
+      title: 计算机本科教学重构
+      stage: rebuild
+      after: useful
+      criterion: QS 计算机前 20 的院校中至少 10 所，把规格说明、审查与 AI 协作列为必修主线，并减少手写代码学分
+      p_never:
+        value: 0.1
+        source:
+          grade: assumed
+          detail: 方向明确，只是快慢不同
+          needs_review: false
+    - id: settle
+      title: 软件业形成新的稳定分工
+      stage: settle
+      after: useful
+      criterion: 美国软件开发者总就业连续三年变动不超过 3%，且过半岗位说明以审查、架构或规格为主要职责
+      p_never:
+        value: 0.25
+        source:
+          grade: assumed
+          detail: 可能持续动荡或持续收缩
+          needs_review: false
+  drug:
+    label: 生物医药
+    evidence:
+    - drug
+    core_task: 从靶点到分子的设计优于顶尖药物化学团队
+    human_value: 低：病人只在乎疗效
+    friction:
+      value:
+        verify: 2
+        feedback: 3
+        regulation: 3
+        physical: 3
+        cost: 2
+      source:
+        grade: assumed
+        detail: 评分 0-3，围棋各项为 0。一期到获批平均约 10.5 年，成功率 7.9%（2011-2020 基线，待核原文）
+        needs_review: false
+    useful:
+      value:
+      - 2025.5
+      - 2027.0
+      - 2030.0
+      source:
+        grade: assumed
+        detail: 最强模型在小分子设计基准上只完成 40.2%，2026 年首个 AI 靶点加 AI 分子的药物进入三期
+        needs_review: false
+    superhuman:
+      value:
+      - 2029.0
+      - 2032.0
+      - 2039.0
+      source:
+        grade: assumed
+        detail: 湿实验反馈慢，尚无与顶尖化学家的正面比较
+        needs_review: false
+      criterion: 前瞻性、盲法的湿实验对比中，AI 设计的分子在至少三个靶点上优于顶尖药化团队
+    milestones:
+    - id: approval
+      title: 首个 AI 靶点加 AI 分子的药物获批
+      stage: output
+      after: useful
+      criterion: FDA、EMA 或 NMPA 批准一款靶点发现与分子生成均以 AI 为主的新药
+      p_never:
+        value: 0.1
+        source:
+          grade: assumed
+          detail: 至少一款成功的可能性随管线增多而上升
+          needs_review: false
+    - id: phase2
+      title: 二期成功率明显提高
+      stage: output
+      after: superhuman
+      criterion: 行业统计（BIO 或同类口径）显示，AI 来源项目的二期晋级率在 100 个以上项目中达到 45%，高于 2011-2020 年的 28.9%
+      p_never:
+        value: 0.4
+        source:
+          grade: assumed
+          detail: 二期失败多因生物学假设错误，AI 未必能解决
+          needs_review: false
+  materials:
+    label: 材料科学
+    evidence:
+    - materials
+    core_task: 提出并合成性能创纪录的新材料
+    human_value: 低：只看性能与成本
+    friction:
+      value:
+        verify: 1
+        feedback: 2
+        regulation: 1
+        physical: 3
+        cost: 2
+      source:
+        grade: assumed
+        detail: 评分 0-3，围棋各项为 0。合成与量产受物理过程限制；发现到部署常说 10-20 年，但依据薄弱
+        needs_review: false
+    useful:
+      value:
+      - 2026.0
+      - 2027.5
+      - 2030.5
+      source:
+        grade: assumed
+        detail: 材料基准上 AI 略高于两名博士生，两者得分都低；A-Lab 的“新材料”说法已更正
+        needs_review: false
+    superhuman:
+      value:
+      - 2029.5
+      - 2033.0
+      - 2042.0
+      source:
+        grade: assumed
+        detail: 缺少与顶尖专家的正面比较，也没有强验证手段
+        needs_review: false
+      criterion: AI 主导提出并合成的材料，在至少三类主要性能上打破经同行评审的世界纪录
+    milestones:
+    - id: labs
+      title: 自主实验室成为主流科研设施
+      stage: rebuild
+      after: useful
+      criterion: QS 材料前 20 的院系中至少 10 个，常规开放由 AI 规划实验的闭环自主实验室
+      p_never:
+        value: 0.15
+        source:
+          grade: assumed
+          detail: 设备昂贵，可能集中于国家平台
+          needs_review: false
+    - id: product
+      title: AI 发现的材料大规模商用
+      stage: output
+      after: superhuman
+      criterion: 一种公开认定由 AI 主导发现的材料，年销售额达到 1 亿美元
+      p_never:
+        value: 0.2
+        source:
+          grade: assumed
+          detail: 量产成本与认证可能挡住多数候选
+          needs_review: false
+  diagnosis:
+    label: 医疗诊断
+    evidence:
+    - diagnosis
+    - radiology
+    core_task: 独立诊断并改善患者结局
+    human_value: 中：病人看重信任与陪伴
+    friction:
+      value:
+        verify: 1
+        feedback: 2
+        regulation: 3
+        physical: 1
+        cost: 1
+      source:
+        grade: assumed
+        detail: 评分 0-3，围棋各项为 0。责任与审批最重；FDA 已授权 1600 多种 AI 器械，但未见大模型类器械（待核）
+        needs_review: false
+    useful:
+      value:
+      - 2024.5
+      - 2025.5
+      - 2026.5
+      source:
+        grade: assumed
+        detail: 《科学》2026 年论文报告大模型在各项实验中均优于医生基线；肯尼亚试验未见短期结局改善
+        needs_review: false
+    superhuman:
+      value:
+      - 2028.5
+      - 2031.5
+      - 2038.0
+      source:
+        grade: assumed
+        detail: 需要以患者结局为终点的大型试验，周期长
+        needs_review: false
+      criterion: 多中心随机试验中，AI 独立诊疗的患者结局优于专科医生
+    milestones:
+    - id: autonomy
+      title: 大模型获准独立诊断
+      stage: rules
+      after: useful
+      criterion: FDA、NMPA 或欧盟批准一款生成式 AI，可对常见病独立给出诊断，无需医生逐例签字
+      p_never:
+        value: 0.15
+        source:
+          grade: assumed
+          detail: 监管者可能长期坚持医生签发
+          needs_review: false
+    - id: skill
+      title: 医师考核加入“无 AI”能力项
+      stage: rebuild
+      after: useful
+      criterion: 美国、中国、英国、德国、日本中至少两国，在住院医师或执业考核中正式要求脱离 AI 的独立操作评估
+      p_never:
+        value: 0.3
+        source:
+          grade: assumed
+          detail: 内镜研究提示技能退化，但考核改革政治阻力大
+          needs_review: false
+    - id: radiologists
+      title: 放射科医生人数转为下降
+      stage: reprice
+      after: superhuman
+      criterion: 美国在联邦医保登记的放射科医生人数连续三年下降
+      p_never:
+        value: 0.5
+        source:
+          grade: assumed
+          detail: 2016 年的同类预言已落空；影像需求与人口老龄化可能继续抵消
+          needs_review: false
+  education:
+    label: 教育
+    evidence:
+    - education
+    core_task: 长期学习效果优于一对一真人辅导
+    human_value: 高：学校还承担照管与社会化
+    friction:
+      value:
+        verify: 2
+        feedback: 2
+        regulation: 2
+        physical: 0
+        cost: 0
+      source:
+        grade: assumed
+        detail: 评分 0-3，围棋各项为 0。学习成效难测、见效慢，公立系统改革慢
+        needs_review: false
+    useful:
+      value:
+      - 2024.5
+      - 2025.5
+      - 2027.0
+      source:
+        grade: assumed
+        detail: 小型试验中带人工监督的 AI 辅导接近真人；大规模使用每年仅 0.06-0.08 个标准差（待核）
+        needs_review: false
+    superhuman:
+      value:
+      - 2028.5
+      - 2032.0
+      - 2041.0
+      source:
+        grade: assumed
+        detail: 需要长期随机试验；瓶颈常在学生动机而不在讲解质量
+        needs_review: false
+      criterion: 5000 人以上、为期一年以上的随机试验中，AI 辅导的成绩提升大于一对一真人辅导
+    milestones:
+    - id: exam
+      title: 考试制度为 AI 改写
+      stage: rules
+      after: useful
+      criterion: 经合组织过半成员国的高中毕业或大学入学评价，正式取消或大幅降低无监考作业的权重
+      p_never:
+        value: 0.25
+        source:
+          grade: assumed
+          detail: 部分国家本就以监考为主
+          needs_review: false
+    - id: tutor
+      title: 真人辅导价格下跌
+      stage: reprice
+      after: useful
+      criterion: 美国或英国一对一学科辅导的实际时薪中位数，较 2025 年下降 30%
+      p_never:
+        value: 0.4
+        source:
+          grade: assumed
+          detail: 高端真人辅导可能反而涨价；围棋教学收入下降仍只有初步证据
+          needs_review: false
+    - id: curriculum
+      title: AI 辅导写入国家课程
+      stage: rebuild
+      after: useful
+      criterion: 经合组织至少 10 国在公立中小学课程文件中规定 AI 辅导的固定课时或覆盖率
+      p_never:
+        value: 0.15
+        source:
+          grade: assumed
+          detail: 预算与隐私可能拖延
+          needs_review: false
+  law:
+    label: 法律
+    evidence:
+    - law
+    core_task: 独立办理完整案件，质量高于顶尖律所合伙人
+    human_value: 中：法庭与客户信任仍要求人出面
+    friction:
+      value:
+        verify: 2
+        feedback: 2
+        regulation: 3
+        physical: 0
+        cost: 0
+      source:
+        grade: assumed
+        detail: 评分 0-3，围棋各项为 0。判断难以客观评分，执业许可与责任绑定人
+        needs_review: false
+    useful:
+      value:
+      - 2024.8
+      - 2025.6
+      - 2026.5
+      source:
+        grade: assumed
+        detail: 法律检索与短答已高于普通律师，但完整交付物在 2025 年测试中胜或平仅 46%
+        needs_review: false
+    superhuman:
+      value:
+      - 2028.5
+      - 2031.0
+      - 2037.0
+      source:
+        grade: assumed
+        detail: 任务跨度长，且缺少公开的终局评测
+        needs_review: false
+      criterion: 盲评的完整案件（从接案到结案文书）中，AI 的得分高于美国前 100 律所合伙人
+    milestones:
+    - id: associate
+      title: 大所初级律师招聘收缩
+      stage: reprice
+      after: useful
+      criterion: NALP 口径下，500 人以上律所的应届生入职人数较 2024 届下降 30%
+      p_never:
+        value: 0.25
+        source:
+          grade: assumed
+          detail: 2025 届整体岗位降 7.7%，但同期毕业生也少了 7.0%
+          needs_review: false
+    - id: billing
+      title: 按小时计费失去主导地位
+      stage: settle
+      after: useful
+      criterion: 美国前 100 律所过半收入来自非小时计费
+      p_never:
+        value: 0.4
+        source:
+          grade: assumed
+          detail: 小时计费已多次被预言消亡
+          needs_review: false
+    - id: licence
+      title: AI 获准直接提供法律服务
+      stage: rules
+      after: useful
+      criterion: 一个二十国集团国家或五个美国州，允许 AI 在无律师负责的情况下向公众提供法律意见
+      p_never:
+        value: 0.3
+        source:
+          grade: assumed
+          detail: 英国已批准的 AI 律所仍由持证律师负责
+          needs_review: false
+  finance:
+    label: 金融
+    evidence:
+    - finance
+    core_task: 长期稳定地创造超额收益
+    human_value: 低：客户看净收益
+    friction:
+      value:
+        verify: 1
+        feedback: 2
+        regulation: 2
+        physical: 0
+        cost: 1
+      source:
+        grade: assumed
+        detail: 评分 0-3，围棋各项为 0。盈亏清楚，但噪声大、样本少，优势会被竞争抹平
+        needs_review: false
+    useful:
+      value:
+      - 2025.0
+      - 2026.0
+      - 2027.5
+      source:
+        grade: assumed
+        detail: 2026 年 12 月金融智能体基准最高 69.47%，2025 年中为 46.8%
+        needs_review: false
+    superhuman:
+      value:
+      - 2029.5
+      - 2034.0
+      - 2048.0
+      source:
+        grade: assumed
+        detail: 零和市场里 AI 与 AI 竞争，“超人”未必体现为超额收益
+        needs_review: false
+      criterion: 经审计、完全由 AI 决策的基金，连续五年风险调整后收益位列同类前 10%
+    milestones:
+    - id: analyst
+      title: 投行初级分析师减半
+      stage: reprice
+      after: useful
+      criterion: 全球收入前 10 的投行中至少 5 家，初级分析师年招聘人数较 2024 年减少 50%
+      p_never:
+        value: 0.25
+        source:
+          grade: assumed
+          detail: 麦肯锡负责人称个别银行最多削减三分之二，但非行业统计
+          needs_review: false
+    - id: herding
+      title: AI 策略趋同引发市场事件
+      stage: output
+      after: useful
+      criterion: 金融稳定理事会、美国证监会或英国央行在正式报告中，把一次市场剧烈波动主要归因于 AI 策略趋同
+      p_never:
+        value: 0.35
+        source:
+          grade: assumed
+          detail: 归因困难，监管者措辞谨慎
+          needs_review: false
+  art:
+    label: 艺术与内容
+    evidence:
+    - art
+    core_task: 长篇作品在盲评中胜过获奖创作者
+    human_value: 高：作者身份本身有价值
+    friction:
+      value:
+        verify: 3
+        feedback: 1
+        regulation: 1
+        physical: 0
+        cost: 0
+      source:
+        grade: assumed
+        detail: 评分 0-3，围棋各项为 0。审美无客观判分；版权规则仍在形成
+        needs_review: false
+    useful:
+      value:
+      - 2022.8
+      - 2024.0
+      - 2025.5
+      source:
+        grade: assumed
+        detail: 短篇仿写与插图已接近专家；影视剪辑仍远低于专家
+        needs_review: false
+    superhuman:
+      value:
+      - 2028.0
+      - 2031.5
+      - 2040.0
+      source:
+        grade: assumed
+        detail: 长篇的结构与原创性难评，影视制作差距大
+        needs_review: false
+      criterion: 盲评中，AI 独立完成的长篇小说或 60 分钟以上影片，得分高于近十年主要奖项得主的作品
+    milestones:
+    - id: label
+      title: “真人创作”标识成为行业标准
+      stage: settle
+      after: useful
+      criterion: 五大出版集团与三大唱片公司中至少四家，采用统一的真人创作或 AI 参与标识
+      p_never:
+        value: 0.25
+        source:
+          grade: assumed
+          detail: 人机混合创作使界线模糊
+          needs_review: false
+    - id: income
+      title: 商业插画收入腰斩
+      stage: reprice
+      after: useful
+      criterion: 英国或美国插画师协会调查中，实际收入中位数较 2022 年下降 40%
+      p_never:
+        value: 0.3
+        source:
+          grade: assumed
+          detail: 2026 年已有 46% 的插画师确知客户改用 AI（待核）
+          needs_review: false
+  media:
+    label: 翻译与新闻
+    evidence:
+    - media
+    - translation
+    core_task: 专业翻译与新闻写作
+    human_value: 中：文学翻译与署名报道仍看人
+    friction:
+      value:
+        verify: 1
+        feedback: 1
+        regulation: 1
+        physical: 0
+        cost: 0
+      source:
+        grade: assumed
+        detail: 评分 0-3，围棋各项为 0。翻译可评测，新闻的事实核查较难
+        needs_review: false
+    useful:
+      value:
+      - 2017.0
+      - 2020.0
+      - 2023.0
+      source:
+        grade: assumed
+        detail: 翻译自 2016 年神经机器翻译起已有“够用”的替代；新闻写作约 2023 年后
+        needs_review: false
+    superhuman:
+      value:
+      - 2026.6
+      - 2028.0
+      - 2031.0
+      source:
+        grade: assumed
+        detail: WMT25 中最佳系统在 16 个语对的 10 个上持平或超过人工译文，但参考译文未必出自顶尖译者
+        needs_review: false
+      criterion: 篇章级盲评中，AI 在 16 个主要语对中至少 12 个上显著优于资深专业译者
+    milestones:
+    - id: translators
+      title: 受雇译员明显减少
+      stage: reprice
+      after: useful
+      criterion: 美国劳工统计局口笔译受雇人数降到 4 万以下（最近约 5.2 万，待核）
+      p_never:
+        value: 0.3
+        source:
+          grade: assumed
+          detail: 口译需求与新增翻译量可能托底
+          needs_review: false
+    - id: school
+      title: 翻译专业改组
+      stage: rebuild
+      after: superhuman
+      criterion: 欧盟翻译硕士网络（EMT）过半成员项目更名，或把人工翻译改为非核心课程
+      p_never:
+        value: 0.2
+        source:
+          grade: assumed
+          detail: 大学调整缓慢，但招生压力大
+          needs_review: false
+    - id: press
+      title: 记者岗位再降四分之一
+      stage: reprice
+      after: useful
+      criterion: 美国记者与新闻分析师受雇人数较 2025 年下降 25%
+      p_never:
+        value: 0.4
+        source:
+          grade: assumed
+          detail: 劳工统计局只预计十年降 6%；下降主因也可能是广告与搜索流量
+          needs_review: false
+  robotics:
+    label: 制造与机器人
+    evidence:
+    - robotics
+    core_task: 通用机器人的灵巧操作与自主作业
+    human_value: 低：只看产出
+    friction:
+      value:
+        verify: 1
+        feedback: 1
+        regulation: 2
+        physical: 3
+        cost: 3
+      source:
+        grade: assumed
+        detail: 评分 0-3，围棋各项为 0。硬件成本、安全标准与现场部署缺一不可
+        needs_review: false
+    useful:
+      value:
+      - 2028.0
+      - 2030.0
+      - 2035.0
+      source:
+        grade: assumed
+        detail: 厂商自称人形机器人效率为人类的 30%-50%；Atlas 约每 20 分钟需一次人工干预（均待核）
+        needs_review: false
+    superhuman:
+      value:
+      - 2032.0
+      - 2037.0
+      - 2050.0
+      source:
+        grade: assumed
+        detail: Metaculus 对可靠家用机器人的中位预测为 2032 年（待核）；灵巧操作进步慢于软件
+        needs_review: false
+      criterion: 独立测试中，同一款通用机器人在至少 20 种未见过的装配与搬运任务上，速度与良率均不低于熟练工
+    milestones:
+    - id: million
+      title: 人形机器人年出货过百万
+      stage: adoption
+      after: useful
+      criterion: 国际机器人联合会或两家独立机构统计，人形机器人全球年出货达到 100 万台
+      p_never:
+        value: 0.1
+        source:
+          grade: assumed
+          detail: 2030 年的机构预测相差约九倍，但方向一致
+          needs_review: false
+    - id: assemblers
+      title: 制造业装配岗位明显减少
+      stage: reprice
+      after: useful
+      criterion: 中国或美国制造业装配工人数较 2025 年下降 25%，且官方统计把自动化列为主因
+      p_never:
+        value: 0.3
+        source:
+          grade: assumed
+          detail: 老龄化和产业转移会混入，归因困难
+          needs_review: false
+  sport:
+    label: 体育竞技
+    evidence:
+    - sport
+    - chess
+    core_task: 机器人在正式规则下战胜顶尖运动员
+    human_value: 最高：人的参与就是产品
+    friction:
+      value:
+        verify: 0
+        feedback: 0
+        regulation: 1
+        physical: 2
+        cost: 1
+      source:
+        grade: assumed
+        detail: 评分 0-3，围棋各项为 0。胜负清楚，但需要身体；裁判技术由联盟决定
+        needs_review: false
+    useful:
+      value:
+      - 2021.0
+      - 2023.0
+      - 2025.0
+      source:
+        grade: assumed
+        detail: 电子司线与半自动越位已达到可用水平
+        needs_review: false
+    superhuman:
+      value:
+      - 2027.6
+      - 2029.5
+      - 2034.0
+      source:
+        grade: assumed
+        detail: 乒乓球机器人在 2025 年对精英选手五场胜三场（待核），但未胜世界顶尖
+        needs_review: false
+      criterion: 机器人按国际乒联规则，在公开赛制的比赛中战胜世界排名前 10 的选手
+    milestones:
+    - id: lines
+      title: 网球大满贯全部取消人工司线
+      stage: rules
+      after: useful
+      criterion: 四大满贯正赛全部使用电子司线（2026 年仅法网保留人工）
+      p_never:
+        value: 0.1
+        source:
+          grade: assumed
+          detail: 法网已称 2027 年再议
+          needs_review: false
+    - id: robotump
+      title: 职业联赛全自动判罚
+      stage: rules
+      after: useful
+      criterion: MLB、NBA、NFL、英超或同级联赛中至少一家，把一类主要判罚完全交给机器且不保留人工初判
+      p_never:
+        value: 0.3
+        source:
+          grade: assumed
+          detail: MLB 内部调查只有 8% 支持全自动（待核）
+          needs_review: false
+    - id: boom
+      title: 人类赛事收入不降反升
+      stage: settle
+      after: useful
+      criterion: 普华永道或德勤口径下，全球职业体育收入按实际值计算比 2025 年高 30%
+      p_never:
+        value: 0.2
+        source:
+          grade: assumed
+          detail: 国际象棋在机器取胜后参与人数创新高；风险来自宏观经济
+          needs_review: false
+backtests:
+  chess:
+    label: 国际象棋
+    start: 1997.4
+    anchor: 1997 年深蓝取胜
+    friction:
+      value:
+        verify: 0
+        feedback: 0
+        regulation: 0
+        physical: 0
+        cost: 2
+      source:
+        grade: assumed
+        detail: 评分 0-3，围棋各项为 0。规则与围棋同类；当年强引擎需专用硬件
+        needs_review: false
+    observed:
+      adoption:
+        value: 2006
+        source:
+          grade: assumed
+          detail: 普通硬件上的商业软件击败冠军（CH02）
+          needs_review: false
+      reprice:
+        value: null
+        source:
+          grade: assumed
+          detail: 未见职业收入或人数下调的证据；普通棋手收入无数据
+          needs_review: false
+      settle:
+        value: 2020
+        source:
+          grade: assumed
+          detail: 人机组合不再增值且参与人数创新高之间取值（CH06、CH12）
+          needs_review: false
+  translation:
+    label: 机器翻译
+    start: 2016.8
+    anchor: 2016 年神经机器翻译上线（“够用”水平）
+    friction:
+      value:
+        verify: 1
+        feedback: 1
+        regulation: 0
+        physical: 0
+        cost: 0
+      source:
+        grade: assumed
+        detail: 评分 0-3，围棋各项为 0。质量可评但有主观性，几乎无监管
+        needs_review: false
+    observed:
+      adoption:
+        value: 2025
+        source:
+          grade: assumed
+          detail: 行业调查使用率首次明确过半（TR07，待核）
+          needs_review: false
+      output:
+        value: 2019
+        source:
+          grade: assumed
+          detail: 首次量化译后编辑的词汇趋同（TR06），仅限数据集
+          needs_review: false
+      reprice:
+        value: 2024
+        source:
+          grade: assumed
+          detail: 译者调查首次出现大面积收入下降（TR11）
+          needs_review: false
+  radiology:
+    label: 放射影像
+    start: 2016.9
+    anchor: 2016 年辛顿预言
+    friction:
+      value:
+        verify: 1
+        feedback: 2
+        regulation: 3
+        physical: 1
+        cost: 1
+      source:
+        grade: assumed
+        detail: 评分 0-3，围棋各项为 0。与医疗诊断相同
+        needs_review: false
+    observed:
+      adoption:
+        value: 2024
+        source:
+          grade: assumed
+          detail: 机构部署率由 2023 年 46% 升至 2026 年 89%（RA06），多为非判读用途
+          needs_review: false
+      output:
+        value: 2023
+        source:
+          grade: assumed
+          detail: 首个随机试验测得阅片量降 44.3%（RA07），仅限试验
+          needs_review: false
+      reprice:
+        value: null
+        source:
+          grade: assumed
+          detail: 人数与收入均上升，预言未兑现（RA10、RA11）
+          needs_review: false
+
+# Added after the first model run, and the only inputs that were. Four
+# milestones have direct evidence that a generic lag cannot see. All four moved
+# the date earlier. Reports show these next to the untouched model output.
+inside_view:
+  drug.approval:
+    value: [2029.3, 2031.8, 2038.0]
+    p_never:
+      value: 0.1
+      source: {grade: assumed, detail: 与模型参数相同, needs_review: false}
+    source:
+      grade: assumed
+      detail: 首个 AI 靶点加 AI 分子的药物 2026 年已进三期，给药 52 周，最早约 2029 年获批；较早的一份 2027-2031 趋势报告给出 2030 年底前约 30%
+      needs_review: false
+  sport.lines:
+    value: [2027.4, 2029.2, 2034.0]
+    p_never:
+      value: 0.08
+      source: {grade: assumed, detail: 仅剩一项赛事，长期拒绝的可能性小, needs_review: false}
+    source:
+      grade: assumed
+      detail: 四大满贯中只剩法网保留人工司线，赛事总监称 2027 年再议（sp_bn_rg）
+      needs_review: false
+  robotics.million:
+    value: [2030.2, 2033.0, 2039.0]
+    p_never:
+      value: 0.07
+      source: {grade: assumed, detail: 机构预测方向一致，只是快慢不同, needs_review: false}
+    source:
+      grade: assumed
+      detail: 2026 年上半年出货同比约增三倍；机构对 2030 年的预测从 13.6 万到 120 万台，对 2035 年从 70 万到 200 万台以上（mf_fc_humanoid，待核）
+      needs_review: false
+  sport.boom:
+    value: [2030.0, 2032.5, 2038.0]
+    p_never:
+      value: 0.2
+      source: {grade: assumed, detail: 与模型参数相同, needs_review: false}
+    source:
+      grade: assumed
+      detail: 行业高管预计未来 3-5 年名义年增 7.4%（sp_labour_pwc，待核）；扣除约 3% 通胀，约 6 年累计实际增长 30%
+      needs_review: false

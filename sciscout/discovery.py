@@ -284,7 +284,10 @@ def _build_tfidf(
 
 
 def _agglomerate(
-    pair_sum: np.ndarray, threshold: float, sizes: np.ndarray | None = None
+    pair_sum: np.ndarray,
+    threshold: float,
+    sizes: np.ndarray | None = None,
+    overwrite: bool = False,
 ) -> list[list[int]]:
     """Average-linkage agglomerative clustering down to a similarity floor.
 
@@ -298,30 +301,44 @@ def _agglomerate(
     For individual works that is just the similarity matrix and all ones; for
     micro-clusters it is the dot product of their sum vectors, which makes the
     linkage between them exact rather than an approximation from centroids.
+    With ``overwrite`` a float64 ``pair_sum`` is merged in place instead of
+    copied, for callers that do not need it afterwards.
 
     Implemented with cached per-row maxima rather than rescanning the whole
     matrix on every merge. The naive form is O(n^3), which takes tens of seconds
     at a thousand works and is hopeless at the scale a broad survey of science
-    would produce. Here a merge updates one row and column, then refreshes only
-    the rows whose best partner was one of the two clusters just merged.
+    would produce. Here a merge updates one row and column of ``pair_sum``;
+    average linkage is computed from it and the sizes when a row is scanned,
+    rather than kept as a second n-by-n matrix.
+
+    Rows are refreshed lazily. Merging ``i`` and ``j`` gives every other row a
+    linkage to the new cluster that is a weighted mean of its linkages to ``i``
+    and ``j``, so it cannot exceed that row's cached best. A cached best is
+    therefore always an upper bound, and a stale row is rescanned only when it
+    reaches the top of the queue. Rows pointing at a large, growing cluster used
+    to be rescanned on every merge into it, which is where most of the time went.
     """
     n = pair_sum.shape[0]
     clusters: dict[int, list[int]] = {i: [i] for i in range(n)}
 
-    pair_sum = pair_sum.astype(np.float64).copy()
+    pair_sum = np.array(pair_sum, dtype=np.float64, copy=not overwrite)
     np.fill_diagonal(pair_sum, -np.inf)
     sizes = np.ones(n, dtype=np.float64) if sizes is None else sizes.astype(np.float64).copy()
     active = np.ones(n, dtype=bool)
-
-    average = pair_sum / np.outer(sizes, sizes)
+    # A row's cache is fresh while neither it nor its best partner has merged
+    # since it was computed.
+    version = np.zeros(n, dtype=np.int64)
+    seen_version = np.zeros(n, dtype=np.int64)
 
     def refresh(row: int) -> None:
-        values = average[row]
+        with np.errstate(invalid="ignore"):
+            values = pair_sum[row] / (sizes[row] * sizes)
         masked = np.where(active, values, -np.inf)
         masked[row] = -np.inf
         best = int(np.argmax(masked))
         row_best_index[row] = best
         row_best_value[row] = masked[best]
+        seen_version[row] = version[row] + version[best]
 
     row_best_index = np.zeros(n, dtype=np.int64)
     row_best_value = np.full(n, -np.inf)
@@ -334,7 +351,7 @@ def _agglomerate(
         if not np.isfinite(candidate_values[i]) or candidate_values[i] < threshold:
             break
         j = int(row_best_index[i])
-        if not active[j] or i == j:
+        if not active[j] or i == j or seen_version[i] != version[i] + version[j]:
             refresh(i)
             continue
 
@@ -346,21 +363,10 @@ def _agglomerate(
         sizes[i] += sizes[j]
         active[j] = False
         pair_sum[i, i] = -np.inf
-
-        # Recompute average linkage for the merged row only.
-        with np.errstate(invalid="ignore"):
-            denom = sizes[i] * sizes
-            safe = np.where(denom > 0, denom, 1.0)
-            average[i, :] = np.where(denom > 0, pair_sum[i, :] / safe, -np.inf)
-        average[i, i] = -np.inf
-        average[:, i] = average[i, :]
+        version[i] += 1
+        version[j] += 1
 
         refresh(i)
-        # Any row that was pointing at i or j needs a new best partner.
-        stale = np.where(active & ((row_best_index == i) | (row_best_index == j)))[0]
-        for row in stale:
-            if row != i:
-                refresh(int(row))
 
     return [members for members in clusters.values()]
 
@@ -430,14 +436,20 @@ def _micro_cluster(features: _Features, n_clusters: int, iterations: int = 8) ->
 def _cluster_dense(features: _Features, threshold: float):
     """Exact average linkage over every pair of works."""
     matrix = features.dense()
-    similarity = matrix @ matrix.T
-    groups = _agglomerate(similarity, threshold)
+    groups = _agglomerate(matrix @ matrix.T, threshold, overwrite=True)
     lexical = matrix[:, : features.n_lexical]
     corpus_mean = lexical.mean(axis=0) if features.n_lexical else np.zeros(0)
     for members in groups:
         n = len(members)
-        block = similarity[np.ix_(members, members)]
-        cohesion = 1.0 if n < 2 else float((block.sum() - np.trace(block)) / (n * (n - 1)))
+        # Sum of all pairwise similarities is |sum of rows|^2; the diagonal is
+        # the rows' squared norms. Same number as the similarity block, without
+        # keeping the n-by-n matrix after clustering.
+        total = matrix[members].sum(axis=0)
+        cohesion = (
+            1.0
+            if n < 2
+            else float((total @ total - features.sq_norms[members].sum()) / (n * (n - 1)))
+        )
         inside = lexical[members].mean(axis=0) if features.n_lexical else np.zeros(0)
         yield members, cohesion, inside, corpus_mean
 

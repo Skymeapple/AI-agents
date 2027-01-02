@@ -88,9 +88,12 @@ _WL = None
 def embed(texts: list[str]) -> np.ndarray:
     global _WL
     if _WL is None:
+        import wordllama
         from wordllama import WordLlama
-        cache = Path(__file__).resolve().parent / ".wlcache"
-        _WL = WordLlama.load(cache_dir=str(cache), disable_download=True)
+        # The wheel bundles weights/ and tokenizers/, the layout the loader expects
+        # of a cache directory, so pointing it there runs fully offline.
+        bundled = Path(wordllama.__file__).resolve().parent
+        _WL = WordLlama.load(cache_dir=bundled, disable_download=True)
     return np.asarray(_WL.embed(texts, norm=True), dtype=np.float64)
 
 

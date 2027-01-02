@@ -1,0 +1,64 @@
+# Protocol, written before any test-split program was translated
+
+## Question
+
+Does a migration agent get better by learning from a prover's verdicts, and
+how much of that comes from the evidence rather than from general advice?
+
+## What had been seen when this was written
+
+The checker was developed on `routine_dev` (24 programs) and `hard_propose`
+(10). On those, in pilots with a slightly different prompt:
+
+- `claude-haiku-5-5`, first attempt: 22/24 routine proved, 0 refuted. Hard: 6/10
+  proved with the final checker, 0 refuted, 4 undecided.
+- `claude-haiku-4-5`, first attempt: 0/10 hard proved, 9 refuted, 1 unreadable.
+
+So the learning question is asked of `claude-haiku-4-5`, which has room to
+improve. `claude-haiku-5-5` without notes is the comparison with simply using
+a newer model. The checker is frozen from here; its source hash is stored with
+the results.
+
+## Corpus
+
+Written by another model (`claude-sonnet-5-6`) from a specification that does
+not mention the checker. 96 programs: 60 routine, 36 hard (the specification
+asks for calculations that depend on COBOL's arithmetic rules). 93 are in the
+supported subset and were split at random with a fixed seed: `corpus/split.json`.
+
+## Arms on `hard_test` (16 programs, up to 2 repairs)
+
+| Arm | Model | Notes in the prompt | Feedback after a rejection |
+|---|---|---|---|
+| base | 4.5 | none | counterexample |
+| blind | 4.5 | none | only that a difference exists |
+| learned | 4.5 | evolved from prover verdicts on the training split | counterexample |
+| prior | 4.5 | written by the same teacher model with no evidence | counterexample |
+| newer | 5.5 | none | counterexample |
+
+First attempts are drawn twice for base, learned and prior; repairs follow the
+first draw only. `base` and `blind` share first attempts.
+
+Notes evolve for at most 3 generations. A candidate replaces the current notes
+only if it raises the number of first-attempt proofs on `hard_gate` (8 programs,
+2 draws each), which the notes' author never sees.
+
+`routine_test` (35 programs), first attempt only: base, learned, newer.
+
+## Measures
+
+- Primary: share of first attempts proved, learned minus base, on `hard_test`.
+- Secondary: learned minus prior; proved after repairs, base minus blind.
+- Interval: 95% bootstrap over programs. Test: exact sign-flip over program
+  means, two-sided. 16 programs can only show large effects; a null result here
+  is not evidence of no effect.
+- `unknown` counts as not proved. Refuted and unknown are reported separately.
+
+## Audit of the checker
+
+Every translation reported as proved is compiled and run with the original
+under cobc and the JVM on 1,000 fresh inputs. One disagreement means the checker
+is unsound, and will be reported as such.
+
+Every first attempt the checker refuted is also run on 1,000 uniformly random
+inputs, to count how many wrong translations such a test would have passed.

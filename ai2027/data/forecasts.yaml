@@ -1,0 +1,1162 @@
+productivity_inputs:
+  - id: hours_saved_rise
+    low: 0.2
+    mode: 0.55
+    high: 1.5
+    unit: rise during 2027 in the share of all US work hours saved by generative AI, percentage points
+    source:
+      grade: assumed
+      detail: >-
+        the St. Louis Fed tracker rose from about 1.6% to 2.2% of hours between its first
+        readings and Q2 2026, roughly 0.5 points a year; the high end is a tripling of that pace
+  - id: pass_through
+    low: 0.1
+    mode: 0.4
+    high: 0.8
+    unit: share of saved time that becomes extra output
+    source:
+      grade: assumed
+      detail: >-
+        no direct measurement found; the tracker's authors warn that saved time may be taken as
+        slack, and a Danish study finds only 3-7% of gains reach pay
+  - id: automation
+    low: 0.0
+    mode: 0.08
+    high: 0.5
+    unit: productivity growth from work done by agents that no worker reports as time saved, percentage points
+    source:
+      grade: assumed
+      detail: agent use is spreading but few firms report a profit effect; no measurement exists
+past:
+  - id: lab_100bn_arr
+    statement: A frontier lab reaches >= $100B annualised revenue by end-2026
+    probability: 0.75
+    outcome: unresolved
+    evidence: Anthropic run rate about $81B in its IPO filing; no December figure found (2026-10-31)
+    source:
+      grade: sourced
+      detail: 'Dealroom: Anthropic run-rate revenue jumps $10B in a month to $81B'
+      reference: https://dealroom.co/news/171343-anthropic-run-rate-revenue-jumps-10b-in-a-month-to-81b/
+      retrieved: '2027-01-01'
+      needs_review: true
+  - id: bnef_pack_100
+    statement: Average Li-ion pack <= $100/kWh in BNEF December 2026 survey
+    probability: 0.55
+    outcome: 'no'
+    evidence: '$117/kWh, up 5% in real terms (2025: $108 nominal, $111 in 2026 dollars) (2026-12)'
+    source:
+      grade: sourced
+      detail: 'Charged EVs: BNEF survey finds battery pack prices rose 5% in 2026 to $117/kWh'
+      reference: https://chargedevs.com/newswire/bnef-survey-finds-battery-pack-prices-rose-5-in-2026-to-117-kwh/
+      retrieved: '2027-01-01'
+      needs_review: true
+  - id: palisades_sync
+    statement: Palisades nuclear plant grid-synchronised by end-2026
+    probability: 0.6
+    outcome: 'no'
+    evidence: Plant only entered Mode 4 (hot shutdown, reactor still shut down) (2026-12-31)
+    source:
+      grade: sourced
+      detail: 'Axios Pro: Holtec Palisades restart enters Mode 4'
+      reference: https://www.axios.com/pro/climate-deals/2026/12/31/holtec-palisades-restart-mode-4-restart-shutdown
+      retrieved: '2027-01-01'
+      needs_review: true
+  - id: waymo_1m
+    statement: Waymo >= 1M paid rides per week by end-2026
+    probability: 0.3
+    outcome: 'no'
+    evidence: More than 925,000 rides in the previous week, per secondary reports of a Waymo post (2026-12-22)
+    source:
+      grade: sourced
+      detail: 'robotetfs.com: Waymo 2026: 925,000 Weekly Rides and Robotaxi ETFs'
+      reference: https://robotetfs.com/waymo-925000-weekly-rides-15-cities
+      retrieved: '2027-01-01'
+      needs_review: true
+  - id: starship_transfer
+    statement: Starship ship-to-ship propellant transfer by end-2026
+    probability: 0.2
+    outcome: 'no'
+    evidence: Flight 16 (21 Dec 2026) was the last 2026 launch and carried satellites; transfer demo is scheduled
+      for 2027 (2026-12-22)
+    source:
+      grade: sourced
+      detail: 'Wikipedia: Starship Propellant Transfer Demonstration'
+      reference: https://en.wikipedia.org/wiki/Starship_Propellant_Transfer_Demonstration
+      retrieved: '2027-01-01'
+      needs_review: true
+  - id: cn_rare_earth_nov10
+    statement: China's October 2025 rare-earth rules extended or still suspended on 10 Nov 2026
+    probability: 0.6
+    outcome: 'yes'
+    evidence: Suspension extended to 10 January 2027 (2026-11-09)
+    source:
+      grade: sourced
+      detail: 'S&P Global: China extends rare earth export suspension to January 2027'
+      reference: https://www.spglobal.com/energy/en/news-research/latest-news/metals/110926-china-extends-rare-earth-export-suspension-to-january-2027
+      retrieved: '2027-01-01'
+      needs_review: true
+forecasts:
+- id: c1
+  area: 能力
+  statement: Epoch 能力指数的美国公开可用前沿在 2027 年底 ≥190（2026 年底为 176.5）
+  resolves_by: Epoch ECI 数据文件
+  probability: 0.75
+  watch: 年中是否已过 186
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c2
+  area: 能力
+  statement: 同一指标 ≥205，即 2027 年增幅比 2026 年再快约一半
+  resolves_by: Epoch ECI 数据文件
+  probability: 0.15
+  watch: 连续两个季度单季增幅超过 7 点
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c3
+  area: 能力
+  statement: 按本研究算法，中国最强模型落后美国的时间在 2027 年底 ≤6 个月（2026 年底为 8.3 个月）
+  resolves_by: ai2027/forecast.py 重跑
+  probability: 0.3
+  watch: 中国新模型发布时与美国同期前沿的差距
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c4
+  area: 能力
+  statement: METR 在 2027 年内公布某公开模型的 50% 时间跨度 ≥100 小时（任一任务集）
+  resolves_by: METR 官网
+  probability: 0.5
+  watch: METR 是否推出更长任务集
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c5
+  area: 能力
+  statement: Remote Labor Index 最高自动化率在 2027 年底 ≥70%（2026 年 11 月为 41.3%）
+  resolves_by: CAIS 榜单
+  probability: 0.45
+  watch: 不同厂商模型是否都越过 40%
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c6
+  area: 学科
+  statement: 2026 年 11 月的黎曼猜想 Lean 证明到 2027 年底仍未发现致命漏洞
+  resolves_by: Lean FRO、Mathlib 社区或同行评审
+  probability: 0.9
+  watch: 人类可读版本的审阅进度
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c7
+  area: 学科
+  statement: 该证明的论文在 2027 年内被同行评审的数学期刊正式接收
+  resolves_by: 期刊公告
+  probability: 0.25
+  watch: 可读版本是否投稿
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c8
+  area: 学科
+  statement: 核心期刊全学科 AI 论文占比（1–9 月口径）2027 年 ≥10.5%（2026 年为 9.66%）
+  resolves_by: ai2027/collect.py 重跑
+  probability: 0.8
+  watch: 2027 年一季度占比
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c9
+  area: 学科
+  statement: 计算机科学的同口径占比在 2027 年仍 <50%
+  resolves_by: ai2027/collect.py 重跑
+  probability: 0.85
+  watch: 增幅是否回到 2 个百分点以上
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c10
+  area: 学科
+  statement: NeurIPS 2027 主会有效投稿多于 2026 年的 30,709 篇
+  resolves_by: NeurIPS 官方
+  probability: 0.72
+  watch: 是否出台每人投稿上限
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c11
+  area: 学科
+  statement: FDA 在 2027 年 6 月 30 日前批准 zasocitinib
+  resolves_by: FDA 公告
+  probability: 0.85
+  watch: 一季度审评决定
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c12
+  area: 学科
+  statement: 2027 年底前，没有一款靶点和分子都由 AI 产生的药物获 FDA 批准
+  resolves_by: FDA 公告
+  probability: 0.97
+  watch: rentosertib 三期进度
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c13
+  area: 采用
+  statement: 美国普查局 BTOS 的企业 AI 使用率在 2027 年下半年任一期 ≥30%（2026 年 11 月底为 24.7%）
+  resolves_by: 普查局 BTOS
+  probability: 0.78
+  watch: 年中是否到 28%–31%
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c14
+  area: 采用
+  statement: 同一指标在 2027 年底前任一期 ≥37%
+  resolves_by: 普查局 BTOS
+  probability: 0.1
+  watch: 两个月内升幅超过 3 个百分点
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c15
+  area: 采用
+  statement: 欧盟企业 AI 使用率 2027 年 ≥42%（2026 年为 32.5%）
+  resolves_by: 欧盟统计局
+  probability: 0.65
+  watch: 各成员国先行公布值
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c16
+  area: 采用
+  statement: 盖洛普：美国雇员每日使用 AI 的比例在 2027 年三或四季度 ≥22%（2026 年三季度为 16%）
+  resolves_by: 盖洛普
+  probability: 0.48
+  watch: 二季度是否到 20%
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c17
+  area: 采用
+  statement: 中国生成式 AI 用户在覆盖 2027 年底的 CNNIC 数据中 ≥8.5 亿（2026 年 9 月为 7.11 亿）
+  resolves_by: CNNIC
+  probability: 0.6
+  watch: 年中报告是否过 7.8 亿
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c18
+  area: 采用
+  statement: 中国官方在 2027 年底或 2028 年初宣布“人工智能+”70% 普及目标已达成
+  resolves_by: 国务院、发改委或工信部
+  probability: 0.55
+  watch: 是否公布指标定义
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c19
+  area: 成效
+  statement: 麦肯锡 2027 年调查中认为 AI 对利润有任何影响的比例 ≥45%（2025 年 39%，2026 年 37%）
+  resolves_by: 麦肯锡
+  probability: 0.22
+  watch: 盖特纳等同类调查
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c20
+  area: 成效
+  statement: 美国非农劳动生产率 2027 年三季度同比 ≥3.0%（2026 年三季度为 2.4%）
+  resolves_by: 美国劳工统计局
+  probability: 0.22
+  watch: 上半年同比读数
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c21
+  area: 成效
+  statement: 耶鲁预算实验室 2027 年最后一次更新仍认为 AI 对总体就业没有明显影响
+  resolves_by: Yale Budget Lab
+  probability: 0.65
+  watch: 职业结构变化速度
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c22
+  area: 成效
+  statement: 斯坦福 ADP 数据中高暴露职业 22–25 岁就业缺口的新读数 ≥22%（2026 年 6 月为 19%）
+  resolves_by: 斯坦福数字经济实验室
+  probability: 0.52
+  watch: 软件和客服类入门招聘
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c23
+  area: 成效
+  statement: 挑战者公司统计的美国归因于 AI 的裁员，2027 年多于 2026 年
+  resolves_by: Challenger, Gray & Christmas
+  probability: 0.65
+  watch: 一季度累计值
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c24
+  area: 投入
+  statement: Alphabet、亚马逊、Meta、微软 2027 年资本开支合计 ≥1 万亿美元（公司口径）
+  resolves_by: 四家公司财报
+  probability: 0.68
+  watch: 1–2 月公布的全年指引
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+  revision:
+    date: '2027-01-01'
+    previous_probability: 0.72
+    basis: new
+    reason: 12 月底的分析师共识拆开看，Alphabet 3,570 亿、亚马逊 3,190 亿、微软 1,890 亿、Meta 1,640 亿美元，合计约 1.03 万亿，只略高于门槛。初版参照的 1.2 万亿还包含第五家公司。彭博行业研究
+      12 月 7 日又下调了微软和亚马逊的预测。
+    evidence:
+    - dec_visible_alpha
+    - dec_bi_cut
+- id: c25
+  area: 投入
+  statement: 四家中至少一家在 2027 年内下调当年资本开支指引（纯会计口径调整不算）
+  resolves_by: 四家公司财报
+  probability: 0.37
+  watch: 自由现金流与发债规模
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+  revision:
+    date: '2027-01-01'
+    previous_probability: 0.33
+    basis: new
+    reason: 彭博行业研究下调了微软、亚马逊和新型算力云的开支预测；对后者给出的理由是融资、审批和施工受限，不是需求不足。分析师预计这几家中多数 2027 年自由现金流为负，利率又在上升。
+    evidence:
+    - dec_bi_cut
+    - dec_visible_alpha
+    - dec_fed
+- id: c26
+  area: 投入
+  statement: 英伟达截至 2027 年 10 月的季度数据中心收入 ≥1,500 亿美元（上年同期为 1,076 亿）
+  resolves_by: 英伟达财报
+  probability: 0.86
+  watch: 存储供给与二季度指引
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+  revision:
+    date: '2027-01-01'
+    previous_probability: 0.75
+    basis: both
+    reason: 美光 12 月 17 日说 2027 年 HBM 已全部订出，DRAM 供不应求会延续到 2028 年。初版还漏掉了英伟达 11 月 18 日把下一财年增长展望从 70% 上调到 75%，按此推算，平均每季总收入约
+      1,850 亿美元，离门槛较远。扣分项是新出口限制，杰富瑞估计可能影响 440 亿美元收入。
+    evidence:
+    - dec_micron
+    - nvda_fy28_guide
+    - dec_jefferies
+- id: c27
+  area: 投入
+  statement: WSTS 口径 2027 年全球半导体市场 ≥2.3 万亿美元
+  resolves_by: WSTS / SIA
+  probability: 0.68
+  watch: DRAM 合约价是否转跌
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+  revision:
+    date: '2027-01-01'
+    previous_probability: 0.58
+    basis: new
+    reason: 美光的供需判断支持存储价格在 2027 年维持高位。WSTS 预测约 2.6 万亿美元，连公开唱反调的一家也给出 2.33 万亿，仍在门槛之上。
+    evidence:
+    - dec_micron
+    - wsts_market
+    - wsts_2027_dissent
+- id: c28
+  area: 投入
+  statement: OpenAI 或 Anthropic 任一家在 2027 年内披露或被主流媒体报道年化收入 ≥1,500 亿美元
+  resolves_by: 公司文件或主流媒体
+  probability: 0.75
+  watch: 二季度年化值是否过 1,100 亿
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c29
+  area: 投入
+  statement: 纳斯达克 100 指数在 2027 年内出现从高点回撤 ≥30%（高点含 2026 年 10 月 6 日的纪录）
+  resolves_by: 交易所数据
+  probability: 0.2
+  watch: AI 相关债券利差
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+  revision:
+    date: '2027-01-01'
+    previous_probability: 0.14
+    basis: both
+    reason: 12 月 30 日指数比 10 月 6 日的纪录低约 12%，从这里再跌约 21% 就触及门槛，初版没有算进这段已有跌幅。美联储 12 月加息到 4.00%–4.25%，并预示 2027 年继续加息。判定标准同时写明：高点包括
+      2026 年 10 月的纪录。
+    evidence:
+    - dec_ndx
+    - dec_fed
+- id: c30
+  area: 能源
+  statement: 国际能源署公布的 2026 年全球数据中心用电量 ≥550 TWh（2025 年为 485）
+  resolves_by: IEA
+  probability: 0.62
+  watch: IEA 年中电力报告
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c31
+  area: 行业
+  statement: Waymo 在 2027 年底前公布每周载客 ≥150 万单（2026 年 12 月超过 92.5 万）
+  resolves_by: Waymo / Alphabet
+  probability: 0.44
+  watch: 车队是否过 1.2 万辆
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+  revision:
+    date: '2027-01-01'
+    previous_probability: 0.52
+    basis: both
+    reason: Waymo 从 11 月起暂停全国高速路段载客，到 12 月下旬仍没有恢复日期，相关召回涉及 4,488 辆车。初版只计入了年底未达 100 万单，没有计入高速停运。
+    evidence:
+    - dec_waymo_freeway
+- id: c32
+  area: 行业
+  statement: 萝卜快跑 2027 年任一季度全无人单量恢复到 ≥320 万
+  resolves_by: 百度财报
+  probability: 0.35
+  watch: 国内新牌照是否恢复发放
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c33
+  area: 行业
+  statement: IDC 或 Counterpoint 统计的 2027 年全球人形机器人出货 ≥10 万台
+  resolves_by: IDC、Counterpoint
+  probability: 0.3
+  watch: 上半年是否过 4 万台
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+  revision:
+    date: '2027-01-01'
+    previous_probability: 0.38
+    basis: new
+    reason: 跟踪机构 SAG 在 12 月版报告中把 2027 年出货预测下调 32%，理由是商业化慢、模型能力不足、监管和中国出口管制。IDC 和 Counterpoint 的计数高于 SAG，因此只下调 8
+      个百分点。
+    evidence:
+    - dec_sag_cut
+- id: c34
+  area: 监管
+  statement: 欧盟高风险（附件三）义务在 2027 年 12 月 2 日如期适用，没有再次推迟
+  resolves_by: 欧盟官方公报
+  probability: 0.62
+  watch: 协调标准发布进度
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c35
+  area: 监管
+  statement: 美国在 2027 年内通过联邦法律，全面优先于各州 AI 法
+  resolves_by: 国会记录
+  probability: 0.06
+  watch: 两院是否有同一文本
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+  revision:
+    date: '2027-01-01'
+    previous_probability: 0.1
+    basis: new
+    reason: 年底会期没有通过优先条款：国防授权法案陷入停滞，12 月的文本中也检索不到暂停或优先于州 AI 法的条文。
+    evidence:
+    - dec_ndaa_stall
+    - dec_ndaa_text
+- id: c36
+  area: 监管
+  statement: 中国全国人大常委会在 2027 年内表决通过人工智能法
+  resolves_by: 全国人大
+  probability: 0.57
+  watch: 二审时间
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+  revision:
+    date: '2027-01-01'
+    previous_probability: 0.52
+    basis: new
+    reason: 草案 12 月 28 日初审后，31 日即公开征求意见，程序没有停顿。截止日期和二审时间尚未查到，所以只小幅上调。
+    evidence:
+    - dec_cn_law_consult
+- id: c37
+  area: 安全
+  statement: FBI 公布的 2026 年涉 AI 诈骗损失高于 2025 年的 8.93 亿美元
+  resolves_by: FBI IC3 年报
+  probability: 0.92
+  watch: 春季发布的年报
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+- id: c38
+  area: 地缘
+  statement: 英伟达在 2027 年任一财季的中国数据中心计算收入 ≥10 亿美元
+  resolves_by: 英伟达财报
+  probability: 0.1
+  watch: 出口许可与中方采购限制
+  outcome: open
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+  revision:
+    date: '2027-01-01'
+    previous_probability: 0.25
+    basis: new
+    reason: 出口管制法案 12 月 21 日在国会通过，特朗普 27 日表示不签字但会让它生效，预计 1 月 1 日前后成为法律，我们尚未查到生效确认。法案收紧对华先进芯片出口。英伟达停售 H200 初版已经计入，它还表示不再为后续型号申请许可。H200
+      仍可申请许可，所以没有降到接近零。
+    evidence:
+    - dec_export_law
+    - dec_nvda_china_exit
+scenarios:
+- id: base
+  name: 基准
+  probability: 0.58
+  story: 能力继续按 2026 年的节奏推进，采用率稳步上升，投入仍增长但增速回落，成效缓慢显现。
+  trigger: 云厂商初始指引合计在 1 万亿美元左右；DRAM 合约价走平；美国企业使用率年中到 28%–31%。
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+  revision:
+    date: '2027-01-01'
+    previous_probability: 0.6
+    reason: 两端之间的部分相应收窄。
+    evidence: []
+- id: fast
+  name: 加速
+  probability: 0.14
+  story: 智能体在长任务上变得可靠，企业从试点转向规模化，利润影响在调查中明显抬头，入门岗位收缩扩散到更多行业。
+  trigger: Remote Labor Index 年中过 60%；调查中有利润影响的企业比例回升到 45% 以上；生产率同比连续两季超过 3%。
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+  revision:
+    date: '2027-01-01'
+    previous_probability: 0.15
+    reason: 没有出现支持成效提速的新证据，融资条件变紧。
+    evidence: []
+- id: stall
+  name: 受阻
+  probability: 0.28
+  story: 融资、电力、监管或能源价格中的一项卡住扩张。能力仍在进步，但投资下修，估值回调，中小客户的采用放慢。
+  trigger: 任一大型云厂商下调资本开支；AI 相关债券利差急升；并网延误扩大；霍尔木兹海峡在 3 月后仍未恢复通航。
+  source:
+    grade: assumed
+    detail: research-team judgement from the cited trends; not taken from any market or analyst
+  revision:
+    date: '2027-01-01'
+    previous_probability: 0.25
+    reason: 美国最大区域电网 PJM 12 月 16 日警告，2027 年夏季部分地区可能需要受控停电，并希望先削减数据中心用电。美联储加息并预示继续加息。霍尔木兹海峡仍只部分通航。
+    evidence:
+    - dec_pjm
+    - dec_fed
+    - dec_hormuz
+speed:
+- unit: 模型能力
+  layer: A
+  capability: 加速
+  adoption: —
+  investment: —
+  outcome: —
+  confidence: 中
+  basis:
+  - epoch_eci
+  - metr_q4
+  - eci_trend_post2024
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 智能体
+  layer: A
+  capability: 加速
+  adoption: 上升
+  investment: 上升
+  outcome: 持平
+  confidence: 中
+  basis:
+  - rli_top
+  - mck_agents_scaling_large
+  - gartner_agents_deployed
+  - sinch_agent_rollback
+  - cursor_arr
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 算力与芯片
+  layer: A
+  capability: 上升
+  adoption: —
+  investment: 加速
+  outcome: —
+  confidence: 高
+  basis:
+  - epoch_compute_doubling
+  - nvda_dc_fy
+  - nvda_dc_q3fy27
+  - big4_capex_guidance_2026
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 电力供给
+  layer: A
+  capability: —
+  adoption: 上升
+  investment: —
+  outcome: 回落
+  confidence: 中
+  basis:
+  - iea_dc_twh
+  - pjm_shortfall
+  - us_dc_delay_synmax
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 开源与中美差距
+  layer: A
+  capability: 持平
+  adoption: 上升
+  investment: —
+  outcome: —
+  confidence: 中
+  basis:
+  - epoch_eci
+  - epoch_open_lag
+  - openrouter_cn_tokens
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 机器人与具身
+  layer: A
+  capability: 无数据
+  adoption: 上升
+  investment: 无数据
+  outcome: 无数据
+  confidence: 低
+  basis:
+  - humanoid_h1_2026
+  - ifr_installs
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 数学
+  layer: B
+  capability: 加速
+  adoption: 上升
+  investment: —
+  outcome: 加速
+  confidence: 中
+  basis:
+  - math_imo_ai_score
+  - math_riemann
+  - math_erdos_formal_agent
+  - openalex
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 物理
+  layer: B
+  capability: 上升
+  adoption: 上升
+  investment: —
+  outcome: 持平
+  confidence: 中
+  basis:
+  - phys_theophyseval
+  - openalex
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 化学与材料
+  layer: B
+  capability: 上升
+  adoption: 加速
+  investment: —
+  outcome: 持平
+  confidence: 中
+  basis:
+  - chem_sim2bench_gap
+  - chem_alab_nasicon
+  - openalex
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 生命科学
+  layer: B
+  capability: 上升
+  adoption: 加速
+  investment: —
+  outcome: 持平
+  confidence: 中
+  basis:
+  - bio_vcbench
+  - openalex
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 医学与临床
+  layer: B
+  capability: 上升
+  adoption: 放缓
+  investment: —
+  outcome: 持平
+  confidence: 中
+  basis:
+  - med_kenya_rct
+  - med_masai_interval
+  - fda_ai_devices_2026_ytd
+  - openalex
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 地球与气候
+  layer: B
+  capability: 上升
+  adoption: 加速
+  investment: —
+  outcome: 上升
+  confidence: 中
+  basis:
+  - wx_aifs_gain
+  - wx_records
+  - openalex
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 计算机科学
+  layer: B
+  capability: 加速
+  adoption: 放缓
+  investment: —
+  outcome: 上升
+  confidence: 中
+  basis:
+  - cs_neurips_subs
+  - cs_mlreplicate
+  - openalex
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 工程
+  layer: B
+  capability: 上升
+  adoption: 放缓
+  investment: —
+  outcome: 无数据
+  confidence: 低
+  basis:
+  - eng_cad_bench
+  - eng_mature_scaled
+  - openalex
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 社会科学与心理
+  layer: B
+  capability: 上升
+  adoption: 加速
+  investment: —
+  outcome: 持平
+  confidence: 中
+  basis:
+  - soc_repro_llm
+  - soc_pew_silicon
+  - openalex
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 人文艺术
+  layer: B
+  capability: 无数据
+  adoption: 加速
+  investment: —
+  outcome: 无数据
+  confidence: 低
+  basis:
+  - hum_scholar_scepticism
+  - openalex
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 软件
+  layer: C
+  capability: 加速
+  adoption: 上升
+  investment: 上升
+  outcome: 持平
+  confidence: 中
+  basis:
+  - jb_agents_weekly
+  - nber_agents_commits
+  - metr_2026_update
+  - census_btos
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 金融
+  layer: C
+  capability: —
+  adoption: 上升
+  investment: 上升
+  outcome: 无数据
+  confidence: 中
+  basis:
+  - census_btos
+  - evident_new_use_cases
+  - jpm_efficiencies
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 医疗与制药
+  layer: C
+  capability: —
+  adoption: 上升
+  investment: 放缓
+  outcome: 持平
+  confidence: 中
+  basis:
+  - census_btos
+  - eurostat_api
+  - scribe_rct_ucla
+  - med_aidrug_ph2
+  - ai_drug_deals_h1_2026
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 制造
+  layer: C
+  capability: —
+  adoption: 加速
+  investment: 无数据
+  outcome: 无数据
+  confidence: 中
+  basis:
+  - census_btos
+  - eurostat_api
+  - deloitte_mfg_usecases_scaled
+  - pdm_evidence_gap
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 零售电商
+  layer: C
+  capability: —
+  adoption: 上升
+  investment: 无数据
+  outcome: 上升
+  confidence: 中
+  basis:
+  - census_btos
+  - eurostat_api
+  - adobe_ai_traffic_cm
+  - openai_instant_checkout_failure
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 教育
+  layer: C
+  capability: —
+  adoption: 放缓
+  investment: 无数据
+  outcome: 持平
+  confidence: 中
+  basis:
+  - hepi_assess
+  - gallup_teachers
+  - khanmigo_rct
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 法律与专业服务
+  layer: C
+  capability: —
+  adoption: 上升
+  investment: 无数据
+  outcome: 无数据
+  confidence: 中
+  basis:
+  - census_btos
+  - tr_orgwide
+  - tr_roi
+  - halluc_cases_us
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 媒体与创意
+  layer: C
+  capability: 上升
+  adoption: 放缓
+  investment: 无数据
+  outcome: 持平
+  confidence: 中
+  basis:
+  - eurostat_api
+  - graphite_articles
+  - deezer_streams
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 电信
+  layer: C
+  capability: —
+  adoption: 加速
+  investment: 上升
+  outcome: 持平
+  confidence: 低
+  basis:
+  - eurostat_api
+  - nvidia_telco_budget
+  - ct_smart_revenue
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 交通与物流
+  layer: C
+  capability: 上升
+  adoption: 上升
+  investment: 上升
+  outcome: 上升
+  confidence: 中
+  basis:
+  - census_btos
+  - eurostat_api
+  - waymo_weekly_rides
+  - apollo_go_q2_2026
+  - waymo_safety
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 能源行业
+  layer: C
+  capability: —
+  adoption: 上升
+  investment: 无数据
+  outcome: 无数据
+  confidence: 低
+  basis:
+  - census_btos
+  - eurostat_api
+  - capgemini_utilities
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 农业
+  layer: C
+  capability: —
+  adoption: 持平
+  investment: 无数据
+  outcome: 上升
+  confidence: 低
+  basis:
+  - census_btos
+  - mckinsey_farmers_genai
+  - deere_herbicide_savings
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 建筑与地产
+  layer: C
+  capability: —
+  adoption: 加速
+  investment: 无数据
+  outcome: 持平
+  confidence: 中
+  basis:
+  - census_btos
+  - eurostat_api
+  - rics_construction_regular_use
+  - jll_goals_achieved
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 政府与公共服务
+  layer: C
+  capability: —
+  adoption: 上升
+  investment: 无数据
+  outcome: 无数据
+  confidence: 低
+  basis:
+  - us_ai_inventory
+  - cn_gov_bids
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 国防
+  layer: C
+  capability: 上升
+  adoption: 上升
+  investment: 上升
+  outcome: 无数据
+  confidence: 低
+  basis:
+  - dawg_request_fy27
+  - genai_mil_users
+  - genai_mil_outcome
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 宏观与生产率
+  layer: D
+  capability: —
+  adoption: 上升
+  investment: 加速
+  outcome: 持平
+  confidence: 中
+  basis:
+  - us_prod_q3_2026_yoy
+  - firm_exec_prod_effect_3y
+  - census_btos
+  - big4_capex_guidance_2026
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 就业
+  layer: D
+  capability: —
+  adoption: 上升
+  investment: —
+  outcome: 回落
+  confidence: 中
+  basis:
+  - gallup_daily
+  - canaries_gap_2026
+  - yale_no_effect_2026
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 资本市场
+  layer: D
+  capability: —
+  adoption: —
+  investment: 加速
+  outcome: 回落
+  confidence: 中
+  basis:
+  - ai_vc_fy2025
+  - ai_vc_q3_2026
+  - amazon_ttm_fcf_2026q1
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 监管与地缘
+  layer: D
+  capability: —
+  adoption: 上升
+  investment: —
+  outcome: 无数据
+  confidence: 中
+  basis:
+  - eu_omnibus_2026
+  - us_state_ai_laws_ncsl
+  - cn_ai_law_2026
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 安全与攻防
+  layer: D
+  capability: 加速
+  adoption: 上升
+  investment: —
+  outcome: 回落
+  confidence: 中
+  basis:
+  - aisi_cyber_doubling_feb2026
+  - ibm_ai_breaches_2026
+  - fbi_ai_fraud
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 社会与信息生态
+  layer: D
+  capability: —
+  adoption: 加速
+  investment: —
+  outcome: 回落
+  confidence: 中
+  basis:
+  - reuters_genai_daily_2026
+  - pew_concern_2026
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 环境
+  layer: D
+  capability: —
+  adoption: 上升
+  investment: —
+  outcome: 回落
+  confidence: 低
+  basis:
+  - google_electricity_2025
+  - google_water_2025
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json
+- unit: 科研体系
+  layer: D
+  capability: —
+  adoption: 上升
+  investment: 上升
+  outcome: 回落
+  confidence: 中
+  basis:
+  - rs_elsevier_use
+  - rs_fabref_rate
+  - rs_hao_topics
+  - rs_genesis_initial
+  source:
+    grade: assumed
+    detail: our reading of the evidence items listed in basis and of results.json

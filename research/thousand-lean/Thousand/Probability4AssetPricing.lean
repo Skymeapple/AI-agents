@@ -68,7 +68,7 @@ def Strategy.wealth (s : M.Strategy) : ℕ → Ω → ℝ
 /-- The strategy is self-financing: at the times `1, …, T - 1` the wealth is reinvested, without deposits and withdrawals. -/
 def Strategy.SelfFinancing (s : M.Strategy) : Prop := ∀ t, t + 1 < M.T → s.cost (t + 1) = s.wealth (t + 1)
 
-/-- An arbitrage: a self-financing strategy without initial cost which never loses and wins in some state. -/
+/-- An arbitrage: a self-financing strategy with initial cost at most `0` which never loses and wins in some state. -/
 def Strategy.IsArbitrage (s : M.Strategy) : Prop :=
   s.SelfFinancing ∧ (∀ ω, s.wealth 0 ω ≤ 0) ∧ (∀ ω, 0 ≤ s.wealth M.T ω) ∧ ∃ ω, 0 < s.wealth M.T ω
 

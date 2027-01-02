@@ -18,7 +18,7 @@ State after the first two batches (the third is in progress):
 audited declarations. An independent AI review found one wrong definition (a "square" that allowed a folded
 figure), which is corrected, and readings that were too narrow, which are marked `partial` or completed. The
 same review covered the 52 entries of `triaged.csv`, which match titles with existing declarations.
-The new proofs for Hurwitz (number theory) and arbitrage-free pricing in `triaged.csv` are not reviewed yet.
+So far every committed batch has had this review.
 
 The list gives titles only. Which statement a title stands for is our reading, given in the docstring and the note.
 The statements are written and reviewed by AI agents; no human expert has checked them.

@@ -955,6 +955,9 @@ class _Parser:
         self.need("(")
         e, how = ("f", self.fld(True)) if name == "LENGTH" and self.at_field() \
             else self.operand(), None
+        if name == "LENGTH" and e[0] == "f" and e[1].mod:
+            # GnuCOBOL 3.1.2 gives the length of the part, 3.2 that of the whole item.
+            raise Unsupported("FUNCTION LENGTH of part of an item")
         if name == "TRIM":
             how = self.take("LEADING", "TRAILING")
         self.need(")")

@@ -630,6 +630,7 @@ def test_text_whose_length_depends_on_the_data(old, new, verdict):
     "IF FUNCTION TRIM(A) = LOW-VALUES MOVE 1 TO N END-IF",
     "STRING A DELIMITED BY SIZE INTO B WITH POINTER N",
     "MOVE FUNCTION NUMVAL(A) TO N",
+    "MOVE FUNCTION LENGTH(A(1:2)) TO N",               # GnuCOBOL 3.1.2 says 2, 3.2 says 4
 ])
 def test_unmodelled_text_is_declined(body):
     with pytest.raises((Unsupported, check.OutOfScope)):

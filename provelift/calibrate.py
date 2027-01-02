@@ -358,6 +358,11 @@ def random_strings(rng: random.Random) -> str:
                    f"{rng.choice(('', '1', 'I', 'L', 'L'))})"
         return rng.choice(("N", "SN", "I"))
 
+    def length(x):
+        # The FUNCTION is declined for part of an item, the special register is not.
+        part = ":" in x and not x.startswith("FUNCTION")
+        return f"LENGTH OF {x}" if part else f"FUNCTION LENGTH({x})"
+
     def piece():
         x = rng.random()
         by = rng.choice(("SIZE", "SIZE", "SIZE", "SPACE", '"  "', '"A"', "B", "LOW-VALUES"))
@@ -370,7 +375,7 @@ def random_strings(rng: random.Random) -> str:
         if x < .4:
             return f"{item()} {rng.choice(('=', '=', 'NOT =', '<', '>'))} {rng.choice((*words, item()))}"
         if x < .8:
-            return f"FUNCTION LENGTH({item()}) {rng.choice(('=', '>', '<'))} " \
+            return f"{length(item())} {rng.choice(('=', '>', '<'))} " \
                    f"{rng.choice(('0', '1', '2', 'L', 'N'))}"
         return f"{rng.choice(('A', 'B (1:L)', 'OUT (I:2)'))} IS NUMERIC"
 
@@ -389,7 +394,7 @@ def random_strings(rng: random.Random) -> str:
         if x < .6:
             return f"MOVE {item()} TO {rng.choice(('A', 'B', 'OUT', 'TT (I)', 'GA'))}"
         if x < .7:
-            return f"COMPUTE {rng.choice(('N', 'L', 'I'))} = FUNCTION LENGTH({item()}){rng.choice(('', ' + 1'))}"
+            return f"COMPUTE {rng.choice(('N', 'L', 'I'))} = {length(item())}{rng.choice(('', ' + 1'))}"
         if x < .75:
             return f"MOVE LENGTH OF {rng.choice(('A', 'GA', 'N', 'TT', 'L'))} TO N"
         if x < .8:
@@ -754,7 +759,10 @@ def one_java_steps(seed, rows, make=random_java_steps):
         jv, cases = java.Interp(src), _cases(prog, rows, seed)
         mine = [check.trace_java(prog, jv, *c) for c in cases]
         # A real run of an endless loop would not come back.
-        cases, mine = zip(*[x for x in zip(cases, mine) if x[1][-1][0] != "endless"])
+        ends = [x for x in zip(cases, mine) if x[1][-1][0] != "endless"]
+        if not ends:
+            return "unsupported", "no run that ends"
+        cases, mine = zip(*ends)
         real = [(row, check.whole_answers(got, a)) for (row, a), got in zip(cases, mine)]
         status = _compare_runs(src, real, mine, runtime.trace_java(prog, src, real))
         if status[0] == "disagree":

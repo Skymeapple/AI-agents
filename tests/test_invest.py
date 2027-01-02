@@ -460,6 +460,26 @@ def test_the_sampling_interval_narrows_with_more_draws():
     assert width(40_000) < 0.6 * width(5_000)
 
 
+@pytest.mark.parametrize(
+    "p, z",
+    [(0.98, 2.053749), (0.99, 2.326348), (0.995, 2.575829), (0.999, 3.090232)],
+)
+def test_upper_tail_normal_quantiles_match_published_values(p, z):
+    """Standard normal table values, all above the 0.97575 tail cutoff."""
+    from sciscout.invest.engine import _normal_quantile
+
+    assert _normal_quantile(p) == pytest.approx(z, abs=1e-5)
+
+
+@pytest.mark.parametrize("tail", [0.02, 0.005, 0.0005])
+def test_normal_quantile_tails_are_symmetric(tail):
+    from sciscout.invest.engine import _normal_quantile
+
+    lower = _normal_quantile(tail)
+    assert lower < 0
+    assert _normal_quantile(1 - tail) == pytest.approx(-lower, abs=1e-9)
+
+
 def test_tail_concentration_reports_how_much_the_mean_leans_on_the_tail():
     result = run()
     assert 0.01 < result.tail_concentration(0.01) < 1.0

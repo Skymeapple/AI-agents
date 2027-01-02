@@ -42,7 +42,7 @@ theorem liouville_volume {H : Phase ι → ℝ} {Ω : Set (Phase ι)} (hΩ : IsO
   simp only [(liouville_theorem hΩ hH hΦ (hSΩ hx) (ht x hx)).2, abs_one, ENNReal.ofReal_one]
 
 /-- Liouville's theorem for densities: a density `ρ` transported by the flow, `ρ_t (Φ_t x) = ρ x`, has the same integral over `Φ_t(S)`
-as the initial density over `S`, so that the phase space density is constant along the trajectories. -/
+as the initial density over `S`, hence the density that is constant along the trajectories is the one carried by the flow. -/
 theorem liouville_density {H : Phase ι → ℝ} {Ω : Set (Phase ι)} (hΩ : IsOpen Ω) (hH : ContDiffOn ℝ 2 H Ω)
     {I : Phase ι → Set ℝ} {Φ : Phase ι → ℝ → Phase ι} (hΦ : ∀ x ∈ Ω, AMax (field H) Ω 0 x (I x) (Φ x))
     {t : ℝ} {S : Set (Phase ι)} (hS : MeasurableSet S) (hSΩ : S ⊆ Ω) (ht : ∀ x ∈ S, t ∈ I x) (ρt : Phase ι → ℝ) :

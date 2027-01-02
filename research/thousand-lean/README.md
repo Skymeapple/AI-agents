@@ -14,11 +14,11 @@ neither a declaration nor an external link. This project works them off.
   propext, Classical.choice and Quot.sound are allowed as assumptions.
 
 State after the first two batches (the third is in progress):
-408 of the 949 entries are complete (383 proved here, 25 found in Mathlib) and 5 are partial, with 732
+410 of the 949 entries are complete (385 proved here, 25 found in Mathlib) and 3 are partial, with 737
 audited declarations. An independent AI review found one wrong definition (a "square" that allowed a folded
 figure), which is corrected, and readings that were too narrow, which are marked `partial` or completed. The
 same review covered the 52 entries of `triaged.csv`, which match titles with existing declarations.
-The new proofs for Noether, Liouville (mechanics), Hilbert–Schmidt and Fredholm in `triaged.csv` are not reviewed yet.
+The new proofs for Hurwitz (number theory) and arbitrage-free pricing in `triaged.csv` are not reviewed yet.
 
 The list gives titles only. Which statement a title stands for is our reading, given in the docstring and the note.
 The statements are written and reviewed by AI agents; no human expert has checked them.

@@ -217,7 +217,9 @@ def FieldEquation (L : (ι → ℝ) × E × (ι → E) → ℝ) (φ : (ι → �
 /-- Q578555, **Noether's theorem** for fields: let `φ` solve the Euler-Lagrange equations of the Lagrangian density `L(x, φ, ∂φ)` on the open
 set `Ω` of `ℝ^ι`, and let `Φ(ε, x)` be a `C²` family of fields with `Φ(0, ·) = φ` and with the variation `η = ∂Φ/∂ε` at `ε = 0`, under which the
 Lagrangian density changes in first order by a divergence: `d/dε L(x, Φ_ε, ∂Φ_ε) = ∑ ∂_μ f^μ` at `ε = 0`. Then the current
-`j^μ = ∂L/∂(∂_μ φ) · η - f^μ` is conserved: `∑ ∂_μ j^μ = 0` in `Ω`. -/
+`j^μ = ∂L/∂(∂_μ φ) · η - f^μ` is conserved: `∑ ∂_μ j^μ = 0` in `Ω`. The divergence condition is required for the given `φ` only, which is
+weaker than a symmetry of `L`; on a solution it always holds with `f^μ = ∂L/∂(∂_μ φ) · η`, which gives the current `0`. The theorem has
+content if `f` is known from a symmetry of `L`, as in `energy_momentum`. -/
 theorem noether_field {Ω : Set (ι → ℝ)} (hΩ : IsOpen Ω) {L : (ι → ℝ) × E × (ι → E) → ℝ} (hL : Differentiable ℝ L)
     {φ : (ι → ℝ) → E} (hφ : ∀ x ∈ Ω, FieldEquation L φ x) {W : Set (ℝ × (ι → ℝ))} (hW : IsOpen W) (hΩW : ∀ x ∈ Ω, ((0 : ℝ), x) ∈ W)
     {Φ : ℝ × (ι → ℝ) → E} (hΦ : ContDiffOn ℝ 2 Φ W) (hΦ0 : ∀ x ∈ Ω, Φ (0, x) = φ x) {f : ι → (ι → ℝ) → ℝ}
@@ -284,6 +286,60 @@ theorem noether_field {Ω : Set (ι → ℝ)} (hΩ : IsOpen Ω) {L : (ι → ℝ
   simp only [hj]
   rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← hsymm x hx, hvar, hsplit, ← hel, _root_.sum_apply]
   ring
+
+/-- Q578555, an instance of `noether_field`: if the Lagrangian density does not depend explicitly on `x`, then along `C²` solutions the
+canonical energy-momentum tensor `∂L/∂(∂_μ φ) · ∂_ν φ - δ_μν L` is conserved (symmetry under translations of space-time). -/
+theorem energy_momentum {ι E : Type*} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {Ω : Set (ι → ℝ)} (hΩ : IsOpen Ω) {L : E × (ι → E) → ℝ} (hL : Differentiable ℝ L)
+    {φ : (ι → ℝ) → E} (hφ2 : ContDiffOn ℝ 2 φ Ω) (hφ : ∀ x ∈ Ω, FieldEquation (fun z => L z.2) φ x)
+    (ν : ι) {x : ι → ℝ} (hx : x ∈ Ω) :
+    ∑ μ, grad (fun x => dgrad (fun z => L z.2) μ (jet φ x) (grad φ x ν) - if μ = ν then L (φ x, grad φ x) else 0) x μ = 0 := by
+  have hc : Continuous fun p : ℝ × (ι → ℝ) => p.2 + p.1 • (Pi.single ν 1 : ι → ℝ) := by fun_prop
+  have hdφ : ∀ y ∈ Ω, DifferentiableAt ℝ φ y := fun y hy =>
+    (hφ2.differentiableOn (by norm_num)).differentiableAt (hΩ.mem_nhds hy)
+  have hdL : ∀ y ∈ Ω, DifferentiableAt ℝ (fun x => L (φ x, grad φ x)) y := fun y hy => by
+    have h1 : DifferentiableAt ℝ (fderiv ℝ φ) y :=
+      ((hφ2.fderiv_of_isOpen (m := 1) hΩ (by norm_num)).differentiableOn one_ne_zero).differentiableAt (hΩ.mem_nhds hy)
+    have h2 : DifferentiableAt ℝ (grad φ) y := differentiableAt_pi.2 fun μ => h1.clm_apply (differentiableAt_const _)
+    exact (hL _).comp y ((hdφ y hy).prodMk h2)
+  have hline : ∀ y : ι → ℝ, HasDerivAt (fun ε : ℝ => y + ε • (Pi.single ν 1 : ι → ℝ)) (Pi.single ν 1) 0 := fun y => by
+    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (Pi.single ν 1 : ι → ℝ)).const_add y
+  have hη : ∀ y ∈ Ω, deriv (fun ε : ℝ => φ (y + ε • (Pi.single ν 1 : ι → ℝ))) 0 = grad φ y ν := fun y hy => by
+    have h := HasFDerivAt.comp_hasDerivAt (f := fun ε : ℝ => y + ε • (Pi.single ν 1 : ι → ℝ)) (0 : ℝ)
+      (by simpa using (hdφ y hy).hasFDerivAt) (hline y)
+    exact h.deriv
+  have key := noether_field (L := fun z => L z.2) (Φ := fun p => φ (p.2 + p.1 • (Pi.single ν 1 : ι → ℝ)))
+    (f := fun μ x => if μ = ν then L (φ x, grad φ x) else 0) hΩ (hL.comp differentiable_snd) hφ (hΩ.preimage hc)
+    (fun x hx => by simpa using hx)
+    (hφ2.comp (by fun_prop) fun _ h => h) (fun x _ => by simp)
+    (fun μ y hy => by
+      by_cases h : μ = ν
+      · simpa [h] using (hdL y hy).differentiableWithinAt
+      · simp only [h, ite_false]; exact differentiableWithinAt_const _)
+    (fun y hy => by
+      have h1 : (fun ε : ℝ => L (jet (fun z => φ (z + ε • (Pi.single ν 1 : ι → ℝ))) y).2) =
+          fun ε : ℝ => (fun x => L (φ x, grad φ x)) (y + ε • (Pi.single ν 1 : ι → ℝ)) := by
+        funext ε
+        have : grad (fun z => φ (z + ε • (Pi.single ν 1 : ι → ℝ))) y = grad φ (y + ε • (Pi.single ν 1 : ι → ℝ)) := by
+          funext μ; rw [grad, fderiv_comp_add_right]; rfl
+        simp only [jet, this]
+      have h2 := HasFDerivAt.comp_hasDerivAt (f := fun ε : ℝ => y + ε • (Pi.single ν 1 : ι → ℝ)) (0 : ℝ)
+        (by simpa using (hdL y hy).hasFDerivAt) (hline y)
+      change deriv (fun ε : ℝ => L (jet (fun z => φ (z + ε • (Pi.single ν 1 : ι → ℝ))) y).2) 0 = _
+      rw [h1]
+      refine h2.deriv.trans ?_
+      rw [Finset.sum_eq_single ν]
+      · simp [grad]
+      · intro μ _ h; simp [grad, h]
+      · simp) hx
+  refine Eq.trans ?_ key
+  refine Finset.sum_congr rfl fun μ _ => ?_
+  have : (fun x => dgrad (fun z : (ι → ℝ) × E × (ι → E) => L z.2) μ (jet φ x) (grad φ x ν) - if μ = ν then L (φ x, grad φ x) else 0) =ᶠ[𝓝 x]
+      fun x => dgrad (fun z : (ι → ℝ) × E × (ι → E) => L z.2) μ (jet φ x) (deriv (fun ε : ℝ => φ (x + ε • (Pi.single ν 1 : ι → ℝ))) 0) -
+        if μ = ν then L (φ x, grad φ x) else 0 := by
+    filter_upwards [hΩ.mem_nhds hx] with y hy
+    rw [hη y hy]
+  exact congrArg (fun A : (ι → ℝ) →L[ℝ] ℝ => A (Pi.single μ 1)) this.fderiv_eq
 
 end Fields
 

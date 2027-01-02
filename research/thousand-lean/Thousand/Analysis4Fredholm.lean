@@ -2,7 +2,7 @@ import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Thousand.Analysis2Atkinson
+import Thousand.Analysis2AnalyticFredholm
 
 /-! # Fredholm's theorem -/
 
@@ -67,6 +67,40 @@ theorem fredholm_compact {K : E →L[𝕜] E} (hK : IsCompactOperator K) {c : �
     haveI := hF.finite_coker
     haveI : CompleteSpace (1 - c⁻¹ • K).range := hF.isClosed_range.completeSpace_coe
     exact (Submodule.quotientEquivOfIsCompl _ _ (Submodule.isCompl_orthogonal _)).finiteDimensional
+
+/-- The index of `1 - K` is zero for a compact operator `K`. -/
+lemma finrank_ker_eq {K : E →L[𝕜] E} (hK : IsCompactOperator K) :
+    Module.finrank 𝕜 (1 - K).ker = Module.finrank 𝕜 (E ⧸ (1 - K).range) := by
+  have hF : ∀ t : 𝕜, (1 - t • K).IsFredholm := fun t => Thousand.Atkinson.isFredholm_one_sub (hK.smul t)
+  have hc : Continuous fun t : 𝕜 => (1 - t • K).index := by
+    refine continuous_iff_continuousAt.2 fun t => ?_
+    exact ContinuousAt.comp (f := fun t : 𝕜 => 1 - t • K) (hF t).index_continuousAt
+      (continuous_const.sub (continuous_id.smul continuous_const)).continuousAt
+  have h1 := (convex_univ (𝕜 := ℝ) (E := 𝕜)).isPreconnected.constant hc.continuousOn (mem_univ (1 : 𝕜)) (mem_univ 0)
+  have h2 : (1 - (0 : 𝕜) • K).index = 0 := by
+    rw [zero_smul, sub_zero]; exact LinearMap.index_id
+  simp only [h2, one_smul] at h1
+  exact_mod_cast sub_eq_zero.1 h1
+
+/-- Q3984069, **Fredholm's theorem**, the number of solutions: for a compact operator `K` on a real or complex Hilbert space and `c ≠ 0`
+the homogeneous equation `(c - K) x = 0` and the homogeneous adjoint equation `(conj c - K*) y = 0` have the same finite number of
+linearly independent solutions. -/
+theorem same_dimension {K : E →L[𝕜] E} (hK : IsCompactOperator K) {c : 𝕜} (hc : c ≠ 0) :
+    FiniteDimensional 𝕜 (c • (1 : E →L[𝕜] E) - K).ker ∧
+    Module.finrank 𝕜 (c • (1 : E →L[𝕜] E) - K).ker = Module.finrank 𝕜 (conj c • (1 : E →L[𝕜] E) - K.adjoint).ker := by
+  have hK' : IsCompactOperator (c⁻¹ • K) := hK.smul c⁻¹
+  have hF := Thousand.Atkinson.isFredholm_one_sub hK'
+  have hcK : c • (1 - c⁻¹ • K) = c • (1 : E →L[𝕜] E) - K := by rw [smul_sub, smul_inv_smul₀ hc]
+  have hr : (c • (1 : E →L[𝕜] E) - K).range = (1 - c⁻¹ • K).range := by
+    rw [← hcK]; exact LinearMap.range_smul _ _ hc
+  have hk : (c • (1 : E →L[𝕜] E) - K).ker = (1 - c⁻¹ • K).ker := by
+    rw [← hcK]; exact LinearMap.ker_smul _ _ hc
+  have hadj : (c • (1 : E →L[𝕜] E) - K).adjoint = conj c • (1 : E →L[𝕜] E) - K.adjoint := by
+    rw [map_sub, map_smulₛₗ]; congr 2; exact ContinuousLinearMap.adjoint_id
+  have : CompleteSpace (1 - c⁻¹ • K).range := hF.isClosed_range.completeSpace_coe
+  refine ⟨by rw [hk]; exact hF.finite_ker, ?_⟩
+  rw [← hadj, ← ContinuousLinearMap.orthogonal_range, hr, hk, finrank_ker_eq hK']
+  exact (Submodule.quotientEquivOfIsCompl _ _ (Submodule.isCompl_orthogonal _)).finrank_eq
 
 end Abstract
 
@@ -352,6 +386,14 @@ theorem fredholm_integral (hK : MemLp K 2 (μ.prod μ)) {c : 𝕜} (hc : c ≠ 0
     rw [hx]
   · filter_upwards [h, hψ.coeFn_toLp] with x a1 a2
     rw [a2, hcongr _ hψ.coeFn_toLp, a1]
+
+/-- Q3984069: the homogeneous integral equation with a square integrable kernel and its adjoint have the same finite number of linearly
+independent solutions in `L²`. -/
+theorem same_dimension_integral (K : Lp 𝕜 2 (μ.prod μ)) {c : 𝕜} (hc : c ≠ 0) :
+    FiniteDimensional 𝕜 (c • (1 : Lp 𝕜 2 μ →L[𝕜] Lp 𝕜 2 μ) - intOp K).ker ∧
+    Module.finrank 𝕜 (c • (1 : Lp 𝕜 2 μ →L[𝕜] Lp 𝕜 2 μ) - intOp K).ker =
+      Module.finrank 𝕜 (conj c • (1 : Lp 𝕜 2 μ →L[𝕜] Lp 𝕜 2 μ) - (intOp K).adjoint).ker :=
+  same_dimension (isCompactOperator_intOp K) hc
 
 end Kernel
 

@@ -1,0 +1,167 @@
+# The standard genetic code is average-case optimised and worst-case mediocre
+
+Date: 2027-01-02. Code and archived output: `research/gcode-tail/`.
+
+Tags used below: `[SOURCED]` = value from a named reference, loaded from a
+package rather than typed; `[OBSERVED]` = computed here from data in this repo's
+sense of the word; `[ASSUMED]` = a judgement call, rationale stated;
+`[LIT]` = claim attributed to a paper found by literature search.
+
+## Question
+
+Since Woese (1965) and Haig & Hurst (1991) the structure of the standard
+genetic code (SGC) has been read as minimising the **average** physicochemical
+damage of single-nucleotide substitutions. Textbook accounts, and a recent
+explicit hypothesis, instead emphasise avoidance of **catastrophic** errors.
+
+> **Conditional on how extreme the SGC is on the mean damage of single-nucleotide
+> substitutions, is it also extreme in the tail of that damage distribution?**
+
+The prediction and the pass/fail criteria were written down before any result
+was computed: `research/gcode-tail/PREREGISTRATION.md`.
+
+## Answer
+
+No — and the deviation has a sign. Under rulers that are independent of the
+code, the SGC is in the top ~0.3–0.5% of block-preserving random codes on mean
+damage, but sits at the **median** on per-site worst-case damage, and is beaten
+on worst-case by 96–100% of the random codes that match its own mean.
+
+`[OBSERVED]` N = 10^6 random codes, Freeland–Hurst "Space 0" null (the 20 amino
+acids permuted over the SGC's 20 codon blocks, stops fixed), sense-to-sense
+substitutions, uniform weighting. `cmax` = mean over the 61 sense codons of the
+largest damage among that codon's single-nucleotide sense neighbours.
+Band = random codes whose mean damage is within ±2% of the SGC's.
+
+| amino-acid distance | mean rank | `cmax` rank | band n | band codes with **better** worst case | SGC `cmax` vs band median |
+|---|---|---|---|---|---|
+| Kyte–Doolittle hydropathy | 3.10e-03 | 0.488 | 4267 | **99.39%** | 6.321 vs 5.572 |
+| side-chain composition + charge | 5.15e-03 | 0.734 | 12018 | **100.00%** | 3.459 vs 3.089 |
+| Risler 1988 (structure) | 3.97e-04 | 0.022 | 944 | **96.19%** | 2.849 vs 2.734 |
+| McLachlan 1971 (chemical) | 0.00e+00 | 0.000 | 0 | not testable | — |
+
+Direction is the same under the two nulls that let stop codons move, and whether
+or not nonsense substitutions are scored (`research/gcode-tail/out/`).
+
+### The finding does not rest on a forced trade-off
+
+`[OBSERVED]` A code annealed to minimise **mean** damage also lands at
+`cmax` rank 0.0000 — in every metric and every null tested. So in this code
+space there is no mean/worst-case trade-off to pay for: the mean-optimal code is
+also worst-case-optimal. The SGC's residual sub-optimality is therefore
+concentrated almost entirely in the worst case, not spread across it.
+
+That is the substance of the result. Novozhilov, Wolf & Koonin (2007) `[LIT]`
+showed the SGC is "about half way" up a typical optimisation path. This says
+*which coordinate the missing half lives in*.
+
+### But the deficit is carried by one or two residues, not by the architecture
+
+`[OBSERVED]` Leave-one-amino-acid-out: bar each amino acid in turn from ever
+being the worst-case culprit, keep the mean statistic unchanged, redo the
+band-matched test (`jackknife.py`, 300k codes per bar, `out/jackknife.txt`).
+
+| barred | Kyte–Doolittle | composition |
+|---|---|---|
+| **Leu** | **0.177** | 0.980 |
+| **Arg** | 0.721 | **0.117** |
+| Ile | 0.908 | 1.000 |
+| Ser | 0.943 | 0.970 |
+| Gly | 0.991 | 0.951 |
+| other 15 | 0.986 – 1.000 | 0.987 – 1.000 |
+
+Barring Leu under hydropathy, or Arg under composition, collapses the effect
+from ~0.99 to ~0.12–0.18; every other residue leaves it ≥0.90. So the SGC's
+excess worst-case damage is **localised to the placement of one or two amino
+acids**, and which one depends on the ruler. Both are the residues involved in
+the worst substitutions above, and both reach hydrophobic blocks by the same
+second-position U↔G step (CUN↔CGN, AUA↔AGA).
+
+This was the adversarial review's main objection and it is substantially
+upheld. The band-matched numbers above are still facts about the code, but
+"the code's residual sub-optimality is concentrated in the worst case" must be
+read as "…and that concentration is itself carried by Arg, and under hydropathy
+Leu", not as a diffuse architectural property. The question that replaces it:
+**is the worst-case deficit of the code entirely the price of where Arg sits?**
+Arg's codon allocation is already the standing exception in biosynthetic and
+coevolution accounts of code expansion `[LIT]`, which makes this testable
+against the late-addition hypothesis rather than merely suggestive.
+
+### What the worst cases actually are
+
+`[OBSERVED]` Under Kyte–Doolittle, the SGC's largest single-nucleotide damages:
+
+| substitution | |ΔKD| |
+|---|---|
+| `ATA` Ile ↔ `AGA` Arg | 9.0 |
+| `AAA` Lys → `ATA` Ile | 8.4 |
+| `CTN` Leu → `CGN` Arg | 8.3 |
+
+The Leu/Arg case is systematic, not incidental: it is the whole second-position
+U↔G step between the CUN and CGN blocks. Also `[OBSERVED]`: **0 of 61** sense
+codons have a fully synonymous neighbourhood, so degeneracy protects no codon
+completely.
+
+## What this contradicts
+
+- `[LIT]` Nonacs & Nonacs 2025, *J Mol Evol* 94(1):164–176, "Avoiding
+  Catastrophic Mutations Accurately Predicts Amino Acid to Codon Pairing"
+  (PMID 41420685), argues that minimising catastrophic mutations set the
+  codon assignments. Their cost is a **network-wide sum** with catastrophic
+  classes weighted high — i.e. still a mean. On a statistic that isolates the
+  tail from the mean, the SGC goes the other way.
+- The textbook reading that the code's structure buffers the *most* damaging
+  substitutions. On these rulers it does not, beyond what its average-case
+  optimality already implies.
+
+It is consistent with selection on average error load alone, and with the
+frozen-accident component of Koonin & Novozhilov's `[LIT]` synthesis.
+
+## Limits — read before using this
+
+1. **The field-standard ruler was not tested.** Woese's polar requirement is the
+   scale on which the "one in a million" result rests. Its values could not be
+   obtained with provenance in this session (genome.jp blocked by network
+   policy; search returned no table), so it was **not used** rather than typed
+   from memory. Haig & Hurst `[LIT]` already showed the answer flips between
+   polar requirement and charge, so this gap is material.
+2. **No mistranslation weighting.** Freeland & Hurst's 1-in-10^6 headline
+   `[LIT]` depends on weighting errors by known mistranslation bias. This
+   analysis weights all 549 substitutions equally. Adding transition/
+   transversion and codon-position weights could move the conditional picture
+   and is the first thing to do next.
+3. **One bug was found and fixed.** The first jackknife run barred residues with
+   `-inf`, which made `cmax` degenerate (every code scored `-inf`) and returned
+   a uniform, meaningless 0.0000. Masking with `0.0` is correct and is what the
+   table above reports. Anyone rerunning this should check that the barred
+   table is *not* constant across residues.
+4. **`cmax` is one operationalisation of "tail".** The alternative tested here,
+   `F90` (fraction of substitutions above a code-independent damage threshold),
+   agrees under two metrics (0.81, 0.998) and not under a third (0.43). Only
+   `cmax` was consistent. A tail statistic whose behaviour does not depend on
+   the choice is still needed.
+5. **Risler 1988 may be circular**, being derived from substitutions observed in
+   structural alignments (Di Giulio 2001; Knight, per reviewer comment in
+   Novozhilov et al.) `[LIT]`. PAM, BLOSUM, GONNET, DAYHOFF, BENNER and the
+   GENETIC matrix were excluded for the same reason. Note that the two rulers
+   most likely to be contaminated by observed substitution data (Risler,
+   McLachlan) are exactly the two that make the SGC look *best*.
+6. `[ASSUMED]` Net charge of His taken as 0 at pH 7.4.
+7. The Space 0 null cannot test stop-codon placement at all, because it holds
+   stops fixed. The mobile-stop null added here is a partial fix, not a
+   validated one.
+
+## This is not a solved Nobel-level question
+
+"Why this code table" remains open. What is here is one falsifiable,
+reproducible, scope-limited finding bearing on it, with its pre-registration,
+its failed checks and its blocked inputs on the record.
+
+## Reproduce
+
+```bash
+pip install biopython numpy   # NOT added to this project's dependencies
+cd research/gcode-tail && python3 -I diag.py      # ~3 min, seeded, exact
+cd research/gcode-tail && python3 -I run2.py 50000 200000
+cd research/gcode-tail && python3 -I jackknife.py  # ~6 min
+```

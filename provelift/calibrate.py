@@ -337,6 +337,181 @@ SUB-X.
 """
 
 
+def random_strings(rng: random.Random) -> str:
+    """STRING, and the FUNCTIONs on text, over items that hold padded words."""
+    a, b, c = rng.randint(1, 6), rng.randint(2, 7), rng.randint(4, 14)
+    words = ['"A B"', '" ab"', '"  Az  "', '"A"', '"x-Y "', '"z{`@["', "SPACES", '"12"']
+    sizes = {"A": a, "B": b, "OUT": c}
+
+    def item():
+        x = rng.random()
+        if x < .45:
+            return rng.choice(("A", "B", "B", "OUT", "GA", "TT (1)", "TT (I)"))
+        if x < .6:
+            return f"FUNCTION TRIM({rng.choice(('A', 'B', 'GA', 'OUT', 'TT (I)'))}" \
+                   f"{rng.choice(('', '', ' TRAILING', ' LEADING'))})"
+        if x < .7:
+            return f"FUNCTION {rng.choice(('UPPER', 'LOWER'))}-CASE({item()})"
+        if x < .85:
+            n = rng.choice(("A", "B", "OUT"))
+            return f"{n} ({rng.choice(('1', '1', 'I', str(rng.randint(1, sizes[n]))))}:" \
+                   f"{rng.choice(('', '1', 'I', 'L', 'L'))})"
+        return rng.choice(("N", "SN", "I"))
+
+    def piece():
+        x = rng.random()
+        by = rng.choice(("SIZE", "SIZE", "SIZE", "SPACE", '"  "', '"A"', "B", "LOW-VALUES"))
+        e = rng.choice((*words, '"-"', "0", "17")) if x < .3 else item()
+        more = f" {rng.choice((*words, 'N'))}" if x > .8 else ""
+        return f"{e}{more} DELIMITED BY {by}"
+
+    def cond():
+        x = rng.random()
+        if x < .4:
+            return f"{item()} {rng.choice(('=', '=', 'NOT =', '<', '>'))} {rng.choice((*words, item()))}"
+        if x < .8:
+            return f"FUNCTION LENGTH({item()}) {rng.choice(('=', '>', '<'))} " \
+                   f"{rng.choice(('0', '1', '2', 'L', 'N'))}"
+        return f"{rng.choice(('A', 'B (1:L)', 'OUT (I:2)'))} IS NUMERIC"
+
+    def stmt(d=0):
+        x = rng.random()
+        if x < .4:
+            to = rng.choice(("OUT", "OUT", "B", "TT (2)", "OUT (2:3)", "GB", "VB"))
+            at = " WITH POINTER P" if rng.random() < .3 else ""
+            bad = f" ON OVERFLOW {stmt(d + 1)}" if rng.random() < .3 and d < 2 else ""
+            good = f" NOT ON OVERFLOW {stmt(d + 1)}" if bad and rng.random() < .5 else ""
+            own = {"GB": "OUT", "VB": "B"}.get(to, to.split()[0])
+            parts = own  # an item that shares storage with the target is declined
+            while re.search(rf"(?<![\w\"-]){own}(?![\w-])", parts):
+                parts = " ".join(piece() for _ in range(rng.randint(1, 4)))
+            return f"STRING {parts} INTO {to}{at}{bad}{good} END-STRING"
+        if x < .6:
+            return f"MOVE {item()} TO {rng.choice(('A', 'B', 'OUT', 'TT (I)', 'GA'))}"
+        if x < .7:
+            return f"COMPUTE {rng.choice(('N', 'L', 'I'))} = FUNCTION LENGTH({item()}){rng.choice(('', ' + 1'))}"
+        if x < .75:
+            return f"MOVE LENGTH OF {rng.choice(('A', 'GA', 'N', 'TT', 'L'))} TO N"
+        if x < .8:
+            return f"MOVE {rng.choice((1, 1, 2, c, c + 1, 0))} TO P"
+        return "CONTINUE" if d > 1 else \
+            f"IF {cond()} {stmt(d + 1)} ELSE {stmt(d + 1)} END-IF"
+
+    body = "\n".join(textwrap.fill(stmt(), 90, break_long_words=False, break_on_hyphens=False)
+                     for _ in range(rng.randint(2, 5)))
+    return f"""IDENTIFICATION DIVISION.
+PROGRAM-ID. FS IS INITIAL.
+DATA DIVISION.
+LINKAGE SECTION.
+01 REC.
+   05 GA.
+      10 A PIC X({a}).
+      10 N PIC 9(3).
+   05 B PIC X({b}).
+   05 BV REDEFINES B.
+      10 VA PIC X.
+      10 VB PIC X({b - 1}).
+   05 GB.
+      10 OUT PIC X({c}).
+   05 TT PIC X(3) OCCURS 2 TIMES.
+   05 SN PIC S9(3).
+   05 I PIC 9.
+   05 L PIC 9(2).
+   05 P PIC 9(2).
+PROCEDURE DIVISION USING REC.
+MAIN-PARA.
+    IF I < 1 OR > 2 MOVE 1 TO I END-IF
+    MOVE {rng.choice((1, 1, 3))} TO P
+{body}
+    GOBACK.
+"""
+
+
+def random_java_strings(rng: random.Random) -> str:
+    """Strings whose length depends on the data, and chars."""
+    def text(d=0):
+        x = rng.random()
+        if x < .3 or d > 2:
+            return rng.choice(("r.s", "r.t[0]", "r.t[1]", '" A "', '"b"', '""', "w"))
+        if x < .5:
+            return f"{text(d + 1)}{rng.choice(('.strip()', '.trim()', '.stripTrailing()', '.stripLeading()'))}"
+        if x < .65:
+            return f"({text(d + 1)} + {rng.choice((text(d + 1), char()))})"
+        if x < .75:
+            return f"cut({text(d + 1)}, {number()}, {number()})"
+        if x < .8:
+            return f'String.format("%-{rng.choice((1, 3, 6))}s", {text(d + 1)})'
+        if x < .85:
+            return f'"{rng.choice(("x", "- "))}".repeat({number()})'
+        if x < .9:
+            return f"{rng.choice(('String.valueOf', 'Character.toString'))}({char()})"
+        return rng.choice((f"up({text(d + 1)})", f"end({text(d + 1)})",
+                           f"({cond()} ? {text(d + 1)} : {text(d + 1)})"))
+
+    def char():
+        return rng.choice(("'a'", "' '", "c", "c", "r.s.charAt(1)", f"r.s.charAt({number()} % 4)"))
+
+    def number():
+        return rng.choice(("0", "1", "2", "i", "w.length()", "r.k.intValue()", f"len({text(3)})",
+                           "r.s.indexOf(' ') + 1", 'r.s.indexOf("A") + 1'))
+
+    def cond():
+        return rng.choice((
+            f"{text(3)}.equals({text(2)})", f"{text(2)}.isEmpty()", f"{text(2)}.isBlank()",
+            f"{char()} {rng.choice(('==', '!=', '<', '>='))} {char()}", f"{number()} < {number()}",
+            f'{text(2)}.startsWith("A")', f'{text(2)}.matches("[0-9]{rng.choice("+*")}")'))
+
+    def stmt(d=0):
+        x = rng.random()
+        if x < .3:
+            return f'r.s = ({text()} + "    ").substring(0, 4);'
+        if x < .4:
+            return f'r.t[{rng.randint(0, 2)}] = String.format("%-2s", {text()}).substring(0, 2);'
+        if x < .6:
+            return f"w = cut({text()}, 0, 9);"
+        if x < .7:
+            return f"c = {char()};"
+        if x < .8:
+            return f"i = {rng.choice((number(), 'c - 30', 'c / 9'))};"
+        if x < .85:
+            return "r.n = new BigDecimal(c + w.length());"
+        return f"if ({cond()}) {{ {stmt(d + 1)} }} else {{ {stmt(d + 1)} }}" if d < 2 else "i++;"
+
+    body = "\n    ".join(stmt() for _ in range(rng.randint(2, 6)))
+    return f"""import java.math.BigDecimal;
+class T {{
+  static int len(String x) {{
+    return x.length();
+  }}
+  static String cut(String x, int from, int to) {{
+    int b = to < 0 ? 0 : to > x.length() ? x.length() : to;
+    return x.substring(from < 0 ? 0 : from > b ? b : from, b);
+  }}
+  static String end(String x) {{
+    int n = x.length();
+    while (n > 0 && x.charAt(n - 1) == ' ') {{
+      n--;
+    }}
+    return x.substring(0, n);
+  }}
+  static String up(String x) {{
+    String out = "";
+    for (int j = 0; j < x.length(); j++) {{
+      char a = x.charAt(j);
+      out = out + (a >= 'a' && a <= 'z' ? (char) (a - 32) : a);
+    }}
+    return out;
+  }}
+  static void run(Rec r) {{
+    int i = 0;
+    char c = r.s.charAt(0);
+    String w = "A";
+    {body}
+  }}
+}}
+"""
+
+
 def random_java_text(rng: random.Random) -> str:
     """Strings and arrays over the record of JAVA_TEXT_SHAPE."""
     def idx():
@@ -505,6 +680,17 @@ def one_java_text(seed, rows):
     return one_java(seed, rows, random_java_text, JAVA_TEXT_SHAPE)
 
 
+def one_strings(seed, rows):
+    status = one_cobol(seed, rows, random_strings)
+    return status if status[0] != "agree" else one_symbolic(seed, rows, random_strings)
+
+
+def one_java_strings(seed, rows):
+    status = one_java(seed, rows, random_java_strings, JAVA_TEXT_SHAPE)
+    return status if status[0] != "agree" else \
+        one_symbolic_java(seed, rows, random_java_strings)
+
+
 def one_java(seed, rows, make=random_java, shape=JAVA_SHAPE):
     src = make(random.Random(seed))
     prog = cobol.parse(shape)
@@ -629,8 +815,8 @@ def one_symbolic(seed, rows, make=random_records):
     return _compare(src, data, mine, _at(prog, want, undef, syms, data))
 
 
-def one_symbolic_java(seed, rows):
-    src, prog = random_java_text(random.Random(seed)), cobol.parse(JAVA_TEXT_SHAPE)
+def one_symbolic_java(seed, rows, make=random_java_text):
+    src, prog = make(random.Random(seed)), cobol.parse(JAVA_TEXT_SHAPE)
     data = check.sample(prog, rows, random.Random(seed))
     try:
         jv = java.Interp(src)
@@ -677,7 +863,8 @@ def run(n, rows=200, seed=0, workers=4):
     with ProcessPoolExecutor(workers, get_context("spawn")) as ex:  # Z3 is not thread-safe
         for kind, fn in (("cobol", one_cobol), ("records", one_records), ("java", one_java),
                          ("java text", one_java_text), ("steps", one_steps),
-                         ("java steps", one_java_steps)):
+                         ("java steps", one_java_steps), ("strings", one_strings),
+                         ("java strings", one_java_strings)):
             res = list(ex.map(fn, range(seed, seed + n), repeat(rows)))
             out[kind] = {k: sum(r[0] == k for r in res)
                          for k in ("agree", "disagree", "unsupported")}

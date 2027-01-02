@@ -10,13 +10,13 @@ from dataclasses import dataclass
 
 from . import sem
 from .cobol import MAX_LOOP, MAX_PLACES, Halt, constant, merge, settle, stuck
-from .sem import UNSET, And, Not, Or, Txt, Unsupported, num
+from .sem import UNSET, And, Chr, Not, Or, Txt, Unsupported, Var, num
 
-TOKEN = re.compile(r"""\s*(?:(//[^\n]*|/\*.*?\*/)|("(?:[^"\\]|\\.)*")|(\d+[lL]?)(?![\w.])
+TOKEN = re.compile(r"""\s*(?:(//[^\n]*|/\*.*?\*/)|("(?:[^"\\]|\\.)*")|('(?:[^'\\]|\\[^u0-7]|\\[0-7]{1,3}|\\u+[0-9a-fA-F]{4})')|(\d+[lL]?)(?![\w.])
     |([A-Za-z_$][\w$]*)|(<=|>=|==|!=|&&|\|\||\+\+|--|\+=|-=|[-+*/%<>=!(){}\[\];,.?:&|@]))""",
                    re.X | re.S)
 MODES = {"DOWN", "UP", "FLOOR", "CEILING", "HALF_UP", "HALF_DOWN", "HALF_EVEN"}
-TYPES = {"BigDecimal", "int", "String", "boolean", "void", "Rec", "RoundingMode"}
+TYPES = {"BigDecimal", "int", "String", "boolean", "void", "Rec", "RoundingMode", "char"}
 INT = 2 ** 31
 
 
@@ -52,30 +52,37 @@ def tokenize(src):
         if not m:
             raise Unsupported(f"Java near {src[i:i+25].strip()!r}")
         i = m.end()
-        c, s, n, w, p = m.groups()
+        c, s, ch, n, w, p = m.groups()
         if c:
+            continue
+        if ch:
+            out.append(("chr", unescape(ch[1:-1], 39)))
             continue
         out.append(("str", s[1:-1]) if s else ("num", n) if n else ("w", w or p))
     return out
 
 
-def unescape(s):
-    """The characters of a string literal."""
+def unescape(s, quote=34):
+    """The characters of a string or char literal."""
     def one(m):
         if m[1]:
             code = int(m[1], 16)
-            if code and not 32 <= code <= 255:
+            # javac reads these before it looks for literals, so they would be
+            # a line end, the closing quote or a backslash of the source.
+            if code in (10, 13, quote, 92) or code > 255:
                 raise Unsupported(f"character {m[0]}")
             return chr(code)
-        if m[2] not in ("\\", '"', "'", "0"):
+        if m[2]:
+            return chr(int(m[2], 8))
+        if m[3] not in _ESCAPES:
             raise Unsupported(f"escape {m[0]}")
-        return "\0" if m[2] == "0" else m[2]
-    if re.search(r"\\0[0-7]", s):
-        raise Unsupported("octal escape")
-    out = re.sub(r"\\(?:u+([0-9a-fA-F]{4})|(.))", one, s)
-    if any(126 < ord(c) < 160 or ord(c) > 255 for c in out):
+        return _ESCAPES[m[3]]
+    if any(126 < ord(c) < 160 or ord(c) > 255 for c in s):
         raise Unsupported("a character outside Latin-1")
-    return out
+    return re.sub(r"\\(?:u+([0-9a-fA-F]{4})|([0-3]?[0-7]{1,2})|(.))", one, s)
+
+
+_ESCAPES = {"\\": "\\", '"': '"', "'": "'", "n": "\n", "t": "\t", "r": "\r", "b": "\b", "f": "\f"}
 
 
 class Parser:
@@ -231,6 +238,9 @@ class Parser:
         return e
 
     def unary(self):
+        if self.peek() == "(" and self.peek(1) in ("char", "int") and self.peek(2) == ")":
+            self.i += 3
+            return ("cast", self.peek(-2), self.unary())
         if self.take("!"):
             return ("!", self.unary())
         if self.take("-"):
@@ -261,6 +271,9 @@ class Parser:
         elif k == "str":
             self.i += 1
             e = ("str", unescape(t) if "\\d" not in t else t)
+        elif k == "chr":
+            self.i += 1
+            e = ("lit", Chr(num(ord(t))))
         elif self.take("true", "false"):
             e = ("lit", t == "true")
         elif self.take("new"):
@@ -383,12 +396,12 @@ class Interp:
         if self.target is not None:
             env = self.target.pop(0)[1]
         else:
-            env = {n: a for (_, n), a in zip(m.params, args)}
+            env = {n: self.typed(t, a) for (t, n), a in zip(m.params, args)}
             env.update({"$ret": False, "$brk": False, "$val": None})
         env = self.block(m.body, self._with_rec(env), g)
         self._split(env)
         self.depth -= 1
-        return env["$val"]
+        return env["$val"] if env["$val"] is None else self.typed(m.type, env["$val"])
 
     # The record is threaded through env so that branches can be merged.
     def _with_rec(self, env):
@@ -432,7 +445,8 @@ class Interp:
                 raise Unsupported("redeclared local")
             v = None if s[3] is None else self.ev(s[3], env, g)
             env = {**env, **self._after(env)}
-            return self.unless_stopped(env, {**env, s[2]: self.plain(v)})
+            return self.unless_stopped(env, {**env, s[2]: v if v is None else
+                                             self.typed(s[1], self.plain(v))})
         if k == "set":
             v, wrote = self.plain(self.ev(s[2], env, g)), self._after(env)
             env = {**env, **wrote}
@@ -443,7 +457,12 @@ class Interp:
                 for c, slot in self.elements(s[1], env, g):
                     new[slot] = sem.ite(c, v, env[slot])
                 return new
-            return self.unless_stopped(env, {**env, self.slot(s[1], env): v})
+            slot = self.slot(s[1], env)
+            if isinstance(v, Chr) or isinstance(env[slot], Chr):
+                if not isinstance(env[slot], (Chr, sem.Val)):
+                    raise Unsupported("first value of a char after its declaration")
+                v = self.typed("char" if isinstance(env[slot], Chr) else "int", v)
+            return self.unless_stopped(env, {**env, slot: v})
         if k == "do":
             _, recv, name, args = s[1]
             if name == "outside" and not args and recv and recv[0] == "var" and \
@@ -557,6 +576,15 @@ class Interp:
             raise Unsupported("storing a compareTo/signum result")
         return v
 
+    @staticmethod
+    def typed(ty, v):
+        """v as it is held by something declared as ty."""
+        if ty == "char" and isinstance(v, sem.Val):
+            if v.s or v.lo < 0 or v.hi > 255:
+                raise Unsupported("a char that may not be a byte")
+            return Chr(v)
+        return v.v if ty == "int" and isinstance(v, Chr) else v
+
     def throw(self, g, c):
         self.throws = Or(self.throws, And(g, c))
 
@@ -572,7 +600,7 @@ class Interp:
                 out = env[slot] if out is None else sem.ite(c, env[slot], out)
             return out
         if k == "new":
-            v = self.ev(e[1], env, g)
+            v = self.typed("int", self.ev(e[1], env, g))
             if isinstance(v, sem.Val):
                 return v
             return self.parsed(v, g)
@@ -601,10 +629,36 @@ class Interp:
             raise Unsupported(f"member {e[2]}")
         if k == "!":
             return Not(self.ev(e[1], env, g))
+        if k == "cast":
+            v = self.ev(e[2], env, g)
+            if e[1] == "int" and isinstance(v, (Chr, sem.Val)):
+                return self.typed("int", v)  # javac takes no BigDecimal here
+            if isinstance(v, sem.Val) and g is False:
+                return Chr(num(0))  # not evaluated
+            if isinstance(v, sem.Val):
+                # A char beyond Latin-1 is no byte of any field: declined.
+                fits = And(Not(sem.lt(v, num(0))), Not(sem.lt(num(255), v)))
+                # The innermost condition alone is mostly enough, and much quicker.
+                near = g.children()[-1] if sem.z3.is_and(g) else g
+                known = [near, sem.between(v.t, v.lo, v.hi)]
+                if settle(fits, known) is not True and \
+                        settle(fits, [*self.domain, g]) is not True:
+                    raise Unsupported("a char that may not be a byte")
+                return Chr(num(v.t) if v.const else sem.Val(v.t, 0, max(0, v.lo), min(255, v.hi)))
+            if e[1] == "char" and isinstance(v, Chr):
+                return v
+            raise Unsupported("cast")
         if k == "?":
             c = self.ev(e[1], env, g)
             a = self.plain(self.ev(e[2], env, And(g, c)))
             b = self.plain(self.ev(e[3], env, And(g, Not(c))))
+            if isinstance(a, Chr) != isinstance(b, Chr):
+                # char if the other is a constant that fits, else int
+                one = e[2] if isinstance(b, Chr) else e[3]
+                ty = "char" if one[0] == "lit" else "int"
+                if ty == "int" and not _changes(one, self.consts):
+                    raise Unsupported("a choice between a char and a constant")
+                a, b = self.typed(ty, a), self.typed(ty, b)
             return sem.ite(c, a, b)
         if k == "bin":
             return self.binop(e, env, g)
@@ -635,8 +689,14 @@ class Interp:
             if isinstance(b, Cmp) or not (b.const and b.t == 0):
                 raise Unsupported("compareTo/signum must be compared with 0")
             return sem.compare({"==": "=", "!=": "<>"}.get(op, op), a.a, a.b)
-        if op == "+" and isinstance(a, Txt) and isinstance(b, Txt):
-            return Txt(a.t + b.t)
+        if op == "+" and (isinstance(a, (Txt, Var)) or isinstance(b, (Txt, Var))):
+            return sem.cat(self.string_of(a), self.string_of(b))
+        for x, y in ((a, b), (b, a)):
+            if op in ("==", "!=") and isinstance(x, Chr) and \
+                    isinstance(y, Chr) and y.v.const:
+                hit = sem.is_char(x.v.t, y.v.t)
+                return hit if op == "==" else Not(hit)
+        a, b = self.typed("int", a), self.typed("int", b)
         if op in ("==", "!=") and isinstance(a, (bool, sem.z3.BoolRef)):
             same = Or(And(a, b), And(Not(a), Not(b)))
             return same if op == "==" else Not(same)
@@ -651,6 +711,14 @@ class Interp:
             self.throw(g, sem.eq(b, num(0)))
             return sem.divide(a, b, 0) if op == "/" else sem.remainder(a, b)
         return sem.compare({"==": "=", "!=": "<>"}.get(op, op), a, b)
+
+    @staticmethod
+    def string_of(v):
+        if isinstance(v, Chr):
+            return Txt((v.v.t,))
+        if not isinstance(v, (Txt, Var)):
+            raise Unsupported("text put together from something other than text")
+        return v
 
     def const_int(self, v):
         if not (isinstance(v, sem.Val) and v.const and v.s == 0):
@@ -675,11 +743,15 @@ class Interp:
             v = self.ev(argx[0], env, g)
             return self.val(v)
         if recv == ("var", "String") and name == "format" and len(argx) == 2:
-            return self.formatted(argx[0], self.val(self.ev(argx[1], env, g)))
+            return self.formatted(argx[0], self.ev(argx[1], env, g))
+        if recv in (("var", "String"), ("var", "Character")) and len(argx) == 1 and \
+                name == ("valueOf" if recv[1] == "String" else "toString"):
+            return self.string_of(self.ev(argx[0], env, g))
         a = self.ev(recv, env, g)
         args = [self.ev(x, env, g) for x in argx]
-        if isinstance(a, Txt):
-            return self.string(a, name, args)
+        if isinstance(a, (Txt, Var)):
+            return self.string(a, name, [self.typed("int", x) if name in (
+                "charAt", "substring", "repeat") else x for x in args], g)
         a = self.val(a)
         n = len(args)
         if n == 1 and name in ("add", "subtract", "multiply", "min", "max",
@@ -734,61 +806,94 @@ class Interp:
         self.pending = {"r." + k: x for k, x in changed.items()}
         return v
 
-    def string(self, a, name, args):
+    def string(self, a, name, args, g):
         n = len(args)
-        if name == "equals" and n == 1 and isinstance(args[0], Txt):
-            return sem.eq(a, args[0])
-        if name == "compareTo" and n == 1 and isinstance(args[0], Txt) and \
-                len(a) == len(args[0]):
-            return Cmp(a, args[0])
+        other = args[0] if n == 1 and isinstance(args[0], (Txt, Var)) else None
+        size = sem.length(a)
+        if name == "equals" and other is not None:
+            return sem.eq(a, other)
+        if name == "compareTo" and isinstance(a, Txt) and \
+                isinstance(other, Txt) and len(a) == len(other):
+            return Cmp(a, other)
         if name == "length" and n == 0:
-            return num(len(a))
+            return size
         if name == "isEmpty" and n == 0:
-            return len(a) == 0
+            return sem.eq(size, num(0))
         if name == "isBlank" and n == 0:
-            blank = True  # Character.isWhitespace, for one byte
-            for c in a.t:
-                c, white = sem.upto(c, 255), False
-                for lo, hi in ((9, 13), (28, 32)):
-                    white = Or(white, Not(Or(sem.lt(c, num(lo)), sem.lt(num(hi), c))))
-                blank = And(blank, white)
-            return blank
+            return sem.every(a, _white)
+        if name in ("strip", "stripLeading", "stripTrailing", "trim") and n == 0:
+            return sem.strip(a, _control if name == "trim" else _white,
+                             name != "stripTrailing", name != "stripLeading")
         if name == "charAt" and n == 1:
-            i = self.const_int(args[0])
-            if not 0 <= i < len(a):
-                raise Unsupported("charAt out of range")
-            return sem.upto(a.t[i], 255)
-        if name == "concat" and n == 1 and isinstance(args[0], Txt):
-            return Txt(a.t + args[0].t)
+            i = self.val(args[0])
+            self.throw(g, Or(sem.lt(i, num(0)), Not(sem.lt(i, size))))
+            hits = sem.picks(i, 0, len(a.t) - 1)
+            out = None
+            for k, c in hits.items():
+                x = sem.upto(a.t[k], 255)
+                out = x if out is None else sem.ite(c, x, out)
+            return Chr(num(0) if out is None else out)  # else it always throws
+        if name == "indexOf" and n == 1:
+            found, none = sem.find(a, self.string_of(args[0]) if isinstance(args[0], Chr)
+                                   else args[0] if isinstance(args[0], Txt)
+                                   else Txt((self.const_int(args[0]),)))
+            out = num(-1)
+            for k, c in reversed(found.items()):
+                out = sem.ite(c, num(k), out)
+            return out
+        if name == "concat" and other is not None:
+            return sem.cat(a, other)
         if name == "substring" and n in (1, 2):
-            i = self.const_int(args[0])
-            j = self.const_int(args[1]) if n == 2 else len(a)
-            if not 0 <= i <= j <= len(a):
-                raise Unsupported("substring out of range")
-            return a if (i, j) == (0, len(a)) else Txt(a.t[i:j])
-        if name == "startsWith" and n == 1 and isinstance(args[0], Txt):
-            k = len(args[0])
-            return k <= len(a) and sem.eq(Txt(a.t[:k]), args[0])
-        if name == "repeat" and n == 1:
-            return Txt(a.t * max(0, self.const_int(args[0])))
-        if name == "matches" and n == 1 and isinstance(args[0], Txt):
+            i, j = self.val(args[0]), self.val(args[1]) if n == 2 else size
+            if (i.const, i.t) == (True, 0) and j is size:
+                return a
+            self.throw(g, Or(sem.lt(i, num(0)), Or(sem.lt(j, i), sem.lt(size, j))))
+            top = len(a.t)
+            return sem.cut(a, sem.picks(i, 0, top),
+                           dict(sem.sizes(a)) if j is size else sem.picks(j, 0, top))
+        if name == "startsWith" and n == 1 and isinstance(other, Txt):
+            k = len(other)
+            return k <= len(a.t) and And(Not(sem.lt(size, num(k))),
+                                         sem.eq(Txt(a.t[:k]), other))
+        if name == "repeat" and n == 1 and isinstance(a, Txt):
+            k = self.val(args[0])
+            self.throw(g, sem.lt(k, num(0)))
+            if k.hi * len(a) > (sem.MAX_FIXED if k.const else sem.MAX_TEXT):
+                raise Unsupported("text that may get too long")
+            return sem.var(a.t * max(0, k.hi), {
+                i * len(a): c for i, c in sem.picks(k, 0, k.hi).items()} if len(a) else {0: True})
+        if name == "matches" and n == 1 and isinstance(other, Txt):
             m = re.fullmatch(r"(?:\\\\d|\[0-9\])(\+|\*|\{(\d+)\})",
-                             "".join(map(chr, args[0].t)))
+                             "".join(map(chr, other.t)))
             if m:
-                if m[2] and int(m[2]) != len(a) or m[1] == "+" and not len(a):
-                    return False
-                return sem.all_digits(a.t)
+                long = sem.eq(size, num(int(m[2]))) if m[2] else \
+                    m[1] == "*" or Not(sem.eq(size, num(0)))
+                return And(long, sem.all_digits(a.t) if isinstance(a, Txt)
+                           else sem.every(a, lambda c: sem.between(c, 48, 57)))
+        if name in ("toUpperCase", "toLowerCase"):
+            raise Unsupported(f"{name}, which also changes letters beyond ASCII and depends on "
+                              "the locale: change a to z only, in a loop over charAt")
         raise Unsupported(f"String.{name}")
 
     def formatted(self, spec, v):
-        """String.format("%05d", whole number that is not negative and fits)."""
+        """String.format("%05d", whole number that is not negative and fits), or
+        ("%-5s", text)."""
+        if isinstance(v, (Txt, Var)):
+            m = spec[0] == "str" and re.fullmatch(r"%-([1-9]\d{0,2})s", spec[1])
+            if not m:
+                raise Unsupported("String.format of text other than %-Ns")
+            n, found = int(m[1]), {}
+            for k, c in sem.sizes(v):
+                found[max(k, n)] = Or(found.get(max(k, n), False), c)
+            return sem.var(sem.pad(v, max(n, len(v.t))).t, found)
         m = spec[0] == "str" and re.fullmatch(r"%0([1-9]\d?)d", spec[1])
-        if not m or v.s or v.lo < 0 or v.hi >= 10 ** int(m[1]):
+        if not m or not isinstance(v, sem.Val) or v.s or v.lo < 0 or v.hi >= 10 ** int(m[1]):
             raise Unsupported("String.format other than %0Nd of a number that surely fits")
         return sem.digits(v, int(m[1]))
 
     @staticmethod
     def val(v):
+        v = Interp.typed("int", v)
         if not isinstance(v, sem.Val):
             raise Unsupported("expected a number")
         return v
@@ -796,3 +901,21 @@ class Interp:
 
 def _depth(e):
     return 1 + _depth(e[1]) if e[0] == "at" else 0
+
+
+def _changes(e, consts):
+    """Whether e is surely no constant expression in the sense of javac."""
+    if e[0] == "var":
+        return e[1] not in consts
+    return e[0] in ("at", "get", "call") or \
+        any(isinstance(x, tuple) and _changes(x, consts) for x in e[1:])
+
+
+def _white(c):
+    """Character.isWhitespace, for one byte."""
+    return Or(sem.between(c, 9, 13), sem.between(c, 28, 32))
+
+
+def _control(c):
+    """What String.trim drops."""
+    return c <= 32

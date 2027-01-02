@@ -26,7 +26,7 @@ from typing import NamedTuple
 import z3
 
 from . import sem
-from .sem import UNSET, And, Not, Or, Txt, Undefined, Unsupported, Val, num
+from .sem import UNSET, And, Not, Or, Txt, Undefined, Unsupported, Val, Var, num
 
 # Decimal places a quotient gains before further arithmetic (COB_MAX_DIGITS in
 # libcob/common.h; checked against the compiler by the calibration tests).
@@ -146,7 +146,7 @@ TOKEN = re.compile(r"""\s*(?:(\d+\.\d+|\.\d+|\d+)(?![\w-])|("[^"]*"|'[^']*')
     |([A-Za-z0-9][A-Za-z0-9-]*)|(<=|>=|<>|\*\*|[-+*/()=<>.,;:]))""", re.X)
 VERBS = {"COMPUTE", "ADD", "SUBTRACT", "MULTIPLY", "DIVIDE", "MOVE", "IF",
          "EVALUATE", "PERFORM", "CONTINUE", "GOBACK", "SET", "EXIT", "GO",
-         "INITIALIZE", "DISPLAY", "CALL"}
+         "INITIALIZE", "DISPLAY", "CALL", "STRING"}
 RELATIONS = ("=", "<", ">", "<=", ">=", "<>", "EQUAL", "EQUALS", "GREATER", "LESS")
 STOP = {"ELSE", "WHEN", "ON", "NOT", "SIZE", "."}
 FIGURES = {"ZERO": 48, "ZEROS": 48, "ZEROES": 48, "SPACE": 32, "SPACES": 32,
@@ -480,7 +480,7 @@ def fit(v, n) -> Txt:
     """Text or a figurative constant, cut or filled with spaces to n characters."""
     if isinstance(v, Fig):
         return Txt((v.code,) * n)
-    return v if len(v) == n else Txt(v.t[:n] + (32,) * (n - len(v)))
+    return sem.pad(v, n)
 
 
 def _values(text):
@@ -580,7 +580,8 @@ class _Parser:
             self.i += 1
         return t, of
 
-    def fld(self) -> Ref:
+    def fld(self, bare=False) -> Ref:
+        """With bare, the subscripts of a table element may be left out."""
         name, of = self.qualified(self.p.names)
         found = []
         for path, f in self.p.names[name]:
@@ -590,7 +591,7 @@ class _Parser:
         if len(found) != 1:
             raise Unsupported(f"{name} is {'ambiguous' if found else 'not in ' + str(of)}")
         f = found[0]
-        subs, mod = self.subscripts(f), None
+        subs, mod = () if bare and self.peek() != "(" else self.subscripts(f), None
         if self.peek() == "(":
             self.i += 1
             start = self.expr()
@@ -913,8 +914,60 @@ class _Parser:
             ("until", var, until, body) if until else ("once", body)
         return loop if para is None or times or until else body
 
+    def s_string(self):
+        parts, run = [], []
+        while not self.take("INTO"):
+            if self.take("DELIMITED"):
+                self.take("BY")
+                by = None if self.take("SIZE") else self.operand()
+                if not run:
+                    raise Unsupported("DELIMITED BY without an item before it")
+                parts += [(e, by) for e in run]
+                run = []
+            else:
+                run.append(self.operand())
+        if run or not parts:
+            raise Unsupported("STRING item without DELIMITED BY")
+        to, at = self.fld(), None
+        if self.take("WITH") or self.peek() == "POINTER":
+            self.need("POINTER")
+            at = self.fld()
+        bad = self.overflow()
+        return ("string", parts, to, at, *bad)
+
+    def overflow(self):
+        """ON OVERFLOW / NOT ON OVERFLOW clauses and END-STRING."""
+        found = {}
+        while True:
+            save = self.i
+            neg = bool(self.take("NOT"))
+            self.take("ON")
+            if neg in found or not self.take("OVERFLOW"):
+                self.i = save
+                break
+            found[neg] = self.block()
+        self.take("END-STRING")
+        return found.get(False), found.get(True)
+
     # expressions
+    def function(self):
+        name = self.need("TRIM", "UPPER-CASE", "LOWER-CASE", "LENGTH")
+        self.need("(")
+        e, how = ("f", self.fld(True)) if name == "LENGTH" and self.at_field() \
+            else self.operand(), None
+        if name == "TRIM":
+            how = self.take("LEADING", "TRAILING")
+        self.need(")")
+        if self.peek() == "(":
+            raise Unsupported("part of the result of a FUNCTION")
+        return ("fn", name, e, how)
+
     def operand(self):
+        if self.take("FUNCTION"):
+            return self.function()
+        if self.peek() == "LENGTH" and self.peek(1) == "OF":
+            self.i += 2
+            return ("fn", "LENGTH", ("f", self.fld(True)), None)
         sign = self.take("-", "+")
         k, t = self.t[self.i] if self.i < len(self.t) else ("", "")
         if k in ("num", "str") or t in FIGURES:
@@ -1322,15 +1375,31 @@ class Interp:
         at = f.offset + sum((i - 1) * d[1] for i, d in zip(index, f.dims))
         if not ref.mod:
             return at, f.size
-        start = self.number(ref.mod[0], env)
-        n = self.number(ref.mod[1], env) if ref.mod[1] else \
-            sem.sub(num(f.size + 1), start)
-        if not (start.const and n.const and start.s == n.s == 0):
+        start, n = self.cut(ref, env)
+        if not (start.const and n.const):
             raise Unsupported("reference modification that depends on the data")
         if start.t < 1 or n.t < 1 or start.t + n.t - 1 > f.size:
             self.undefined(True, f"reference modification outside {f.name}")
             raise Unsupported(f"reference modification outside {f.name}")
         return at + start.t - 1, n.t
+
+    def cut(self, ref, env):
+        """(start, length) of a reference modification."""
+        f = ref.field
+        start = self.number(ref.mod[0], env)
+        n = self.number(ref.mod[1], env) if ref.mod[1] else \
+            sem.sub(num(f.size + 1), start)
+        if start.s or n.s:
+            raise Unsupported("fractional reference modification")
+        return start, n
+
+    def raw(self, ref, env):
+        """The bytes of an item, as Txt or Var."""
+        f = ref.field
+        if f.usage != "DISPLAY":
+            raise Unsupported(f"the bytes of {f.usage} item {f.name}")
+        mod = ref.mod or (("lit", num(1)), ("lit", num(f.size)))
+        return self.get(Ref(f, ref.subs, mod), env)
 
     def content(self, cell, v):
         """What a cell holds, as its PICTURE reads it."""
@@ -1403,8 +1472,18 @@ class Interp:
                 yield c, c.offset - at
 
     def get(self, ref, env):
-        """The value a reference denotes: Val, or Txt for text and groups."""
+        """The value a reference denotes: Val, or text for text and groups."""
         f, out = ref.field, None
+        if ref.mod:
+            start, n = self.cut(ref, env)
+            if not (start.const and n.const):
+                end = sem.sub(sem.add(start, n), num(1))
+                self.undefined(Or(Or(sem.lt(start, num(1)), sem.lt(n, num(1))),
+                                  sem.lt(num(f.size), end)),
+                               f"reference modification outside {f.name}")
+                return sem.cut(self.raw(Ref(f, ref.subs), env),
+                               sem.picks(sem.sub(start, num(1)), 0, f.size - 1),
+                               sem.picks(end, 1, f.size))
         for c, index in reversed(self.places(ref, env)):
             def one():
                 if not f.view and not ref.mod:
@@ -1501,7 +1580,9 @@ class Interp:
                     v = self.as_text(src, v, strict=False)
                 env = self.put(to, env, fit(v, n))
                 continue
-            if isinstance(v, Txt):
+            if isinstance(v, (Txt, Var)):
+                if src[0] == "fn" or isinstance(v, Var):
+                    raise Unsupported("MOVE of text from a FUNCTION to a number")
                 if src[0] == "f" and src[1].field.kind == "group":
                     raise Unsupported("MOVE of a group to a number")
                 self.undefined(Not(sem.all_digits(v.t)),
@@ -1608,7 +1689,89 @@ class Interp:
         new, over2 = self._receive(new, rest, left, False, zero, err is not None)
         return self._on_size(Or(zero, Or(over, over2)), new, err, ok)
 
+    def x_string(self, env, parts, to, at, err, ok):
+        if self.target is not None:
+            return self.either(None, env, err or [], ok or [])
+        for e in [x for part in parts for x in part if x and x[0] == "f"]:
+            self._apart(e[1], to)
+        if at:
+            self._apart(at, to)
+        f = to.field
+        if f.kind == "num" or len(self.places(to, env)) > 1:
+            raise Unsupported("STRING into a number or a data-dependent place")
+        old = self.raw(to, env)
+        if isinstance(old, Var):
+            raise Unsupported("reference modification that depends on the data")
+        n, first = len(old), num(1)
+        if at:
+            if at.field.kind != "num" or at.field.scale or at.mod:
+                raise Unsupported("POINTER that is not a whole number")
+            first = self.get(at, env)
+            if not first.const:
+                raise Unsupported("STRING at a POINTER that depends on the data")
+            if not 1 <= first.t <= n:
+                return self.either(True, env, err or [], ok or [])
+        skip, text = first.t - 1, Txt(())
+        for e, by in parts:
+            text = sem.cat(text, self._piece(e, by, env), n - skip)
+        size = sem.length(text)
+        there = text.over() if isinstance(text, Var) else [True] * len(text)
+        new = [*old.t[:skip], *(ch if c is True else sem.ite(
+            c, sem.upto(ch, 255), sem.upto(was, 255)).t
+            for c, ch, was in zip(there, text.t, old.t[skip:]))]
+        env = self.put(to, env, Txt((*new, *old.t[len(new):])[:n]))
+        over = sem.lt(num(n - skip), size)
+        if at:
+            end = sem.add(first, sem.ite(over, num(n - skip), size))
+            g = at.field
+            self.undefined(Not(sem.lt(end, num(10 ** g.digits))), f"{g.name} is too small")
+            env = self.put(at, env, end)
+        return self.either(over, env, err or [], ok or []) if err or ok else env
+
+    def _piece(self, e, by, env):
+        """What one item adds to a STRING."""
+        text = self.text(e, env)
+        if by is None:
+            return text
+        found, none = sem.find(text, self.text(by, env))
+        ends = dict(sem.sizes(text))
+        for k, c in ends.items():
+            found[k] = Or(found.get(k, False), And(none, c))
+        return sem.cut(text, {0: True}, found)
+
+    def _apart(self, a, b):
+        """Declines items that share storage."""
+        def extent(f):
+            return f.offset, f.offset + f.size + sum((n - 1) * s for n, s in f.dims)
+        (p, q), (r, t) = extent(a.field), extent(b.field)
+        if a.field.area == b.field.area and p < t and r < q:
+            raise Unsupported("STRING between overlapping items")
+
     # --- expressions ---
+    def text(self, e, env):
+        """The bytes an operand of a FUNCTION or STRING stands for."""
+        if e[0] == "f":
+            return self.raw(e[1], env)
+        v = self.expr(e, env)[0]
+        if isinstance(v, Fig):
+            return Txt((v.code,))
+        return self.as_text(e, v) if isinstance(v, Val) else v
+
+    def function(self, name, e, how, env):
+        if e[0] == "lit" and name != "LENGTH":
+            raise Unsupported(f"FUNCTION {name} of a literal")
+        if name == "LENGTH":
+            if e[0] == "f" and not e[1].mod:
+                return num(e[1].field.size)
+            return sem.length(self.text(e, env))
+        if e[0] == "f" and e[1].field.signed:
+            raise Unsupported(f"FUNCTION {name} of a signed number")
+        v = self.text(e, env)
+        if name == "TRIM":
+            return sem.strip(v, lambda c: sem.is_char(c, 32), how != "TRAILING", how != "LEADING")
+        return sem.each(v, sem.shift_case(97, 122, -32) if name == "UPPER-CASE"
+                        else sem.shift_case(65, 90, 32))
+
     def number(self, e, env) -> Val:
         v, zero = self.value(e, env)
         if zero is not False:
@@ -1627,6 +1790,8 @@ class Interp:
             return e[1], False
         if k == "f":
             return self.get(e[1], env), False
+        if k == "fn":
+            return self.function(*e[1:], env), False
         (a, za), (b, zb) = self.value(e[1], env), self.value(e[2], env)
         z = Or(za, zb)
         if k == "+":
@@ -1666,7 +1831,9 @@ class Interp:
             f = c[1].field
             if f.kind == "num":
                 raise Unsupported("class test on a number")
-            return sem.all_digits(self.get(c[1], env).t)
+            v = self.get(c[1], env)
+            return sem.all_digits(v.t) if isinstance(v, Txt) else \
+                sem.every(v, lambda ch: sem.between(ch, 48, 57))
         if k == "c88":
             e, out = ("f", c[1]), False
             v = self.get(c[1], env)
@@ -1682,6 +1849,10 @@ class Interp:
         return self.compare(c[1], c[2], a, c[3], b)
 
     def compare(self, op, ea, a, eb, b):
+        for v, w in ((a, b), (b, a)):
+            if isinstance(v, Var) and not (isinstance(w, (Txt, Var)) or w == Fig(32)):
+                # cobc 3.1.2 finds an empty text equal to any figurative constant
+                raise Unsupported("comparison of text of varying length with this operand")
         zero = Fig(48)
         if isinstance(a, Val) and isinstance(b, Val) or \
                 isinstance(a, Val) and b == zero or isinstance(b, Val) and a == zero:
@@ -1697,7 +1868,7 @@ class Interp:
             b = self.as_text(eb, b)
         if isinstance(a, Fig) and isinstance(b, Fig):
             raise Unsupported("comparison of two figurative constants")
-        n = max(len(x) for x in (a, b) if isinstance(x, Txt))
+        n = max(len(x.t) for x in (a, b) if not isinstance(x, Fig))
         return sem.compare(op, fit(a, n), fit(b, n))
 
 
@@ -1711,11 +1882,26 @@ def _sum_with_div(e):
     return e[0] in ("*", "/") and (_sum_with_div(e[1]) or _sum_with_div(e[2]))
 
 
+# Tells the values of a term on sample inputs, while a proof is under way.
+WITNESS: list = []
+
+
 def settle(c, path):
     """Decide a loop condition from the path taken so far, if that is easy."""
     if isinstance(c, bool):
         return c
-    for guess in (True, False):
+    guesses = (True, False)  # a loop on a path that cannot be taken ends
+    for more in (True, False) if WITNESS and not any(x is False for x in path) else ():
+        # Samples on the path that disagree about c save asking the solver.
+        seen = [WITNESS[0].values(x) for x in (*path, c) if not isinstance(x, bool)]
+        found = {row[-1]: i for i, row in enumerate(zip(*seen)) if all(row[:-1])} \
+            if None not in seen else {}
+        if len(found) == 2:
+            return c
+        guesses = tuple(found) or guesses
+        if not found or not more or not WITNESS[0].vary(next(iter(found.values()))):
+            break
+    for guess in guesses:
         solver = z3.Solver()
         solver.set("timeout", 1000)
         solver.add(*path, Not(c) if guess else c)
@@ -1726,6 +1912,8 @@ def settle(c, path):
 
 def constant(v):
     """v if it does not depend on the input, else UNSET."""
+    if isinstance(v, sem.Chr):
+        return v if v.v.const else UNSET
     plain = v is None or isinstance(v, bool) or type(v).__name__ in ("Mode", "RecRef") or \
         isinstance(v, Val) and v.const or \
         isinstance(v, Txt) and all(isinstance(ch, int) for ch in v.t)

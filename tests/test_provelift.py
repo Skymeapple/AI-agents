@@ -469,7 +469,7 @@ def test_survey_says_what_can_be_checked(tmp_path, capsys):
 
 @needs_toolchains
 @pytest.mark.parametrize("kind", ["cobol", "records", "java", "java_text", "steps",
-                                  "java_steps"])
+                                  "java_steps", "strings", "java_strings"])
 def test_interpreters_agree_with_the_real_toolchains(kind):
     """Fixed seeds; `python -m provelift.cli calibrate` runs many more."""
     one = getattr(calibrate, "one_" + kind)
@@ -560,6 +560,136 @@ def test_constants_made_by_a_helper():
     assert check.check(p, klass("r.n = C;", extra % 7)).status == "proved"
     v = check.check(p, klass("r.n = new BigDecimal(7);", extra % 2))
     assert v.status == "unsupported" and "may throw" in v.detail
+
+
+TEXT = """
+static String trim(String s) {
+  int b = s.length();
+  while (b > 0 && s.charAt(b - 1) == ' ') { b--; }
+  int a = 0;
+  while (a < b && s.charAt(a) == ' ') { a++; }
+  return s.substring(a, b);
+}
+static String into(String old, String t) {
+  return t.length() >= old.length() ? t.substring(0, old.length()) : t + old.substring(t.length());
+}
+static String upper(String s) {
+  String out = "";
+  for (int i = 0; i < s.length(); i++) {
+    char c = s.charAt(i);
+    out += c >= 'a' && c <= 'z' ? (char) (c - 32) : c;
+  }
+  return out;
+}
+static String upto(String s, String d) {
+  int k = s.indexOf(d);
+  return k < 0 ? s : s.substring(0, k);
+}
+"""
+SUPPLIED = "STRING FUNCTION TRIM(A) ' must be supplied.' DELIMITED BY SIZE INTO M"
+
+
+@pytest.mark.parametrize("old, new, verdict", [
+    (SUPPLIED, 'r.m = into(r.m, trim(r.a) + " must be supplied.");', "proved"),
+    # drops a tab, too
+    (SUPPLIED, 'r.m = into(r.m, r.a.strip() + " must be supplied.");', "refuted"),
+    # clears the rest of the target
+    (SUPPLIED, 'r.m = String.format("%-30s", trim(r.a) + " must be supplied.").substring(0, 30);', "refuted"),
+    ("STRING 'User ' DELIMITED BY SIZE A DELIMITED BY SPACE ' added' DELIMITED BY SIZE INTO M",
+     'r.m = into(r.m, "User " + upto(r.a, " ") + " added");', "proved"),
+    ("STRING A DELIMITED BY '  ' '.' DELIMITED BY SIZE INTO M",
+     'r.m = into(r.m, upto(r.a, " ") + ".");', "refuted"),
+    ("IF FUNCTION LENGTH(FUNCTION TRIM(A)) = 0 MOVE 1 TO N END-IF",
+     "if (trim(r.a).isEmpty()) { r.n = BigDecimal.ONE; }", "proved"),
+    ("IF FUNCTION LENGTH(FUNCTION TRIM(A)) = 0 MOVE 1 TO N END-IF",
+     "if (r.a.isBlank()) { r.n = BigDecimal.ONE; }", "refuted"),
+    ("MOVE FUNCTION UPPER-CASE(A) TO M",
+     'r.m = (upper(r.a) + " ".repeat(30)).substring(0, 30);', "proved"),
+    ("MOVE FUNCTION UPPER-CASE(A) TO M",
+     'r.m = (r.a.toUpperCase() + " ".repeat(30)).substring(0, 30);', "unsupported"),
+    ("IF N > 0 AND N < 11 MOVE A(1:N) TO M END-IF",
+     "if (r.n.signum() > 0 && r.n.compareTo(BigDecimal.TEN) <= 0) "
+     '{ r.m = String.format("%-30s", r.a.substring(0, r.n.intValue())); }', "proved"),
+    ("MOVE 29 TO N STRING A DELIMITED BY SIZE INTO M WITH POINTER N ON OVERFLOW MOVE 7 TO N",
+     "r.m = r.m.substring(0, 28) + r.a.substring(0, 2); r.n = new BigDecimal(7);", "proved"),
+    ("IF A(1:1) = '\"' OR A(2:1) = \"'\" MOVE 1 TO N END-IF",
+     r"if (r.a.charAt(0) == '\u0022' || r.a.charAt(1) == '\'') { r.n = BigDecimal.ONE; }", "proved"),
+    ("IF A(1:1) = LOW-VALUE MOVE 1 TO N END-IF",
+     r"if (r.a.charAt(0) == '\u0001') { r.n = BigDecimal.ONE; }", "refuted"),
+])
+def test_text_whose_length_depends_on_the_data(old, new, verdict):
+    p = program(old, link="05 A PIC X(10).\n05 M PIC X(30).\n05 N PIC 9(2).")
+    v = check.check(p, klass(new, TEXT))
+    assert v.status == verdict, v
+
+
+@pytest.mark.parametrize("body", [
+    "STRING A B DELIMITED BY SIZE INTO A",             # source and target overlap
+    "MOVE FUNCTION CURRENT-DATE TO A",                 # the clock, outside a slice
+    "MOVE FUNCTION TRIM(A) TO N",                      # text as a number
+    "IF FUNCTION TRIM(A) = LOW-VALUES MOVE 1 TO N END-IF",
+    "STRING A DELIMITED BY SIZE INTO B WITH POINTER N",
+    "MOVE FUNCTION NUMVAL(A) TO N",
+])
+def test_unmodelled_text_is_declined(body):
+    with pytest.raises((Unsupported, check.OutOfScope)):
+        check.segments(program(body, link="05 A PIC X(4).\n05 B PIC X(4).\n05 N PIC 9(2)."))
+
+
+def test_the_clock_is_an_outside_step():
+    src = slicer.Source("""IDENTIFICATION DIVISION.
+PROGRAM-ID. CLOCK.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 NOW PIC X(21).
+01 YR PIC X(4).
+PROCEDURE DIVISION.
+STAMP.
+    MOVE FUNCTION CURRENT-DATE TO NOW
+    MOVE NOW(1:4) TO YR.
+""")
+    text = src.slice("STAMP")
+    assert "OUTSIDE-STEP 1: MOVE FUNCTION CURRENT-DATE TO NOW" in text
+    good = "r.outside_step = BigDecimal.ONE; r.outside(); r.yr = r.now.substring(0, 4);"
+    p = cobol.parse(text)
+    step = next(c.java for c in p.linkage if c.name == "OUTSIDE-STEP")
+    assert check.check(p, klass(good.replace("outside_step", step))).status == "proved"
+    bad = good.replace("(0, 4)", "(1, 5)").replace("outside_step", step)
+    assert check.check(p, klass(bad)).status == "refuted"
+
+
+def test_a_merge_is_still_proved_after_learning_from_counterexamples():
+    x, y = z3.Int("x"), z3.Int("y")
+    rows = {"x": [0] * 4, "y": [0] * 4}  # tells nothing apart
+    sw = check.Sweeper([x >= 0, x <= 40], rows, float("inf"))
+    parts = [z3.If(x == k, y + k, y - 1) for k in range(40)]
+    assert not any(z3.is_false(sw.run(z3.simplify(a != b))) for a, b in zip(parts, parts[1:]))
+    assert sw.n > 4
+    twice = z3.simplify(z3.If(x > 7, y * 2, y) - z3.If(x >= 8, y + y, y))
+    assert z3.is_int_value(z3.simplify(sw.run(twice)))
+
+
+def test_runs_of_blanks_at_different_places_are_told_apart():
+    a = [z3.Int(f"A#{i}") for i in range(20)]
+    b = [z3.Int(f"n{i}") for i in range(200)]
+    never = z3.Sum([z3.If(x * 7 > i, i, 1) for i, x in enumerate(b)]) < 0  # a large term
+    facts = [z3.And(x >= 0, x <= 255) for x in a + b] + [a[0] != a[-1]]
+    runs = [z3.And(*(x == 32 for x in part)) for part in (a[:-1], a[1:])]
+    for one, two in (runs, runs[::-1]):
+        bad = z3.Or(z3.And(one, z3.Not(never)), z3.And(two, never))
+        assert check._by_extent(bad, facts, float("inf"))[0] == z3.sat
+
+
+def test_a_loop_condition_on_an_impossible_path_ends_the_loop():
+    x = z3.Int("x")
+    for witness in ([], [check.Sweeper([], {"x": [0, 1, 2, 3]}, float("inf"))]):
+        cobol.WITNESS[:] = witness
+        try:
+            assert cobol.settle(x > 7, [x > 5, x < 5]) is True
+            assert cobol.settle(x > 7, [x < 5]) is False
+            assert cobol.settle(x > 1, [x < 5]) is not True
+        finally:
+            cobol.WITNESS.clear()
 
 
 def test_part_of_a_redefining_group_keeps_its_place_in_a_slice():

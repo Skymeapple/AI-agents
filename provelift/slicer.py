@@ -5,7 +5,7 @@ checker does not model. A slice holds one paragraph, whatever it performs, and
 the data they touch, all of it in LINKAGE: every value the surrounding program
 could have left there is an input, and everything the slice leaves is compared.
 
-What happens outside the program (a file, CICS, SQL, a CALL) is unknown, and so
+What happens outside the program (a file, CICS, SQL, a CALL, the clock) is unknown, and so
 is what a performed paragraph leaves behind if it does such things or uses COBOL
 that the checker does not know: each becomes
 a `CALL "OUTSIDE"`, with its number in OUTSIDE-STEP. It is given all data of the
@@ -24,7 +24,8 @@ from .cobol import VERBS, Unsupported
 
 _QUOTED = re.compile(r""""[^"]*"|'[^']*'""")
 _OUTSIDE = ("ACCEPT", "CALL", "CANCEL", "CLOSE", "DELETE", "EXEC", "MERGE", "OPEN", "READ",
-            "RELEASE", "RETURN", "REWRITE", "SORT", "START", "STOP", "UNLOCK", "WRITE")
+            "RELEASE", "RETURN", "REWRITE", "SORT", "START", "STOP", "UNLOCK", "WRITE",
+            r"MOVE(?=\s+FUNCTION\s+CURRENT-DATE(?![\w-]))")
 
 def _verbs(*verbs):
     return re.compile(r"(?<![\w-])(" + "|".join(verbs) + r")(?![\w-])", re.I)

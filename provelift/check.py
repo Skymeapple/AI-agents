@@ -28,6 +28,9 @@ from .sem import And, Not, Or, Txt, Undefined, Unsupported, Val, num
 LEAF_MS = 4_000     # one solver call
 BUDGET_S = 60       # one whole proof
 SIMULATE = 600      # random inputs used to guess equal inner terms
+SHAPED = 400        # those of them in which texts begin and end anywhere
+MERGE_ON = 264      # those used to merge terms; the others only to split cases
+MAX_CASES = 4_000   # of where texts begin and end, in one goal
 MAX_PAIRS = 300     # pairs of places a proof may visit
 ENUMERATE = 10_000  # inputs with at most this many values may be tried one by one
 
@@ -82,6 +85,21 @@ def sample(prog, n, rng):
                 v = -v
             row[f.name] = v
         rows.append(row)
+    return rows
+
+
+def _simulated(prog):
+    """Inputs for guessing which inner terms are equal. Where a text begins and
+    ends decides most of what STRING and TRIM do, so many places are tried."""
+    rng = random.Random(1)
+    rows = sample(prog, SIMULATE, rng)
+    for row in rows[:SHAPED]:
+        for f in prog.linkage:
+            if f.text and f.size > 1 and rng.random() < .7:
+                i, j = sorted((rng.randint(0, f.size), rng.randint(0, f.size)))
+                i = j if rng.random() < .3 else i  # nothing but blanks
+                row[f.name] = " " * i + "".join(
+                    rng.choice("AZaz09 ") for _ in range(j - i)) + " " * (f.size - j)
     return rows
 
 
@@ -247,6 +265,7 @@ def _diff_steps(prog, jv, row, answers, by):
 def check(prog, source, tests=300, seed=0, budget_s=BUDGET_S) -> Verdict:
     """`source` is a Java class that javac has already accepted."""
     sem.LEMMAS.clear()
+    cobol.WITNESS.clear()
     try:
         jv = java.Interp(source)
         rng = random.Random(seed)
@@ -304,7 +323,8 @@ def _prove(prog, jv, budget_s):
     sem.LEMMAS.clear()
     want, undef = cobol_term(prog, inputs, domain)
     assumes = tuple(sorted(f"{x} is not compared" for x in prog.ignored))
-    rows = sample(prog, SIMULATE, random.Random(1))
+    rows = _simulated(prog)
+    cobol.WITNESS[:] = [Sweeper([], _flat(syms, rows), 0)]
     if undef is not False:
         rows = [r for r in rows if _defined(prog, r)]
         if not rows:
@@ -363,7 +383,8 @@ def _prove_steps(prog, jv, budget_s):
                 "history, and returns to the next statement or ends the run")
     # Inputs of the segments that lead to a pair; None if that is not known.
     chain, todo = {0: []}, [(None, None)]
-    samples = sample(prog, SIMULATE, random.Random(1))
+    samples = _simulated(prog)
+    cobol.WITNESS[:] = [Sweeper([], _flat(syms, samples), 0)]
     for n, (at, jat) in enumerate(todo):  # grows while it is walked
         if n >= MAX_PAIRS:
             return Verdict("unknown", "too many pairs of places")
@@ -472,7 +493,7 @@ def segments(prog):
 
 def _split_on(e):
     """The simplest branch condition in e, or None: inputs before computed terms."""
-    seen, sizes, best = set(), {}, None
+    seen, inside, sizes, best = set(), set(), {}, None
 
     def size(x):
         if x.get_id() not in sizes:
@@ -480,6 +501,9 @@ def _split_on(e):
         return sizes[x.get_id()]
 
     def atoms(c):
+        if c.get_id() in inside:
+            return
+        inside.add(c.get_id())
         if z3.is_and(c) or z3.is_or(c) or z3.is_not(c):
             for x in c.children():
                 yield from atoms(x)
@@ -500,15 +524,179 @@ def _split_on(e):
     return best
 
 
-def _refute(bad, facts, rows, deadline):
+def _by_extent(bad, facts, deadline):
+    """Case by case where the texts in `bad` begin and end, or hold their first
+    blank: what TRIM and STRING build is then put together from fixed pieces, and
+    simplifying is nearly all it takes. None if that does not settle it."""
+    size = z3.Probe("num-exprs")
+
+    def weigh(e):
+        goal = z3.Goal()
+        goal.add(e)
+        return size(goal)
+
+    def quickly(bad, path):
+        solver = z3.Solver()
+        solver.set("timeout", LEAF_MS // 10)
+        solver.add(*facts, *path, bad)
+        res = solver.check()
+        return res, solver.model() if res == z3.sat else None
+
+    def ways(bad, text, ends=(0, -1)):
+        """(size, (bad if they are equal, bad if not), comparison, end) for the
+        better one of the outermost characters that bad still asks about."""
+        best = None
+        for end in ends:
+            while text:
+                x, k, same = text[end]
+                other = z3.substitute(bad, (same, z3.BoolVal(False)))
+                if not other.eq(bad):
+                    sides = z3.simplify(z3.substitute(bad, (x, k))), z3.simplify(other)
+                    cost = sum(map(weigh, sides))
+                    if best is None or cost < best[0]:
+                        best = cost, sides, same, end
+                    break
+                text.pop(end)
+        return best
+
+    todo = [(z3.simplify(bad), [], None, (0, -1))]
+    for _ in range(MAX_CASES):
+        if not todo:
+            return z3.unsat, None
+        bad, path, texts, ends = todo.pop()
+        if z3.is_false(bad):
+            continue
+        if time.monotonic() > deadline:
+            return None
+        if weigh(bad) < 400 and (res := quickly(bad, path))[0] != z3.unknown:
+            if res[0] == z3.sat:
+                return res
+            continue
+        if texts is None:
+            found, joined = _comparisons(bad)
+            if block := _block(joined):
+                chars, within = block
+                todo += [(z3.simplify(z3.substitute(bad, *within)),
+                          [*path, z3.Not(z3.And(*(same for _, _, same in chars)))], None, ends),
+                         (z3.simplify(z3.substitute(bad, *((x, k) for x, k, _ in chars))),
+                          [*path, *(same for _, _, same in chars)], None, ends)]
+                continue
+            # The text that matters most first, to its very end.
+            texts = [(ways(bad, t), t) for t in _ends(found)]
+            texts = [t for best, t in sorted((x for x in texts if x[0]), key=lambda x: x[0][0])]
+        texts, best = [list(t) for t in texts], None
+        while texts and not best:
+            best = ways(bad, texts[0], ends) or ways(bad, texts[0])
+            if not best:
+                texts.pop(0)
+        if best:
+            _, (same, other), x, end = best  # a run of blanks is followed to its end
+            todo += [(other, [*path, z3.Not(x)], texts, (0, -1)),
+                     (same, [*path, x], texts, (end,))]
+            continue
+        res = quickly(bad, path)
+        if res[0] != z3.unsat:
+            return res if res[0] == z3.sat else None
+    return None
+
+
+def _compared(x):
+    """(name of the text, place, character, constant) if the equation x compares
+    a character of the input with a constant, else None."""
+    a, b = x.children()
+    a, b = (b, a) if z3.is_int_value(a) else (a, b)
+    if z3.is_int_value(b) and z3.is_const(a) and "#" in a.decl().name():
+        name, _, i = a.decl().name().rpartition("#")
+        return name, int(i), a, b
+    return None
+
+
+def _comparisons(e):
+    """What e compares with constants: {(text, constant): {place: (character,
+    constant, comparison)}}, and [(and/or term, the same for what it joins)]."""
+    # Terms can have 100,000 nodes, so this avoids the wrapper objects.
+    core, ctx = z3.z3core, e.ctx_ref()
+    seen, todo, atoms, found, joined = set(), [e.as_ast()], {}, {}, []
+
+    def kind(x):
+        if core.Z3_get_ast_kind(ctx, x) != z3.Z3_APP_AST:
+            return None
+        return core.Z3_get_decl_kind(ctx, core.Z3_get_app_decl(ctx, x))
+
+    def atom(x):
+        n = core.Z3_get_ast_id(ctx, x)
+        if n not in atoms:
+            atoms[n] = None
+            if kind(x) == z3.Z3_OP_EQ:
+                x = z3.BoolRef(x, e.ctx)
+                if at := _compared(x):
+                    atoms[n] = at[0], at[3].as_long(), at[1], (at[2], at[3], x)
+        return atoms[n]
+
+    while todo:
+        x = todo.pop()
+        n = core.Z3_get_ast_id(ctx, x)
+        if n in seen:
+            continue
+        seen.add(n)
+        k = kind(x)
+        if k is None or k == z3.Z3_OP_EQ and atom(x):
+            continue
+        kids = [core.Z3_get_app_arg(ctx, x, i)
+                for i in range(core.Z3_get_app_num_args(ctx, x))]
+        todo += kids
+        if k == z3.Z3_OP_OR:  # of what is not equal
+            plain = [core.Z3_get_app_arg(ctx, c, 0) for c in kids if kind(c) == z3.Z3_OP_NOT]
+        else:
+            plain = kids if k == z3.Z3_OP_AND else []
+        here = {}
+        for at in map(atom, plain):
+            if at:
+                here.setdefault(at[:2], {})[at[2]] = at[3]
+        if any(len(v) >= 4 for v in here.values()):
+            joined.append((z3.BoolRef(x, e.ctx), here))
+    for at in atoms.values():
+        if at:
+            found.setdefault(at[:2], {})[at[2]] = at[3]
+    return found, joined
+
+
+def _block(joined):
+    """A text that is compared as a whole, as in IF MSG = SPACES: ([(character,
+    constant, comparison)], what to put for the terms that say so if it differs),
+    or None."""
+    groups = {}
+    for x, here in joined:
+        for text, at in here.items():
+            if len(at) >= 4:
+                groups.setdefault(text, []).append((x, at))
+    for found in groups.values():
+        at = max((at for _, at in found), key=len)
+        whole = [x for x, other in found if set(other) == set(at)]
+        if 2 * len(whole) > len(found):  # unlike the runs of blanks that TRIM looks for
+            return list(at.values()), [(x, z3.BoolVal(z3.is_or(x))) for x in whole]
+    return None
+
+
+def _ends(found):
+    """[(character, constant, comparison)] in order of place, for each text of
+    which several characters are compared with one constant."""
+    return [[at[i] for i in sorted(at)] for at in found.values() if len(at) >= 4]
+
+
+def _refute(bad, facts, rows, deadline, extents=True):
     """Look for a model of facts + bad.
 
     Merge equal inner terms; if that does not settle it, split on a branch
     condition and repeat on each side, where more terms coincide.
     """
+    if extents and not z3.is_false(bad):
+        res = _by_extent(bad, facts, time.monotonic() + (deadline - time.monotonic()) / 2)
+        if res:
+            return res
     left = deadline - time.monotonic()
     if not z3.is_false(bad) and left > 0:
-        some = {n: v[:64] for n, v in rows.items()}
+        some = {n: v[:MERGE_ON] for n, v in rows.items()}
         if len(next(iter(some.values()))) >= 4:
             bad = Sweeper(facts, some, time.monotonic() + left / 3).run(bad)
     if z3.is_false(bad):
@@ -535,7 +723,7 @@ def _refute(bad, facts, rows, deadline):
         r = _refute(z3.simplify(z3.substitute(bad, (cond, z3.BoolVal(value)))),
                     [*facts, side],
                     {n: [x for x, h in zip(v, holds) if h == value]
-                     for n, v in rows.items()} if holds else rows, deadline)
+                     for n, v in rows.items()} if holds else rows, deadline, False)
         if r[0] != z3.unsat:
             return r
     return z3.unsat, None

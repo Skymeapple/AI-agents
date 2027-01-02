@@ -33,6 +33,13 @@ SUBSET = """- static helper methods, static final constants, BigDecimal / int / 
 - imports of java.math only; no switch, lambdas, collections, exceptions, records or other classes
 """
 
+TEXT = """- also for this program: Strings of any length in locals, parameters and results; char locals, literals such as ' ', comparisons and arithmetic on chars, (char) of an int that is 0 to 255; charAt, substring and repeat with any int; indexOf(String or char), isEmpty, strip, stripTrailing, stripLeading, trim, String.valueOf(char), String.format("%-20s", text); loops over the characters of a String. Not toUpperCase, toLowerCase, replace, replaceAll, split, StringBuilder
+"""
+
+TEXT_TASK = """
+What GnuCOBOL does with text here: FUNCTION TRIM drops only the character ' ' (strip and trim of Java drop others, too) and leaves an empty text if there is nothing else. UPPER-CASE and LOWER-CASE change only a-z and A-Z. STRING leaves the rest of its target unchanged and stops when the target is full; DELIMITED BY takes an item up to the first occurrence of the delimiter, or all of it.
+"""
+
 OUTSIDE = """- r.outside() as a statement of its own, in run or in a helper that takes the record. A helper that calls it may only be called as a whole statement, as the value assigned to a local or field, as the value returned, or as the whole condition of an `if`, never in a loop condition
 - after r.outside(), no local computed from the record before it: read the fields again. Loops around it may run any number of times
 """
@@ -216,8 +223,9 @@ def explain(prog, v, counterexample=True):
 
 
 def prompt_for(prog, lessons=""):
-    return TASK.format(subset=SUBSET + (OUTSIDE if prog.steps else ""),
-                       outside=OUTSIDE_TASK if prog.steps else "", rec=runtime.rec_class(prog), cobol=prog.source,
+    text = re.search(r"(?<![\w-])(FUNCTION|STRING)(?![\w-])", prog.source, re.I)
+    return TASK.format(subset=SUBSET + (TEXT if text else "") + (OUTSIDE if prog.steps else ""),
+                       outside=(TEXT_TASK if text else "") + (OUTSIDE_TASK if prog.steps else ""), rec=runtime.rec_class(prog), cobol=prog.source,
                        lessons=LESSONS.format(text=lessons) if lessons else "")
 
 

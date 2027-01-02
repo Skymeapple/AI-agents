@@ -23,6 +23,7 @@ python3 -I aaindex_sweep.py 200000   # polar requirement + all 548 scales, ~20 m
 python3 -I polar_deep.py 10000000    # conditional test on polar requirement, ~7 min
 python3 -I polar_deep.py 10000000 sq # same, MS0 as Haig & Hurst
 python3 -I variants.py 30             # the 27 natural codes
+python3 -I compact_out.py              # tidy out/*.json after a rerun
 python3 -I verify_note.py              # check the note against out/, seconds
 python3 -I diag.py        # headline numbers, N=1e6, seeded, ~3 min
 python3 -I run2.py 50000 200000   # full grid: 3 nulls x 4 metrics + controls
@@ -45,6 +46,7 @@ python3 -I robust_jack.py 20   # localisation across rulers, ~4 min
 | `tailfamily.py` | CVaR / quantile / gmax / cmax family; this is what overturned the headline |
 | `tailfamily_allscales.py` | the tail-measure family across all 548 published rulers |
 | `decompose.py` | splits `cmax` into breadth of exposure vs depth of exposure; explains the whole pattern |
+| `compact_out.py` | reformats `out/*.json` one record per line, idempotent and lossless; run after any rerun |
 | `verify_note.py` | cross-checks the 41 numbers quoted in the note against the archived outputs |
 | `out/` | archived stdout and JSON of the runs reported in the note |
 

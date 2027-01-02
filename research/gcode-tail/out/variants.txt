@@ -1,0 +1,54 @@
+=== P1: are reassigned sense codons concentrated in Arg/Ser blocks? ===
+  sense codons reassigned across the 26 variant tables: 28
+     of which in the SGC's Arg or Ser blocks: 14  = 50.0%   (null expectation 12/61 = 19.7%)
+  de-duplicated distinct sense reassignments: 13, in Arg/Ser: 5 = 38.5%
+  (changes involving a stop codon, counted separately: 31)
+
+  per table:
+      2 Vertebrate Mitochondrial           ATA:I->M
+      3 Yeast Mitochondrial                CTT:L->T, CTC:L->T, CTA:L->T, CTG:L->T, ATA:I->M
+      5 Invertebrate Mitochondrial         ATA:I->M, AGA:R->S*, AGG:R->S*
+      9 Echinoderm Mitochondrial           AAA:K->N, AGA:R->S*, AGG:R->S*
+     12 Alternative Yeast Nuclear          CTG:L->S
+     13 Ascidian Mitochondrial             ATA:I->M, AGA:R->G*, AGG:R->G*
+     14 Alternative Flatworm Mitochondrial AAA:K->N, AGA:R->S*, AGG:R->S*
+     21 Trematode Mitochondrial            ATA:I->M, AAA:K->N, AGA:R->S*, AGG:R->S*
+     24 Pterobranchia Mitochondrial        AGA:R->S*, AGG:R->K*
+     26 Pachysolen tannophilus Nuclear     CTG:L->A
+     33 Cephalodiscidae Mitochondrial      AGA:R->S*, AGG:R->K*
+
+=== P2: do variants move the worst case more than the mean? (30 sampled rulers) ===
+  ruler 10/30
+  ruler 20/30
+  ruler 30/30
+  median over tables of |z_mean|      : 0.302
+  median over tables of |z_worstcase| : 0.207
+  tables where |z_worstcase| > |z_mean|: 8/26
+
+  per table (median |z| over rulers):
+     25  z_mean=  0.50   z_worst=  0.49   
+      2  z_mean=  0.46   z_worst=  0.46   WORST moves more
+     14  z_mean=  0.43   z_worst=  0.45   WORST moves more
+     13  z_mean=  0.35   z_worst=  0.43   WORST moves more
+      5  z_mean=  0.34   z_worst=  0.41   WORST moves more
+      3  z_mean=  0.78   z_worst=  0.40   
+     21  z_mean=  0.34   z_worst=  0.37   WORST moves more
+     12  z_mean=  0.59   z_worst=  0.34   
+     10  z_mean=  0.33   z_worst=  0.33   
+      9  z_mean=  0.35   z_worst=  0.29   
+     33  z_mean=  0.29   z_worst=  0.23   
+      4  z_mean=  0.30   z_worst=  0.23   
+     31  z_mean=  0.30   z_worst=  0.23   
+     22  z_mean=  0.36   z_worst=  0.18   
+     24  z_mean=  0.22   z_worst=  0.17   
+     30  z_mean=  0.41   z_worst=  0.15   
+      6  z_mean=  0.12   z_worst=  0.15   WORST moves more
+     27  z_mean=  0.12   z_worst=  0.15   WORST moves more
+     32  z_mean=  0.20   z_worst=  0.11   
+     29  z_mean=  0.09   z_worst=  0.10   WORST moves more
+     16  z_mean=  0.28   z_worst=  0.10   
+     23  z_mean=  0.18   z_worst=  0.07   
+     15  z_mean=  0.11   z_worst=  0.06   
+     26  z_mean=  0.22   z_worst=  0.03   
+     11  z_mean=  0.00   z_worst=  0.00   
+     28  z_mean=  0.00   z_worst=  0.00   

@@ -1,0 +1,15 @@
+ruler: Woese polar requirement squared (MS0)
+  SGC mean=4.98745  SGC cmax=22.48492
+  2e6 codes: below=256, band=321
+  4e6 codes: below=526, band=641
+  6e6 codes: below=794, band=960
+  8e6 codes: below=1083, band=1307
+  10e6 codes: below=1359, band=1614
+
+  SGC mean rank = 1359/10000000 = 1.359e-04
+  band (+-2% of SGC mean) size = 1614
+  fraction of mean-matched codes with a BETTER worst case = 0.9808
+  SGC cmax=22.4849 vs band median=19.3584
+  leave-one-out: collapses most on V (0.566)
+  residues that alone push it below 0.5: []
+  full: V:0.57, D:0.61, R:0.89, A:0.89, I:0.94, E:0.94, G:0.95, Y:0.95, L:0.95, S:0.97, N:0.98, T:0.98, H:0.99, Q:0.99, P:0.99, C:0.99, M:0.99, K:0.99, F:1.00, W:1.00

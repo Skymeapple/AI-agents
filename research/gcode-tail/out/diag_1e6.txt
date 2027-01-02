@@ -1,0 +1,25 @@
+SGC mean per-codon worst case (KD) = 6.3213
+SGC global worst substitutions (KD):
+   ATA(I) -> AGA(R)  |dKD| = 9.0
+   AGA(R) -> ATA(I)  |dKD| = 9.0
+   AAA(K) -> ATA(I)  |dKD| = 8.4
+   CTT(L) -> CGT(R)  |dKD| = 8.3
+   CTC(L) -> CGC(R)  |dKD| = 8.3
+   CTA(L) -> CGA(R)  |dKD| = 8.3
+codons whose worst case is 0 (fully synonymous nbhd): 0
+
+[KD] N=1e6  mean rank=3.10e-03  cmax rank=0.488  F90 rank=0.291
+   band n=4267: frac of mean-matched codes with BETTER worst case = 0.9939 ; better F90 = 0.8113
+   SGC cmax=6.3213 vs band median=5.5721
+
+[Composition] N=1e6  mean rank=5.15e-03  cmax rank=0.734  F90 rank=0.822
+   band n=12018: frac of mean-matched codes with BETTER worst case = 1.0000 ; better F90 = 0.9980
+   SGC cmax=3.4587 vs band median=3.0887
+
+[McLachlan] N=1e6  mean rank=0.00e+00  cmax rank=0.000  F90 rank=0.001
+   band n=0 -> too few (SGC mean too extreme under this metric)
+
+[Risler] N=1e6  mean rank=3.97e-04  cmax rank=0.022  F90 rank=0.159
+   band n=944: frac of mean-matched codes with BETTER worst case = 0.9619 ; better F90 = 0.4258
+   SGC cmax=2.8492 vs band median=2.7344
+exit=0

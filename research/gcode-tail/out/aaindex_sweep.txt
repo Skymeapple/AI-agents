@@ -1,0 +1,39 @@
+=== Woese polar requirement (AAindex WOEC730101) ===
+  Woese, C.R. 'Evolution of genetic code' Naturwiss. 60, 447-459 (1973)  PMID 4588588
+  values: A7, C5.5, D13, E12.5, F5, G7.9, H8.4, I4.9, K10.1, L4.9, M5.3, N10, P6.6, Q8.6, R9.1, S7.5, T6.6, V5.6, W5.3, Y5.7
+
+  -- absolute, N=200000
+     SGC mean rank      : 3.00e-05
+     SGC worst-case rank: 0.029
+
+  -- squared (MS0, as Haig & Hurst), N=200000
+     SGC mean rank      : 1.40e-04
+     SGC worst-case rank: 0.018
+
+=== sweep over published AAindex1 scales: 548 usable of 566 ===
+  100/548
+  200/548
+  300/548
+  400/548
+  500/548
+
+  SGC mean rank across published scales: median 1.19e-01 | <0.05 in 35% | <0.01 in 21%
+  band-matched testable: 530/548
+  fraction of mean-matched codes with a BETTER worst case:
+     all testable scales        : median 0.810 | >0.90 in 36% | >0.50 in 81%
+     scales with mean rank <0.05 : median 0.898 | >0.90 in 50% | >0.50 in 84%   (n=174)
+     scales with mean rank <0.01 : median 0.915 | >0.90 in 53% | >0.50 in 91%   (n=95)
+
+  the 12 published scales on which the SGC looks most average-optimised:
+     RACS770103  mean=1.0e-04  better_worstcase=0.610  Side chain orientational preference (Rackovsky-Scher
+     RADA880108  mean=1.3e-04  better_worstcase=0.933  Mean polarity (Radzicka-Wolfenden, 1988)
+     ZHOH040103  mean=1.5e-04  better_worstcase=0.812  Buriability (Zhou-Zhou, 2004)
+     ROSG850102  mean=1.7e-04  better_worstcase=0.726  Mean fractional area loss (Rose et al., 1985)
+     NISK860101  mean=1.8e-04  better_worstcase=0.885  14 A contact number (Nishikawa-Ooi, 1986)
+     MIYS990103  mean=1.9e-04  better_worstcase=0.915  Optimized relative partition energies - method B (Mi
+     GUYH850102  mean=2.3e-04  better_worstcase=0.679  Apparent partition energies calculated from Wertz-Sc
+     MIYS990102  mean=2.6e-04  better_worstcase=1.000  Optimized relative partition energies - method A (Mi
+     CIDH920102  mean=2.6e-04  better_worstcase=0.725  Normalized hydrophobicity scales for beta-proteins (
+     CORJ870107  mean=2.8e-04  better_worstcase=1.000  TOTFT index (Cornette et al., 1987)
+     MIYS990101  mean=2.8e-04  better_worstcase=1.000  Relative partition energies derived by the Bethe app
+     OOBM850104  mean=2.9e-04  better_worstcase=0.728  Optimized average non-bonded energy per atom (Oobata

@@ -90,36 +90,86 @@ def check_linear_core(trials=6000, seed=33):
     return dict(pairs=trials, pairs_with_positive_bound=int(n_ok), min_slack=slack)
 
 
-def blind_double_well(speed=1000, n=3000):
+def check_integrated(trials=150, seed=34):
+    """Integrated bound of Theorem 6 on explicit dynamics: one noisy part S (passive channel nu, plus a strong second
+    channel that keeps two groups of states apart) and a two-state rest A with its own jumps. The generator is the same
+    for both bit values; only the initial state differs. Entropy production: passive channel only (a lower bound)."""
+    rng, slack, n_ok = np.random.default_rng(seed), np.inf, 0
+    for _ in range(trials):
+        n, m = 5, 2
+        L, g, Ks = np.zeros((n * m, n * m)), np.inf, []
+        for a in range(m):
+            nu, tgt = rng.dirichlet(np.ones(n)) + 1e-2, np.array([1, 1e-4, 1e-8, 1e-4, 1]) * rng.uniform(.5, 1, n)
+            E = [np.eye(n, k=1) + np.eye(n, k=-1) for _ in range(2)]
+            S = rng.uniform(.5, 1.5, (n, n))
+            S = S + S.T
+            nu, tgt = nu / nu.sum(), tgt / tgt.sum()
+            K = S * E[0] * np.minimum(1, nu[None] / nu[:, None])            # passive, reversible for nu
+            M = rng.choice([1e3, 1e5]) * E[1] * np.minimum(1, tgt[None] / tgt[:, None])
+            C = nu[:, None] * K
+            g = min(g, np.linalg.eigvalsh((np.diag(C.sum(1)) - C) / np.sqrt(np.outer(nu, nu)))[1])
+            Ks.append(K)
+            L[a * n:(a + 1) * n, a * n:(a + 1) * n] += K + M
+        r = rng.choice([0, .1, 1])
+        L[:n, n:] += r * np.eye(n)
+        L[n:, :n] += r * np.eye(n)
+        L -= np.diag(L.sum(1))
+        p = np.full((2, n * m), 1e-9)
+        p[0, 0], p[1, n - 1] = 1, 1
+        p /= p.sum(1)[:, None]
+        T, steps = rng.choice([10, 100, 1000]) / g, 2000
+        t = np.r_[0, np.geomspace(1e-9, 1, steps)] * T
+        w, V = np.linalg.eig(L.T)
+        Vi = np.linalg.solve(V, p.T.astype(complex))
+        cost, know = np.zeros(steps + 1), np.zeros(steps + 1)
+        for j, s in enumerate(t):
+            P, Q = np.clip(np.real(V @ (np.exp(w * s)[:, None] * Vi)).T, 1e-15, None).reshape(2, m, n)
+            cost[j] = sum(ep(P[a], Ks[a] + 1e-300) + ep(Q[a], Ks[a] + 1e-300) for a in range(m)) / 2
+            know[j] = bayes(P.sum(1), Q.sum(1)) - bayes(P, Q)
+        total, gain = np.trapezoid(cost, t), np.trapezoid(know, t)
+        eta, th = np.meshgrid(np.geomspace(.03, .9, 25), np.geomspace(.03, 30, 25))
+        b = ((4 * g * (gain - eta * T) - 2 * (1 + 1 / th) / eta**2) / (1 + th)).max()
+        slack, n_ok = min(slack, (total - b) / max(total, 1)), n_ok + (b > 0)
+    return dict(systems=trials, with_positive_bound=int(n_ok), min_relative_slack=slack)
+
+
+def blind_double_well(speed=1000, n=4000, a=120, tilt=14, drop=6):
     """A repair that never knows the bit comes close to the linear law. Diffusion in an asymmetric double well
-    (depths about 30 and 12 k_B T). The repair channel is reversible with respect to a target that is the equilibrium
+    (depths about 45 and 17 k_B T). The repair channel is reversible with respect to a target that is the equilibrium
     shape in the deep well and the slowest decaying shape, with a node
     just inside the deep well, in the shallow one, each with
     probability 1/2. An error e is made by losing the bit for good, and flagging it, with probability 2 e."""
     x = np.linspace(-1.75, 1.6, n)
     h = x[1] - x[0]
-    U = 84 * (x**4 / 4 - x**2 / 2) + 9 * x
+    U = a * (x**4 / 4 - x**2 / 2) + tilt * x
     U -= U.min()
     nu = np.exp(-U) / np.exp(-U).sum()
     C = np.exp(-(U[1:] + U[:-1]) / 2) / np.exp(-U).sum() / h**2
     d = np.r_[C, 0] + np.r_[0, C]
     g = eigh_tridiagonal(d / nu, -C / np.sqrt(nu[1:] * nu[:-1]), eigvals_only=True, select='i', select_range=(0, 1))[1]
     top = np.argmax(np.where(abs(x) < .6, U, -1))
-    cut = top - np.argmax(U[top::-1] < U[top] - 6)                          # node a little inside the deep well
+    cut = top - np.argmax(U[top::-1] < U[top] - drop)                          # node a little inside the deep well
     i = np.arange(cut + 1, n)
     lam, V = eigh_tridiagonal(d[i] / nu[i], -C[i[:-1]] / np.sqrt(nu[i[1:]] * nu[i[:-1]]), select='i', select_range=(0, 0))
     t = np.zeros(n)
     t[:cut] = nu[:cut] / nu[:cut].sum() / 2
     t[i] = V[:, 0]**2 / 2
     t = (t + 1e-9 * nu) / (1 + 1e-9)
-    J = C * np.diff(t / nu)                                               # passive flow, cancelled by the repair channel
-    passive = np.sum(J * np.diff(np.log(t / nu)))
-    R = speed * np.sqrt(t[1:] * t[:-1]) / h**2                             # repair: diffusion `speed` times faster
-    both = C * (t[1:] / nu[1:] + t[:-1] / nu[:-1]) / 2 + R                  # exchange between neighbours at p = t
-    repair = np.sum(J**2 / R)
-    leak = 4 / np.sum(1 / both)                                            # variational upper bound on the loss rate
+    R = speed * np.sqrt(t[1:] * t[:-1]) / h**2                             # repair: `speed` times faster diffusion
+    up, dn = C / nu[:-1] + R / t[:-1], C / nu[1:] + R / t[1:]              # both channels together
+    logp = np.r_[0, np.cumsum(np.log(up) - np.log(dn))]
+    p = np.exp(logp - logp.max())                                         # their common stationary state
+    p /= p.sum()
+    a, b = np.argmax(nu * (x < x[top])), np.argmax(nu * (x > x[top]))
+    resist = 1 / (p[:-1] * up)
+    q = np.r_[np.zeros(a + 1), np.cumsum(resist[a:b]) / resist[a:b].sum(), np.ones(n - 1 - b)]
+    deep = np.sum(p * (1 - q))                                            # q: chance to reach the shallow bottom first
+    leak = (1 / deep + 1 / (1 - deep)) / resist[a:b].sum()                 # escape between the two well bottoms
+    p = p * ((1 - q) * .5 / deep + q * .5 / (1 - deep))                    # state for times << 1/leak: half in each well
+    passive = np.sum(C * np.diff(p / nu) * np.diff(np.log(p / nu)))
+    repair = np.sum(R * np.diff(p / t) * np.diff(np.log(p / t)))
     return dict(depths=[float(U[top] - U[:top].min()), float(U[top] - U[top:].min())], passive_over_g=float(passive / g),
-                repair_over_g=float(repair / g), floor_over_g=2., loss_rate_over_g_at_most=float(leak / g))
+                repair_over_g=float(repair / g), floor_over_g=2., loss_rate_over_g=float(leak / g))
 
 
 def ising_gap(J, h):
@@ -275,10 +325,10 @@ def regrouping(J, N):
 
 
 if __name__ == '__main__':
-    R = dict(parts=check_parts(), linear_core=check_linear_core(), blind_double_well=blind_double_well(), influence=check_influence(), lattice_gaps=lattice_gaps(), transition=transition(),
+    R = dict(parts=check_parts(), linear_core=check_linear_core(), integrated=check_integrated(), blind_double_well=blind_double_well(), influence=check_influence(), lattice_gaps=lattice_gaps(), transition=transition(),
              regrouping=[regrouping(J, N) for J in (.6, .8, 1.) for N in (16, 32, 64)])
     json.dump(R, open('results_redundant.json', 'w'), indent=1, default=float)
-    for k in ('parts', 'linear_core', 'blind_double_well', 'influence', 'lattice_gaps'):
+    for k in ('parts', 'linear_core', 'integrated', 'blind_double_well', 'influence', 'lattice_gaps'):
         print(k, json.dumps(R[k], default=float))
     for r in R['transition'] + R['regrouping']:
         print('  '.join(f'{k}={v:.4g}' for k, v in r.items()))

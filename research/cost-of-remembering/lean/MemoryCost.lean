@@ -946,7 +946,8 @@ lemma linear_one (P : Passive S) {g η θ : ℝ} (hg : 0 ≤ g) (hP : P.HasGap g
 /-- **Linear law, instantaneous core.** `g (e_A - e - η) ≤ (1 + θ) σ / 4 + (1 + 1/θ) / (2 η²) w`
 for all `η > 0` and `θ > 0`: `σ` is the mean entropy production rate of the jumps of `S`, `w`
 the washout rate, `e_A` and `e` the least errors without and with `S`. When the integral of `w`
-stays bounded, `σ` is on average at least `4 g (e_A - e)`. -/
+stays bounded, `σ` is over long times on average at least
+`4 g (e_A - e)`, provided the time average of `e_A - e` stays away from zero. -/
 theorem linear_law (P : A → Passive S) {g η θ : ℝ} (hg : 0 ≤ g) (hP : ∀ a, (P a).HasGap g)
     (hη : 0 < η) (hθ : 0 < θ) (p q : S → A → ℝ) (hp : IsState p) (hq : IsState q) :
     g * ((∑ a, min (∑ s, p s a) (∑ s, q s a)) / 2 - (∑ a, ∑ s, min (p s a) (q s a)) / 2 - η)

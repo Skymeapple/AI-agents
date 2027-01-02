@@ -1,4 +1,4 @@
-"""Draws figure.png and figure_molecular.png from the two results files (run both verify scripts first)."""
+"""Draws the three figures from the results files (run the verify scripts first)."""
 import json
 
 import matplotlib
@@ -64,3 +64,19 @@ fig.tight_layout()
 fig.savefig('figure.png', dpi=160)
 fig2.tight_layout()
 fig2.savefig('figure_molecular.png', dpi=160)
+
+T = json.load(open('results_redundant.json'))['transition']
+fig3, a = plt.subplots(figsize=(7.4, 4.4))
+for N, col, at in ((21, '#84b9f3', (1.42, 7e-2)), (81, '#338ced', (1.43, 3.2e-4)), (321, '#1757ac', (1.04, 2e-7))):
+    x, y, z = np.array([(r['K'], r['least'], r['floor']) for r in T if r['N'] == N]).T
+    a.plot(x, y, color=col, lw=2, marker='o', ms=4)
+    a.plot(x, z, color=INK, lw=1.2, ls='--', zorder=1)
+    a.text(*at, f'{N} units', color=INK2)
+a.axvline(1, color='#bbbbbb', lw=1)
+a.text(.98, 1e-5, 'phase transition', color=INK2, ha='right')
+a.text(.1, 2e-7, 'blue: least power (computed)\ndashed: floor (Theorem 1)', color=INK)
+a.set(yscale='log', xlim=(.05, 1.65), ylim=(1e-8, 10), xlabel='interaction strength K (all units coupled to all)',
+      ylabel='power, in $k_BT$ per unit refresh time')
+a.set_title('Least power for one bit read with 1% error', loc='left', fontsize=11)
+fig3.tight_layout()
+fig3.savefig('figure_transition.png', dpi=200)

@@ -41,7 +41,7 @@ def check_shared_bath(trials=6000, seed=21):
 
 def check_any_rates(trials=6000, seed=22):
     """No detailed balance at all: arbitrary rates for each controller state, relaxation rate g_a of the
-    symmetrised generator. Mean entropy production >= sum_a g_a * deficit (half the constant)."""
+    symmetrised generator. Mean entropy production >= 2 sum_a g_a * deficit, as with detailed balance."""
     rng, ratio, slack, n_ok = np.random.default_rng(seed), np.inf, np.inf, 0
     for _ in range(trials):
         n, m = rng.integers(2, 6), rng.integers(1, 4)
@@ -57,7 +57,7 @@ def check_any_rates(trials=6000, seed=22):
             C = pi[:, None] * K
             C = (C + C.T) / 2
             M = (np.diag(C.sum(1)) - C) / np.sqrt(np.outer(pi, pi))
-            b += np.linalg.eigvalsh(M)[1] * d[a]
+            b += 2 * np.linalg.eigvalsh(M)[1] * d[a]
             cost += sum(ep(q[:, a], K) for q in p) / 2
         slack = min(slack, cost - b)
         if b > 1e-6:
@@ -70,7 +70,8 @@ def refresh_model(T=1 / 8, n=1601, L=2.2):
     Gaussian of width s_i around one minimum. Per unit relaxation time 1/g, compare
       formula: their cost ln(s_f / s_i) per refresh,
       idle:    free energy actually lost between refreshes (relative entropy to equilibrium), a lower bound on the
-               work of any refresh, however it is done,
+               work of any refresh, however it is done (not the same quantity as the formula, which is
+               the heat of the compression step only),
       floor:   2 (1 - 2 sqrt(eps (1 - eps)))."""
     x = np.linspace(-L, L, n)
     h = x[1] - x[0]
@@ -96,7 +97,11 @@ def refresh_model(T=1 / 8, n=1601, L=2.2):
             per = 1 / (g * tr * tw)
             rows.append(dict(width=si, interval=tr, error_per_interval=float(e), formula=float(np.log(sf / s0) * per),
                              idle=float((D(p0) - D(pt)) * per), floor=float(2 * (1 - 2 * np.sqrt(max(e, 0) * (1 - e))))))
-    return dict(relaxation_time_over_intrawell_time=float(1 / (g * tw)), rows=rows)
+    p0 = np.where(x > .25, nu, 0)                                       # another target: the well's own equilibrium shape
+    p0 /= p0.sum()
+    pt = np.clip(V @ (np.exp(-lam * .1 * tw) * (V.T @ (p0 / sq))) * sq, 0, None)
+    shape = dict(interval=.1, error_per_interval=float(pt[x < 0].sum()), idle=float((D(p0) - D(pt)) / (g * .1 * tw)))
+    return dict(relaxation_time_over_intrawell_time=float(1 / (g * tw)), rows=rows, equilibrium_shape_target=shape)
 
 
 if __name__ == '__main__':
@@ -104,5 +109,6 @@ if __name__ == '__main__':
     json.dump(R, open('results_shared.json', 'w'), indent=1, default=float)
     print(json.dumps({k: R[k] for k in ('shared_bath', 'any_rates')}, indent=1, default=float))
     print('1/(g tau_w) =', R['refresh_model']['relaxation_time_over_intrawell_time'])
+    print('target with the shape of the well:', R['refresh_model']['equilibrium_shape_target'])
     for r in R['refresh_model']['rows']:
         print('  '.join(f'{k}={v:.4g}' for k, v in r.items()))

@@ -429,6 +429,551 @@ theorem cost_of_remembering_shared_bath (P : ℝ → A → Passive S) [Decidable
   rw [intervalIntegral.integral_add i₀ i₁, intervalIntegral.integral_const, smul_eq_mul] at m
   linarith
 
+/-! ### Many noisy parts, no detailed balance -/
+
+/-- Arbitrary jump rates with a positive stationary distribution `ν`; detailed balance is not
+assumed. A jump and its reverse are both possible or both impossible (otherwise the entropy
+production is infinite). -/
+structure Channel (S : Type*) [Fintype S] where
+  ν : S → ℝ
+  k : S → S → ℝ
+  ν_pos : ∀ s, 0 < ν s
+  k_nonneg : ∀ s s', 0 ≤ k s s'
+  stat : ∀ s, ∑ s', ν s * k s s' = ∑ s', ν s' * k s' s
+  both : ∀ s s', k s s' = 0 → k s' s = 0
+
+noncomputable def Channel.dir (P : Channel S) (f : S → ℝ) : ℝ :=
+  (1 / 2) * ∑ s, ∑ s', P.ν s * P.k s s' * (f s - f s') ^ 2
+
+def Channel.HasGap (P : Channel S) (g : ℝ) : Prop :=
+  ∀ f : S → ℝ, ∑ s, P.ν s * f s = 0 → g * ∑ s, P.ν s * f s ^ 2 ≤ P.dir f
+
+/-- Schnakenberg entropy production rate. -/
+noncomputable def Channel.ep (P : Channel S) (p : S → ℝ) : ℝ :=
+  (1 / 2) * ∑ s, ∑ s',
+    (p s * P.k s s' - p s' * P.k s' s) * log ((p s * P.k s s') / (p s' * P.k s' s))
+
+/-- Lemma 1 without detailed balance, with the same constant 4. -/
+theorem Channel.ep_ge_dir (P : Channel S) (p : S → ℝ) (hp : ∀ s, 0 < p s) :
+    4 * P.dir (fun s => √(p s / P.ν s)) ≤ P.ep p := by
+  set f : S → ℝ := fun s => √(p s / P.ν s) with hf
+  have f0 : ∀ s, 0 ≤ f s := fun s => sqrt_nonneg _
+  have pf : ∀ s, p s = P.ν s * f s ^ 2 := fun s => by
+    have := P.ν_pos s
+    rw [hf]; dsimp only; rw [sq_sqrt (div_nonneg (hp s).le this.le)]; field_simp
+  set B : S → S → ℝ := fun s s' => P.ν s * P.k s s' with hB
+  have B0 : ∀ s s', 0 ≤ B s s' := fun s s' => mul_nonneg (P.ν_pos s).le (P.k_nonneg s s')
+  -- each edge
+  have edge : ∀ s s', 4 * (B s s' * f s ^ 2 + B s' s * f s' ^ 2
+      - (B s s' + B s' s) * (f s * f s')) ≤
+      (p s * P.k s s' - p s' * P.k s' s) * log ((p s * P.k s s') / (p s' * P.k s' s)) := by
+    intro s s'
+    have e1 : p s * P.k s s' = B s s' * f s ^ 2 := by rw [pf s]; ring
+    have e2 : p s' * P.k s' s = B s' s * f s' ^ 2 := by rw [pf s']; ring
+    rcases (P.k_nonneg s s').eq_or_lt with h | h
+    · have h' := P.both s s' h.symm
+      simp [hB, ← h, h']
+    · have h' : 0 < P.k s' s := lt_of_le_of_ne (P.k_nonneg s' s)
+        fun z => h.ne' (P.both s' s z.symm)
+      have x0 := mul_pos (hp s) h
+      have y0 := mul_pos (hp s') h'
+      refine le_trans ?_ (four_sq_le _ _ x0 y0)
+      have am : √(p s * P.k s s') * √(p s' * P.k s' s)
+          ≤ (B s s' + B s' s) / 2 * (f s * f s') := by
+        rw [e1, e2, sqrt_mul (B0 _ _), sqrt_mul (B0 _ _), sqrt_sq (f0 _), sqrt_sq (f0 _)]
+        have := two_mul_le_add_sq (√(B s s')) (√(B s' s))
+        rw [sq_sqrt (B0 _ _), sq_sqrt (B0 _ _)] at this
+        have := mul_le_mul_of_nonneg_right this (mul_nonneg (f0 s) (f0 s'))
+        linarith
+      rw [sub_sq, sq_sqrt x0.le, sq_sqrt y0.le]
+      linarith
+  have tot := sum_le_sum fun s (_ : s ∈ univ) => sum_le_sum fun s' (_ : s' ∈ univ) => edge s s'
+  have out : ∑ s, ∑ s', B s' s * f s ^ 2 = ∑ s, ∑ s', B s s' * f s ^ 2 := by
+    refine sum_congr rfl fun s _ => ?_
+    rw [← sum_mul, ← sum_mul]
+    congr 1
+    exact (P.stat s).symm
+  have sw : ∑ s, ∑ s', B s' s * f s' ^ 2 = ∑ s, ∑ s', B s s' * f s ^ 2 := sum_comm
+  have sw2 : ∑ s, ∑ s', B s s' * f s' ^ 2 = ∑ s, ∑ s', B s s' * f s ^ 2 := by
+    rw [sum_comm]; exact out
+  have sw3 : ∑ s, ∑ s', B s' s * (f s * f s') = ∑ s, ∑ s', B s s' * (f s * f s') := by
+    rw [sum_comm]
+    exact sum_congr rfl fun s _ => sum_congr rfl fun s' _ => by ring
+  have lhs : ∑ s, ∑ s', 4 * (B s s' * f s ^ 2 + B s' s * f s' ^ 2
+      - (B s s' + B s' s) * (f s * f s')) = 8 * P.dir f := by
+    have a : ∑ s, ∑ s', 4 * (B s s' * f s ^ 2 + B s' s * f s' ^ 2
+        - (B s s' + B s' s) * (f s * f s')) = 4 * (∑ s, ∑ s', B s s' * f s ^ 2
+        + ∑ s, ∑ s', B s' s * f s' ^ 2 - ∑ s, ∑ s', B s s' * (f s * f s')
+        - ∑ s, ∑ s', B s' s * (f s * f s')) := by
+      simp only [mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
+      exact sum_congr rfl fun s _ => sum_congr rfl fun s' _ => by ring
+    have b : P.dir f = (1 / 2) * (∑ s, ∑ s', B s s' * f s ^ 2
+        + ∑ s, ∑ s', B s s' * f s' ^ 2 - 2 * ∑ s, ∑ s', B s s' * (f s * f s')) := by
+      unfold Channel.dir
+      congr 1
+      simp only [mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
+      exact sum_congr rfl fun s _ => sum_congr rfl fun s' _ => by simp only [hB]; ring
+    rw [a, b, sw, sw2, sw3]; ring
+  rw [lhs] at tot
+  unfold Channel.ep
+  linarith
+
+lemma quad_low {α β c e m M : ℝ} (hα : 0 < α) (hβ : 0 < β) (e0 : 0 ≤ e) (em : e ≤ m)
+    (hM : m ≤ M) (cle : c ≤ √(e * (m + M - e))) :
+    (α ^ 2 + β ^ 2) * (m - √(e * (2 * m - e))) ≤ α ^ 2 * m + β ^ 2 * M - 2 * α * β * c := by
+  set r := √(e * (2 * m - e)) with hr
+  have r0 : 0 ≤ r := sqrt_nonneg _
+  have r2 : r ^ 2 = e * (2 * m - e) := sq_sqrt (mul_nonneg e0 (by linarith))
+  have er : e ≤ r := le_sqrt_of_sq_le (by nlinarith)
+  have d0 : 0 ≤ M - m := by linarith
+  have cr : c ≤ √r * √(r + (M - m)) := by
+    rw [← sqrt_mul r0]
+    refine cle.trans (sqrt_le_sqrt ?_)
+    nlinarith [mul_le_mul_of_nonneg_right er d0]
+  have s1 := sq_sqrt r0
+  have s2 := sq_sqrt (add_nonneg r0 d0)
+  have k := sq_nonneg (α * √r - β * √(r + (M - m)))
+  have k2 := mul_le_mul_of_nonneg_left cr (mul_pos hα hβ).le
+  have k3 : (α * √r - β * √(r + (M - m))) ^ 2
+      = α ^ 2 * r + β ^ 2 * (r + (M - m)) - 2 * (α * β * (√r * √(r + (M - m)))) := by
+    rw [sub_sq, mul_pow, mul_pow, s1, s2]; ring
+  rw [k3] at k
+  linarith
+
+/-- Sharp form of Lemma 2, in terms of guessing: `m` is the smaller weight and `e = ∑ min (u, v)`.
+The bound is positive as soon as looking at `S` improves the guess (`e < m`). -/
+theorem Channel.dir_add_ge (P : Channel S) {g : ℝ} (hg : 0 ≤ g) (hP : P.HasGap g)
+    (u v : S → ℝ) (hu : ∀ s, 0 < u s) (hv : ∀ s, 0 < v s) [Nonempty S]
+    (huv : ∑ s, u s ≤ ∑ s, v s) :
+    g * (∑ s, u s - √((∑ s, min (u s) (v s)) * (2 * ∑ s, u s - ∑ s, min (u s) (v s))))
+      ≤ P.dir (fun s => √(u s / P.ν s)) + P.dir (fun s => √(v s / P.ν s)) := by
+  set m := ∑ s, u s with hm
+  set M := ∑ s, v s with hM
+  set e := ∑ s, min (u s) (v s) with he
+  set c := ∑ s, √(u s * v s) with hc
+  set f : S → ℝ := fun s => √(u s / P.ν s) with hf
+  set h : S → ℝ := fun s => √(v s / P.ν s) with hh
+  set α := ∑ s, P.ν s * h s with hα
+  set β := ∑ s, P.ν s * f s with hβ
+  have hα0 : 0 < α := sum_pos (fun s _ => mul_pos (P.ν_pos s)
+    (sqrt_pos.2 (div_pos (hv s) (P.ν_pos s)))) univ_nonempty
+  have hβ0 : 0 < β := sum_pos (fun s _ => mul_pos (P.ν_pos s)
+    (sqrt_pos.2 (div_pos (hu s) (P.ν_pos s)))) univ_nonempty
+  have e0 : 0 ≤ e := sum_nonneg fun s _ => le_min (hu s).le (hv s).le
+  have em : e ≤ m := sum_le_sum fun s _ => min_le_left _ _
+  have maxsum : ∑ s, max (u s) (v s) = m + M - e := by
+    rw [hm, hM, he, ← sum_add_distrib, ← sum_sub_distrib]
+    exact sum_congr rfl fun s _ => by linarith [min_add_max (u s) (v s)]
+  have cle : c ≤ √(e * (m + M - e)) := by
+    have := sum_sqrt_mul_le univ (fun s => min (u s) (v s)) (fun s => max (u s) (v s))
+      (fun s => le_min (hu s).le (hv s).le) (fun s => le_max_of_le_left (hu s).le)
+    simp only [min_mul_max] at this
+    rwa [maxsum] at this
+  have ff : ∑ s, P.ν s * f s ^ 2 = m := by
+    refine sum_congr rfl fun s _ => ?_
+    have := P.ν_pos s
+    rw [hf]; dsimp only; rw [sq_sqrt (div_nonneg (hu s).le this.le)]; field_simp
+  have hh1 : ∑ s, P.ν s * h s ^ 2 = M := by
+    refine sum_congr rfl fun s _ => ?_
+    have := P.ν_pos s
+    rw [hh]; dsimp only; rw [sq_sqrt (div_nonneg (hv s).le this.le)]; field_simp
+  have fh : ∑ s, P.ν s * (f s * h s) = c := by
+    refine sum_congr rfl fun s _ => ?_
+    have n := P.ν_pos s
+    rw [hf, hh]; dsimp only
+    rw [← sqrt_mul (div_nonneg (hu s).le n.le), div_mul_div_comm,
+      sqrt_div (mul_nonneg (hu s).le (hv s).le), sqrt_mul_self n.le]
+    field_simp
+  have mean : ∑ s, P.ν s * (α * f s - β * h s) = 0 := by
+    have : ∑ s, P.ν s * (α * f s - β * h s)
+        = α * ∑ s, P.ν s * f s - β * ∑ s, P.ν s * h s := by
+      rw [mul_sum, mul_sum, ← sum_sub_distrib]
+      exact sum_congr rfl fun s _ => by ring
+    rw [this, ← hα, ← hβ]; ring
+  have norm : ∑ s, P.ν s * (α * f s - β * h s) ^ 2 = α ^ 2 * m + β ^ 2 * M - 2 * α * β * c := by
+    have : ∑ s, P.ν s * (α * f s - β * h s) ^ 2
+        = α ^ 2 * ∑ s, P.ν s * f s ^ 2 + β ^ 2 * ∑ s, P.ν s * h s ^ 2
+          - 2 * α * β * ∑ s, P.ν s * (f s * h s) := by
+      rw [mul_sum, mul_sum, mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
+      exact sum_congr rfl fun s _ => by ring
+    rw [this, ff, hh1, fh]
+  have dirle : P.dir (fun s => α * f s - β * h s) ≤ (α ^ 2 + β ^ 2) * (P.dir f + P.dir h) := by
+    unfold Channel.dir
+    rw [← mul_add (1 / 2 : ℝ), mul_left_comm, ← sum_add_distrib, mul_sum _ _ (α ^ 2 + β ^ 2)]
+    have half : (0 : ℝ) ≤ 1 / 2 := by norm_num
+    refine mul_le_mul_of_nonneg_left (sum_le_sum fun s _ => ?_) half
+    rw [← sum_add_distrib, mul_sum]
+    refine sum_le_sum fun s' _ => ?_
+    have c0 := mul_nonneg (P.ν_pos s).le (P.k_nonneg s s')
+    have := mul_nonneg c0 (sq_nonneg (β * (f s - f s') + α * (h s - h s')))
+    linear_combination this
+  have gap := hP _ mean
+  rw [norm] at gap
+  have quad := quad_low hα0 hβ0 e0 em huv cle
+  have low := mul_le_mul_of_nonneg_left quad hg
+  have pos : 0 < α ^ 2 + β ^ 2 := by positivity
+  refine le_of_mul_le_mul_left ?_ pos
+  refine le_trans (le_of_eq ?_) (low.trans (gap.trans dirle))
+  ring
+
+/-- Least mean error when the stored bit is guessed from a variable with laws `p`, `q`. -/
+noncomputable def guess {Ω : Type*} [Fintype Ω] (p q : Ω → ℝ) : ℝ := (∑ x, min (p x) (q x)) / 2
+
+/-- One part `S`, whose rates depend in any way on the state `a` of everything else. -/
+theorem part_cost [Nonempty S] (P : A → Channel S) {g : ℝ} (hg : 0 ≤ g)
+    (hP : ∀ a, (P a).HasGap g) (p q : S × A → ℝ) (hp : ∀ x, 0 < p x) (hq : ∀ x, 0 < q x) :
+    4 * g * (guess (fun a => ∑ s, p (s, a)) (fun a => ∑ s, q (s, a))
+        - √(guess p q * (2 * guess (fun a => ∑ s, p (s, a)) (fun a => ∑ s, q (s, a)) - guess p q)))
+      ≤ ((∑ a, (P a).ep fun s => p (s, a)) + ∑ a, (P a).ep fun s => q (s, a)) / 2 := by
+  set m : A → ℝ := fun a => min (∑ s, p (s, a)) (∑ s, q (s, a)) with hm
+  set e : A → ℝ := fun a => ∑ s, min (p (s, a)) (q (s, a)) with he
+  have e0 : ∀ a, 0 ≤ e a := fun a => sum_nonneg fun s _ => le_min (hp _).le (hq _).le
+  have em : ∀ a, e a ≤ m a := fun a => le_min (sum_le_sum fun s _ => min_le_left _ _)
+    (sum_le_sum fun s _ => min_le_right _ _)
+  have one : ∀ a, 4 * (g * (m a - √(e a * (2 * m a - e a))))
+      ≤ (P a).ep (fun s => p (s, a)) + (P a).ep fun s => q (s, a) := fun a => by
+    have x := (P a).ep_ge_dir (fun s => p (s, a)) fun s => hp _
+    have y := (P a).ep_ge_dir (fun s => q (s, a)) fun s => hq _
+    rcases le_total (∑ s, p (s, a)) (∑ s, q (s, a)) with h | h
+    · have d := (P a).dir_add_ge hg (hP a) (fun s => p (s, a)) (fun s => q (s, a))
+        (fun s => hp _) (fun s => hq _) h
+      simp only [hm, he, min_eq_left h]
+      linarith
+    · have d := (P a).dir_add_ge hg (hP a) (fun s => q (s, a)) (fun s => p (s, a))
+        (fun s => hq _) (fun s => hp _) h
+      simp only [hm, he, min_eq_right h]
+      simp only [min_comm (q _) (p _)] at d
+      linarith
+  have tot := sum_le_sum fun a (_ : a ∈ univ) => one a
+  rw [← mul_sum, ← mul_sum, sum_sub_distrib, sum_add_distrib] at tot
+  have cs := sum_sqrt_mul_le univ e (fun a => 2 * m a - e a) e0 (fun a => by linarith [e0 a, em a])
+  rw [sum_sub_distrib, ← mul_sum] at cs
+  have gE : guess p q = (∑ a, e a) / 2 := by
+    unfold guess; rw [Fintype.sum_prod_type_right]
+  have gM : guess (fun a => ∑ s, p (s, a)) (fun a => ∑ s, q (s, a)) = (∑ a, m a) / 2 := rfl
+  have half : √((∑ a, e a) / 2 * (2 * ((∑ a, m a) / 2) - (∑ a, e a) / 2))
+      = √((∑ a, e a) * (2 * ∑ a, m a - ∑ a, e a)) / 2 := by
+    rw [show (∑ a, e a) / 2 * (2 * ((∑ a, m a) / 2) - (∑ a, e a) / 2)
+      = ((∑ a, e a) * (2 * ∑ a, m a - ∑ a, e a)) / 2 ^ 2 by ring,
+      sqrt_div' _ (by positivity), sqrt_sq (by norm_num)]
+  rw [gE, gM, half]
+  have := mul_le_mul_of_nonneg_left cs hg
+  nlinarith
+
+/-- **What a free memory must look like.** A device with configurations `Ω` is made of parts
+`i`; `split i` separates part `i` from the rest. The jumps of part `i` have rates that depend in
+any way on the rest, and relaxation rate at least `g i` while the rest is frozen. Then the mean
+entropy production rate is at least the sum over the parts of
+`4 g i (e i - √(e (2 e i - e)))`, where `e` is the least error when the whole device is read and
+`e i` the least error when part `i` is left out. Each term is positive unless part `i` is
+redundant (`e i = e`). -/
+theorem cost_of_irredundance {ι Ω : Type*} [Fintype ι] [Fintype Ω] {X R : ι → Type*}
+    [∀ i, Fintype (X i)] [∀ i, Nonempty (X i)] [∀ i, Fintype (R i)]
+    (split : ∀ i, Ω ≃ X i × R i) (P : ∀ i, R i → Channel (X i)) (g : ι → ℝ) (hg : ∀ i, 0 ≤ g i)
+    (hP : ∀ i r, (P i r).HasGap (g i)) (p q : Ω → ℝ) (hp : ∀ x, 0 < p x) (hq : ∀ x, 0 < q x)
+    (σ₀ σ₁ : ℝ)
+    (h₀ : ∑ i, ∑ r, (P i r).ep (fun s => p ((split i).symm (s, r))) ≤ σ₀)
+    (h₁ : ∑ i, ∑ r, (P i r).ep (fun s => q ((split i).symm (s, r))) ≤ σ₁) :
+    ∑ i, 4 * g i * (guess (fun r => ∑ s, p ((split i).symm (s, r)))
+          (fun r => ∑ s, q ((split i).symm (s, r)))
+        - √(guess p q * (2 * guess (fun r => ∑ s, p ((split i).symm (s, r)))
+          (fun r => ∑ s, q ((split i).symm (s, r))) - guess p q)))
+      ≤ (σ₀ + σ₁) / 2 := by
+  have one := fun i => part_cost (P i) (hg i) (hP i) (fun x => p ((split i).symm x))
+    (fun x => q ((split i).symm x)) (fun x => hp _) (fun x => hq _)
+  have ge : ∀ i, guess (fun x => p ((split i).symm x)) (fun x => q ((split i).symm x))
+      = guess p q := fun i => by
+    unfold guess
+    rw [Equiv.sum_comp (split i).symm (fun x => min (p x) (q x))]
+  simp only [ge] at one
+  refine (sum_le_sum fun i (_ : i ∈ univ) => one i).trans ?_
+  rw [← sum_div, sum_add_distrib]
+  linarith
+
+/-! ### Devices whose dynamics does not know the bit: the linear law -/
+
+noncomputable def up (t : ℝ) : ℝ := min 1 (max 0 t)
+
+lemma up_nonneg (t : ℝ) : 0 ≤ up t := le_min zero_le_one (le_max_left _ _)
+
+lemma up_mul (t : ℝ) : up t * up (-t) = 0 := by
+  unfold up
+  rcases le_total t 0 with h | h
+  · rw [max_eq_left h]; simp
+  · rw [max_eq_left (by linarith : -t ≤ 0)]; simp
+
+lemma up_add (t : ℝ) : up t + up (-t) ≤ 1 := by
+  unfold up
+  rcases le_total t 0 with h | h
+  · rw [max_eq_left h]; simp
+  · rw [max_eq_left (by linarith : -t ≤ 0)]; simp
+
+lemma up_mono {s t : ℝ} (h : s ≤ t) : up s ≤ up t := min_le_min le_rfl (max_le_max le_rfl h)
+
+lemma up_diff (t : ℝ) : up t - up (-t) = max (-1) (min 1 t) := by
+  unfold up
+  rcases le_total t 0 with h | h
+  · rw [max_eq_left h, max_eq_right (by linarith : 0 ≤ -t), min_eq_right (by linarith : t ≤ 1),
+      min_eq_right (zero_le_one' ℝ)]
+    rcases le_total 1 (-t) with c | c
+    · rw [min_eq_left c, max_eq_left (by linarith)]; ring
+    · rw [min_eq_right c, max_eq_right (by linarith)]; ring
+  · rw [max_eq_right h, max_eq_left (by linarith : -t ≤ 0), min_eq_right (zero_le_one' ℝ),
+      max_eq_right (by linarith [le_min zero_le_one h] : -1 ≤ min 1 t)]
+    simp
+
+lemma up_sub_le {s t : ℝ} (h : s ≤ t) : (up t - up s) + (up (-s) - up (-t)) ≤ t - s := by
+  have a : max (-1) (min 1 t) ≤ max (-1) (min 1 s) + (t - s) := by
+    refine max_le ?_ ?_
+    · linarith [le_max_left (-1) (min 1 s)]
+    · rcases le_total 1 s with c | c
+      · rw [min_eq_left c]
+        linarith [le_max_right (-1 : ℝ) 1, min_le_left 1 t]
+      · rw [min_eq_right c]
+        linarith [le_max_right (-1) s, min_le_right 1 t]
+  rw [← up_diff, ← up_diff] at a
+  linarith
+
+lemma up_sq (s t : ℝ) : (up s - up t) ^ 2 + (up (-s) - up (-t)) ^ 2 ≤ (s - t) ^ 2 := by
+  wlog h : s ≤ t generalizing s t
+  · have := this t s (le_of_not_ge h)
+    linarith [sq_nonneg (s - t), (by ring : (up t - up s) ^ 2 = (up s - up t) ^ 2),
+      (by ring : (up (-t) - up (-s)) ^ 2 = (up (-s) - up (-t)) ^ 2),
+      (by ring : (t - s) ^ 2 = (s - t) ^ 2)]
+  have a := sub_nonneg.2 (up_mono h)
+  have b := sub_nonneg.2 (up_mono (neg_le_neg h))
+  have c := up_sub_le h
+  have d := mul_self_le_mul_self (add_nonneg a b) c
+  nlinarith [mul_nonneg a b]
+
+lemma young {θ : ℝ} (hθ : 0 < θ) (a b : ℝ) :
+    (a + b) ^ 2 ≤ (1 + θ) * a ^ 2 + (1 + 1 / θ) * b ^ 2 := by
+  have : (1 + θ) * a ^ 2 + (1 + 1 / θ) * b ^ 2 - (a + b) ^ 2 = (θ * a - b) ^ 2 / θ := by
+    field_simp; ring
+  linarith [div_nonneg (sq_nonneg (θ * a - b)) hθ.le]
+
+/-- Cutting `f` into the part where the bit looks like 0 and the part where it looks like 1. -/
+lemma edge_cut {θ : ℝ} (hθ : 0 < θ) (f f' s t : ℝ) :
+    (f * up s - f' * up t) ^ 2 + (f * up (-s) - f' * up (-t)) ^ 2
+      ≤ (1 + θ) * (f - f') ^ 2 + (1 + 1 / θ) * ((f ^ 2 + f' ^ 2) / 2 * (s - t) ^ 2) := by
+  have y₁ := young hθ ((up s + up t) / 2 * (f - f')) ((f + f') / 2 * (up s - up t))
+  have y₂ := young hθ ((up (-s) + up (-t)) / 2 * (f - f')) ((f + f') / 2 * (up (-s) - up (-t)))
+  have e₁ : (up s + up t) / 2 * (f - f') + (f + f') / 2 * (up s - up t)
+      = f * up s - f' * up t := by ring
+  have e₂ : (up (-s) + up (-t)) / 2 * (f - f') + (f + f') / 2 * (up (-s) - up (-t))
+      = f * up (-s) - f' * up (-t) := by ring
+  rw [e₁] at y₁
+  rw [e₂] at y₂
+  have w : ((up s + up t) / 2) ^ 2 + ((up (-s) + up (-t)) / 2) ^ 2 ≤ 1 := by
+    have n₁ := up_nonneg s
+    have n₂ := up_nonneg t
+    have n₃ := up_nonneg (-s)
+    have n₄ := up_nonneg (-t)
+    have q : (up s + up t) / 2 + (up (-s) + up (-t)) / 2 ≤ 1 := by linarith [up_add s, up_add t]
+    have q2 := mul_self_le_mul_self (by positivity) q
+    nlinarith [mul_nonneg (add_nonneg n₁ n₂) (add_nonneg n₃ n₄)]
+  have m : ((f + f') / 2) ^ 2 ≤ (f ^ 2 + f' ^ 2) / 2 := by nlinarith [sq_nonneg (f - f')]
+  have k₁ := mul_le_mul_of_nonneg_right w (sq_nonneg (f - f'))
+  have k₂ := mul_le_mul m (up_sq s t) (by positivity) (by positivity)
+  have h₁ : 0 ≤ 1 + θ := by linarith
+  have h₂ : 0 ≤ 1 + 1 / θ := by positivity
+  have k₃ := mul_le_mul_of_nonneg_left k₁ h₁
+  have k₄ := mul_le_mul_of_nonneg_left k₂ h₂
+  linarith
+
+/-- Rate at which the jumps of `S` wash out the bit: `∑ p̄ k (Δφ)²`, with `p̄` the mean of the two
+laws and `φ = (p - q) / (p + q)`. If the dynamics of the whole device is the same for both values
+of the bit, its time integral is at most 1 (paper.md; that step is not checked here). -/
+noncomputable def washout (P : A → Passive S) (p q : S → A → ℝ) : ℝ :=
+  ∑ a, ∑ s, ∑ s', (p s a + q s a) / 2 * (P a).k s s' *
+    ((p s a - q s a) / (p s a + q s a) - (p s' a - q s' a) / (p s' a + q s' a)) ^ 2
+
+/-- One controller state. -/
+lemma linear_one (P : Passive S) {g η θ : ℝ} (hg : 0 ≤ g) (hP : P.HasGap g) (hη : 0 < η)
+    (hθ : 0 < θ) (p q : S → ℝ) (hp : ∀ s, 0 < p s) (hq : ∀ s, 0 < q s) :
+    g * ((min (∑ s, p s) (∑ s, q s) - ∑ s, min (p s) (q s)) / 2 - η * ∑ s, (p s + q s) / 2)
+      ≤ (1 + θ) * ((P.dir (fun s => √(p s / P.ν s)) + P.dir (fun s => √(q s / P.ν s))) / 2)
+        + (1 + 1 / θ) / (2 * η ^ 2) * ∑ s, ∑ s', (p s + q s) / 2 * P.k s s' *
+          ((p s - q s) / (p s + q s) - (p s' - q s') / (p s' + q s')) ^ 2 := by
+  set r : S → ℝ := fun s => (p s + q s) / 2 with hr
+  have r0 : ∀ s, 0 < r s := fun s => by have := hp s; have := hq s; simp only [hr]; linarith
+  set φ : S → ℝ := fun s => (p s - q s) / (p s + q s) with hφ
+  set f : S → ℝ := fun s => √(r s / P.ν s) with hf
+  set u : S → ℝ := fun s => r s * up (φ s / η) ^ 2 with hu
+  set v : S → ℝ := fun s => r s * up (-(φ s / η)) ^ 2 with hv
+  have ru : ∀ s, √(u s / P.ν s) = f s * up (φ s / η) := fun s => by
+    simp only [hu, hf]
+    rw [mul_div_right_comm, sqrt_mul (div_pos (r0 s) (P.ν_pos s)).le, sqrt_sq (up_nonneg _)]
+  have rv : ∀ s, √(v s / P.ν s) = f s * up (-(φ s / η)) := fun s => by
+    simp only [hv, hf]
+    rw [mul_div_right_comm, sqrt_mul (div_pos (r0 s) (P.ν_pos s)).le, sqrt_sq (up_nonneg _)]
+  have uv : ∀ s, √(u s * v s) = 0 := fun s => by
+    have : u s * v s = 0 := by
+      simp only [hu, hv]
+      have := up_mul (φ s / η)
+      calc _ = r s ^ 2 * (up (φ s / η) * up (-(φ s / η))) ^ 2 := by ring
+        _ = 0 := by rw [this]; ring
+    rw [this, sqrt_zero]
+  have cut := _root_.MemoryCost.dir_add_ge P hg hP u v (fun s => mul_nonneg (r0 s).le (sq_nonneg _))
+    (fun s => mul_nonneg (r0 s).le (sq_nonneg _))
+  simp only [uv, sum_const_zero, sub_zero, ru, rv] at cut
+  -- cutting costs little
+  have cost : P.dir (fun s => f s * up (φ s / η)) + P.dir (fun s => f s * up (-(φ s / η)))
+      ≤ (1 + θ) * P.dir f + (1 + 1 / θ) / (2 * η ^ 2) * ∑ s, ∑ s', r s * P.k s s' *
+        (φ s - φ s') ^ 2 := by
+    have fs : ∀ s, P.ν s * f s ^ 2 = r s := fun s => by
+      have := P.ν_pos s
+      simp only [hf]
+      rw [sq_sqrt (div_pos (r0 s) this).le]; field_simp
+    have sym : ∑ s, ∑ s', P.ν s * P.k s s' * ((f s ^ 2 + f s' ^ 2) / 2 * (φ s / η - φ s' / η) ^ 2)
+        = (∑ s, ∑ s', r s * P.k s s' * (φ s - φ s') ^ 2) / η ^ 2 := by
+      have a : ∑ s, ∑ s', P.ν s * P.k s s' * (f s' ^ 2 * (φ s / η - φ s' / η) ^ 2)
+          = ∑ s, ∑ s', P.ν s * P.k s s' * (f s ^ 2 * (φ s / η - φ s' / η) ^ 2) := by
+        rw [sum_comm]
+        refine sum_congr rfl fun s _ => sum_congr rfl fun s' _ => ?_
+        rw [P.balance s' s]; ring
+      have b : ∑ s, ∑ s', P.ν s * P.k s s' * (f s ^ 2 * (φ s / η - φ s' / η) ^ 2)
+          = (∑ s, ∑ s', r s * P.k s s' * (φ s - φ s') ^ 2) / η ^ 2 := by
+        simp only [sum_div]
+        refine sum_congr rfl fun s _ => sum_congr rfl fun s' _ => ?_
+        rw [← fs s]; field_simp
+      have c : ∑ s, ∑ s', P.ν s * P.k s s' * ((f s ^ 2 + f s' ^ 2) / 2 * (φ s / η - φ s' / η) ^ 2)
+          = (∑ s, ∑ s', P.ν s * P.k s s' * (f s ^ 2 * (φ s / η - φ s' / η) ^ 2)
+            + ∑ s, ∑ s', P.ν s * P.k s s' * (f s' ^ 2 * (φ s / η - φ s' / η) ^ 2)) / 2 := by
+        simp only [← sum_add_distrib, sum_div]
+        exact sum_congr rfl fun s _ => sum_congr rfl fun s' _ => by ring
+      rw [c, a, b]; ring
+    have tot := sum_le_sum fun s (_ : s ∈ univ) => sum_le_sum fun s' (_ : s' ∈ univ) =>
+      mul_le_mul_of_nonneg_left (edge_cut hθ (f s) (f s') (φ s / η) (φ s' / η))
+        (mul_nonneg (P.ν_pos s).le (P.k_nonneg s s'))
+    have l : ∑ s, ∑ s', P.ν s * P.k s s' * ((1 + θ) * (f s - f s') ^ 2
+        + (1 + 1 / θ) * ((f s ^ 2 + f s' ^ 2) / 2 * (φ s / η - φ s' / η) ^ 2))
+        = (1 + θ) * (∑ s, ∑ s', P.ν s * P.k s s' * (f s - f s') ^ 2)
+          + (1 + 1 / θ) * ((∑ s, ∑ s', r s * P.k s s' * (φ s - φ s') ^ 2) / η ^ 2) := by
+      rw [← sym]
+      simp only [mul_sum, ← sum_add_distrib]
+      exact sum_congr rfl fun s _ => sum_congr rfl fun s' _ => by ring
+    rw [l] at tot
+    simp only [mul_add, sum_add_distrib] at tot
+    have z : (1 + 1 / θ) / (2 * η ^ 2) * ∑ s, ∑ s', r s * P.k s s' * (φ s - φ s') ^ 2
+        = (1 / 2) * ((1 + 1 / θ) * ((∑ s, ∑ s', r s * P.k s s' * (φ s - φ s') ^ 2) / η ^ 2)) := by
+      field_simp
+    rw [z]
+    unfold Passive.dir
+    linarith
+  -- averaging the two laws does not raise the Dirichlet form
+  have avg : P.dir f ≤ (P.dir (fun s => √(p s / P.ν s)) + P.dir (fun s => √(q s / P.ν s))) / 2 := by
+    unfold Passive.dir
+    rw [← mul_add (1 / 2 : ℝ), mul_div_assoc, ← sum_add_distrib, sum_div]
+    refine mul_le_mul_of_nonneg_left (sum_le_sum fun s _ => ?_) (by norm_num)
+    rw [← sum_add_distrib, sum_div]
+    refine sum_le_sum fun s' _ => ?_
+    have c0 := mul_nonneg (P.ν_pos s).le (P.k_nonneg s s')
+    have hc := coarse (fun b : Bool => (if b then p s else q s) / P.ν s / 2)
+      (fun b : Bool => (if b then p s' else q s') / P.ν s' / 2)
+      (fun b => by cases b <;> simp <;> [have := hq s; have := hp s] <;> have := P.ν_pos s <;>
+        positivity)
+      (fun b => by cases b <;> simp <;> [have := hq s'; have := hp s'] <;> have := P.ν_pos s' <;>
+        positivity)
+    simp only [Fintype.sum_bool, if_true, Bool.false_eq_true, if_false] at hc
+    have e : ∀ s, p s / P.ν s / 2 + q s / P.ν s / 2 = r s / P.ν s := fun s => by
+      simp only [hr]; ring
+    have h2 : ∀ x y : ℝ, 0 ≤ x → 0 ≤ y → (√(x / 2) - √(y / 2)) ^ 2 = (√x - √y) ^ 2 / 2 :=
+      fun x y hx hy => by
+        rw [sqrt_div hx, sqrt_div hy, ← sub_div, div_pow, sq_sqrt (by norm_num)]
+    rw [e, e, h2 _ _ (div_pos (hp s) (P.ν_pos s)).le (div_pos (hp s') (P.ν_pos s')).le,
+      h2 _ _ (div_pos (hq s) (P.ν_pos s)).le (div_pos (hq s') (P.ν_pos s')).le] at hc
+    have := mul_le_mul_of_nonneg_left hc c0
+    simp only [hf]
+    linarith
+  -- what the cut knows about the bit
+  have pu : ∀ s, (p s - min (p s) (q s)) / 2 - η * r s ≤ u s := fun s => by
+    have hs : p s + q s = 2 * r s := by simp only [hr]; ring
+    have h0 := r0 s
+    have pq : p s - q s = 2 * r s * φ s := by
+      simp only [hφ]; rw [hs]; field_simp
+    rcases le_total (p s) (q s) with h | h
+    · rw [min_eq_left h]
+      have : 0 ≤ u s := mul_nonneg h0.le (sq_nonneg _)
+      nlinarith [mul_pos hη h0]
+    · rw [min_eq_right h, pq]
+      have φ0 : 0 ≤ φ s := div_nonneg (by linarith) (by linarith)
+      have φ1 : φ s ≤ 1 := by simp only [hφ]; rw [div_le_one (by linarith)]; linarith [hq s]
+      have : φ s - η ≤ up (φ s / η) ^ 2 := by
+        rcases le_total (φ s) η with h' | h'
+        · nlinarith [sq_nonneg (up (φ s / η))]
+        · have : up (φ s / η) = 1 := by
+            unfold up
+            rw [max_eq_right (by positivity), min_eq_left ((one_le_div hη).2 h')]
+          rw [this]; linarith
+      have := mul_le_mul_of_nonneg_left this h0.le
+      simp only [hu]; linarith
+  have pv : ∀ s, (q s - min (p s) (q s)) / 2 - η * r s ≤ v s := fun s => by
+    have hs : p s + q s = 2 * r s := by simp only [hr]; ring
+    have h0 := r0 s
+    have pq : p s - q s = 2 * r s * φ s := by
+      simp only [hφ]; rw [hs]; field_simp
+    rcases le_total (q s) (p s) with h | h
+    · rw [min_eq_right h]
+      have : 0 ≤ v s := mul_nonneg h0.le (sq_nonneg _)
+      nlinarith [mul_pos hη h0]
+    · rw [min_eq_left h]
+      have φ0 : 0 ≤ -φ s := by
+        simp only [hφ]; rw [← neg_div]; exact div_nonneg (by linarith) (by linarith [hp s, hq s])
+      have φ1 : -φ s ≤ 1 := by
+        simp only [hφ]; rw [← neg_div, div_le_one (by linarith)]; linarith [hp s]
+      have : -φ s - η ≤ up (-(φ s / η)) ^ 2 := by
+        rcases le_total (-φ s) η with h' | h'
+        · nlinarith [sq_nonneg (up (-(φ s / η)))]
+        · have : up (-(φ s / η)) = 1 := by
+            unfold up
+            rw [← neg_div, max_eq_right (by positivity), min_eq_left ((one_le_div hη).2 h')]
+          rw [this]; linarith
+      have := mul_le_mul_of_nonneg_left this h0.le
+      simp only [hv]; linarith
+  have su := sum_le_sum fun s (_ : s ∈ univ) => pu s
+  have sv := sum_le_sum fun s (_ : s ∈ univ) => pv s
+  rw [sum_sub_distrib, ← sum_div, sum_sub_distrib, ← mul_sum] at su sv
+  have know : (min (∑ s, p s) (∑ s, q s) - ∑ s, min (p s) (q s)) / 2 - η * ∑ s, r s
+      ≤ min (∑ s, u s) (∑ s, v s) := by
+    refine le_min ?_ ?_
+    · linarith [min_le_left (∑ s, p s) (∑ s, q s)]
+    · linarith [min_le_right (∑ s, p s) (∑ s, q s)]
+  have a₁ := mul_le_mul_of_nonneg_left know hg
+  have a₂ := mul_le_mul_of_nonneg_left avg (by linarith : (0 : ℝ) ≤ 1 + θ)
+  linarith
+
+/-- **Linear law, instantaneous core.** `g (e_A - e - η) ≤ (1 + θ) σ / 4 + (1 + 1/θ) / (2 η²) w`
+for all `η > 0` and `θ > 0`: `σ` is the mean entropy production rate of the jumps of `S`, `w`
+the washout rate, `e_A` and `e` the least errors without and with `S`. When the integral of `w`
+stays bounded, `σ` is on average at least `4 g (e_A - e)`. -/
+theorem linear_law (P : A → Passive S) {g η θ : ℝ} (hg : 0 ≤ g) (hP : ∀ a, (P a).HasGap g)
+    (hη : 0 < η) (hθ : 0 < θ) (p q : S → A → ℝ) (hp : IsState p) (hq : IsState q) :
+    g * ((∑ a, min (∑ s, p s a) (∑ s, q s a)) / 2 - (∑ a, ∑ s, min (p s a) (q s a)) / 2 - η)
+      ≤ (1 + θ) / 4 * ((epControlled P p + epControlled P q) / 2)
+        + (1 + 1 / θ) / (2 * η ^ 2) * washout P p q := by
+  have one := fun a => linear_one (P a) hg (hP a) hη hθ (fun s => p s a) (fun s => q s a)
+    (fun s => hp.pos s a) (fun s => hq.pos s a)
+  have tot := sum_le_sum fun a (_ : a ∈ univ) => one a
+  have e₀ := sum_le_sum fun a (_ : a ∈ univ) =>
+    ep_ge_sum_dir (P a) (fun s (_ : Unit) => p s a) fun s _ => hp.pos s a
+  have e₁ := sum_le_sum fun a (_ : a ∈ univ) =>
+    ep_ge_sum_dir (P a) (fun s (_ : Unit) => q s a) fun s _ => hq.pos s a
+  simp only [univ_unique, sum_singleton, ← mul_sum] at e₀ e₁
+  rw [← mul_sum, sum_sub_distrib, ← sum_div, sum_sub_distrib, ← mul_sum, sum_add_distrib,
+    ← mul_sum, ← mul_sum, ← sum_div, sum_add_distrib] at tot
+  have n : ∑ a, ∑ s, (p s a + q s a) / 2 = 1 := by
+    have a := hp.sum
+    have b := hq.sum
+    unfold marg at a b
+    rw [sum_comm] at a b
+    simp only [← sum_div, sum_add_distrib]
+    linarith
+  rw [n] at tot
+  have t := mul_le_mul_of_nonneg_left (add_le_add e₀ e₁) (by linarith : (0 : ℝ) ≤ (1 + θ) / 8)
+  unfold epControlled washout
+  linarith
+
 /-- The hypotheses can be met: the symmetric two-state unit has gap exactly `2 ℓ`. -/
 noncomputable def unit (l : ℝ) (hl : 0 ≤ l) : Passive Bool where
   ν _ := 1 / 2
@@ -450,3 +995,5 @@ end MemoryCost
 #print axioms MemoryCost.cost_of_remembering
 #print axioms MemoryCost.cost_of_remembering_joint
 #print axioms MemoryCost.cost_of_remembering_shared_bath
+#print axioms MemoryCost.cost_of_irredundance
+#print axioms MemoryCost.linear_law

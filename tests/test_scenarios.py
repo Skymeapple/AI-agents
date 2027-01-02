@@ -4,11 +4,15 @@ The loader is the boundary where an unfounded number would enter the system, so
 most of these tests are about what it refuses.
 """
 
+import hashlib
+import json
 import textwrap
+from pathlib import Path
 
 import numpy as np
 import pytest
 
+from sciscout.cli import main
 from sciscout.commercial.profile import PriorLibrary
 from sciscout.models import Track
 from sciscout.provenance import Grade, parse_provenance
@@ -295,3 +299,102 @@ def test_the_shipped_example_file_loads_and_runs():
     # The conservative case must not out-earn the breakthrough case.
     by_name = {o.scenario.name: o.result.expected_moic() for o in outcomes}
     assert by_name["Conservative"] < by_name["Breakthrough"]
+
+
+# -- feedback: every problem, located, without simulating ------------------
+
+EXAMPLE = Path("examples/sodium-battery-scenarios.yaml")
+
+# One edit each to the shipped example: (old, new, code, text of the faulty line,
+# whether the file determines the fix).
+FAULTS = {
+    "deal key": ("entry_ownership: 0.15", "ownership: 0.30", "unknown-key", "ownership: 0.30", True),
+    "section key": ("    market:", "    markets:", "unknown-key", "markets:", True),
+    "point key": ("mode: 0.03", "mdoe: 0.03", "unknown-key", "mdoe:", True),
+    "source key": ("detail: a late", "detial: a late", "unknown-key", "detial:", True),
+    "repeated key": ("mode: 0.20\n", "mode: 0.20\n        mode: 0.25\n", "duplicate-key", "mode: 0.25", False),
+    "stage name": ("Pilot and scale-up:", "Pilot & scale-up:", "unknown-stage", "Pilot & scale-up:", True),
+    "order": ("mode: 0.03", "mode: 0.50", "value", "peak_share:", False),
+    "grade": ("grade: assumed", "grade: guess", "provenance", "source:", False),
+    "no reference": ("grade: assumed", "grade: sourced", "provenance", "source:", False),
+    "not a number": ("check_usd: 5.0e6", "check_usd: five", "type", "check_usd: five", False),
+    "not finite": ("median: 4.0e9", "median: .nan", "type", "median: .nan", False),
+    "track": ("track: solid-state-sodium", "track: no-such-track", "track", "track:", False),
+    "syntax": ("track: solid-state-sodium", "track: [solid", "syntax", "", False),
+}
+
+
+def faulty(tmp_path, *names):
+    text = EXAMPLE.read_text()
+    # The header comment quotes some of the same keys; edit only the data.
+    start = text.index("\ntrack:")
+    head, body = text[:start], text[start:]
+    for name in names:
+        old, new = FAULTS[name][:2]
+        assert old in body, name
+        body = body.replace(old, new, 1)
+    path = tmp_path / "faulty.yaml"
+    path.write_text(head + body)
+    return path
+
+
+def check_json(path, capsys):
+    code = main(["check", "--file", str(path), "--json"])
+    return code, json.loads(capsys.readouterr().out)
+
+
+@pytest.mark.parametrize("name", FAULTS)
+def test_check_locates_each_fault_and_scenarios_refuses_it(name, tmp_path, capsys):
+    """Exactly one problem per mistake: no cascade, and nothing let through."""
+    _, _, code, marker, fixable = FAULTS[name]
+    path = faulty(tmp_path, name)
+    status, receipt = check_json(path, capsys)
+    assert status == 1 and not receipt["ok"]
+    (problem,) = receipt["problems"]
+    assert problem["code"] == code
+    assert bool(problem["fix"]) == fixable
+    assert marker in path.read_text().splitlines()[problem["line"] - 1]
+
+    assert main(["scenarios", "--file", str(path), "--draws", "100"]) == 2
+    assert f"[{code}]" in capsys.readouterr().err
+
+
+def test_check_reports_every_problem_in_one_pass(tmp_path, capsys):
+    names = ["deal key", "section key", "source key", "repeated key", "stage name"]
+    names += ["order", "not a number", "not finite", "track"]
+    _, receipt = check_json(faulty(tmp_path, *names), capsys)
+    found = sorted(p["code"] for p in receipt["problems"])
+    # Stage names cannot be judged against a track that does not exist.
+    expected = sorted(FAULTS[n][2] for n in names if n != "stage name")
+    assert found == expected
+
+
+def test_check_never_simulates_and_its_receipt_is_deterministic(capsys, monkeypatch):
+    def refuse(*args, **kwargs):
+        raise AssertionError("check must not simulate")
+
+    monkeypatch.setattr("sciscout.scenarios.MonteCarlo", refuse)
+    first = check_json(EXAMPLE, capsys)
+    assert first == check_json(EXAMPLE, capsys)
+    status, receipt = first
+    assert status == 0 and receipt["ok"] and receipt["problems"] == []
+    assert receipt["sha256"] == hashlib.sha256(EXAMPLE.read_bytes()).hexdigest()
+
+
+def test_a_fix_never_proposes_a_number_or_a_source(tmp_path, capsys):
+    """Inventing a figure to satisfy the checker is the failure it guards against."""
+    path = write(
+        tmp_path,
+        """
+        track: solid-state-sodium
+        scenarios:
+          - name: Base
+            market:
+              tam_usd: 4.0e9
+              peak_share: {low: 0.1, high: 0.2, source: {grade: sourced, detail: x}}
+        """,
+    )
+    _, receipt = check_json(path, capsys)
+    codes = sorted(p["code"] for p in receipt["problems"])
+    assert codes == ["missing", "provenance", "provenance"]
+    assert all(p["fix"] is None for p in receipt["problems"])

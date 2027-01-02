@@ -8,7 +8,7 @@ you change it.
 
 - Tests: `python -m pytest tests/ -q` (about 2 seconds, no network)
 - Demo corpus: `python scripts/make_demo_corpus.py`
-- CLI: `python -m sciscout.cli <discover|rank|model|report|scenarios|sectors|harvest>`
+- CLI: `python -m sciscout.cli <discover|rank|model|report|check|scenarios|sectors|harvest>`
 
 Only `harvest` touches the network (arXiv, OpenAlex). Everything else runs
 offline against `data/demo_corpus.json`.

@@ -328,6 +328,24 @@ theorem cost_of_remembering (P : Passive S) [DecidableEq S] {g ε T : ℝ} (hg :
   rw [intervalIntegral.integral_add i₀ i₁, intervalIntegral.integral_const, smul_eq_mul] at m
   linarith
 
+/-- If no guess from the hidden part alone has mean error below `εA`, the two hidden marginals
+share at least `2 εA` of their weight. -/
+lemma blind_le [DecidableEq A] {εA : ℝ} (p q : S → A → ℝ) (hblind : ∀ B : Finset A,
+    εA ≤ ((∑ a ∈ Bᶜ, ∑ s, p s a) + ∑ a ∈ B, ∑ s, q s a) / 2) :
+    2 * εA ≤ ∑ a, min (∑ s, p s a) (∑ s, q s a) := by
+  have hb := hblind (univ.filter fun a => ∑ s, q s a ≤ ∑ s, p s a)
+  have e : ∑ a, min (∑ s, p s a) (∑ s, q s a)
+      = (∑ a ∈ (univ.filter fun a => ∑ s, q s a ≤ ∑ s, p s a)ᶜ, ∑ s, p s a)
+        + ∑ a ∈ univ.filter (fun a => ∑ s, q s a ≤ ∑ s, p s a), ∑ s, q s a := by
+    rw [← sum_compl_add_sum (univ.filter fun a => ∑ s, q s a ≤ ∑ s, p s a)]
+    congr 1
+    · refine sum_congr rfl fun a ha => min_eq_left ?_
+      simp only [mem_compl, mem_filter, mem_univ, true_and, not_le] at ha
+      exact ha.le
+    · refine sum_congr rfl fun a ha => min_eq_right ?_
+      simpa using ha
+  rw [e]; linarith
+
 /-- **Main theorem, helpful controller.** Now the bit only has to be readable, with mean error
 at most `ε`, from `S` and the hidden part together, for instance when a noise-free controller
 logs corrections instead of applying them.  If the hidden part alone cannot guess the bit with
@@ -351,21 +369,60 @@ theorem cost_of_remembering_joint (P : Passive S) [DecidableEq S] [DecidableEq A
       (fun x => ((h₀ t).pos _ _).le) (fun x => ((h₁ t).pos _ _).le)
       (by rw [Fintype.sum_prod_type]; exact (h₀ t).sum)
       (by rw [Fintype.sum_prod_type]; exact (h₁ t).sum) (D t) hε (herr t)
-    have m : 2 * εA ≤ ∑ a, min (∑ s, p₀ t s a) (∑ s, p₁ t s a) := by
-      have hb := hblind t (univ.filter fun a => ∑ s, p₁ t s a ≤ ∑ s, p₀ t s a)
-      have e : ∑ a, min (∑ s, p₀ t s a) (∑ s, p₁ t s a)
-          = (∑ a ∈ (univ.filter fun a => ∑ s, p₁ t s a ≤ ∑ s, p₀ t s a)ᶜ, ∑ s, p₀ t s a)
-            + ∑ a ∈ univ.filter (fun a => ∑ s, p₁ t s a ≤ ∑ s, p₀ t s a), ∑ s, p₁ t s a := by
-        rw [← sum_compl_add_sum (univ.filter fun a => ∑ s, p₁ t s a ≤ ∑ s, p₀ t s a)]
-        congr 1
-        · refine sum_congr rfl fun a ha => min_eq_left ?_
-          simp only [mem_compl, mem_filter, mem_univ, true_and, not_le] at ha
-          exact ha.le
-        · refine sum_congr rfl fun a ha => min_eq_right ?_
-          simpa using ha
-      rw [e]; linarith
+    have m := blind_le (p₀ t) (p₁ t) (hblind t)
     have := mul_le_mul_of_nonneg_left (sub_le_sub m b) (by linarith : (0 : ℝ) ≤ 4 * g)
     linarith [hσ₀ t, hσ₁ t]
+  have m := intervalIntegral.integral_mono_on hT
+    (intervalIntegrable_const (c := 4 * g * (2 * εA - 2 * √(ε * (1 - ε))))) (i₀.add i₁)
+    (fun t _ => pt t)
+  rw [intervalIntegral.integral_add i₀ i₁, intervalIntegral.integral_const, smul_eq_mul] at m
+  linarith
+
+/-- Entropy production of the jumps of `S` when the hidden state `a` sets the whole energy
+landscape: for each `a` the rates are in detailed balance with their own equilibrium. Repair by
+changing levels or barriers acts through these same thermal jumps. -/
+noncomputable def epControlled (P : A → Passive S) (p : S → A → ℝ) : ℝ :=
+  ∑ a, (P a).ep fun s (_ : Unit) => p s a
+
+/-- **Shared heat bath.** As `cost_of_remembering_joint`, but the rates of `S` may depend in any
+way on time and on the controller state `a`; `g` is a relaxation rate valid for every frozen
+controller state. Nothing is assumed about separate repair channels. -/
+theorem cost_of_remembering_shared_bath (P : ℝ → A → Passive S) [DecidableEq S] [DecidableEq A]
+    {g ε εA T : ℝ} (hg : 0 ≤ g) (hP : ∀ t a, (P t a).HasGap g) (hT : 0 ≤ T) (hε : ε ≤ 1 / 2)
+    (p₀ p₁ : ℝ → S → A → ℝ) (h₀ : ∀ t, IsState (p₀ t)) (h₁ : ∀ t, IsState (p₁ t))
+    (D : ℝ → Finset (S × A))
+    (herr : ∀ t, ((∑ x ∈ (D t)ᶜ, p₀ t x.1 x.2) + ∑ x ∈ D t, p₁ t x.1 x.2) / 2 ≤ ε)
+    (hblind : ∀ t, ∀ B : Finset A,
+      εA ≤ ((∑ a ∈ Bᶜ, ∑ s, p₀ t s a) + ∑ a ∈ B, ∑ s, p₁ t s a) / 2)
+    (σ₀ σ₁ : ℝ → ℝ) (hσ₀ : ∀ t, epControlled (P t) (p₀ t) ≤ σ₀ t)
+    (hσ₁ : ∀ t, epControlled (P t) (p₁ t) ≤ σ₁ t)
+    (i₀ : IntervalIntegrable σ₀ MeasureTheory.volume 0 T)
+    (i₁ : IntervalIntegrable σ₁ MeasureTheory.volume 0 T) :
+    2 * g * T * (2 * εA - 2 * √(ε * (1 - ε)))
+      ≤ ((∫ t in (0 : ℝ)..T, σ₀ t) + ∫ t in (0 : ℝ)..T, σ₁ t) / 2 := by
+  have pt : ∀ t, 4 * g * (2 * εA - 2 * √(ε * (1 - ε))) ≤ σ₀ t + σ₁ t := fun t => by
+    have one : ∀ a, 4 * (g * (min (∑ s, p₀ t s a) (∑ s, p₁ t s a) - ∑ s, √(p₀ t s a * p₁ t s a)))
+        ≤ (P t a).ep (fun s (_ : Unit) => p₀ t s a) + (P t a).ep (fun s (_ : Unit) => p₁ t s a) :=
+      fun a => by
+        have d := dir_add_ge (P t a) hg (hP t a) (fun s => p₀ t s a) (fun s => p₁ t s a)
+          (fun s => ((h₀ t).pos s a).le) (fun s => ((h₁ t).pos s a).le)
+        have e₀ := ep_ge_sum_dir (P t a) (fun s (_ : Unit) => p₀ t s a) fun s _ => (h₀ t).pos s a
+        have e₁ := ep_ge_sum_dir (P t a) (fun s (_ : Unit) => p₁ t s a) fun s _ => (h₁ t).pos s a
+        simp only [univ_unique, sum_singleton] at e₀ e₁
+        linarith
+    have a := sum_le_sum fun a (_ : a ∈ univ) => one a
+    rw [← mul_sum, ← mul_sum, sum_sub_distrib, sum_add_distrib] at a
+    have b := overlap_le (fun x : S × A => p₀ t x.1 x.2) (fun x : S × A => p₁ t x.1 x.2)
+      (fun x => ((h₀ t).pos _ _).le) (fun x => ((h₁ t).pos _ _).le)
+      (by rw [Fintype.sum_prod_type]; exact (h₀ t).sum)
+      (by rw [Fintype.sum_prod_type]; exact (h₁ t).sum) (D t) hε (herr t)
+    rw [Fintype.sum_prod_type_right] at b
+    have m := blind_le (p₀ t) (p₁ t) (hblind t)
+    have := mul_le_mul_of_nonneg_left (sub_le_sub m b) (by linarith : (0 : ℝ) ≤ 4 * g)
+    have u₀ := hσ₀ t
+    have u₁ := hσ₁ t
+    unfold epControlled at u₀ u₁
+    linarith
   have m := intervalIntegral.integral_mono_on hT
     (intervalIntegrable_const (c := 4 * g * (2 * εA - 2 * √(ε * (1 - ε))))) (i₀.add i₁)
     (fun t _ => pt t)
@@ -392,3 +449,4 @@ end MemoryCost
 
 #print axioms MemoryCost.cost_of_remembering
 #print axioms MemoryCost.cost_of_remembering_joint
+#print axioms MemoryCost.cost_of_remembering_shared_bath

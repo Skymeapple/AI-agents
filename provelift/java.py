@@ -9,8 +9,8 @@ import re
 from dataclasses import dataclass
 
 from . import sem
-from .cobol import MAX_LOOP, MAX_PLACES, merge, settle
-from .sem import And, Not, Or, Txt, Unsupported, num
+from .cobol import MAX_LOOP, MAX_PLACES, Halt, constant, merge, settle, stuck
+from .sem import UNSET, And, Not, Or, Txt, Unsupported, num
 
 TOKEN = re.compile(r"""\s*(?:(//[^\n]*|/\*.*?\*/)|("(?:[^"\\]|\\.)*")|(\d+[lL]?)(?![\w.])
     |([A-Za-z_$][\w$]*)|(<=|>=|==|!=|&&|\|\||\+\+|--|\+=|-=|[-+*/%<>=!(){}\[\];,.?:&|@]))""",
@@ -284,23 +284,91 @@ class Parser:
 
 
 class Interp:
+    """Runs T.run. `r.outside()` is the COBOL's CALL "OUTSIDE"; see cobol.Interp."""
+
     def __init__(self, src):
         self.domain = []
         p = Parser(src)
         self.methods, self.consts, self.src = p.methods, {}, src
         self.throws, self.depth = False, 0
         self.top = self.pending = None
+        self.steps = re.search(r"\.\s*outside\s*\(", src) is not None
+        self.target, self.tape, self.events = None, None, []
         for name, _, e in p.consts:
             self.consts[name] = self.ev(e, {}, True)
         run = self.methods.get(("run", 1))
         if not run or [t for t, _ in run.params] != ["Rec"] or run.type != "void":
             raise Unsupported("expected `static void run(Rec r)`")
 
-    def run(self, fields: dict):
-        """fields: Java field name -> value. Returns (fields, throw condition)."""
-        self.throws, self.rec = False, dict(fields)
+    def run(self, fields: dict, at=None, tape=None):
+        """fields: Java field name -> value. Returns (fields, throw condition),
+        at the end or at the first outside step; self.stops says which."""
+        self.throws, self.rec = False, {**fields, "$stop": False}
+        self.events = [] if tape is None else self.events
+        self.depth, self.pending = 0, None
+        self.where, self.envs = [("in",)], []
+        self.target = None if at is None else list(at)
+        self.tape, self.places_left, self.stops = tape, [], {}
         self.call("run", [RecRef()], True)
+        self.rec.pop("$stop")
         return self.rec, self.throws
+
+    def replay(self, fields, tape, at=None):
+        """Concrete run: [("step" | "end" | "throws" | "endless", fields)]."""
+        self.events = []
+        try:
+            out, throws = self.run(fields, at, list(tape))
+            self.events.append(("throws", None) if throws is True else ("end", out))
+        except Halt:
+            pass
+        return self.events
+
+    def step(self, env, g):
+        if self.target is not None:  # resuming, and this is the place
+            self.target = None
+            return env
+        if self.tape is not None:
+            if self.throws is True:
+                self.events.append(("throws", None))
+                raise Halt
+            self.events.append(("step", {k[2:]: v for k, v in env.items()
+                                         if k.startswith("r.") and k != "r.$stop"}))
+            if not self.tape:
+                raise Halt
+            return {**env, **{"r." + k: v for k, v in self.tape.pop(0).items()}}
+        envs = iter([*self.envs, env])
+        way = tuple(("in", self._locals(next(envs))) if f[0] == "in" else f
+                    for f in self.where)
+        if way not in self.places_left:
+            self.places_left.append(way)
+        i = self.places_left.index(way)
+        self.stops[i] = Or(self.stops.get(i, False), g)
+        return {**env, "r.$stop": True}
+
+    @staticmethod
+    def _locals(env):
+        # What is not a constant here is forgotten: using it later is declined.
+        return {k: {"$ret": False, "$brk": False, "$val": None}[k] if k[0] == "$"
+                else constant(v) for k, v in env.items() if not k.startswith("r.")}
+
+    def within(self, frame, run):
+        self.where.append(frame)
+        out = run()
+        self.where.pop()
+        return out
+
+    @staticmethod
+    def gone(env):
+        return Or(Or(env["$ret"], env["$brk"]), env["r.$stop"])
+
+    @staticmethod
+    def unless_stopped(env, new):
+        """new, but env where the helper just called stopped at an outside step."""
+        stop = env["r.$stop"]
+        if stop is False:
+            return new
+        return {k: sem.ite(stop, env[k], v) if k in env and env[k] is not v else v
+                for k, v in new.items()}
 
     def call(self, name, args, g):
         m = self.methods.get((name, len(args)))
@@ -309,8 +377,11 @@ class Interp:
         self.depth += 1
         if self.depth > 20:
             raise Unsupported("recursion")
-        env = {n: a for (_, n), a in zip(m.params, args)}
-        env.update({"$ret": False, "$brk": False, "$val": None})
+        if self.target is not None:
+            env = self.target.pop(0)[1]
+        else:
+            env = {n: a for (_, n), a in zip(m.params, args)}
+            env.update({"$ret": False, "$brk": False, "$val": None})
         env = self.block(m.body, self._with_rec(env), g)
         self._split(env)
         self.depth -= 1
@@ -324,13 +395,15 @@ class Interp:
         self.rec = {k[2:]: v for k, v in env.items() if k.startswith("r.")}
 
     def block(self, stmts, env, g):
-        outer = env
-        for s in stmts:
-            gone = Or(env["$ret"], env["$brk"])
+        first, outer = 0, tuple(env)
+        if self.target is not None:
+            _, first, outer = self.target.pop(0)
+        for i in range(first, len(stmts)):
+            s, gone = stmts[i], self.gone(env)
             if gone is True:
                 break
             live, before = Not(gone), env
-            new = self.stmt(s, env, And(g, live))
+            new = self.within(("at", i, outer), lambda: self.stmt(s, env, And(g, live)))
             if live is not True:
                 keep = {k: before.get(k, new[k]) for k in new}
                 new = merge(live, lambda: new, lambda: keep)
@@ -341,7 +414,7 @@ class Interp:
         k = s[0]
         # The statement's own outermost call, the only place a helper may write
         # to the record.
-        at = {"do": 1, "set": 2, "local": 3, "return": 1}.get(k)
+        at = {"do": 1, "set": 2, "local": 3, "return": 1, "if": 1}.get(k)
         self.top = s[at] if at else None
         if k == "block":
             return self.block(s[1], env, g)
@@ -355,7 +428,8 @@ class Interp:
             if s[2] in env:
                 raise Unsupported("redeclared local")
             v = None if s[3] is None else self.ev(s[3], env, g)
-            return {**env, **self._after(env), s[2]: self.plain(v)}
+            env = {**env, **self._after(env)}
+            return self.unless_stopped(env, {**env, s[2]: self.plain(v)})
         if k == "set":
             v, wrote = self.plain(self.ev(s[2], env, g)), self._after(env)
             env = {**env, **wrote}
@@ -366,36 +440,67 @@ class Interp:
                 for c, slot in self.elements(s[1], env, g):
                     new[slot] = sem.ite(c, v, env[slot])
                 return new
-            return {**env, self.slot(s[1], env): v}
+            return self.unless_stopped(env, {**env, self.slot(s[1], env): v})
         if k == "do":
+            _, recv, name, args = s[1]
+            if name == "outside" and not args and recv and recv[0] == "var" and \
+                    isinstance(env.get(recv[1]), RecRef):
+                return self.step(env, g)
             self.ev(s[1], env, g)
             return {**env, **self._after(env)}
         if k == "return":
             v = None if s[1] is None else self.plain(self.ev(s[1], env, g))
-            return {**env, **self._after(env), "$ret": True, "$val": v}
-        if k == "if":
-            c = self.ev(s[1], env, g)
             env = {**env, **self._after(env)}
-            return merge(c, lambda: self.block(s[2], env, And(g, c)),
-                         lambda: self.block(s[3], env, And(g, Not(c))))
-        inner = self.stmt(s[1], env, g) if s[1] else env
-        inner = self._for(s, inner, g, 0)
-        return {**{k: inner[k] for k in env}, "$brk": False}
+            return self.unless_stopped(env, {**env, "$ret": True, "$val": v})
+        if k == "if":
+            if self.target is not None and self.target[0][0] == "side":
+                c = self.target.pop(0)[1] == 0
+            else:
+                c = self.ev(s[1], env, g)
+                env = {**env, **self._after(env)}
+                if env["r.$stop"] is True:
+                    return env
+            return merge(c, lambda: self.within(("side", 0), lambda: self.block(
+                             s[2], env, And(g, c))),
+                         lambda: self.within(("side", 1), lambda: self.block(
+                             s[3], env, And(g, Not(c)))))
+        names = tuple(env)
+        if self.target is not None:
+            names = self.target.pop(0)[1]
+            inner = self.within(("loop", names), lambda: self._pass(s, env, g, 0))
+        else:
+            inner = self.stmt(s[1], env, g) if s[1] else env
+            inner = self.within(("loop", names), lambda: self._for(s, inner, g, 0))
+        return {**{k: inner[k] for k in names}, "$brk": False}
 
     def _for(self, s, env, g, n):
+        if self.gone(env) is True:
+            return env
         c = self.ev(s[2], env, g)
-        c = settle(And(c, Not(Or(env["$ret"], env["$brk"]))), [*self.domain, g])
+        c = settle(And(c, Not(self.gone(env))), [*self.domain, g])
         if c is False:
             return env
         if n >= MAX_LOOP:
             raise Unsupported(f"loop not bounded by {MAX_LOOP} iterations")
+        return merge(c, lambda: self._pass(s, env, And(g, c), n), lambda: env)
 
-        def again():
-            e = self.block(s[4], env, And(g, c))
-            if s[3]:
-                e = self.block([s[3]], e, And(g, c))
-            return self._for(s, e, And(g, c), n + 1)
-        return merge(c, again, lambda: env)
+    def _pass(self, s, env, g, n):
+        """One iteration, and those after it."""
+        before, done = None if self.target is not None else env, len(self.events)
+        env = self.block(s[4], env, g)
+        if s[3]:
+            env = self.block([s[3]], env, g)
+        if self.steps and before is not None and len(self.events) == done:
+            left = self.gone(env)
+            if stuck(left, [(v, before[k]) for k, v in env.items()
+                            if k not in ("$ret", "$brk", "$val", "r.$stop")],
+                     [*self.domain, g]):
+                if self.tape is not None:
+                    self.events.append(("throws" if self.throws is True else "endless", None))
+                    raise Halt
+                self.throw(g, Not(left))  # as bad as an exception
+                return env
+        return self._for(s, env, g, n + 1)
 
     def _after(self, env):
         """Record fields as left by any helper called while evaluating."""
@@ -470,6 +575,8 @@ class Interp:
             return self.parsed(v, g)
         if k == "var":
             if e[1] in env:
+                if env[e[1]] is UNSET:
+                    raise Unsupported(f"local {e[1]} used after an outside step")
                 return env[e[1]]
             if e[1] in self.consts:
                 return self.consts[e[1]]
@@ -549,19 +656,16 @@ class Interp:
 
     def invoke(self, e, env, g):
         _, recv, name, argx = e
+        if recv is None and self.target is not None:
+            self.rec = {k[2:]: v for k, v in env.items() if k.startswith("r.")}
+            return self._helper(e, name, argx, env, g)
         if recv is None:
             args = [self.plain(self.ev(a, env, g)) for a in argx]
             if any(isinstance(a, RecRef) for a in args):
                 # A helper that can write the record: only as a whole statement
                 # or right-hand side, where the order of effects is unambiguous.
                 self.rec = {k[2:]: v for k, v in env.items() if k.startswith("r.")}
-                before, is_top = self.rec, self.top is e
-                v = self.call(name, args, g)
-                changed = {k: x for k, x in self.rec.items() if x is not before[k]}
-                if changed and not is_top:
-                    raise Unsupported("helper with side effects inside an expression")
-                self.pending = {"r." + k: x for k, x in changed.items()}
-                return v
+                return self._helper(e, name, args, env, g)
             self.rec = {k[2:]: v for k, v in env.items() if k.startswith("r.")}
             return self.call(name, args, g)
         if recv == ("var", "BigDecimal") and name == "valueOf" and len(argx) == 1:
@@ -615,6 +719,17 @@ class Interp:
             self.throw(g, sem.eq(b, num(0)))
             return sem.divide(a, b, s, args[2].name)
         raise Unsupported(f"BigDecimal.{name} with {n} argument(s)")
+
+    def _helper(self, e, name, args, env, g):
+        before, is_top = self.rec, self.top is e
+        self.envs.append(env)
+        v = self.within(("in",), lambda: self.call(name, args, g))
+        self.envs.pop()
+        changed = {k: x for k, x in self.rec.items() if x is not before[k]}
+        if changed and not is_top:
+            raise Unsupported("helper with side effects inside an expression")
+        self.pending = {"r." + k: x for k, x in changed.items()}
+        return v
 
     def string(self, a, name, args):
         n = len(args)

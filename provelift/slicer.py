@@ -5,14 +5,17 @@ checker does not model. A slice holds one paragraph, whatever it performs, and
 the data they touch, all of it in LINKAGE: every value the surrounding program
 could have left there is an input, and everything the slice leaves is compared.
 
-A slice ends where the program first reaches outside itself (a file, CICS, SQL,
-a CALL), because what happens there is unknown. STOPPED-AT then holds the
-number of that step, so a proof says: up to the first outside step both
-versions agree on all data, and they reach the same step. 0 is a normal end.
+What happens outside the program (a file, CICS, SQL, a CALL) is unknown, and so
+is what a performed paragraph leaves behind if it does such things or uses COBOL
+that the checker does not know: each becomes
+a `CALL "OUTSIDE"`, with its number in OUTSIDE-STEP. It is given all data of the
+slice and may change any of it. A proof then says that both versions take the
+same steps in the same order with the same data, however often and whatever they
+answer. The paragraphs cut off this way are slices of their own. AT END, INVALID
+KEY and the like stay in the slice, as an IF on OUTSIDE-RESULT.
 """
 from __future__ import annotations
 
-import random
 import re
 from pathlib import Path
 
@@ -23,6 +26,14 @@ _QUOTED = re.compile(r""""[^"]*"|'[^']*'""")
 _OUTSIDE = ("ACCEPT", "CALL", "CANCEL", "CLOSE", "DELETE", "EXEC", "MERGE", "OPEN", "READ",
             "RELEASE", "RETURN", "REWRITE", "SORT", "START", "STOP", "UNLOCK", "WRITE")
 _STEP = re.compile(r"(?<![\w-])(" + "|".join(_OUTSIDE) + r")(?![\w-])", re.I)
+_PHRASE = re.compile(r"(?<![\w-])(NOT\s+)?((?:AT\s+)?END(?:-OF-PAGE)?|(?:AT\s+)?EOP|INVALID(?:\s+KEY)?"
+                     r"|(?:ON\s+)?(?:EXCEPTION|OVERFLOW))(?![\w-])", re.I)
+_NEST = re.compile(r"(?<![\w-])(IF|EVALUATE|ELSE|WHEN|END-[A-Z]+|PERFORM(?=\s+(?:UNTIL|VARYING|WITH"
+                   r"|TEST|[\w-]+\s+TIMES)\b))(?![\w-])|\.(?=\s|$)", re.I)
+_PERFORM = re.compile(r"\bPERFORM\s+([\w-]+)(?:\s+(?:THRU|THROUGH)\s+([\w-]+))?", re.I)
+# CICS condition codes: nothing here says what they are, so they become data.
+_RESP = re.compile(r"\bDFHRESP\s*\(\s*([A-Z0-9]+)\s*\)", re.I)
+START = "PROGRAM-START"  # what comes before the first paragraph
 _NEXT = re.compile(r"(?<![\w-])(" + "|".join(sorted({*_OUTSIDE, *VERBS})) +
                    r"|ELSE|WHEN|END-[A-Z]+)(?![\w-])|\.(?=\s|$)", re.I)
 _HEAD = re.compile(r"^ {0,3}([A-Z0-9][\w-]*)(\s+SECTION)?\s*\.(?=\s|$)", re.I | re.M)
@@ -74,15 +85,6 @@ def _copybook(text):
     return free("       IDENTIFICATION DIVISION.\n" + text).partition("\n")[2]
 
 
-def _straight(before):
-    """Whether control surely gets past `before` into what follows it."""
-    sentence = re.split(r"\.(?=\s|$)", before)[-1].upper()
-    words = re.findall(r"[A-Z0-9][\w-]*", sentence)
-    if {"ERROR", "INVALID", "EXCEPTION", "OVERFLOW", "UNTIL", "VARYING", "TIMES"} & set(words):
-        return False
-    return all(words.count(w) == words.count("END-" + w) for w in ("IF", "EVALUATE"))
-
-
 def _blank(text):
     """text with the inside of literals blanked out, at unchanged positions."""
     return _QUOTED.sub(lambda m: '"' + " " * (len(m[0]) - 2) + '"', text)
@@ -93,17 +95,23 @@ class Source:
 
     def __init__(self, source: str, folders=()):
         text = free(source)
+        text = _RESP.sub(r"DFHRESP-\1", text)
         parts = re.split(r"\bPROCEDURE\s+DIVISION\b[^.]*\.", text, maxsplit=1, flags=re.I)
         if len(parts) != 2:
             raise Unsupported("no PROCEDURE DIVISION")
         m = re.search(r"PROGRAM-ID\s*\.\s*([\w-]+)", text, re.I)
         self.name = m[1].upper() if m else "PROGRAM"
-        self.roots = cobol.data_items(expand(parts[0], folders))
+        codes = sorted({c.upper() for c in re.findall(r"\bDFHRESP-[A-Z0-9]+", parts[1], re.I)})
+        self.roots = cobol.data_items(expand(parts[0], folders)) + cobol.data_items(
+            "DATA DIVISION.\nWORKING-STORAGE SECTION.\n" + "".join(f"01 {c} PIC S9(8) COMP.\n" for c in codes))
+        self.readable = {}  # performed range -> whether the checker can follow it
         self.paras, self.sections = {}, {}
         body, heads, section = parts[1], [], None
         for h in _HEAD.finditer(body):
             if h[1].upper() not in VERBS and not h[1].upper().startswith("END-"):
                 heads.append(h)
+        if top := body[:heads[0].start() if heads else len(body)].strip():
+            self.paras[START] = top
         for h, after in zip(heads, [*heads[1:], None]):
             name = h[1].upper()
             if h[2]:
@@ -112,6 +120,8 @@ class Source:
                 section.append(name)
             self.paras[name] = body[h.end():after.start() if after else len(body)].strip()
         self.order = list(self.paras)
+        if re.search(r"\bHANDLE\s+(CONDITION|AID)\b|\bWHENEVER\b", _blank(body), re.I):
+            raise Unsupported("handlers that a later statement jumps to")
         # How the program itself performs a paragraph: up to which other one.
         self.upto = {a.upper(): b.upper() for a, b in re.findall(
             r"\bPERFORM\s+([\w-]+)\s+(?:THRU|THROUGH)\s+([\w-]+)", _blank(body), re.I)}
@@ -120,8 +130,10 @@ class Source:
         for name in (first, last):
             if name not in self.paras:
                 raise Unsupported(f"unknown paragraph {name}")
+        if first == last in self.sections:
+            return [first, *self.sections[first]]
         if first in self.sections or last in self.sections:
-            raise Unsupported("PERFORM of a SECTION in a slice")
+            raise Unsupported("PERFORM THRU a SECTION")
         i, j = self.order.index(first), self.order.index(last)
         return self.order[i:j + 1]
 
@@ -132,76 +144,169 @@ class Source:
         """
         first = first.upper()
         last = last.upper() if last else self.upto.get(first, first)
-        todo, need, self.steps = [self._span(first, last)], set(), []
-        code = {n: self._until_outside(n) for n in todo[0]}
+        span = self._span(first, last)
+        if first in self.sections:
+            raise Unsupported("PERFORM of a SECTION in a slice")
+        self.steps, self.result = [], False
+        todo, code = list(span), {}
         while todo:
-            for name in todo.pop():
-                if name in need:
-                    continue
-                need.add(name)
-                if name not in code:
-                    code[name] = self._stop(name) if self._outside(name) else self.paras[name]
-                text = _blank(code[name])
-                for m in re.finditer(r"\bPERFORM\s+([\w-]+)(?:\s+(?:THRU|THROUGH)\s+([\w-]+))?",
-                                     text, re.I):
-                    if m[1].upper() in self.paras:
-                        todo.append(self._span(m[1].upper(), (m[2] or m[1]).upper()))
-        code = "\n".join(f"{n}.\n    {code[n]}" for n in self.order if n in need)
-        keep, conds = self._data(_QUOTED.sub(" ", code))
+            name = todo.pop(0)
+            if name not in code:
+                code[name] = self._split(self._performs(self.paras[name], todo))
+        body = "\n".join(f"{n}.\n    {code[n]}" for n in self.order if n in code)
+        keep, conds = self._data(_QUOTED.sub(" ", body))
         records = [r for r in self.roots if r in keep]
-        if not records:
-            raise Unsupported("touches no data")
         link = _declare(records, keep, conds)
         using = [r.name for r in records if "REDEFINES" not in r.clauses]
-        if self.steps:
-            link.append("01 STOPPED-AT PIC 9(3).")
-            using.append("STOPPED-AT")
+        for name, pic, there in (("OUTSIDE-STEP", "9(3)", self.steps),
+                                 ("OUTSIDE-RESULT", "9", self.result)):
+            if there:
+                link.append(f"01 {name} PIC {pic}.")
+                using.append(name)
+        if not using:
+            raise Unsupported("touches no data")
         link, using = "\n".join(link), "\n    ".join(using)
-        note = "".join(f"*> STOPPED-AT {i}: {s}\n" for i, s in enumerate(self.steps, 1))
+        note = "".join(f"*> OUTSIDE-STEP {i}: {s}\n" for i, s in enumerate(self.steps, 1))
         name = re.sub(r"[^A-Z0-9]", "", self.name)[:6] + "SL"
-        start = "    MOVE 0 TO STOPPED-AT\n" if self.steps else ""
+        start = "    MOVE 0 TO OUTSIDE-STEP\n" if self.steps else ""
+        if self.result:
+            note += "*> OUTSIDE-RESULT 1: the step met AT END, INVALID KEY or the like\n"
         return (f"{note}IDENTIFICATION DIVISION.\nPROGRAM-ID. {name} IS INITIAL.\n"
                 f"DATA DIVISION.\nLINKAGE SECTION.\n{link}\n"
                 f"PROCEDURE DIVISION USING\n    {using}.\n"
                 f"SLICE-MAIN.\n{start}    PERFORM {first}{f' THRU {last}' if last != first else ''}\n"
-                f"    GOBACK.\n{code}\n")
+                f"    GOBACK.\n{body}\n"
+                + "".join(f"OUTSIDE-{i}.\n    {self._call(i)}.\n"
+                          for i, s in enumerate(self.steps, 1) if s.startswith("PERFORM "))
+                + (f'OUTSIDE-CALL.\n    CALL "OUTSIDE" USING\n    {using}.\n'
+                   if self.steps else ""))
 
-    def _stop(self, what):
-        self.steps.append(what)
-        return f"MOVE {len(self.steps)} TO STOPPED-AT GOBACK."
+    def _step(self, what):
+        """The number of an outside step."""
+        what = " ".join(what.split())[:60]
+        if not (what in self.steps and what.startswith("PERFORM ")):
+            self.steps.append(what)
+        return self.steps.index(what) + 1 if what.startswith("PERFORM ") else len(self.steps)
+
+    @staticmethod
+    def _call(i):
+        return f"MOVE {i} TO OUTSIDE-STEP PERFORM OUTSIDE-CALL"
 
     def _outside(self, name, seen=()):
         """Whether the paragraph, or one it performs, reaches outside."""
         text = _blank(self.paras[name])
         return bool(_STEP.search(text)) or any(
-            self._outside(m.upper(), (*seen, name))
-            for m in re.findall(r"\bPERFORM\s+([\w-]+)", text, re.I)
-            if m.upper() in self.paras and m.upper() not in (*seen, name))
+            self._outside(n, (*seen, name))
+            for m in _PERFORM.finditer(text) if m[1].upper() in self.paras
+            for n in self._span(m[1].upper(), (m[2] or m[1]).upper())
+            if n not in (*seen, name))
 
-    def _until_outside(self, name):
-        """The paragraph with each outside statement replaced by a stop.
+    def _readable(self, first, last):
+        """Whether the checker can follow a range that stays inside the program.
+        If not, performing it is a step whose effect is unknown, too."""
+        if (first, last) not in self.readable:
+            self.readable[first, last] = False  # should it perform itself
+            steps = getattr(self, "steps", None), getattr(self, "result", None)
+            try:
+                check.segments(cobol.parse(self.slice(first, last)))
+                self.readable[first, last] = True
+            except (Unsupported, check.OutOfScope) as e:
+                # performing a paragraph without data, such as an EXIT, is no obstacle
+                self.readable[first, last] = str(e) == "touches no data"
+            self.steps, self.result = steps
+        return self.readable[first, last]
 
-        Code after a stop never runs, so only its shape matters: a cut that
-        takes too little or too much leaves source that does not parse.
-        """
-        text, out, at = self.paras[name], [], 0
-        plain = _blank(text)
-        while m := _STEP.search(plain, at):
-            verb = m[1].upper()
-            stop = _NEXT.search(plain, m.end())
-            stop = stop.start() if stop else len(plain)
-            sentence = re.compile(r"\.(?=\s|$)").search(plain, m.end())
-            limit = sentence.start() if sentence else len(plain)
-            end = re.compile(rf"(?<![\w-])END-{verb}(?![\w-])", re.I).search(plain, m.end(), limit)
-            again = re.compile(rf"(?<![\w-]){verb}(?![\w-])", re.I).search(plain, m.end(), limit)
-            if end and not (again and again.start() < end.start()):
-                stop = end.end()
-            what = " ".join(text[m.start():stop].split())[:60]
-            out += [text[at:m.start()], self._stop(what)[:-1], " "]
-            at = stop
-            if _straight(plain[:m.start()]):
-                return "".join(out) + "."  # the rest of the paragraph never runs
+    def _performs(self, text, todo):
+        """text with each PERFORM of something that reaches outside, or that the
+        checker cannot follow, made a step.
+        The paragraphs of the others are added to todo."""
+        out, at = [], 0
+        for m in _PERFORM.finditer(_blank(text)):
+            a, b = m[1].upper(), (m[2] or m[1]).upper()
+            if a not in self.paras:
+                continue
+            span = self._span(a, b)
+            if any(self._outside(n) for n in span) or not self._readable(a, b):
+                n = self._step(f"PERFORM {a}" + (f" THRU {b}" if b != a else ""))
+                out += [text[at:m.start()], f"PERFORM OUTSIDE-{n}"]
+                at = m.end()
+            elif a in self.sections:
+                raise Unsupported("PERFORM of a SECTION in a slice")
+            else:
+                todo.extend(span)
         return "".join(out) + text[at:]
+
+    def _split(self, text):
+        """text with each outside statement made a step."""
+        plain, out, at = _blank(text), [], 0
+        while m := _STEP.search(plain, at):
+            verb, rest = m[1].upper(), plain[m.end():]
+            out.append(text[at:m.start()])
+            if verb == "STOP":
+                if not (run := re.match(r"\s+RUN\b", rest, re.I)):
+                    raise Unsupported("STOP with a literal")
+                at = m.end() + run.end()
+                out.append(f"MOVE {self._step('STOP RUN')} TO OUTSIDE-STEP GOBACK")
+                continue
+            if verb == "EXEC":
+                end = re.search(r"(?<![\w-])END-EXEC(?![\w-])", rest, re.I)
+                if not end:
+                    raise Unsupported("EXEC without END-EXEC")
+                at = m.end() + end.end()
+                out.append(self._call(self._step(text[m.start():at])))
+                continue
+            at = self._head_end(plain, m.end())
+            out.append(self._call(self._step(text[m.start():at])))
+            yes, no, at = self._phrases(plain, text, at, verb)
+            if yes or no:
+                self.result = True
+                out.append(f" IF OUTSIDE-RESULT = 1 {self._split(yes) or 'CONTINUE'}"
+                           + (f" ELSE {self._split(no)}" if no else "") + " END-IF")
+            out.append(" ")
+        return "".join(out) + text[at:]
+
+    @staticmethod
+    def _head_end(plain, at):
+        found = [x.start() for x in (_NEXT.search(plain, at), _PHRASE.search(plain, at)) if x]
+        return min(found, default=len(plain))
+
+    @staticmethod
+    def _phrases(plain, text, at, verb):
+        """(what to do in the exceptional case, otherwise, end of the statement)"""
+        parts, kinds = {True: "", False: ""}, set()
+        end = re.compile(rf"\s*END-{verb}(?![\w-])", re.I)
+        while m := re.compile(r"\s*").match(plain, at) and \
+                _PHRASE.match(plain, re.compile(r"\s*").match(plain, at).end()):
+            kind = re.sub(r"^(AT|ON)\s+", "", m[2].upper()).split()[0]
+            kinds.add(kind)
+            i, depth = m.end(), 0
+            while True:  # to the end of the statements under this phrase
+                n, p = _NEST.search(plain, i), _PHRASE.search(plain, i)
+                stop = n.start() if n else len(plain)
+                if p and p.start() < stop:
+                    stop = p.start()
+                    if depth:
+                        raise Unsupported("nested conditional phrases")
+                    break
+                word = (n[1] or ".").upper() if n else "."
+                if word == "." or not depth and word in (
+                        "ELSE", "WHEN", "END-IF", "END-EVALUATE", "END-PERFORM", "END-" + verb):
+                    break
+                if word in ("IF", "EVALUATE", "PERFORM"):
+                    depth += 1
+                elif word in ("END-IF", "END-EVALUATE", "END-PERFORM"):
+                    depth -= 1
+                i = n.end()
+            body = text[m.end():stop]
+            if _STEP.search(plain[m.end():stop]) and p and p.start() == stop:
+                raise Unsupported("nested conditional phrases")
+            if parts[not m[1]] or len(kinds) > 1:
+                raise Unsupported("several conditional phrases")
+            parts[not m[1]] = body.strip()
+            at = stop
+        if m := end.match(plain, at):
+            at = m.end()
+        return parts[True], parts[False], at
 
     def _data(self, code):
         """Items and condition-names that code mentions, with all they rest on."""
@@ -268,20 +373,15 @@ def _declare(items, keep, conds, depth=0):
     return out
 
 
-def _acts(prog, tries=40):
-    """Whether it changes any data besides STOPPED-AT, on some sampled input."""
-    some = False
-    for row in check.sample(prog, tries, random.Random(0)):
-        try:
-            out = check.eval_cobol(prog, row)
-        except cobol.Undefined:
-            continue
-        some = True
-        if any(out[n] != v for n, v in row.items() if n != "STOPPED-AT"):
-            return True
-    if not some:
-        raise Unsupported("no sampled input has a defined result")
-    return False
+def _acts(prog):
+    """Whether it does more than take the same outside steps every time.
+
+    Also fails if some part of it is beyond the checker.
+    """
+    runs, own = check.segments(prog), {"OUTSIDE-STEP", "OUTSIDE-RESULT"}
+    _, _, inputs = check.symbols(prog)
+    return any(out[c] is not inputs[c] and c not in own for out, _ in runs for c in out) or \
+        any(c is not True for _, run in runs for c in run.stops.values())
 
 
 def survey(source: str, folders=()):
@@ -293,9 +393,7 @@ def survey(source: str, folders=()):
         try:
             prog = cobol.parse(src.slice(name))
             if not _acts(prog):
-                raise Unsupported("nothing to compare before the first outside step")
-            _, domain, inputs = check.symbols(prog)
-            check.cobol_term(prog, inputs, domain)  # what a proof will need
+                raise Unsupported("nothing but outside steps")
             out[name] = None
         except (Unsupported, check.OutOfScope) as e:
             out[name] = str(e)

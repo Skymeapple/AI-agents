@@ -126,31 +126,42 @@ def _slices(path, folder):
     return {n: (src.slice(n) if why is None else None, why) for n, why in found.items()}
 
 
-def _real_agrees(source, n=300):
-    """(inputs run, inputs on which cobc and the COBOL model differ)."""
-    from . import check, cobol
-    prog, rows, mine = cobol.parse(source), [], []
-    for row in check.sample(prog, n, random.Random(7)):
-        try:
-            mine.append(check.eval_cobol(prog, row))
-            rows.append(row)
-        except cobol.Undefined:
-            pass
-    return len(rows), sum(a != b for a, b in zip(mine, runtime.run_cobol(prog, rows)))
+def _defined_runs(prog, n, seed):
+    """[(input, answers of the outside steps, what the COBOL model does)]"""
+    from . import check
+    rng, out = random.Random(seed), []
+    for row, answers in zip(check.sample(prog, n, rng), check.sample_answers(prog, n, rng)):
+        events = check.trace_cobol(prog, row, answers)
+        if events[-1][0] != "undefined":
+            out.append((row, check.whole_answers(events, answers), events))
+    return out
 
 
-def _proof_holds(source, java, n=300):
-    """Inputs on which a proved translation differs between cobc and the JVM."""
-    from . import check, cobol
-    prog, rows = cobol.parse(source), []
-    for row in check.sample(prog, n, random.Random(99)):
-        try:
-            check.eval_cobol(prog, row)
-            rows.append(row)
-        except cobol.Undefined:
-            pass
-    return sum(a != b for a, b in zip(runtime.run_cobol(prog, rows),
-                                      runtime.compile_java(prog, java, rows)))
+def _real_agrees(source, n=150):
+    """(runs, outside steps taken, runs in which cobc and the COBOL model differ)."""
+    from . import cobol
+    prog = cobol.parse(source)
+    runs = _defined_runs(prog, n, 7)
+    real = _trace(runtime.trace_cobol, runtime.run_cobol, runs, prog)
+    return (len(runs), sum(k == "step" for r in runs for k, _ in r[2]),
+            sum(r[2] != x for r, x in zip(runs, real)))
+
+
+def _proof_holds(source, java, n=150):
+    """Runs in which a proved translation differs between cobc and the JVM."""
+    from . import cobol
+    prog = cobol.parse(source)
+    runs = _defined_runs(prog, n, 99)
+    return sum(a != b for a, b in zip(
+        _trace(runtime.trace_cobol, runtime.run_cobol, runs, prog),
+        _trace(runtime.trace_java, runtime.compile_java, runs, prog, java)))
+
+
+def _trace(with_steps, without, runs, prog, *java):
+    if prog.steps:
+        return with_steps(prog, *java, [(row, answers) for row, answers, _ in runs])
+    return [[("end", x) if x is not None else ("throws", None)]
+            for x in without(prog, *java, [row for row, _, _ in runs])]
 
 
 def real(cache, folder):
@@ -164,8 +175,8 @@ def real(cache, folder):
     ready = {k: s for k, (s, _) in cut.items() if s}
     with ThreadPoolExecutor(4) as ex:
         ran = list(ex.map(_real_agrees, ready.values()))
-    print("readable", len(ready), "of", len(cut), "inputs", sum(a for a, _ in ran),
-          "disagree", sum(b for _, b in ran), flush=True)
+    print("readable", len(ready), "of", len(cut), "runs", sum(x[0] for x in ran),
+          "steps", sum(x[1] for x in ran), "disagree", sum(x[2] for x in ran), flush=True)
     llm = loop.LLM(cache)
     res = loop.batch(llm, [(cobol.parse(s), {}) for s in ready.values()])
     done = [(s, r[-1]["source"]) for s, r in zip(ready.values(), res)
@@ -177,7 +188,9 @@ def real(cache, folder):
     save("carddemo", {
         "model": llm.model, "usd": round(sum(a["usd"] for r in res for a in r), 4),
         "paragraphs": len(cut), "readable": len(ready),
-        "inputs_run_on_cobc": sum(a for a, _ in ran), "inputs_disagreeing": sum(b for _, b in ran),
+        "with_outside_steps": sum(cobol.parse(s).steps for s in ready.values()),
+        "runs_on_cobc": sum(x[0] for x in ran), "outside_steps_in_them": sum(x[1] for x in ran),
+        "runs_disagreeing": sum(x[2] for x in ran),
         "proved_first": loop.proved_first(res), "proved": len(done),
         "proved_but_differ_when_run": sum(w > 0 for w in wrong),
         "slices": {k: [a["status"] for a in r] for k, r in zip(ready, res)},

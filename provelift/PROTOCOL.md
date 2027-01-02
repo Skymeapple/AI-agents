@@ -104,3 +104,6 @@ refuted were checked again with the extended version: all 156 proofs stand, 168 
 `unknown` in that run. An earlier run of the extended version refuted all 170 and
 left 1 proof `unknown`, so verdicts near the time limit vary with machine load.
 No verdict moved between proved and refuted.
+
+Outside steps were added after that. Checked once more with that version, all 156
+proofs and all 170 refutations stand.

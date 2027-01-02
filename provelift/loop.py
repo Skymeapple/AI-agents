@@ -33,6 +33,14 @@ SUBSET = """- static helper methods, static final constants, BigDecimal / int / 
 - imports of java.math only; no switch, lambdas, collections, exceptions, records or other classes
 """
 
+OUTSIDE = """- r.outside() as a statement of its own, in run or in a helper that takes the record. A helper that calls it may only be called as a whole statement, as the value assigned to a local or field, as the value returned, or as the whole condition of an `if`, never in a loop condition
+- after r.outside(), no local computed from the record before it: read the fields again. Loops around it may run any number of times
+"""
+
+OUTSIDE_TASK = """
+CALL "OUTSIDE" is a step the surrounding system takes (a file, screen, database or program call; the comments at the top say which): write `r.outside();`. OUTSIDE-STEP tells it what to do. It may change any field of the record, so nothing is known about the fields afterwards except their PICTUREs. At every such call, and at the end, every field must hold what it holds in the COBOL. Keep the steps in the same order and make no others.
+"""
+
 TASK = """Translate this COBOL subprogram to Java. The Java must leave every field of the record with exactly the value the COBOL (GnuCOBOL 3.1, default flags) leaves in it, for every input the PICTUREs admit. A prover checks this.
 
 Record class, already defined:
@@ -40,7 +48,7 @@ Record class, already defined:
 {rec}```
 
 Write one class `T` with `static void run(Rec r)` that updates `r` in place. Numeric fields are BigDecimal and always arrive within their PICTURE. PIC X(n) fields are Strings of exactly n characters, before and after; each character is printable ASCII, \\u0000 (LOW-VALUE) or \\u00ff (HIGH-VALUE). Groups, REDEFINES and FILLER: the record holds only the elementary items with storage of their own, so build any other view from those. Inputs for which the COBOL has no defined result (a subscript outside its table, a non-digit in a numeric item) do not matter. DISPLAY output is not compared. GOBACK ends the whole run, also from inside a performed paragraph. The prover reads this subset of Java only:
-{subset}{lessons}
+{subset}{outside}{lessons}
 COBOL:
 ```cobol
 {cobol}```
@@ -191,6 +199,16 @@ def explain(prog, v, counterexample=True):
                 "precision more closely.")
     if not counterexample:
         return "The prover found an input on which the Java and the COBOL differ."
+    if v.events:
+        what = {"step": "calls outside() with", "end": "ends with", "throws": "throws",
+                "endless": "loops forever, where the record no longer changes"}
+        said = "".join(f"Record after outside() call {i}:  {show(prog, a)}\n"
+                       for i, a in enumerate(v.answers, 1))
+        return ("The Java and the COBOL differ on this run.\n"
+                f"Input:  {show(prog, v.case)}\n{said}"
+                f"COBOL then {what[v.events[0]]}:  {show(prog, v.expected)}\n"
+                f"Java then {what[v.events[1]]}"
+                + (f":  {show(prog, v.actual)}" if v.actual else ""))
     return ("The Java and the COBOL differ on this input.\n"
             f"Input:  {show(prog, v.case)}\n"
             f"COBOL:  {show(prog, v.expected)}\n"
@@ -198,7 +216,8 @@ def explain(prog, v, counterexample=True):
 
 
 def prompt_for(prog, lessons=""):
-    return TASK.format(subset=SUBSET, rec=runtime.rec_class(prog), cobol=prog.source,
+    return TASK.format(subset=SUBSET + (OUTSIDE if prog.steps else ""),
+                       outside=OUTSIDE_TASK if prog.steps else "", rec=runtime.rec_class(prog), cobol=prog.source,
                        lessons=LESSONS.format(text=lessons) if lessons else "")
 
 

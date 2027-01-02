@@ -6,9 +6,12 @@ construct refused) before a proof means anything.
 from __future__ import annotations
 
 import random
+import re
 import textwrap
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction
+from itertools import repeat
+from multiprocessing import get_context
 
 from . import check, cobol, java, runtime
 from .sem import Undefined, Unsupported
@@ -381,6 +384,64 @@ class T {{
 """
 
 
+def random_steps(rng: random.Random) -> str:
+    """random_records with outside steps in many places, also in open loops."""
+    head, body = random_records(rng).split("MAIN-PARA.")
+    n = 0
+
+    def step():
+        nonlocal n
+        n += 1
+        return f'MOVE {n} TO STEP-NO CALL "OUTSIDE" USING REC C1 S1 IX STEP-NO'
+
+    def more(m):
+        x = rng.random()
+        if m[0] == "PERFORM SUB-P THRU SUB-X" and x < .4:
+            until = rng.choice(('T1 = "A"', "N1 > 5", "IS-GOOD"))
+            return f"PERFORM UNTIL {until}\n{rng.choice((step(), m[0]))}\n{m[0]} END-PERFORM"
+        return f"{m[0]}\n{step()}\n" if x < .35 else m[0]
+    body = re.sub(r"CONTINUE|ELSE|WHEN OTHER|PERFORM SUB-P THRU SUB-X|END-DIVIDE", more, body)
+    head = head.replace("PROCEDURE DIVISION USING REC C1 S1 IX",
+                        "01 STEP-NO PIC 9(3).\nPROCEDURE DIVISION USING REC C1 S1 IX STEP-NO")
+    return f"{head}MAIN-PARA.\n    {step() if rng.random() < .5 else 'CONTINUE'}{body}"
+
+
+def random_java_steps(rng: random.Random) -> str:
+    """random_java_text with outside steps, also in helpers and open loops."""
+    body = random_java_text(rng).split("int i = 0;")[1].rsplit("}", 2)[0]
+
+    def more(m):
+        x = rng.random()
+        if x < .2:
+            return m[0] + " r.outside();"
+        if x < .3:
+            return m[0] + " if (ask(r)) { r.k = BigDecimal.ONE; } else { r.outside(); }"
+        if x < .4:
+            return m[0] + ' while (!r.s.equals("AB  ")) { if (r.k.signum() == 0) { break; } ask(r); }'
+        if x < .5:
+            return m[0] + " r.n = next(r, i);"
+        return m[0]
+    body = re.sub(r"[{;](?= |\n)", lambda m: m[0] if rng.random() < .3 else more(m),
+                  re.sub(r"for \(.*?\) \{", lambda m: m[0].replace("; ", ";"), body))
+    return f"""import java.math.BigDecimal;
+class T {{
+  static boolean ask(Rec r) {{
+    r.outside();
+    return r.s.isBlank();
+  }}
+  static BigDecimal next(Rec r, int j) {{
+    if (r.k.signum() > 0) {{
+      r.outside();
+      return r.v[j];
+    }}
+    return r.v[2];
+  }}
+  static void run(Rec r) {{
+    int i = 0;{body}}}
+}}
+"""
+
+
 JAVA_TEXT_SHAPE = """IDENTIFICATION DIVISION.
 PROGRAM-ID. SH IS INITIAL.
 DATA DIVISION.
@@ -454,6 +515,99 @@ def one_java(seed, rows, make=random_java, shape=JAVA_SHAPE):
     return _compare(src, data, mine, runtime.compile_java(prog, src, data))
 
 
+JAVA_STEPS_SHAPE = JAVA_TEXT_SHAPE.replace("    CONTINUE", '    CALL "OUTSIDE" USING REC')
+
+
+def _cases(prog, n, seed):
+    rng = random.Random(seed)
+    return list(zip(check.sample(prog, n, rng), check.sample_answers(prog, n, rng)))
+
+
+def _compare_runs(src, cases, mine, real):
+    for (row, answers), a, b in zip(cases, mine, real):
+        if a != b:
+            return "disagree", f"{src}\ninput {row}\nanswers {answers}\nmodel {a}\nreal  {b}"
+    return "agree", ""
+
+
+def one_steps(seed, rows, make=random_steps):
+    """Whole runs with outside steps, against cobc and then symbolically."""
+    src = make(random.Random(seed))
+    try:
+        prog = cobol.parse(src)
+        if not prog.steps:
+            return "unsupported", "no outside step"
+        cases, mine, real, traces = _cases(prog, rows, seed), [], [], []
+        for row, answers in cases:
+            got = check.trace_cobol(prog, row, answers)
+            traces.append(got)
+            if got[-1][0] != "undefined":
+                mine.append(got)
+                real.append((row, check.whole_answers(got, answers)))
+    except Unsupported as e:
+        return "unsupported", str(e)
+    status = _compare_runs(src, real, mine, runtime.trace_cobol(prog, real))
+    if status[0] == "disagree":
+        return status
+    syms, domain, inputs = check.symbols(prog)
+
+    def segment(at):
+        out, run = check.segment(prog, inputs, domain, at)
+        return out, run.undef, run.stops, run.places_left
+    try:
+        return _compare_runs(src, cases, traces, _walk(prog, syms, segment, cases, "undefined"))
+    except check.OutOfScope as e:
+        return "unsupported", str(e)
+
+
+def one_java_steps(seed, rows, make=random_java_steps):
+    src, prog = make(random.Random(seed)), cobol.parse(JAVA_STEPS_SHAPE)
+    try:
+        jv, cases = java.Interp(src), _cases(prog, rows, seed)
+        mine = [check.trace_java(prog, jv, *c) for c in cases]
+        # A real run of an endless loop would not come back.
+        cases, mine = zip(*[x for x in zip(cases, mine) if x[1][-1][0] != "endless"])
+        real = [(row, check.whole_answers(got, a)) for (row, a), got in zip(cases, mine)]
+        status = _compare_runs(src, real, mine, runtime.trace_java(prog, src, real))
+        if status[0] == "disagree":
+            return status
+        syms, jv.domain, inputs = check.symbols(prog)
+
+        def segment(at):
+            out, throws = jv.run({c.java: inputs[c.name] for c in prog.linkage}, at)
+            return {c.name: out[c.java] for c in prog.linkage}, throws, jv.stops, jv.places_left
+        return _compare_runs(src, cases, mine, _walk(prog, syms, segment, cases, "throws"))
+    except Unsupported as e:
+        return "unsupported", str(e)
+
+
+def _walk(prog, syms, segment, cases, off_name):
+    """What the symbolic segments, put together, say about concrete runs."""
+    import z3
+    events = [[] for _ in cases]
+    todo = [(None, [(i, row, answers) for i, (row, answers) in enumerate(cases)])]
+    while todo:
+        at, here = todo.pop()
+        out, off, stops, places = segment(at)
+        data = [row for _, row, _ in here]
+        res = _at(prog, out, off, syms, data)
+        sw = Sweeper([], check._flat(syms, data), 0)
+        on = {j: [c] * len(data) if isinstance(c, bool) else sw.values(z3.simplify(c))
+              for j, c in stops.items()}
+        go = {}
+        for k, (i, _, answers) in enumerate(here):
+            hit = [j for j in on if on[j][k]]
+            if len(hit) > 1:
+                raise AssertionError("two places at once")
+            events[i].append((off_name, None) if res[k] is None else
+                             ("step" if hit else "end", res[k]))
+            if res[k] is not None and hit and answers:
+                row = check.whole_answers([("step", res[k])], answers)[0]
+                go.setdefault(hit[0], []).append((i, row, answers[1:]))
+        todo += [(places[j], rest) for j, rest in go.items()]
+    return events
+
+
 def one_symbolic(seed, rows, make=random_records):
     """The symbolic run, which proofs rest on, against the concrete one."""
     src = make(random.Random(seed))
@@ -518,10 +672,11 @@ def _compare(src, data, mine, real):
 
 def run(n, rows=200, seed=0, workers=4):
     out = {}
-    with ThreadPoolExecutor(workers) as ex:
+    with ProcessPoolExecutor(workers, get_context("spawn")) as ex:  # Z3 is not thread-safe
         for kind, fn in (("cobol", one_cobol), ("records", one_records), ("java", one_java),
-                         ("java text", one_java_text)):
-            res = list(ex.map(lambda s: fn(s, rows), range(seed, seed + n)))
+                         ("java text", one_java_text), ("steps", one_steps),
+                         ("java steps", one_java_steps)):
+            res = list(ex.map(fn, range(seed, seed + n), repeat(rows)))
             out[kind] = {k: sum(r[0] == k for r in res)
                          for k in ("agree", "disagree", "unsupported")}
             out[kind]["examples"] = [r[1] for r in res if r[0] == "disagree"][:5]

@@ -10,10 +10,16 @@ written through one view is read back through the others. An input on which the
 COBOL itself has no defined result (a subscript outside its table, a numeric
 item that holds something other than digits) raises Undefined, or in a symbolic
 run is collected in Interp.undef.
+
+`CALL "OUTSIDE"` stands for a step the program takes outside itself. Nothing is
+known about it, so everything the caller of the program can see is handed over
+and may come back changed. A symbolic run stops there and another one starts
+behind it (Interp.run's `at`); a concrete run takes the answers from a tape.
 """
 from __future__ import annotations
 
 import re
+import sys
 from dataclasses import dataclass, field
 from typing import NamedTuple
 
@@ -133,13 +139,14 @@ class Program:
     paras: list = field(default_factory=list)      # (name, statements)
     spans: dict = field(default_factory=dict)      # paragraph or section -> (first, last)
     ignored: set = field(default_factory=set)      # effects left out of the comparison
+    steps: bool = False                            # whether it has outside steps
 
 
 TOKEN = re.compile(r"""\s*(?:(\d+\.\d+|\.\d+|\d+)(?![\w-])|("[^"]*"|'[^']*')
     |([A-Za-z0-9][A-Za-z0-9-]*)|(<=|>=|<>|\*\*|[-+*/()=<>.,;:]))""", re.X)
 VERBS = {"COMPUTE", "ADD", "SUBTRACT", "MULTIPLY", "DIVIDE", "MOVE", "IF",
          "EVALUATE", "PERFORM", "CONTINUE", "GOBACK", "SET", "EXIT", "GO",
-         "INITIALIZE", "DISPLAY"}
+         "INITIALIZE", "DISPLAY", "CALL"}
 RELATIONS = ("=", "<", ">", "<=", ">=", "<>", "EQUAL", "EQUALS", "GREATER", "LESS")
 STOP = {"ELSE", "WHEN", "ON", "NOT", "SIZE", "."}
 FIGURES = {"ZERO": 48, "ZEROS": 48, "ZEROES": 48, "SPACE": 32, "SPACES": 32,
@@ -680,6 +687,20 @@ class _Parser:
                 self.operand()
         return ("block", [])
 
+    def s_call(self):
+        if self.i >= len(self.t) or self.t[self.i] != ("str", "OUTSIDE"):
+            raise Unsupported("CALL")
+        self.i += 1
+        self.need("USING")
+        given = set()
+        while self.at_field():
+            given.add(self.fld().field.name)
+        if given != {r.name for r in self.p.roots
+                     if r.section == "LINKAGE" and "REDEFINES" not in r.clauses}:
+            raise Unsupported('CALL "OUTSIDE" must pass every LINKAGE record')
+        self.p.steps = True
+        return ("step",)
+
     def s_initialize(self):
         out = [self.fld()]
         while self.at_field():
@@ -1015,6 +1036,14 @@ def store(f: Field, v: Val, old: Val, rounded=False, keep=False):
                   min(v.hi, lim), v.quot), over
 
 
+# Each iteration of an unrolled loop nests several calls.
+sys.setrecursionlimit(max(sys.getrecursionlimit(), 4000))
+
+
+class Halt(Exception):
+    """A concrete run has no further answer on its tape."""
+
+
 class Interp:
     """Runs a program on cell contents. Besides cells, the environment holds
     flags named "$...": the conditions under which control is on its way out to
@@ -1026,11 +1055,64 @@ class Interp:
         self.base = len(self.path)
         self.undef = False        # when the COBOL has no defined result
         self.minus_zero = False   # when some item may hold a zero with a minus sign
+        self.where = []           # the statement being executed, outermost first
+        self.target = None        # what is left of the way to a place to resume at
+        self.places_left = []     # where a symbolic run stopped: (way, hidden cells)
+        self.stops = {}           # index into places_left -> condition
+        self.tape, self.events = None, []
 
-    def run(self, inputs: dict) -> dict:
+    def run(self, inputs: dict, at=None) -> dict:
+        """What the caller sees at the end or at the first outside step.
+
+        `at` is an entry of places_left: start behind that step.
+        """
         env = {**self.p.initial, **inputs}
+        if at is not None:
+            way, hidden = at
+            self.target = list(way)
+            env.update(hidden)
         env = self.span(env, 0, len(self.p.paras) - 1)
+        self.stops = {int(k[6:]): v for k, v in env.items() if k.startswith("$STOP ")}
+        return self.visible(env)
+
+    def visible(self, env):
         return {c.name: self.content(c, env[c.name]) for c in self.p.linkage}
+
+    def replay(self, inputs, tape, at=None):
+        """Concrete run: [("step" | "end" | "undefined", what the caller sees)]."""
+        self.tape, self.events = list(tape), []
+        try:
+            self.events.append(("end", self.run(inputs, at)))
+        except Halt:
+            pass
+        except Undefined:
+            self.events.append(("undefined", None))
+        return self.events
+
+    def within(self, frame, run):
+        self.where.append(frame)
+        out = run()
+        self.where.pop()
+        return out
+
+    def x_step(self, env):
+        if self.target is not None:  # resuming, and this is the place
+            self.target = None
+            return env
+        if self.tape is not None:
+            self.events.append(("step", self.visible(env)))
+            if not self.tape:
+                raise Halt
+            return {**env, **self.tape.pop(0)}
+        if ("times", None, None) in self.where:
+            raise Unsupported("outside step in PERFORM TIMES with a count from the data")
+        seen = {c.name for c in self.p.linkage}
+        # What is not a constant here is forgotten: using it later is declined.
+        hidden = {k: constant(v) for k, v in env.items() if k[0] != "$" and k not in seen}
+        place = (tuple(self.where), hidden)
+        if place not in self.places_left:
+            self.places_left.append(place)
+        return {**env, f"$STOP {self.places_left.index(place)}": True}
 
     def here(self, cond):
         """cond, on the path being executed."""
@@ -1067,12 +1149,13 @@ class Interp:
         return {k: v for k, v in env.items() if k not in flags} if flags else env
 
     def block(self, stmts, env):
-        for s in stmts:
-            gone = self.gone(env)
+        first = self.target.pop(0)[1] if self.target is not None else 0
+        for i in range(first, len(stmts)):
+            s, gone = stmts[i], self.gone(env)
             if gone is True:
                 break
-            env = self.fork(Not(gone), lambda: getattr(self, "x_" + s[0])(env, *s[1:]),
-                            lambda: env)
+            env = self.within(("stmt", i), lambda: self.fork(
+                Not(gone), lambda: getattr(self, "x_" + s[0])(env, *s[1:]), lambda: env))
         return env
 
     def span(self, env, first, last):
@@ -1080,9 +1163,13 @@ class Interp:
         self.depth += 1
         if self.depth > 20:
             raise Unsupported("recursive PERFORM")
-        for name, body in self.p.paras[first:last + 1]:
+        if self.target is not None:
+            first = self.target.pop(0)[1]
+        for i in range(first, last + 1):
+            name, body = self.p.paras[i]
             env = self.land(env, "TO " + name)
-            env = self.land(self.block(body, env), "PARAGRAPH")
+            env = self.land(self.within(("para", i), lambda: self.block(body, env)),
+                            "PARAGRAPH")
         self.depth -= 1
         if any(k.startswith("$TO ") for k in env):
             raise Unsupported("GO TO backwards or out of the performed range")
@@ -1106,8 +1193,15 @@ class Interp:
         return self.span(env, i, j)
 
     def x_if(self, env, c, a, b):
-        c = self.cond(c, env)
-        return self.fork(c, lambda: self.block(a, env), lambda: self.block(b, env))
+        c = None if self.target is not None else self.cond(c, env)
+        return self.either(c, env, a, b)
+
+    def either(self, c, env, a, b):
+        """Statements a if c holds, else b; or the ones resumed in."""
+        if self.target is not None:
+            c = self.target.pop(0)[1] == 0
+        return self.fork(c, lambda: self.within(("side", 0), lambda: self.block(a, env)),
+                         lambda: self.within(("side", 1), lambda: self.block(b, env)))
 
     def under(self, cond, run):
         if isinstance(cond, bool):
@@ -1146,10 +1240,19 @@ class Interp:
         return sem.ite(c, a, b)
 
     def x_times(self, env, n, body):
+        if self.target is not None:
+            _, i, n = self.target.pop(0)
+            n = num(n)
+            return self.land(self._time(env, n, body, i), "PERFORM")
         n = self.number(n, env)
         if n.s:
             raise Unsupported("PERFORM TIMES with a fractional count")
         return self.land(self._times(env, n, body, 0), "PERFORM")
+
+    def _time(self, env, n, body, i):
+        frame = ("times", i, n.t) if n.const else ("times", None, None)
+        env = self.within(frame, lambda: self.block([body], env))
+        return self._times(self.land(env, "CYCLE"), n, body, i + 1)
 
     def loop(self, env, stop, n, again):
         """One step of a loop that ends when `stop()` holds or control left it."""
@@ -1165,22 +1268,34 @@ class Interp:
         return self.fork(c, lambda: env, again)
 
     def _times(self, env, n, body, i):
-        return self.loop(env, lambda: Not(sem.lt(num(i), n)), i, lambda: self._times(
-            self.land(self.block([body], env), "CYCLE"), n, body, i + 1))
+        return self.loop(env, lambda: Not(sem.lt(num(i), n)), i,
+                         lambda: self._time(env, n, body, i))
 
     def x_until(self, env, var, until, body):
+        if self.target is not None:
+            self.target.pop(0)
+            return self.land(self._again(env, var, until, body, 0), "PERFORM")
         if var:
             env = self.x_move(env, var[1], [var[0]])
         return self.land(self._until(env, var, until, body, 0), "PERFORM")
 
     def _until(self, env, var, until, body, n):
-        def again():
-            e = self.land(self.block([body], env), "CYCLE")
-            if var:
-                e = self.block([("arith", [(var[0], False, ("+", ("f", var[0]), var[2]))],
-                                 None, None)], e)
-            return self._until(e, var, until, body, n + 1)
-        return self.loop(env, lambda: self.cond(until, env), n, again)
+        return self.loop(env, lambda: self.cond(until, env), n,
+                         lambda: self._again(env, var, until, body, n))
+
+    def _again(self, env, var, until, body, n):
+        before, done = None if self.target is not None else env, len(self.events)
+        env = self.within(("until",), lambda: self.block([body], env))
+        env = self.land(env, "CYCLE")
+        if self.p.steps and before is not None and not var and len(self.events) == done:
+            left = self.gone(env)
+            if stuck(left, [(env[c], before[c]) for c in self.p.cells], self.path):
+                self.undefined(Not(left), "a loop that never ends")
+                return env
+        if var:
+            env = self.block([("arith", [(var[0], False, ("+", ("f", var[0]), var[2]))],
+                               None, None)], env)
+        return self._until(env, var, until, body, n + 1)
 
     # --- storage ---
     def places(self, ref, env):
@@ -1408,6 +1523,8 @@ class Interp:
         return {**env, **{y.name: env[x.name] for (x, _), (y, _) in zip(a, b)}}
 
     def x_arith(self, env, targets, err, ok):
+        if self.target is not None:
+            return self._on_size(None, env, err, ok)
         fields = [ref.field for ref, _, _ in targets]
         if any(ref.mod for ref, _, _ in targets):
             raise Unsupported("arithmetic on part of an item")
@@ -1452,11 +1569,12 @@ class Interp:
             return new
         if err is None:
             raise Unsupported("NOT ON SIZE ERROR without ON SIZE ERROR")
-        return self.fork(bad, lambda: self.block(err, new),
-                         lambda: self.block(ok or [], new))
+        return self.either(bad, new, err, ok or [])
 
     def x_divide(self, env, ref, rounded, e, rest, err, ok):
         """DIVIDE ... REMAINDER: the remainder belongs to the truncated quotient."""
+        if self.target is not None:
+            return self._on_size(None, env, err, ok)
         if ref.mod or rest.mod or ref.subs or rest.subs or ref.field.view or rest.field.view:
             raise Unsupported("REMAINDER with a receiver under REDEFINES or OCCURS")
         (a, _), (b, _) = self.value(e[1], env), self.value(e[2], env)
@@ -1580,6 +1698,32 @@ def settle(c, path):
         if solver.check() == z3.unsat:
             return guess
     return c
+
+
+def constant(v):
+    """v if it does not depend on the input, else UNSET."""
+    plain = v is None or isinstance(v, bool) or type(v).__name__ in ("Mode", "RecRef") or \
+        isinstance(v, Val) and v.const or \
+        isinstance(v, Txt) and all(isinstance(ch, int) for ch in v.t)
+    return v if plain else UNSET
+
+
+def stuck(left, pairs, path):
+    """Whether a loop body surely changed nothing, unless control left it."""
+    same = True
+    for a, b in pairs:
+        if a is b:
+            continue
+        if isinstance(a, Val) and isinstance(b, Val) or isinstance(a, Txt) and isinstance(b, Txt):
+            one = sem.eq(a, b)
+        elif isinstance(a, (bool, z3.BoolRef)) and isinstance(b, (bool, z3.BoolRef)):
+            one = Or(And(a, b), And(Not(a), Not(b)))
+        else:
+            one = False
+        same = And(same, one)
+        if same is False:
+            return False
+    return left is not True and settle(Or(left, same), path) is True
 
 
 def merge(c, a, b):

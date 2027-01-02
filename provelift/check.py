@@ -5,6 +5,12 @@ Only `proved` opens the gate. The input space is every value the LINKAGE
 PICTUREs admit: text bytes are printable ASCII, LOW-VALUE or HIGH-VALUE. Inputs
 on which the COBOL has no defined result are left out, and the observable
 result is the final LINKAGE contents. Verdict.assumes names both omissions.
+
+With outside steps (see cobol.py) the contents at each step are observable too,
+and an outside step may answer anything. The proof goes from one step to the
+next: from any two places where both versions can be at the same time, with
+equal data, they reach the same kind of event with equal data. That covers
+every number of steps.
 """
 from __future__ import annotations
 
@@ -17,11 +23,12 @@ import z3
 
 from . import cobol, java, sem
 from .sweep import Sweeper
-from .sem import Not, Or, Txt, Undefined, Unsupported, Val, num
+from .sem import And, Not, Or, Txt, Undefined, Unsupported, Val, num
 
 LEAF_MS = 4_000     # one solver call
 BUDGET_S = 60       # one whole proof
 SIMULATE = 600      # random inputs used to guess equal inner terms
+MAX_PAIRS = 300     # pairs of places a proof may visit
 ENUMERATE = 10_000  # inputs with at most this many values may be tried one by one
 
 
@@ -38,6 +45,8 @@ class Verdict:
     actual: dict | None = None
     by: str = ""
     assumes: tuple = ()
+    answers: tuple = ()  # what each outside step left in the record before the difference
+    events: tuple = ()   # what the COBOL and the Java did there: step, end, throws, endless
 
 
 def sample(prog, n, rng):
@@ -111,8 +120,9 @@ def _texts(prog):
 
 
 def _concrete(prog, row):
+    """row may leave out cells."""
     return {f.name: sem.text(row[f.name]) if f.text else num(row[f.name], f.scale)
-            for f in prog.linkage}
+            for f in prog.linkage if f.name in row}
 
 
 def _plain(prog, out):
@@ -126,6 +136,46 @@ def _plain(prog, out):
 def eval_cobol(prog, row):
     """Output fields; raises Undefined when the COBOL has no defined result."""
     return _plain(prog, cobol.Interp(prog).run(_concrete(prog, row)))
+
+
+def trace_cobol(prog, row, answers, at=None):
+    """[(step | end | undefined, LINKAGE contents)]. An answer may leave out the
+    cells that the outside step does not change."""
+    got = cobol.Interp(prog).replay(_concrete(prog, row),
+                                    [_concrete(prog, a) for a in answers], at)
+    return [(k, v and _plain(prog, v)) for k, v in got]
+
+
+def trace_java(prog, jv, row, answers, at=None):
+    """Likewise, with `throws` and `endless` in place of `undefined`."""
+    names = {f.name: f.java for f in prog.linkage}
+
+    def fields(r):
+        return {names[k]: v for k, v in _concrete(prog, r).items()}
+    got = jv.replay(fields(row), [fields(a) for a in answers], at)
+    return [(k, v and _plain(prog, {n: v[j] for n, j in names.items()})) for k, v in got]
+
+
+def whole_answers(events, answers):
+    """answers with every cell filled in, as far as the run got."""
+    return [{**{k: int(v) if isinstance(v, Fraction) else v for k, v in row.items()}, **a}
+            for (kind, row), a in zip(events, answers) if kind == "step"]
+
+
+def sample_answers(prog, n, rng, longest=6):
+    """For each of n runs, what the outside steps answer: often small changes."""
+    rows = iter(sample(prog, n * longest, rng))
+    out = []
+    for _ in range(n):
+        tape = []
+        for _ in range(rng.choice((0, 1, 2, 3, longest))):
+            row = next(rows)
+            if rng.random() < .7:
+                keep = rng.sample(sorted(row), min(len(row), rng.randint(1, 4)))
+                row = {k: row[k] for k in keep}
+            tape.append(row)
+        out.append(tape)
+    return out
 
 
 def eval_java(prog, jv, row):
@@ -145,12 +195,44 @@ def _diff(prog, jv, row, by):
                    row, want, got, by)
 
 
+def differing(want, got):
+    """Index of the first event that differs, or None. Nothing is compared from
+    the point on where the COBOL has no defined result."""
+    for i, w in enumerate(want):
+        if w[0] == "undefined":
+            return None
+        if i >= len(got) or got[i] != w:
+            return i
+    return None
+
+
+def _diff_steps(prog, jv, row, answers, by):
+    want = trace_cobol(prog, row, answers)
+    got = trace_java(prog, jv, row, answers)
+    i = differing(want, got)
+    if i is None:
+        return None
+    (k, a), (j, b) = want[i], got[i]
+    return Verdict("refuted", "Java never ends" if j == "endless" else
+                   "Java throws ArithmeticException" if b is None
+                   else "outputs differ" if k == j else "another order of outside steps",
+                   row, a, b, by, answers=tuple(whole_answers(want, answers)[:i]),
+                   events=(k, j))
+
+
 def check(prog, source, tests=300, seed=0, budget_s=BUDGET_S) -> Verdict:
     """`source` is a Java class that javac has already accepted."""
     sem.LEMMAS.clear()
     try:
         jv = java.Interp(source)
         rng = random.Random(seed)
+        if prog.steps:
+            for row, tape in zip(sample(prog, tests, rng), sample_answers(prog, tests, rng)):
+                if bad := _diff_steps(prog, jv, row, tape, "test"):
+                    return bad
+            return _prove_steps(prog, jv, budget_s)
+        if jv.steps:
+            raise Unsupported("r.outside() where the COBOL has no outside step")
         for row in sample(prog, tests, rng):
             try:
                 if bad := _diff(prog, jv, row, "test"):
@@ -214,20 +296,10 @@ def _prove(prog, jv, budget_s):
         goals.append((f.name, Not(sem.eq(want[f.name], got[f.java]))))
     deadline = time.monotonic() + budget_s
     facts = [*domain, *sem.LEMMAS]
-    rows = _flat(syms, rows)
-    for name, bad in goals:
-        if bad is False:
-            continue
-        bad = z3.BoolVal(True) if bad is True else z3.simplify(bad)
-        res, m = _refute(bad, facts, rows, deadline)
-        if res == z3.unsat:
-            continue
-        if res == z3.unknown:
-            return Verdict("unknown", f"solver gave up on {name}")
-        def val(x):
-            return m.eval(x, model_completion=True).as_long()
-        row = {k: "".join(chr(val(c)) for c in x) if isinstance(x, list) else val(x)
-               for k, x in syms.items()}
+    res, name, row = _first(goals, facts, syms, _flat(syms, rows), deadline)
+    if res == z3.unknown:
+        return Verdict("unknown", f"solver gave up on {name}")
+    if res == z3.sat:
         # A model is only reported once it reproduces on concrete values.
         try:
             bad = _diff(prog, jv, row, "solver")
@@ -235,6 +307,100 @@ def _prove(prog, jv, budget_s):
             bad = None
         return bad or Verdict("unknown", f"counterexample for {name} did not replay")
     return Verdict("proved", assumes=assumes)
+
+
+def _first(goals, facts, syms, rows, deadline):
+    """(sat, name, input) for the first goal that can hold, (unknown, name, None)
+    if that stays open, else (unsat, "", None)."""
+    for name, bad in goals:
+        if bad is False:
+            continue
+        bad = z3.BoolVal(True) if bad is True else z3.simplify(bad)
+        res, m = _refute(bad, facts, rows, deadline)
+        if res != z3.unsat:
+            return res, name, _row(syms, m) if res == z3.sat else None
+    return z3.unsat, "", None
+
+
+def _row(syms, m):
+    def val(x):
+        return m.eval(x, model_completion=True).as_long()
+    return {k: "".join(chr(val(c)) for c in x) if isinstance(x, list) else val(x)
+            for k, x in syms.items()}
+
+
+def _prove_steps(prog, jv, budget_s):
+    """Visit every pair of places (behind an outside step, or the start) that
+    both versions may be at together, and compare them up to the next event."""
+    syms, domain, inputs = symbols(prog)
+    deadline = time.monotonic() + budget_s
+    assumes = {f"{x} is not compared" for x in prog.ignored}
+    assumes.add("an outside step answers both versions alike, given the same data and "
+                "history, and returns to the next statement or ends the run")
+    # Inputs of the segments that lead to a pair; None if that is not known.
+    chain, todo = {0: []}, [(None, None)]
+    samples = sample(prog, SIMULATE, random.Random(1))
+    for n, (at, jat) in enumerate(todo):  # grows while it is walked
+        if n >= MAX_PAIRS:
+            return Verdict("unknown", "too many pairs of places")
+        sem.LEMMAS.clear()
+        want, run = segment(prog, inputs, domain, at)
+        facts, rows = list(domain), samples
+        if run.undef is not False:
+            facts.append(Not(run.undef))
+            assumes.add("inputs with no defined COBOL result are left out")
+            rows = [r for r in rows if trace_cobol(prog, r, [], at)[0][0] != "undefined"]
+            if not rows and not at:
+                raise OutOfScope("no sampled input has a defined result")
+        jv.domain = facts
+        got, throws = jv.run({f.java: inputs[f.name] for f in prog.linkage}, jat)
+        stop, jstop = _any(run.stops), _any(jv.stops)
+        goals = [("Java never throws", throws),
+                 ("the next outside step", Or(And(stop, Not(jstop)), And(jstop, Not(stop))))]
+        for f in prog.linkage:
+            if got[f.java] is None or got[f.java] is sem.UNSET:
+                raise Unsupported(f"{f.java} may be null")
+            goals.append((f.name, Not(sem.eq(want[f.name], got[f.java]))))
+        facts += sem.LEMMAS
+        rows = _flat(syms, rows)
+        res, name, row = _first(goals, facts, syms, rows, deadline)
+        if res == z3.unknown:
+            return Verdict("unknown", f"solver gave up on {name} after {n} other segments")
+        if res == z3.sat:
+            bad = None
+            if chain[n] is not None:
+                first, *answers = [*chain[n], row]
+                bad = _diff_steps(prog, jv, first, answers, "solver")
+            return bad or Verdict("unknown", f"counterexample for {name} did not replay")
+        places, jplaces = run.places_left, jv.places_left
+        for i, c in run.stops.items():
+            for j, d in jv.stops.items():
+                both = And(c, d)
+                pair = (places[i], jplaces[j])
+                seen = todo.index(pair) if pair in todo else None
+                if both is False or seen is not None and chain[seen] is not None:
+                    continue
+                solver = z3.Solver()
+                solver.set("timeout", int(max(1, min(LEAF_MS, 1000 * (
+                    deadline - time.monotonic())))))
+                solver.add(*facts, both)
+                res = solver.check()
+                if res == z3.unsat:
+                    continue
+                if seen is None:
+                    seen = len(todo)
+                    todo.append(pair)
+                    chain[seen] = None
+                if res == z3.sat and chain[n] is not None:
+                    chain[seen] = [*chain[n], _row(syms, solver.model())]
+    return Verdict("proved", assumes=tuple(sorted(assumes)))
+
+
+def _any(conds):
+    out = False
+    for c in conds.values():
+        out = Or(out, c)
+    return out
 
 
 def _defined(prog, row):
@@ -250,11 +416,34 @@ def cobol_term(prog, inputs, domain):
 
     Failure here is about the program itself.
     """
+    out, run = segment(prog, inputs, domain)
+    return out, run.undef
+
+
+def segment(prog, inputs, domain, at=None):
+    """(contents at the next event, the Interp that ran there from `at`)."""
+    run = cobol.Interp(prog, domain)
     try:
-        run = cobol.Interp(prog, domain)
-        return run.run(inputs), run.undef
+        return run.run(inputs, at), run
+    except Undefined as e:
+        if at is None:
+            raise OutOfScope(str(e)) from e
+        run.undef, run.stops = True, {}  # whatever comes back, nothing is defined
+        return inputs, run
     except Unsupported as e:
         raise OutOfScope(str(e)) from e
+
+
+def segments(prog):
+    """Runs the COBOL from every place it can stop at: [(contents, Interp)]."""
+    _, domain, inputs = symbols(prog)
+    todo, out = [None], []
+    for at in todo:
+        out.append(segment(prog, inputs, domain, at))
+        todo += [p for p in out[-1][1].places_left if p not in todo]
+        if len(todo) > MAX_PAIRS:
+            raise OutOfScope("too many places to stop at")
+    return out
 
 
 def _split_on(e):

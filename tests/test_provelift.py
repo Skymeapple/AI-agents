@@ -1,5 +1,6 @@
 """provelift: the checker proves, refutes or declines, and never guesses."""
 import random
+import textwrap
 from fractions import Fraction
 
 import pytest
@@ -301,25 +302,162 @@ BATCH = """      * a comment
 """
 
 
-def test_slice_runs_up_to_the_first_outside_step():
+def test_slice_makes_what_happens_outside_a_step():
     src = slicer.Source(BATCH)
     text = src.slice("1000-interest")
-    assert "STOPPED-AT 1: 2000-WRITE" in text and "WS-UNUSED" not in text
+    assert "OUTSIDE-STEP 1: PERFORM 2000-WRITE THRU 2000-EXIT" in text and "WS-UNUSED" not in text
     p = cobol.parse(text)
-    row = {"WS-BAL": 120000, "WS-RATE": 100, "WS-INT": 0, "WS-EOF": "N", "STOPPED-AT": 9}
-    out = check.eval_cobol(p, row)
-    assert (out["WS-INT"], out["STOPPED-AT"], out["WS-EOF"]) == (100, 1, "N")
-    out = check.eval_cobol(p, {**row, "WS-BAL": 0})
-    assert (out["WS-INT"], out["STOPPED-AT"], out["WS-EOF"]) == (0, 0, "Y")
-    if runtime.available:
-        rows = check.sample(p, 50, random.Random(0))
-        assert runtime.run_cobol(p, rows) == [check.eval_cobol(p, r) for r in rows]
+    row = {"WS-BAL": 120000, "WS-RATE": 100, "WS-INT": 0, "WS-EOF": "N", "OUTSIDE-STEP": 9}
+    (kind, at), (end, out) = check.trace_cobol(p, row, [{"WS-INT": 7}])
+    assert (kind, at["WS-INT"], at["OUTSIDE-STEP"], at["WS-EOF"]) == ("step", 100, 1, "N")
+    assert (end, out["WS-INT"], out["WS-EOF"]) == ("end", 7, "Y")
+    [(end, out)] = check.trace_cobol(p, {**row, "WS-BAL": 0}, [])
+    assert (end, out["WS-INT"], out["OUTSIDE-STEP"], out["WS-EOF"]) == ("end", 0, 0, "Y")
+
+
+def outside_slice(body, extra=""):
+    data = BATCH.split("PROCEDURE DIVISION.")[0]
+    body = textwrap.fill(body, 70, initial_indent=" " * 11, subsequent_indent=" " * 11,
+                         break_on_hyphens=False)
+    return slicer.Source(f"{data}PROCEDURE DIVISION.\n       P-1.\n{body}\n{extra}").slice("P-1")
+
+
+@pytest.mark.parametrize("body, answer, after", [
+    # the phrase ends with its sentence, its END-READ or the IF around it
+    ("READ F AT END MOVE 'Y' TO WS-EOF. MOVE 1 TO WS-INT.", 1, ("Y", 100)),
+    ("READ F AT END MOVE 'Y' TO WS-EOF. MOVE 1 TO WS-INT.", 0, ("N", 100)),
+    ("READ F AT END MOVE 'Y' TO WS-EOF NOT AT END MOVE 2 TO WS-INT END-READ "
+     "ADD 1 TO WS-INT.", 0, ("N", 300)),
+    ("READ F AT END MOVE 'Y' TO WS-EOF NOT AT END MOVE 2 TO WS-INT END-READ "
+     "ADD 1 TO WS-INT.", 1, ("Y", 100)),
+    ("IF WS-EOF = 'N' WRITE OUT-REC INVALID KEY IF WS-RATE = 0 MOVE 'Y' TO WS-EOF "
+     "END-IF END-IF MOVE 1 TO WS-INT.", 1, ("Y", 100)),
+    ("EXEC CICS READ FILE('IF') END-EXEC MOVE 1 TO WS-INT.", 1, ("N", 100)),
+])
+def test_conditional_phrases_stay_in_the_slice(body, answer, after):
+    p = cobol.parse(outside_slice(body))
+    row = {c.name: "N" if c.text else 0 for c in p.linkage}
+    tape = [{"OUTSIDE-RESULT": answer} if "OUTSIDE-RESULT" in row else {}]
+    end, out = check.trace_cobol(p, row, tape)[-1]
+    assert end == "end" and after == (out.get("WS-EOF", "N"), out["WS-INT"])
+
+
+def test_slice_declines_handlers_that_jump():
+    with pytest.raises(sem.Unsupported, match="jumps"):
+        outside_slice("EXEC CICS HANDLE CONDITION ERROR(P-2) END-EXEC.")
+
+
+def test_unreadable_helpers_and_unknown_codes_become_steps_and_data():
+    text = outside_slice("PERFORM P-2. IF WS-INT = DFHRESP(NORMAL) MOVE 1 TO WS-BAL.",
+                         "       P-2.\n           INSPECT WS-EOF REPLACING ALL 'A' BY 'B'.")
+    assert "OUTSIDE-STEP 1: PERFORM P-2" in text and "01 DFHRESP-NORMAL PIC S9(8)" in text
+    cobol.parse(text)
+
+
+TOTAL = """IDENTIFICATION DIVISION.
+PROGRAM-ID. TOTAL IS INITIAL.
+DATA DIVISION.
+LINKAGE SECTION.
+01 W.
+   05 EOF-SW PIC X.
+   05 AMT PIC S9(3).
+   05 TOT PIC S9(4).
+01 STEP-NO PIC 9.
+PROCEDURE DIVISION USING W STEP-NO.
+MAIN-P.
+    MOVE 0 TO TOT
+    PERFORM UNTIL EOF-SW = "Y"
+      IF EOF-SW = "N"
+        MOVE 1 TO STEP-NO CALL "OUTSIDE" USING W STEP-NO
+        IF EOF-SW = "N" ADD AMT TO TOT END-IF
+      END-IF
+    END-PERFORM
+    MOVE 2 TO STEP-NO
+    CALL "OUTSIDE" USING W STEP-NO
+    GOBACK.
+"""
+
+TOTAL_JAVA = """import java.math.BigDecimal;
+class T {
+  static boolean next(Rec r) {
+    r.stepNo = BigDecimal.ONE;
+    r.outside();
+    return r.eofSw.equals("N");
+  }
+  static void run(Rec r) {
+    r.tot = BigDecimal.ZERO;
+    while (!r.eofSw.equals("Y")) {
+      if (next(r)) { r.tot = r.tot.add(r.amt).remainder(new BigDecimal(10000)); }
+    }
+    r.stepNo = new BigDecimal(2);
+    r.outside();
+  }
+}
+"""
+
+
+def test_a_proof_covers_any_number_of_outside_steps():
+    v = check.check(cobol.parse(TOTAL), TOTAL_JAVA)
+    assert v.status == "proved", v
+    assert any("outside step answers both" in a for a in v.assumes)
+    assert any("no defined COBOL result" in a for a in v.assumes)  # EOF-SW = "X" never ends
+    # so what the Java does with "X" is open
+    other = TOTAL_JAVA.replace('!r.eofSw.equals("Y")', 'r.eofSw.equals("N")')
+    assert check.check(cobol.parse(TOTAL), other).status == "proved"
+
+
+@pytest.mark.parametrize("old, new, detail", [
+    (".remainder(new BigDecimal(10000))", "", "differ"),        # only after several steps
+    ("r.stepNo = new BigDecimal(2);\n    r.outside();", "r.stepNo = new BigDecimal(2);", "order"),
+    ("    r.stepNo = new BigDecimal(2);", "", "differ"),
+    ("r.stepNo = new BigDecimal(2);", 'while (r.amt.intValue() == 77) { } r.stepNo = new BigDecimal(2);',
+     "never ends"),
+    ("r.stepNo = BigDecimal.ONE;\n    r.outside();", "r.stepNo = BigDecimal.ONE;\n    r.outside();\n"
+     "    if (r.amt.intValue() == 5) { r.outside(); }", "differ"),
+])
+def test_wrong_handling_of_outside_steps_is_refuted(old, new, detail):
+    assert old in TOTAL_JAVA
+    p = cobol.parse(TOTAL)
+    for tests in (300, 0):  # found by running, and by the solver alone
+        v = check.check(p, TOTAL_JAVA.replace(old, new), tests=tests)
+        assert v.status == "refuted", v
+        if tests:
+            assert "COBOL then" in loop.explain(p, v)
+    assert detail in v.detail or v.events[0] != v.events[1] or v.expected != v.actual
+
+
+def test_values_kept_across_an_outside_step_are_not_trusted():
+    stale = TOTAL_JAVA.replace("if (next(r)) { r.tot = r.tot",
+                               "BigDecimal t = r.tot; if (next(r)) { r.tot = t")
+    p = cobol.parse(TOTAL)
+    assert check.check(p, stale, tests=0).status == "refuted"
+    # a local that depends on the data is forgotten, so its use is declined
+    keep = TOTAL_JAVA.replace("    r.stepNo = new BigDecimal(2);\n    r.outside();",
+                              "    BigDecimal a = r.amt; r.stepNo = new BigDecimal(2);\n"
+                              "    r.outside(); r.tot = r.tot.add(a).subtract(a);")
+    v = check.check(p, keep, tests=0)
+    assert (v.status, v.detail) == ("unsupported", "local a used after an outside step")
+
+
+def test_an_answer_that_changes_nothing_is_not_an_endless_loop():
+    p = cobol.parse(TOTAL)
+    row = {"EOF-SW": "N", "AMT": 0, "TOT": 0, "STEP-NO": 1}
+    want = check.trace_cobol(p, row, [{}] * 5)
+    assert [k for k, _ in want] == ["step"] * 6
+    assert check.trace_java(p, java.Interp(TOTAL_JAVA), row, [{}] * 5) == want
+
+
+def test_java_may_not_take_steps_the_cobol_does_not():
+    p = program("MOVE 1 TO N", link="05 N PIC 9.")
+    v = check.check(p, "import java.math.BigDecimal;\nclass T { static void run(Rec r) { "
+                       "r.n = BigDecimal.ONE; r.outside(); } }")
+    assert v.status == "unsupported"
 
 
 def test_survey_says_what_can_be_checked(tmp_path, capsys):
     got = slicer.survey(BATCH)
     assert got["1000-INTEREST"] is None and set(got) == {"0000-MAIN", "1000-INTEREST", "2000-WRITE"}
-    assert "data" in got["2000-WRITE"]
+    assert "nothing but outside" in got["2000-WRITE"]
     f = tmp_path / "b.cbl"
     f.write_text(BATCH)
     assert cli.main(["scope", str(f)]) == 0 and "1000-INTEREST" in capsys.readouterr().out
@@ -328,13 +466,20 @@ def test_survey_says_what_can_be_checked(tmp_path, capsys):
 
 
 @needs_toolchains
-@pytest.mark.parametrize("kind", ["cobol", "records", "java", "java_text"])
+@pytest.mark.parametrize("kind", ["cobol", "records", "java", "java_text", "steps",
+                                  "java_steps"])
 def test_interpreters_agree_with_the_real_toolchains(kind):
     """Fixed seeds; `python -m provelift.cli calibrate` runs many more."""
     one = getattr(calibrate, "one_" + kind)
     got = [one(seed, 100) for seed in range(5040, 5058)]
     assert not [d for s, d in got if s == "disagree"]
     assert sum(s == "agree" for s, _ in got) >= (5 if kind == "records" else 8)
+
+
+@needs_toolchains
+def test_calibrate_command(capsys):
+    assert cli.main(["calibrate", "4"]) == 0
+    assert "java steps: " in capsys.readouterr().out
 
 
 @needs_toolchains

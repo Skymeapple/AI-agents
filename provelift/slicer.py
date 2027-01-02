@@ -363,6 +363,18 @@ class Source:
         return keep, conds
 
 
+def _wrapped(line, width=500):
+    """cobc cuts off source lines after 512 bytes."""
+    if len(line) <= width:
+        return line
+    out = [line[:len(line) - len(line.lstrip())]]
+    for word in re.findall(r"""(?:"[^"]*"|'[^']*'|[^\s"'])+""", line):
+        if len(out[-1]) + len(word) > 100:
+            out.append("   ")
+        out[-1] += " " * bool(out[-1].strip()) + word
+    return "\n".join(out)
+
+
 def _declare(items, keep, conds, depth=0):
     out = []
     for it in items:
@@ -379,7 +391,7 @@ def _declare(items, keep, conds, depth=0):
         if "INDEXED" in c:
             line += " INDEXED BY " + " ".join(c["INDEXED"])
         out.append(line + ".")
-        out += [f"{'  ' * depth}  88 {n} VALUE {v}." for n, v in it.conds if (it, n) in conds]
+        out += [_wrapped(f"{'  ' * depth}  88 {n} VALUE {v}.") for n, v in it.conds if (it, n) in conds]
         out += _declare(it.children, keep, conds, depth + 1)
     return out
 

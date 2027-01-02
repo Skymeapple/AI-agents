@@ -693,6 +693,26 @@ def test_a_loop_condition_on_an_impossible_path_ends_the_loop():
             cobol.WITNESS.clear()
 
 
+def test_a_long_list_of_values_is_written_on_several_lines():
+    codes = [f"'{i}, '" for i in range(200, 400)]
+    src = slicer.Source("""IDENTIFICATION DIVISION.
+PROGRAM-ID. P.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 C PIC X(5).
+   88 KNOWN VALUES """ + ",\n".join(codes) + """.
+01 N PIC 9.
+PROCEDURE DIVISION.
+CHECK-CODE.
+    IF KNOWN MOVE 1 TO N ELSE MOVE 0 TO N.
+""")
+    text = src.slice("CHECK-CODE")
+    assert max(map(len, text.split("\n"))) < 512
+    assert all(c in text for c in codes)
+    for code, known in (("200, ", 1), ("399, ", 1), ("200  ", 0)):
+        assert check.eval_cobol(cobol.parse(text), {"C": code, "N": 5})["N"] == known
+
+
 def test_part_of_a_redefining_group_keeps_its_place_in_a_slice():
     src = slicer.Source("""IDENTIFICATION DIVISION.
 PROGRAM-ID. P.

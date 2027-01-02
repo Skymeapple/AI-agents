@@ -1,4 +1,4 @@
-import Cor312.Skeleton
+import Cor312.Multiradial
 
 /-!
 # Tests of the Corollary 3.12 skeleton
@@ -57,5 +57,37 @@ so it is not self-contradictory; its content is that it holds for every curve. -
 example {ls : ℕ} (hls : 1 ≤ ls) {C d D : ℝ} (h : HeightBound ls C d D) :
     MultiradialComparison ls C d D :=
   ⟨{logQ ls D}, rfl, fun _x hx => hx ▸ (cor312_sq_iff_heightBound hls C d D).mpr h⟩
+
+/-! ## The container model -/
+
+/-- (Ind1)/(Ind2) with `u = −1` maps the Θ-pilot box onto itself. -/
+example (ls : ℕ) (d D : ℝ) :
+    unitAct (fun _ => -1) '' box ls (rhoTheta ls d D) = box ls (rhoTheta ls d D) :=
+  unitAct_image_box (fun _ => by norm_num) _ _
+
+/-- At `ℓ = 5`, `d = 1`, `deg(q_E) = 10` (`|log q| = 1`), Corollary 3.12 holds with
+equality, but under the consistent identification the `q`-pilot is *not* in the
+hull: at label 2 its log-radius `−1` exceeds `2·1 − 4·1 = −2`. -/
+example : ¬ QPilotInHull 2 (fun _ => 0) (fun _ => 0) 1 10 := by
+  rw [qPilotInHull_iff]
+  intro h
+  have := h 2 (by decide)
+  simp [rhoTheta, qDeg, ell] at this
+  norm_num at this
+
+/-- …yet a log-volume-preserving transport with the `q`-pilot in the hull exists
+there, as `exists_transport_iff` predicts. -/
+example : ∃ s, VolPreserving 2 s ∧ QPilotInHull 2 (fun _ => 0) s 1 10 := by
+  rw [exists_transport_iff (by norm_num)]
+  have : logVol 2 (fun _ => (0 : ℝ)) = 0 := by simp [logVol]
+  rw [this, cor312_sq_iff_heightBound (by norm_num)]
+  unfold HeightBound ell; norm_num
+
+/-- …and at `deg(q_E) = 11` no such transport exists. -/
+example : ¬ ∃ s, VolPreserving 2 s ∧ QPilotInHull 2 (fun _ => 0) s 1 11 := by
+  rw [exists_transport_iff (by norm_num)]
+  have : logVol 2 (fun _ => (0 : ℝ)) = 0 := by simp [logVol]
+  rw [this, cor312_sq_iff_heightBound (by norm_num)]
+  unfold HeightBound ell; norm_num
 
 end Cor312.Tests

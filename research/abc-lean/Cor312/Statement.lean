@@ -103,4 +103,58 @@ That the `q`-pilot lies in `S` is the step whose justification is disputed. -/
 def MultiradialComparison (ls : ℕ) (C d D : ℝ) : Prop :=
   ∃ S : Set ℝ, logQ ls D ∈ S ∧ ∀ x ∈ S, x ≤ logTheta sq ls d D + C
 
+/-! ## The multiradial container (IUT III, proof of Corollary 3.12, Step (xi))
+
+A finer model of `MultiradialComparison`, still far from IUT itself:
+
+* the container is a product of one-dimensional log-shells indexed by the labels
+  `j = 1, …, ℓ⋆`, modelled as `ℕ → ℝ` (only labels in `Icc 1 ℓ⋆` matter);
+* a region is a box `{x | |x j| ≤ exp (ρ j)}` given by log-radii `ρ`;
+* its procession-normalised log-volume is the average `(1/ℓ⋆) Σ_j ρ j`;
+* (Ind1), (Ind2) act by label-wise multiplication by units `|u j| = 1`;
+* (Ind3) allows any region inside the box enlarged by `c j ≥ 0` in log-radius;
+* the Θ-pilot region at label `j` has log-radius `j·d − j²·|log q|` (the terms of
+  Scholze–Stix (1.5)), the `q`-pilot region `−|log q|` at every label;
+* moving regions from one Hodge theatre's container to the other's is modelled
+  as a label-wise rescaling by `exp (s j)`, i.e. adding `s j` to log-radii.
+  It preserves log-volume iff `Σ_j s j = 0`, and `s = 0` is the consistent
+  identification.
+
+What the model omits: how the multiradial algorithm produces the transport (the
+anabelian and Kummer-theoretic reconstruction). Mochizuki locates the content
+there; this model can only say what the transport must satisfy. -/
+
+/-- The labels `1, …, ℓ⋆`. -/
+def labels (ls : ℕ) : Finset ℕ := Finset.Icc 1 ls
+
+/-- The box with log-radii `ρ`. -/
+def box (ls : ℕ) (ρ : ℕ → ℝ) : Set (ℕ → ℝ) :=
+  {x | ∀ j ∈ labels ls, |x j| ≤ Real.exp (ρ j)}
+
+/-- Procession-normalised log-volume of the box with log-radii `ρ`. -/
+noncomputable def logVol (ls : ℕ) (ρ : ℕ → ℝ) : ℝ := (1 / (ls : ℝ)) * ∑ j ∈ labels ls, ρ j
+
+/-- An (Ind1)/(Ind2) automorphism: label-wise multiplication by units. -/
+def unitAct (u : ℕ → ℝ) (x : ℕ → ℝ) : ℕ → ℝ := fun j => u j * x j
+
+/-- Log-radii of the Θ-pilot region: `j·d − j²·|log q|` at label `j`. -/
+noncomputable def rhoTheta (ls : ℕ) (d D : ℝ) : ℕ → ℝ := fun j => (j : ℝ) * d - (j : ℝ) ^ 2 * qDeg ls D
+
+/-- Log-radii of the `q`-pilot region: `−|log q|` at every label. -/
+noncomputable def rhoQ (ls : ℕ) (D : ℝ) : ℕ → ℝ := fun _ => -qDeg ls D
+
+/-- The possible images of the Θ-pilot under (Ind3) with enlargement `c`, after
+transport `s`: every box whose log-radii are at most `ρΘ + c + s`. -/
+def possibleImages (ls : ℕ) (c s : ℕ → ℝ) (d D : ℝ) : Set (Set (ℕ → ℝ)) :=
+  {R | ∃ ρ : ℕ → ℝ, R = box ls ρ ∧ ∀ j ∈ labels ls, ρ j ≤ rhoTheta ls d D j + c j + s j}
+
+/-- The transport `s` preserves log-volume. -/
+def VolPreserving (ls : ℕ) (s : ℕ → ℝ) : Prop := ∑ j ∈ labels ls, s j = 0
+
+/-- **The disputed step, in the container model**: after transport `s`, the
+`q`-pilot region lies in the holomorphic hull of the possible images of the
+Θ-pilot (so it is one of them, by (Ind3)). -/
+def QPilotInHull (ls : ℕ) (c s : ℕ → ℝ) (d D : ℝ) : Prop :=
+  box ls (rhoQ ls D) ⊆ box ls (fun j => rhoTheta ls d D j + c j + s j)
+
 end Cor312

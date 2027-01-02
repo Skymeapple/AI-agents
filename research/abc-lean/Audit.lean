@@ -19,3 +19,10 @@ open ABCChain
 #print axioms Cor312.strictMono_linear_eq_posScaling
 #print axioms Cor312.not_consistent_and_reads
 #print axioms Cor312.dichotomy
+#print axioms Cor312.unitAct_image_box
+#print axioms Cor312.hull_least
+#print axioms Cor312.heightBound_of_hull
+#print axioms Cor312.exists_transport_iff
+#print axioms Cor312.not_qPilotInHull_of_large
+#print axioms Cor312.logVol_literal
+#print axioms Cor312.literal_not_volPreserving

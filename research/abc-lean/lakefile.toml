@@ -1,0 +1,13 @@
+name = "ABCChain"
+defaultTargets = ["ABCChain", "Cor312"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "5114430d31361098c595a776c4ee455de8373e09"
+
+[[lean_lib]]
+name = "ABCChain"
+
+[[lean_lib]]
+name = "Cor312"

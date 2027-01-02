@@ -194,13 +194,41 @@ V-measure and the adjusted Rand index (all 1.00 here), and `--sensitivity`
 reports, with no labels needed, how far the clustering moves as the threshold
 does — the only quality signal available on a real corpus.
 
+**Recovery is not evidence that discovery works, and is never reported alone.**
+On real titles (`experiments/discovery_real/RESULTS.md`: 6,000-work samples of
+PubMed and Microsoft Academic Graph titles) the shipped `discover` scored
+`recovery_rate` 1.00 while splitting the titles into about 900 clusters and
+leaving 20–28% unplaced. Delivering a map with 90% of works correctly assigned
+from that output cost an analyst $2,481 and $2,592, against $1,240 and $1,214
+to code every title by hand. So `--evaluate` prints, beside recovery, the two
+measures that experiment pre-registered (`PROTOCOL.md`, sections 4 and 5;
+`analyst_cost` in `sciscout/discovery.py` is tested to agree with the
+experiment's `harness.py`):
+
+| Measure | Detects | Cannot detect |
+| --- | --- | --- |
+| `recovery_rate` (each true direction is the majority of some cluster) | a direction that is lost entirely, merged into another | over-splitting; unplaced works; how many works are wrong. A thousand pure fragments score 1.00 |
+| `first_pass_accuracy` (share of works in a cluster whose majority label is theirs; unplaced works are wrong) | mixed clusters, merged directions, unplaced works | over-splitting: pure fragments still score 1.00 (0.48 and 0.44 in the experiment came from unplaced and mixed works) |
+| `analyst_cost_vs_manual` (analyst time to review every cluster, then screen and fix works until 90% are right, over the time to code every work by hand) | over-splitting, mislabelled and unplaced works, in one figure; above 1 the clustering costs more than it saves | whether the directions are *useful*; anything on a corpus without labels |
+
+On the demo corpus: recovery 16 of 16, first-pass accuracy 1.00, and 0.53 analyst
+hours against 4.45 by hand (0.12x). In the experiment the same code scored about
+2.0x and 2.1x. The analyst times (120 s per cluster, 4 s per work screened, 10 s
+per fix, 12 s per work coded by hand) and the $60/h rate are the protocol's, and
+are **assumed, not measured**; they are provenance-carrying constants in
+`sciscout/discovery.py`. The ratio does not depend on the rate. Machine cost is
+left out; it rounded to $0.00 in the experiment.
+
 **That number is weaker evidence than it looks**, and worth being plain about: the
 demo corpus is synthetic and its vocabulary was written alongside the classifier's
 keyword sets. It demonstrates the mechanism is sound and would catch a regression.
 It does not tell you how the method performs on real abstracts, which are messier,
 and where two groups pursuing one idea in different vocabularies will land in
-separate clusters. Embeddings would do better; that is the upgrade path when the
-environment can reach a model.
+separate clusters. On real titles it did not carry over (above). Embeddings were
+measured there too: a small static embedding with k-means cut analyst cost
+1.13–1.36x against a tuned classical baseline, while switching the shipped
+method for that classical baseline (LSA and k-means, with the cluster count
+tuned on labelled data) cut it 2.8–2.9x. Most of the gain is method choice.
 
 ### Routing, and admitting when it fails
 
@@ -316,6 +344,125 @@ code. A Claude proposer (optional; set `ANTHROPIC_API_KEY`) can suggest code
 changes, but they go to an ideas backlog for a person. The scheduled workflow
 (`.github/workflows/autoscout.yml`) opens each cycle as a pull request, so a
 human merge is the checkpoint.
+
+## ladder: a six-level verification ladder for conjectures
+
+`ladder/` generates conjectures automatically and makes each one climb six
+levels of checking. It stops a conjecture at the first level it fails, and
+writes every outcome, rejections included, to a ledger.
+
+| Level | What it does | Rejects |
+| --- | --- | --- |
+| L1 propose | grammar sampler, repair of past failures, optional LLM (`--llm MODEL`) | nothing: proposers never judge |
+| L2 refute | exact search over n <= 5,000; random-substitution tests | counterexamples, algebraic trivialities, bounds that are loose, attained only at small n, or attained everywhere. Marks (does not reject) consequences of catalogued facts |
+| L3 Lean 4 | first a proof for every n with Mathlib, from a proved fact library; else a kernel-checked certificate for n < 120 with definitions independent of the Python; `#print axioms` inspected | anything Lean does not certify; a timeout or a missing Lean is a failure, never a pass |
+| L4 numerics | every n <= 10^6, then ~190 extremal probes up to 6e17 (primorials, prime powers, large primes) | counterexamples, including ones no sieve reaches |
+| L5 replicate | an independent trial-division implementation; comparison with `ladder/catalogue.yaml` | disagreement between implementations; a catalogue match is filed as a rediscovery |
+| L6 review | a dossier per survivor; `ladder review` records a named expert's verdict | the system never confirms a result itself |
+
+The domain is inequalities between arithmetic functions: tau, sigma, phi,
+omega and rad of n. It was chosen because every claim in it is exactly
+checkable, and both core Lean 4 and Mathlib can define all five functions.
+
+Every candidate ends in one status. Only the last one counts towards
+`--target`:
+
+| status | meaning |
+| --- | --- |
+| `rejected_L2` ... `rejected_L5` | failed that level |
+| `rediscovery` | equivalent to a catalogue entry |
+| `proved_from_known` | proved in Lean 4 + Mathlib for every n >= n0, from the fact library: a theorem, derivable from known facts by construction |
+| `derived_from_known` | holds at every random point satisfying the catalogued facts, but not proved |
+| `awaiting_expert_review` | passed L1-L5, not derivable by either test, not in the catalogue |
+
+```bash
+export LADDER_LEAN=/path/to/lean          # Lean 4.22.0 (what ladder/lean pins); or lean on PATH
+(cd ladder/lean && lake exe cache get && lake build)   # optional: Mathlib (~6 GB) + fact library
+python -m ladder.cli validate              # Lean level on known true and false statements
+python -m ladder.cli run --target 11       # until 11 await review, or --max-minutes
+cat ladder_runs/local/REPORT.md            # outcomes, rejection reasons, dossier links
+python -m ladder.cli review KEY --verdict rejected --reviewer "Name" --note "known: ..."
+```
+
+What a pass means, and what it does not:
+
+- **A Mathlib proof is a theorem, and never a discovery.** `ladder/lean`
+  pins Mathlib to Lean 4.22.0 and proves 24 facts (`LadderProofs/Facts.lean`,
+  standard axioms only), such as sigma(n) >= n + tau(n) - 1 and
+  phi(n) * 2^omega(n) >= n. Each round's candidates go into one Lean file;
+  each is tried for every n >= n0 by evaluating n = 1 and running
+  `nlinarith` over the facts. Whatever this proves follows from the facts,
+  so it is filed as `proved_from_known`. Its value is a certificate: the
+  sampling test only *suggests* derivability; the proof establishes it. In
+  the example run ([`examples/ladder-run/`](examples/ladder-run/REPORT.md)),
+  136 of 18,560 candidates were proved for every n when the run stopped (with
+  the 18 facts it had then); the 11 survivors were each tried and not proved.
+  A follow-up pass proved those 11 as well (next but one point).
+- **Growing the fact library is how survivors get explained.** Before a
+  fact is proved in Lean, its effect is measured: add it to the sampling
+  test and count how many survivors become derivable. Of ten true candidate
+  facts tried against the 11 survivors of the first Mathlib run, the classic
+  bounds (Hardy-Wright, sigma + phi >= 2n, tau^2 <= 4n) explained none; two
+  elementary ones, phi(n) rad(n) + n <= n rad(n) and
+  2^(omega(n)+1) <= rad(n) + 2, explained 5. Those two and two helpers were
+  proved and added. With them Lean proves 2 of the 11 outright. Three more
+  follow from the new facts only by a degree-3 argument (e.g.
+  n rad >= 4 phi reduces to n (rad - 2)^2 >= 0), beyond `nlinarith`'s
+  pairwise products. More facts also make each attempt slower: about 10 s
+  with 18 facts against 3 s with 14. A fresh run to 11 survivors then took
+  18,080 candidates instead of 8,240, and 6 of its 11 survivors were the 6
+  the measurement had said need other facts.
+- **What the fact library cannot prove is tried again by a case split.**
+  For prime powers (omega(n) = 1), `prime_power_facts` gives rad, phi and
+  sigma exactly in terms of n and the prime p, and separates n = p from
+  n >= p^2, so the goal is a polynomial inequality in n, p and tau. The case
+  omega(n) >= 2 is tried with the fact library plus omega(n) >= 2. On the 11
+  survivors of the previous run it proved 1
+  (`4n - 2 <= 2 * 4^omega + rad * sigma - 8`, which the sampling test had
+  not flagged: the first proof that test missed); it costs about 75 s per
+  candidate. In the example run it proved 2 candidates, both survivors of
+  the previous run; 10 of its 11 survivors carry over from that run, and the
+  run took 79.6 min against 31.5. The obstacle is now the omega >= 2 case: the sampling test
+  finds it derivable for only 3 of the 11, and bounds that would help there
+  (rad at least the product of the first omega primes, phi / n at least
+  prod (1 - 1/p_i)) explained at most 1 more each when measured.
+- **The 11 survivors of the example run were then proved by hand; none was
+  false.** A follow-up pass on that run (no new candidates) proved six more
+  facts in `Facts.lean` for the omega >= 2 case: n <= (omega + 1) phi,
+  2^omega omega <= rad + 2, rad tau <= 2^omega n,
+  3 n 4^omega <= 4 rad sigma, 2 * 2^omega n <= phi rad + 3 omega n and
+  3 rad + 5 <= 3 omega phi + 4 * 2^omega (the last two for n >= 2). The last
+  two need the shape of a set of primes (`prime_set_shape`: up to four
+  primes are x+2, y+3, z+5, v+7; five or more satisfy
+  prod p <= card * prod (p - 1)), which is what `nlinarith` could not
+  supply. With the 24 facts the automatic prover proves 8 of the 11 (three
+  of them are one of the new facts restated); the other 3 have hand-written
+  proofs (`survivor_<key>` in `Facts.lean`), one using
+  `squarefree_or_tau` (rad = n, or 3 * 2^omega <= 2 tau). All 11 are filed
+  as `proved_from_known`: theorems from elementary facts, not discoveries,
+  and the example run now has none awaiting review. The 11 took 396 s
+  through the automatic prover with 24 facts. Two of the new facts are in
+  the catalogue; `catalogue.yaml` says why the other four are not.
+- **The other survivors are checked only below 120 in Lean.** Without a
+  proof, L3's outcome is `certified_bounded`: the kernel has checked n < 120
+  with definitions independent of the Python code. That gives independence
+  from Python bugs, not generality, and the dossier states the range.
+- **Without Mathlib the ladder still runs.** L3 falls back to the bounded
+  certificate, and consequences of the facts are filed as
+  `derived_from_known` without a proof. The tests that need Mathlib skip.
+- **"Awaiting expert review" is not "discovered".** A survivor is true where
+  it was checked, sharp, not derivable from the catalogue by the
+  random-substitution test, not proved from the fact library, and not in
+  the catalogue. The catalogue holds 23 entries. In practice survivors are
+  elementary inequalities that the catalogue happens not to cover. Novelty needs OEIS, MathSciNet and a
+  person; significance needs a person.
+- **Each filter in L2 and L4 was added because a run without it filled the
+  queue with junk.** Without the consequence test, the first 12 "survivors"
+  were catalogue results times a constant (`phi * 2**omega <= phi * tau`).
+  Without the sharpness rule, a bound attained only at n = 3 and 4 passed.
+  Without extremal probes, `2 * 2**omega + 1 < 4 * omega**2 + 2 * omega`
+  passed n <= 10^5 and fails at n = 510510. The tests pin each of these.
+
 ## World problems model
 
 `worldsim/` is a second, separate model that shares sciscout's provenance
@@ -342,6 +489,163 @@ built to answer two narrower questions: where measured trends lead if they
 persist, and which conclusions would survive a change of assumptions. The worked
 output, including where the model disagrees with published projections, is in
 [`examples/world-problems-simulation.md`](examples/world-problems-simulation.md).
+
+## formalize: propositions in words to Lean 4
+
+`formalize/` turns a proposition stated in words, in any language and on any
+subject, into a Lean 4 proposition.
+
+```python
+from formalize import formalize
+
+result = formalize("Every even number greater than 2 is a sum of two primes.")
+if result.ok:
+    print(result.lean)         # a complete file: def statement : Prop := ...
+    print(result.assumptions)  # choices the sentence left open
+else:
+    print(result.status, result.problems)
+```
+
+Claude drafts the statement, Lean checks it against Mathlib, a second request
+that never sees the sentence puts the Lean code back into words, and a third
+lists every difference in meaning. Any objection sends the draft back, up to
+`max_rounds` times. Words with no mathematical definition become explicit
+parameters: "All men are mortal" gives
+`def statement (Person : Type) (Mortal : Person → Prop) : Prop := ∀ x, Mortal x`.
+A false sentence translates to a false proposition. Nothing is proved.
+
+**`ok` is strong evidence, not proof.** Lean decides whether a statement is well
+formed. Whether it means what the sentence means cannot be decided by any
+algorithm, and here the judge is a model that can share the drafter's blind
+spots. Read `reading`, `assumptions` and `vocabulary` before relying on a result.
+Generated terms are filtered for commands before Lean sees them, and Lean does not
+inherit API keys, but this is not a sandbox: isolate it for untrusted input.
+
+Setup needs [Lean 4](https://lean-lang.org/install/) and a built Mathlib project:
+
+```bash
+pip install -e ".[llm]"
+git clone --depth 1 -b v4.37.1 https://github.com/leanprover-community/mathlib4
+(cd mathlib4 && lake exe cache get)
+export FORMALIZE_LEAN_PROJECT="$PWD/mathlib4"
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+```
+
+The tests that use the real compiler run only when `FORMALIZE_LEAN_PROJECT` is set.
+
+### What has been tested
+
+The unit tests script the model. The request path to the Claude API
+(`formalize.translate.claude`) has never been run: no API key was available.
+
+One fidelity measurement has been made with the model roles played by Claude
+agents outside the module (protocol below, fixed before any draft was scored;
+results follow it).
+
+**Protocol.** Benchmark: miniF2F, the 488 informal statements paired with Lean 4
+statements in `datasets/minif2f.jsonl` of `deepseek-ai/DeepSeek-Prover-V1.5` at
+commit `2c4ba9119eef74d0d611f494261b2c5bae98c69a`. Sample: 40 names drawn with
+`random.Random(20261227).sample(sorted(names), 40)` before any drafting. The
+reference Lean statement of an item was not read until that item's loop had
+finished. `formalize()` itself ran, with `max_rounds=4`, real Lean
+(v4.37.1, Mathlib `v4.37.1`) and an injected `ask` that replays recorded
+answers. Drafts were written by the agent running the experiment under
+`DRAFT_SYSTEM`; read-backs and reviews by fresh agent sessions that received
+only the prompt the module built (`READ_BACK_SYSTEM`/`REVIEW_SYSTEM` plus the
+module's prompt text), in batches.
+
+Outcomes, defined in advance:
+
+1. *Compiles*: the first draft, and the final draft, pass the module's Lean
+   checks.
+2. *Loop verdict*: `faithful` (`ok`), `failed`, or `not_a_proposition`.
+3. *Agreement with the reference*, for every item with a final draft. The
+   reference theorem's type is taken with `type_of%` and Lean is asked for
+   `draft ↔ reference` with a fixed list of cheap tactics. A proof counts as
+   *mechanical* agreement only if the same tactics do not prove the reference
+   by itself, since any two provable statements are equivalent and every miniF2F
+   reference is a theorem. All other items are compared by hand and reported
+   as a separate, weaker class: *same* (identical up to binder order, naming and
+   equivalent encodings of one domain), or *different* with a one-line
+   diagnosis and a note on which side departs from the informal text.
+4. *False accept*: verdict `ok` and meaning different from the reference.
+
+Proportions are reported with 95% Clopper-Pearson intervals.
+
+**Results** (2026-12-27, n = 40).
+
+| Outcome | Count | 95% interval |
+|---|---|---|
+| Declined as `not_a_proposition` (never sent to Lean) | 2/40 | 1% to 17% |
+| First draft passes the Lean checks, of drafts sent to Lean | 38/38 | 91% to 100% |
+| Loop verdict `ok`, in round 1 | 38/40 | 83% to 99% |
+| Loop verdict `failed` | 0/40 | 0% to 9% |
+| `ok` and mechanically equivalent to the reference | 8/38 | 10% to 37% |
+| `ok` and same as the reference by hand | 12/38 | 18% to 49% |
+| `ok` and equivalent to the reference only by an argument | 7/38 | 8% to 34% |
+| `ok` and different in meaning from the reference | 11/38 | 15% to 46% |
+| ...of which the draft, not the reference, departs from the text | 1/38 | 0% to 14% |
+
+The two declined items (`imo_1990_p3`, `imo_1961_p1`) are instructions whose
+informal text contains no answer; their references assert one.
+
+Lean proved `draft ↔ reference` for 21 items, but for 13 of them the same
+tactics prove the reference alone, so only 8 count as mechanical. One reference
+(`induction_pord1p1on2powklt5on2`) does not elaborate on this Mathlib even after
+a syntax-only port (`∑ x in s` to `∑ x ∈ s`, `Complex.abs` to the norm) and is
+counted as same by its evident intention. The class "equivalent only by an
+argument" was not in the protocol; it was added because seven pairs differ in
+form but not in content: `mathd_numbertheory_780` (reference assumes `0 ≤ x`
+and uses `%`), `mathd_numbertheory_690` (reference adds a redundant `0 < a`),
+`mathd_algebra_55` (ℝ variables against a ℚ literal), `mathd_algebra_433` and
+`mathd_algebra_139` (draft requires the defining formula only on its domain),
+`imo_1968_p5_1` (draft adds `0 ≤ f x - f x ^ 2`, which the equation implies),
+`amc12a_2003_p5` (draft adds `0 < A`; `Nat.ofDigits` against the expansion).
+
+The 11 false accepts measured against the reference:
+
+| Item | Diagnosis |
+|---|---|
+| `mathd_numbertheory_320` | Draft: `n` satisfies the conditions iff `n = 34`. Reference: only that any such `n` is 34. Reference weaker. |
+| `mathd_numbertheory_13` | Draft asserts that the two smallest solutions exist; reference takes them as hypotheses. |
+| `mathd_numbertheory_765` | Draft `IsGreatest`; reference only the upper bound. Reference drops attainment. |
+| `amc12a_2020_p15` | Same: reference drops attainment. |
+| `mathd_algebra_28` | Same, and the reference assumes `f x ≤ 0` for some `x`, not a root. |
+| `amc12a_2010_p22` | Draft `IsLeast`; reference only the lower bound. |
+| `amc12a_2020_p10` | Draft states unique existence and requires the logarithms to be defined. Reference has neither and is false at `n = 1` (`log 0 = 0`). |
+| `induction_sum_odd` | Reference is `(∑ 2k) + 1 = n²` with no `0 < n`: false at `n = 2`. |
+| `mathd_numbertheory_343` | Reference parses as `(∏ 2k) + 1`: false. |
+| `mathd_numbertheory_35` | Reference assumes `∀ n, n ∣ Nat.sqrt 196` and sums an arbitrary set: vacuous. |
+| `amc12a_2020_p7` | Both replace the solids by arithmetic. Reference applies `a` to `k ^ 2`: false. The draft, `Σ 6k² − 2 Σ k² = 658`, is a formula derived from the text and not a statement about the tower, and the review accepted it. |
+
+The five defects of references stated as false or vacuous were confirmed in
+Lean. So the disagreement rate with the reference (29%) mostly measures the
+reference. The diagnoses in the last column of the first table were made by the
+agent that wrote the drafts and are not independent.
+
+Two checks were added after the results were seen. The review had accepted all
+38 drafts, so 8 drafts with planted errors (dropped hypothesis, strict for
+non-strict, bound without attainment, ℕ division, swapped terms, dropped
+positivity, ℤ for ℕ, swapped quantifiers) and 2 unchanged drafts went through
+the same loop: the review rejected 8/8 (63% to 100%) with the planted error
+named, accepted 2/2, and the loop returned `ok` in round 2 once the draft was
+corrected (the round-2 read-back and review prompts were byte-identical to
+ones already answered, and those answers were replayed). Four contested drafts
+were also reviewed one per session, with `REVIEW_SYSTEM` appended to the
+session's system prompt; all four were accepted again.
+
+**Limits.** The roles were played by Claude agents in a harness, not by API
+requests from the module: `claude()`, its structured output and its effort
+setting were not exercised. Read-backs and reviews were answered 6 to 10 per
+session, with the module's system text given inside the user message. The
+drafter and both readers are the same model family, and miniF2F is public, so
+the drafter may have seen these statements in training: the figures are an
+upper bound on fidelity for unseen statements. All texts are short competition
+problems; none needed vocabulary parameters or auxiliary definitions. No draft
+failed Lean or review in the main run, so retries were exercised only by the
+planted errors. With n = 40 a true false-accept rate of up to 14% is compatible
+with the one case observed. Recorded answers, prompts and Lean reports were not
+committed; the sample is reproducible from the seed and commit above.
 
 ## Quick start
 
@@ -413,6 +717,17 @@ These are the things most likely to mislead you. None are hidden in the code.
    because this was built without network access. `--sensitivity` is the check to
    run first on real data.
 
+   **On real titles the shipped `discover` over-splits badly enough to cost more
+   than coding by hand**, and `recovery_rate` did not show it: 1.00 on a
+   clustering of about 900 clusters per 6,000 titles that cost an analyst about
+   twice the manual figure (`experiments/discovery_real/RESULTS.md`). That
+   experiment used titles only, two corpora, and the dense method without
+   reference lists. The "16 of 16" on the demo corpus is a regression check, not
+   evidence of performance. `--evaluate` now reports first-pass accuracy and
+   analyst cost against manual coding beside recovery; both need labels, and the
+   cost rests on assumed analyst times. The default threshold has not been
+   re-tuned in response.
+
 4. **Foundationality is a lexical proxy unless the corpus carries references**,
    and even then it sees only citations between tracked directions.
 
@@ -468,6 +783,18 @@ autoscout/
   loop.py                the self-iteration cycle
   cli.py                 init / cycle / run / status / queue / label
 docs/RESEARCH_PLAN.md    research questions, results, roadmap for autoscout
+ladder/
+  conjecture.py          whitelisted grammar, exact evaluation, Lean rendering
+  functions.py           tau, sigma, phi, omega, rad: sieve and trial division
+  l1_propose.py          enumerative, repair and LLM proposers; shared memory
+  l2_refute.py           counterexamples, triviality, consequence and sharpness tests
+  l3_lean.py             Mathlib proofs for all n; Lean 4 bounded certificate
+  lean/                  Lake project: Mathlib pin and the proved fact library
+  l4_numerics.py         range to 10^6, extremal probes, equality-set classes
+  l5_replicate.py        independent replication, catalogue comparison
+  l6_review.py           dossiers and recorded expert verdicts
+  catalogue.yaml         known results, each with provenance
+  pipeline.py, cli.py    the loop and its run-until stopping rule
 examples/                worked scenario file and its comparison output
 scripts/                 synthetic corpus generators, autoscout ablation
 tests/                   206 tests across sciscout, autoscout, airadar, worldsim, cosmos
@@ -476,6 +803,9 @@ worldsim/
   model.py               trend fitting, the coupled simulation, lever experiments
   report.py              markdown and JSON output
   params.yaml            couplings, lever effects and scenarios, graded by provenance
+formalize/
+  translate.py           draft, elaborate, read back, compare
+  lean.py                run Lean in a Mathlib project
 data/world/              observed series, manifest, cited report figures, results
 airadar/                 self-tuning radar for the fastest-growing AI apps
 cosmos/                  data and simulations for ten open problems in cosmology

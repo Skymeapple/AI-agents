@@ -5,13 +5,22 @@ matters: an unsupervised step nobody measures is one nobody should trust.
 """
 
 import datetime as dt
+import importlib.util
+from pathlib import Path
 
+import numpy as np
 import pytest
 
 from sciscout.classify import CONFIDENCE_FLOOR, classify, coverage_report
 from sciscout.commercial.profile import PriorLibrary
 from sciscout.discovery import (
+    ANALYST_SECONDS_PER_CLUSTER,
+    ANALYST_SECONDS_PER_FIX,
+    ANALYST_SECONDS_PER_MANUAL_WORK,
+    ANALYST_SECONDS_PER_SCREENED_WORK,
+    ANALYST_USD_PER_HOUR,
     MAX_WORKS_DENSE,
+    REQUIRED_CORRECT_SHARE,
     DiscoveredTrack,
     DiscoveryResult,
     agreement,
@@ -22,6 +31,7 @@ from sciscout.discovery import (
     tokenize,
 )
 from sciscout.models import Track, Work
+from sciscout.provenance import Grade
 from sciscout.sources.local import LocalCorpus
 
 
@@ -263,6 +273,145 @@ def test_shattering_every_direction_keeps_purity_but_not_the_stricter_scores():
     assert intact["completeness"] == intact["adjusted_rand"] == 1.0
     assert shattered["completeness"] < 0.6
     assert shattered["adjusted_rand"] < 0.6
+
+
+def by_label(works, size=None):
+    """Pure clusters built from the labels: one per label, or chunks of ``size``."""
+    groups = {}
+    for work in works:
+        groups.setdefault(work.extra["track"], []).append(work)
+    tracks = []
+    for label, members in sorted(groups.items()):
+        step = size or len(members)
+        for start in range(0, len(members), step):
+            tracks.append(
+                DiscoveredTrack(f"{label}-{start}", label, members[start : start + step], [], 1.0)
+            )
+    return DiscoveryResult(tracks=tracks)
+
+
+def test_over_splitting_keeps_recovery_perfect_but_costs_more_than_manual_coding():
+    """Many tiny pure clusters: what the shipped method did to 6,000 real titles.
+
+    experiments/discovery_real/RESULTS.md: recovery_rate 1.00 on a clustering
+    that cost an analyst twice what coding the titles by hand would have.
+    """
+    works = two_topic_corpus(n=60)
+    scores = evaluate_against_labels(by_label(works, size=3), works)
+
+    assert scores["clusters"] == 40
+    assert scores["recovery_rate"] == 1.0
+    assert scores["mean_purity"] == 1.0
+    # Every work sits in a cluster of its own label, so accuracy cannot see it
+    # either. Only the cost of reviewing 40 clusters does.
+    assert scores["first_pass_accuracy"] == 1.0
+    assert scores["works_screened"] == 0
+    assert scores["analyst_hours"] == pytest.approx(
+        40 * ANALYST_SECONDS_PER_CLUSTER.value / 3600
+    )
+    assert scores["manual_hours"] == pytest.approx(
+        (120 * ANALYST_SECONDS_PER_MANUAL_WORK.value + 2 * ANALYST_SECONDS_PER_CLUSTER.value)
+        / 3600
+    )
+    assert scores["analyst_cost_vs_manual"] > 1.0
+
+
+def test_a_correct_clustering_is_accurate_and_far_cheaper_than_manual_coding():
+    works = two_topic_corpus(n=60)
+    scores = evaluate_against_labels(by_label(works), works)
+
+    assert scores["recovery_rate"] == 1.0
+    assert scores["first_pass_accuracy"] == 1.0
+    assert scores["works_screened"] == scores["works_fixed"] == 0
+    assert scores["analyst_hours"] == pytest.approx(
+        2 * ANALYST_SECONDS_PER_CLUSTER.value / 3600
+    )
+    assert scores["analyst_cost_vs_manual"] < 0.2
+    assert scores["analyst_usd"] == pytest.approx(
+        scores["analyst_hours"] * ANALYST_USD_PER_HOUR.value
+    )
+
+
+def test_mislabelled_and_unplaced_works_lower_accuracy_and_must_be_fixed():
+    works = two_topic_corpus(n=60)
+    batteries = [w for w in works if w.extra["track"] == "battery"]
+    qubits = [w for w in works if w.extra["track"] == "qubit"]
+    # 20 qubit works filed under batteries, 10 more left unplaced: 30 of 120 wrong.
+    result = DiscoveryResult(
+        tracks=[
+            DiscoveredTrack("a", "a", batteries + qubits[:20], [], 1.0),
+            DiscoveredTrack("b", "b", qubits[20:50], [], 1.0),
+        ],
+        unclustered=qubits[50:],
+    )
+    scores = evaluate_against_labels(result, works)
+
+    assert scores["recovery_rate"] == 1.0  # still blind
+    assert scores["first_pass_accuracy"] == pytest.approx(0.75)
+    # Errors must fall from 30 to the 10% allowed, so at least 18 are fixed.
+    allowed = int(np.floor((1 - REQUIRED_CORRECT_SHARE.value) * 120))
+    assert scores["works_fixed"] == 30 - allowed
+    assert scores["works_screened"] >= scores["works_fixed"]
+    assert scores["analyst_hours"] == pytest.approx(
+        (
+            2 * ANALYST_SECONDS_PER_CLUSTER.value
+            + scores["works_screened"] * ANALYST_SECONDS_PER_SCREENED_WORK.value
+            + scores["works_fixed"] * ANALYST_SECONDS_PER_FIX.value
+        )
+        / 3600
+    )
+
+
+def test_analyst_cost_constants_are_graded_assumed():
+    for constant in (
+        REQUIRED_CORRECT_SHARE,
+        ANALYST_SECONDS_PER_CLUSTER,
+        ANALYST_SECONDS_PER_SCREENED_WORK,
+        ANALYST_SECONDS_PER_FIX,
+        ANALYST_SECONDS_PER_MANUAL_WORK,
+        ANALYST_USD_PER_HOUR,
+    ):
+        assert constant.grade is Grade.ASSUMED
+
+
+@pytest.mark.parametrize("damaged", [False, True])
+def test_analyst_cost_agrees_with_the_pre_registered_experiment_harness(damaged):
+    """The library and experiments/discovery_real must report one quantity.
+
+    The damaged case merges four directions into one cluster and unplaces some
+    works, so that the screening and fixing stages are exercised too.
+    """
+    path = Path(__file__).resolve().parents[1] / "experiments/discovery_real/harness.py"
+    spec = importlib.util.spec_from_file_location("discovery_real_harness", path)
+    harness = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(harness)
+
+    works = LocalCorpus("data/demo_corpus.json").harvest().works
+    result = discover(works)
+    if damaged:
+        merged = [w for track in result.tracks[:4] for w in track.works]
+        result.tracks[:4] = [DiscoveredTrack("merged", "merged", merged, [], 1.0)]
+        for track in result.tracks[1:]:
+            result.unclustered.extend(track.works[::7])
+            track.works = [w for i, w in enumerate(track.works) if i % 7]
+    scores = evaluate_against_labels(result, works)
+    assert (scores["works_fixed"] > 0) == damaged
+
+    labels = sorted({w.extra["track"] for w in works})
+    y = np.array([labels.index(w.extra["track"]) for w in works])
+    position = {w.id: i for i, w in enumerate(works)}
+    assign = np.full(len(works), -1)
+    for cluster, track in enumerate(result.tracks):
+        assign[[position[w.id] for w in track.works]] = cluster
+    matrix, _ = harness._build_tfidf(works, 2, 0.5)
+    flags = harness.error_flags(y, assign, harness.centroid_confidence(matrix, assign))
+    expected = harness.cost(flags, len(result.tracks), wall=0.0)
+
+    assert scores["first_pass_accuracy"] == pytest.approx(expected["raw_acc"])
+    assert scores["works_screened"] == expected["screened"]
+    assert scores["works_fixed"] == expected["fixed"]
+    assert scores["analyst_hours"] == pytest.approx(expected["human_hours"])
+    assert scores["analyst_usd"] == pytest.approx(expected["total_usd"])
 
 
 def test_quarantining_works_costs_completeness():

@@ -34,6 +34,12 @@ from .scoring.sensitivity import weight_sensitivity
 from .sources.base import dump_works
 from .classify import classify, coverage_report
 from .discovery import (
+    ANALYST_SECONDS_PER_CLUSTER,
+    ANALYST_SECONDS_PER_FIX,
+    ANALYST_SECONDS_PER_MANUAL_WORK,
+    ANALYST_SECONDS_PER_SCREENED_WORK,
+    ANALYST_USD_PER_HOUR,
+    REQUIRED_CORRECT_SHARE,
     discover,
     discover_by_discipline,
     evaluate_against_labels,
@@ -293,7 +299,8 @@ def cmd_discover(args) -> int:
         print("## Discovery quality against known labels\n")
         print(
             f"- Directions recovered: **{scores['directions_recovered']} of "
-            f"{scores['true_directions']}** ({scores['recovery_rate']:.0%})"
+            f"{scores['true_directions']}** ({scores['recovery_rate']:.0%}; "
+            "blind to over-splitting, read it with the analyst cost below)"
         )
         print(f"- Mean cluster purity: **{scores['mean_purity']:.2f}**")
         print(f"- Works placed in a direction: **{scores['coverage']:.0%}**")
@@ -305,6 +312,33 @@ def cmd_discover(args) -> int:
             f"- Adjusted Rand index: **{scores['adjusted_rand']:.2f}** "
             "(1 is a perfect match, 0 is chance; unlike purity it cannot be "
             "raised by splitting directions into fragments)"
+        )
+        print(
+            f"- First-pass assignment accuracy: **{scores['first_pass_accuracy']:.2f}** "
+            "(works in a cluster whose majority label is their own; unplaced "
+            "works count as wrong)"
+        )
+        print(
+            f"- Analyst cost to a {REQUIRED_CORRECT_SHARE.value:.0%}-correct map: "
+            f"**{scores['analyst_hours']:.2f} h (${scores['analyst_usd']:,.0f})** to review "
+            f"{scores['clusters']} clusters, screen {scores['works_screened']} works and "
+            f"fix {scores['works_fixed']}, against **{scores['manual_hours']:.2f} h "
+            f"(${scores['manual_usd']:,.0f})** to code every work by hand: "
+            f"**{scores['analyst_cost_vs_manual']:.2f}x** manual"
+            + (
+                " -- this clustering costs more than it saves"
+                if scores["analyst_cost_vs_manual"] >= 1
+                else ""
+            )
+        )
+        print(
+            "  Analyst times and rate are assumed, not measured "
+            "(experiments/discovery_real/PROTOCOL.md, section 5): "
+            f"{ANALYST_SECONDS_PER_CLUSTER.value:g} s per cluster, "
+            f"{ANALYST_SECONDS_PER_SCREENED_WORK.value:g} s per work screened, "
+            f"{ANALYST_SECONDS_PER_FIX.value:g} s per fix, "
+            f"{ANALYST_SECONDS_PER_MANUAL_WORK.value:g} s per work coded by hand, "
+            f"${ANALYST_USD_PER_HOUR.value:g}/h"
         )
         print()
 

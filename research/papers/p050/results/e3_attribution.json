@@ -1,0 +1,1536 @@
+{
+  "A": {
+    "noise_sd_logp": 0.022714711324926376,
+    "true_mean_by_kind": {
+      "late": -0.41473688967525957,
+      "own": 0.33719473481178286,
+      "nbr": -0.00281999409198761
+    },
+    "true_abs_mean_by_kind": {
+      "late": 0.41473688967525957,
+      "own": 0.33719473481178286,
+      "nbr": 0.017290571331977846
+    },
+    "methods": {
+      "count_law_order_blind": {
+        "pearson": 0.9968620881228802,
+        "spearman": 0.976308459886493,
+        "pearson_late_own": 0.9979490298424647,
+        "sign_agree": 0.6666666666666666,
+        "scaled_mean_by_kind": {
+          "late": -0.42092913589687087,
+          "own": 0.3348849065356614,
+          "nbr": 0.0
+        },
+        "late_to_own_ratio_pred": 1.256936719696702,
+        "late_to_own_ratio_true": 1.229962531611769,
+        "within_kind_spearman": {
+          "late": 0.9457446926347144,
+          "own": 0.9548872180451128,
+          "nbr": NaN
+        }
+      },
+      "count_law_order_aware": {
+        "pearson": 0.9968620881228802,
+        "spearman": 0.976308459886493,
+        "pearson_late_own": 0.9979490298424647,
+        "sign_agree": 0.6666666666666666,
+        "scaled_mean_by_kind": {
+          "late": -0.42092913589687087,
+          "own": 0.3348849065356614,
+          "nbr": 0.0
+        },
+        "late_to_own_ratio_pred": 1.256936719696702,
+        "late_to_own_ratio_true": 1.229962531611769,
+        "within_kind_spearman": {
+          "late": 0.9457446926347144,
+          "own": 0.9548872180451128,
+          "nbr": NaN
+        }
+      },
+      "graddot": {
+        "pearson": 0.9295084373308954,
+        "spearman": 0.9493192553487083,
+        "pearson_late_own": 0.9305549048729681,
+        "sign_agree": 0.8833333333333333,
+        "scaled_mean_by_kind": {
+          "late": -0.404196736949298,
+          "own": 0.29649071354648965,
+          "nbr": 0.0006539767226224548
+        },
+        "late_to_own_ratio_pred": 1.36326946673802,
+        "late_to_own_ratio_true": 1.229962531611769,
+        "within_kind_spearman": {
+          "late": 0.7834586466165413,
+          "own": 0.5308270676691729,
+          "nbr": 0.3278195488721804
+        }
+      },
+      "influence": {
+        "pearson": 0.9909890301254505,
+        "spearman": 0.9679355376493473,
+        "pearson_late_own": 0.9931103296032795,
+        "sign_agree": 0.85,
+        "scaled_mean_by_kind": {
+          "late": -0.4496131706015015,
+          "own": 0.3091208703788262,
+          "nbr": 0.0003382930482678492
+        },
+        "late_to_own_ratio_pred": 1.4544898571568547,
+        "late_to_own_ratio_true": 1.229962531611769,
+        "within_kind_spearman": {
+          "late": 0.9654135338345864,
+          "own": 0.9308270676691727,
+          "nbr": 0.26766917293233083
+        }
+      },
+      "tracin": {
+        "pearson": 0.8620650573307744,
+        "spearman": 0.9304251180883581,
+        "pearson_late_own": 0.862890519606258,
+        "sign_agree": 0.8333333333333334,
+        "scaled_mean_by_kind": {
+          "late": -0.3318525462346399,
+          "own": 0.29777176099090547,
+          "nbr": -0.00031121735443151097
+        },
+        "late_to_own_ratio_pred": 1.114452710795418,
+        "late_to_own_ratio_true": 1.229962531611769,
+        "within_kind_spearman": {
+          "late": 0.7458646616541353,
+          "own": 0.24962406015037594,
+          "nbr": 0.13383458646616542
+        }
+      }
+    },
+    "pairs": [
+      {
+        "entity": 224,
+        "kind": "late",
+        "size": 8,
+        "true": -0.40313228964805603,
+        "count_law_order_blind": -0.3987062498130576,
+        "count_law_order_aware": -0.3987062498130576,
+        "graddot": -235.94561767578125,
+        "influence": -2570.32373046875,
+        "tracin": -12897.208426603722
+      },
+      {
+        "entity": 224,
+        "kind": "own",
+        "size": 7,
+        "true": 0.26356932520866394,
+        "count_law_order_blind": 0.2837280043498993,
+        "count_law_order_aware": 0.2837280043498993,
+        "graddot": 125.00352478027344,
+        "influence": 1395.247314453125,
+        "tracin": 8379.034687678539
+      },
+      {
+        "entity": 224,
+        "kind": "nbr",
+        "size": 65,
+        "true": -0.013954073190689087,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 4.155738830566406,
+        "influence": 4.6898956298828125,
+        "tracin": 1553.2275739642446
+      },
+      {
+        "entity": 59,
+        "kind": "late",
+        "size": 8,
+        "true": -0.2245313823223114,
+        "count_law_order_blind": -0.22110001714793498,
+        "count_law_order_aware": -0.22110001714793498,
+        "graddot": -188.72715759277344,
+        "influence": -1539.4993896484375,
+        "tracin": -8908.596571800357
+      },
+      {
+        "entity": 59,
+        "kind": "own",
+        "size": 11,
+        "true": 0.3059309124946594,
+        "count_law_order_blind": 0.3226809290039441,
+        "count_law_order_aware": 0.3226809290039441,
+        "graddot": 189.5848388671875,
+        "influence": 1572.83837890625,
+        "tracin": 13108.575975730771
+      },
+      {
+        "entity": 59,
+        "kind": "nbr",
+        "size": 5,
+        "true": -0.003041505813598633,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 4.107028007507324,
+        "influence": 2.6473207473754883,
+        "tracin": 487.2034986306408
+      },
+      {
+        "entity": 74,
+        "kind": "late",
+        "size": 4,
+        "true": -0.22676870226860046,
+        "count_law_order_blind": -0.21909372065788157,
+        "count_law_order_aware": -0.21909372065788157,
+        "graddot": -141.1569366455078,
+        "influence": -1542.89794921875,
+        "tracin": -6261.115498408333
+      },
+      {
+        "entity": 74,
+        "kind": "own",
+        "size": 5,
+        "true": 0.3207985758781433,
+        "count_law_order_blind": 0.3162336857686314,
+        "count_law_order_aware": 0.3162336857686314,
+        "graddot": 147.80039978027344,
+        "influence": 1664.307373046875,
+        "tracin": 6247.794627855645
+      },
+      {
+        "entity": 74,
+        "kind": "nbr",
+        "size": 41,
+        "true": -0.0036852359771728516,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": -0.773381233215332,
+        "influence": 3.669109344482422,
+        "tracin": -410.07454149566723
+      },
+      {
+        "entity": 266,
+        "kind": "late",
+        "size": 8,
+        "true": -0.4178033471107483,
+        "count_law_order_blind": -0.3987062498130577,
+        "count_law_order_aware": -0.3987062498130577,
+        "graddot": -342.1913757324219,
+        "influence": -2584.3125,
+        "tracin": -12472.015929212725
+      },
+      {
+        "entity": 266,
+        "kind": "own",
+        "size": 4,
+        "true": 0.41734540462493896,
+        "count_law_order_blind": 0.39815366859026846,
+        "count_law_order_aware": 0.39815366859026846,
+        "graddot": 288.22894287109375,
+        "influence": 2238.375,
+        "tracin": 10713.915377826379
+      },
+      {
+        "entity": 266,
+        "kind": "nbr",
+        "size": 5,
+        "true": -0.005033731460571289,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": -0.110197514295578,
+        "influence": -0.43927788734436035,
+        "tracin": 31.88867465109855
+      },
+      {
+        "entity": 382,
+        "kind": "late",
+        "size": 4,
+        "true": -0.4037656635046005,
+        "count_law_order_blind": -0.39217186099750156,
+        "count_law_order_aware": -0.39217186099750156,
+        "graddot": -205.53721618652344,
+        "influence": -2576.965576171875,
+        "tracin": -6737.345316808733
+      },
+      {
+        "entity": 382,
+        "kind": "own",
+        "size": 3,
+        "true": 0.2965126633644104,
+        "count_law_order_blind": 0.27942337076202783,
+        "count_law_order_aware": 0.27942337076202783,
+        "graddot": 109.30853271484375,
+        "influence": 1472.094970703125,
+        "tracin": 3765.833637675301
+      },
+      {
+        "entity": 382,
+        "kind": "nbr",
+        "size": 56,
+        "true": -0.004322469234466553,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": -0.8589069247245789,
+        "influence": -0.7333106994628906,
+        "tracin": 4.235884957919343
+      },
+      {
+        "entity": 247,
+        "kind": "late",
+        "size": 8,
+        "true": -0.7402950525283813,
+        "count_law_order_blind": -0.6731404508036222,
+        "count_law_order_aware": -0.6731404508036222,
+        "graddot": -350.58441162109375,
+        "influence": -3879.169189453125,
+        "tracin": -13226.840396343288
+      },
+      {
+        "entity": 247,
+        "kind": "own",
+        "size": 2,
+        "true": 0.3490506410598755,
+        "count_law_order_blind": 0.3607297187365346,
+        "count_law_order_aware": 0.3607297187365346,
+        "graddot": 194.66583251953125,
+        "influence": 2259.75830078125,
+        "tracin": 6216.527038936928
+      },
+      {
+        "entity": 247,
+        "kind": "nbr",
+        "size": 26,
+        "true": -0.018071651458740234,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 0.5476966500282288,
+        "influence": 4.705749988555908,
+        "tracin": 261.452914539761
+      },
+      {
+        "entity": 155,
+        "kind": "late",
+        "size": 4,
+        "true": -0.05979783833026886,
+        "count_law_order_blind": -0.06032282336977787,
+        "count_law_order_aware": -0.06032282336977787,
+        "graddot": -87.87165832519531,
+        "influence": -456.0730285644531,
+        "tracin": -4006.059780480432
+      },
+      {
+        "entity": 155,
+        "kind": "own",
+        "size": 26,
+        "true": 0.21024781465530396,
+        "count_law_order_blind": 0.21131402683226497,
+        "count_law_order_aware": 0.21131402683226497,
+        "graddot": 178.11611938476562,
+        "influence": 942.9585571289062,
+        "tracin": 8539.813782326122
+      },
+      {
+        "entity": 155,
+        "kind": "nbr",
+        "size": 82,
+        "true": 0.005615979433059692,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 2.0109667778015137,
+        "influence": 1.4948086738586426,
+        "tracin": 190.962790615197
+      },
+      {
+        "entity": 246,
+        "kind": "late",
+        "size": 4,
+        "true": -0.07290419191122055,
+        "count_law_order_blind": -0.060322823369777984,
+        "count_law_order_aware": -0.060322823369777984,
+        "graddot": -95.47886657714844,
+        "influence": -458.8151550292969,
+        "tracin": -4180.18682844756
+      },
+      {
+        "entity": 246,
+        "kind": "own",
+        "size": 29,
+        "true": 0.1067257821559906,
+        "count_law_order_blind": 0.12192910656059469,
+        "count_law_order_aware": 0.12192910656059469,
+        "graddot": 113.50613403320312,
+        "influence": 572.4221801757812,
+        "tracin": 10704.676019602919
+      },
+      {
+        "entity": 246,
+        "kind": "nbr",
+        "size": 130,
+        "true": -0.010543733835220337,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 0.1512434184551239,
+        "influence": 0.31398987770080566,
+        "tracin": -95.75227832889452
+      },
+      {
+        "entity": 369,
+        "kind": "late",
+        "size": 4,
+        "true": -0.3623300790786743,
+        "count_law_order_blind": -0.39217186099750145,
+        "count_law_order_aware": -0.39217186099750145,
+        "graddot": -112.30709838867188,
+        "influence": -2525.3095703125,
+        "tracin": -5845.643009523486
+      },
+      {
+        "entity": 369,
+        "kind": "own",
+        "size": 2,
+        "true": 0.587377667427063,
+        "count_law_order_blind": 0.4757257186713191,
+        "count_law_order_aware": 0.4757257186713191,
+        "graddot": 99.89302825927734,
+        "influence": 2287.68994140625,
+        "tracin": 5469.793866567144
+      },
+      {
+        "entity": 369,
+        "kind": "nbr",
+        "size": 20,
+        "true": 0.08779168128967285,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 2.862926483154297,
+        "influence": 14.204854965209961,
+        "tracin": 1230.0688499796586
+      },
+      {
+        "entity": 325,
+        "kind": "late",
+        "size": 8,
+        "true": -0.6992374360561371,
+        "count_law_order_blind": -0.6731404508036223,
+        "count_law_order_aware": -0.6731404508036223,
+        "graddot": -296.4520263671875,
+        "influence": -3842.792236328125,
+        "tracin": -12587.875522751105
+      },
+      {
+        "entity": 325,
+        "kind": "own",
+        "size": 3,
+        "true": 0.3513615131378174,
+        "count_law_order_blind": 0.354921573562208,
+        "count_law_order_aware": 0.354921573562208,
+        "graddot": 150.93911743164062,
+        "influence": 2011.9853515625,
+        "tracin": 5243.655009766876
+      },
+      {
+        "entity": 325,
+        "kind": "nbr",
+        "size": 82,
+        "true": -0.006186425685882568,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": -0.358860045671463,
+        "influence": -0.8362768888473511,
+        "tracin": -1798.5037434006324
+      },
+      {
+        "entity": 196,
+        "kind": "late",
+        "size": 8,
+        "true": -0.6500405967235565,
+        "count_law_order_blind": -0.6731404508036223,
+        "count_law_order_aware": -0.6731404508036223,
+        "graddot": -485.6301574707031,
+        "influence": -3873.20361328125,
+        "tracin": -10746.779756414693
+      },
+      {
+        "entity": 196,
+        "kind": "own",
+        "size": 3,
+        "true": 0.42111659049987793,
+        "count_law_order_blind": 0.35057738477972955,
+        "count_law_order_aware": 0.35057738477972955,
+        "graddot": 220.3773193359375,
+        "influence": 1808.39990234375,
+        "tracin": 5490.785304025745
+      },
+      {
+        "entity": 196,
+        "kind": "nbr",
+        "size": 68,
+        "true": 0.008876442909240723,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": -11.298019409179688,
+        "influence": -5.328665733337402,
+        "tracin": -667.0321461235892
+      },
+      {
+        "entity": 162,
+        "kind": "late",
+        "size": 4,
+        "true": -0.22494655847549438,
+        "count_law_order_blind": -0.21909372065788152,
+        "count_law_order_aware": -0.21909372065788152,
+        "graddot": -127.13460540771484,
+        "influence": -1543.3359375,
+        "tracin": -4341.478190975501
+      },
+      {
+        "entity": 162,
+        "kind": "own",
+        "size": 7,
+        "true": 0.22346240282058716,
+        "count_law_order_blind": 0.20080742574599297,
+        "count_law_order_aware": 0.20080742574599297,
+        "graddot": 75.09506225585938,
+        "influence": 967.8597412109375,
+        "tracin": 3518.700185394287
+      },
+      {
+        "entity": 162,
+        "kind": "nbr",
+        "size": 25,
+        "true": -0.00760120153427124,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 4.091506004333496,
+        "influence": 3.1850576400756836,
+        "tracin": 350.89599459161536
+      },
+      {
+        "entity": 60,
+        "kind": "late",
+        "size": 16,
+        "true": -0.7317677140235901,
+        "count_law_order_blind": -0.6829916847549681,
+        "count_law_order_aware": -0.6829916847549681,
+        "graddot": -371.67791748046875,
+        "influence": -3879.41357421875,
+        "tracin": -22209.562057470106
+      },
+      {
+        "entity": 60,
+        "kind": "own",
+        "size": 4,
+        "true": 0.5210133790969849,
+        "count_law_order_blind": 0.45544091110202456,
+        "count_law_order_aware": 0.45544091110202456,
+        "graddot": 250.6349334716797,
+        "influence": 2723.65771484375,
+        "tracin": 14785.918833810774
+      },
+      {
+        "entity": 60,
+        "kind": "nbr",
+        "size": 100,
+        "true": -0.06344842910766602,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": -5.122867584228516,
+        "influence": 1.3713626861572266,
+        "tracin": -1817.0493518352507
+      },
+      {
+        "entity": 186,
+        "kind": "late",
+        "size": 4,
+        "true": -0.3856682777404785,
+        "count_law_order_blind": -0.39217186099750156,
+        "count_law_order_aware": -0.39217186099750156,
+        "graddot": -216.906005859375,
+        "influence": -2575.998779296875,
+        "tracin": -6643.9835659840055
+      },
+      {
+        "entity": 186,
+        "kind": "own",
+        "size": 3,
+        "true": 0.28371286392211914,
+        "count_law_order_blind": 0.2613324330571597,
+        "count_law_order_aware": 0.2613324330571597,
+        "graddot": 112.80216979980469,
+        "influence": 1389.24609375,
+        "tracin": 3135.538436933424
+      },
+      {
+        "entity": 186,
+        "kind": "nbr",
+        "size": 24,
+        "true": -0.005288541316986084,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": -2.4193572998046875,
+        "influence": 0.3230440616607666,
+        "tracin": 167.2048333939957
+      },
+      {
+        "entity": 58,
+        "kind": "late",
+        "size": 16,
+        "true": -0.22011497616767883,
+        "count_law_order_blind": -0.22211706476281223,
+        "count_law_order_aware": -0.22211706476281223,
+        "graddot": -370.9441833496094,
+        "influence": -1551.0650634765625,
+        "tracin": -16252.392907164525
+      },
+      {
+        "entity": 58,
+        "kind": "own",
+        "size": 28,
+        "true": 0.25827956199645996,
+        "count_law_order_blind": 0.2434241231999031,
+        "count_law_order_aware": 0.2434241231999031,
+        "graddot": 257.6903076171875,
+        "influence": 1097.2547607421875,
+        "tracin": 23092.807549367182
+      },
+      {
+        "entity": 58,
+        "kind": "nbr",
+        "size": 5,
+        "true": 0.0037676095962524414,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 2.1689953804016113,
+        "influence": 1.2091352939605713,
+        "tracin": 275.4128531414953
+      },
+      {
+        "entity": 151,
+        "kind": "late",
+        "size": 16,
+        "true": -1.0898687243461609,
+        "count_law_order_blind": -1.0718467006166799,
+        "count_law_order_aware": -1.0718467006166799,
+        "graddot": -535.382080078125,
+        "influence": -5142.65185546875,
+        "tracin": -20344.833141564537
+      },
+      {
+        "entity": 151,
+        "kind": "own",
+        "size": 3,
+        "true": 0.41707050800323486,
+        "count_law_order_blind": 0.41084283155956536,
+        "count_law_order_aware": 0.41084283155956536,
+        "graddot": 239.523193359375,
+        "influence": 2347.02685546875,
+        "tracin": 7432.411054642475
+      },
+      {
+        "entity": 151,
+        "kind": "nbr",
+        "size": 64,
+        "true": 0.018931865692138672,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 8.468442916870117,
+        "influence": 5.223177909851074,
+        "tracin": 162.038484879791
+      },
+      {
+        "entity": 312,
+        "kind": "late",
+        "size": 4,
+        "true": -0.05028796195983887,
+        "count_law_order_blind": -0.06032282336977801,
+        "count_law_order_aware": -0.06032282336977801,
+        "graddot": -127.28984069824219,
+        "influence": -457.19976806640625,
+        "tracin": -6175.54248715385
+      },
+      {
+        "entity": 312,
+        "kind": "own",
+        "size": 17,
+        "true": 0.41737085580825806,
+        "count_law_order_blind": 0.4068370035314445,
+        "count_law_order_aware": 0.4068370035314445,
+        "graddot": 538.3685913085938,
+        "influence": 1979.835205078125,
+        "tracin": 31246.422596290467
+      },
+      {
+        "entity": 312,
+        "kind": "nbr",
+        "size": 13,
+        "true": -0.012048184871673584,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 0.7001386880874634,
+        "influence": -0.6615941524505615,
+        "tracin": 157.637812026016
+      },
+      {
+        "entity": 8,
+        "kind": "late",
+        "size": 16,
+        "true": -0.39586440473794937,
+        "count_law_order_blind": -0.40205689411965095,
+        "count_law_order_aware": -0.40205689411965095,
+        "graddot": -448.3288879394531,
+        "influence": -2586.47119140625,
+        "tracin": -20414.023056755697
+      },
+      {
+        "entity": 8,
+        "kind": "own",
+        "size": 15,
+        "true": 0.3317331373691559,
+        "count_law_order_blind": 0.3158884013185467,
+        "count_law_order_aware": 0.3158884013185467,
+        "graddot": 248.9912109375,
+        "influence": 1465.099609375,
+        "tracin": 12747.555214900658
+      },
+      {
+        "entity": 8,
+        "kind": "nbr",
+        "size": 34,
+        "true": 0.015762031078338623,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 1.5119571685791016,
+        "influence": 1.9035733938217163,
+        "tracin": -232.98944863618416
+      },
+      {
+        "entity": 188,
+        "kind": "late",
+        "size": 8,
+        "true": -0.7211469113826752,
+        "count_law_order_blind": -0.6731404508036223,
+        "count_law_order_aware": -0.6731404508036223,
+        "graddot": -470.8834533691406,
+        "influence": -3887.405517578125,
+        "tracin": -16698.11907236068
+      },
+      {
+        "entity": 188,
+        "kind": "own",
+        "size": 3,
+        "true": 0.5140088796615601,
+        "count_law_order_blind": 0.48062827320186685,
+        "count_law_order_aware": 0.48062827320186685,
+        "graddot": 303.3168029785156,
+        "influence": 2601.43359375,
+        "tracin": 10828.783936447391
+      },
+      {
+        "entity": 188,
+        "kind": "nbr",
+        "size": 52,
+        "true": -0.047880470752716064,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": -1.8327617645263672,
+        "influence": -3.6952476501464844,
+        "tracin": -176.6738533226192
+      },
+      {
+        "entity": 361,
+        "kind": "late",
+        "size": 4,
+        "true": -0.2144656851887703,
+        "count_law_order_blind": -0.21909372065788157,
+        "count_law_order_aware": -0.21909372065788157,
+        "graddot": -122.56979370117188,
+        "influence": -1541.596923828125,
+        "tracin": -3692.154984815003
+      },
+      {
+        "entity": 361,
+        "kind": "own",
+        "size": 7,
+        "true": 0.14720621705055237,
+        "count_law_order_blind": 0.19747999117129722,
+        "count_law_order_aware": 0.19747999117129722,
+        "graddot": 68.07261657714844,
+        "influence": 901.266357421875,
+        "tracin": 1929.8097793860513
+      },
+      {
+        "entity": 361,
+        "kind": "nbr",
+        "size": 21,
+        "true": 0.003960162401199341,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 0.6263248920440674,
+        "influence": 3.6322498321533203,
+        "tracin": 124.55025407808724
+      }
+    ]
+  },
+  "B": {
+    "noise_sd_logp": 0.1000959144551487,
+    "true_mean_by_kind": {
+      "late": -1.8785044215619564,
+      "own": 0.8320140421390534,
+      "nbr": 0.07458420097827911
+    },
+    "true_abs_mean_by_kind": {
+      "late": 1.8785044215619564,
+      "own": 0.8444957315921784,
+      "nbr": 0.10419903099536895
+    },
+    "methods": {
+      "count_law_order_blind": {
+        "pearson": 0.8353420802165915,
+        "spearman": 0.8272245525428232,
+        "pearson_late_own": 0.8446631798140138,
+        "sign_agree": 0.6333333333333333,
+        "scaled_mean_by_kind": {
+          "late": -1.412274082938203,
+          "own": 1.1235840761172002,
+          "nbr": 0.0
+        },
+        "late_to_own_ratio_pred": 1.256936719696702,
+        "late_to_own_ratio_true": 2.2244096107156155,
+        "within_kind_spearman": {
+          "late": 0.789753336957116,
+          "own": -0.40451127819548865,
+          "nbr": NaN
+        }
+      },
+      "count_law_order_aware": {
+        "pearson": 0.8910331407448147,
+        "spearman": 0.8613688269949209,
+        "pearson_late_own": 0.8897525691439623,
+        "sign_agree": 0.6333333333333333,
+        "scaled_mean_by_kind": {
+          "late": -1.9754401675626478,
+          "own": 0.5648784363323599,
+          "nbr": 0.0
+        },
+        "late_to_own_ratio_pred": 3.4971067056281644,
+        "late_to_own_ratio_true": 2.2244096107156155,
+        "within_kind_spearman": {
+          "late": 0.7847305727578296,
+          "own": 0.09624060150375939,
+          "nbr": NaN
+        }
+      },
+      "graddot": {
+        "pearson": 0.6193455235306474,
+        "spearman": 0.7574326201722702,
+        "pearson_late_own": 0.740250215597975,
+        "sign_agree": 0.8333333333333334,
+        "scaled_mean_by_kind": {
+          "late": -0.1488691791668258,
+          "own": 0.9450204017541044,
+          "nbr": 0.0014145073991277191
+        },
+        "late_to_own_ratio_pred": 0.15753012198519897,
+        "late_to_own_ratio_true": 2.2244096107156155,
+        "within_kind_spearman": {
+          "late": -0.5082706766917292,
+          "own": 0.6466165413533834,
+          "nbr": -0.05263157894736842
+        }
+      },
+      "influence": {
+        "pearson": 0.3228885195347037,
+        "spearman": 0.8020005557099196,
+        "pearson_late_own": 0.41345120270727087,
+        "sign_agree": 0.8166666666666667,
+        "scaled_mean_by_kind": {
+          "late": -0.03356372389165285,
+          "own": 0.36925757452653557,
+          "nbr": 0.0002087645050436241
+        },
+        "late_to_own_ratio_pred": 0.09089515342965808,
+        "late_to_own_ratio_true": 2.2244096107156155,
+        "within_kind_spearman": {
+          "late": 0.7804511278195487,
+          "own": -0.4481203007518797,
+          "nbr": -0.09774436090225563
+        }
+      },
+      "tracin": {
+        "pearson": 0.46562303131030175,
+        "spearman": 0.7624895804390109,
+        "pearson_late_own": 0.5156464998673707,
+        "sign_agree": 0.9,
+        "scaled_mean_by_kind": {
+          "late": -0.0558241289105124,
+          "own": 0.5092474052862619,
+          "nbr": 0.1388447737262943
+        },
+        "late_to_own_ratio_pred": 0.10962084112953337,
+        "late_to_own_ratio_true": 2.2244096107156155,
+        "within_kind_spearman": {
+          "late": -0.4120300751879699,
+          "own": 0.1789473684210526,
+          "nbr": 0.05413533834586466
+        }
+      }
+    },
+    "pairs": [
+      {
+        "entity": 224,
+        "kind": "late",
+        "size": 8,
+        "true": -1.729071967303753,
+        "count_law_order_blind": -0.3987062498130576,
+        "count_law_order_aware": -2.004520671500047,
+        "graddot": -341.408203125,
+        "influence": -2596.936279296875,
+        "tracin": -2013.3186951377181
+      },
+      {
+        "entity": 224,
+        "kind": "own",
+        "size": 7,
+        "true": 2.470915913581848,
+        "count_law_order_blind": 0.2837280043498993,
+        "count_law_order_aware": 0.5635133379979105,
+        "graddot": 1346.5616455078125,
+        "influence": 10884.251953125,
+        "tracin": 5100.552077137035
+      },
+      {
+        "entity": 224,
+        "kind": "nbr",
+        "size": 65,
+        "true": -0.1535857915878296,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 58.960662841796875,
+        "influence": 8.062606811523438,
+        "tracin": 6165.956419209726
+      },
+      {
+        "entity": 59,
+        "kind": "late",
+        "size": 8,
+        "true": -0.8160653710365295,
+        "count_law_order_blind": -0.22110001714793498,
+        "count_law_order_aware": -1.4455170071957422,
+        "graddot": -322.82183837890625,
+        "influence": -1551.47216796875,
+        "tracin": -1510.552778902921
+      },
+      {
+        "entity": 59,
+        "kind": "own",
+        "size": 11,
+        "true": 1.0853009223937988,
+        "count_law_order_blind": 0.3226809290039441,
+        "count_law_order_aware": 0.5576002422373163,
+        "graddot": 1064.3724365234375,
+        "influence": 5154.8115234375,
+        "tracin": 20525.372575815632
+      },
+      {
+        "entity": 59,
+        "kind": "nbr",
+        "size": 5,
+        "true": -0.08002018928527832,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 19.457548141479492,
+        "influence": 4.9396562576293945,
+        "tracin": 2050.927791683355
+      },
+      {
+        "entity": 74,
+        "kind": "late",
+        "size": 4,
+        "true": -0.984028697013855,
+        "count_law_order_blind": -0.21909372065788157,
+        "count_law_order_aware": -1.4377636963493712,
+        "graddot": -123.5986328125,
+        "influence": -1543.195068359375,
+        "tracin": -512.6337801499801
+      },
+      {
+        "entity": 74,
+        "kind": "own",
+        "size": 5,
+        "true": 2.1475597620010376,
+        "count_law_order_blind": 0.3162336857686314,
+        "count_law_order_aware": 0.5230348775205991,
+        "graddot": 755.1582641601562,
+        "influence": 9784.87109375,
+        "tracin": 6435.342165814691
+      },
+      {
+        "entity": 74,
+        "kind": "nbr",
+        "size": 41,
+        "true": 0.10958230495452881,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": -164.56808471679688,
+        "influence": -8.960107803344727,
+        "tracin": 5548.046697181283
+      },
+      {
+        "entity": 266,
+        "kind": "late",
+        "size": 8,
+        "true": -1.7639052867889404,
+        "count_law_order_blind": -0.3987062498130577,
+        "count_law_order_aware": -2.004520671500047,
+        "graddot": -29.939733505249023,
+        "influence": -2384.83935546875,
+        "tracin": -400.4426331259988
+      },
+      {
+        "entity": 266,
+        "kind": "own",
+        "size": 4,
+        "true": 0.08369636535644531,
+        "count_law_order_blind": 0.39815366859026846,
+        "count_law_order_aware": 0.544208816998113,
+        "graddot": 698.5151977539062,
+        "influence": 66651.9375,
+        "tracin": 6214.682060131275
+      },
+      {
+        "entity": 266,
+        "kind": "nbr",
+        "size": 5,
+        "true": 0.6804976463317871,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 0.4445537328720093,
+        "influence": 0.2666950225830078,
+        "tracin": 151.52528067932695
+      },
+      {
+        "entity": 382,
+        "kind": "late",
+        "size": 4,
+        "true": -1.235715627670288,
+        "count_law_order_blind": -0.39217186099750156,
+        "count_law_order_aware": -1.9872327899685127,
+        "graddot": -124.82427978515625,
+        "influence": -2563.95654296875,
+        "tracin": -695.5795281150124
+      },
+      {
+        "entity": 382,
+        "kind": "own",
+        "size": 3,
+        "true": 1.540693998336792,
+        "count_law_order_blind": 0.27942337076202783,
+        "count_law_order_aware": 0.5075970367249383,
+        "graddot": 528.8794555664062,
+        "influence": 11971.7412109375,
+        "tracin": 2134.90674543183
+      },
+      {
+        "entity": 382,
+        "kind": "nbr",
+        "size": 56,
+        "true": -0.051055908203125,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": -12.592692375183105,
+        "influence": -8.733673095703125,
+        "tracin": 1325.9877849530926
+      },
+      {
+        "entity": 247,
+        "kind": "late",
+        "size": 8,
+        "true": -3.438260078430176,
+        "count_law_order_blind": -0.6731404508036222,
+        "count_law_order_aware": -2.6093810449112667,
+        "graddot": -31.034040451049805,
+        "influence": -3453.9853515625,
+        "tracin": -402.9387074990705
+      },
+      {
+        "entity": 247,
+        "kind": "own",
+        "size": 2,
+        "true": -0.06423568725585938,
+        "count_law_order_blind": 0.3607297187365346,
+        "count_law_order_aware": 0.47355418861956045,
+        "graddot": 401.2099914550781,
+        "influence": 56236.2734375,
+        "tracin": 4648.297231033339
+      },
+      {
+        "entity": 247,
+        "kind": "nbr",
+        "size": 26,
+        "true": 0.2945981025695801,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 101.38107299804688,
+        "influence": 298.9820556640625,
+        "tracin": 2855.192580114879
+      },
+      {
+        "entity": 155,
+        "kind": "late",
+        "size": 4,
+        "true": -0.5387730002403259,
+        "count_law_order_blind": -0.06032282336977787,
+        "count_law_order_aware": -0.5961801026647144,
+        "graddot": -128.33787536621094,
+        "influence": -456.8734130859375,
+        "tracin": -686.190435895053
+      },
+      {
+        "entity": 155,
+        "kind": "own",
+        "size": 26,
+        "true": 0.8395974636077881,
+        "count_law_order_blind": 0.21131402683226497,
+        "count_law_order_aware": 0.43828952754303185,
+        "graddot": 1577.579345703125,
+        "influence": 5725.13427734375,
+        "tracin": 20985.80078005001
+      },
+      {
+        "entity": 155,
+        "kind": "nbr",
+        "size": 82,
+        "true": 0.05433320999145508,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 54.50879669189453,
+        "influence": 3.3699817657470703,
+        "tracin": 2001.263430822808
+      },
+      {
+        "entity": 246,
+        "kind": "late",
+        "size": 4,
+        "true": -0.6965468525886536,
+        "count_law_order_blind": -0.060322823369777984,
+        "count_law_order_aware": -0.5961801026647144,
+        "graddot": -135.70372009277344,
+        "influence": -458.06298828125,
+        "tracin": -633.9394814057783
+      },
+      {
+        "entity": 246,
+        "kind": "own",
+        "size": 29,
+        "true": 0.18495404720306396,
+        "count_law_order_blind": 0.12192910656059469,
+        "count_law_order_aware": 0.3888039974259665,
+        "graddot": 1034.342041015625,
+        "influence": 3578.788818359375,
+        "tracin": 6268.748030690505
+      },
+      {
+        "entity": 246,
+        "kind": "nbr",
+        "size": 130,
+        "true": 0.016641318798065186,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": -0.061695098876953125,
+        "influence": 0.8138790130615234,
+        "tracin": 451.7390727414687
+      },
+      {
+        "entity": 369,
+        "kind": "late",
+        "size": 4,
+        "true": -2.1467442512512207,
+        "count_law_order_blind": -0.39217186099750145,
+        "count_law_order_aware": -1.9872327899685125,
+        "graddot": -31.667972564697266,
+        "influence": -2402.84033203125,
+        "tracin": -325.265773599798
+      },
+      {
+        "entity": 369,
+        "kind": "own",
+        "size": 2,
+        "true": 0.17757797241210938,
+        "count_law_order_blind": 0.4757257186713191,
+        "count_law_order_aware": 0.6192440271933197,
+        "graddot": 393.5688781738281,
+        "influence": 32844.734375,
+        "tracin": 4647.899414966816
+      },
+      {
+        "entity": 369,
+        "kind": "nbr",
+        "size": 20,
+        "true": 0.046358346939086914,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 81.69071197509766,
+        "influence": 145.10052490234375,
+        "tracin": 2881.8532331497277
+      },
+      {
+        "entity": 325,
+        "kind": "late",
+        "size": 8,
+        "true": -3.7587361931800842,
+        "count_law_order_blind": -0.6731404508036223,
+        "count_law_order_aware": -2.6093810449112667,
+        "graddot": -28.915271759033203,
+        "influence": -3256.0859375,
+        "tracin": -325.7918674208901
+      },
+      {
+        "entity": 325,
+        "kind": "own",
+        "size": 3,
+        "true": 0.2823159694671631,
+        "count_law_order_blind": 0.354921573562208,
+        "count_law_order_aware": 0.5310514819673968,
+        "graddot": 471.6912841796875,
+        "influence": 60682.9453125,
+        "tracin": 1926.6649503763092
+      },
+      {
+        "entity": 325,
+        "kind": "nbr",
+        "size": 82,
+        "true": 0.07131791114807129,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": -118.28028869628906,
+        "influence": -30.777587890625,
+        "tracin": 3284.203413457086
+      },
+      {
+        "entity": 196,
+        "kind": "late",
+        "size": 8,
+        "true": -3.6871008574962616,
+        "count_law_order_blind": -0.6731404508036223,
+        "count_law_order_aware": -2.6093810449112667,
+        "graddot": -33.27225875854492,
+        "influence": -3329.147216796875,
+        "tracin": -508.0488019769843
+      },
+      {
+        "entity": 196,
+        "kind": "own",
+        "size": 3,
+        "true": 0.0379486083984375,
+        "count_law_order_blind": 0.35057738477972955,
+        "count_law_order_aware": 0.5267072931849182,
+        "graddot": 500.5263671875,
+        "influence": 58334.8359375,
+        "tracin": 2480.506167641386
+      },
+      {
+        "entity": 196,
+        "kind": "nbr",
+        "size": 68,
+        "true": 0.1183779239654541,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": -264.270263671875,
+        "influence": -232.56402587890625,
+        "tracin": 1924.2782452163033
+      },
+      {
+        "entity": 162,
+        "kind": "late",
+        "size": 4,
+        "true": -1.6760371327400208,
+        "count_law_order_blind": -0.21909372065788152,
+        "count_law_order_aware": -1.437763696349371,
+        "graddot": -117.17770385742188,
+        "influence": -1544.7080078125,
+        "tracin": -709.047474791787
+      },
+      {
+        "entity": 162,
+        "kind": "own",
+        "size": 7,
+        "true": 1.6242632865905762,
+        "count_law_order_blind": 0.20080742574599297,
+        "count_law_order_aware": 0.515538125571694,
+        "graddot": 919.372314453125,
+        "influence": 12662.91015625,
+        "tracin": 1419.724947448453
+      },
+      {
+        "entity": 162,
+        "kind": "nbr",
+        "size": 25,
+        "true": -0.011486411094665527,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": -4.584527015686035,
+        "influence": 10.0103178024292,
+        "tracin": 665.2637161591923
+      },
+      {
+        "entity": 60,
+        "kind": "late",
+        "size": 16,
+        "true": -2.898109197616577,
+        "count_law_order_blind": -0.6829916847549681,
+        "count_law_order_aware": -2.6279292431058514,
+        "graddot": -157.87416076660156,
+        "influence": -3900.116455078125,
+        "tracin": -988.0140532406891
+      },
+      {
+        "entity": 60,
+        "kind": "own",
+        "size": 4,
+        "true": -0.060581207275390625,
+        "count_law_order_blind": 0.45544091110202456,
+        "count_law_order_aware": 0.5696647440318325,
+        "graddot": 691.4951171875,
+        "influence": 18655.845703125,
+        "tracin": 12054.330698165244
+      },
+      {
+        "entity": 60,
+        "kind": "nbr",
+        "size": 100,
+        "true": 0.005091190338134766,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 7.690936088562012,
+        "influence": 14.712081909179688,
+        "tracin": 3317.6187476467044
+      },
+      {
+        "entity": 186,
+        "kind": "late",
+        "size": 4,
+        "true": -3.0431293845176697,
+        "count_law_order_blind": -0.39217186099750156,
+        "count_law_order_aware": -1.9872327899685125,
+        "graddot": -35.17009735107422,
+        "influence": -2418.37548828125,
+        "tracin": -405.3130921710623
+      },
+      {
+        "entity": 186,
+        "kind": "own",
+        "size": 3,
+        "true": 0.03421306610107422,
+        "count_law_order_blind": 0.2613324330571597,
+        "count_law_order_aware": 0.48950609902007036,
+        "graddot": 484.85272216796875,
+        "influence": 39939.96875,
+        "tracin": 934.5713235228732
+      },
+      {
+        "entity": 186,
+        "kind": "nbr",
+        "size": 24,
+        "true": 0.029081106185913086,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 54.04708480834961,
+        "influence": 12.288848876953125,
+        "tracin": 536.6030230033948
+      },
+      {
+        "entity": 58,
+        "kind": "late",
+        "size": 16,
+        "true": -0.8705990463495255,
+        "count_law_order_blind": -0.22211706476281223,
+        "count_law_order_aware": -1.4494304341849205,
+        "graddot": -404.0155334472656,
+        "influence": -1552.2044677734375,
+        "tracin": -2029.7830329895014
+      },
+      {
+        "entity": 58,
+        "kind": "own",
+        "size": 28,
+        "true": 0.17259156703948975,
+        "count_law_order_blind": 0.2434241231999031,
+        "count_law_order_aware": 0.564238256076447,
+        "graddot": 1331.9495849609375,
+        "influence": 5162.134765625,
+        "tracin": 18718.019523495357
+      },
+      {
+        "entity": 58,
+        "kind": "nbr",
+        "size": 5,
+        "true": 0.01989758014678955,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 16.876014709472656,
+        "influence": 3.3596086502075195,
+        "tracin": 744.5565593620114
+      },
+      {
+        "entity": 151,
+        "kind": "late",
+        "size": 16,
+        "true": -2.4426809549331665,
+        "count_law_order_blind": -1.0718467006166799,
+        "count_law_order_aware": -3.2650443654503833,
+        "graddot": -41.03116226196289,
+        "influence": -4399.2353515625,
+        "tracin": -398.1906079378995
+      },
+      {
+        "entity": 151,
+        "kind": "own",
+        "size": 3,
+        "true": 0.17134571075439453,
+        "count_law_order_blind": 0.41084283155956536,
+        "count_law_order_aware": 0.5285871794309447,
+        "graddot": 470.5613098144531,
+        "influence": 60422.99609375,
+        "tracin": 1248.4664425097012
+      },
+      {
+        "entity": 151,
+        "kind": "nbr",
+        "size": 64,
+        "true": 0.1710186004638672,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 75.38887023925781,
+        "influence": 67.44793701171875,
+        "tracin": 4379.745573464442
+      },
+      {
+        "entity": 312,
+        "kind": "late",
+        "size": 4,
+        "true": -0.38695549964904785,
+        "count_law_order_blind": -0.06032282336977801,
+        "count_law_order_aware": -0.5961801026647144,
+        "graddot": -93.44831848144531,
+        "influence": -457.00018310546875,
+        "tracin": -449.88714032606646
+      },
+      {
+        "entity": 312,
+        "kind": "own",
+        "size": 17,
+        "true": 0.696458101272583,
+        "count_law_order_blind": 0.4068370035314445,
+        "count_law_order_aware": 0.5355718845897122,
+        "graddot": 2304.3486328125,
+        "influence": 11427.98828125,
+        "tracin": 21321.22040969643
+      },
+      {
+        "entity": 312,
+        "kind": "nbr",
+        "size": 13,
+        "true": 0.009182333946228027,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 16.70899200439453,
+        "influence": -0.3538475036621094,
+        "tracin": 125.65070173213144
+      },
+      {
+        "entity": 8,
+        "kind": "late",
+        "size": 16,
+        "true": -2.1913087591528893,
+        "count_law_order_blind": -0.40205689411965095,
+        "count_law_order_aware": -2.0133139661078197,
+        "graddot": -331.6981506347656,
+        "influence": -2590.499267578125,
+        "tracin": -1458.1914403395217
+      },
+      {
+        "entity": 8,
+        "kind": "own",
+        "size": 15,
+        "true": 2.5978665351867676,
+        "count_law_order_blind": 0.3158884013185467,
+        "count_law_order_aware": 0.6235198516873068,
+        "graddot": 2469.212646484375,
+        "influence": 19926.2734375,
+        "tracin": 6521.594111759886
+      },
+      {
+        "entity": 8,
+        "kind": "nbr",
+        "size": 34,
+        "true": 0.03576231002807617,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": 154.03463745117188,
+        "influence": 5.482322692871094,
+        "tracin": 442.2577816108458
+      },
+      {
+        "entity": 188,
+        "kind": "late",
+        "size": 8,
+        "true": -1.5723226889967918,
+        "count_law_order_blind": -0.6731404508036223,
+        "count_law_order_aware": -2.6093810449112667,
+        "graddot": -359.1413269042969,
+        "influence": -3894.902587890625,
+        "tracin": -1446.8355011333122
+      },
+      {
+        "entity": 188,
+        "kind": "own",
+        "size": 3,
+        "true": 0.6745623350143433,
+        "count_law_order_blind": 0.48062827320186685,
+        "count_law_order_aware": 0.6567581816070556,
+        "graddot": 517.2440795898438,
+        "influence": 6014.7060546875,
+        "tracin": 5672.162892103365
+      },
+      {
+        "entity": 188,
+        "kind": "nbr",
+        "size": 52,
+        "true": 0.10029745101928711,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": -31.346216201782227,
+        "influence": -4.5091094970703125,
+        "tracin": 832.8969227524461
+      },
+      {
+        "entity": 361,
+        "kind": "late",
+        "size": 4,
+        "true": -1.693997584283352,
+        "count_law_order_blind": -0.21909372065788157,
+        "count_law_order_aware": -1.437763696349371,
+        "graddot": -176.63720703125,
+        "influence": -1557.444091796875,
+        "tracin": -918.270845968073
+      },
+      {
+        "entity": 361,
+        "kind": "own",
+        "size": 7,
+        "true": 1.9432361125946045,
+        "count_law_order_blind": 0.19747999117129722,
+        "count_law_order_aware": 0.5122106909969981,
+        "graddot": 1385.44580078125,
+        "influence": 13445.6513671875,
+        "tracin": 4163.018718873998
+      },
+      {
+        "entity": 361,
+        "kind": "nbr",
+        "size": 21,
+        "true": 0.02579498291015625,
+        "count_law_order_blind": 0.0,
+        "count_law_order_aware": 0.0,
+        "graddot": -16.52767562866211,
+        "influence": -0.8808307647705078,
+        "tracin": 2144.447607378627
+      }
+    ]
+  }
+}

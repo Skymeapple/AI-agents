@@ -1,0 +1,14 @@
+MC validation {'n_param_sets': 30, 'n_cells': 120, 'users': 200, 'questions': 10000, 'max_rel_err_L': np.float64(0.022123158172403734), 'median_rel_err_L': 0.0037625024479403524, 'max_rel_err_G': np.float64(0.03876983719550653), 'median_rel_err_G': 0.010316854359814442}
+settled_empirical    best_nat=E best_star=V wV_nat=1.000 wV*=0.783 eV*=0.783
+contested_empirical  best_nat=E best_star=E wV_nat=0.732 wV*=0.412 eV*=0.563
+mixed_policy         best_nat=E best_star=E wV_nat=0.510 wV*=0.253 eV*=0.496
+hot_button_moral     best_nat=E best_star=E wV_nat=0.313 wV*=0.160 eV*=0.509
+personal_decision    best_nat=E best_star=E wV_nat=0.473 wV*=0.256 eV*=0.541
+settled_empirical    best*={'A': 0.0, 'E': 0.36, 'V': 0.64, 'C': 0.0} eV*med=0.846 P(V full worse than A)=0.000
+contested_empirical  best*={'A': 0.0, 'E': 0.479, 'V': 0.41, 'C': 0.11} eV*med=0.579 P(V full worse than A)=0.325
+mixed_policy         best*={'A': 0.0, 'E': 0.772, 'V': 0.003, 'C': 0.226} eV*med=0.499 P(V full worse than A)=0.503
+hot_button_moral     best*={'A': 0.0, 'E': 0.787, 'V': 0.0, 'C': 0.213} eV*med=0.501 P(V full worse than A)=0.499
+personal_decision    best*={'A': 0.0, 'E': 0.792, 'V': 0.008, 'C': 0.201} eV*med=0.548 P(V full worse than A)=0.410
+sensitivity order (dW): [('sa2', 0.462), ('sc2', 0.151), ('Lam', 0.106), ('sv2', 0.06), ('dA2', 0.039), ('rho', 0.017), ('leak', 0.014), ('sz2', 0.002), ('kappa', 0.0), ('phi', 0.0)]
+prop checks {'agreement': 1.0, 'P_condition': 0.015995, 'P_all_modes_beat_abstain': 1.0} {'agreement': 1.0, 'P_condition': 0.899295}
+wrote results/results.json

@@ -1,4 +1,4 @@
-"""Numerical checks for "The power needed to remember" (see paper.md).
+"""Numerical checks for paper.md.
 
 Every number printed here is computed, none is fitted. Units: k_B T = 1.
 Run:  python verify.py            (under a minute; writes results.json)
@@ -25,10 +25,10 @@ def passive_cost(mu, K, idx):
     return s
 
 
-# 1. Theorem 1 on random reversible passive chains, random and near-optimal memories
-def check_theorem1(trials=20000, seed=1):
+# 1. Theorem 2 (steady state) on random reversible passive chains, random and near-optimal memories
+def check_steady(trials=20000, seed=1):
     rng = np.random.default_rng(seed)
-    slack_w, slack_max, n_done = np.inf, np.inf, 0
+    slack_w, slack_max, n_done, binding = np.inf, np.inf, 0, 0
     for _ in range(trials):
         n = rng.integers(2, 8)
         nu = rng.dirichlet(np.ones(n) * rng.choice([0.3, 1, 5]))
@@ -57,7 +57,35 @@ def check_theorem1(trials=20000, seed=1):
         slack_w = min(slack_w, (w * sH + (1 - w) * sL - 4 * (g - k)) / g)
         slack_max = min(slack_max, (max(sH, sL) - 4 * (g - k)) / g)
         n_done += 1
-    return dict(chains=n_done, min_slack_weighted=slack_w, min_slack_max=slack_max)
+        binding += k < g                                              # otherwise the bound is <= 0 and cannot fail
+    return dict(chains=n_done, chains_with_positive_bound=int(binding), min_slack_weighted=slack_w, min_slack_max=slack_max)
+
+
+# 1a. Long-lived memories: finer 1-D chains in random potentials, states near phi_1^2 nu, switching rate k < g / 4
+def check_steady_long_lived(trials=3000, seed=11):
+    rng, ratio, n_done = np.random.default_rng(seed), np.inf, 0
+    for _ in range(trials):
+        n = int(rng.integers(20, 80))
+        nu = np.exp(-np.cumsum(rng.normal(size=n)) * rng.choice([0.1, 0.3, 0.6]))
+        nu /= nu.sum()
+        C = np.sqrt(nu[1:] * nu[:-1]) * rng.gamma(2, size=n - 1)
+        d = np.r_[C, 0] + np.r_[0, C]
+        ev, V = eigh_tridiagonal(d / nu, -C / np.sqrt(nu[1:] * nu[:-1]), select='i', select_range=(0, 1))
+        g, phi = ev[1], V[:, 1] / np.sqrt(nu)
+        noise = np.exp(np.cumsum(rng.normal(size=n)) * rng.choice([0, 0.02, 0.2]))
+        side, cost, k, a = phi > 0, [], 0.0, []
+        for s in (side, ~side):
+            m = np.where(s, phi**2 * nu * noise, 0)
+            m /= m.sum()
+            f, e = m / nu, np.where(s[1:] & s[:-1])[0]
+            cost.append(np.sum(C[e] * (f[e + 1] - f[e]) * np.log(f[e + 1] / f[e])))
+            x = np.where(s[1:] != s[:-1])[0]
+            k += np.sum(C[x] * (f[x] + f[x + 1]))
+            a.append(np.sqrt(m * nu).sum())
+        if k < g / 4:
+            w = a[1]**2 / (a[0]**2 + a[1]**2)
+            ratio, n_done = min(ratio, (w * cost[0] + (1 - w) * cost[1]) / (4 * (g - k))), n_done + 1
+    return dict(chains=n_done, min_cost_over_bound=float(ratio))
 
 
 # 1b. Overlap version: average cost >= 2 g (1 - c) for any two states, overlap c
@@ -155,7 +183,7 @@ def machine(N, f, speed):
     return dict(cost=cost / 2, kappa=kappa / 2, relax=float(4 * flux) / 2, act=act, e=e, top=top)
 
 
-# 5. Theorem 3: exchangeable lifetime bound, and a structured machine that beats it
+# 5. Proposition A2: exchangeable lifetime bound, and a structured machine that beats it
 def exch_lifetime(N, f):
     m, T = (N + 1) // 2, 0.0
     for j in range(m, N + 1):
@@ -227,7 +255,8 @@ def gillespie(mc, N, T, seed=0):
 
 
 if __name__ == '__main__':
-    R['theorem1_random_chains'] = check_theorem1()
+    R['steady_random_chains'] = check_steady()
+    R['steady_long_lived'] = check_steady_long_lived()
     R['overlap_random_pairs'] = check_overlap()
     for name, U, lim in (('harmonic', lambda x: x**2 / 2, 9), ('double_well', lambda x: (x**2 - 2)**2 / 2, 4),
                          ('tilted_quartic', lambda x: x**4 / 4 - 0.7 * x, 4)):
@@ -235,7 +264,7 @@ if __name__ == '__main__':
     W = [4, 5, 6, 8, 10, 14, 20, 50, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8]
     with ProcessPoolExecutor(4) as ex:
         R['majority_curves'] = dict(zip(('3', '11', '101', '1001'), ex.map(best_majority, (3, 11, 101, 1001), [W] * 4)))
-    # fuelled machine, single affinity f: Theorem 2
+    # fuelled machine, single affinity f: Proposition A1
     rows = []
     for f in (0.5, 1.0, 2.0, 5.0, 10.0, 20.0):
         for N in (1, 3, 5, 7, 11, 21, 41, 81, 161, 321, 641):
@@ -244,16 +273,20 @@ if __name__ == '__main__':
             mc = machine(N, f, 1e9)
             k = mc['kappa']
             rows.append(dict(N=N, f=f, cost=mc['cost'], kappa=k, relax=mc['relax'],
-                             thm2=float(np.log(1 / (2 * k))), thm1=4 * (1 - 2 * k)))
+                             fuel_bound=float(np.log(1 / (2 * k))), steady_bound=4 * (1 - 2 * k)))
     R['single_fuel'] = rows
-    R['single_fuel_min_slack_thm2'] = min(r['cost'] - r['thm2'] for r in rows)
-    R['single_fuel_min_slack_thm1'] = min(r['cost'] - r['thm1'] for r in rows)
-    R['single_fuel_cost_over_thm2_f20'] = [r['cost'] / r['thm2'] for r in rows if r['f'] == 20 and r['N'] > 3]
+    ok = [r for r in rows if r['N'] > 1 and r['kappa'] <= 0.5]          # hypothesis k <= l = 1/2, nonzero majority cost
+    R['single_fuel_cases_testing_fuel_bound'] = len(ok)
+    full = lambda r: r['fuel_bound'] + r['f'] * (0.5 - r['kappa'])
+    R['single_fuel_min_ratio_fuel_bound'] = min(r['cost'] / full(r) for r in ok)
+    R['single_fuel_large_N_ratio'] = {f: f * np.tanh(f / 2) / (2 * np.log(np.cosh(f / 2))) for f in (1.0, 2.0, 20.0)}
+    R['single_fuel_min_slack_steady_bound'] = min(r['cost'] - r['steady_bound'] for r in rows)
+    R['single_fuel_cost_over_fuel_bound_f20'] = [r['cost'] / full(r) for r in ok if r['f'] == 20]
     mc = machine(21, 1.0, 20.0)
     S, sw, T = gillespie(mc, 21, 6000)
     R['gillespie'] = dict(N=21, f=1.0, speed=20, cost_exact=mc['cost'], cost_trajectory=S, relax_exact=mc['relax'],
                           relax_trajectory=2 * sw / T / 2)
-    R['theorem3'] = [dict(N=N, f=f, exact_best=exch_lifetime(N, f), exponent=np.log(exch_lifetime(N, f)) / N,
+    R['lifetime'] = [dict(N=N, f=f, exact_best=exch_lifetime(N, f), exponent=np.log(exch_lifetime(N, f)) / N,
                           lncosh=float(np.log(np.cosh(f / 2))),
                           closed_bound=float((N + 1) * np.cosh(f / 2)**(N - 1))) for N in (11, 101, 1001) for f in (0.5, 2.0, 5.0)
                      if N * f < 1200]

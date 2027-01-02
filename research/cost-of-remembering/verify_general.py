@@ -8,6 +8,8 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
+from scipy.linalg import eigh_tridiagonal
+
 from verify import diffusion
 
 
@@ -80,7 +82,8 @@ def check_protocols(trials=60, seed=6, steps=1500, T=3.0):
 
 
 def sharpness():
-    """How close explicit memories come to 2 g (1 - 2 sqrt(eps (1 - eps)))."""
+    """How close explicit memories come to 2 g (1 - 2 sqrt(eps (1 - eps))). Passive cost only: an arbitrarily
+    fast drive adds an arbitrarily small cost of its own."""
     unit = {}
     for e in (0.01, 0.1, 0.3, 0.45, 0.49):
         unit[e] = (1 - 2 * e) * np.log((1 - e) / e) / (2 * 2 * (1 - 2 * np.sqrt(e * (1 - e))))
@@ -93,7 +96,44 @@ def sharpness():
         nu = np.exp(-(U(x) - U(x).min()))
         nu /= nu.sum()
         well[tilt] = dict(cost_shallow_over_gap=d['cost_over_gap'][0], weight_shallow=float(nu[x > 0].sum()))
-    return dict(single_unit_ratio=unit, tilted_well=well)
+    # symmetric double well, sqrt(mu / nu) = A +- B phi_1: close to the bound at every error rate
+    family = {}
+    for barrier in (4.0, 8.0):
+        n = 8000
+        x = np.linspace(-9, 9, n)
+        u = barrier * ((x / 4)**2 - 1)**2
+        nu = np.exp(-u)
+        C = np.exp(-(u[1:] + u[:-1]) / 2) / (x[1] - x[0])**2
+        d = np.r_[C, 0] + np.r_[0, C]
+        ev, V = eigh_tridiagonal(d / nu, -C / np.sqrt(nu[1:] * nu[:-1]), select='i', select_range=(0, 1))
+        phi = V[:, 1] / np.sqrt(nu / nu.sum())
+        for e in (0.001, 0.01, 0.1, 0.3):
+            c = 2 * np.sqrt(e * (1 - e))
+            f = (np.sqrt((1 + c) / 2) + np.sqrt((1 - c) / 2) * phi)**2
+            err = np.sum((f * nu)[(x > 0) == (phi[-1] < 0)]) / nu.sum()
+            cost = np.sum(C * np.diff(f) * np.diff(np.log(f))) / nu.sum() / ev[1]
+            family[f'barrier {barrier}, target error {e}'] = dict(
+                error=float(err), cost_over_gap=float(cost), ratio_to_bound=float(cost / (2 * (1 - 2 * np.sqrt(err * (1 - err))))))
+    return dict(single_unit_ratio=unit, tilted_well=well, double_well_family=family)
+
+
+def check_helpful_controller(trials=6000, seed=9):
+    """Bit readable from S and a controller A together: mean cost >= 2 g (sum_a min - joint overlap)."""
+    rng, slack, ratio, binding = np.random.default_rng(seed), np.inf, np.inf, 0
+    for _ in range(trials):
+        n, m = rng.integers(2, 5), rng.integers(2, 4)
+        nu, K, lam = chain(rng, n)
+        p = [rng.dirichlet(np.ones(n * m) * rng.choice([.05, .2, 1])).reshape(n, m) + 1e-12 for _ in range(2)]
+        if rng.random() < .5:                                         # controller that knows nothing by itself
+            w = rng.dirichlet(np.ones(m))
+            p = [q / q.sum(0) * w for q in p]
+        p = [q / q.sum() for q in p]
+        cost = np.mean([sum(ep(q[:, a], K) for a in range(m)) for q in p])
+        b = 2 * lam[1] * (np.minimum(p[0].sum(0), p[1].sum(0)).sum() - np.sqrt(p[0] * p[1]).sum())
+        slack = min(slack, (cost - b) / lam[1])
+        if b > 1e-6 * lam[1]:
+            ratio, binding = min(ratio, cost / b), binding + 1
+    return dict(pairs=trials, pairs_with_positive_bound=binding, min_slack=slack, min_ratio=ratio)
 
 
 # --- quantum ---
@@ -158,33 +198,99 @@ def reset(r, i, s, n):
     return np.einsum('abcdbf,xy->axcdyf', t, np.diag(s)).reshape(r.shape)
 
 
+def part(r, keep):
+    """Reduced state of the listed qubits."""
+    n = int(np.log2(len(r)))
+    drop = [q for q in range(n) if q not in keep]
+    t = r.reshape((2,) * 2 * n).transpose(keep + drop + [n + q for q in keep + drop])
+    k, d = 2**len(keep), 2**len(drop)
+    return np.einsum('aibi->ab', t.reshape(k, d, k, d))
+
+
+def ent(r):
+    w = np.linalg.eigvalsh(r)
+    w = w[w > 1e-15]
+    return -np.sum(w * np.log(w))
+
+
+def mutual(r, a, b):
+    return (ent(part(r, a)) if a else 0) + (ent(part(r, b)) if b else 0) - ent(part(r, a + b))
+
+
+def reset_ep(r, sites, s):
+    """Entropy production (rate 1) of resetting each listed qubit to diag(s), and the fully reset state."""
+    n, full, cost = int(np.log2(len(r))), r, 0.0
+    for i in sites:
+        e = reset(r, i, s, n)
+        cost += rel(r, e) + rel(e, r)
+        full = reset(full, i, s, n)
+    return cost, full
+
+
 def check_logical_qubits(trials=500, seed=8):
-    """Order: reference, n_s noisy qubits, one noise-free ancilla.  EP >= gamma D(rho || sigma x rho_RA) >= gamma I(R:S)."""
-    rng, s1, s2, ratio = np.random.default_rng(seed), np.inf, np.inf, np.inf
-    for _ in range(trials):
-        ns = rng.integers(1, 4)
-        n = ns + 2
-        p = rng.uniform(.5, .95)
-        s = np.array([p, 1 - p])
-        r = rand_state(rng, 2**n, rng.choice([.02, .1, 1, 20]))
-        sites = range(1, ns + 1)
-        cost, full = 0.0, r
-        for i in sites:
-            e = reset(r, i, s, n)
-            cost += rel(r, e) + rel(e, r)
-            full = reset(full, i, s, n)
+    """Order: reference R, n_s noisy qubits S, one noise-free controller qubit A.
+    EP >= D(rho || sigma x rho_RA) >= I(R:SA) - I(R:A)."""
+    rng, s1, s2, r1, r2 = np.random.default_rng(seed), np.inf, np.inf, np.inf, np.inf
+    for t in range(trials):
+        ns = int(rng.integers(1, 4))
+        n, S = ns + 2, list(range(1, ns + 1))
+        p = .5 if t % 2 else rng.uniform(.5, .95)
+        if t % 3:
+            r = rand_state(rng, 2**n, rng.choice([.02, .1, 1, 20]))
+        else:                                                         # noisy Bell pair between R and S, scrambled on S
+            v = np.zeros(2**n)
+            v[0] = v[3 * 2**(n - 2)] = np.sqrt(.5)
+            U = np.kron(np.eye(2), np.kron(np.linalg.qr(rng.normal(size=(2**ns,) * 2))[0], np.eye(2)))
+            q = rng.choice([.001, .1, .5])
+            r = (1 - q) * np.outer(U @ v, U @ v) + q * np.eye(2**n) / 2**n
+        cost, full = reset_ep(r, S, np.array([p, 1 - p]))
         d = rel(r, full)
-        rs = np.einsum('aibi->ab', r.reshape((2**(n - 1), 2) * 2))    # drop the ancilla
-        rR = np.einsum('aibi->ab', rs.reshape((2, 2**ns) * 2))
-        rS = np.einsum('iaib->ab', rs.reshape((2, 2**ns) * 2))
-        info = rel(rs, np.kron(rR, rS))
-        s1, s2, ratio = min(s1, cost - d), min(s2, d - info), min(ratio, cost / d)
-    return dict(states=trials, min_slack_entropy=s1, min_slack_information=s2, min_cost_over_entropy=ratio)
+        info = mutual(r, [0], S + [n - 1]) - mutual(r, [0], [n - 1])
+        s1, s2, r1 = min(s1, cost - d), min(s2, d - info), min(r1, cost / d)
+        if info > 1e-3:
+            r2 = min(r2, cost / info)
+    return dict(states=trials, min_slack_entropy=s1, min_slack_information=s2, min_cost_over_entropy=r1,
+                min_cost_over_information=r2)
+
+
+X, Z = np.array([[0, 1], [1, 0.]]), np.diag([1, -1.])
+
+
+def pauli_frame():
+    """Bell pair hit by a random Pauli that is never undone, only logged in A (2 bits). Order: R, S, A1, A2."""
+    bell, r = np.array([1, 0, 0, 1]) / np.sqrt(2), 0
+    for a in (0, 1):
+        for b in (0, 1):
+            v = np.kron(np.eye(2), np.linalg.matrix_power(X, a) @ np.linalg.matrix_power(Z, b)) @ bell
+            tag = np.zeros(4)
+            tag[2 * a + b] = 1
+            r = r + np.kron(np.outer(v, v), np.diag(tag)) / 4
+    return dict(info_R_S=mutual(r, [0], [1]), info_R_A=mutual(r, [0], [2, 3]), info_R_SA=mutual(r, [0], [1, 2, 3]),
+                two_ln2=2 * np.log(2))
+
+
+def five_qubit_code(p=0.01):
+    """One logical qubit in the five-qubit code, each qubit randomised with probability p: cost over 2 ln 2."""
+    P = np.eye(32)
+    for k in range(4):
+        g = np.eye(1)
+        for c in np.roll(list('XZZXI'), k):
+            g = np.kron(g, dict(X=X, Z=Z, I=np.eye(2))[c])
+        P = P @ (np.eye(32) + g) / 2
+    ZL = np.diag([(-1.)**bin(i).count('1') for i in range(32)])
+    w, V = np.linalg.eigh(P @ ZL @ P)
+    v = (np.kron([1, 0], V[:, -1]) + np.kron([0, 1], V[:, 0])) / np.sqrt(2)
+    r, half = np.outer(v, v), np.array([.5, .5])
+    for i in range(1, 6):
+        r = (1 - p) * r + p * reset(r, i, half, 6)
+    cost, _ = reset_ep(r, range(1, 6), half)
+    return dict(p=p, cost_over_2ln2=cost / (2 * np.log(2)), info_over_2ln2=mutual(r, [0], [1, 2, 3, 4, 5]) / (2 * np.log(2)))
 
 
 if __name__ == '__main__':
     jobs = dict(many_messages=check_many_messages, protocols=check_protocols, sharpness=sharpness,
-                quantum_pairs=check_quantum_pairs, logical_qubits=check_logical_qubits)
+                quantum_pairs=check_quantum_pairs, logical_qubits=check_logical_qubits,
+                helpful_controller=check_helpful_controller, pauli_frame=pauli_frame, five_qubit_code=five_qubit_code)
     with ProcessPoolExecutor(4) as ex:
         R = {k: v.result() for k, v in {k: ex.submit(f) for k, f in jobs.items()}.items()}
     json.dump(R, open('results_general.json', 'w'), indent=1, default=float)

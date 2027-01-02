@@ -1,211 +1,214 @@
 # 记住一个比特要付多少功率：驱动记忆的能耗下限
 
-**2027-01-02 · 理论与数值研究 · 未经同行评审**
+**2027-01-02，第三版 · 理论与数值研究 · 未经真实同行评审**
+
+本版按三份 AI 模拟评审意见修改。模拟评审由同一类模型扮演，不能代替专家评审。逐条意见与处理见 `review.md`。
 
 ## 摘要
 
-Landauer 原理给出了**擦除**一个比特的最低代价 $k_BT\ln2$。本文问的是**记住**它要付多少：一个本来会遗忘的系统，靠持续耗能来保住信息，最少要耗散多少？
+Landauer 原理给出了**擦除**一个比特的最低代价 $k_BT\ln2$。本文问的是**记住**它要付多少：一个本来会遗忘的系统，靠外加修复来保住信息，最少要耗散多少？
 
-设系统不受修复时以速率 $g$ 遗忘，且修复机制不改变这一被动过程。主要结果是：在时间 $T_f$ 内始终能以错误率 $\varepsilon$ 读出一个比特，平均总耗散满足
+条件是：被动噪声固定，单独作用时以速率 $g$ 弛豫；修复是另外加上的通道，不改变这一噪声；比特始终能从受噪声影响的系统 $S$ 读出，错误率不超过 $\varepsilon$。此时存 0 与存 1 的平均耗散满足
 
 $$\boxed{W_{\mathrm{diss}}\ge2k_BT\,g\,T_f\left(1-2\sqrt{\varepsilon(1-\varepsilon)}\right)}$$
 
-它对任意随时间变化的操作、任意隐藏变量成立，常数 2 不能改进，核心证明已由 Lean 4 逐步检查。同一思路还给出：
+$T_f$ 是保存时间。修复可以随时间变化，可以有任意隐藏变量，也可以知道存的是什么。**对每一个 $\varepsilon$，这个下限都能任意接近**，所以不能再改进。若无噪声的控制器只记账、不动手修复，只要它自己不知道存的是什么，下限仍然成立。有限状态下的这两个不等式已由 Lean 4 检查（前提见第 3 节）。
 
-- **稳态记忆**：两个状态中至少一个的功率满足 $P\ge4k_BT(g-\kappa_0-\kappa_1)$，$\kappa_x$ 是被动噪声造成的切换速率。常数 4 也不能改进。
-- **很多比特**：平均功率不低于 $4k_BT$ 乘以最低 $M$ 个遗忘速率的平均值，$M$ 是要区分的信息条数。
-- **量子纠错**：物理比特以速率 $\gamma$ 受独立热噪声时，保存 $K$ 个逻辑量子比特的功率至少约为 $2\ln2\cdot\gamma k_BT\cdot K$，与纠错码和物理比特数无关。
-- **分子记忆**：燃料只有一种固定驱动力时，代价随寿命对数增长，寿命也受驱动力限制（第 3、4 节）。
+另有两个推论：
+
+- **稳态、按区域划分的比特**：若比特由 $S$ 所在的区域定义，两个状态中至少一个的功率满足 $P\ge4k_BT(g-\kappa_0-\kappa_1)$，$\kappa_x$ 是被动噪声越过边界的速率。
+- **量子记忆**：每个物理比特以速率 $\gamma$ 独立地被重置噪声作用时，保存 $K$ 个逻辑量子比特的熵产生率至少约为 $2\ln2\cdot\gamma k_BK$，与纠错码和物理比特数无关。控制器可以只记录错误，但不能自己掌握逻辑信息。
 
 ![图 1](figure.png)
 
-*图 1。左：实线是定理 1，虚线是定理 2，蓝线是多数表决记忆的数值最优代价，橙点是固定驱动力的具体机器（$f=2,5,20$）。右：最省功率的永久比特的概率分布。数据由 `verify.py` 计算，无拟合参数。*
+*图 1。左：可读比特的最低耗散。黑线是定理 1，橙点是双阱记忆的计算值，蓝线是单个两态单元。右：稳态下按左右划分、最省功率的比特的概率分布（谐振势）。数据由 `verify_general.py` 计算，无拟合参数。*
 
 ## 1. 问题与假设
 
-记忆分两种。一种靠能垒，例如 DNA 和闪存，被动弛豫本来就慢，保存时不必供能。另一种的载体本身不断丢失状态，例如会被去磷酸化的蛋白、会漏电的电容，必须持续修复。本文研究第二种。
+记忆分两种。一种靠能垒，例如 DNA 和闪存，被动弛豫本来就慢，保存时不必供能。另一种的载体本身不断丢失状态，必须持续修复。本文研究第二种。
 
-可读状态 $i$ 取自有限集合 $S$，允许另有任意隐藏变量（酶、控制器等）。
+$S$ 是受噪声影响、承载比特的系统，状态有限。$A$ 是其余一切：酶、控制器、日志。
 
-- **A1 被动通道**：速率 $k_{ij}$ 对平衡分布 $\nu$ 满足细致平衡，即 $\nu_ik_{ij}=\nu_jk_{ji}$，谱隙为 $g$。供能不改变这些速率，它们也不依赖隐藏变量。
-- **A2 驱动通道**：任意多个，任意机制，与被动通道分开计算熵产生，并满足局部细致平衡。
-- **A3 稳态**：整个系统处于稳态，温度为 $T$，功率 $P$ 等于 $k_BT$ 乘熵产生率。
+- **A1 被动噪声固定**：速率 $k_{ij}$ 对平衡分布 $\nu$ 满足细致平衡，$\nu_ik_{ij}=\nu_jk_{ji}$，谱隙为 $g$。修复不改变这些速率，它们也不依赖 $A$。
+- **A2 修复是另外的通道**：任意多个，任意机制，可随时间变化，可依赖所存的比特。每个通道的熵产生率分别计算，且非负。
+- **A3 同一温度**：噪声与修复的热库温度都是 $T$。只有用到“功率”时才需要它；下面的证明约束的是熵产生。
 
-A1 是关键假设。如果供能的方式是抬高能垒、减慢被动过程本身，$g$ 就变了，必须代入新的 $g$。
+**A1 排除了什么。** 它排除靠改变能级或能垒来保存。例如控制器知道比特是什么，并给两态系统加一个固定偏压，就能以零耗散永久保持低错误率。被结合蛋白保护的标记、门控能垒、动力学解耦，都不在本文范围内。若 $\nu$ 和 $g$ 随时间变化，但与所存的比特无关，证明照样成立，只需把 $gT_f$ 换成 $\int g(t)\,dt$。
 
-比特的值由 $S$ 的划分 $S=S_0\cup S_1$ 读出。$\mu_x$ 是处于 $S_x$ 时的条件分布，$\kappa_x=\sum_{i\in S_x,j\notin S_x}\mu_x(i)k_{ij}$，$P_x$ 是存着 $x$ 时 $S_x$ 内部的耗散率。
+**$S$ 怎样选。** 应取能读出比特的最小系统。把无关的慢变量放进 $S$ 会降低 $g$，使下限变弱。
 
-## 2. 定理 1：普适下限
+**记号。** $\mu_x$ 是存着 $x$ 时 $S$ 的分布，$f_x=\mu_x/\nu$，$\mathcal E(h)=\frac12\sum_{ij}\nu_ik_{ij}(h_i-h_j)^2$。谱隙的定义是：只要 $\sum_i\nu_ih_i=0$，就有 $g\sum_i\nu_ih_i^2\le\mathcal E(h)$。$\sigma_x$ 是被动通道的熵产生率，以 $k_B$ 计。
 
-**定理 1。** 存在权重 $w_0+w_1=1$，$w_x\ge0$，使 $w_0P_0+w_1P_1\ge4k_BT(g-\kappa_0-\kappa_1)$。因此 $\max(P_0,P_1)\ge4k_BT(g-\kappa_0-\kappa_1)$。两个状态对称时，$P_0$ 与 $P_1$ 各自满足此式。
+## 2. 两个引理
 
-**证明。**
+**引理 1。** 对 $S$ 与 $A$ 的任意联合分布 $p$，被动通道的熵产生率 $\sigma\ge4\sum_a\mathcal E\!\left(\sqrt{p(\cdot,a)/\nu}\right)\ge4\,\mathcal E\!\left(\sqrt{\mu/\nu}\right)$。
 
-*(i) 只看被动通道。* 每个通道的熵产生非负，所以丢掉驱动通道只会低估代价。再用对数和不等式消去隐藏变量，并记 $f_x=\mu_x/\nu$：
+**证明。** 被动跃迁不改变 $a$，故 $\sigma=\frac12\sum_{ij,a}\nu_ik_{ij}(x-y)\ln(x/y)$，其中 $x=p(i,a)/\nu_i$，$y=p(j,a)/\nu_j$。用 $(x-y)\ln(x/y)\ge4(\sqrt x-\sqrt y)^2$ 得第一式。第二式来自 Cauchy–Schwarz 不等式：$\sum_a(\sqrt{x_a}-\sqrt{y_a})^2\ge(\sqrt{\sum x_a}-\sqrt{\sum y_a})^2$。∎
 
-$$\frac{P_x}{k_BT}\ge\sum_{\{i,j\}\subset S_x}\nu_ik_{ij}\,(f_x(i)-f_x(j))\ln\frac{f_x(i)}{f_x(j)} .$$
+**引理 2。** 对 $S$ 上任意两个非负函数 $u,v$，总量为 $|u|,|v|$，
 
-这一步是已知结果，见 Horowitz 等 [1, 2]。
+$$\mathcal E\!\left(\sqrt{u/\nu}\right)+\mathcal E\!\left(\sqrt{v/\nu}\right)\ge g\left[\min(|u|,|v|)-\sum_i\sqrt{u_iv_i}\right].$$
 
-*(ii) 换成平方根。* 由 $(a-b)\ln(a/b)\ge4(\sqrt a-\sqrt b)^2$，得 $P_x\ge4k_BT\,E_x$，其中 $E_x=\sum_{\{i,j\}\subset S_x}\nu_ik_{ij}(\sqrt{f_x(i)}-\sqrt{f_x(j)})^2$。
+**证明。** 取 $h=\alpha\sqrt{u/\nu}-\beta\sqrt{v/\nu}$，$\alpha=\sum\sqrt{\nu v}$，$\beta=\sum\sqrt{\nu u}$，则 $\sum\nu h=0$。记 $c=\sum\sqrt{uv}$，则 $\sum\nu h^2=\alpha^2|u|+\beta^2|v|-2\alpha\beta c\ge(\alpha^2+\beta^2)[\min(|u|,|v|)-c]$。另一方面 $\mathcal E(h)\le(\alpha^2+\beta^2)$ 乘以左边。代入谱隙的定义即得；$\alpha=\beta=0$ 时 $u=v=0$，显然成立。∎
 
-*(iii) 两个状态合起来看。* 取 $h=\alpha\sqrt{f_0}-\beta\sqrt{f_1}$，$\alpha^2+\beta^2=1$，并选 $\alpha,\beta\ge0$ 使 $\sum_i\nu_ih_i=0$。两个函数支撑不相交，故 $\sum_i\nu_ih_i^2=1$。由谱隙的定义，
+直观地说，存 0 和存 1 的两个分布重叠越小，它们的平方根之差越像一个“激发态”，而被动弛豫的最低激发能就是 $g$。
 
-$$g\le\sum_{\{i,j\}}\nu_ik_{ij}(h_i-h_j)^2=\alpha^2E_0+\beta^2E_1+\sum_{\text{跨界}}\nu_ik_{ij}\left(\alpha\sqrt{f_0(i)}+\beta\sqrt{f_1(j)}\right)^2 .$$
+## 3. 定理 1：记住一个比特的最低耗散
 
-由 Minkowski 与 Cauchy–Schwarz 不等式，跨界项不超过 $(\alpha\sqrt{\kappa_0}+\beta\sqrt{\kappa_1})^2\le\kappa_0+\kappa_1$。取 $w_0=\alpha^2$，$w_1=\beta^2$ 即得。对称时 $E_0=E_1$，结论对每个状态成立。∎
+**定理 1。** 在 A1、A2 下：
 
-**直观解释。** 存 0 和存 1 的两个分布互不重叠，它们的平方根之差必然是一个“激发态”，而被动弛豫的最低激发能就是 $g$。常数 4 来自熵产生与平方根梯度之间的换算。
+(i) 若在 $[0,T_f]$ 的每一时刻，都能从 $S$ 以平均错误率不超过 $\varepsilon\le\frac12$ 读出比特，则两种情形的平均总熵产生不低于 $2g\,T_f\left(1-2\sqrt{\varepsilon(1-\varepsilon)}\right)$。
 
-**常数 4 不能改进。** 考虑扩散系数为 $D$ 的一维过程，$\phi_1$ 是谱隙对应的本征函数。取 $\mu_\pm\propto\phi_1^2\nu$，分别限制在 $\phi_1>0$ 和 $\phi_1<0$ 的区域。此时 (ii) 取等号，被动通道的代价恰为 $4k_BTg$，密度在分界点按二次方趋零，因此不会越界。若驱动通道的迁移系数为 $M$，总代价为 $4k_BTg(1+D/M)$，$M\to\infty$ 时达到下限。谐振情形下 $\mu_\pm\propto y^2e^{-y^2/2}$（图 1 右）。
+(ii) 若只能从 $S$ 与 $A$ 合起来以错误率 $\varepsilon$ 读出，而单看 $A$ 时错误率不可能低于 $\varepsilon_A$，则下限为 $2g\,T_f\left(2\varepsilon_A-2\sqrt{\varepsilon(1-\varepsilon)}\right)$。$A$ 一无所知时 $\varepsilon_A=\frac12$，与 (i) 相同。
 
-**推论 1（允许隐藏标签和读数重叠）。** 若永久保存的比特由隐藏变量参与维持，$\mu_0,\mu_1$ 可以重叠。记 $c=\sum_i\sqrt{\mu_0(i)\mu_1(i)}$，则两态平均功率满足 $(P_0+P_1)/2\ge2k_BTg(1-c)$。证明：同样取 $h$，此时 $\sum_i\nu_ih_i^2\ge1-c$，而 $E(h)\le(\alpha\sqrt{E_0}+\beta\sqrt{E_1})^2\le E_0+E_1$。∎ 所以把标签藏起来不能逃掉代价，但常数会变弱。
+**证明。** 各通道熵产生率非负，故总量不低于被动通道的部分。(i) 在引理 2 中取 $u=\mu_0$，$v=\mu_1$，由引理 1，每一时刻 $\sigma_0+\sigma_1\ge4g(1-c)$。设读数区域在两种情形下的概率为 $a,b$，由 Cauchy–Schwarz 不等式，$c^2\le\left(\sqrt{ab}+\sqrt{(1-a)(1-b)}\right)^2\le1-(a-b)^2$，而 $a-b\ge1-2\varepsilon$，故 $c\le2\sqrt{\varepsilon(1-\varepsilon)}$。(ii) 对每个 $a$ 用引理 2 再求和，得 $\sigma_0+\sigma_1\ge4g\left[\sum_a\min(p_0(a),p_1(a))-c_{SA}\right]$。第一项等于只看 $A$ 时最小错误率的两倍，第二项仍由读数错误率约束。对时间积分即得。∎
 
-**推论 2（$M$ 个状态）。** $\max_xP_x\ge4k_BT(\lambda_{M-1}-2\max_x\kappa_x)$，$\lambda_0=0<\lambda_1=g\le\lambda_2\le\dots$ 是被动弛豫谱。证明：在 $M$ 个 $\sqrt{f_x}$ 的线性组合中，取与前 $M-1$ 个本征函数正交的一个，重复 (iii)。∎
+(ii) 的意义是：把错误记在日志里而不去纠正，并不能逃掉代价。反过来，如果控制器自己就存着这个比特，$\varepsilon_A=\varepsilon$，下限消失。这是对的，因为此时信息存在没有噪声的地方。
 
-## 3. 定理 2：固定驱动力的燃料
+**对每个 $\varepsilon$ 都不能改进。** 取一维对称双阱中的扩散，$\phi_1$ 是归一化的最慢弛豫模式，令
 
-达到定理 1 的下限，需要随状态变化的驱动力。细胞里的燃料通常只有近似固定的驱动力，例如 ATP 水解。
+$$\sqrt{\mu_x/\nu}=\sqrt{\tfrac{1+c}2}\pm\sqrt{\tfrac{1-c}2}\,\phi_1,\qquad c=2\sqrt{\varepsilon(1-\varepsilon)} .$$
 
-模型：$N$ 个（奇数）相同的两态单元，每个方向以速率 $\ell$ 自发翻转，故 $g=2\ell$。所有速率只依赖“1”的个数 $n$，由多数决定比特值。两种酶的驱动力分别为 $+f$ 和 $-f$（以 $k_BT$ 计），速度可任意依赖于 $n$。
+连续极限下引理 1 取等号，每个状态的被动耗散恰为 $4\cdot\frac{1-c}2g=2g(1-c)$。能垒升高时，$\phi_1$ 在两阱内趋于 $\pm1$，按左右读数的错误率趋于 $\varepsilon$。维持这一分布的驱动通道若快 $M$ 倍，自身耗散只有被动部分的 $1/M$。数值上，能垒为 $8k_BT$ 时，$\varepsilon$ 从 0.001 到 0.3，耗散与下限之比为 1.0009 到 1.0001。下限是可以任意接近的下确界，有限速度的驱动达不到它。
 
-**定理 2。** 若 $\kappa\le\ell$，则每个状态
+**耗散与供能。** 外界供给的自由能等于耗散减去 $S$ 与全部辅助系统自由能的减少量。因此事先储备的新鲜资源也要计入。
 
-$$P\ge2\ell\,k_BT\ln\frac{\ell}{\kappa}=k_BT\,g\ln\frac{g}{2\kappa}.$$
+**Lean 检查了什么。** `lean/MemoryCost.lean` 从速率、细致平衡和 Schnakenberg 熵产生率的定义出发，证明了 (i) 和 (ii) 的不等式，没有使用 `sorry` 或额外公理。它的全部前提是：$S$ 和 $A$ 有限；$\nu>0$；联合分布处处为正；$g\ge0$ 满足 Poincaré 不等式；总熵产生率不低于被动通道的部分，且在时间上可积。最后一条是物理假设，不是 Lean 推出的。两种情形的分布可以是任意的时间函数，所以检查的是不等式，不是某个动力学模型。有零概率时，若被动通道出现单向流，熵产生率为无穷大，结论自动成立；其余情形由正分布逼近得到。这一步、可达性以及后面的定理都没有用 Lean 检查。
 
-**证明。** 取多数为 1 的状态，$m=(N+1)/2\le n\le N$，条件分布为 $\mu_n$。稳态下每条边的净流为零，所以驱动净流等于被动净流 $J_n=\ell[(n+1)\mu_{n+1}-(N-n)\mu_n]$。由于相邻概率比不会低于 $e^{-f}(N-n)/(n+1)$，$-f$ 酶的净流总是向下，所以无论两种酶如何分担，$P/k_BT\ge f\sum_nJ_n=f\{\ell\,\mathbb E[2n-N]-\kappa\}$，其中 $\kappa=\ell m\mu_m$。
+## 4. 推论：稳态、按区域划分的比特
 
-另一方面，相邻概率之比不超过 $e^f(N-n)/(n+1)\le e^f$，所以 $\ln(1/\mu_m)\le f(n-m)+\ln(1/\mu_n)$。对 $\mu$ 取平均，得 $f\,\mathbb E[n-m]\ge\ln(1/\mu_m)-H(\mu)$。状态共有 $m$ 个，故 $H(\mu)\le\ln m$，右边至少为 $\ln(\ell/\kappa)$。再用 $2n-N=2(n-m)+1$，得 $P/k_BT\ge2\ell\ln(\ell/\kappa)+f(\ell-\kappa)$，末项非负。∎
+设系统处于稳态，比特的值由 $S$ 的划分 $S=S_0\cup S_1$ 定义，$\mu_x$ 是处于 $S_x$ 时的条件分布。$\kappa_x=\sum_{i\in S_x,j\notin S_x}\mu_x(i)k_{ij}$ 是被动噪声越过边界的速率，包括越界后立刻被修复拉回的情形，所以它可以大于真正丢失比特的速率。$P_x$ 是存着 $x$ 时 $S_x$ 内部的耗散率。
 
-驱动力很强时可以接近：始终全力修复的多数表决机器，在 $N\to\infty$ 时代价与下限之比趋于 $1/(1-2\ln2/f)$，$f=20$ 时约为 1.07。
+**定理 2。** 存在权重 $w_0+w_1=1$，$w_x\ge0$，使 $w_0P_0+w_1P_1\ge4k_BT(g-\kappa_0-\kappa_1)$。因此 $\max(P_0,P_1)$ 也不低于右边。
 
-## 4. 定理 3：驱动力决定寿命上限
+**证明。** 记 $E_x$ 为只对 $S_x$ 内部的边求和的 $\mathcal E(\sqrt{f_x})$，由引理 1 的同样论证，$P_x\ge4k_BTE_x$。取 $h=\alpha\sqrt{f_0}-\beta\sqrt{f_1}$，$\alpha^2+\beta^2=1$，$\alpha,\beta\ge0$，$\sum\nu h=0$。两个函数支撑不相交，故 $\sum\nu h^2=1$，
 
-同一模型，但只要求每个标记的丢失速率至少为 $k$，其余速率任意，且上行与下行速率之比不超过 $e^f$（乘以组合因子）。
+$$g\le\alpha^2E_0+\beta^2E_1+\sum_{\text{跨界}}\nu_ik_{ij}\left(\alpha\sqrt{f_0(i)}+\beta\sqrt{f_1(j)}\right)^2 .$$
 
-**定理 3。** 从全满状态出发，失去多数的平均时间满足 $k\tau\le(N+1)\cosh^{N-1}(f/2)$。因此 $\frac1N\ln(k\tau)$ 的极限不超过 $\ln\cosh(f/2)$，全力修复的多数表决可以达到这一指数。
+由 Minkowski 与 Cauchy–Schwarz 不等式，跨界项不超过 $(\alpha\sqrt{\kappa_0}+\beta\sqrt{\kappa_1})^2\le\kappa_0+\kappa_1$。取 $w_0=\alpha^2$ 即得。∎
 
-**证明。** 生灭过程给出 $\tau=\sum_{j=m}^N\frac{1}{b_j\pi_j}\sum_{i\ge j}\pi_i$，$b_j\ge kj$。由速率比的限制，$\pi_i/\pi_j\le p_i/p_j$，$p$ 是参数为 $q=e^f/(1+e^f)$ 的二项分布。$p$ 对数凹，故 $\sum_{i\ge j}p_i/p_j\le1/p_m$，从而 $k\tau\le\frac{N-m+1}{m}\cdot\frac1{p_m}=1/p_m$。又 $p_m=\binom Nm q\,[2\cosh(f/2)]^{-(N-1)}$，$q\ge\tfrac12$，$\binom Nm\ge2^N/(N+1)$，代入即得。∎
+常数 4 是下确界：对一维扩散取 $\mu_\pm\propto\phi_1^2\nu$，分别限制在 $\phi_1$ 的两个节点区域，总代价为 $4k_BTg(1+D/M)$，$D$ 和 $M$ 是被动与驱动通道的迁移系数（图 1 右）。
 
-**这条不普适。** 若允许单元有分工（速率依赖于具体哪些单元出错），$N=5$、$f=2$ 时数值搜索找到了寿命 9.00 的机器，而可交换机器的最优值是 4.20（单位 $1/k$）。这种情形的真正上限未知。
+**4 和 2 的区别。** 4 针对两个状态中较贵的一个，且要求 $\kappa$ 很小。若允许频繁越界并立刻拉回，$\kappa$ 很大，定理 2 不再给出信息，只有定理 1 的平均值 $2g$ 适用。第 3 节的双阱就是例子。一般情形应引用定理 1。
 
-## 5. 推广：任意操作、很多比特、量子记忆
+## 5. 推论：很多条信息
 
-前几节要求稳态，并要求读数几乎不出错。这一节去掉这些限制。对被动通道的假设 A1 不变；驱动可以随时间任意变化，可以带任意隐藏变量，也可以事先知道存的是什么。比特必须能从 $S$ 读出：如果它另存在没有噪声的地方，就不需要付这笔代价。
+设有 $M$ 条等概率的信息，对应 $S$ 上的分布 $\mu_x$，被动弛豫谱为 $0=\lambda_0<\lambda_1\le\lambda_2\le\dots$，$\Gamma_{xy}=\sum_i\sqrt{\mu_x(i)\mu_y(i)}$。
 
-### 定理 4：有限时间、有限错误率
+**(a)** 平均熵产生率不低于 $\frac4M\min_G\mathrm{Tr}(\Lambda G)$，$G$ 取遍 $0\le G\le\|\Gamma\|$、$\mathrm{Tr}\,G=M$ 的矩阵，$\Lambda=\mathrm{diag}(\lambda_j)$。各分布接近互不重叠时，它趋于最低 $M$ 个弛豫速率平均值的 4 倍。这是总量，不是每比特的量。证明：$G=\sum_x|\sqrt{f_x}\rangle\langle\sqrt{f_x}|$ 满足这两个条件，再用引理 1。∎
 
-**定理 4。** 设在 $[0,T_f]$ 的每一时刻，都能从 $S$ 以平均错误率不超过 $\varepsilon\le\frac12$ 读出比特。则存 0 与存 1 两种情形的平均总耗散满足
+**(b)** 若被动通道满足修正对数 Sobolev 不等式 $\sigma\ge\alpha D(\mu\|\nu)$，则平均熵产生率不低于 $\alpha\,[I(X;SA)-I(X;A)]$。证明：对每个 $a$ 使用该不等式，得 $\sigma\ge\alpha I(S;XA)\ge\alpha I(S;X|A)$。∎ 前一个不等式是已知的 [15, 16]，(b) 只是它的直接推论。
 
-$$\boxed{W_{\mathrm{diss}}\;\ge\;2k_BT\,g\,T_f\left(1-2\sqrt{\varepsilon(1-\varepsilon)}\right)}$$
+比特少时 (a) 更强，比特多时通常 (b) 更强。对独立对称噪声（每位翻转率 $\lambda$），$\alpha=4\lambda$，(b) 给出每比特 $4\ln2\,\lambda$，即 Tanabe [3] 在低密度极限的最优值。对一般噪声，$\alpha$ 可以远小于 $g$，甚至随系统增大趋于零，这时 (b) 没有内容。
 
-**证明。** 每个通道在每一时刻的熵产生率都非负，所以总耗散不低于被动通道的耗散。推论 1 的证明没有用到稳态，故每一时刻的平均耗散率不低于 $2k_BTg(1-c)$。设读数区域在两种情形下的概率为 $a,b$，由 Cauchy–Schwarz 不等式，$c^2\le\left(\sqrt{ab}+\sqrt{(1-a)(1-b)}\right)^2\le1-(a-b)^2$，而 $a-b\ge1-2\varepsilon$，故 $c\le2\sqrt{\varepsilon(1-\varepsilon)}$。对时间积分即得。∎
+## 6. 量子记忆
 
-与定理 1 相比，它不需要稳态，也不含切换速率 $\kappa$。$W_{\mathrm{diss}}$ 是耗散量；外界实际供给的自由能，还要减去记忆初末自由能之差，时间很长时这一差别可忽略。
+**噪声模型。** $n$ 个物理量子比特各自独立，以速率 $\gamma$ 被重置到固定的满秩态 $\sigma$，即 $\dot\rho=\gamma\sum_i(E_i\rho-\rho)$。这相当于 $T_1=T_2=1/\gamma$；$\sigma=\frac12\mathbb 1$ 就是去极化噪声。
 
-**常数 2 不能改进。** 两个极限都达到它。(a) 单个对称两态单元，耗散率为 $\ell(1-2\varepsilon)\ln\frac{1-\varepsilon}{\varepsilon}$，与下限之比在 $\varepsilon\to\frac12$ 时趋于 1。(b) 很不对称的双阱：深阱一侧放着不管，代价趋于 0；浅阱一侧代价为 $4g$；平均为 $2g$。
+**定理 3。** 设 $R$ 是与逻辑量子比特纠缠的外部参考系，$A$ 是全部无噪声的辅助系统。则在任意修复操作下，
 
-**这个定理的有限状态情形已由 Lean 4 检查。** `lean/MemoryCost.lean` 从速率、细致平衡和熵产生的定义出发，证到上式，没有使用 `sorry` 或额外公理。检查的前提是两条：联合分布处处为正；总熵产生率不低于被动通道的熵产生率。其余定理没有做这种检查。
+$$\boxed{\dot\Sigma\;\ge\;\gamma k_B\left[I(R{:}SA)-I(R{:}A)\right]}$$
 
-### 定理 5：很多条信息
+若能从 $S$ 与 $A$ 合起来几乎无误地恢复 $K$ 个逻辑量子比特，而 $A$ 自己不含逻辑信息，即 $I(R{:}A)=0$，则右边约为 $2\ln2\cdot\gamma k_BK$。
 
-设要区分 $M$ 条等概率的信息，信息 $x$ 对应 $S$ 上的分布 $\mu_x$，被动弛豫谱为 $0=\lambda_0<\lambda_1\le\lambda_2\le\dots$
+**证明。** 第 $i$ 个噪声通道的熵产生率恰为 $\gamma k_B[D(\rho\|E_i\rho)+D(E_i\rho\|\rho)]\ge\gamma k_BD(\rho\|E_i\rho)$。逐个比特展开并用数据处理不等式，$\sum_iD(\rho\|E_i\rho)\ge D(\rho_{RSA}\|\sigma^{\otimes n}\otimes\rho_{RA})\ge I(S{:}RA)\ge I(S{:}R|A)=I(R{:}SA)-I(R{:}A)$。能无误恢复时 $I(R{:}SA)=2K\ln2$；恢复态与理想态的迹距离为 $\delta$ 时，由 Alicki–Fannes–Winter 不等式，$I(R{:}SA)\ge2K\ln2\,(1-\delta)-(1+\delta)h\!\left(\frac\delta{1+\delta}\right)$，$h$ 是以奈特计的二元熵。∎
 
-**定理 5。** (a) 若各 $\mu_x$ 互不重叠，则平均功率不低于最低 $M$ 个弛豫速率平均值的 4 倍：
+**为什么要把 $A$ 算进来。** 实际的量子纠错往往不去翻转物理比特，只在日志里记下错误（Pauli frame）。此时单看 $S$，逻辑信息已经为零。例如一个纠缠对受随机 Pauli 错误，错误记在 $A$ 中，则 $I(R{:}S)=0$ 而 $I(R{:}SA)=2\ln2$。定理 3 覆盖这种情形。
 
-$$\bar P\ge4k_BT\cdot\frac1M\sum_{j=0}^{M-1}\lambda_j .$$
+**换算成功率需要更多条件。** $P\ge T\dot\Sigma$ 只在 A3 成立、资源存量不变时才对；$\sigma=\frac12\mathbb 1$ 对应能级简并的比特。真实的超导比特能级差 $\hbar\omega\gg k_BT$，主要代价是约 $\gamma\hbar\omega$ 的能量损失 [10]，不是这里的熵代价。
 
-(b) 设 $\alpha$ 是被动通道的修正对数 Sobolev 常数，即熵产生率 $\ge\alpha D(\mu\|\nu)$ 恒成立，则 $\bar P\ge k_BT\,\alpha\,I(X;S)$。
+**它与真实纠错相差很远。** 五比特码中每个比特以 1% 的概率被随机化时，熵产生率是 $2\ln2\cdot\gamma k_B$ 的 16 倍。实际代价随物理比特数增长，下限只随 $K$ 增长。定理说明代价不可能为零，不说明它有多大。
 
-**证明。** (a) $M$ 个函数 $\sqrt{\mu_x/\nu}$ 正交归一，由 Ky Fan 原理，它们的 Dirichlet 型之和不低于最低 $M$ 个本征值之和，再用证明 (ii)。有重叠时，同样的论证给出 $\min\mathrm{Tr}(\Lambda G)$，其中 $0\le G\le\|\Gamma\|$、$\mathrm{Tr}\,G=M$，$\Gamma$ 是重叠矩阵。(b) 平均熵产生率 $\ge\alpha\,\mathbb E_xD(\mu_x\|\nu)\ge\alpha I(X;S)$。∎
+**没有覆盖的噪声。** 振幅阻尼（$T_2=2T_1$）不是重置噪声；有限维、满足 GNS 细致平衡的半群，已知有与辅助系统无关的正常数 [13]，因此有同类下限，但系数不同。相关噪声、泄漏和非 Markov 噪声也不在内。纯退相位没有唯一平衡态：经典比特可以免费保存，逻辑量子比特需要另外的分析。
 
-$M=2$ 时 (a) 就是定理 4 的常数 $2g$。(b) 适合比特很多的情形：对独立对称噪声（每位翻转率 $\lambda$），$\alpha=4\lambda$，给出每比特 $4\ln2\,\lambda$，正是 Tanabe [3] 低密度时的最优值。所以 (b) 把他的低密度下界推广到了任意可逆噪声；在他的模型里，他给出的精确边界更强。
+**系数。** 证明中丢掉了 $D(E_i\rho\|\rho)$，所以 $2\ln2$ 可能不是最优。它与经典情形之间也没有已证明的倍数关系：第 5 节 (b) 用于等价的经典噪声，给出的是同一个数。
 
-### 定理 6：量子记忆
+**用量子系统存经典比特。** 若噪声由满足 GNS 细致平衡、平衡态满秩的固定 Lindblad 生成元描述，$g$ 取 KMS 谱隙，且能从 $S$ 区分两个态，则定理 1(i) 的下限照样成立。证明用量子 Stroock–Varopoulos 不等式 [11, 定理 14] 代替引理 1，用 $\mathrm{Tr}\sqrt{\rho_0}\sqrt{\rho_1}\le2\sqrt{\varepsilon(1-\varepsilon)}$ 代替经典重叠。只满足 KMS 对称时，该不等式可以失效 [12, 命题 2.10]。
 
-**定理 6。** (a) 设系统受热噪声作用，用满足细致平衡（GNS 意义）的 Lindblad 方程描述，KMS 谱隙为 $g$。若始终能以平均错误率 $\varepsilon$ 区分两个存储态，则定理 4 的下限照样成立。
-
-(b) 设 $n$ 个物理量子比特各自独立地以速率 $\gamma$ 被重置到热平衡态 $\sigma$（去极化噪声是 $\sigma=\frac12\mathbb 1$ 的特例）。若要保持 $K$ 个逻辑量子比特与外部参考系的纠缠，则无论用什么纠错码、多少物理比特、怎样操作，
-
-$$\boxed{P\;\ge\;\gamma k_BT\,I(R{:}S)\;\approx\;2\ln2\cdot\gamma k_BT\cdot K}$$
-
-右式对应几乎没有逻辑错误的情形。
-
-**证明。** (a) 在 Davies 生成元的跃迁算符表示下，逐项使用 $(a-b)\ln(a/b)\ge4(\sqrt a-\sqrt b)^2$，得熵产生率 $\ge4\mathcal E(\sqrt\rho)$，这是已知的量子 Stroock–Varopoulos 不等式 [10]。再对 $\sigma^{-1/4}\sqrt{\rho_x}\,\sigma^{-1/4}$ 重复推论 1 的论证，重叠变为 $\mathrm{Tr}\sqrt{\rho_0}\sqrt{\rho_1}$，它不超过保真度，也就不超过 $2\sqrt{\varepsilon(1-\varepsilon)}$。加入辅助系统只会增加被动通道的熵产生，因为局部噪声不会增加它与系统的互信息。
-
-(b) 记 $R$ 为参考系，$A$ 为全部无噪声的辅助系统，$E_i$ 为重置第 $i$ 个比特的操作。第 $i$ 个噪声通道的熵产生率恰为 $\gamma[D(\rho\|E_i\rho)+D(E_i\rho\|\rho)]\ge\gamma D(\rho\|E_i\rho)$。逐个比特展开并用数据处理不等式，得 $\sum_iD(\rho\|E_i\rho)\ge D(\rho_{RSA}\|\sigma^{\otimes n}\otimes\rho_{RA})\ge D(\rho_{RS}\|\sigma^{\otimes n}\otimes\rho_R)\ge I(R{:}S)$。能无误恢复纠缠时，$I(R{:}S)\ge2K\ln2$；恢复态与理想态的迹距离为 $\delta$ 时，由 Alicki–Fannes–Winter 不等式，$I(R{:}S)\ge2K\ln2\,(1-\delta)-(1+\delta)h\!\left(\frac{\delta}{1+\delta}\right)$，$h$ 为二元熵。∎
-
-(b) 的含义是：纠错码再好，也不能让保存逻辑量子比特的能耗低于一个与 $K$ 成正比的量。系数 2 来自纠缠的互信息；同一论证用于 $K$ 个经典比特时，给出的是 $\ln2\cdot\gamma k_BTK$。这是两个下界之比，不证明量子记忆实际上一定贵一倍。
-
-**不适用的情形。** 只有退相位、没有能量弛豫的噪声，谱隙为零，经典比特可以免费保存。编码在能垒很高的物质里时，$g$ 本来就极小。(a) 中只满足 KMS 对称而不满足 GNS 条件的噪声，已知可以违反所用的不等式 [11]。
-
-## 6. 数值核验
+## 7. 数值核验
 
 | 检查 | 结果 |
 |---|---|
-| 定理 1：随机可逆系统 18,349 个，2–7 个状态，约一半取在最优解附近 | 无反例；最小余量 $-9\times10^{-16}$，属舍入误差 |
-| 推论 1：随机分布 20,000 对 | 无反例 |
-| 常数 4：谐振、双阱、倾斜四次势，网格 1,000 到 16,000 点 | 代价$/g$ 从 3.980–3.989 收敛到 3.998–4.000 |
-| 多数表决的最优代价，$\kappa\sim10^{-11}$–$10^{-8}\,g$ | $N=3,11,101,1001$ 时为 28.7、7.94、5.03、4.31，逐步接近 4 |
-| 定理 2：55 组 $(N,f)$ | 无反例；$f=20$ 时代价与下限之比从 1.37 降到 1.14 |
-| 定理 4 的常数：单个单元，$\varepsilon=0.01,0.1,0.3,0.49$ | 耗散与下限之比为 1.405、1.099、1.015、1.00003 |
-| 定理 4 的常数：倾斜双阱 | 浅阱一侧代价$/g$ 为 4.000，所占平衡权重降到 $10^{-5}$ |
-| 定理 4：60 个随机时变协议，含隐藏控制器 | 无反例；耗散至少是下限的 7.3 倍，所以这项检查较松 |
-| 定理 5(a) 的重叠版：6,000 组随机分布 | 无反例；最小比值 1.25 |
-| 定理 6(a)：2,500 对随机量子态，2–4 维 | 无反例；最小比值 1.08 |
-| 定理 6(b)：500 个随机态，1–3 个噪声比特加参考系和辅助比特 | 无反例；熵产生率至少是 $\gamma D$ 的 1.63 倍 |
-| 独立的随机轨迹模拟（$N=21$，$f=1$） | 功率 4.53，精确值 4.57；切换速率 0.269，精确值 0.270 |
+| 定理 1(i) 的可达性：双阱，能垒 $8k_BT$，四个 $\varepsilon$ | 耗散与下限之比 1.0001–1.0009 |
+| 定理 1(i)：60 个随机时变协议，含隐藏控制器 | 无反例；至少是下限的 7.3 倍，检查很松 |
+| 瞬时不等式：随机分布 20,000 对 | 无反例 |
+| 定理 1(ii)：6,000 对随机联合分布，其中 4,613 对的下限为正 | 无反例；最小比值 1.035 |
+| 定理 2：随机可逆系统 18,349 个，其中 7,824 个的下限为正 | 无反例；其余的下限不为正，不构成检验 |
+| 定理 2：长寿命情形，$\kappa_0+\kappa_1<g/4$ 的随机势 2,311 个 | 无反例；最小比值 1.004 |
+| 定理 2 的常数 4：三种势，网格 1,000 到 16,000 点 | 代价$/g$ 从 3.980–3.989 收敛到 3.998–4.000 |
+| 第 5 节 (a)：6,000 组随机分布 | 无反例；最小比值 1.25 |
+| 定理 3：500 个态，含纯去极化和有噪纠缠对 | 无反例；最小比值 2.00 |
+| 量子系统存经典比特：2,500 对随机态，2–4 维 | 无反例；最小比值 1.08 |
 
-离散网格上略低于 4 与定理不矛盾：网格上 $\kappa$ 不严格为零。数值检查只能发现错误，不能代替证明。
+离散网格上略低于 4 与定理 2 不矛盾：网格上 $\kappa$ 不严格为零。数值检查只能发现错误，不能代替证明。
 
-## 7. 数量级
-
-以下温度、弛豫时间和 ATP 自由能都是**假设值**，只用来说明量级。
-
-- 300 K 时，被动遗忘时间为 1 秒的比特，最低功率为 $4k_BT/\text{s}\approx1.7\times10^{-20}$ W。
-- 若一次 ATP 水解提供约 $20k_BT$，普适下限约等于每 5 个遗忘时间消耗 1 个 ATP。
-- 若标记每分钟自发翻转一次（$\ell=1$/分钟），要保存 100 年，普适下限为 $8k_BT$/分钟；固定驱动力时为 $36k_BT$/分钟，约 1.8 个 ATP。
-
-寿命从 1 分钟延长到 100 年，代价只有每分钟几十个 $k_BT$。**所以能量本身很少是瓶颈，难的是造出足够协同的修复机制。** 这是由定理得到的推断，未经实验检验。
+**量级（温度和速率都是假设值）。** 300 K 时，遗忘时间为 1 秒的比特，几乎无误地保存的平均功率下限是 $2k_BT/\text{s}\approx8.3\times10^{-21}$ W。$K=1000$、$\gamma=10^4$/秒、$T=10$ mK 时，定理 3 在 A3 下对应约 $2\times10^{-18}$ W。两者都远小于真实装置的耗散。下限很小，不等于实际代价很小。
 
 ## 8. 与已有工作的关系
 
 | 已有工作 | 与本文的关系 |
 |---|---|
-| Horowitz、Zhou、England 2017 [1]；Horowitz、England 2017 [2] | 给出维持**指定**分布的最低代价，即证明的 (i)。本文对所有能存一个比特的分布求最小值 |
-| Tanabe 2026 [3] | 最接近的工作。给出独立对称噪声下大量比特的最优代价，低密度时每比特 $4\ln2\,\lambda=1.39\,g$。比特很多时它更强；只存一个比特时本文的 $4g$ 更强，且适用于一般可逆被动过程 |
-| Beigi、Datta、Rouzé [10]；arXiv:2610.06764 [11] | 给出证明量子情形所用的不等式及其适用条件。本文把它用于记忆的能耗 |
-| Danageozian 等 2022 [12]；*Entropy* 28, 546 [13] | 讨论量子纠错每个周期的热力学代价和效率权衡，没有见到与遗忘速率成正比、对所有纠错码成立的下限 |
-| arXiv:2608.23764 [14] | 用对数 Sobolev 不等式和熵产生约束**计算**的准确度，工具与定理 5(b) 相近，问题不同 |
-| Chiuchiú 等 2018 [4] | 认为刷新足够频繁时代价可任意小。其估算用单个势阱内的谐振近似，不计阱间弛豫；按本文，$g$ 应取阱间速率，能垒高时它本来就极小。两者不矛盾 |
-| Mislan 2026 [5] | 给出在指定对比度 $r$ 下维持组成型记忆的代价 $2\ell nr\,\mathrm{artanh}\,r$，$r\to0$ 时下限趋于零。本文不指定对比度，而是要求两个状态可区分，所以下限不为零。另给出生长分裂中的记忆每次分裂代价至多 $C\ln T$ 的构造（上界），与定理 2 的对数下界设定不同 |
-| Santolin 等 2025 [6]；Falasco、Esposito 2025 [7] | 用熵产生约束亚稳态逃逸率 |
-| Owen 等 2023 [8]；Liang 等 [9] | 用驱动力约束开关灵敏度和对称破缺，不涉及记忆寿命 |
+| Horowitz、Zhou、England 2017 [1]；Horowitz、England 2017 [2] | 给出维持**指定**分布的最低代价，并说明隐藏变量不能降低它。引理 1 的第一步属于这一思路 |
+| Horowitz、Jacobs 2015 [10] | 最接近的量子前身：给出维持任意**指定**量子态的最低功率，同样假设控制不改变噪声，并估算了量子计算机每个物理比特的代价。定理 3 可看作在“能恢复逻辑信息”的全部状态上对这一代价求下界 |
+| Tanabe 2026 [3] | 独立对称噪声下的多比特记忆。他的结果已经包含有限时间、随时间变化的修复、辅助变量和任意关联，并给出精确的密度—耗散边界。本文的不同在于：噪声可以是任意可逆过程，修复可以知道所存的信息。只存一个比特时，若它存在单个单元里，他的界更强；若分散在很多单元里，常数之比为 $2g:2\ln2\,g$，本文至多强 1.44 倍 |
+| Chiuchiú 等 2018 [4] | **与本文有冲突。** 他们认为刷新足够频繁时，保存一个比特的代价可任意小。若刷新满足 A1，定理 1 不允许这样。可能的原因有两个：他们的单次代价只计单个势阱内高斯峰宽的熵变，没有计入被压低的越垒尾部；或者他们通过改变势能来刷新，不满足 A1。本文没有判定是哪一个 |
+| Mislan 2026 [5] | 给出在指定对比度下维持组成型记忆的代价，对比度趋于零时代价趋于零。本文要求比特可读，所以下限不为零 |
+| Müller-Hermes 等 2015 [14]；Aharonov 等 1996 [17] | 前者证明独立重置噪声下熵的收敛不等式，它在零时刻的导数就是定理 3 不含 $R$、$A$ 的版本；后者更早给出去极化噪声下信息按比例衰减。定理 3 增加的是对 $RA$ 取条件以及热力学解释 |
+| Gao、Rouzé 2021 [13] | 带辅助系统的对数 Sobolev 不等式的一般理论 |
+| Bao 等 2023 [15]；Bobkov、Tetali 2006 [16] | 用对数 Sobolev 常数约束熵产生率，以及该常数的标准定义。第 5 节 (b) 由此直接得到 |
+| Czartowski、Binder 2026 [18] | 由综合征的熵给出重置日志所需功的下限，依赖具体的码。定理 3 不依赖码，但通常弱得多 |
+| Landi 等 2019 [19]；Danageozian 等 2022 [20]；Bilokur 等 2024 [21] | 把量子纠错看作热机，或讨论容错计算的热力学限制，问题相近，没有见到只依赖 $K$ 和 $\gamma$ 的下限 |
+| arXiv:2608.23764 [22] | 用同类工具约束**计算**的准确度 |
+| Santolin 等 2025 [6]；Falasco、Esposito 2025 [7]；Owen 等 2023 [8]；Liang 等 [9] | 用熵产生或驱动力约束亚稳态寿命、开关灵敏度和对称破缺 |
 
-在 2027-01-02 的检索中，没有见到定理 1、2、4、5(a) 和 6(b) 的这种形式。这不等于没有人做过。另有一篇关于无测量比特翻转码熵产生下限的博士论文（HAL tel-05663148），题目接近，本次未能取得全文。证明用的工具都是标准的，新的是组合和结论。文献 [1, 2, 6–14] 只读了摘要或检索摘录；[3, 4, 5] 读了正文的相关部分。
+**新在哪里。** 所用工具都是标准的。在 2027-01-02 的检索中，没有见到定理 1（及其对每个 $\varepsilon$ 的可达性）、定理 2 和定理 3 的这种形式。这不等于没有人做过：上一版就漏掉了 [10, 14, 15]，是模拟评审找出来的。题目接近的博士论文 HAL tel-05663148 仍未取得全文。
+
+**读到什么程度。** [3, 4, 5, 10] 读了正文的相关部分；[11–15, 17] 核对了所引的定理或公式；其余只读了摘要或检索摘录。
 
 ## 9. 它离诺奖级别有多远
 
-**仍然很远，现在不能这样称呼它。** 比起第一版，它更普遍，也更可信：不再要求稳态，覆盖了量子记忆，核心证明经过机器检查。但诺奖级成果需要改变一个领域，并经过多年独立检验，这不是继续推导能补上的。还缺：
+**仍然很远，现在不能这样称呼它。** 三份模拟评审都没有发现定理不成立，但一致建议大修，其中一份认为它更适合专业的统计物理期刊。模拟评审也不算独立检验。还缺：
 
-1. **独立审查**：Lean 保证核心推导没有错，不保证假设合适、结果新颖或重要。这需要随机热力学和量子信息方向的专家判断。
-2. **实验**：可用光镊或反馈阱中的胶体粒子，测量在谐振势中保持“左或右”的最低耗散，稳态预测是每个弛豫时间 $4k_BT$。须计入反馈控制器的代价，并让修复通道独立于热噪声通道。
-3. **重要性**：实际器件的耗散远高于此下限。例如假设 $K=1000$、$\gamma=10^4$/秒、$T=10$ mK，定理 6(b) 只要求约 $2\times10^{-18}$ W。它是原理上的界限，目前没有证据表明它限制了任何真实装置。
+1. **真实的独立审查**：随机热力学和量子信息方向的专家，对新颖性和假设是否合适作判断。
+2. **实验**：可用光镊中的胶体粒子检验图 1 左的曲线。修复通道须独立于热噪声，并计入控制器的代价。因为驱动力也作用在同一个热浴上，怎样满足 A1 本身就是难点。
+3. **重要性**：目前没有证据表明这个下限限制了任何真实装置。
 
-**什么结果会推翻它**：找到一个满足 A1 的系统，在保持读数准确的同时，平均耗散低于定理 4 的下限。
+**什么结果会推翻它**：一个满足 A1 和 A2 的系统，读数错误率为 $\varepsilon$，平均耗散却低于定理 1。
 
-**开放问题**：量子情形 (b) 的最佳系数；有分工结构的寿命上限（第 4 节的反例说明它更高）；噪声与修复通道不能分开时的形式。
+**开放问题**：修复与噪声共用热浴时的下限；定理 3 的最优系数，以及振幅阻尼的系数；与 [4] 的冲突出在哪里。
+
+## 附录：多数表决型分子记忆
+
+这是一个理想化模型，不是对真实染色质或磷酸化标记的描述：$N$ 个（奇数）相同的两态单元，两个方向的自发翻转速率都是 $\ell$，$g=2\ell$；速率只依赖“1”的个数 $n$；比特由多数决定。真实标记的自发丢失几乎是单向的，下面的常数不能直接套用。
+
+![图 2](figure_molecular.png)
+
+*图 2。多数表决型记忆的每状态功率。实线是定理 2，虚线是命题 A1，蓝线是驱动力可随状态变化时的数值最优代价，橙点是固定驱动力的具体机器（$f=2,5,20$）。数据由 `verify.py` 计算。*
+
+**命题 A1。** 设两种酶的驱动力为 $+f$ 和 $-f$（以 $k_BT$ 计），**每次燃料反应只改变一个单元**。若 $\kappa\le\ell$，则每个状态
+
+$$\frac{P}{k_BT}\ge2\ell\ln\frac\ell\kappa+f(\ell-\kappa).$$
+
+**证明。** 取多数为 1 的状态，$m=(N+1)/2\le n\le N$，条件分布为 $\mu_n$。稳态下每条边的净流为零，驱动净流等于被动净流 $J_n=\ell[(n+1)\mu_{n+1}-(N-n)\mu_n]$。相邻概率比不低于 $e^{-f}(N-n)/(n+1)$，所以 $-f$ 酶的净流总是向下，$P/k_BT\ge f\sum_nJ_n=f\{\ell\,\mathbb E[2n-N]-\kappa\}$，$\kappa=\ell m\mu_m$。另一方面，相邻概率之比不超过 $e^f(N-n)/(n+1)\le e^f$，故 $\ln(1/\mu_m)\le f(n-m)+\ln(1/\mu_n)$。取平均，并用 $H(\mu)\le\ln m$，得 $f\,\mathbb E[n-m]\ge\ln(\ell/\kappa)$。再用 $2n-N=2(n-m)+1$ 即得。∎
+
+所以在这个模型里，代价随 $1/\kappa$ 对数增长。这来自“一次一个单元”的动力学，不是固定驱动力的普遍结果：一位模拟评审者用线性规划找到了一次改变多个单元、代价低于此式的机器，本文没有复核该计算。始终全力修复的机器在 $N\to\infty$ 时，代价与 $k_BTg\ln(g/2\kappa)$ 之比为 $f\tanh(f/2)/[2\ln\cosh(f/2)]$，$f=1,2,20$ 时为 1.92、1.76、1.07。数值检查了 43 组满足条件的 $(N,f)$，代价至少是下限的 1.06 倍；独立的随机轨迹模拟得到功率 4.53，精确值为 4.57。
+
+**命题 A2。** 同一模型，只要求每个标记的丢失速率至少为 $k$，上行与下行速率之比不超过 $e^f$（乘以组合因子）。从全满状态出发，失去多数的平均时间满足 $k\tau\le(N+1)\cosh^{N-1}(f/2)$。
+
+**证明。** 生灭过程给出 $\tau=\sum_{j=m}^N\frac1{b_j\pi_j}\sum_{i\ge j}\pi_i$，$b_j\ge kj$。由速率比的限制，$\pi_i/\pi_j\le p_i/p_j$，$p$ 是参数为 $q=e^f/(1+e^f)$ 的二项分布。$p$ 对数凹，故 $\sum_{i\ge j}p_i/p_j\le1/p_m$，从而 $k\tau\le\frac{N-m+1}m\cdot\frac1{p_m}=\frac1{p_m}$。又 $p_m=\binom Nmq\,[2\cosh(f/2)]^{-(N-1)}$，$q\ge\frac12$，$\binom Nm\ge2^N/(N+1)$，代入即得。∎
+
+这限制的是每增加一个单元能换来多少寿命，$N$ 增大时寿命仍可无限增长。若允许单元有分工，$N=5$、$f=2$ 时数值搜索找到寿命 9.00 的机器，高于可交换机器的最优值 4.20（单位 $1/k$），但仍低于上式的 34。分工能否突破这个上限或指数，尚不清楚。
 
 ## 复现
 
 ```
 pip install numpy scipy matplotlib
-python verify.py    # 约 30 秒，写出 results.json
-python verify_general.py   # 约 10 秒，第 5 节的检查，写出 results_general.json
-python figure.py    # 写出 figure.png
+python verify.py           # 约 30 秒，第 4 节和附录，写出 results.json
+python verify_general.py   # 约 15 秒，其余各节，写出 results_general.json
+python figure.py           # 写出两张图
 ```
 
-Lean 证明在 Lean 4.27.0 和 Mathlib v4.27.0 下检查，在 Mathlib 目录中运行 `lake env lean <路径>/lean/MemoryCost.lean`，约 10 秒。
+Lean 证明在 Lean 4.27.0 和 Mathlib v4.27.0 下检查：在 Mathlib 目录中运行 `lake env lean <路径>/lean/MemoryCost.lean`。
 
 ## 参考文献
 
@@ -218,8 +221,16 @@ Lean 证明在 Lean 4.27.0 和 Mathlib v4.27.0 下检查，在 Mathlib 目录中
 7. *Macroscopic stochastic thermodynamics*, Rev. Mod. Phys. 97, 015002 (2025). https://arxiv.org/abs/2307.12406
 8. J. A. Owen, P. Talla, J. W. Biddle, J. Gunawardena, *Thermodynamic bounds on ultrasensitivity in covalent switching* (2023). https://arxiv.org/abs/2211.10472
 9. S. Liang, P. De Los Rios, D. M. Busiello, *Universal thermodynamic bounds on symmetry breaking in biochemical systems*. https://arxiv.org/abs/2212.12074
-10. S. Beigi, N. Datta, C. Rouzé, *Quantum reverse hypercontractivity: its tensorization and application to strong converses*, arXiv:1804.10100，定理 14. https://arxiv.org/abs/1804.10100
-11. *Hypercontractivity and entropy decay for infinite-dimensional quantum Gibbs samplers*, arXiv:2610.06764 (2026). https://arxiv.org/abs/2610.06764
-12. A. Danageozian 等, *Thermodynamic Constraints on Quantum Information Gain and Error Correction: A Triple Trade-Off*, PRX Quantum 3, 020318 (2022). https://link.aps.org/doi/10.1103/PRXQuantum.3.020318
-13. *Thermodynamic Limits of Fault-Tolerant Quantum Computing Beyond the Weak-Coupling, Quasistatic Regime*, Entropy 28, 546 (2026). https://www.mdpi.com/1099-4300/28/5/546
-14. *Entropy Production Bounds the Accuracy of Computation in Markov Networks*, arXiv:2608.23764 (2026). https://arxiv.org/abs/2608.23764
+10. J. M. Horowitz, K. Jacobs, *Energy Cost of Controlling Mesoscopic Quantum Systems*, Phys. Rev. Lett. 115, 130501 (2015). https://arxiv.org/abs/1509.00914
+11. S. Beigi, N. Datta, C. Rouzé, *Quantum reverse hypercontractivity: its tensorization and application to strong converses*, arXiv:1804.10100. https://arxiv.org/abs/1804.10100
+12. *Hypercontractivity and entropy decay for infinite-dimensional quantum Gibbs samplers*, arXiv:2610.06764 (2026). https://arxiv.org/abs/2610.06764
+13. L. Gao, C. Rouzé, *Complete entropic inequalities for quantum Markov chains*, arXiv:2102.04146 (2021). https://arxiv.org/abs/2102.04146
+14. A. Müller-Hermes, D. Stilck França, M. M. Wolf, *Relative Entropy Convergence for Depolarizing Channels*, arXiv:1508.07021，定理 6.1 (2015). https://arxiv.org/abs/1508.07021
+15. R. Bao, C. Du, Z. Cao, Z. Hou, *Universal trade-off between irreversibility and intrinsic timescale in thermal relaxation with applications to thermodynamic inference*, arXiv:2303.06428 (2023). https://arxiv.org/abs/2303.06428
+16. S. G. Bobkov, P. Tetali, *Modified Logarithmic Sobolev Inequalities in Discrete Settings*, J. Theor. Probab. (2006). https://www-users.cse.umn.edu/~bobko001/papers/2006_JTP_BT_Modified.pdf
+17. D. Aharonov, M. Ben-Or, R. Impagliazzo, N. Nisan, *Limitations of Noisy Reversible Computation*, arXiv:quant-ph/9611028，引理 8 (1996). https://arxiv.org/abs/quant-ph/9611028
+18. J. Czartowski, F. C. Binder, *Energetic Costs of Subspace Quantum Error Correction*, arXiv:2609.03825 (2026). https://arxiv.org/abs/2609.03825
+19. G. T. Landi 等, *Thermodynamic analysis of quantum error correcting engines*, arXiv:1911.06354 (2019). https://arxiv.org/abs/1911.06354
+20. A. Danageozian 等, *Thermodynamic Constraints on Quantum Information Gain and Error Correction: A Triple Trade-Off*, PRX Quantum 3, 020318 (2022). https://link.aps.org/doi/10.1103/PRXQuantum.3.020318
+21. M. Bilokur 等, *Thermodynamic limitations on fault-tolerant quantum computing*, arXiv:2411.12805 (2024). https://arxiv.org/abs/2411.12805
+22. *Entropy Production Bounds the Accuracy of Computation in Markov Networks*, arXiv:2608.23764 (2026). https://arxiv.org/abs/2608.23764

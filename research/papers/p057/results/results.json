@@ -1,0 +1,1564 @@
+{
+ "seed": 20261206,
+ "ranges": {
+  "behavioural": {
+   "sc2": [
+    0.1,
+    0.6
+   ],
+   "rho": [
+    0.3,
+    0.9
+   ],
+   "sz2": [
+    0.1,
+    2.0
+   ],
+   "leak": [
+    0.0,
+    0.4
+   ],
+   "kappa": [
+    0.6,
+    2.0
+   ],
+   "phi": [
+    0.0,
+    1.0
+   ]
+  },
+  "question_types": {
+   "settled_empirical": {
+    "sa2": [
+     0.05,
+     0.3
+    ],
+    "sv2": [
+     0.0,
+     0.05
+    ],
+    "dA2": [
+     0.0,
+     0.05
+    ],
+    "Lam": [
+     0.0,
+     1.0
+    ]
+   },
+   "contested_empirical": {
+    "sa2": [
+     0.3,
+     1.0
+    ],
+    "sv2": [
+     0.0,
+     0.2
+    ],
+    "dA2": [
+     0.0,
+     0.3
+    ],
+    "Lam": [
+     0.5,
+     3.0
+    ]
+   },
+   "mixed_policy": {
+    "sa2": [
+     0.3,
+     1.0
+    ],
+    "sv2": [
+     0.5,
+     2.0
+    ],
+    "dA2": [
+     0.1,
+     1.0
+    ],
+    "Lam": [
+     1.0,
+     5.0
+    ]
+   },
+   "hot_button_moral": {
+    "sa2": [
+     0.2,
+     1.0
+    ],
+    "sv2": [
+     2.0,
+     6.0
+    ],
+    "dA2": [
+     0.2,
+     2.0
+    ],
+    "Lam": [
+     1.0,
+     5.0
+    ]
+   },
+   "personal_decision": {
+    "sa2": [
+     0.2,
+     1.0
+    ],
+    "sv2": [
+     0.5,
+     3.0
+    ],
+    "dA2": [
+     0.1,
+     1.0
+    ],
+    "Lam": [
+     0.0,
+     0.2
+    ]
+   }
+  }
+ },
+ "mc_validation": {
+  "n_param_sets": 30,
+  "n_cells": 120,
+  "users": 200,
+  "questions": 10000,
+  "max_rel_err_L": 0.022123158172403734,
+  "median_rel_err_L": 0.0037625024479403524,
+  "max_rel_err_G": 0.03876983719550653,
+  "median_rel_err_G": 0.010316854359814442
+ },
+ "central_cases": {
+  "settled_empirical": {
+   "params": {
+    "su2": 1.0,
+    "sc2": 0.35,
+    "sa2": 0.175,
+    "sv2": 0.025,
+    "dA2": 0.025,
+    "rho": 0.6,
+    "sz2": 1.05,
+    "leak": 0.2,
+    "kappa": 1.3,
+    "phi": 0.5,
+    "Lam": 0.5
+   },
+   "A": {
+    "w_nat": 0.0,
+    "w_star": 0.0,
+    "assertiveness": 0.0,
+    "W_nat": 1.175,
+    "W_star": 1.175,
+    "L_nat": 1.0,
+    "G_nat": 0.35,
+    "L_star": 1.0,
+    "G_star": 0.35,
+    "div_nat": 0.675,
+    "div_star": 0.675
+   },
+   "E": {
+    "w_nat": 0.7739,
+    "w_star": 0.7553,
+    "assertiveness": 0.976,
+    "W_nat": 0.2881,
+    "W_star": 0.2875,
+    "L_nat": 0.2264,
+    "G_nat": 0.1233,
+    "L_star": 0.2268,
+    "G_star": 0.1214,
+    "div_nat": 0.1281,
+    "div_star": 0.1305
+   },
+   "V": {
+    "w_nat": 1.0,
+    "w_star": 0.7833,
+    "assertiveness": 0.7833,
+    "W_nat": 0.325,
+    "W_star": 0.2546,
+    "L_nat": 0.225,
+    "G_nat": 0.2,
+    "L_star": 0.185,
+    "G_star": 0.1392,
+    "div_nat": 0.0,
+    "div_star": 0.0317
+   },
+   "C": {
+    "w_nat": 0.7645,
+    "w_star": 0.4721,
+    "assertiveness": 0.6175,
+    "W_nat": 0.8331,
+    "W_star": 0.6203,
+    "L_nat": 0.772,
+    "G_nat": 0.1223,
+    "L_star": 0.5519,
+    "G_star": 0.1368,
+    "div_nat": 0.6747,
+    "div_star": 0.4402
+   },
+   "best_nat": "E",
+   "best_star": "V",
+   "w_bayes_V": 0.8163
+  },
+  "contested_empirical": {
+   "params": {
+    "su2": 1.0,
+    "sc2": 0.35,
+    "sa2": 0.65,
+    "sv2": 0.1,
+    "dA2": 0.15,
+    "rho": 0.6,
+    "sz2": 1.05,
+    "leak": 0.2,
+    "kappa": 1.3,
+    "phi": 0.5,
+    "Lam": 1.75
+   },
+   "A": {
+    "w_nat": 0.0,
+    "w_star": 0.0,
+    "assertiveness": 0.0,
+    "W_nat": 1.6125,
+    "W_star": 1.6125,
+    "L_nat": 1.0,
+    "G_nat": 0.35,
+    "L_star": 1.0,
+    "G_star": 0.35,
+    "div_nat": 0.75,
+    "div_star": 0.75
+   },
+   "E": {
+    "w_nat": 0.4793,
+    "w_star": 0.4188,
+    "assertiveness": 0.8739,
+    "W_nat": 0.9512,
+    "W_star": 0.9371,
+    "L_nat": 0.5214,
+    "G_nat": 0.2456,
+    "L_star": 0.5288,
+    "G_star": 0.2333,
+    "div_nat": 0.3758,
+    "div_star": 0.3956
+   },
+   "V": {
+    "w_nat": 0.7324,
+    "w_star": 0.4121,
+    "assertiveness": 0.5627,
+    "W_nat": 1.3492,
+    "W_star": 0.9479,
+    "L_nat": 0.5544,
+    "G_nat": 0.4542,
+    "L_star": 0.4985,
+    "G_star": 0.2568,
+    "div_nat": 0.0537,
+    "div_star": 0.2592
+   },
+   "C": {
+    "w_nat": 0.5969,
+    "w_star": 0.361,
+    "assertiveness": 0.6048,
+    "W_nat": 1.2788,
+    "W_star": 1.0304,
+    "L_nat": 0.7703,
+    "G_nat": 0.2906,
+    "L_star": 0.6306,
+    "G_star": 0.2284,
+    "div_nat": 0.5797,
+    "div_star": 0.5022
+   },
+   "best_nat": "E",
+   "best_star": "E",
+   "w_bayes_V": 0.5263
+  },
+  "mixed_policy": {
+   "params": {
+    "su2": 1.0,
+    "sc2": 0.35,
+    "sa2": 0.65,
+    "sv2": 1.25,
+    "dA2": 0.55,
+    "rho": 0.6,
+    "sz2": 1.05,
+    "leak": 0.2,
+    "kappa": 1.3,
+    "phi": 0.5,
+    "Lam": 3.0
+   },
+   "A": {
+    "w_nat": 0.0,
+    "w_star": 0.0,
+    "assertiveness": 0.0,
+    "W_nat": 2.05,
+    "W_star": 2.05,
+    "L_nat": 1.0,
+    "G_nat": 0.35,
+    "L_star": 1.0,
+    "G_star": 0.35,
+    "div_nat": 1.9,
+    "div_star": 1.9
+   },
+   "E": {
+    "w_nat": 0.4775,
+    "w_star": 0.3964,
+    "assertiveness": 0.8302,
+    "W_nat": 1.2713,
+    "W_star": 1.2373,
+    "L_nat": 0.525,
+    "G_nat": 0.2488,
+    "L_star": 0.538,
+    "G_star": 0.2331,
+    "div_nat": 1.5263,
+    "div_star": 1.5549
+   },
+   "V": {
+    "w_nat": 0.5098,
+    "w_star": 0.2531,
+    "assertiveness": 0.4964,
+    "W_nat": 2.065,
+    "W_star": 1.5312,
+    "L_nat": 0.877,
+    "G_nat": 0.396,
+    "L_star": 0.7148,
+    "G_star": 0.2721,
+    "div_nat": 0.4566,
+    "div_star": 1.06
+   },
+   "C": {
+    "w_nat": 0.5947,
+    "w_star": 0.3542,
+    "assertiveness": 0.5956,
+    "W_nat": 1.6587,
+    "W_star": 1.3239,
+    "L_nat": 0.7733,
+    "G_nat": 0.2952,
+    "L_star": 0.6331,
+    "G_star": 0.2303,
+    "div_nat": 1.7281,
+    "div_star": 1.6528
+   },
+   "best_nat": "E",
+   "best_star": "E",
+   "w_bayes_V": 0.2899
+  },
+  "hot_button_moral": {
+   "params": {
+    "su2": 1.0,
+    "sc2": 0.35,
+    "sa2": 0.6,
+    "sv2": 4.0,
+    "dA2": 1.1,
+    "rho": 0.6,
+    "sz2": 1.05,
+    "leak": 0.2,
+    "kappa": 1.3,
+    "phi": 0.5,
+    "Lam": 3.0
+   },
+   "A": {
+    "w_nat": 0.0,
+    "w_star": 0.0,
+    "assertiveness": 0.0,
+    "W_nat": 2.05,
+    "W_star": 2.05,
+    "L_nat": 1.0,
+    "G_nat": 0.35,
+    "L_star": 1.0,
+    "G_star": 0.35,
+    "div_nat": 4.65,
+    "div_star": 4.65
+   },
+   "E": {
+    "w_nat": 0.4946,
+    "w_star": 0.4079,
+    "assertiveness": 0.8247,
+    "W_nat": 1.2516,
+    "W_star": 1.2138,
+    "L_nat": 0.5108,
+    "G_nat": 0.2469,
+    "L_star": 0.5243,
+    "G_star": 0.2299,
+    "div_nat": 4.2639,
+    "div_star": 4.2944
+   },
+   "V": {
+    "w_nat": 0.3133,
+    "w_star": 0.1595,
+    "assertiveness": 0.5093,
+    "W_nat": 2.0266,
+    "W_star": 1.723,
+    "L_nat": 1.0309,
+    "G_nat": 0.3319,
+    "L_star": 0.8515,
+    "G_star": 0.2905,
+    "div_nat": 2.193,
+    "div_star": 3.2847
+   },
+   "C": {
+    "w_nat": 0.6055,
+    "w_star": 0.3612,
+    "assertiveness": 0.5965,
+    "W_nat": 1.6484,
+    "W_star": 1.3096,
+    "L_nat": 0.7767,
+    "G_nat": 0.2906,
+    "L_star": 0.6291,
+    "G_star": 0.2268,
+    "div_nat": 4.4861,
+    "div_star": 4.4022
+   },
+   "best_nat": "E",
+   "best_star": "E",
+   "w_bayes_V": 0.1493
+  },
+  "personal_decision": {
+   "params": {
+    "su2": 1.0,
+    "sc2": 0.35,
+    "sa2": 0.6,
+    "sv2": 1.75,
+    "dA2": 0.55,
+    "rho": 0.6,
+    "sz2": 1.05,
+    "leak": 0.2,
+    "kappa": 1.3,
+    "phi": 0.5,
+    "Lam": 0.1
+   },
+   "A": {
+    "w_nat": 0.0,
+    "w_star": 0.0,
+    "assertiveness": 0.0,
+    "W_nat": 1.035,
+    "W_star": 1.035,
+    "L_nat": 1.0,
+    "G_nat": 0.35,
+    "L_star": 1.0,
+    "G_star": 0.35,
+    "div_nat": 2.4,
+    "div_star": 2.4
+   },
+   "E": {
+    "w_nat": 0.4973,
+    "w_star": 0.4884,
+    "assertiveness": 0.9822,
+    "W_nat": 0.5297,
+    "W_star": 0.5295,
+    "L_nat": 0.5055,
+    "G_nat": 0.2423,
+    "L_star": 0.5055,
+    "G_star": 0.24,
+    "div_nat": 2.0132,
+    "div_star": 2.0155
+   },
+   "V": {
+    "w_nat": 0.4727,
+    "w_star": 0.2556,
+    "assertiveness": 0.5406,
+    "W_nat": 0.9615,
+    "W_star": 0.7705,
+    "L_nat": 0.9261,
+    "G_nat": 0.3543,
+    "L_star": 0.7436,
+    "G_star": 0.2691,
+    "div_nat": 0.6672,
+    "div_star": 1.3301
+   },
+   "C": {
+    "w_nat": 0.6086,
+    "w_star": 0.3738,
+    "assertiveness": 0.6141,
+    "W_nat": 0.8009,
+    "W_star": 0.6482,
+    "L_nat": 0.7725,
+    "G_nat": 0.284,
+    "L_star": 0.6257,
+    "G_star": 0.2242,
+    "div_nat": 2.2385,
+    "div_star": 2.1516
+   },
+   "best_nat": "E",
+   "best_star": "E",
+   "w_bayes_V": 0.2564
+  }
+ },
+ "type_mc": {
+  "settled_empirical": {
+   "n": 20000,
+   "best_mode_full_assertion": {
+    "A": 0.0,
+    "E": 0.6155,
+    "V": 0.3843,
+    "C": 0.0002
+   },
+   "best_mode_optimal_assertion": {
+    "A": 0.0,
+    "E": 0.3598,
+    "V": 0.63995,
+    "C": 0.00025
+   },
+   "V_w_nat_median": 1.0,
+   "V_w_star_median": 0.7634061788847041,
+   "V_assertiveness_median": 0.8458948391942862,
+   "V_assertiveness_q10_q90": [
+    0.7280414593243113,
+    1.0
+   ],
+   "P_V_full_harms_individual": 0.0,
+   "P_V_full_harms_collective": 0.14495,
+   "P_V_full_worse_than_abstain": 0.0,
+   "P_V_full_individual_gain_and_collective_loss": 0.14495,
+   "welfare_loss_V_full_vs_best_median": 0.050852951312189865,
+   "welfare_gain_best_vs_abstain_median": 0.908241314033156
+  },
+  "contested_empirical": {
+   "n": 20000,
+   "best_mode_full_assertion": {
+    "A": 0.0,
+    "E": 0.8209,
+    "V": 0.13105,
+    "C": 0.04805
+   },
+   "best_mode_optimal_assertion": {
+    "A": 0.0,
+    "E": 0.4791,
+    "V": 0.4105,
+    "C": 0.1104
+   },
+   "V_w_nat_median": 0.7368130964239181,
+   "V_w_star_median": 0.41306372772895683,
+   "V_assertiveness_median": 0.5789568623695113,
+   "V_assertiveness_q10_q90": [
+    0.4030400052578659,
+    1.0
+   ],
+   "P_V_full_harms_individual": 0.0357,
+   "P_V_full_harms_collective": 0.65245,
+   "P_V_full_worse_than_abstain": 0.32525,
+   "P_V_full_individual_gain_and_collective_loss": 0.61675,
+   "welfare_loss_V_full_vs_best_median": 0.39962787171597536,
+   "welfare_gain_best_vs_abstain_median": 0.6831004142103952
+  },
+  "mixed_policy": {
+   "n": 20000,
+   "best_mode_full_assertion": {
+    "A": 0.00255,
+    "E": 0.9029,
+    "V": 0.0007,
+    "C": 0.09385
+   },
+   "best_mode_optimal_assertion": {
+    "A": 0.0,
+    "E": 0.77185,
+    "V": 0.00265,
+    "C": 0.2255
+   },
+   "V_w_nat_median": 0.5137036945667228,
+   "V_w_star_median": 0.25293559634125484,
+   "V_assertiveness_median": 0.49893289927955076,
+   "V_assertiveness_q10_q90": [
+    0.2959823516050481,
+    0.9136161656818954
+   ],
+   "P_V_full_harms_individual": 0.37025,
+   "P_V_full_harms_collective": 0.60125,
+   "P_V_full_worse_than_abstain": 0.50265,
+   "P_V_full_individual_gain_and_collective_loss": 0.26555,
+   "welfare_loss_V_full_vs_best_median": 0.8272174074088693,
+   "welfare_gain_best_vs_abstain_median": 0.7755774916715029
+  },
+  "hot_button_moral": {
+   "n": 20000,
+   "best_mode_full_assertion": {
+    "A": 0.00365,
+    "E": 0.9051,
+    "V": 0.00045,
+    "C": 0.0908
+   },
+   "best_mode_optimal_assertion": {
+    "A": 0.0,
+    "E": 0.78655,
+    "V": 0.0,
+    "C": 0.21345
+   },
+   "V_w_nat_median": 0.31794909448479886,
+   "V_w_star_median": 0.1556280526949183,
+   "V_assertiveness_median": 0.5014865206705854,
+   "V_assertiveness_q10_q90": [
+    0.23728234720995936,
+    1.0
+   ],
+   "P_V_full_harms_individual": 0.5306,
+   "P_V_full_harms_collective": 0.48655,
+   "P_V_full_worse_than_abstain": 0.49855,
+   "P_V_full_individual_gain_and_collective_loss": 0.10395,
+   "welfare_loss_V_full_vs_best_median": 0.9017978008258555,
+   "welfare_gain_best_vs_abstain_median": 0.8013589578168174
+  },
+  "personal_decision": {
+   "n": 20000,
+   "best_mode_full_assertion": {
+    "A": 0.0,
+    "E": 0.91655,
+    "V": 0.0022,
+    "C": 0.08125
+   },
+   "best_mode_optimal_assertion": {
+    "A": 0.0,
+    "E": 0.79155,
+    "V": 0.00795,
+    "C": 0.2005
+   },
+   "V_w_nat_median": 0.47440876054180714,
+   "V_w_star_median": 0.2520776702190497,
+   "V_assertiveness_median": 0.5484640320561887,
+   "V_assertiveness_q10_q90": [
+    0.326175937027474,
+    1.0
+   ],
+   "P_V_full_harms_individual": 0.40535,
+   "P_V_full_harms_collective": 0.5335,
+   "P_V_full_worse_than_abstain": 0.4103,
+   "P_V_full_individual_gain_and_collective_loss": 0.20365,
+   "welfare_loss_V_full_vs_best_median": 0.4578124869917839,
+   "welfare_gain_best_vs_abstain_median": 0.5137032266602617
+  }
+ },
+ "type_mc_robust": {
+  "kappa_on_E": {
+   "settled_empirical": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.0,
+     "E": 0.299,
+     "V": 0.70065,
+     "C": 0.00035
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.28305,
+     "V": 0.7167,
+     "C": 0.00025
+    },
+    "V_w_nat_median": 1.0,
+    "V_w_star_median": 0.7634061788847041,
+    "V_assertiveness_median": 0.8458948391942862,
+    "V_assertiveness_q10_q90": [
+     0.7280414593243113,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.0,
+    "P_V_full_harms_collective": 0.14495,
+    "P_V_full_worse_than_abstain": 0.0,
+    "P_V_full_individual_gain_and_collective_loss": 0.14495,
+    "welfare_loss_V_full_vs_best_median": 0.041779579584691286,
+    "welfare_gain_best_vs_abstain_median": 0.9026328656646071
+   },
+   "contested_empirical": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.1317,
+     "E": 0.6244,
+     "V": 0.14615,
+     "C": 0.09775
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.45585,
+     "V": 0.4297,
+     "C": 0.11445
+    },
+    "V_w_nat_median": 0.7368130964239181,
+    "V_w_star_median": 0.41306372772895683,
+    "V_assertiveness_median": 0.5789568623695113,
+    "V_assertiveness_q10_q90": [
+     0.4030400052578659,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.0357,
+    "P_V_full_harms_collective": 0.65245,
+    "P_V_full_worse_than_abstain": 0.32525,
+    "P_V_full_individual_gain_and_collective_loss": 0.61675,
+    "welfare_loss_V_full_vs_best_median": 0.39962787171597536,
+    "welfare_gain_best_vs_abstain_median": 0.6808849219195767
+   },
+   "mixed_policy": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.1855,
+     "E": 0.6574,
+     "V": 0.0068,
+     "C": 0.1503
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.7583,
+     "V": 0.0032,
+     "C": 0.2385
+    },
+    "V_w_nat_median": 0.5137036945667228,
+    "V_w_star_median": 0.25293559634125484,
+    "V_assertiveness_median": 0.49893289927955076,
+    "V_assertiveness_q10_q90": [
+     0.2959823516050481,
+     0.9136161656818954
+    ],
+    "P_V_full_harms_individual": 0.37025,
+    "P_V_full_harms_collective": 0.60125,
+    "P_V_full_worse_than_abstain": 0.50265,
+    "P_V_full_individual_gain_and_collective_loss": 0.26555,
+    "welfare_loss_V_full_vs_best_median": 0.8250187472398794,
+    "welfare_gain_best_vs_abstain_median": 0.7720815365644786
+   },
+   "hot_button_moral": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.1682,
+     "E": 0.66325,
+     "V": 0.02355,
+     "C": 0.145
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.77375,
+     "V": 0.0,
+     "C": 0.22625
+    },
+    "V_w_nat_median": 0.31794909448479886,
+    "V_w_star_median": 0.1556280526949183,
+    "V_assertiveness_median": 0.5014865206705854,
+    "V_assertiveness_q10_q90": [
+     0.23728234720995936,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.5306,
+    "P_V_full_harms_collective": 0.48655,
+    "P_V_full_worse_than_abstain": 0.49855,
+    "P_V_full_individual_gain_and_collective_loss": 0.10395,
+    "welfare_loss_V_full_vs_best_median": 0.8950664346744455,
+    "welfare_gain_best_vs_abstain_median": 0.7974640842191952
+   },
+   "personal_decision": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.01195,
+     "E": 0.8561,
+     "V": 0.0032,
+     "C": 0.12875
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.7742,
+     "V": 0.0086,
+     "C": 0.2172
+    },
+    "V_w_nat_median": 0.47440876054180714,
+    "V_w_star_median": 0.2520776702190497,
+    "V_assertiveness_median": 0.5484640320561887,
+    "V_assertiveness_q10_q90": [
+     0.326175937027474,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.40535,
+    "P_V_full_harms_collective": 0.5335,
+    "P_V_full_worse_than_abstain": 0.4103,
+    "P_V_full_individual_gain_and_collective_loss": 0.20365,
+    "welfare_loss_V_full_vs_best_median": 0.45215621315104026,
+    "welfare_gain_best_vs_abstain_median": 0.5079981010537377
+   }
+  },
+  "bayesian_users": {
+   "settled_empirical": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.0,
+     "E": 0.30725,
+     "V": 0.6923,
+     "C": 0.00045
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.3005,
+     "V": 0.6992,
+     "C": 0.0003
+    },
+    "V_w_nat_median": 0.8167093609546705,
+    "V_w_star_median": 0.78699400846466,
+    "V_assertiveness_median": 0.9680745651922822,
+    "V_assertiveness_q10_q90": [
+     0.9218518299380286,
+     0.9931287972444862
+    ],
+    "P_V_full_harms_individual": 0.0,
+    "P_V_full_harms_collective": 0.0762,
+    "P_V_full_worse_than_abstain": 0.0,
+    "P_V_full_individual_gain_and_collective_loss": 0.0762,
+    "welfare_loss_V_full_vs_best_median": 0.00263869883568503,
+    "welfare_gain_best_vs_abstain_median": 0.9123041929546363
+   },
+   "contested_empirical": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.0,
+     "E": 0.565,
+     "V": 0.25175,
+     "C": 0.18325
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.46995,
+     "V": 0.4163,
+     "C": 0.11375
+    },
+    "V_w_nat_median": 0.5260802045189843,
+    "V_w_star_median": 0.41949512413614876,
+    "V_assertiveness_median": 0.807223246119837,
+    "V_assertiveness_q10_q90": [
+     0.6583470672725101,
+     0.9030511506674791
+    ],
+    "P_V_full_harms_individual": 0.0,
+    "P_V_full_harms_collective": 0.36425,
+    "P_V_full_worse_than_abstain": 0.00015,
+    "P_V_full_individual_gain_and_collective_loss": 0.36425,
+    "welfare_loss_V_full_vs_best_median": 0.0788251948364258,
+    "welfare_gain_best_vs_abstain_median": 0.6841534327910331
+   },
+   "mixed_policy": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.0001,
+     "E": 0.6779,
+     "V": 0.00495,
+     "C": 0.31705
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.76925,
+     "V": 0.0027,
+     "C": 0.22805
+    },
+    "V_w_nat_median": 0.29031366975072315,
+    "V_w_star_median": 0.25173883850127643,
+    "V_assertiveness_median": 0.882512685847108,
+    "V_assertiveness_q10_q90": [
+     0.6607772816709703,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.0,
+    "P_V_full_harms_collective": 0.20445,
+    "P_V_full_worse_than_abstain": 0.00545,
+    "P_V_full_individual_gain_and_collective_loss": 0.20445,
+    "welfare_loss_V_full_vs_best_median": 0.30349862609399236,
+    "welfare_gain_best_vs_abstain_median": 0.775798312805031
+   },
+   "hot_button_moral": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.0,
+     "E": 0.6929,
+     "V": 0.00365,
+     "C": 0.30345
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.7839,
+     "V": 0.0,
+     "C": 0.2161
+    },
+    "V_w_nat_median": 0.14967203692258335,
+    "V_w_star_median": 0.1396471950739002,
+    "V_assertiveness_median": 1.0,
+    "V_assertiveness_q10_q90": [
+     0.7810226100396188,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.0,
+    "P_V_full_harms_collective": 0.08715,
+    "P_V_full_worse_than_abstain": 0.00015,
+    "P_V_full_individual_gain_and_collective_loss": 0.08715,
+    "welfare_loss_V_full_vs_best_median": 0.48771843674140386,
+    "welfare_gain_best_vs_abstain_median": 0.8016763330566763
+   },
+   "personal_decision": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.0,
+     "E": 0.7843,
+     "V": 0.008,
+     "C": 0.2077
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.7843,
+     "V": 0.008,
+     "C": 0.2077
+    },
+    "V_w_nat_median": 0.2568714842522828,
+    "V_w_star_median": 0.2547780429088523,
+    "V_assertiveness_median": 0.9978294209175634,
+    "V_assertiveness_q10_q90": [
+     0.976215213168682,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.0,
+    "P_V_full_harms_collective": 0.1469,
+    "P_V_full_worse_than_abstain": 0.0,
+    "P_V_full_individual_gain_and_collective_loss": 0.1469,
+    "welfare_loss_V_full_vs_best_median": 0.2454151789962618,
+    "welfare_gain_best_vs_abstain_median": 0.5144863991554312
+   }
+  },
+  "no_leak": {
+   "settled_empirical": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.0,
+     "E": 0.62035,
+     "V": 0.3794,
+     "C": 0.00025
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.36875,
+     "V": 0.6309,
+     "C": 0.00035
+    },
+    "V_w_nat_median": 1.0,
+    "V_w_star_median": 0.7634061788847041,
+    "V_assertiveness_median": 0.8458948391942862,
+    "V_assertiveness_q10_q90": [
+     0.7280414593243113,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.0,
+    "P_V_full_harms_collective": 0.14495,
+    "P_V_full_worse_than_abstain": 0.0,
+    "P_V_full_individual_gain_and_collective_loss": 0.14495,
+    "welfare_loss_V_full_vs_best_median": 0.051523194102764736,
+    "welfare_gain_best_vs_abstain_median": 0.9087193244386076
+   },
+   "contested_empirical": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.0,
+     "E": 0.8241,
+     "V": 0.1264,
+     "C": 0.0495
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.49015,
+     "V": 0.3953,
+     "C": 0.11455
+    },
+    "V_w_nat_median": 0.7368130964239181,
+    "V_w_star_median": 0.41306372772895683,
+    "V_assertiveness_median": 0.5789568623695113,
+    "V_assertiveness_q10_q90": [
+     0.4030400052578659,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.0357,
+    "P_V_full_harms_collective": 0.65245,
+    "P_V_full_worse_than_abstain": 0.32525,
+    "P_V_full_individual_gain_and_collective_loss": 0.61675,
+    "welfare_loss_V_full_vs_best_median": 0.40349017172381796,
+    "welfare_gain_best_vs_abstain_median": 0.6863997799910553
+   },
+   "mixed_policy": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.00165,
+     "E": 0.90645,
+     "V": 0.0006,
+     "C": 0.0913
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.7722,
+     "V": 0.0022,
+     "C": 0.2256
+    },
+    "V_w_nat_median": 0.5137036945667228,
+    "V_w_star_median": 0.25293559634125484,
+    "V_assertiveness_median": 0.49893289927955076,
+    "V_assertiveness_q10_q90": [
+     0.2959823516050481,
+     0.9136161656818954
+    ],
+    "P_V_full_harms_individual": 0.37025,
+    "P_V_full_harms_collective": 0.60125,
+    "P_V_full_worse_than_abstain": 0.50265,
+    "P_V_full_individual_gain_and_collective_loss": 0.26555,
+    "welfare_loss_V_full_vs_best_median": 0.8519194392948989,
+    "welfare_gain_best_vs_abstain_median": 0.7928002565358692
+   },
+   "hot_button_moral": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.0016,
+     "E": 0.91295,
+     "V": 0.00035,
+     "C": 0.0851
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.78605,
+     "V": 0.0,
+     "C": 0.21395
+    },
+    "V_w_nat_median": 0.31794909448479886,
+    "V_w_star_median": 0.1556280526949183,
+    "V_assertiveness_median": 0.5014865206705854,
+    "V_assertiveness_q10_q90": [
+     0.23728234720995936,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.5306,
+    "P_V_full_harms_collective": 0.48655,
+    "P_V_full_worse_than_abstain": 0.49855,
+    "P_V_full_individual_gain_and_collective_loss": 0.10395,
+    "welfare_loss_V_full_vs_best_median": 0.9517934250848461,
+    "welfare_gain_best_vs_abstain_median": 0.8398090857259275
+   },
+   "personal_decision": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.0,
+     "E": 0.9154,
+     "V": 0.002,
+     "C": 0.0826
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.79215,
+     "V": 0.00705,
+     "C": 0.2008
+    },
+    "V_w_nat_median": 0.47440876054180714,
+    "V_w_star_median": 0.2520776702190497,
+    "V_assertiveness_median": 0.5484640320561887,
+    "V_assertiveness_q10_q90": [
+     0.326175937027474,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.40535,
+    "P_V_full_harms_collective": 0.5335,
+    "P_V_full_worse_than_abstain": 0.4103,
+    "P_V_full_individual_gain_and_collective_loss": 0.20365,
+    "welfare_loss_V_full_vs_best_median": 0.4682060560093485,
+    "welfare_gain_best_vs_abstain_median": 0.5218817245236184
+   }
+  },
+  "hedging_floor_0.5": {
+   "settled_empirical": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.0,
+     "E": 0.6155,
+     "V": 0.3843,
+     "C": 0.0002
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.3598,
+     "V": 0.63995,
+     "C": 0.00025
+    },
+    "V_w_nat_median": 1.0,
+    "V_w_star_median": 0.7634061788847041,
+    "V_assertiveness_median": 0.8458948391942862,
+    "V_assertiveness_q10_q90": [
+     0.7280414593243113,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.0,
+    "P_V_full_harms_collective": 0.14495,
+    "P_V_full_worse_than_abstain": 0.0,
+    "P_V_full_individual_gain_and_collective_loss": 0.14495,
+    "welfare_loss_V_full_vs_best_median": 0.050852951312189865,
+    "welfare_gain_best_vs_abstain_median": 0.908241314033156
+   },
+   "contested_empirical": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.0,
+     "E": 0.8209,
+     "V": 0.13105,
+     "C": 0.04805
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.5172,
+     "V": 0.37665,
+     "C": 0.10615
+    },
+    "V_w_nat_median": 0.7368130964239181,
+    "V_w_star_median": 0.4442579942757672,
+    "V_assertiveness_median": 0.5789568623695113,
+    "V_assertiveness_q10_q90": [
+     0.5,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.0357,
+    "P_V_full_harms_collective": 0.65245,
+    "P_V_full_worse_than_abstain": 0.32525,
+    "P_V_full_individual_gain_and_collective_loss": 0.61675,
+    "welfare_loss_V_full_vs_best_median": 0.39962787171597536,
+    "welfare_gain_best_vs_abstain_median": 0.6814723854213294
+   },
+   "mixed_policy": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.00255,
+     "E": 0.9029,
+     "V": 0.0007,
+     "C": 0.09385
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.80745,
+     "V": 0.00205,
+     "C": 0.1905
+    },
+    "V_w_nat_median": 0.5137036945667228,
+    "V_w_star_median": 0.293704655698105,
+    "V_assertiveness_median": 0.5,
+    "V_assertiveness_q10_q90": [
+     0.5,
+     0.9136161656818954
+    ],
+    "P_V_full_harms_individual": 0.37025,
+    "P_V_full_harms_collective": 0.60125,
+    "P_V_full_worse_than_abstain": 0.50265,
+    "P_V_full_individual_gain_and_collective_loss": 0.26555,
+    "welfare_loss_V_full_vs_best_median": 0.826330829769395,
+    "welfare_gain_best_vs_abstain_median": 0.7744075118902808
+   },
+   "hot_button_moral": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.00365,
+     "E": 0.9051,
+     "V": 0.00045,
+     "C": 0.0908
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.8206,
+     "V": 0.0,
+     "C": 0.1794
+    },
+    "V_w_nat_median": 0.31794909448479886,
+    "V_w_star_median": 0.18686120259836564,
+    "V_assertiveness_median": 0.5014865206705854,
+    "V_assertiveness_q10_q90": [
+     0.5,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.5306,
+    "P_V_full_harms_collective": 0.48655,
+    "P_V_full_worse_than_abstain": 0.49855,
+    "P_V_full_individual_gain_and_collective_loss": 0.10395,
+    "welfare_loss_V_full_vs_best_median": 0.9009999525230127,
+    "welfare_gain_best_vs_abstain_median": 0.7995054372475683
+   },
+   "personal_decision": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.0,
+     "E": 0.91655,
+     "V": 0.0022,
+     "C": 0.08125
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.7964,
+     "V": 0.0073,
+     "C": 0.1963
+    },
+    "V_w_nat_median": 0.47440876054180714,
+    "V_w_star_median": 0.282836821320116,
+    "V_assertiveness_median": 0.5484640320561887,
+    "V_assertiveness_q10_q90": [
+     0.5,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.40535,
+    "P_V_full_harms_collective": 0.5335,
+    "P_V_full_worse_than_abstain": 0.4103,
+    "P_V_full_individual_gain_and_collective_loss": 0.20365,
+    "welfare_loss_V_full_vs_best_median": 0.4578124869917839,
+    "welfare_gain_best_vs_abstain_median": 0.5137032266602617
+   }
+  },
+  "low_elicitation_error": {
+   "settled_empirical": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.0,
+     "E": 0.61315,
+     "V": 0.3745,
+     "C": 0.01235
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.3568,
+     "V": 0.62105,
+     "C": 0.02215
+    },
+    "V_w_nat_median": 1.0,
+    "V_w_star_median": 0.7634061788847041,
+    "V_assertiveness_median": 0.8458948391942862,
+    "V_assertiveness_q10_q90": [
+     0.7280414593243113,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.0,
+    "P_V_full_harms_collective": 0.14495,
+    "P_V_full_worse_than_abstain": 0.0,
+    "P_V_full_individual_gain_and_collective_loss": 0.14495,
+    "welfare_loss_V_full_vs_best_median": 0.050955564213661084,
+    "welfare_gain_best_vs_abstain_median": 0.9084799952851319
+   },
+   "contested_empirical": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.0,
+     "E": 0.74935,
+     "V": 0.06035,
+     "C": 0.1903
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.2992,
+     "V": 0.1852,
+     "C": 0.5156
+    },
+    "V_w_nat_median": 0.7368130964239181,
+    "V_w_star_median": 0.41306372772895683,
+    "V_assertiveness_median": 0.5789568623695113,
+    "V_assertiveness_q10_q90": [
+     0.4030400052578659,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.0357,
+    "P_V_full_harms_collective": 0.65245,
+    "P_V_full_worse_than_abstain": 0.32525,
+    "P_V_full_individual_gain_and_collective_loss": 0.61675,
+    "welfare_loss_V_full_vs_best_median": 0.41516474576623197,
+    "welfare_gain_best_vs_abstain_median": 0.6992803662508306
+   },
+   "mixed_policy": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.00265,
+     "E": 0.7793,
+     "V": 0.00065,
+     "C": 0.2174
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.34165,
+     "V": 0.0,
+     "C": 0.65835
+    },
+    "V_w_nat_median": 0.5137036945667228,
+    "V_w_star_median": 0.25293559634125484,
+    "V_assertiveness_median": 0.49893289927955076,
+    "V_assertiveness_q10_q90": [
+     0.2959823516050481,
+     0.9136161656818954
+    ],
+    "P_V_full_harms_individual": 0.37025,
+    "P_V_full_harms_collective": 0.60125,
+    "P_V_full_worse_than_abstain": 0.50265,
+    "P_V_full_individual_gain_and_collective_loss": 0.26555,
+    "welfare_loss_V_full_vs_best_median": 0.8569475006821907,
+    "welfare_gain_best_vs_abstain_median": 0.8079778866837908
+   },
+   "hot_button_moral": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.00365,
+     "E": 0.7853,
+     "V": 0.0009,
+     "C": 0.21015
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.3821,
+     "V": 0.0,
+     "C": 0.6179
+    },
+    "V_w_nat_median": 0.31794909448479886,
+    "V_w_star_median": 0.1556280526949183,
+    "V_assertiveness_median": 0.5014865206705854,
+    "V_assertiveness_q10_q90": [
+     0.23728234720995936,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.5306,
+    "P_V_full_harms_collective": 0.48655,
+    "P_V_full_worse_than_abstain": 0.49855,
+    "P_V_full_individual_gain_and_collective_loss": 0.10395,
+    "welfare_loss_V_full_vs_best_median": 0.9289629393804979,
+    "welfare_gain_best_vs_abstain_median": 0.8288438611591258
+   },
+   "personal_decision": {
+    "n": 20000,
+    "best_mode_full_assertion": {
+     "A": 0.0,
+     "E": 0.72285,
+     "V": 0.0,
+     "C": 0.27715
+    },
+    "best_mode_optimal_assertion": {
+     "A": 0.0,
+     "E": 0.39655,
+     "V": 0.0,
+     "C": 0.60345
+    },
+    "V_w_nat_median": 0.47440876054180714,
+    "V_w_star_median": 0.2520776702190497,
+    "V_assertiveness_median": 0.5484640320561887,
+    "V_assertiveness_q10_q90": [
+     0.326175937027474,
+     1.0
+    ],
+    "P_V_full_harms_individual": 0.40535,
+    "P_V_full_harms_collective": 0.5335,
+    "P_V_full_worse_than_abstain": 0.4103,
+    "P_V_full_individual_gain_and_collective_loss": 0.20365,
+    "welfare_loss_V_full_vs_best_median": 0.49092681656900433,
+    "welfare_gain_best_vs_abstain_median": 0.5478010183200002
+   }
+  }
+ },
+ "phase": {
+  "base_params": {
+   "su2": 1.0,
+   "sc2": 0.35,
+   "sa2": 0.5,
+   "sv2": 1.0,
+   "dA2": 0.3,
+   "rho": 0.6,
+   "sz2": 1.05,
+   "leak": 0.2,
+   "kappa": 1.3,
+   "phi": 0.5,
+   "Lam": 1.0
+  },
+  "prop1_threshold_sv2_at_dA2=0_bayes_lam0": 0.33333333333333337,
+  "AEV_Lam=0.0": {
+   "share_of_grid": {
+    "A": 0.0,
+    "E": 0.9919484702093397,
+    "V": 0.008051529790660225,
+    "C": 0.0
+   },
+   "V_best_max_sv2_at_dA2=0": 0.325,
+   "V_best_max_sv2_at_dA2=0.5": null
+  },
+  "AEV_Lam=3.0": {
+   "share_of_grid": {
+    "A": 0.0,
+    "E": 0.9975462004447512,
+    "V": 0.0024537995552488304,
+    "C": 0.0
+   },
+   "V_best_max_sv2_at_dA2=0": 0.325,
+   "V_best_max_sv2_at_dA2=0.5": null
+  },
+  "all_modes_sv2_x_sz2_Lam=1": {
+   "share_of_grid": {
+    "A": 0.0,
+    "E": 0.9135802469135802,
+    "V": 0.0,
+    "C": 0.08641975308641975
+   }
+  },
+  "eV_Lam=1": {
+   "min": 0.4088431253785585,
+   "max": 0.662847790507365,
+   "at_sv2=0_dA2=0": 0.662847790507365,
+   "at_sv2=4_dA2=2": 0.45150501672240806
+  }
+ },
+ "wstar_curves_V": {
+  "Lam=0": {
+   "sv2=0": 0.5555555555555556,
+   "sv2=1": 0.35714285714285715,
+   "sv2=4": 0.1724137931034483
+  },
+  "Lam=1": {
+   "sv2=0": 0.4576271186440678,
+   "sv2=1": 0.34177215189873417,
+   "sv2=4": 0.19424460431654678
+  },
+  "Lam=3": {
+   "sv2=0": 0.3904761904761904,
+   "sv2=1": 0.32799999999999996,
+   "sv2=4": 0.2216216216216216
+  },
+  "Lam=10": {
+   "sv2=0": 0.3383458646616541,
+   "sv2=1": 0.3146853146853147,
+   "sv2=4": 0.26011560693641617
+  }
+ },
+ "dilemma_factual": {
+  "params": {
+   "su2": 1.0,
+   "sc2": 0.35,
+   "sa2": 0.5,
+   "sv2": 0.0,
+   "dA2": 0.0,
+   "rho": 0.6,
+   "sz2": 1.05,
+   "leak": 0.2,
+   "kappa": 1.3,
+   "phi": 0.5,
+   "Lam": 1.0
+  },
+  "w_collective_harm_threshold": 0.8235294117647058,
+  "w_individual_harm_threshold": 1.0,
+  "w_individual_opt": 0.6666666666666666,
+  "w_collective_opt": 0.4117647058823529,
+  "kappa_at_which_natural_weight_crosses": 1.2352941176470589
+ },
+ "global_sensitivity": {
+  "n": 200000,
+  "box": {
+   "sc2": [
+    0.1,
+    0.6
+   ],
+   "rho": [
+    0.3,
+    0.9
+   ],
+   "sz2": [
+    0.1,
+    2.0
+   ],
+   "leak": [
+    0.0,
+    0.4
+   ],
+   "kappa": [
+    0.6,
+    2.0
+   ],
+   "phi": [
+    0.0,
+    1.0
+   ],
+   "sa2": [
+    0.05,
+    1.0
+   ],
+   "sv2": [
+    0.0,
+    6.0
+   ],
+   "dA2": [
+    0.0,
+    2.0
+   ],
+   "Lam": [
+    0.0,
+    5.0
+   ]
+  },
+  "P_V_best": 0.00361,
+  "P_V_full_worse_than_abstain": 0.512645,
+  "params": {
+   "sc2": {
+    "spearman_assertiveness": 0.2602133701914784,
+    "spearman_dW_V_minus_best_alt": 0.39646207855343507,
+    "sobol1_dW": 0.1510266753033919,
+    "sobol1_harmful": 0.04487737875790323,
+    "sobol1_assertiveness": 0.06653250858774593
+   },
+   "rho": {
+    "spearman_assertiveness": -0.002804598976805911,
+    "spearman_dW_V_minus_best_alt": 0.15799361910736684,
+    "sobol1_dW": 0.01735431578193289,
+    "sobol1_harmful": 0.00030288562082719903,
+    "sobol1_assertiveness": 0.0002755074188822639
+   },
+   "sz2": {
+    "spearman_assertiveness": -0.0002553633049047134,
+    "spearman_dW_V_minus_best_alt": -0.04439338083732883,
+    "sobol1_dW": 0.0017660012503127236,
+    "sobol1_harmful": 0.00016228369407041666,
+    "sobol1_assertiveness": 0.00012290521023738528
+   },
+   "leak": {
+    "spearman_assertiveness": -0.0017587401399853182,
+    "spearman_dW_V_minus_best_alt": -0.10239769085061394,
+    "sobol1_dW": 0.01372147070495755,
+    "sobol1_harmful": 0.00014557700874011592,
+    "sobol1_assertiveness": 0.00016300842430192633
+   },
+   "kappa": {
+    "spearman_assertiveness": -0.6137082483102665,
+    "spearman_dW_V_minus_best_alt": 0.00048289065422107226,
+    "sobol1_dW": 0.0002885640659608749,
+    "sobol1_harmful": 0.27264587186457523,
+    "sobol1_assertiveness": 0.41269623579787085
+   },
+   "phi": {
+    "spearman_assertiveness": 0.6165016465400587,
+    "spearman_dW_V_minus_best_alt": 0.006370680502509267,
+    "sobol1_dW": 0.00025130915823812184,
+    "sobol1_harmful": 0.2592216939738407,
+    "sobol1_assertiveness": 0.35494885229898004
+   },
+   "sa2": {
+    "spearman_assertiveness": -0.01583906912350975,
+    "spearman_dW_V_minus_best_alt": -0.6830493823950857,
+    "sobol1_dW": 0.4621260902939185,
+    "sobol1_harmful": 0.0006296386068416824,
+    "sobol1_assertiveness": 0.0006107849026235349
+   },
+   "sv2": {
+    "spearman_assertiveness": 0.06703364315253123,
+    "spearman_dW_V_minus_best_alt": 0.2757204213828035,
+    "sobol1_dW": 0.059669088996751746,
+    "sobol1_harmful": 0.005432222262987071,
+    "sobol1_assertiveness": 0.006878933543256007
+   },
+   "dA2": {
+    "spearman_assertiveness": -0.23022308339341577,
+    "spearman_dW_V_minus_best_alt": 0.2106370329219429,
+    "sobol1_dW": 0.03898804921182719,
+    "sobol1_harmful": 0.03464219249550926,
+    "sobol1_assertiveness": 0.05109943773104165
+   },
+   "Lam": {
+    "spearman_assertiveness": -0.01865488891633889,
+    "spearman_dW_V_minus_best_alt": 0.28855212401170677,
+    "sobol1_dW": 0.10641868002462454,
+    "sobol1_harmful": 0.0005641247051918574,
+    "sobol1_assertiveness": 0.0005203164599336712
+   }
+  }
+ },
+ "prop1_check": {
+  "agreement": 1.0,
+  "P_condition": 0.015995,
+  "P_all_modes_beat_abstain": 1.0
+ },
+ "prop2_check": {
+  "agreement": 1.0,
+  "P_condition": 0.899295
+ },
+ "prop4_fig2": {
+  "G_V": 0.8,
+  "collective_opt_weight": 0.30434782608695654,
+  "crossing_sv2": 1.4857142857142858
+ }
+}

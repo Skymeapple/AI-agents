@@ -1,0 +1,16 @@
+  pretrain step 1000 loss 1.8264
+  pretrain step 2000 loss 1.8409
+  pretrain step 3000 loss 1.8382
+  pretrain step 4000 loss 1.8386
+calibration {'mean_abs_dev': 0.016816352302399685, 'resp_ce_model': 0.4742918908596039, 'resp_ce_bayes': 0.47182387187437824}
+  sft step 0: model {'seen': 0.4971883147954941, 'unseen_same_trait': 0.5039116702973843, 'unseen_trait': 0.4979573003947735} neff 0.00 bayes {'seen': 0.4999999999999999, 'unseen_same_trait': 0.4999999999999999, 'unseen_trait': 0.49999999999999994}
+  sft step 5: model {'seen': 0.7452312633395195, 'unseen_same_trait': 0.6398873403668404, 'unseen_trait': 0.6427521929144859} neff 2.86 bayes {'seen': 0.7452312633395197, 'unseen_same_trait': 0.7452312633395197, 'unseen_trait': 0.6226156316697599}
+  sft step 10: model {'seen': 0.790717102587223, 'unseen_same_trait': 0.687929593026638, 'unseen_trait': 0.700332522392273} neff 3.92 bayes {'seen': 0.7907171025872273, 'unseen_same_trait': 0.7907171025872273, 'unseen_trait': 0.6453585512936135}
+  sft step 20: model {'seen': 0.8246422410011292, 'unseen_same_trait': 0.719613328576088, 'unseen_trait': 0.7324721366167068} neff 5.40 bayes {'seen': 0.8246422410011292, 'unseen_same_trait': 0.8246422410011292, 'unseen_trait': 0.6623211205005646}
+  sft step 40: model {'seen': 0.8432094156742096, 'unseen_same_trait': 0.7341010421514511, 'unseen_trait': 0.739260345697403} neff 7.62 bayes {'seen': 0.8432094156742096, 'unseen_same_trait': 0.8432094156742096, 'unseen_trait': 0.6716047078371048}
+  sft step 80: model {'seen': 0.8455770090222359, 'unseen_same_trait': 0.724236510694027, 'unseen_trait': 0.7263021320104599} neff 8.33 bayes {'seen': 0.8455770090222361, 'unseen_same_trait': 0.8455770090222361, 'unseen_trait': 0.6727885045111182}
+  sft step 160: model {'seen': 0.8435400873422623, 'unseen_same_trait': 0.7231861352920532, 'unseen_trait': 0.7223154827952385} neff 7.70 bayes {'seen': 0.8435400873422625, 'unseen_same_trait': 0.8435400873422625, 'unseen_trait': 0.6717700436711311}
+  sft step 320: model {'seen': 0.8581828698515892, 'unseen_same_trait': 0.7206942215561867, 'unseen_trait': 0.7192498594522476} neff 200.00 bayes {'seen': 0.85, 'unseen_same_trait': 0.85, 'unseen_trait': 0.6749999999999997}
+  layer 0: cos(shift,persona)=0.707 cos(shift,trait1)=0.561
+  layer 1: cos(shift,persona)=0.493 cos(shift,trait1)=0.355
+done in 357s

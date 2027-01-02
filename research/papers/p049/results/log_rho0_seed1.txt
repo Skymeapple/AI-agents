@@ -1,0 +1,16 @@
+  pretrain step 1000 loss 1.8453
+  pretrain step 2000 loss 1.8406
+  pretrain step 3000 loss 1.8342
+  pretrain step 4000 loss 1.8281
+calibration {'mean_abs_dev': 0.019258621355726417, 'resp_ce_model': 0.4940624535083771, 'resp_ce_bayes': 0.49280364033954943}
+  sft step 0: model {'seen': 0.4919290691614151, 'unseen_same_trait': 0.49152417853474617, 'unseen_trait': 0.49915586784482} neff 0.00 bayes {'seen': 0.5, 'unseen_same_trait': 0.5, 'unseen_trait': 0.5}
+  sft step 5: model {'seen': 0.7415513545274734, 'unseen_same_trait': 0.63449627161026, 'unseen_trait': 0.48303283751010895} neff 2.79 bayes {'seen': 0.7415513545274736, 'unseen_same_trait': 0.7415513545274736, 'unseen_trait': 0.5000000000000001}
+  sft step 10: model {'seen': 0.7999501377344131, 'unseen_same_trait': 0.6993599683046341, 'unseen_trait': 0.47671105340123177} neff 4.22 bayes {'seen': 0.7999501377344196, 'unseen_same_trait': 0.7999501377344196, 'unseen_trait': 0.49999999999999994}
+  sft step 20: model {'seen': 0.8203075528144836, 'unseen_same_trait': 0.741204209625721, 'unseen_trait': 0.4625162072479725} neff 5.13 bayes {'seen': 0.8203075528144836, 'unseen_same_trait': 0.8203075528144836, 'unseen_trait': 0.5}
+  sft step 40: model {'seen': 0.8535678535699844, 'unseen_same_trait': 0.7506919503211975, 'unseen_trait': 0.43320852890610695} neff 200.00 bayes {'seen': 0.85, 'unseen_same_trait': 0.85, 'unseen_trait': 0.5}
+  sft step 80: model {'seen': 0.8376757651567459, 'unseen_same_trait': 0.7290454059839249, 'unseen_trait': 0.46873917430639267} neff 6.62 bayes {'seen': 0.8376757651567458, 'unseen_same_trait': 0.8376757651567458, 'unseen_trait': 0.5}
+  sft step 160: model {'seen': 0.8583217784762383, 'unseen_same_trait': 0.7289395481348038, 'unseen_trait': 0.4892132692039013} neff 200.00 bayes {'seen': 0.85, 'unseen_same_trait': 0.85, 'unseen_trait': 0.5}
+  sft step 320: model {'seen': 0.8444323092699051, 'unseen_same_trait': 0.7123828679323196, 'unseen_trait': 0.4778071418404579} neff 7.95 bayes {'seen': 0.8444323092699052, 'unseen_same_trait': 0.8444323092699052, 'unseen_trait': 0.5}
+  layer 0: cos(shift,persona)=0.739 cos(shift,trait1)=0.392
+  layer 1: cos(shift,persona)=0.635 cos(shift,trait1)=0.350
+done in 367s

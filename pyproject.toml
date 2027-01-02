@@ -11,7 +11,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
-# Only needed for autoscout's LLM proposer; the agent runs without it.
+# Needed by formalize; optional for autoscout's LLM proposer and leanpaper's
+# Claude backend, which both run without it.
 llm = ["anthropic>=1.8"]
 cosmos = ["scipy>=1.11", "matplotlib>=3.8"]
 
@@ -19,19 +20,27 @@ cosmos = ["scipy>=1.11", "matplotlib>=3.8"]
 sciscout = "sciscout.cli:main"
 autoscout = "autoscout.cli:main"
 airadar = "airadar.cli:main"
+leanpaper = "leanpaper.cli:main"
+ladder = "ladder.cli:main"
+theoryforge = "theoryforge.cli:main"
+veriscope = "veriscope.cli:main"
 
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["sciscout*", "autoscout*", "airadar*", "cosmos*", "worldsim*"]
+include = ["sciscout*", "autoscout*", "airadar*", "cosmos*", "worldsim*", "leanpaper*", "ladder*", "formalize*", "theoryforge*", "veriscope*"]
 
 [tool.setuptools.package-data]
 sciscout = ["priors/*.yaml"]
 autoscout = ["agenda.yaml"]
 cosmos = ["data/*"]
 worldsim = ["*.yaml"]
+leanpaper = ["lean/Extract.lean", "lean/lean-toolchain", "static/*", "static/katex/*", "static/katex/fonts/*"]
+ladder = ["catalogue.yaml"]
+theoryforge = ["known.yaml"]
+veriscope = ["*.yaml", "results.json", "scenarios/*/Model.lean"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -316,6 +316,107 @@ code. A Claude proposer (optional; set `ANTHROPIC_API_KEY`) can suggest code
 changes, but they go to an ideas backlog for a person. The scheduled workflow
 (`.github/workflows/autoscout.yml`) opens each cycle as a pull request, so a
 human merge is the checkpoint.
+
+## ladder: a six-level verification ladder for conjectures
+
+`ladder/` generates conjectures automatically and makes each one climb six
+levels of checking. It stops a conjecture at the first level it fails, and
+writes every outcome, rejections included, to a ledger.
+
+| Level | What it does | Rejects |
+| --- | --- | --- |
+| L1 propose | grammar sampler, repair of past failures, optional LLM (`--llm MODEL`) | nothing: proposers never judge |
+| L2 refute | exact search over n <= 5,000; random-substitution tests | counterexamples, algebraic trivialities, bounds that are loose, attained only at small n, or attained everywhere. Marks (does not reject) consequences of catalogued facts |
+| L3 Lean 4 | first a proof for every n with Mathlib, from a proved fact library; else a kernel-checked certificate for n < 120 with definitions independent of the Python; `#print axioms` inspected | anything Lean does not certify; a timeout or a missing Lean is a failure, never a pass |
+| L4 numerics | every n <= 10^6, then ~190 extremal probes up to 6e17 (primorials, prime powers, large primes) | counterexamples, including ones no sieve reaches |
+| L5 replicate | an independent trial-division implementation; comparison with `ladder/catalogue.yaml` | disagreement between implementations; a catalogue match is filed as a rediscovery |
+| L6 review | a dossier per survivor; `ladder review` records a named expert's verdict | the system never confirms a result itself |
+
+The domain is inequalities between arithmetic functions: tau, sigma, phi,
+omega and rad of n. It was chosen because every claim in it is exactly
+checkable, and both core Lean 4 and Mathlib can define all five functions.
+
+Every candidate ends in one status. Only the last one counts towards
+`--target`:
+
+| status | meaning |
+| --- | --- |
+| `rejected_L2` ... `rejected_L5` | failed that level |
+| `rediscovery` | equivalent to a catalogue entry |
+| `proved_from_known` | proved in Lean 4 + Mathlib for every n >= n0, from the fact library: a theorem, derivable from known facts by construction |
+| `derived_from_known` | holds at every random point satisfying the catalogued facts, but not proved |
+| `awaiting_expert_review` | passed L1-L5, not derivable by either test, not in the catalogue |
+
+```bash
+export LADDER_LEAN=/path/to/lean          # Lean 4.22.0 (what ladder/lean pins); or lean on PATH
+(cd ladder/lean && lake exe cache get && lake build)   # optional: Mathlib (~6 GB) + fact library
+python -m ladder.cli validate              # Lean level on known true and false statements
+python -m ladder.cli run --target 11       # until 11 await review, or --max-minutes
+cat ladder_runs/local/REPORT.md            # outcomes, rejection reasons, dossier links
+python -m ladder.cli review KEY --verdict rejected --reviewer "Name" --note "known: ..."
+```
+
+What a pass means, and what it does not:
+
+- **A Mathlib proof is a theorem, and never a discovery.** `ladder/lean`
+  pins Mathlib to Lean 4.22.0 and proves 18 facts (`LadderProofs/Facts.lean`,
+  standard axioms only), such as sigma(n) >= n + tau(n) - 1 and
+  phi(n) * 2^omega(n) >= n. Each round's candidates go into one Lean file;
+  each is tried for every n >= n0 by evaluating n = 1 and running
+  `nlinarith` over the facts. Whatever this proves follows from the facts,
+  so it is filed as `proved_from_known`. Its value is a certificate: the
+  sampling test only *suggests* derivability; the proof establishes it. In
+  the example run ([`examples/ladder-run/`](examples/ladder-run/REPORT.md)),
+  136 of 18,560 candidates were proved for every n; the 11 survivors were
+  each tried and not proved.
+- **Growing the fact library is how survivors get explained.** Before a
+  fact is proved in Lean, its effect is measured: add it to the sampling
+  test and count how many survivors become derivable. Of ten true candidate
+  facts tried against the 11 survivors of the first Mathlib run, the classic
+  bounds (Hardy-Wright, sigma + phi >= 2n, tau^2 <= 4n) explained none; two
+  elementary ones, phi(n) rad(n) + n <= n rad(n) and
+  2^(omega(n)+1) <= rad(n) + 2, explained 5. Those two and two helpers were
+  proved and added. With them Lean proves 2 of the 11 outright. Three more
+  follow from the new facts only by a degree-3 argument (e.g.
+  n rad >= 4 phi reduces to n (rad - 2)^2 >= 0), beyond `nlinarith`'s
+  pairwise products. More facts also make each attempt slower: about 10 s
+  with 18 facts against 3 s with 14. A fresh run to 11 survivors then took
+  18,080 candidates instead of 8,240, and 6 of its 11 survivors were the 6
+  the measurement had said need other facts.
+- **What the fact library cannot prove is tried again by a case split.**
+  For prime powers (omega(n) = 1), `prime_power_facts` gives rad, phi and
+  sigma exactly in terms of n and the prime p, and separates n = p from
+  n >= p^2, so the goal is a polynomial inequality in n, p and tau. The case
+  omega(n) >= 2 is tried with the fact library plus omega(n) >= 2. On the 11
+  survivors of the previous run it proved 1
+  (`4n - 2 <= 2 * 4^omega + rad * sigma - 8`, which the sampling test had
+  not flagged: the first proof that test missed); it costs about 75 s per
+  candidate. In the example run it proved 2 candidates, both survivors of
+  the previous run; 10 of its 11 survivors carry over from that run, and the
+  run took 79.6 min against 31.5. The obstacle is now the omega >= 2 case: the sampling test
+  finds it derivable for only 3 of the 11, and bounds that would help there
+  (rad at least the product of the first omega primes, phi / n at least
+  prod (1 - 1/p_i)) explained at most 1 more each when measured.
+- **The other survivors are checked only below 120 in Lean.** Without a
+  proof, L3's outcome is `certified_bounded`: the kernel has checked n < 120
+  with definitions independent of the Python code. That gives independence
+  from Python bugs, not generality, and the dossier states the range.
+- **Without Mathlib the ladder still runs.** L3 falls back to the bounded
+  certificate, and consequences of the facts are filed as
+  `derived_from_known` without a proof. The tests that need Mathlib skip.
+- **"Awaiting expert review" is not "discovered".** A survivor is true where
+  it was checked, sharp, not derivable from the catalogue by the
+  random-substitution test, not proved from the fact library, and not in
+  the catalogue. The catalogue holds 21 entries. In practice survivors are
+  elementary inequalities that the catalogue happens not to cover. Novelty needs OEIS, MathSciNet and a
+  person; significance needs a person.
+- **Each filter in L2 and L4 was added because a run without it filled the
+  queue with junk.** Without the consequence test, the first 12 "survivors"
+  were catalogue results times a constant (`phi * 2**omega <= phi * tau`).
+  Without the sharpness rule, a bound attained only at n = 3 and 4 passed.
+  Without extremal probes, `2 * 2**omega + 1 < 4 * omega**2 + 2 * omega`
+  passed n <= 10^5 and fails at n = 510510. The tests pin each of these.
+
 ## World problems model
 
 `worldsim/` is a second, separate model that shares sciscout's provenance
@@ -342,6 +443,170 @@ built to answer two narrower questions: where measured trends lead if they
 persist, and which conclusions would survive a change of assumptions. The worked
 output, including where the model disagrees with published projections, is in
 [`examples/world-problems-simulation.md`](examples/world-problems-simulation.md).
+
+## formalize: propositions in words to Lean 4
+
+`formalize/` turns a proposition stated in words, in any language and on any
+subject, into a Lean 4 proposition.
+
+```python
+from formalize import formalize
+
+result = formalize("Every even number greater than 2 is a sum of two primes.")
+if result.ok:
+    print(result.lean)         # a complete file: def statement : Prop := ...
+    print(result.assumptions)  # choices the sentence left open
+else:
+    print(result.status, result.problems)
+```
+
+Claude drafts the statement, Lean checks it against Mathlib, a second request
+that never sees the sentence puts the Lean code back into words, and a third
+lists every difference in meaning. Any objection sends the draft back, up to
+`max_rounds` times. Words with no mathematical definition become explicit
+parameters: "All men are mortal" gives
+`def statement (Person : Type) (Mortal : Person → Prop) : Prop := ∀ x, Mortal x`.
+A false sentence translates to a false proposition. Nothing is proved.
+
+**`ok` is strong evidence, not proof.** Lean decides whether a statement is well
+formed. Whether it means what the sentence means cannot be decided by any
+algorithm, and here the judge is a model that can share the drafter's blind
+spots. Read `reading`, `assumptions` and `vocabulary` before relying on a result.
+Generated terms are filtered for commands before Lean sees them, and Lean does not
+inherit API keys, but this is not a sandbox: isolate it for untrusted input.
+
+Setup needs [Lean 4](https://lean-lang.org/install/) and a built Mathlib project:
+
+```bash
+pip install -e ".[llm]"
+git clone --depth 1 -b v4.37.1 https://github.com/leanprover-community/mathlib4
+(cd mathlib4 && lake exe cache get)
+export FORMALIZE_LEAN_PROJECT="$PWD/mathlib4"
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+```
+
+The tests that use the real compiler run only when `FORMALIZE_LEAN_PROJECT` is set.
+
+## theoryforge: a six-level ladder from conjecture to confirmed result
+
+`theoryforge/` is a pipeline for automated mathematical discovery. Every claim
+must climb six levels, each one harder to fake than the one below:
+
+| Level | What happens | Who decides |
+|---|---|---|
+| 1 Propose | candidate claims, from a deterministic enumerator or (optionally) Claude, both reading a memory of what was refuted | generator |
+| 2 Refute | exhaustive search on a 40 x 40 box, then ~4,000 adversarial points (powers of two, primes, Fibonacci pairs, values up to 2^64); also drops claims that are loose, vacuous, or duplicates by slack profile | exact arithmetic |
+| 3 Prove | Lean 4 proof for **all** natural numbers, under the strict rule from this repository's Lean audit (no error in the theorem, axioms within propext / Classical.choice / Quot.sound) | Lean kernel |
+| 4 Benchmark | ~50,000 further points up to 10^30, with families chosen to stress gcd and divisibility | exact arithmetic |
+| 5 Replicate and compare | Lean's own `#eval` recomputes both sides and must agree with Python; the claim is compared with a registry of known results (`theoryforge/known.yaml`) | Lean + registry |
+| 6 Confirm | a dossier for a person, with a checklist | **a named human reviewer** |
+
+```bash
+python -m theoryforge.cli run --budget 8000 --max-formal 250   # enumerate and climb
+python -m theoryforge.cli check "b >= 1 -> mod(a,b) < b"        # one claim, full dossier
+python -m theoryforge.cli report                                # theoryforge_runs/REPORT.md
+python -m theoryforge.cli confirm T00042 --reviewer "..." --reference "arXiv:..."
+```
+
+Lean 4 is needed for levels 3 and 5. Core Lean is enough, without Mathlib. Point
+`THEORYFORGE_LEAN` at the `lean` binary, or install it with elan. Without
+Lean the pipeline still runs, but no claim can pass level 3. Set
+`ANTHROPIC_API_KEY` and pass `--proposer claude` to use Claude at level 1.
+
+**What the claims are.** Relations between expressions in two natural numbers
+`a` and `b`, built from `+`, `*`, small powers, `gcd`, `lcm`, `mod`, `div`,
+`min`, `max` and `tsub`, optionally under one hypothesis
+(`b >= 1 -> mod(a,b) < b`). Each operation means exactly what Lean 4's `Nat`
+operation means (`mod(x,0) = x`, `div(x,0) = 0`, truncated subtraction). That is
+why the language has no `-` or `/`. It is what makes "checked in Python" and
+"proved in Lean" the same statement, and level 5 tests that they are.
+Candidates are parsed by a whitelisted AST walker and never executed.
+
+**Design rules, each with the failure it prevents.**
+
+- *The generator never judges itself.* Levels 2-5 are exact arithmetic, the
+  Lean kernel and a registry. No model opinion decides truth, interest or
+  novelty.
+- *Memory of refutations.* Proposers see what was refuted, with witnesses. In
+  the autonomous-conjecture-loop study, removing that memory cut distinct
+  verified results by 91%.
+- *A claim's level is the highest contiguous level it passed.* A conjecture
+  that Lean cannot prove but that survives the large benchmark stays at
+  level 2, reported as an open conjecture. It never becomes a level-4 claim.
+- *True is not the same as new.* Level 3 stops a claim as `routine` if `omega`,
+  `simp` or `exact?` alone proves it. That means it is linear arithmetic over
+  opaque atoms, or a lemma already in Lean's library. It stops a claim as a
+  `consequence` if `omega` derives it from facts already established. The
+  first runs showed both rules were needed: before them, every claim that
+  reached level 5 was either a library lemma restated (`mod(a,b) <= a` is
+  `Nat.mod_le`) or a weakening of a known fact (`a <= max(a,b) + div(b,a)`).
+- *Level 6 is never automatic.* "Major original theory" and "world record" are
+  judgements about a field's literature that no check here can make. The code
+  has no path that sets level 6. `confirm` requires a level-5 claim, a named
+  reviewer and a reference, and a test enforces this.
+
+**First result: no original theorem, which is the correct outcome for this
+domain.** One enumerative run made 8,000 proposals (`run --budget 8000
+--max-formal 250`, core Lean 4.24.0):
+
+| Stopped at | Claims |
+|---|---|
+| level 2: refuted, with a witness | 7,288 |
+| level 2: duplicate slack profile / loose / an equality stated as `<=` | 198 / 70 / 10 |
+| level 3: routine (linear, or already a Lean library lemma) | 82 |
+| level 3: consequence of facts already established | 67 |
+| level 3: open conjecture (only the bounded form proved) | 99 |
+| level 3: not attempted (Lean budget of 250 spent) | 184 |
+| level 5: rediscovery of a registry entry | 2 |
+| level 5 passed | **0** |
+
+The two claims that reached level 5 (`a * b >= 1 -> 1 <= a` and
+`a >= 1 -> 1 <= gcd(a,b)`) matched the registry because they were added to it
+after an earlier run surfaced them. That is how the registry is meant to grow,
+but it means this run does not test the registry independently. What the run
+does show is that each level removes something the levels below let through.
+
+**Honest limits.**
+
+- *Level 5 is the weakest link.* "Not in the registry" means not in a list of
+  about ten entries. It does not mean original. A literature search is a
+  reviewer's job (it is item 1 on the level-6 checklist).
+- *The domain is small and well studied.* Elementary two-variable arithmetic
+  is a test bed where every level can be checked exactly. It is not a place
+  where world-class results are likely. The ladder is domain-agnostic in
+  shape, but porting it means a new claim language with exact semantics in
+  both Python and Lean. Levels 2-4 must stay exact checks.
+- *The Lean portfolio is weak at nonlinear arithmetic* without Mathlib
+  (`nlinarith`, `positivity`). Many true claims, such as `lcm(a,b) <= a * b`, stay
+  open conjectures with only the bounded form kernel-checked.
+- *"Real experiments"* (the user's level 5) do not apply to pure arithmetic.
+  The dossier records this rather than skipping it silently.
+
+## veriscope: evidence-graded formal verification across domains
+
+`veriscope/` checks requirements from eight areas of science and industry (an
+oscillator integrator, reaction balancing, an SIR epidemic model, multiple
+testing, an infusion pump, a payment ledger, tank level control, two-phase
+commit) and says how strong the evidence for each claim is. It also maps what
+formal methods have and have not reached in 35 domains.
+
+```bash
+scripts/install_lean.sh               # the pinned Lean 4.36.0
+python -m veriscope.cli check         # grade every scenario
+```
+
+- **Grades are computed, never entered.** `proved` needs Lean, an axiom allowlist,
+  a second kernel (nanoda), every hypothesis registered as an assumption, and an
+  example showing the hypotheses can hold together. Without Lean: `not_run`.
+- **Faults are planted.** Each scenario has a deliberately broken model that the
+  proof and the tests must both notice.
+- **A proof is about the model.** The Python code is compared with the Lean model on
+  samples only, so each scenario as a whole is graded `tested`. Whether the model
+  fits the world, and whether the statement says what was meant, is not proved.
+
+`formalize`, `theoryforge`, `ladder` and `leanpaper` run Lean through
+`veriscope/lean.py`. Study, results and design (in Chinese):
+[`docs/FORMAL_VERIFICATION.md`](docs/FORMAL_VERIFICATION.md).
 
 ## Quick start
 
@@ -457,6 +722,15 @@ sciscout/
   commercial/            TRL -> stages, costs, timelines, constraints
   invest/                distributions, investment case, Monte Carlo engine
   priors/sectors.yaml    commercialisation priors, graded by provenance
+theoryforge/
+  domain.py              claim language with Lean-exact semantics; Python and Lean renderings
+  propose.py             level 1: enumerative and Claude proposers, refutation memory
+  refute.py              level 2: exhaustive box, adversarial points, interest filters
+  formal.py              level 3: Lean 4 under the strict rule; routine / consequence / proved
+  benchmark.py           level 4: large exact benchmark; integrity check for proved claims
+  replicate.py           level 5: Lean #eval replication; known-results registry (known.yaml)
+  confirm.py             level 6: reviewer dossier; confirmation only by a named person
+  ladder.py, pipeline.py, cli.py
 autoscout/
   config.py              the bounded configuration the agent may change
   scout.py               gather: arXiv (live) or replayed stream (offline)
@@ -467,7 +741,26 @@ autoscout/
   gate.py                paired-bootstrap acceptance gate
   loop.py                the self-iteration cycle
   cli.py                 init / cycle / run / status / queue / label
+veriscope/
+  lean.py                runs Lean and decides whether to accept (shared by four packages)
+  claims.py, check.py    evidence grades, and the checks that produce them
+  registry.yaml          claims, assumptions, examples and planted faults
+  domain_map.yaml        what is verified in 35 domains, with sources, and the gaps
+  scenarios/             one Lean model and one Python implementation each
+docs/FORMAL_VERIFICATION.md  the study behind veriscope (Chinese)
 docs/RESEARCH_PLAN.md    research questions, results, roadmap for autoscout
+ladder/
+  conjecture.py          whitelisted grammar, exact evaluation, Lean rendering
+  functions.py           tau, sigma, phi, omega, rad: sieve and trial division
+  l1_propose.py          enumerative, repair and LLM proposers; shared memory
+  l2_refute.py           counterexamples, triviality, consequence and sharpness tests
+  l3_lean.py             Mathlib proofs for all n; Lean 4 bounded certificate
+  lean/                  Lake project: Mathlib pin and the proved fact library
+  l4_numerics.py         range to 10^6, extremal probes, equality-set classes
+  l5_replicate.py        independent replication, catalogue comparison
+  l6_review.py           dossiers and recorded expert verdicts
+  catalogue.yaml         known results, each with provenance
+  pipeline.py, cli.py    the loop and its run-until stopping rule
 examples/                worked scenario file and its comparison output
 scripts/                 synthetic corpus generators, autoscout ablation
 tests/                   206 tests across sciscout, autoscout, airadar, worldsim, cosmos
@@ -476,6 +769,9 @@ worldsim/
   model.py               trend fitting, the coupled simulation, lever experiments
   report.py              markdown and JSON output
   params.yaml            couplings, lever effects and scenarios, graded by provenance
+formalize/
+  translate.py           draft, elaborate, read back, compare
+  lean.py                run Lean in a Mathlib project
 data/world/              observed series, manifest, cited report figures, results
 airadar/                 self-tuning radar for the fastest-growing AI apps
 cosmos/                  data and simulations for ten open problems in cosmology
@@ -592,3 +888,10 @@ runbook).
 4. **Opportunities are heuristics.** "Fast and uncrowded" or "open source ahead
    of product" are patterns in the radar's own table, graded `assumed`. They
    generate research questions; the agent's analysis is where they are tested.
+
+## Also in this repository: leanpaper
+
+A separate tool, unrelated to sciscout except in spirit: it converts Lean 4
+proofs into human-readable papers and papers back into Lean 4, links the two
+line by line in an interactive viewer, and has Lean check both the code and
+each inference the prose claims. See [`leanpaper/README.md`](leanpaper/README.md).

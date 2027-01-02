@@ -7,6 +7,8 @@ venv/
 .DS_Store
 # local autoscout runs; CI keeps its tracked state in autoscout_state/
 autoscout_runs/
+# local theoryforge runs
+theoryforge_runs/
 /label_queue.jsonl
 /research/papers/p092/data/eval-analysis-public/
 /research/papers/p094/ext/metr/
@@ -16,3 +18,8 @@ ai2035/export/_combined.html
 # raw downloads and cloned datasets kept out of the repository
 /research/papers/*/data_cache/
 /research/papers/*/ext/
+ladder_runs/
+# Mathlib and build products for ladder/lean (several GB; fetched by lake)
+ladder/lean/.lake/
+# Lean build output
+.lake/

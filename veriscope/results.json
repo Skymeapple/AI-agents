@@ -1,0 +1,300 @@
+{
+ "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "scenarios": [
+  {
+   "scenario": "oscillator",
+   "grade": "tested",
+   "claims": [
+    {
+     "theorem": "shadow_conserved",
+     "grade": "proved",
+     "why": "ok",
+     "statement": "∀ (w h : Rat) (n : Nat) (s : Oscillator.State), Oscillator.shadow w h (Oscillator.iterate (Oscillator.symplectic w h) n s) = Oscillator.shadow w h s"
+    },
+    {
+     "theorem": "position_bounded",
+     "grade": "proved",
+     "why": "ok",
+     "statement": "∀ (w h : Rat) (n : Nat) (s : Oscillator.State), w * (1 - h * h * w / 4) * ((Oscillator.iterate (Oscillator.symplectic w h) n s).q * (Oscillator.iterate (Oscillator.symplectic w h) n s).q) ≤ Oscillator.shadow w h s"
+    },
+    {
+     "theorem": "explicit_gains",
+     "grade": "proved",
+     "why": "ok",
+     "statement": "∀ (w h : Rat) (s : Oscillator.State), 0 < w → h ≠ 0 → s.q ≠ 0 ∨ s.p ≠ 0 → Oscillator.energy w s < Oscillator.energy w (Oscillator.explicit w h s)"
+    }
+   ],
+   "second_kernel": "accepted",
+   "code_matches": {
+    "grade": "tested",
+    "samples": 200
+   },
+   "mutants": [
+    {
+     "why": "用旧动量更新位置，退化为显式欧拉法",
+     "breaks": "shadow_conserved",
+     "fault_is_real": true,
+     "proof_breaks": true,
+     "tests_notice": true
+    }
+   ],
+   "detail": ""
+  },
+  {
+   "scenario": "stoichiometry",
+   "grade": "tested",
+   "claims": [
+    {
+     "theorem": "conserved",
+     "grade": "proved",
+     "why": "ok",
+     "statement": "∀ (n m : Nat) (A : Nat → Nat → Int) (steps : List ((Nat → Int) × Int)), (∀ (r : (Nat → Int) × Int), r ∈ steps → Stoichiometry.balanced n m A r.fst = true) → ∀ (x : Nat → Int) (e : Nat), e < m → Stoichiometry.total n A (List.foldl (fun x r => Stoichiometry.fire x r.fst r.snd) x steps) e = Stoichiometry.total n A x e"
+    },
+    {
+     "theorem": "rejected_changes",
+     "grade": "proved",
+     "why": "ok",
+     "statement": "∀ (n m : Nat) (A : Nat → Nat → Int) (ν : Nat → Int), Stoichiometry.balanced n m A ν = false → ∀ (x : Nat → Int), ∃ e, e < m ∧ Stoichiometry.total n A (Stoichiometry.fire x ν 1) e ≠ Stoichiometry.total n A x e"
+    }
+   ],
+   "second_kernel": "accepted",
+   "code_matches": {
+    "grade": "tested",
+    "samples": 206
+   },
+   "mutants": [
+    {
+     "why": "检查器漏查最后一种元素",
+     "breaks": "conserved",
+     "fault_is_real": true,
+     "proof_breaks": true,
+     "tests_notice": true
+    }
+   ],
+   "detail": ""
+  },
+  {
+   "scenario": "epidemic",
+   "grade": "tested",
+   "claims": [
+    {
+     "theorem": "population_conserved",
+     "grade": "proved",
+     "why": "ok",
+     "statement": "∀ (b g : Rat) (n : Nat) (x : Epidemic.State), Epidemic.total (Epidemic.iterate b g n x) = Epidemic.total x"
+    },
+    {
+     "theorem": "stays_valid",
+     "grade": "proved",
+     "why": "ok",
+     "statement": "∀ {b g N : Rat}, 0 ≤ b → b * N ≤ 1 → 0 ≤ g → g ≤ 1 → ∀ (n : Nat) {x : Epidemic.State}, Epidemic.Valid N x → Epidemic.Valid N (Epidemic.iterate b g n x)"
+    },
+    {
+     "theorem": "step_condition_tight",
+     "grade": "proved",
+     "why": "ok",
+     "statement": "∀ {b N : Rat}, 0 < N → 1 < b * N → ∀ (g : Rat), ∃ x, Epidemic.Valid N x ∧ (Epidemic.step b g x).s < 0"
+    }
+   ],
+   "second_kernel": "accepted",
+   "code_matches": {
+    "grade": "tested",
+    "samples": 200
+   },
+   "mutants": [
+    {
+     "why": "康复者没有从感染者中扣除",
+     "breaks": "population_conserved",
+     "fault_is_real": true,
+     "proof_breaks": true,
+     "tests_notice": true
+    }
+   ],
+   "detail": ""
+  },
+  {
+   "scenario": "multiple_testing",
+   "grade": "tested",
+   "claims": [
+    {
+     "theorem": "bonferroni",
+     "grade": "proved",
+     "why": "ok",
+     "statement": "∀ {Ω : Type} {space : List (Rat × Ω)}, MultipleTesting.Weights space → ∀ (null : Nat → Bool) (p : Nat → Ω → Rat) (α : Rat), 0 ≤ α → ∀ (m : Nat), 0 < m → (∀ (i : Nat), null i = true → (MultipleTesting.prob space fun ω => decide (p i ω ≤ α / ↑m)) ≤ α / ↑m) → MultipleTesting.prob space (MultipleTesting.falseRejection null p (α / ↑m) m) ≤ α"
+    },
+    {
+     "theorem": "uncorrected_fails",
+     "grade": "bounded",
+     "why": "ok",
+     "statement": "(MultipleTesting.prob MultipleTesting.twoTests fun ω => ω.fst) = 1 / 20 ∧ (MultipleTesting.prob MultipleTesting.twoTests fun ω => ω.snd) = 1 / 20 ∧ (MultipleTesting.prob MultipleTesting.twoTests fun ω => ω.fst || ω.snd) = 39 / 400"
+    }
+   ],
+   "second_kernel": "accepted",
+   "code_matches": {
+    "grade": "tested",
+    "samples": 200
+   },
+   "mutants": [
+    {
+     "why": "忘记校正，把每个检验的门槛放大 m 倍",
+     "breaks": "bonferroni",
+     "fault_is_real": true,
+     "proof_breaks": true,
+     "tests_notice": true
+    }
+   ],
+   "detail": ""
+  },
+  {
+   "scenario": "infusion_pump",
+   "grade": "tested",
+   "claims": [
+    {
+     "theorem": "never_exceeds_cap",
+     "grade": "proved",
+     "why": "ok",
+     "statement": "∀ (W cap : Nat) (rs : List InfusionPump.Dose) (a : Nat), InfusionPump.window W a (InfusionPump.runAll W cap rs) ≤ cap"
+    },
+    {
+     "theorem": "delivers_when_safe",
+     "grade": "proved",
+     "why": "ok",
+     "statement": "∀ (W cap : Nat) (h : InfusionPump.History) (d : InfusionPump.Dose), InfusionPump.recent W d.time h + d.amount ≤ cap → InfusionPump.request W cap h d = d :: h"
+    }
+   ],
+   "second_kernel": "accepted",
+   "code_matches": {
+    "grade": "tested",
+    "samples": 200
+   },
+   "mutants": [
+    {
+     "why": "时间窗边界差一，窗口少算一个时间单位",
+     "breaks": "never_exceeds_cap",
+     "fault_is_real": true,
+     "proof_breaks": true,
+     "tests_notice": true
+    }
+   ],
+   "detail": ""
+  },
+  {
+   "scenario": "ledger",
+   "grade": "tested",
+   "claims": [
+    {
+     "theorem": "total_conserved",
+     "grade": "proved",
+     "why": "ok",
+     "statement": "∀ (n : Nat) (ts : List Ledger.Transfer) (s : Ledger.State), Ledger.total n (Ledger.run n s ts).balance = Ledger.total n s.balance"
+    },
+    {
+     "theorem": "never_overdrawn",
+     "grade": "proved",
+     "why": "ok",
+     "statement": "∀ (n : Nat) (ts : List Ledger.Transfer) (s : Ledger.State), (∀ (a : Nat), 0 ≤ s.balance a) → ∀ (a : Nat), 0 ≤ (Ledger.run n s ts).balance a"
+    },
+    {
+     "theorem": "at_most_once",
+     "grade": "proved",
+     "why": "ok",
+     "statement": "∀ (n : Nat) (s : Ledger.State) (t t' : Ledger.Transfer) (between : List Ledger.Transfer), Ledger.accepts n s t = true → t'.id = t.id → Ledger.submit n (Ledger.run n (Ledger.submit n s t) between) t' = Ledger.run n (Ledger.submit n s t) between"
+    }
+   ],
+   "second_kernel": "accepted",
+   "code_matches": {
+    "grade": "tested",
+    "samples": 200
+   },
+   "mutants": [
+    {
+     "why": "不检查是否已处理过",
+     "breaks": "at_most_once",
+     "fault_is_real": true,
+     "proof_breaks": true,
+     "tests_notice": true
+    },
+    {
+     "why": "不检查余额",
+     "breaks": "never_overdrawn",
+     "fault_is_real": true,
+     "proof_breaks": true,
+     "tests_notice": true
+    }
+   ],
+   "detail": ""
+  },
+  {
+   "scenario": "tank_level",
+   "grade": "tested",
+   "claims": [
+    {
+     "theorem": "always_safe",
+     "grade": "proved",
+     "why": "ok",
+     "statement": "∀ {P : TankLevel.Plant}, P.demand ≤ P.inflow → P.lo ≤ P.hi → ∀ (es : List TankLevel.Env), (∀ (e : TankLevel.Env), e ∈ es → TankLevel.Env.Ok P e) → ∀ {s : TankLevel.State}, TankLevel.Safe P s → TankLevel.Safe P (TankLevel.run P s es)"
+    },
+    {
+     "theorem": "undersized_pump_fails",
+     "grade": "proved",
+     "why": "ok",
+     "statement": "∀ {P : TankLevel.Plant}, P.inflow < P.demand → 0 ≤ P.inflow → 0 ≤ P.err → ∀ (s : TankLevel.State) (limit : Int), ∃ es, (∀ (e : TankLevel.Env), e ∈ es → TankLevel.Env.Ok P e) ∧ (TankLevel.run P s es).level < limit"
+    }
+   ],
+   "second_kernel": "accepted",
+   "code_matches": {
+    "grade": "tested",
+    "samples": 200
+   },
+   "mutants": [
+    {
+     "why": "控制器从不启泵",
+     "breaks": "always_safe",
+     "fault_is_real": true,
+     "proof_breaks": true,
+     "tests_notice": true
+    }
+   ],
+   "detail": ""
+  },
+  {
+   "scenario": "two_phase_commit",
+   "grade": "tested",
+   "claims": [
+    {
+     "theorem": "agreement",
+     "grade": "proved",
+     "why": "ok",
+     "statement": "∀ (n : Nat) (as : List TwoPhaseCommit.Action) (i j : Nat), j < n → (TwoPhaseCommit.run n TwoPhaseCommit.init as).phase i = TwoPhaseCommit.Phase.committed → (TwoPhaseCommit.run n TwoPhaseCommit.init as).phase j ≠ TwoPhaseCommit.Phase.aborted"
+    },
+    {
+     "theorem": "can_commit",
+     "grade": "bounded",
+     "why": "ok",
+     "statement": "have s := TwoPhaseCommit.run 2 TwoPhaseCommit.init [TwoPhaseCommit.Action.prepare 0, TwoPhaseCommit.Action.prepare 1, TwoPhaseCommit.Action.decideCommit, TwoPhaseCommit.Action.learn 0, TwoPhaseCommit.Action.learn 1];\ns.phase 0 = TwoPhaseCommit.Phase.committed ∧ s.phase 1 = TwoPhaseCommit.Phase.committed"
+    },
+    {
+     "theorem": "blocks_without_coordinator",
+     "grade": "proved",
+     "why": "ok",
+     "statement": "∀ (n : Nat), ∃ as, ∀ (bs : List TwoPhaseCommit.Action), bs.all TwoPhaseCommit.isParticipant = true → ∀ (i : Nat), i < n → (TwoPhaseCommit.run n TwoPhaseCommit.init (as ++ bs)).phase i = TwoPhaseCommit.Phase.prepared"
+    }
+   ],
+   "second_kernel": "accepted",
+   "code_matches": {
+    "grade": "tested",
+    "samples": 300
+   },
+   "mutants": [
+    {
+     "why": "协调者不等所有人投票就提交",
+     "breaks": "agreement",
+     "fault_is_real": true,
+     "proof_breaks": true,
+     "tests_notice": true
+    }
+   ],
+   "detail": ""
+  }
+ ]
+}

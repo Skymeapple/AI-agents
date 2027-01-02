@@ -1,0 +1,250 @@
+# Scenarios checked by `veriscope check`, and the merged projects that have their own checks.
+# There is no field for a grade: grades are computed. `assumes` maps each hypothesis of the
+# Lean theorem to an assumption; a hypothesis left out makes the claim fail. `example` applies
+# the theorem to a case that meets all its hypotheses, which shows they do not contradict.
+lean: 4.36.0   # the toolchain scripts/install_lean.sh installs; proofs are only judged on it
+
+scenarios:
+  - id: oscillator
+    name: 谐振子积分器
+    domain: classical_physics
+    namespace: Oscillator
+    requirement: 长时间模拟振动系统时，数值方法不应凭空产生能量。
+    claims:
+      - theorem: shadow_conserved
+        says: 辛欧拉法在任意步数后精确守恒一个修正能量。
+      - theorem: position_bounded
+        says: 任意步数后，w(1 − h²w/4)·q² 都不超过初始修正能量；当 w > 0 且 h²w < 4 时，这就是位置的永久上界。
+      - theorem: explicit_gains
+        says: 显式欧拉法从任何非静止状态出发，每一步能量都严格增加。
+        assumes: {hw: restoring, hh: real_step, hs: not_at_rest}
+        example: 'explicit_gains 1 1 ⟨1, 0⟩ (by decide) (by decide) (by decide)'
+    assumptions:
+      restoring: {text: 刚度系数 w 为正, because: 恢复力的定义；w ≤ 0 时不是振子}
+      real_step: {text: 步长不为零, because: 步长为零时什么都不发生}
+      not_at_rest: {text: 初始状态不是静止在平衡点, because: 静止状态的能量恒为零，两种方法都不改变它}
+      linear: {text: 恢复力与位移成正比、无阻尼, because: 胡克定律只在小位移下近似成立，需由实验检验}
+      exact: {text: 运算是精确有理数运算, because: 浮点实现有舍入误差，本定理不覆盖}
+    not_proved: [真实弹簧是否线性, 浮点舍入误差的影响, 数值轨道与真实轨道的距离]
+    mutants:
+      - why: 用旧动量更新位置，退化为显式欧拉法
+        replace: "⟨s.q + h * p, p⟩"
+        by: "⟨s.q + h * s.p, p⟩"
+        breaks: shadow_conserved
+        witness: shadow 1 1 (symplectic 1 1 ⟨1, 0⟩) ≠ shadow 1 1 ⟨1, 0⟩
+
+  - id: stoichiometry
+    name: 化学反应配平
+    domain: chemistry
+    namespace: Stoichiometry
+    requirement: 配平检查器认可的反应，必须使每种原子和总电荷守恒。
+    claims:
+      - theorem: conserved
+        says: 任意一串被认可的反应，无论进行到什么程度，都不改变任何元素和电荷的总量。
+        assumes: {ok: all_checked, he: listed_element}
+        example: 'conserved 3 2 (fun s e => ([[2, 0], [0, 2], [2, 1]].getD s []).getD e 0) [(fun s => [-2, -1, 2].getD s 0, 1)] (by decide) (fun _ => 9) 0 (by decide)'
+      - theorem: rejected_changes
+        says: 被拒绝的反应必然改变某种元素或电荷的总量，即检查器不会误拒。
+        assumes: {bad: was_rejected}
+        example: 'rejected_changes 1 1 (fun _ _ => 1) (fun _ => 1) (by decide) (fun _ => 0)'
+    assumptions:
+      all_checked: {text: 每个反应都经过检查器认可, because: 这正是检查器要把守的入口}
+      listed_element: {text: 所考察的元素在检查范围内, because: 未列入的元素不受检查}
+      was_rejected: {text: 检查器拒绝了该反应, because: 这是该定理讨论的情形}
+      composition: {text: 输入的化学式写对了, because: 解析器只有测试，没有证明}
+    not_proved: [反应是否真会发生, 反应速率与平衡, 化学式解析器的正确性]
+    mutants:
+      - why: 检查器漏查最后一种元素
+        replace: (List.range m).all
+        by: (List.range (m - 1)).all
+        breaks: conserved
+        witness: balanced 1 1 (fun _ _ => 1) (fun _ => 1) = true ∧ total 1 (fun _ _ => 1) (fun _ => 1) 0 ≠ 0
+
+  - id: epidemic
+    name: 离散 SIR 流行病模型
+    domain: epidemiology
+    namespace: Epidemic
+    requirement: 仿真中总人口不变，且任何人群的人数都不为负。
+    claims:
+      - theorem: population_conserved
+        says: 无论参数取值如何，总人口在任意步数后都不变。
+      - theorem: stays_valid
+        says: 步长足够小（bN ≤ 1）且康复比例在 0 到 1 之间时，各人群人数永远非负。
+        assumes: {hb: rates, hbN: small_step, hg: rates, hg1: rates, h: valid_start}
+        example: 'stays_valid (b := 1/100) (g := 1/10) (N := 100) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) 5 (x := ⟨99, 1, 0⟩) (by unfold Valid; decide +kernel)'
+      - theorem: step_condition_tight
+        says: 条件 bN ≤ 1 不能放宽；一旦超过，总有合法的初始状态会在一步之内出现负人数。
+        assumes: {hN: nonempty, hbN: step_too_big}
+        example: 'step_condition_tight (b := 1) (N := 2) (by decide +kernel) (by decide +kernel) 0'
+    assumptions:
+      rates: {text: 每步感染系数非负，每步康复比例在 0 到 1 之间, because: 它们表示发生率和比例}
+      small_step: {text: 步长满足 bN ≤ 1, because: 使用者须据此选择步长；定理三说明它不可省略}
+      valid_start: {text: 初始各人群人数非负且总和为 N, because: 人数的含义}
+      nonempty: {text: 总人口为正, because: 空人群没有意义}
+      step_too_big: {text: 步长过大（bN > 1）, because: 这是该定理讨论的情形}
+      mixing: {text: 人群均匀混合，参数不随时间变化, because: SIR 的标准简化，须用疫情数据检验}
+    not_proved: [模型是否符合真实疫情, 参数估计是否正确, 离散解与连续方程的误差]
+    mutants:
+      - why: 康复者没有从感染者中扣除
+        replace: x.i + new - out
+        by: x.i + new
+        breaks: population_conserved
+        witness: total (step 0 1 ⟨0, 1, 0⟩) ≠ total ⟨0, 1, 0⟩
+
+  - id: multiple_testing
+    name: 多重检验校正
+    domain: statistics
+    namespace: MultipleTesting
+    requirement: 同时检验多个假设时，出现任何误报的概率不超过 α。
+    claims:
+      - theorem: bonferroni
+        says: 以 α/m 为门槛检验 m 个假设，无论检验之间如何相关，误报概率都不超过 α。
+        assumes: {hw: weights, hα: level, hm: some_test, valid: valid_p}
+        example: 'bonferroni (space := [(1, ())]) (by unfold Weights; decide +kernel) (fun _ => true) (fun _ _ => 1) (1/20) (by decide +kernel) 2 (by decide) (by intro i _; decide +kernel)'
+      - theorem: uncorrected_fails
+        says: 反例：两个独立检验若不校正，误报概率是 39/400，而不是 1/20。
+    assumptions:
+      weights: {text: 概率非负, because: 概率的定义；证明甚至不需要总和为 1}
+      level: {text: α 非负, because: α 是概率}
+      some_test: {text: 至少有一个检验, because: 没有检验就没有门槛 α/m}
+      valid_p: {text: 每个真零假设的 p 值在门槛处有效，即 P(p ≤ α/m) ≤ α/m, because: 取决于检验方法与数据是否满足其前提，须逐例论证}
+      finite: {text: 结果空间有限, because: 避免测度论；有限次观测的离散数据满足它}
+    not_proved: [p 值本身是否有效, 是否存在未报告的检验, 检验的功效]
+    mutants:
+      - why: 忘记校正，把每个检验的门槛放大 m 倍
+        replace: "(List.range m).any fun i => null i && decide (p i ω ≤ t)"
+        by: "(List.range m).any fun i => null i && decide (p i ω ≤ t * m)"
+        breaks: bonferroni
+        witness: >-
+          prob [(1/20, 0), (1/20, 1), (9/10, 2)]
+          (falseRejection (fun _ => true) (fun i o => if i = o then 1/20 else 1) (1/40) 2) = 1/10
+
+  - id: infusion_pump
+    name: 镇痛泵剂量上限
+    domain: medical_devices
+    namespace: InfusionPump
+    requirement: 无论病人如何按键，任意一个时间窗内的总剂量都不得超过上限。
+    claims:
+      - theorem: never_exceeds_cap
+        says: 对任意请求序列和任意时间窗，已输注剂量之和不超过上限；即使泵的时钟被往回拨也成立。
+      - theorem: delivers_when_safe
+        says: 不超限的请求一定会得到输注，即安全性不是靠“永远不给药”实现的。
+        assumes: {fits: under_cap}
+        example: 'delivers_when_safe 2 1 [] ⟨0, 1⟩ (by decide)'
+    assumptions:
+      under_cap: {text: 该剂量加上窗内已给剂量不超过上限, because: 这是该定理讨论的情形}
+      clock: {text: 泵的时钟与真实时间一致, because: 时间窗按泵的时钟计算；时钟被往前拨时，真实时间窗内可能超量}
+      delivery: {text: 实际输注量等于指令剂量, because: 取决于机械与传感器，须由硬件测试支持}
+      bolus: {text: 只有按键剂量，没有背景持续输注, because: 简化；有背景输注的泵须把它计入上限}
+    not_proved: [上限值在临床上是否合适, 硬件故障, 药物相互作用, 符合任何医疗器械法规]
+    mutants:
+      - why: 时间窗边界差一，窗口少算一个时间单位
+        replace: "now < d.time + W"
+        by: "now + 1 < d.time + W"
+        breaks: never_exceeds_cap
+        witness: window 2 0 (runAll 2 1 [⟨0, 1⟩, ⟨1, 1⟩]) = 2
+
+  - id: ledger
+    name: 支付账本
+    domain: finance_trading
+    namespace: Ledger
+    requirement: 转账不创造也不销毁资金，账户不透支，同一笔转账重复提交只生效一次。
+    claims:
+      - theorem: total_conserved
+        says: 任意一串提交之后，所有账户余额之和不变。
+      - theorem: never_overdrawn
+        says: 初始余额非负时，任何账户永远不会透支。
+        assumes: {h: opening}
+        example: 'never_overdrawn 2 [⟨7, 0, 1, 5⟩] ⟨fun _ => 10, []⟩ (fun _ => by simp) 0'
+      - theorem: at_most_once
+        says: 一笔转账被接受后，再次提交同一编号不产生任何影响，无论中间发生过什么。
+        assumes: {ok: was_accepted, same: same_id}
+        example: 'at_most_once 2 ⟨fun _ => 10, []⟩ ⟨7, 0, 1, 5⟩ ⟨7, 0, 1, 5⟩ [] (by decide) rfl'
+    assumptions:
+      opening: {text: 初始余额均非负, because: 开账时须核对}
+      was_accepted: {text: 第一次提交已被接受, because: 这是该定理讨论的情形；被拒绝的转账可以稍后重试}
+      same_id: {text: 重复提交使用相同编号, because: 去重依赖客户端正确生成编号}
+      serial: {text: 提交逐笔处理，状态持久化且不丢失, because: 并发与崩溃恢复须由数据库保证}
+    not_proved: [会计准则与监管合规, 并发与持久化, 编号是否会意外重复, 授权与欺诈]
+    mutants:
+      - why: 不检查是否已处理过
+        replace: "!s.done.contains t.id && "
+        by: ""
+        breaks: at_most_once
+        witness: (run 2 ⟨fun a => if a = 0 then 10 else 0, []⟩ [⟨7, 0, 1, 5⟩, ⟨7, 0, 1, 5⟩]).balance 1 = 10
+      - why: 不检查余额
+        replace: " && decide (t.amount ≤ s.balance t.src)"
+        by: ""
+        breaks: never_overdrawn
+        witness: (run 2 ⟨fun _ => 0, []⟩ [⟨7, 0, 1, 5⟩]).balance 0 = -5
+
+  - id: tank_level
+    name: 水箱液位控制
+    domain: industrial_control_plc
+    namespace: TankLevel
+    requirement: 在用水量波动和传感器误差之下，液位始终保持在安全范围内。
+    claims:
+      - theorem: always_safe
+        says: 用水量和传感器误差在界内时，无论运行多久，液位都保持在 [lo − 误差 − 最大用水, hi + 误差 + 进水]。
+        assumes: {pump: pump_sized, band: band_ordered, ok: bounded_env, h: safe_start}
+        example: 'always_safe (P := ⟨0, 10, 2, 1, 0⟩) (by decide) (by decide) [⟨1, 0⟩] (by unfold Env.Ok; decide) (s := ⟨5, false⟩) (by unfold Safe; decide)'
+      - theorem: undersized_pump_fails
+        says: 若最大用水量超过进水量，则任何下限都可能被突破，即水泵容量条件不可省略。
+        assumes: {small: pump_too_small, pos: inflow_sign, err: error_sign}
+        example: 'undersized_pump_fails (P := ⟨0, 10, 1, 2, 0⟩) (by decide) (by decide) (by decide) ⟨5, false⟩ 0'
+    assumptions:
+      pump_sized: {text: 每周期进水量不小于最大用水量, because: 选泵时须满足；定理二说明它不可省略}
+      band_ordered: {text: 启泵液位不高于停泵液位, because: 配置须核对}
+      bounded_env: {text: 用水量和传感器误差始终在给定界内, because: 界的取值须由现场数据支持；传感器卡死会违反它}
+      safe_start: {text: 初始液位在安全范围内, because: 启动前检查}
+      pump_too_small: {text: 进水量小于最大用水量, because: 这是该定理讨论的情形}
+      inflow_sign: {text: 进水量非负, because: 水泵不抽走水}
+      error_sign: {text: 误差界非负, because: 它是绝对误差的上界}
+      timing: {text: 控制周期固定，水泵立即响应, because: 简化；启动延迟会扩大液位偏离}
+    not_proved: [传感器或水泵故障, 扰动界是否真实, PLC 代码与本模型一致]
+    mutants:
+      - why: 控制器从不启泵
+        replace: "if reading ≤ P.lo then true else if"
+        by: "if"
+        breaks: always_safe
+        witness: (run ⟨0, 10, 2, 1, 0⟩ ⟨0, false⟩ [⟨1, 0⟩, ⟨1, 0⟩]).level < 0 - 0 - 1
+
+  - id: two_phase_commit
+    name: 两阶段提交协议
+    domain: distributed_cloud
+    namespace: TwoPhaseCommit
+    requirement: 分布式事务中，不会出现一方已提交而另一方已中止。
+    claims:
+      - theorem: agreement
+        says: 对任意参与者数目和任意交错、丢失、延迟、崩溃，都不会有一方提交而另一方中止。
+        assumes: {hj: is_participant, ci: one_committed}
+        example: 'agreement 2 [.prepare 0, .prepare 1, .decideCommit, .learn 0] 0 1 (by decide) (by decide)'
+      - theorem: can_commit
+        says: 协议确实能够提交（两个参与者的一次完整运行）。
+      - theorem: blocks_without_coordinator
+        says: 局限：若全员投票后协调者崩溃，参与者无论做什么都会永远停在“已准备”。
+    assumptions:
+      is_participant: {text: 所考察的是事务的参与者, because: 非参与者不投票}
+      one_committed: {text: 已有一方提交, because: 这是该定理讨论的情形}
+      crash_stop: {text: 节点只会崩溃，不会作恶，恢复后状态不丢失, because: 拜占庭故障和磁盘损坏不在协议的设计范围内}
+      authentic: {text: 消息不会被伪造或篡改, because: 须由传输层保证}
+    not_proved: [活性：协调者崩溃时会阻塞, 拜占庭故障, 实际代码中的日志落盘顺序]
+    mutants:
+      - why: 协调者不等所有人投票就提交
+        replace: "if s.decision = none ∧ (List.range n).all s.vote = true then"
+        by: "if s.decision = none then"
+        breaks: agreement
+        witness: >-
+          let s := run 2 init [.prepare 0, .refuse 1, .decideCommit, .learn 0];
+          s.phase 0 = .committed ∧ s.phase 1 = .aborted
+
+# Merged projects keep their own toolchain and checks; `veriscope check` does not run them.
+projects:
+  - {path: research/rosetta-lean, domain: null, lean: 4.24.0, layer: 表述, check: ./run.sh && ./negative_control.sh}
+  - {path: formalize, domain: null, lean: 4.37.1 + Mathlib, layer: 表述, check: FORMALIZE_LEAN_PROJECT=<dir> python -m pytest tests/test_formalize.py}
+  - {path: theoryforge, domain: pure_math, lean: 4.24.0, layer: 反驳与证明, check: python -m pytest tests/test_theoryforge.py}
+  - {path: ladder, domain: pure_math, lean: 4.22.0 + Mathlib, layer: 反驳与证明, check: python -m pytest tests/test_ladder.py}
+  - {path: leanpaper, domain: null, lean: 4.36.0, layer: 呈现, check: python -m pytest tests -k leanpaper}
+  - {path: research/emergence-lean, domain: pure_math, lean: 4.37.1 + Mathlib, layer: 证明, check: lake build && lake env lean Audit.lean}
+  - {path: research/buddhism-lean, domain: null, lean: 4.24.0, layer: 证明, check: ./run.sh}
+  - {path: research/eu-law-lean, domain: tax_law_regulation, lean: 4.24.0, layer: 证明, check: ./run.sh && ./negative_control.sh}

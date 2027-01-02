@@ -14,11 +14,13 @@ neither a declaration nor an external link. This project works them off.
   propext, Classical.choice and Quot.sound are allowed as assumptions.
 
 State after the first two batches (the third is in progress):
-434 of the 949 entries are complete (409 proved here, 25 found in Mathlib) and 3 are partial, with 761
+472 of the 949 entries are complete (447 proved here, 25 found in Mathlib) and 3 are partial, with 845
 audited declarations. An independent AI review found one wrong definition (a "square" that allowed a folded
 figure), which is corrected, and readings that were too narrow, which are marked `partial` or completed. The
 same review covered the 52 entries of `triaged.csv`, which match titles with existing declarations.
-So far every committed batch has had this review.
+The 38 entries of `algebra4.csv`, `analysis4.csv`, `complex_probability4.csv` and `combinatorics_geometry6.csv` are
+not reviewed yet. `Physics4HohenbergKohn.lean` and `Topology4CoveringDimension.lean` compile but are neither registered,
+audited nor counted.
 
 The list gives titles only. Which statement a title stands for is our reading, given in the docstring and the note.
 The statements are written and reviewed by AI agents; no human expert has checked them.

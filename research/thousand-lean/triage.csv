@@ -1,0 +1,950 @@
+id,title,class,decls,note
+Q12524,Schwenk's theorem,near,,"Judgement: Schwenk: the m x n chessboard (m <= n) has a closed knight's tour except when mn is odd, m in {1,2,4}, or m = 3 and n in {4,6,8}; explicit tours with extension by 4, colouring arguments; upper end of the range"
+Q32182,Balinski's theorem,large,,"Judgement: graph of a d-polytope is d-connected; Mathlib has IsPolytope only, no face lattice, graph of a polytope or Menger connectivity"
+Q98831,Multiplication theorem,unclear,,"several identities share the name (Gamma, polygamma, Hurwitz zeta, Bernoulli); Mathlib has the Bernoulli case bernoulliFun_mul and Gamma duplication only"
+Q117553,Modigliani–Miller theorem,near,,Judgement: two-date finite-state market without arbitrage: firm value is independent of the debt/equity split; linear pricing functional from Discipline.AssetPricing.ftap
+Q119450,Brianchon's theorem,near,,"Judgement: hexagon circumscribed about a conic in the projective plane over a field: main diagonals concurrent; dual of Pascal, determinant identity in coordinates"
+Q132469,Fermat's Last Theorem,large,,Judgement: modularity lifting; Mathlib has the statement FermatLastTheorem and small exponents
+Q164262,Lebesgue covering dimension,near,,"Judgement: covering dimension of [0,1]^n equals n; Lebesgue tiling theorem from Discipline.Brouwer.brouwer, explicit brick covers for the upper bound, Lebesgue number lemma"
+Q174955,Mihăilescu's theorem,large,,Judgement: cyclotomic class-field style argument of Mihailescu missing
+Q179692,Independence of the axiom of choice,large,,Judgement: forcing or symmetric models of ZF missing
+Q184410,Four color theorem,large,,Judgement: planar graph theory and a very large case check
+Q188745,Classification of Platonic solids,large,,"Judgement: no usable theory of regular convex polyhedra (flags, faces); only the Schlaefli inequality would be short"
+Q190026,Ford's theorem,unclear,,"several theorems of Ford (Ford circles, auctions, ...) share the title"
+Q190391X,Lyapunov's central limit theorem,near,,Judgement: triangular-array CLT under the Lyapunov condition; charFun expansion and Levy continuity (used for Mathlib's CLT)
+Q193882,Menelaus's theorem,near,,"Judgement: points on the side lines of a triangle are collinear iff the product of signed ratios is -1 (Menelaus); barycentric coordinates, 3x3 determinant"
+Q194919,Inverse eigenvalues theorem,unclear,,title and the yaml comment (eigenvalue decomposition) do not agree on one statement; the eigenvalues of an inverse matrix would be a one-line result
+Q195133,Wigner–Eckart theorem,near,,"Judgement: matrix elements of a tensor operator between irreducibles factor through one reduced element; finite or compact group version by Schur's lemma, SU(2) version needs more"
+Q205966,Critical line theorem,large,,Judgement: positive proportion or infinitude of zeta zeros on the critical line; zero counting and mollifiers missing
+Q207014,Independence of the parallel postulate,large,,Judgement: needs a formal axiom system of plane geometry and the verification of the Klein or Poincare model; borderline near
+Q207244,Sela's theorem,large,,Judgement: Sela's work on free groups
+Q208756,Castelnuovo theorem,large,,Judgement: theory of algebraic surfaces or curves missing
+Q211981,Hartman–Grobman theorem,near,,"Judgement: C1 vector field near a hyperbolic zero is topologically conjugate to its linearisation; Banach fixed point for the conjugacy, Undergrad.ODE flows and our stability splitting"
+Q225973,Ore's theorem,near,,"Judgement: n >= 3 vertices and deg u + deg v >= n for non-adjacent u, v imply a Hamiltonian cycle; longest path rotation, as Dirac's theorem"
+Q230848,Lamé’s theorem,unclear,,"several theorems of Lame (Euclid's algorithm, orthogonal coordinates, ellipsoid); the Euclid bound by Fibonacci numbers would be near"
+Q240950,Faltings's theorem,large,,"Judgement: heights on abelian varieties, Jacobians, Shafarevich conjecture"
+Q241868,Thévenin's theorem,near,,"Judgement: a linear resistive network with sources seen from two terminals is equivalent to one source and one resistance; affine solution set, Discipline.Resistors.laws_unique"
+Q242045,Monotone class theorem,near,,"Judgement: sigma(A) is the smallest monotone class containing the algebra A, and the functional form; MeasurableSpace.induction_on_inter style argument, short"
+Q245098X,Bolzano's theorem,mathlib,intermediate_value_Icc,Bolzano's theorem is the case of the value 0; the yaml marks the entry as a variant of the intermediate value theorem
+Q245902,Riesz–Thorin theorem,near,,"Judgement: T bounded L^p0->L^q0 and L^p1->L^q1 is bounded at the intermediate exponents with the log-convex norm; Hadamard three lines in Mathlib, simple functions, L^p duality"
+Q248931,Poincaré–Bendixson theorem,near,,"Judgement: omega-limit set of a bounded planar C1 orbit without equilibria is a periodic orbit; flow boxes, transversals and the trichotomy Undergrad.ODE.orbit_trichotomy; needs a Jordan-curve substitute, upper end of the range"
+Q255996,Equipartition theorem,near,,"Judgement: for a Gibbs measure on R^n with E[x_i dH/dx_i] integrable, E[x_i dH/dx_j] = delta_ij kT; integration by parts"
+Q256303,Lax&ndash;Richtmyer theorem,near,,Judgement: consistent one-step linear scheme for a well-posed problem converges iff it is stable; telescoping and Banach-Steinhaus
+Q260928,Jordan curve theorem,large,,Judgement: Jordan curve theorem; no degree theory or planar separation in Mathlib (a proof from our Brouwer theorem is known but long)
+Q266291,Bloch's theorem (complex variables),near,,Judgement: f holomorphic on the unit disc with f'(0)=1: the image contains a disc of absolute radius on which f has an inverse; Schwarz lemma and maximum principle
+Q268031,Abel's binomial theorem,near,,"Judgement: Abel's identity sum C(n,k) x (x-kz)^(k-1) (y+kz)^(n-k) = (x+y)^n; induction or polynomial derivative argument"
+Q268132,Gauss–Wantzel theorem,near,,"Judgement: regular n-gon constructible iff n is a power of 2 times distinct Fermat primes; define constructible numbers as towers of quadratic extensions, cyclotomic Galois group in Mathlib"
+Q273037,Bondy–Chvátal theorem,near,,"Judgement: G Hamiltonian iff G+uv is, when deg u + deg v >= n, and closure corollary; path rotation as for Ore"
+Q280116,Odd number theorem,unclear,,"an informal statement from gravitational lensing (odd number of images), with no fixed hypotheses"
+Q282331,Addition theorem,unclear,,"names addition formulas for many functions (trigonometric, elliptic, abelian)"
+Q283690,Arrival theorem,near,,Judgement: closed product-form queueing network: an arriving customer sees the stationary law of the network with one customer less; finite sums over the product-form law
+Q284960,Mordell–Weil theorem,large,,Judgement: Mathlib has heights and the descent step only; weak Mordell-Weil (Selmer finiteness) missing
+Q287347,Gradient theorem,here,Undergrad.LineIntegral.curveIntegral_fderiv,"C1 function on an open set of a real normed space, C1 path"
+Q321237,Green's theorem,near,,"Judgement: Green's formula on a region between two C1 graphs (and finite unions); rectangle case Undergrad.LineIntegral.green_rectangle is proved, divergence theorem on boxes in Mathlib"
+Q332465,Absolute convergence theorem,mathlib,Summable.of_norm,absolutely convergent series converge in a complete normed group
+Q339495,Symphonic theorem,near,,"Judgement: cevian triangle and cubes in a triangle inscribed in a circle (sum of cubes of half-cevian distances, 4 and 3/4 bounds); elementary algebra, after fixing the statement"
+Q356895,Adiabatic theorem,near,,Judgement: slowly varying Hamiltonian with a gap: solution follows the spectral projection up to O(1/T); finite-dimensional Kato proof with a linear ODE and integration by parts
+Q357192,Holland's schema theorem,unclear,,a heuristic inequality on expected schema counts; a version for a fixed genetic algorithm could be stated but the title does not fix it
+Q357858,Freyd's adjoint functor theorem,mathlib,CategoryTheory.isRightAdjoint_of_preservesLimits_of_solutionSetCondition,general adjoint functor theorem
+Q371685,Kraft–McMillan theorem,mathlib,InformationTheory.IsUniquelyDecodable.finsetSum_one_div_card_pow_length_le_one Discipline.Huffman.kraft_mcmillan Discipline.Huffman.kraft_converse,inequality for finite uniquely decodable codes in Mathlib; the converse (a prefix-free code with given lengths exists) is proved in Discipline
+Q372037,Seifert–van Kampen theorem,near,,"Judgement: pi_1 of a union of two path-connected open sets with path-connected intersection is the pushout; FundamentalGroupoid and Monoid.PushoutI in Mathlib, Lebesgue number subdivision"
+Q376166,Cut-elimination theorem,near,,"Judgement: every derivable sequent of LK has a cut-free derivation; define a first-order sequent calculus, double induction"
+Q377047,Butterfly theorem,near,,Judgement: butterfly theorem: midpoint M of a chord is the midpoint of the traces XY; coordinates or power of a point
+Q377276,Cook's theorem,large,,Judgement: SAT is NP-complete; no NP class or polynomial-time reductions with Turing machine simulation in Mathlib
+Q379048,Riemann–Roch theorem,large,,"Judgement: divisors on curves, genus and Serre duality missing"
+Q380576,Measurable Riemann mapping theorem,large,,Judgement: quasiconformal maps and Calderon-Zygmund theory missing
+Q383238,Hartogs's extension theorem,near,,"Judgement: holomorphic on U minus K, U in C^n open, n >= 2, complement connected: extends to U; the Hartogs figure (polydisc shell) version is short, the general compact K needs the d-bar equation; intend the polydisc version"
+Q384142,Herbrand–Ribet theorem,large,,Judgement: class field theory and modular forms (Ribet)
+Q388525,Bell's theorem,near,,"Judgement: CHSH inequality for local hidden variables and a two-qubit state and observables with value 2 sqrt 2; Mathlib has CHSH_inequality_of_comm and tsirelson_inequality, a 4x4 matrix computation remains"
+Q401319,Puiseux's theorem,near,,Judgement: the field of Puiseux series over an algebraically closed field of characteristic 0 is algebraically closed; HahnSeries and Hensel's lemma in Mathlib
+Q401905,Skorokhod's representation theorem,near,,"Judgement: weak convergence on a separable metric (or real line) is realised by almost surely convergent variables; on R by quantile functions, short; general separable space longer"
+Q425432,Laurent expansion theorem,here,Undergrad.Laurent.hasSum_laurent Undergrad.Laurent.eq_coeff_of_hasSum,existence and uniqueness on an annulus
+Q428134,Gauss–Markov theorem,near,,Judgement: the least squares estimator has the smallest covariance among linear unbiased ones; positive semidefinite matrices
+Q467205,Fundamental theorems of welfare economics,here,Discipline.Welfare.first_welfare Discipline.Welfare.second_welfare,finitely many agents and goods; the second theorem gives a quasi-equilibrium (expenditure minimisation)
+Q467756,Stokes's theorem,large,,Judgement: integration of differential forms on manifolds with boundary missing
+Q487132,Infinite monkey theorem,near,,"Judgement: every finite word occurs almost surely (infinitely often) in an iid uniform sequence; second Borel-Cantelli lemma in Mathlib, short"
+Q488541,Fisher separation theorem,near,,Judgement: two-period model with a capital market: the optimal investment maximises present value whatever the preferences; budget set argument
+Q495412,Jordan–Schönflies theorem,large,,Judgement: homeomorphism of the plane carrying a Jordan curve to the circle; Jordan curve theorem missing
+Q504843,Mycielski's theorem,near,,"Judgement: Mycielski graph: triangle-free graphs of any chromatic number; SimpleGraph colouring, explicit construction (the topological theorem of Mycielski on independent sets has the same name)"
+Q512897,Brooks's theorem,near,,"Judgement: connected graph, neither complete nor an odd cycle, is Delta-colourable; greedy colouring and connectivity arguments"
+Q523832,Carathéodory–Jacobi–Lie theorem,large,,Judgement: symplectic completion of functions in involution; Darboux and Frobenius theorems missing
+Q523876,Spin–statistics theorem,large,,Judgement: axiomatic quantum field theory (Wightman functions) missing
+Q528955,Kochen–Specker theorem,near,,"Judgement: no map from the 117- or 18-vector configuration to {0,1} respects orthogonal bases; finite check in dimension 3 or 4 with exact vectors"
+Q528987,Von Neumann bicommutant theorem,near,,"Judgement: unital *-subalgebra of B(H): its bicommutant equals its strong and weak operator closure; amplification to H^n, Hilbert space projections; WOT exists in Mathlib"
+Q535366,Montel's theorem,near,,"Judgement: locally bounded family of holomorphic functions is normal; Cauchy estimates, Arzela-Ascoli, diagonal argument on an exhaustion"
+Q544292,Lagrange inversion theorem,near,,Judgement: f = X/g power series: coefficient formula [X^n] H(f^-1) = (1/n)[X^(n-1)] H' g^n; formal residues with LaurentSeries
+Q544369,Glivenko–Cantelli theorem,near,,"Judgement: empirical distribution functions of iid real variables converge uniformly almost surely; strong law in Mathlib, monotone functions, quantile grid"
+Q552367,Berge's theorem,near,,"Judgement: a matching is maximum iff it has no augmenting path; symmetric difference of matchings, SimpleGraph.Subgraph.IsMatching"
+Q567843,Hahn–Mazurkiewicz theorem,large,,"Judgement: compact connected locally connected metrizable = image of [0,1]; Mathlib has Hausdorff-Alexandroff, the chaining and arc arguments are missing; borderline near"
+Q578555,Noether's theorem,here,Discipline.Lagrange.noether Discipline.Lagrange.energy_conserved,"RESTRICTION: Lagrangian mechanics, strict symmetries of L acting on configurations, and time translation; no field theory"
+Q579515,Rao–Blackwell theorem,near,,"Judgement: conditioning an unbiased estimator on a sufficient statistic does not increase the (convex) risk; conditional Jensen, sufficiency to be defined with condDistrib"
+Q586051,Haag–Łopuszański–Sohnius theorem,large,,Judgement: classification of supersymmetry algebras of the S-matrix
+Q587081,Kolmogorov–Arnold–Moser theorem,large,,Judgement: KAM iteration with small divisors
+Q594571,Van Aubel's theorem,near,,"Judgement: centres of squares on the sides of a quadrilateral: two equal perpendicular segments; complex numbers, a few lines"
+Q599876,Cochran's theorem,near,,"Judgement: quadratic forms of a standard Gaussian vector with ranks adding to n are independent chi-squared; spectral theorem, Gaussian independence in Mathlib"
+Q608294,Max flow min cut theorem,here,Discipline.MaxFlow.max_flow_min_cut Discipline.MaxFlow.exists_max_flow,finite networks with real non-negative capacities
+Q612021,Gibbard–Satterthwaite theorem,here,Discipline.SocialChoice.gibbard_satterthwaite,"finite electorate, strict linear preferences, surjective rule, at least three alternatives"
+Q617417,Isoperimetric theorem,near,,Judgement: plane closed C1 curve: L^2 >= 4 pi A with equality for circles; Hurwitz proof with Fourier series (Parseval) in Mathlib
+Q620602,Virial theorem,near,,"Judgement: time average of 2T + sum F.q vanishes for bounded motion, 2<T> = n<V> for homogeneous potentials; derivative of q.p"
+Q631561,Closed range theorem,near,,"Judgement: closed operator range: for bounded T between Banach spaces, range T closed iff range of the dual map closed, with the annihilator descriptions; open mapping theorem and Hahn-Banach"
+Q632546X,Sylvester's theorem,unclear,,"several theorems of Sylvester (Bertrand generalisation, partitions, triangle); the yaml separates this entry from Bertrand's postulate without saying more. The n consecutive integers > n version would be near to large"
+Q637418,Napoleon's theorem,near,,"Judgement: centres of equilateral triangles on the sides form an equilateral triangle; complex numbers, a few lines"
+Q643513,Riesz–Fischer theorem,mathlib,AddCircle.fourierBasis AddCircle.hasSum_fourier_series_L2 MeasureTheory.Lp.instCompleteSpace,"the Fourier basis gives the isometry L2 = l2; also completeness of L^p, the other theorem of this name"
+Q646523,Pick's theorem,near,,"Judgement: area of a lattice polygon = I + B/2 - 1; needs simple polygons and triangulation, or a definition by gluing triangles; upper end of the range"
+Q649469,Modularity theorem,large,,"Judgement: modular forms, Galois representations"
+Q649977,Shirshov–Cohn theorem,large,,Judgement: subalgebra of a Jordan algebra generated by two elements is special; free Jordan algebras missing
+Q650738,Folk theorem (game theory),near,,Judgement: discounted repeated game: every feasible strictly individually rational payoff is a (Nash) equilibrium payoff for patient players; Nash version with trigger strategies
+Q651593,Norton's theorem,near,,Judgement: dual form of Thevenin: one current source and one conductance; same linear algebra
+Q656176,Schauder fixed-point theorem,near,,Judgement: continuous self-map of a compact (or relatively compact image) convex set in a normed space has a fixed point; Discipline.Brouwer.brouwer and Schauder projections
+Q657469,Lefschetz fixed-point theorem,large,,Judgement: singular homology with traces and simplicial approximation missing
+Q657469X,Lefschetz–Hopf theorem,large,,Judgement: local index theory missing
+Q657903,Hilbert–Waring theorem,near,,"Judgement: every k: bounded number of k-th powers represent every natural number; Linnik's or Hilbert's identity proof, upper end of the range, Mathlib has Schnirelmann density and Lagrange four squares"
+Q671663,Coleman–Mandula theorem,large,,Judgement: S-matrix theory
+Q676413,Dandelin's theorem,near,,"Judgement: the spheres inscribed in a cone touch the cutting plane in the foci of the section; Undergrad.Conics, analytic geometry in space"
+Q679800,Nyquist–Shannon sampling theorem,here,Discipline.Sampling.sampling,"functions with a square integrable spectrum in [-W,W]"
+Q685437,Titchmarsh theorem,unclear,,"may be the theorem on Hardy space boundary values, or on convolution (separate entry), or on zeta"
+Q693083,Soundness theorem,near,,"Judgement: every sentence derivable in first-order natural deduction holds in all models; define derivations for Mathlib's FirstOrder.Language, induction"
+Q719966,Toda's theorem,large,,Judgement: polynomial hierarchy and counting classes missing
+Q721695,Szemerédi–Trotter theorem,near,,Judgement: incidences of m points and n lines in the plane are O(m^(2/3) n^(2/3) + m + n); polynomial or cell proof; the crossing lemma needs planar graphs; upper end of the range
+Q729359,Hadamard three-circle theorem,near,,"Judgement: log M(r) is a convex function of log r; Hadamard three lines in Mathlib composed with exp, short"
+Q730222,Ham sandwich theorem,large,,Judgement: Borsuk-Ulam in dimension n missing; the plane case would be near
+Q733081,Impossibility of angle trisection,near,,"Judgement: cos 20 degrees is not constructible; constructible numbers have degree a power of 2, irreducible cubic in Mathlib style"
+Q737892,Bendixson–Dulac theorem,near,,"Judgement: div(phi F) of one sign on a simply connected region: no periodic orbit; needs Green's theorem on the inside of a Jordan curve, so state it for regions where Green is available"
+Q740093,Peano existence theorem,near,,"Judgement: continuous f: y' = f(t,y) has a local solution; Arzela-Ascoli with Euler polygons, or our Kakutani/Schauder approach"
+Q742833,Gauss–Bonnet theorem,large,,"Judgement: integration on surfaces, curvature, triangulations"
+Q744440,Immerman–Szelepcsényi theorem,large,,Judgement: nondeterministic space classes missing; inductive counting itself is short
+Q751120,Thue–Siegel–Roth theorem,large,,Judgement: Roth's auxiliary polynomial and index argument; Mathlib has Siegel's lemma
+Q755986,Atiyah–Bott fixed-point theorem,large,,Judgement: elliptic complexes
+Q755991,Atiyah–Singer index theorem,large,,"Judgement: elliptic operators, K-theory"
+Q766722,Liouville's theorem,here,Discipline.Hamilton.liouville_theorem,"Hamiltonian mechanics, the reading given by the comment in the yaml; the flow has derivative of determinant 1 (volume statement not written out)"
+Q777924,Tijdeman's theorem,large,,Judgement: Baker's theorem missing
+Q779220,Hilbert's syzygy theorem,near,,"Judgement: a finitely generated module over k[x1..xn] has a finite free resolution of length at most n; global dimension of polynomial rings (not found in Mathlib), graded version first; upper end of the range"
+Q780763,15 and 290 theorems,large,,Judgement: 290 theorem is a large computation; the 15 theorem alone would be near
+Q784049,Blaschke selection theorem,near,,"Judgement: bounded sequences of compact convex sets in R^n have a subsequence converging in the Hausdorff metric; NonemptyCompacts is compact in Mathlib, convexity is closed, short"
+Q790236,Baranyai's theorem,near,,"Judgement: the k-subsets of a set of n = km elements split into perfect matchings; integral flow argument, Discipline.MaxFlow needs an integrality addition"
+Q791258,Basu's theorem,near,,"Judgement: a boundedly complete sufficient statistic is independent of every ancillary statistic; definitions and conditional expectation, short"
+Q794269,Betti's theorem,near,,Judgement: reciprocity of work for linear elasticity: bilinear symmetric form; short once the discrete or variational setting is fixed
+Q828284,Parallel axis theorem,near,,"Judgement: moment of inertia about a parallel axis I = I_cm + m d^2; integral expansion, short"
+Q830124,Girsanov's theorem,large,,Judgement: stochastic integral and quadratic variation of Brownian motion missing; only the deterministic drift (Cameron-Martin) case is closer
+Q830513,Residue theorem,here,Undergrad.Residue.residue_theorem,"piecewise C1 closed curves, winding numbers, homological hypothesis, finite set of singularities"
+Q834211,Wallace–Bolyai–Gerwien theorem,near,,"Judgement: polygons of equal area are scissors congruent; triangles to rectangles, needs a definition of dissections; upper end of the range"
+Q837551,Frobenius theorem (differential topology),near,,"Judgement: involutive C1 (smooth) distribution is integrable in local form; commuting flows, Undergrad.ODE differentiable dependence; upper end of the range"
+Q841893,Desargues's theorem,near,,"Judgement: triangles in perspective from a point are in perspective from a line, in the projective plane over a division ring or field; cross products"
+Q844612,Brun's theorem,near,,"Judgement: sum of reciprocals of twin primes converges; Brun's or Selberg's sieve, Mathlib has the Selberg sieve set-up"
+Q845088,Pappus's centroid theorem,near,,Judgement: volume of a solid of revolution = area times 2 pi times centroid distance; cylindrical coordinates (polarCoord) and Fubini
+Q846840,Erdős–Kac theorem,large,,"Judgement: (omega(n) - loglog n)/sqrt(loglog n) is asymptotically normal; Mertens estimates, moment method and sieve; borderline near"
+Q848092,Borsuk–Ulam theorem,large,,Judgement: odd maps S^n -> S^n have odd degree; no degree theory in Mathlib (a combinatorial proof by Tucker's lemma may fit 1000 lines)
+Q848810,Kronecker's theorem,near,,"Judgement: 1, a_1..a_n linearly independent over Q: multiples are dense in the torus; AddCircle characters, closed subgroups or Weyl sums"
+Q851166,Pappus's hexagon theorem,near,,"Judgement: Pappus: the three cross points of a hexagon with vertices on two lines are collinear, over a field; cross products"
+Q852183,Viviani's theorem,near,,"Judgement: sum of the distances from a point to the sides of an equilateral triangle equals the altitude; area or inner products, short"
+Q852973,Euler's polyhedron theorem,large,,Judgement: V - E + F = 2 for convex polyhedra; no face lattice or planar graph theory
+Q856032,CAP theorem,near,,"Judgement: in an asynchronous network model with partitions no register is both available and linearizable; indistinguishable executions, as Discipline.Paxos style models"
+Q856158,Midy's theorem,near,,"Judgement: period 2n of a/p in base b: the two halves of the period add to b^n - 1; ZMod arithmetic, short"
+Q857089,de Branges's theorem,large,,Judgement: Loewner theory
+Q858978,Castigliano's first and second theorems,near,,"Judgement: derivative of strain energy with respect to a force is the displacement, for finite linear elastic systems; quadratic forms, short"
+Q865665,Birkhoff's theorem (relativity),near,,"Judgement: spherically symmetric vacuum metrics are static (Schwarzschild); in coordinates, explicit Ricci components and ODE"
+Q867141,Ehresmann's theorem,large,,Judgement: proper submersions are locally trivial; flows of vector fields on manifolds
+Q867839,Rosser's theorem,unclear,,Rosser's theorem may mean p_n > n log n or Rosser's incompleteness theorem; both are large
+Q890875,Bohr–van Leeuwen theorem,near,,Judgement: the classical canonical magnetization vanishes: shift of momentum in the Gaussian integral; short
+Q897769,Kőnig's theorem (graph theory),near,,Judgement: in a bipartite graph the largest matching has the size of the smallest vertex cover; Hall's theorem in Mathlib or Discipline.MaxFlow
+Q899002,Pascal's theorem,near,,Judgement: opposite sides of a hexagon inscribed in a conic meet in collinear points; determinant identity
+Q899853,H-theorem,near,,"Judgement: entropy decreases along the (discrete velocity or space homogeneous) Boltzmann equation; state for finite-state kinetic model, convexity"
+Q900831,Fluctuation theorem,unclear,,physical principle with many versions; finite Markov chain version could be stated but the title does not fix it
+Q902052,Gödel's completeness theorem,near,,"Judgement: a consistent first-order theory has a model; define a proof calculus over FirstOrder.Language, Henkin construction, Mathlib has compactness by ultraproducts"
+Q902618,Floquet's theorem,near,,"Judgement: fundamental matrix of a T-periodic linear system is P(t) exp(tB); Undergrad.ODE linear systems, logarithm of an invertible complex matrix from our Jordan form"
+Q906809,Hellmann–Feynman theorem,near,,"Judgement: derivative of an eigenvalue equals <psi, H' psi>; differentiate the inner product, short"
+Q909517,Feit–Thompson theorem,large,,Judgement: odd order theorem
+Q913447,Morley's trisector theorem,near,,Judgement: adjacent trisectors of the angles of a triangle meet in an equilateral triangle; complex numbers or trigonometry
+Q913849,Minimax theorem,mathlib,Sion.exists_isSaddlePointOn Sion.minimax,"compact convex sets, semicontinuous and quasiconvex/quasiconcave function; contains von Neumann's theorem"
+Q915474,Robin's theorem,large,,Judgement: sigma(n) < e^gamma n log log n criterion for RH; explicit prime estimates
+Q922012,Green–Tao theorem,large,,Judgement: transference principle and Szemeredi's theorem missing
+Q922367,Master theorem (analysis of algorithms),here,Discipline.Recurrences.Recurrence.master_case1 Discipline.Recurrences.Recurrence.master_case2 Discipline.Recurrences.Recurrence.master_case3,all three cases with floors and ceilings; case 2 without extra logarithmic factors
+Q925224,Sonnenschein–Mantel–Debreu Theorem,large,,"Judgement: decomposition of excess demand functions, Debreu and Mantel construction; borderline near"
+Q925854,Angle bisector theorem,near,,"Judgement: the bisector divides the opposite side in the ratio of the adjacent sides; law of sines or vectors, short"
+Q928813,Menger's theorem,near,,"Judgement: maximal number of disjoint paths = minimal separating set, finite graph; Discipline.MaxFlow with integral flows or a direct induction"
+Q929547,Myers theorem,large,,"Judgement: Riemannian geometry (Ricci curvature, second variation) missing"
+Q931001X,Constant rank theorem,near,,"Judgement: C^k map of constant rank is a projection in suitable local charts; inverse function theorem in Mathlib, Undergrad.Submanifold"
+Q931404,Bertrand–Diquet–Puiseux theorem,large,,Judgement: Gauss curvature from circumference and area of small geodesic circles; geodesic polar coordinates missing
+Q942046,Schwarz–Ahlfors–Pick theorem,near,,"Judgement: holomorphic maps of the disc into a surface with curvature at most -1 do not increase distances; conformal metric version by the Ahlfors maximum argument, Mathlib has the Schwarz lemma"
+Q951327,Pasch's theorem,near,,"Judgement: a line that meets one side of a triangle in the plane and no vertex meets another side; Sbtw and affine functionals, short"
+Q953062,Reynolds transport theorem,near,,Judgement: d/dt of the integral over a moving region = integral of the material derivative plus divergence; change of variables and our Hamilton/ODE flow Jacobian
+Q954210,Savitch's theorem,large,,Judgement: space complexity classes missing
+Q965294,Thabit ibn Qurra's theorem,near,,"Judgement: Thabit's rule: p, q, r prime of the given form give amicable numbers; sigma is multiplicative, short"
+Q966837,Cramér–Wold theorem,mathlib,MeasureTheory.tendstoInDistribution_iff_tendstoInDistribution_inner,sequences of random vectors in a finite-dimensional real inner product space
+Q973359,Radó's theorem (harmonic functions),near,,Judgement: a homeomorphism (or continuous convex boundary map) of the circle has a diffeomorphic harmonic extension of the disc onto a convex region; our Poisson integral in Undergrad.DirichletProblem (Rado-Kneser-Choquet)
+Q974405,Hille–Yosida theorem,near,,"Judgement: generator of a strongly continuous contraction semigroup iff closed, densely defined, resolvent bound; Yosida approximation with NormedSpace.exp, unbounded operators as LinearPMap"
+Q976033,Gelfond–Schneider theorem,large,,"Judgement: alpha^beta transcendental; Mathlib has Siegel's lemma and Lindemann-Weierstrass, analytic estimates missing; borderline near"
+Q977912,Stolper&ndash;Samuelson theorem,near,,"Judgement: two goods, two factors: a rise of a price raises the real return of the intensively used factor; 2x2 linear algebra"
+Q985009,Helmholtz's theorems,unclear,,"several theorems (vortices, decomposition, Thevenin)"
+Q994401,Four-vertex theorem,near,,"Judgement: curvature of a smooth simple closed plane curve has at least four local extrema; convex case short, general case needs the Jordan curve theorem; intend convex"
+Q995926,Perpendicular axis theorem,near,,Judgement: planar lamina: I_z = I_x + I_y; one line
+Q999783,Buckingham π theorem,near,,"Judgement: a dimensionally homogeneous relation depends on n - rank dimensionless monomials; linear algebra on exponents, R_{>0}^n"
+Q1037559,Pólya enumeration theorem,near,,"Judgement: number of weighted colourings up to a group = cycle index at power sums; Burnside's lemma in Mathlib, MvPolynomial"
+Q1046232,Szemerédi's theorem,large,,"Judgement: Mathlib has the regularity lemma, corners and Roth; the full theorem needs hypergraph regularity or ergodic theory"
+Q1048589,Hohenberg–Kohn theorems,near,,"Judgement: ground state density determines the external potential up to a constant (finite-dimensional or given non-degenerate ground states); variational argument, short; domains of unbounded operators avoided"
+Q1048874,Gauss's Theorema Egregium,near,,Judgement: Gauss curvature of a C3 surface patch is a function of the first fundamental form; Brioschi or Christoffel computation in coordinates
+Q1050037,Coase theorem,unclear,,informal claim on bargaining and property rights
+Q1051404,Cesàro's theorem,unclear,,"Cesaro mean, Stolz-Cesaro, or a theorem on coprime integers; the mean convergence reading is Filter.Tendsto.cesaro in Mathlib"
+Q1052021,Craig's interpolation theorem,large,,Judgement: interpolation for first-order logic; needs cut elimination or joint consistency; near after Q902052 or Q376166 exist
+Q1052752,Stolz–Cesàro theorem,near,,"Judgement: (a_{n+1}-a_n)/(b_{n+1}-b_n) -> l with b monotone unbounded implies a_n/b_n -> l; Asymptotics sums, short"
+Q1054106,Cox's theorem,near,,"Judgement: Cox's functional equations: plausibility with associativity and negation rules is isomorphic to probability; needs the precise hypotheses (dense range), Aczel's associativity equation"
+Q1056283,May's theorem,here,Discipline.Voting.may,"finite electorate, two alternatives"
+Q1058662,Darboux's theorem,near,,"Judgement: around any point a symplectic form has the standard form, in open sets of R^2n; Moser's method, ODE flows with parameters and a Poincare lemma; upper end of the range"
+Q1059151,FWL theorem,near,,"Judgement: Frisch-Waugh-Lovell: partial regression coefficients by residuals; orthogonal projections, short"
+Q1064471,Earnshaw's theorem,near,,"Judgement: a harmonic potential has no strict local minimum; maximum principle Undergrad.DirichletProblem.maximum_principle, short"
+Q1068385,Clairaut's theorem,unclear,,"Clairaut's theorem on gravity of an ellipsoid, or equality of mixed derivatives, or Clairaut's relation"
+Q1076274,Choquet–Bishop–de Leeuw theorem,large,,Judgement: Choquet theory (boundary measures) missing; metrizable Choquet theorem would be near
+Q1077741,Hairy ball theorem,near,,Judgement: no nowhere zero continuous tangent field on an even sphere; Milnor's analytic proof with change of variables and polynomial volume
+Q1103054,Lions–Lax–Milgram theorem,near,,"Judgement: inf-sup or coercive bilinear form on V x H with V normed: solvability; Lax-Milgram in Mathlib, short"
+Q1119094,Paley&ndash;Wiener theorem,near,,"Judgement: L2 functions supported in [-A,A] = restrictions of entire functions of exponential type A; Fourier analysis in Mathlib, Phragmen-Lindelof"
+Q1121027,Krylov–Bogolyubov theorem,mathlib,MeasureTheory.exists_measurePreserving_probabilityMeasure,continuous self-map of a nonempty compact Hausdorff space; the version for Markov processes is not included
+Q1125462,Dinostratus' theorem,near,,Judgement: quadratrix: the limit of the curve at the base is 2a/pi; short limit
+Q1129636,Lehmann–Scheffé theorem,near,,Judgement: unbiased function of a complete sufficient statistic is the unique minimum variance unbiased estimator; with Rao-Blackwell
+Q1130846,Ladner's theorem,large,,Judgement: NP and delayed diagonalisation; complexity classes missing
+Q1131601,Sklar's theorem,near,,Judgement: every joint distribution function is a copula of its marginals; quantile transform
+Q1134296,Supporting hyperplane theorem,near,,"Judgement: a boundary point of a convex set with interior has a supporting hyperplane; geometric_hahn_banach in Mathlib, short"
+Q1135706,Harnack's theorem,unclear,,"Harnack's inequality, principle, or curve theorem (separate entry)"
+Q1136043,Hurwitz's theorem (complex analysis),near,,Judgement: zeros of a locally uniform limit of holomorphic functions; Rouche or the argument principle from Undergrad.Residue.residue_theorem
+Q1136262,Optical theorem,near,,"Judgement: total cross section = 4 pi/k Im f(0) from the asymptotic form or unitarity of S; finite-dimensional unitarity version short, scattering version long"
+Q1139430,Hurwitz's theorem (normed division algebras),near,,"Judgement: Euclidean Hurwitz algebras have dimension 1, 2, 4, 8 (sums of squares identity); anticommuting skew matrices"
+Q1139524,Rationality theorem,large,,Judgement: minimal model program
+Q1140200,PCP theorem,large,,Judgement: probabilistically checkable proofs
+Q1141747,"Carnot's theorem (inradius, circumradius)",near,,"Judgement: signed distances of the circumcentre to the sides add to R + r; trigonometry, EuclideanGeometry inradius API"
+Q1143540,Heckscher–Ohlin theorem,near,,"Judgement: two-by-two economy: the country exports the good using its abundant factor; needs a fixed list of assumptions, homothetic demand"
+Q1146791,Fermat polygonal number theorem,near,,"Judgement: every n is a sum of m m-gonal numbers; Cauchy's lemma and Gauss's three triangular numbers; the three squares theorem was not found in Mathlib, so upper end of the range"
+Q1149185X,Kirby–Paris theorem,large,,Judgement: unprovability of Goodstein in PA
+Q1149185,Goodstein's theorem,near,,"Judgement: every Goodstein sequence reaches 0; ONote or ordinals below epsilon_0, short"
+Q1149522,Lami's theorem,near,,Judgement: three forces in equilibrium are proportional to the sines of the opposite angles; short
+Q1152521,Mohr–Mascheroni theorem,near,,Judgement: every point constructible with ruler and compass is constructible with the compass alone; inductive definitions and explicit constructions
+Q1153441,Goldstone's theorem,large,,Judgement: quantum field theory; classical linear version would be a short computation
+Q1166774,Stone's representation theorem for Boolean algebras,near,,"Judgement: every Boolean algebra is isomorphic to the clopen sets of its Stone space; prime ideal separation (Mathlib file Order/PrimeSeparator), compactness"
+Q1177508,Rédei's theorem,unclear,,the theorem on tournaments (Hamiltonian path; near) or on factorisations of finite abelian groups (long)
+Q1179446,De Rham's theorem,large,,Judgement: singular and de Rham cohomology comparison missing
+Q1182249,Deduction theorem,near,,"Judgement: T, phi |- psi iff T |- phi -> psi for a Hilbert calculus; definition and induction, short"
+Q1186134,Poncelet–Steiner theorem,near,,"Judgement: ruler and one given circle with centre suffice; inductive definitions, explicit constructions"
+Q1188048,Barbier's theorem,near,,"Judgement: curves of constant width w have perimeter pi w; support function or Crofton, define by C2 support functions"
+Q1188504,Pitman&ndash;Koopman&ndash;Darmois theorem,large,,Judgement: exponential families by dimension of sufficient statistics; needs differentiability hypotheses and a functional equation; borderline near
+Q1191862,Rouché's theorem,near,,Judgement: |g| < |f| on a closed curve: same number of zeros; residue theorem with winding numbers from Undergrad.Residue
+Q1196538,Descartes's theorem,near,,Judgement: Descartes's four circles: (sum k_i)^2 = 2 sum k_i^2 for mutually tangent circles; coordinates algebra (several theorems of Descartes have separate entries)
+Q1202608,De Gua's theorem,near,,"Judgement: square of the area opposite to a right corner = sum of the squares of the other areas; determinants, short"
+Q1209546,Kaplansky density theorem,near,,"Judgement: the unit ball of a *-algebra of operators is strongly dense in the unit ball of its closure; bicommutant style, continuous functional calculus"
+Q1227061,Khinchin's theorem on Diophantine approximations,near,,"Judgement: sum psi(q) diverges or converges decides almost all approximation, for q psi(q) monotone; Mathlib has Gallagher's ergodic lemma (WellApproximable) and continued fractions; Borel-Cantelli with quasi-independence"
+Q1242398,Doob decomposition theorem,mathlib,MeasureTheory.martingalePart_add_predictablePart MeasureTheory.martingale_martingalePart MeasureTheory.martingalePart_add_ae_eq MeasureTheory.predictablePart_add_ae_eq,discrete time; existence and almost sure uniqueness
+Q1249069,Richardson's theorem,large,,Judgement: undecidability of identities of elementary functions; needs Hilbert's tenth problem (MRDP partly in Mathlib)
+Q1276318,Schwartz kernel theorem,near,,"Judgement: continuous bilinear forms on test functions are distributions on the product; nuclear argument with Fourier or Hermite expansions, Undergrad.Distributions; upper end of the range"
+Q1305766,Poincaré–Hopf theorem,large,,Judgement: index of vector fields and Euler characteristic
+Q1306092,Nash embedding theorem,large,,Judgement: Nash-Moser or Guenther iteration
+Q1307676,Künneth theorem,near,,"Judgement: homology of a tensor product of complexes of free modules over a PID: split exact sequence; Mathlib has homology and Tor, the double complex bookkeeping is long"
+Q1315949,Mittag-Leffler's theorem,near,,"Judgement: prescribed principal parts on a discrete set of an open set: meromorphic function exists; Runge on discs for the whole plane, short for C"
+Q1317350,Chen's theorem,large,,Judgement: almost primes p + P2: weighted sieve and Bombieri-Vinogradov
+Q1317367,Japanese theorem for concyclic polygons,near,,Judgement: the sum of inradii of a triangulated cyclic polygon does not depend on the triangulation; Carnot's theorem (Q1141747)
+Q1322892,Dirac's theorem on chordal graphs,near,,Judgement: chordal graphs have simplicial vertices / perfect elimination order; minimal separators
+Q1330788,Weierstrass factorization theorem,near,,Judgement: entire function with prescribed zeros and factorisation by elementary factors; Mathlib has infinite products and logarithms of entire functions
+Q1340623,Classification of finite simple groups,large,,Judgement: classification of finite simple groups
+Q1347094,Alternate Interior Angles Theorem,mathlib,EuclideanGeometry.two_zsmul_oangle_iff_parallel,"both directions, with oriented angles modulo pi in an oriented Euclidean plane"
+Q1348736,Rybczynski theorem,near,,"Judgement: two goods, two factors: more of a factor raises the output of the good using it intensively more than proportionally and lowers the other; 2x2 linear algebra"
+Q1349282,Eilenberg–Zilber theorem,near,,"Judgement: normalized chains of a product of simplicial objects are homotopy equivalent to the tensor product; shuffle maps in Mathlib's simplicial API, long signs"
+Q1361031,Frobenius theorem (real division algebras),near,,"Judgement: finite-dimensional associative real division algebras are R, C, H; quadratic elements, Mathlib has Quaternion"
+Q1361393,Luzin's theorem,near,,"Judgement: a measurable function on a finite Radon measure space is continuous on a compact set of almost full measure; Egorov and regularity in Mathlib, short"
+Q1366581,Erdős–Rado theorem,near,,Judgement: (beth_r(kappa))^+ -> (kappa^+)^{r+1}_kappa; cardinal arithmetic and end-homogeneous sets in Mathlib's Cardinal
+Q1369453,Kronecker–Weber theorem,large,,Judgement: class field theory or ramification group analysis; borderline
+Q1370316,Casey's theorem,near,,"Judgement: four circles tangent to a fifth: relation among tangent lengths; via Ptolemy, one direction short"
+Q1376515,No-hair theorem,large,,"Judgement: Lorentzian geometry, uniqueness of black holes"
+Q1396592,Franel–Landau theorem,large,,Judgement: equivalence of a Farey sum bound with the Riemann hypothesis; Mertens function estimates
+Q1420905,Hilbert's theorem 90,mathlib,groupCohomology.exists_div_of_norm_eq_one,"cyclic extension, multiplicative form; fields in universe 0"
+Q1422083,Ryll-Nardzewski fixed-point theorem,near,,Judgement: distal affine maps on a weakly compact convex set have a common fixed point; Krein-Milman and Hahn-Banach in Mathlib (Namioka-Asplund proof)
+Q1423818,Euler's theorem in geometry,near,,"Judgement: distance of circumcentre and incentre: d^2 = R(R - 2r); inversion or coordinates, EuclideanGeometry incenter API"
+Q1424481,Frucht's theorem,near,,Judgement: every finite group is the automorphism group of a finite graph; Cayley graph with gadgets
+Q1425077,Spectral theorem,mathlib,Matrix.IsHermitian.spectral_theorem LinearMap.IsSymmetric.apply_eigenvectorBasis ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot,"Hermitian matrices, symmetric operators in finite dimension, compact self-adjoint operators; no spectral measure form and no unbounded operators"
+Q1425308,Brahmagupta theorem,near,,"Judgement: cyclic quadrilateral with perpendicular diagonals: the perpendicular to a side through the crossing bisects the opposite side; coordinates, short"
+Q1425529,Chebotarev's density theorem,large,,Judgement: Artin L-functions or Frobenius density; Mathlib has Dirichlet's theorem only
+Q1434158,Fluctuation dissipation theorem,unclear,,"physical principle with several versions (classical, quantum, linear response)"
+Q1434805,Max Noether's theorem,unclear,,"may mean canonical curves, AF+BG, or generation of the Cremona group; all large"
+Q1452678,Penrose–Hawking singularity theorems,large,,Judgement: Lorentzian causality theory
+Q1455794,Freudenthal suspension theorem,large,,Judgement: homotopy groups of spheres; excision missing
+Q1505529,Runge's theorem,near,,"Judgement: f holomorphic near a compact K is a uniform limit of rational functions with poles in prescribed components; Cauchy formula on a grid cycle, pole pushing"
+Q1529941,Peter–Weyl theorem,near,,"Judgement: matrix coefficients are dense and L2(G) is a Hilbert sum of finite-dimensional irreducibles, G compact; compact self-adjoint operators and Haar measure in Mathlib"
+Q1530275,Dunford–Pettis theorem,near,,"Judgement: a family in L1 of a finite measure is weakly relatively compact iff uniformly integrable; L1-Linfty duality, Radon-Nikodym, Vitali-Hahn-Saks style; upper end of the range"
+Q1542114,Bézout's theorem,near,,"Judgement: plane projective curves without common component meet in m n points with multiplicity; resultants and local lengths, upper end of the range; the bound <= mn is short"
+Q1543149,Sokhotski–Plemelj theorem,near,,"Judgement: limits of 1/(x -+ i eps) are PV(1/x) +- i pi delta as distributions; Undergrad.Distributions.cauchyPV and tendsto_cauchyPV are proved, short"
+Q1547975,Mermin–Wagner theorem,large,,Judgement: no continuous symmetry breaking in 2 dimensions; infinite volume lattice systems missing
+Q1555342,Reeh–Schlieder theorem,large,,Judgement: axiomatic quantum field theory
+Q1564541,Perron–Frobenius theorem,near,,"Judgement: positive (irreducible non-negative) matrix has a simple dominant positive eigenvalue; Mathlib has IsPrimitive and IsIrreducible definitions, compactness or Collatz-Wielandt"
+Q1566372,Haag's theorem,large,,Judgement: quantum field theory representations
+Q1568612,Marden's theorem,near,,"Judgement: zeros of p' for a cubic p are the foci of the Steiner inellipse; Undergrad.Conics, complex algebra"
+Q1576235,Lochs's theorem,large,,Judgement: Lochs: entropy of continued fractions; ergodicity of the Gauss map missing; borderline near
+Q1602819,Lumer–Phillips theorem,near,,"Judgement: dissipative, densely defined, range condition iff contraction semigroup generator; after Hille-Yosida"
+Q1614464,Cauchy–Kowalevski theorem,near,,"Judgement: analytic Cauchy problem has a unique analytic solution; majorant series in several variables, upper end of the range"
+Q1621180,Orlicz–Pettis theorem,near,,Judgement: weakly subseries convergent series are norm convergent; Bochner or Schur property argument
+Q1630588,Hurwitz's theorem (number theory),mathlib,Real.infinite_rat_abs_sub_lt_one_div_sqrt_five_mul_den_sq_of_irrational,infinitely many approximations with constant 1/sqrt 5; that sqrt 5 is optimal is not part of the declaration
+Q1631749,Lester's theorem,near,,"Judgement: Fermat points, circumcentre and nine-point centre are concyclic; coordinates with sqrt 3, heavy polynomial identity"
+Q1631992,Steiner–Lehmus theorem,near,,"Judgement: two equal internal bisectors imply isosceles; bisector length formula, short"
+Q1632301,Sturm's theorem,mathlib,Polynomial.card_roots_Ioo_eq_sturmSignVariations_sub,"distinct roots in (a,b), p(a) and p(b) nonzero"
+Q1637085,Poynting's theorem,near,,"Judgement: energy balance -d_t u = div S + J.E; Discipline.Maxwell vector calculus, short"
+Q1660147,Mazur–Ulam theorem,mathlib,IsometryEquiv.toRealAffineIsometryEquiv,surjective isometries of real normed spaces are affine (a definition whose type is the theorem)
+Q1668861,Picard theorem,near,,"Judgement: an entire function omitting two values is constant (little Picard); Bloch or Schottky/Landau argument; great Picard by Montel-Schottky, longer"
+Q1683356,Japanese theorem for concyclic quadrilaterals,near,,Judgement: incentres of the four triangles of a cyclic quadrilateral form a rectangle; arc midpoints with complex numbers
+Q1694565,Vinogradov's theorem,large,,"Judgement: circle method, exponential sums over primes, Siegel-Walfisz"
+Q1699024,John ellipsoid,near,,Judgement: every convex body in R^n has a unique maximal volume ellipsoid E with E in K in nE; compactness and log det concavity
+Q1704878,Appell–Humbert theorem,large,,Judgement: line bundles on complex tori
+Q1716166,Mercer's theorem,near,,"Judgement: continuous positive semidefinite kernel on a compact space: uniformly convergent eigenfunction expansion; compact self-adjoint spectral theorem in Mathlib, Dini"
+Q1720410,Hjelmslev's theorem,near,,"Judgement: midpoints of corresponding points of two isometric lines lie on a line or coincide; affine maps, short"
+Q1724049,Wolstenholme's theorem,near,,"Judgement: C(2p-1, p-1) = 1 mod p^3 for p >= 5; sums over ZMod p, short"
+Q1739994,Brauer–Suzuki theorem,large,,Judgement: quaternion Sylow 2-subgroup; exceptional character theory
+Q1751105,Blum's speedup theorem,near,,Judgement: for a Blum measure there is a computable predicate with no best program; Nat.Partrec.Code and recursion theorem in Mathlib
+Q1751823,No-cloning theorem,near,,"Judgement: no unitary copies all pure states; inner products, a few lines"
+Q1752516,Riemann series theorem,near,,"Judgement: a conditionally convergent real series can be rearranged to any sum; positive and negative parts, greedy permutation"
+Q1752988,Kutta–Joukowski theorem,near,,Judgement: lift of a potential flow with circulation: F = -i rho V Gamma; residue theorem and Laurent expansion at infinity from our projects
+Q1756194,Shannon–Hartley theorem,near,,"Judgement: capacity of the Gaussian channel (W log2(1+S/N)) as maximal mutual information under a power constraint; differential entropy, the operational coding theorem is long"
+Q1765521,Doob's martingale convergence theorems,mathlib,MeasureTheory.Submartingale.exists_ae_tendsto_of_bdd MeasureTheory.Submartingale.tendsto_eLpNorm_one_limitProcess MeasureTheory.tendsto_ae_condExp,"discrete time: almost sure, L1 and Levy upward theorem"
+Q1785610,Poncelet's closure theorem,large,,Judgement: elliptic curves and Jacobi's argument; circle case for triangles short
+Q1785872,Berry–Esséen theorem,near,,Judgement: uniform distance of the normalised sum to normal <= C rho/(sigma^3 sqrt n); smoothing inequality with charFun
+Q1786292,Schur's theorem,unclear,,"many theorems of Schur (Ramsey, commutator subgroup, constant curvature, integrality)"
+Q1786419,Kramers' theorem,near,,"Judgement: time reversal T antiunitary, T^2 = -1, commuting with H: eigenspaces have even dimension; short linear algebra"
+Q1789863,Routh's theorem,near,,"Judgement: area of the triangle formed by three cevians; determinants, short"
+Q1809539,Pizza theorem,near,,"Judgement: eight sectors by equal angles through a point of a disc: alternate areas agree; polar integral, chord lengths"
+Q1841237,Fubini's theorem on differentiation,near,,Judgement: a pointwise convergent series of monotone functions is differentiated term by term almost everywhere; Mathlib has ae differentiability of monotone functions
+Q1855610,Theorem of de Moivre–Laplace,near,,"Judgement: standardised binomial converges in distribution to the normal law; special case of ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub, the specialisation is short but not written"
+Q1888583,Holditch's theorem,near,,Judgement: area between an oval and the locus of a point of a sliding chord is pi p q; Green's formula for closed C1 curves
+Q1899432,Grothendieck–Hirzebruch–Riemann–Roch theorem,large,,Judgement: Chow theory and K-theory
+Q1914905,Ramanujan–Skolem's theorem,near,,"Judgement: x^2 + 7 = 2^n has only n = 3, 4, 5, 7, 15 (Ramanujan-Nagell, reading assumed); unique factorisation in Z[(1+sqrt -7)/2], congruences"
+Q1930577,Herbrand's theorem,near,,Judgement: validity of an existential formula = finite disjunction of ground instances is a tautology; semantic proof with Mathlib's propositional and first-order compactness
+Q1938251,Hasse–Minkowski theorem,large,,Judgement: local-global principle; Hilbert symbols over Q_p and reciprocity; Mathlib has p-adic Hensel and Dirichlet; borderline
+Q1946642X,S–cobordism theorem,large,,Judgement: surgery theory
+Q1946642,H-cobordism theorem,large,,"Judgement: handle decompositions, Whitney trick"
+Q1964537,Mergelyan's theorem,large,,Judgement: uniform approximation by polynomials; Vitushkin-type estimates
+Q1974087,Riemann's theorem on removable singularities,mathlib,Complex.differentiableOn_update_limUnder_of_bddAbove,
+Q1995468,Hölder's theorem,near,,Judgement: the Gamma function satisfies no algebraic differential equation (the archimedean ordered group theorem of the same name is in Mathlib); algebra with lexicographic minimality
+Q1996305,Burnside's theorem,near,,"Judgement: groups of order p^a q^b are solvable; Undergrad.Characters irreducible characters, integrality of class sums"
+Q2000090,Art gallery theorem,near,,"Judgement: floor(n/3) guards suffice for a simple polygon; triangulation of polygons and 3-colouring, polygons must be defined; upper end of the range"
+Q2008549,Hilbert's theorem (differential geometry),large,,Judgement: no complete regular surface of constant negative curvature in R^3
+Q2013213,Reuschle's theorem,near,,"Judgement: Reuschle: circle through feet of concurrent cevians gives concurrent second cevians (Terquem); Ceva in Mathlib and power of a point, short"
+Q2022775,Hilbert–Schmidt theorem,mathlib,ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot ContinuousLinearMap.finite_dimensional_eigenspace,"compact self-adjoint operators: eigenspaces span a dense subspace and are finite-dimensional; the expansion T = sum l_n <.,e_n> e_n with l_n -> 0 is not stated as such"
+Q2028341,Ado's theorem,large,,Judgement: finite-dimensional Lie algebras have faithful representations; PBW and Levi decomposition
+Q2046647,Karhunen–Loève theorem,near,,"Judgement: square integrable process with continuous covariance on [a,b]: orthogonal expansion; after Mercer"
+Q2063099,Poincaré duality theorem,large,,Judgement: manifold homology missing
+Q2068227,Artin–Schreier theorem,near,,"Judgement: a field with algebraically closed finite extension is real closed or algebraically closed; Kummer and Artin-Schreier extensions, Mathlib has IsRealClosed"
+Q2071632,Rouché–Capelli theorem,here,Undergrad.LinearSystems.exists_solution_iff_rank Undergrad.LinearSystems.finrank_solutions_add_rank,"over any field, with the dimension of the solution space"
+Q2094241,Hopf–Rinow theorem,large,,"Judgement: complete Riemannian manifolds, geodesics; the length-space version (Cohn-Vossen) would be near"
+Q2109761,Uniformization theorem,large,,Judgement: uniformization of Riemann surfaces
+Q2120067,Diller–Dress theorem,near,,Judgement: Diller-Dress: if a finite extension of a field F is Pythagorean then F is Pythagorean; formally real case and quadratic form arguments (reading assumed)
+Q2190744,Feuerbach's theorem,near,,"Judgement: nine-point circle is tangent to the incircle and excircles; coordinates or distances, EuclideanGeometry API"
+Q2197859,Nicomachus's theorem,near,,"Judgement: sum of the first n cubes = (sum of the first n numbers)^2; induction, a few lines; not found by name in Mathlib"
+Q2222575,Shell theorem,near,,"Judgement: Newtonian field of a homogeneous sphere or ball; harmonicity, our spherical means Undergrad.Spherical / Laplace potential"
+Q2226602,Bauer–Fike theorem,near,,"Judgement: eigenvalues of A + E lie within kappa(V) norm(E) of those of A, A diagonalisable; resolvent estimate, short"
+Q2226606,Beckman–Quarles theorem,near,,"Judgement: a map of R^n, n >= 2, preserving the distance 1 is an isometry; explicit configurations"
+Q2226610,Banach–Mazur theorem,near,,"Judgement: every separable Banach space embeds isometrically in C[0,1]; Hausdorff-Alexandroff in Mathlib, Banach-Alaoglu, extension on the gaps"
+Q2226624,Bruck–Chowla–Ryser theorem,near,,"Judgement: symmetric (v,k,lambda) design: conditions on k - lambda; the v odd case by Lagrange-style substitution, incidence matrices"
+Q2226640,Cramér’s decomposition theorem,large,,Judgement: independent summands of a normal variable are normal: entire characteristic function of order 2 and Hadamard; near with Mathlib's Liouville-type results; borderline
+Q2226644,Easton's theorem,large,,Judgement: class forcing
+Q2226650,Eberlein–Šmulian theorem,near,,"Judgement: weakly compact = weakly sequentially compact in Banach spaces; Hahn-Banach, Goldstine, Whitley's proof"
+Q2226682,Gelfand–Naimark theorem,near,,"Judgement: every C*-algebra has a faithful *-representation on a Hilbert space; GNS in Mathlib, need enough states (positive functionals by Hahn-Banach) and the direct sum"
+Q2226691,Kirchhoff's theorem,near,,"Judgement: number of spanning trees = any cofactor of the Laplacian; deletion-contraction induction or Cauchy-Binet (not found in Mathlib), SimpleGraph.lapMatrix"
+Q2226695,Hurwitz's automorphisms theorem,large,,"Judgement: automorphisms of compact Riemann surfaces, Riemann-Hurwitz"
+Q2226698,Kantorovich theorem,near,,"Judgement: Newton's method converges under the Kantorovich condition h <= 1/2; majorant sequence, Undergrad.Iterative"
+Q2226709,Krull–Schmidt theorem,near,,"Judgement: finite length module or group: decomposition in indecomposables is unique; Fitting lemma, local endomorphism rings; module version"
+Q2226750,Malgrange–Ehrenpreis theorem,near,,"Judgement: every constant coefficient differential operator has a fundamental solution; L2 or Fourier proof with polynomials, Undergrad.Distributions tempered theory"
+Q2226774,König's theorem,unclear,,"several theorems (graph theory and set theory have own entries; kinetic energy, complex analysis)"
+Q2226803,Tennenbaum's theorem,large,,Judgement: no countable nonstandard model of PA is recursive; needs arithmetisation in PA
+Q2226807,Vantieghem's theorem,near,,"Judgement: n prime iff product of (2^d - 1) over d < n is n mod 2^n - 1; cyclotomic polynomials, short"
+Q2226855,Sharkovskii's theorem,near,,Judgement: period m forces period n after m in the Sharkovskii order; intervals and covering graphs; the yaml records a Lean proof outside Mathlib
+Q2226962,Weierstrass–Casorati theorem,here,Undergrad.Singularity.isEssential_iff_dense_image,equivalence
+Q2269888,Cohn's irreducibility criterion,near,,"Judgement: digits of a prime in base b give an irreducible polynomial; root estimates, b = 2 and b >= 3 cases"
+Q2270905,Poincaré–Birkhoff–Witt theorem,near,,"Judgement: ordered monomials form a basis of the enveloping algebra; define a representation on the symmetric algebra, UniversalEnvelopingAlgebra in Mathlib; upper end of the range"
+Q2277040,Shannon's expansion theorem,near,,Judgement: f = x f|x=1 + x' f|x=0 for Boolean functions; one line
+Q2287393,Caristi fixed-point theorem,near,,"Judgement: self-map of a complete metric space with d(x,fx) <= phi(x) - phi(fx), phi lower semicontinuous and bounded below, has a fixed point; Zorn or Ekeland, short"
+Q2309682,Sphere theorem,large,,Judgement: pinched manifolds
+Q2309760,Looman–Menchoff theorem,near,,"Judgement: continuous, partial derivatives everywhere (off a countable set), Cauchy-Riemann: holomorphic; Baire argument, Goursat on rectangles in Mathlib"
+Q2310718,Pitot theorem,near,,"Judgement: a convex quadrilateral is tangential iff AB + CD = BC + DA; tangent lengths, converse longer"
+Q2338929,Exchange theorem,near,,"Judgement: Steinitz exchange: independent s, spanning t imply |s| <= |t| and t with |s| elements replaced still spans. Mathlib: exists_of_linearIndepOn_of_finite_span has the cardinality but not that the new set spans; combine with exists_linearIndepOn_id_extension, a few lines"
+Q2345282,Shannon's theorem,unclear,,"may be source coding, channel coding or sampling, each with its own entry except the noisy channel theorem (near with typical sets)"
+Q2347139,Carnot's theorem (thermodynamics),here,Discipline.Carnot.carnot_bound,"RESTRICTION: abstract cycle between two reservoirs, with the first law and the Clausius inequality as assumptions of the structure"
+Q2360531,Jordan–Schur theorem,large,,Judgement: finite subgroups of GL_n(C) have an abelian normal subgroup of bounded index; commutator estimates; borderline near
+Q2374733,Skolem–Mahler–Lech theorem,near,,"Judgement: zeros of a linear recurrence over a field of characteristic 0: finite union of progressions and a finite set; p-adic analytic functions, Strassmann, embedding in Q_p"
+Q2376918,Abelian and Tauberian theorems,unclear,,"a class of theorems, not one statement; Abel's limit theorem is in Mathlib"
+Q2378270,Thue's theorem,large,,"Judgement: finitely many solutions of F(x,y)=m; Thue's approximation theorem; the lemma of Thue on small residues and circle packing have the same name"
+Q2379128,Lindström's theorem,large,,Judgement: characterises first-order logic; abstract logics and back-and-forth; borderline near
+Q2394548,Hurewicz theorem,large,,Judgement: homotopy and singular homology comparison missing
+Q2411312,Shannon's source coding theorem,near,,"Judgement: expected length of the best prefix code lies in [H, H+1), block coding limit; Discipline.Huffman.kraft_mcmillan and kraft_converse, Jensen, short"
+Q2428364,Clausius theorem,near,,"Judgement: sum Q/T <= 0 for a cycle with finitely many reservoirs from the Kelvin statement; Discipline.Carnot takes the inequality as a hypothesis, so a model of engines is needed; partly physical"
+Q2449984,Miquel's theorem,near,,"Judgement: Miquel: circles through points of the sides meet in a point; oriented angles and cospherical criteria in Mathlib, short"
+Q2449984X,Pivot theorem,near,,Judgement: same statement as Q2449984 (pivot theorem)
+Q2473965,Ugly duckling theorem,near,,"Judgement: any two objects share the same number of predicates; counting subsets, a few lines"
+Q2478371,Envelope theorem,near,,"Judgement: derivative of the value function equals the partial derivative of the objective; Discipline.Demand uses a special case, short"
+Q2482753,Mann's theorem,near,,"Judgement: Schnirelmann density of A+B >= min(1, dA + dB); Mathlib has schnirelmannDensity; a proof exists outside Mathlib"
+Q2495664,Universal coefficient theorem,near,,"Judgement: cohomology with coefficients: split exact sequence with Ext and Hom, chain complexes of free modules over a PID; Mathlib homology and Ext"
+Q2500406,Liénard's theorem,near,,Judgement: Lienard equation under the classical conditions has exactly one limit cycle; phase plane comparison with the Undergrad.ODE phase plane results; upper end of the range
+Q2500408,Thébault's theorem,near,,"Judgement: Thebault: centres of squares on the sides of a parallelogram form a square (first theorem); complex numbers, short"
+Q2518048,Kodaira vanishing theorem,large,,Judgement: Kaehler geometry
+Q2524990,Jackson's theorem (queueing theory),near,,"Judgement: open network of exponential queues: product form is stationary; balance equations, finite sums"
+Q2533936,Descartes's theorem on total angular defect,large,,Judgement: total angular defect 4 pi; face structure of polyhedra missing
+Q2540738,Cartan–Dieudonné theorem,near,,"Judgement: isometries of a nondegenerate quadratic space of dimension n are products of at most n reflections; Mathlib has the definite real case LinearIsometryEquiv.reflections_generate_dim, the isotropic case needs care"
+Q2558669,Artin–Zorn theorem,near,,Judgement: finite alternative division rings are fields; Artin's theorem on two generators and Wedderburn in Mathlib
+Q2588432,Wold's theorem,near,,Judgement: stationary sequence = moving average of innovations + deterministic part; orthogonal projections in a Hilbert space
+Q2600653,Taylor–Proudman theorem,here,Discipline.TaylorProudman.taylor_proudman,geostrophic balance with constant density; the flow does not vary along the axis of rotation
+Q2607007,Hinge theorem,near,,"Judgement: two sides equal, larger included angle has larger third side; law of cosines in Mathlib, a few lines"
+Q2621667,Nagata–Smirnov metrization theorem,near,,"Judgement: regular T0 with sigma-locally finite base iff metrizable; Urysohn functions, converse from paracompactness (Stone) in Mathlib"
+Q2635326,Structured program theorem,near,,"Judgement: every flow chart program is equivalent to a while program; Discipline.Hoare language, one loop with a program counter"
+Q2638931,Convolution theorem,mathlib,Real.fourier_mul_convolution_eq,integrable functions on a finite-dimensional real inner product space
+Q2703389,Linnik's theorem,large,,Judgement: least prime in a progression; zero-free regions and repulsion
+Q2733672,Price's theorem,near,,"Judgement: d/d rho E[g(X,Y)] = E[g_xy] for Gaussian pairs; Gaussian integration by parts"
+Q2734084,Bohr–Mollerup theorem,mathlib,Real.eq_Gamma_of_log_convex,
+Q2793600,Stark–Heegner theorem,large,,Judgement: class number one; modular functions or Baker
+Q2799491,Ringel–Youngs theorem,large,,Judgement: graph embeddings in surfaces
+Q2800071,Perfect graph theorem,near,,Judgement: complement of a perfect graph is perfect; Lovasz's rank argument or replication lemma
+Q2862403,Schneider–Lang theorem,large,,Judgement: Schneider-Lang criterion; borderline near with Siegel's lemma in Mathlib
+Q2893695,Unmixedness theorem,near,,"Judgement: in k[x1..xn] (Cohen-Macaulay rings) ideals of height r with r generators are unmixed; regular sequences in Mathlib, Cohen-Macaulay definitions needed"
+Q2916568,Gomory's theorem,near,,"Judgement: Gomory: a mutilated chessboard without one black and one white square has a domino tiling; Hamiltonian cycle on the board, short (or the cutting plane theorem)"
+Q2981012,Monge's theorem,near,,"Judgement: external similitude centres of three circles are collinear; Menelaus or vectors, a few lines"
+Q2984415,Hajnal–Szemerédi theorem,large,,Judgement: equitable Delta+1 colouring; the short Kierstead-Kostochka proof is subtle; borderline near
+Q2993026,Ankeny&ndash;Artin&ndash;Chowla theorem,large,,"Judgement: class numbers of real quadratic fields, p-adic logarithms"
+Q2993308,Cameron–Erdős theorem,large,,"Judgement: counting sum-free sets, containers"
+Q2993319,Mirsky–Newman theorem,near,,"Judgement: no exact cover of Z by finitely many progressions with distinct moduli; roots of unity or poles, short"
+Q2995691,Newlander–Nirenberg theorem,large,,Judgement: integrability of almost complex structures
+Q3001796,Skolem–Noether theorem,near,,"Judgement: homomorphisms from a simple algebra to a central simple algebra are conjugate; Mathlib has central simple algebras and Wedderburn-Artin, double centraliser or module argument"
+Q3007384,Post's theorem,near,,"Judgement: a set is Sigma_{n+1} iff r.e. in the n-th jump; define the arithmetical hierarchy, oracle computability (Mathlib has TuringDegree); the title may also mean functional completeness or the correspondence problem"
+Q3075250,Hardy–Littlewood maximal theorem,near,,"Judgement: weak (1,1) and strong (p,p) bounds of the maximal function; Vitali covering in Mathlib, layer cake"
+Q3077634,Sahlqvist correspondence theorem,large,,Judgement: modal correspondence algorithm; needs syntax classes of Sahlqvist formulas; borderline near
+Q3088644,Goldstine theorem,near,,"Judgement: unit ball of X is weak-* dense in the unit ball of the bidual; Hahn-Banach separation, short"
+Q3154003,Le Cam's theorem,near,,"Judgement: total variation distance of a Poisson binomial law to Poisson <= 2 sum p_i^2; coupling or convolution estimates, short"
+Q3180727,Perlis theorem,large,,"Judgement: number fields with equal zeta functions; Gassmann triples, Chebotarev"
+Q3345678,Moore–Aronszajn theorem,mathlib,RKHS.OfKernel RKHS.OfKernel.kernel_ofKernel RKHS.equiv RKHS.coe_equiv,"existence and uniqueness, also operator-valued kernels"
+Q3424029,Chasles's theorem (disambiguation),unclear,,"disambiguation page, as the yaml says"
+Q3443426,Bondy's theorem,near,,"Judgement: n subsets of an n-set: one element can be removed keeping them distinct; graph argument, short"
+Q3458641,Szegő limit theorems,large,,Judgement: Szego limit for Toeplitz determinants; first limit theorem would be near
+Q3502015,Hasse's theorem on elliptic curves,large,,"Judgement: Hasse bound; isogenies of elliptic curves and degree form missing, division polynomials in Mathlib"
+Q3505260,Cayley–Salmon theorem,large,,Judgement: 27 lines on a cubic surface
+Q3526969,AF+BG theorem,near,,"Judgement: F, G plane projective curves with local conditions: H = AF + BG; local rings of points, for transversal intersection shorter"
+Q3526976,Ax–Kochen theorem,large,,Judgement: model theory of valued fields
+Q3526982,Erdős–Anning theorem,near,,"Judgement: an infinite plane set with integral distances is on a line; hyperbola counting, short"
+Q3526990,Euler's theorem,unclear,,"disambiguation title; number theory, geometry, polyhedra, homogeneous functions have own entries"
+Q3526993,Takagi existence theorem,large,,Judgement: class field theory
+Q3526998,Excision theorem,large,,Judgement: excision for singular homology; barycentric subdivision and small simplices; borderline near
+Q3527004,BEST theorem,near,,Judgement: number of Eulerian circuits = arborescences times product of (deg-1)!; needs the directed matrix-tree theorem
+Q3527008,Balian–Low theorem,near,,"Judgement: a Gabor orthonormal basis at critical density has bad localisation; Discipline.Uncertainty commutator argument for Riesz bases, Zak transform for ae periodicity"
+Q3527009,Baker's theorem,large,,Judgement: linear forms in logarithms
+Q3527011,Beck's theorem (geometry),large,,"Judgement: incidence geometry; follows from Szemeredi-Trotter, near once that exists"
+Q3527015,Bernstein's theorem on monotone functions,near,,"Judgement: completely monotone functions are Laplace transforms of positive measures; Helly-type selection, Prokhorov in Mathlib"
+Q3527017,Beurling–Lax theorem,near,,Judgement: shift invariant subspaces of H2 are theta H2; Hilbert space argument on the circle with fourierBasis
+Q3527019,Birch's theorem,large,,Judgement: forms of odd degree over Q; circle method
+Q3527034,Cauchy's theorem (geometry),large,,Judgement: rigidity of convex polyhedra
+Q3527040,Chomsky–Schützenberger representation theorem,near,,"Judgement: context-free language = homomorphic image of Dyck intersected with regular; Mathlib grammars, parse trees"
+Q3527044,Pappus's area theorem,near,,"Judgement: Pappus's area theorem on parallelograms over the sides of a triangle; cross products, short"
+Q3527054,De Bruijn–Erdős theorem (graph theory),near,,"Judgement: a graph is k-colourable iff all finite subgraphs are; SimpleGraph.nonempty_hom_of_forall_finite_subgraph_hom with the complete graph on Fin k is nearly the statement, a few lines"
+Q3527056,De Bruijn–Erdős theorem (incidence geometry),near,,"Judgement: n points not on a line determine at least n lines, with the equality cases; Mathlib has Configuration.HasLines.card_le (the inequality), the classification of equality (near-pencil or projective plane) remains"
+Q3527064,Donsker's theorem,large,,"Judgement: random walks converge in C[0,1] to Brownian motion; Mathlib defines IsBrownianReal; tightness in C[0,1] and the limit law missing; borderline near"
+Q3527067,F. and M. Riesz theorem,near,,Judgement: a complex measure on the circle with vanishing negative Fourier coefficients is absolutely continuous; Hilbert space proof
+Q3527071,Fáry–Milnor theorem,large,,Judgement: knot theory; Milnor's crookedness argument
+Q3527079,Freiman's theorem,large,,Judgement: sets of small doubling; Mathlib has Ruzsa covering and Pluennecke; Bohr sets and geometry of numbers missing; borderline near for torsion-free groups
+Q3527088,Haboush's theorem,large,,Judgement: reductive groups
+Q3527091,Gromov's theorem on groups of polynomial growth,large,,Judgement: Kleiner or Gromov proof
+Q3527093,Hilbert–Speiser theorem,near,,Judgement: abelian fields of prime (or squarefree) conductor have a normal integral basis; cyclotomic integers in Mathlib; converse longer
+Q3527095,Jacobi's four-square theorem,near,,Judgement: r_4(n) = 8 sum of divisors not divisible by 4; Hurwitz quaternions or theta identities (Jacobi triple product)
+Q3527100,Kruskal's tree theorem,near,,Judgement: finite trees are well-quasi-ordered under homeomorphic embedding; Mathlib has Higman's lemma and minimal bad sequences
+Q3527110,Lax–Wendroff theorem,near,,Judgement: conservative consistent schemes whose solutions converge boundedly converge to weak solutions; summation by parts
+Q3527113,Lie–Kolchin theorem,near,,"Judgement: a connected (Zariski) solvable subgroup of GL_n(k) is triangularizable; induction on derived length, Zariski topology on matrices"
+Q3527125,Monsky's theorem,near,,Judgement: a square is not a union of an odd number of triangles of equal area; 2-adic valuation extension to R and Sperner's lemma; dissections must be defined
+Q3527129,Müntz–Szász theorem,near,,"Judgement: span of x^{lambda_k} is dense in C[0,1] iff sum 1/lambda_k diverges; Gram determinants in L2, Cauchy matrix"
+Q3527132,Nagell–Lutz theorem,near,,"Judgement: torsion points of y^2 = x^3 + ax + b over Q are integral and y = 0 or y^2 | disc; Mathlib has the group law, p-adic filtration needed"
+Q3527155,Robertson–Seymour theorem,large,,Judgement: graph minors
+Q3527162,Sophie Germain's theorem,near,,"Judgement: first case of Fermat for p with an auxiliary prime, in particular p and 2p+1 prime; elementary, short"
+Q3527171,Synge's theorem,large,,Judgement: Riemannian geometry
+Q3527185,Whitehead theorem,near,,"Judgement: a weak equivalence of CW complexes is a homotopy equivalence; Mathlib has relative CW complexes and homotopy groups definitions, model category on SSet; upper end of the range"
+Q3527196,Principal ideal theorem,large,,Judgement: class field theory (Furtwaengler); transfer part near
+Q3527209,Hasse norm theorem,large,,Judgement: class field theory
+Q3527214,Non-squeezing theorem,large,,Judgement: pseudoholomorphic curves
+Q3527223,Crystallographic restriction theorem,here,Discipline.Crystal.crystallographic_restriction,"dimensions 2 and 3, proper rotations; order 1, 2, 3, 4 or 6"
+Q3527226,Linear speedup theorem,large,,Judgement: linear speed-up of Turing machines by tape compression; Mathlib machine models are awkward; borderline near
+Q3527233,Kolmogorov's three-series theorem,near,,"Judgement: sum of independent variables converges almost surely iff three series converge; Kolmogorov inequality, Mathlib martingale convergence"
+Q3527245,Six exponentials theorem,large,,Judgement: transcendence; Siegel's lemma is in Mathlib; borderline near
+Q3527247,Six circles theorem,near,,Judgement: chain of six circles in a triangle closes; trigonometric parametrisation
+Q3527279,Wiener's tauberian theorem,near,,Judgement: translates of f span L1(R) iff the Fourier transform has no zero; Banach algebra or Wiener lemma argument
+Q3534036,Pompeiu's theorem,near,,"Judgement: Pompeiu: PA, PB, PC are sides of a triangle for equilateral ABC; rotation, short"
+Q3613173,Tits alternative,large,,Judgement: linear groups: free subgroup or virtually solvable; local fields and proximal dynamics
+Q3661294,Kelvin's circulation theorem,here,Discipline.Kelvin.kelvin,"barotropic ideal fluid, conservative force"
+Q3699212,Saint-Venant's theorem,large,,Judgement: isoperimetric inequality for torsional rigidity; symmetrisation
+Q3711848,Sobolev embedding theorem,large,,"Judgement: W^{k,p} embeds in L^q and Hoelder spaces; Mathlib has the Gagliardo-Nirenberg-Sobolev inequality MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq for C1 compactly supported functions, W^{k,p} on domains and extension are missing; on R^n alone near"
+Q3757563,Intercept theorem,near,,"Judgement: Thales: parallels cut proportional segments; affine maps or Mathlib's homotheties, short"
+Q3771212,Proth's theorem,near,,"Judgement: N = k 2^n + 1, k < 2^n: prime iff a^((N-1)/2) = -1 for some a; as lucas_primality in Mathlib, short"
+Q3889376,Carmichael's theorem,near,,"Judgement: every Fibonacci number F_n with n not 1, 2, 6, 12 has a primitive prime divisor; cyclotomic factors of Lucas sequences"
+Q3893473,Tameness theorem,large,,Judgement: hyperbolic 3-manifolds
+Q3915398,Brunn–Minkowski theorem,near,,"Judgement: vol(A+B)^(1/n) >= vol(A)^(1/n) + vol(B)^(1/n); Prekopa-Leindler by induction on the dimension, or boxes; Fubini in Mathlib"
+Q3983968,Sturm–Picone comparison theorem,near,,"Judgement: Sturm-Picone: between zeros of the slower equation the faster one vanishes; Picone identity, short"
+Q3983972,Simplicial approximation theorem,near,,"Judgement: a continuous map of polyhedra is approximated by a simplicial map on a subdivision; Mathlib Geometry.SimplicialComplex, barycentric subdivision (partly in our Brouwer proof)"
+Q3984011,Duggan&ndash;Schwartz theorem,near,,"Judgement: at least 3 alternatives, set-valued rule onto and strategy-proof in the sense of Kelly/Fishburn has a weak dictator; as Discipline.SocialChoice.gibbard_satterthwaite"
+Q3984017,Helly's selection theorem,near,,"Judgement: bounded monotone (or uniformly BV) functions have a pointwise convergent subsequence; diagonal argument, short"
+Q3984020,Holmström's theorem,near,,"Judgement: budget balanced team sharing rules have no efficient Nash equilibrium; calculus, short after fixing the model"
+Q3984052,Equidistribution theorem,near,,"Judgement: n alpha mod 1 is equidistributed for irrational alpha; Weyl's criterion, Fourier on AddCircle or ergodicity of rotations in Mathlib"
+Q3984056,No-communication theorem,near,,"Judgement: a local operation on one part does not change the reduced state of the other; partial trace of finite matrices, short"
+Q3984063,Mostow rigidity theorem,large,,Judgement: rigidity of hyperbolic manifolds
+Q3984069,Fredholm's theorem,mathlib,ContinuousLinearMap.orthogonal_range IsCompactOperator.hasEigenvalue_or_mem_resolventSet,"DOUBTFUL reading: orthogonal complement of the range = kernel of the adjoint, and the Fredholm alternative for compact operators; the concrete integral equation form is not stated"
+Q4054114,ATS theorem,large,,Judgement: exponential sum transformation (van der Corput B process); near for the basic form
+Q4171386,Soul theorem,large,,Judgement: Riemannian geometry
+Q4179283,Positive energy theorem,large,,"Judgement: Lorentzian geometry, minimal surfaces or spinors"
+Q4272300,Initial value theorem,near,,"Judgement: f(0+) = lim s F(s), Laplace transform; dominated convergence, short"
+Q4272645,Final value theorem,near,,"Judgement: if f has a limit at infinity, lim_{s->0+} s F(s) equals it; dominated convergence, short"
+Q4378889,Carathéodory's theorem (conformal mapping),large,,"Judgement: Jordan domains: the Riemann map extends to a homeomorphism; Jordan curve theorem missing, the Riemann mapping theorem is only partial in Mathlib"
+Q4408070,De Finetti's theorem,near,,"Judgement: an exchangeable binary (or real) sequence is a mixture of iid sequences; moments and Hausdorff moment problem for 0-1 variables, or reverse martingales"
+Q4454910,Ostrowski–Hadamard gap theorem,near,,"Judgement: lacunary power series have the circle as natural boundary; substitution (z^p + z^{p+1})/2, short"
+Q4454919,Aumann's agreement theorem,near,,"Judgement: common prior, common knowledge of posteriors implies they agree; partitions of a finite space, short"
+Q4454925,Edge-of-the-wedge theorem,large,,Judgement: several complex variables with distributions as boundary values; continuous one-variable version near
+Q4454954,Kirszbraun theorem,near,,Judgement: a 1-Lipschitz map of a subset of R^n (Hilbert space) to a Hilbert space extends with the same constant; compactness and a ball intersection lemma
+Q4454958,Min-max theorem,near,,"Judgement: k-th eigenvalue of a Hermitian matrix as min-max over subspaces; sorted eigenvalues in Mathlib, dimension count"
+Q4454973,Lindelöf's theorem,unclear,,"covering spaces (second countable is Lindeloef, in Mathlib), complex analysis (radial limits), or integral theorems; not determined"
+Q4454976,Liouville's theorem (conformal mappings),large,,"Judgement: conformal maps of R^n, n >= 3, are Moebius; C4 proof would be near"
+Q4454989,Meusnier's theorem,near,,"Judgement: normal curvature of curves with a common tangent; second fundamental form in coordinates, short"
+Q4454996,Novikov's compact leaf theorem,large,,Judgement: foliations
+Q4455003,Pomeranchuk's theorem,large,,Judgement: scattering amplitudes at high energy; an analytic Phragmen-Lindeloef version could be near
+Q4455015,Routh–Hurwitz theorem,near,,"Judgement: all roots in the left half plane iff the Hurwitz determinants are positive (Routh scheme), every degree; Discipline.RouthHurwitz has degrees 2, 3, 4; induction by Routh reduction"
+Q4455016,Reeb sphere theorem,large,,Judgement: compact manifold with a Morse function with two critical points is a sphere
+Q4455023,Sazonov's theorem,large,,Judgement: characteristic functionals on Hilbert space; Bochner's theorem was not found in Mathlib; borderline near after it
+Q4455025,No wandering domain theorem,large,,Judgement: quasiconformal surgery
+Q4455030,Stone's theorem on one-parameter unitary groups,near,,"Judgement: strongly continuous unitary groups are exp(itA), A self-adjoint; LinearPMap unbounded operators, resolvent or Hille-Yosida"
+Q4455031,Fáry's theorem,large,,Judgement: planar graphs have straight line drawings; planar graph theory missing
+Q4455033,Fatou's theorem,near,,"Judgement: bounded (or Lp harmonic) functions on the disc have radial limits almost everywhere; Undergrad.DirichletProblem.poissonIntegral, maximal function or Lebesgue points"
+Q4455037,Hardy's theorem,near,,"Judgement: integral means M_p(r) of a holomorphic function increase and are log-convex in log r; subharmonicity, circle averages in Mathlib; reading assumed (complex analysis)"
+Q4455043,Cayley–Bacharach theorem,near,,Judgement: cubics through 8 of the 9 intersection points pass through the ninth; linear algebra on cubic forms with Bezout for lines and conics
+Q4455046,Monodromy theorem,near,,"Judgement: analytic continuation along homotopic paths gives the same germ; Mathlib has the topological IsLocalHomeomorph.monodromy_theorem, the sheaf of germs must be set up"
+Q4634017,2π theorem,large,,Judgement: Gromov-Thurston Dehn filling; negative curvature metrics on the solid torus
+Q4663326,Hirzebruch–Riemann–Roch theorem,large,,Judgement: Chern classes and sheaf cohomology of compact complex manifolds
+Q4666729,Abel–Jacobi theorem,large,,Judgement: Jacobians of curves
+Q4666729X,Abel's curve theorem,large,,Judgement: abelian sums on curves
+Q4667501,Abhyankar–Moh theorem,near,,"Judgement: in characteristic 0, k[f,g] = k[t] implies deg f | deg g or deg g | deg f; approximate roots or Newton polygon, upper end of the range"
+Q4677985,Acyclic models theorem,near,,"Judgement: natural chain maps between free and acyclic functors exist and are unique up to homotopy; Mathlib homotopies, projective resolution style argument"
+Q4700718,Akhiezer's theorem,unclear,,"several theorems of Akhiezer (approximation, entire functions non-negative on R); the factorisation f = g g* of non-negative entire functions of exponential type would be near to large"
+Q4712316,Albert–Brauer–Hasse–Noether theorem,large,,Judgement: local-global principle for central simple algebras
+Q4713046,Alchian–Allen theorem,near,,"Judgement: Alchian-Allen: a fixed charge lowers the relative price of the better good, relative demand rises under stated substitution conditions; short calculus"
+Q4724004B,Riemann's existence theorem,large,,"Judgement: Riemann surfaces, existence of meromorphic functions"
+Q4724004A,Chow's theorem,large,,Judgement: analytic subsets of projective space are algebraic; Remmert-Stein missing
+Q4734002,Gromov–Ruh theorem,large,,Judgement: almost flat manifolds
+Q4734844,Alperin–Brauer–Gorenstein theorem,large,,Judgement: finite simple groups with special Sylow 2-subgroups
+Q4736422,Denjoy–Luzin theorem,near,,"Judgement: trigonometric series absolutely convergent on a set of positive measure: coefficients absolutely summable; Egorov and Riemann-Lebesgue, short"
+Q4746948,Amitsur–Levitzki theorem,near,,"Judgement: the standard identity of degree 2n holds in n x n matrices over a commutative ring; Rosset's proof with exterior algebra, Cayley-Hamilton traces"
+Q4751110,Analyst's traveling salesman theorem,large,,Judgement: Jones's beta numbers
+Q4751118,Analytic Fredholm theorem,near,,"Judgement: analytic family of compact operators: I - A(z) is invertible nowhere or off a discrete set with meromorphic inverse; finite-rank reduction, Mathlib compact operators"
+Q4753992,Anderson's theorem,near,,Judgement: the measure of a symmetric convex set under shifts of a symmetric unimodal density is largest at 0; Brunn-Minkowski needed first
+Q4756099,Andreotti–Frankel theorem,large,,Judgement: Morse theory on affine varieties
+Q4783822,Arithmetic Riemann–Roch theorem,large,,Judgement: Arakelov geometry
+Q4788680,Area theorem (conformal mapping),near,,Judgement: f(z) = z + b_0 + b_1/z + ... univalent outside the disc: sum n|b_n|^2 <= 1; area of the image by Green's formula for analytic curves
+Q4801169,Artin approximation theorem,large,,Judgement: Artin approximation; Neron desingularisation or Weierstrass preparation induction
+Q4801183,Artin–Verdier duality theorem,large,,Judgement: etale cohomology
+Q4801563,Artstein's theorem,near,,Judgement: affine control system: a continuous stabiliser exists iff a control Lyapunov function with small control property exists; Sontag's formula or partition of unity
+Q4815879,Atiyah–Segal completion theorem,large,,Judgement: equivariant K-theory
+Q4815899,Atkinson's theorem,near,,"Judgement: T is Fredholm iff invertible modulo compact operators; Mathlib compact operators, finite-dimensional complements"
+Q4826848,Autonomous convergence theorem,near,,"Judgement: Markus-Yamabe-type convergence under logarithmic norm conditions; for the contraction condition short, statement to be fixed"
+Q4827308,Auxiliary polynomial theorem,unclear,,several auxiliary polynomial statements in transcendence theory; Mathlib has Siegel's lemma
+Q4832965,Aztec diamond theorem,near,,Judgement: number of domino tilings of the Aztec diamond is 2^(n(n+1)/2); domino shuffling or Kuo condensation; upper end of the range
+Q4838119,Babuška–Lax–Milgram theorem,near,,"Judgement: bounded bilinear form on two Hilbert spaces with inf-sup and non-degeneracy condition: unique solution with bound; closed range argument, short"
+Q4848497,Baily–Borel theorem,large,,Judgement: locally symmetric spaces
+Q4853767,Banach–Stone theorem,near,,"Judgement: C(K) and C(L) isometric imply K, L homeomorphic; extreme points of the dual ball, or Mathlib weak dual character space for the algebra case"
+Q4857506,Bapat–Beg theorem,near,,"Judgement: joint distribution of order statistics by permanents for independent non-identical variables; finite sums, Matrix.permanent"
+Q4865980,Barwise compactness theorem,large,,Judgement: infinitary logic and admissible sets
+Q4866385,Base change theorems,unclear,,class of theorems (several base change statements)
+Q4866385X,Proper base change theorem,large,,Judgement: topological proper base change for sheaves; derived functors of pushforward; borderline
+Q4877965,Beauville–Laszlo theorem,near,,Judgement: gluing modules along a formal completion at a non-zero-divisor; exactness arguments in Mathlib commutative algebra
+Q4880958,Behnke–Stein theorem,large,,Judgement: Stein manifolds
+Q4884789,Beltrami's theorem,near,,Judgement: Beltrami: a surface geodesically mapped to the plane has constant curvature; coordinate computation with geodesic equations; partly needs Christoffel symbols
+Q4884950,Belyi's theorem,large,,Judgement: Belyi maps and covering theory of curves; the descent step for rational points is near
+Q4891633,Berger–Kazdan comparison theorem,large,,Judgement: comparison geometry
+Q4894565,Bernstein's theorem (approximation theory),near,,Judgement: inverse theorem: trigonometric approximation at rate n^{-a} implies Hoelder continuity; Bernstein's inequality for trigonometric polynomials
+Q4914101,Bing's recognition theorem,large,,Judgement: 3-manifolds
+Q4916483,Birkhoff–Grothendieck theorem,near,,"Judgement: vector bundles on P^1 split: every invertible matrix over k[t,1/t] is A(1/t) diag(t^a) B(t); matrix form by elementary operations"
+Q4918128,Bishop–Cannings theorem,near,,"Judgement: all pure strategies in the support of a mixed ESS have equal payoff; expected payoffs are linear, short"
+Q4927458,Blondel's theorem,near,,"Judgement: Blondel: power in an N-wire system is measured by N-1 wattmeters; linear algebra with Kirchhoff's law, short"
+Q4937691,Bogoliubov–Parasyuk theorem,large,,Judgement: renormalised Feynman integrals
+Q4941364,Bondareva–Shapley theorem,near,,"Judgement: a transferable utility game has nonempty core iff balanced; linear programming duality (Farkas / Hahn-Banach in Mathlib), short"
+Q4942215,Bonnet theorem,large,,"Judgement: surfaces from fundamental forms: Gauss-Codazzi, total differential equations (Frobenius); the local version near"
+Q4944906,Borel determinacy theorem,large,,Judgement: Borel determinacy; Mathlib has descriptive set theory basics only
+Q4944908,Borel fixed-point theorem,large,,"Judgement: algebraic groups, complete varieties"
+Q4944923,Borel–Bott–Weil theorem,large,,Judgement: cohomology of flag varieties
+Q4944923X,Borel–Weil theorem,large,,Judgement: line bundles on flag varieties
+Q4948983,Bott periodicity theorem,large,,Judgement: K-theory or Morse theory of loop groups
+Q4949984,Bounded inverse theorem,mathlib,ContinuousLinearEquiv.ofBijective,bijective continuous linear map of Banach spaces is a continuous equivalence (definition whose type is the theorem)
+Q4956438,Branching theorem,unclear,,"several: branching rules, or branching of holomorphic maps (local form z^n, near)"
+Q4958218,Brauer's theorem on induced characters,near,,"Judgement: every character is an integer combination of characters induced from elementary subgroups; Undergrad.Characters, induction functor in Mathlib"
+Q4958221,Brauer's three main theorems,large,,Judgement: modular block theory
+Q4958227,Brauer–Nesbitt theorem,near,,"Judgement: modular representations of a finite group: semisimplifications agree iff characteristic polynomials agree; composition factors, Jordan-Hoelder in Mathlib"
+Q4958230,Brauer–Siegel theorem,large,,Judgement: class number asymptotics; zeros of L-functions
+Q4958233,Brauer–Suzuki–Wall theorem,large,,"Judgement: characterisation of PGL(2,q)"
+Q4975963,Brown's representability theorem,near,,"Judgement: contravariant functor on CW complexes with wedge and Mayer-Vietoris axioms is representable; homotopy category of CW complexes missing; upper end of the range, doubtful"
+Q4979609,Brun–Titchmarsh theorem,near,,"Judgement: pi(x+y; q, a) - pi(x; q, a) <= C y/(phi(q) log(y/q)) by the Selberg sieve, with constant 2 longer; Mathlib has SelbergSieve"
+Q4991415,Chowla–Mordell theorem,near,,Judgement: Gauss sum of a character divided by sqrt p is a root of unity only for quadratic characters; algebraic integers and cyclotomic Galois action
+Q4998912,Burke's theorem,near,,Judgement: output of a stationary M/M/1 queue is Poisson; reversibility of birth-death chains; continuous-time Markov chains must be constructed
+Q5001327,Busemann's theorem,near,,Judgement: Busemann: |x| / area(K cap x-perp) is a norm for symmetric convex K; Brunn-Minkowski type argument
+Q5005143,Bôcher's theorem,near,,Judgement: harmonic positive function near an isolated singularity = a log r (or r^{2-n}) + harmonic; or Bocher on critical points of rational functions; circle averages in Mathlib
+Q5005965,C-theorem,large,,Judgement: 2-dimensional quantum field theory
+Q5026435,Cameron–Martin theorem,large,,Judgement: Wiener space; the finite-dimensional and general Gaussian Banach space version is borderline near with Mathlib's Gaussian measures
+Q5037752,Carathéodory's existence theorem,near,,"Judgement: ODE with right side measurable in t, continuous in y, integrable bound: absolutely continuous solution; Schauder or Arzela-Ascoli"
+Q5041175,Carleson–Jacobs theorem,large,,Judgement: best approximation in H-infinity
+Q5042898,Carlson's theorem,near,,"Judgement: f of exponential type < pi on the imaginary axis vanishing at the naturals is 0; Phragmen-Lindelof in Mathlib, short"
+Q5047043,Cartan's theorems A and B,large,,Judgement: coherent sheaves on Stein manifolds
+Q5047046,Brauer–Cartan–Hua theorem,near,,"Judgement: a division subring invariant under conjugation is central or everything; algebra, short"
+Q5047048,Cartan–Hadamard theorem,large,,"Judgement: Riemannian geometry (exponential map, Jacobi fields)"
+Q5047051,Cartan–Kuranishi prolongation theorem,large,,Judgement: exterior differential systems
+Q5047052,Cartan–Kähler theorem,large,,Judgement: exterior differential systems
+Q5049717,Castelnuovo–de Franchis theorem,large,,Judgement: surfaces and differential forms
+Q5091194,Cheng's eigenvalue comparison theorem,large,,Judgement: Riemannian comparison geometry
+Q5094298,Chevalley's structure theorem,large,,Judgement: algebraic groups
+Q5094305,Chevalley–Shephard–Todd theorem,near,,"Judgement: invariants of a finite group over characteristic 0 are polynomial iff generated by reflections; Hilbert series (Molien), MvPolynomial invariants; upper end of the range"
+Q5103861,Choi's theorem on completely positive maps,near,,"Judgement: a linear map on matrices is completely positive iff its Choi matrix is positive semidefinite iff it has Kraus form; finite matrices, short"
+Q5125859,Clapeyron's theorem,near,,"Judgement: Clapeyron: strain energy is half the work of the external forces; symmetric bilinear forms, short"
+Q5127710,Clark–Ocone theorem,large,,Judgement: Malliavin calculus
+Q5132839,Clifford's circle theorems,near,,Judgement: chain of circle theorems for n lines; complex parametrisation by polynomials
+Q5132840,Clifford's theorem on special divisors,large,,Judgement: divisors on curves
+Q5136698,Cluster decomposition theorem,large,,Judgement: quantum field theory
+Q5139948,Codd's theorem,large,,Judgement: relational algebra equals domain independent relational calculus; syntax and safety; borderline near
+Q5141331,Cohen structure theorem,large,,Judgement: structure of complete local rings; coefficient rings with Witt vectors; equal characteristic 0 part near
+Q5155090,Commutation theorem,unclear,,may be Tomita's commutation theorem for tensor products or traces
+Q5157054,Compression theorem,near,,Judgement: for a Blum measure the class of a computable bound is strictly increased effectively; Nat.Partrec.Code
+Q5161245,Conley–Zehnder theorem,large,,Judgement: Floer theory or Conley index
+Q5163116,Conservativity theorem,unclear,,general logic concept; extension by definitions version near
+Q5166389,Van Vleck's theorem,unclear,,"several theorems of Van Vleck (continued fractions, functional equation, zeros of polynomials)"
+Q5172143,Corona theorem,large,,"Judgement: Wolff's or Carleson's proof; H-infinity, Carleson measures; borderline"
+Q5178114,Courcelle's theorem,large,,Judgement: tree automata and monadic second-order logic on bounded treewidth
+Q5180651,Craig's theorem,near,,"Judgement: a recursively enumerable theory has a recursive axiomatisation; Craig's trick with repeated conjunction, syntax coding needed"
+Q5187911,Crooks fluctuation theorem,near,,"Judgement: finite Markov chain with microscopic reversibility: P_F(W)/P_R(-W) = exp(beta(W - dF)); finite sums, short"
+Q5188510,Crossbar theorem,near,,"Judgement: a ray from a vertex inside an angle of a triangle meets the opposite side; affine coordinates, short"
+Q5195996,Curtis–Hedlund–Lyndon theorem,near,,"Judgement: continuous shift commuting maps of A^Z (or A^G) are the cellular automata; compactness of product spaces, short"
+Q5221089,Danskin's theorem,near,,"Judgement: derivative of max over a compact set; directional derivative and convex case, compactness, short"
+Q5242704,Dawson–Gärtner theorem,large,,Judgement: large deviations on projective limits; no LDP theory in Mathlib; borderline near
+Q5244285,de Bruijn's theorem,near,,"Judgement: box filled by harmonic bricks a x ab x abc iff dimensions multiples; roots of unity polynomial, short"
+Q5244361,De Franchis theorem,large,,Judgement: finiteness of maps between curves
+Q5251122,Time hierarchy theorem,large,,Judgement: time-bounded Turing machines and universal simulation
+Q5252320,Lickorish twist theorem,large,,Judgement: mapping class groups
+Q5278348,Galvin's theorem,near,,"Judgement: list chromatic index of a bipartite multigraph = maximum degree; kernels and stable matchings, short proof"
+Q5282059,Harish–Chandra theorem,unclear,,several theorems of Harish-Chandra (regularity has its own entry); all large
+Q5282247,Disintegration theorem,mathlib,MeasureTheory.Measure.condKernel MeasureTheory.Measure.disintegrate,"finite measure on a product a x Omega, Omega standard Borel; the form for a map Y -> X follows from its graph but is not stated"
+Q5295351,Donaldson's theorem,large,,Judgement: gauge theory
+Q5296972,Doob–Meyer decomposition theorem,large,,"Judgement: continuous-time submartingales = martingale + predictable increasing; predictable sigma-algebra in Mathlib, Dunford-Pettis; the discrete case is Q1242398"
+Q5299605,Glivenko's theorem,near,,"Judgement: phi is a classical propositional theorem iff not not phi is intuitionistic; natural deduction induction, short"
+Q5311783,Dudley's theorem,near,,"Judgement: Dudley's entropy bound for the supremum of a process with sub-Gaussian increments; chaining, Mathlib HasSubgaussianMGF"
+Q5315060,Dunford–Schwartz theorem,large,,Judgement: ergodic theorem for operators contracting L1 and L-infinity; maximal inequality of Hopf; near after Birkhoff
+Q5319505,Zeilberger–Bressoud theorem,near,,Judgement: constant term of the q-Dyson product; Kaneko/Karolyi-Nagy short proof by Combinatorial Nullstellensatz (in Mathlib)
+Q5337931,Edgeworth's limit theorem,large,,Judgement: core converges to equilibria; Debreu-Scarf replica version near with Discipline.Welfare separation
+Q5362000,Elitzur's theorem,near,,"Judgement: finite lattice gauge theory: expectation of non gauge-invariant observables is 0; Haar integration, short"
+Q5384150,Equal incircles theorem,near,,"Judgement: equal incircles: triangles formed by rays with equal incircles; trigonometric identity, short"
+Q5385323,Erdős–Gallai theorem,near,,Judgement: degree sequences characterised by the Erdos-Gallai inequalities; the other theorem (n edges and paths) has the same name; Choudum's induction
+Q5385324,Erdős–Nagy theorem,large,,Judgement: polygons are convexified after finitely many flips; convergence argument with polygons; borderline near
+Q5385325,Erdős–Pósa theorem,near,,Judgement: graphs have k disjoint cycles or a feedback vertex set of size O(k log k); cubic graph argument
+Q5385326,Erdős–Stone theorem,near,,"Judgement: ex(n, K_r(t)) = (1 - 1/(r-1) + o(1)) n^2/2; Mathlib has the minimum degree version SimpleGraph.eventually_completeEquipartiteGraph_isContained_of_minDegree, so delete vertices of low degree, short"
+Q5436274,Farrell–Markushevich theorem,large,,Judgement: polynomial approximation in Bergman space; or maximal theorems; statement needs fixing
+Q5438320,Faustman–Ohlin theorem,unclear,,forestry economics: optimal rotation formula; not a theorem with fixed hypotheses
+Q5443003,Fenchel's duality theorem,near,,"Judgement: inf(f+g*) duality with a constraint qualification; separation of epigraphs, geometric_hahn_banach"
+Q5443004,Fenchel's theorem,near,,"Judgement: total curvature of a closed space curve >= 2 pi; tangent indicatrix in no open half sphere, lengths of spherical curves, equality longer"
+Q5443005,Fenchel–Moreau theorem,near,,"Judgement: f** = f iff f is proper convex lower semicontinuous (locally convex space); Mathlib has the supremum of affine minorants in Analysis/Convex/Approximation, conjugates to be defined; short"
+Q5445311,Ferrero–Washington theorem,large,,Judgement: Iwasawa theory
+Q5447238,Fieller's theorem,near,,Judgement: confidence set for a ratio of normal means; t-distribution of a linear combination must be available; short after that
+Q5454965,Fisher–Tippett–Gnedenko theorem,large,,Judgement: classification of extreme value laws; convergence of types and functional equation; borderline near
+Q5455495,Fitting's theorem,near,,"Judgement: product of two normal nilpotent subgroups is nilpotent; upper central series or commutators of lower central series; Mathlib has nilpotent groups, short"
+Q5456213,Five circles theorem,near,,Judgement: five circles theorem on a chain with common concyclic points; angle chase with oriented angles
+Q5473576,Foster's theorem,large,,"Judgement: Foster's criterion for Markov chains on a countable space, positive recurrence; also network theorem: sum of R_eff/R = n-1, near with Discipline.Resistors; title ambiguous"
+Q5494134,Fraňková–Helly selection theorem,near,,Judgement: sequences of regulated functions with bounded epsilon-variations have pointwise convergent subsequences; after Helly selection
+Q5498822,Birkhoff's ergodic theorem,near,,Judgement: ergodic averages of an integrable function converge almost everywhere to the conditional expectation on invariant sets; Mathlib has the maximal inequality mul_measureReal_lt_birkhoffAverageSup_le_integral
+Q5499906,Shirshov–Witt theorem,near,,"Judgement: Lie subalgebras of free Lie algebras are free; PBW and free Lie algebra bases missing; upper end of the range, doubtful"
+Q5501344,Freidlin–Wentzell theorem,large,,Judgement: large deviations of diffusions
+Q5503689,Bombieri–Friedlander–Iwaniec theorem,large,,Judgement: primes in arithmetic progressions on average
+Q5505098,Frobenius determinant theorem,near,,"Judgement: determinant of the group matrix factors into irreducibles with multiplicity = degree; regular representation, Undergrad.Characters, irreducibility of generic determinants"
+Q5505114,Froda's theorem,near,,Judgement: discontinuities of the first kind of a real function are at most countable; Mathlib has the monotone case; short
+Q5506929,Fuchs's theorem,near,,Judgement: regular singular point of a second-order linear ODE: Frobenius series solution converges; majorants
+Q5507285,Fuglede's theorem,mathlib,IsStarNormal.commute_star_right fuglede_putnam_rosenblum,"in any C*-algebra, so for bounded operators; unbounded normal operators not included"
+Q5508180,Full employment theorem,near,,"Judgement: no compiler is a perfect size optimiser; halting problem in Mathlib (ComputablePred.halting_problem), short"
+Q5508482,Fulton–Hansen connectedness theorem,large,,Judgement: connectedness theorem in projective geometry
+Q5508973,Fundamental theorem of arbitrage-free pricing,here,Discipline.AssetPricing.ftap,"RESTRICTION: finite probability space, one period; only the first theorem (no arbitrage iff an equivalent martingale measure), not completeness iff uniqueness"
+Q5530454,Gell-Mann and Low theorem,large,,Judgement: perturbation theory in quantum field theory; finite-dimensional adiabatic version near
+Q5552370,Geroch's splitting theorem,large,,Judgement: Lorentzian geometry
+Q5567394,Gleason's theorem,large,,Judgement: frame functions on Hilbert spaces of dimension >= 3; spherical harmonics and regularity; borderline near
+Q5576268,Goddard–Thorn theorem,large,,"Judgement: vertex algebras, no-ghost theorem"
+Q5579030,Goldberg–Sachs theorem,large,,Judgement: algebraically special spacetimes
+Q5580171,Goldie's theorem,near,,"Judgement: semiprime right Goldie ring has a semisimple classical ring of quotients; Ore localisation in Mathlib (OreLocalization), uniform dimension missing"
+Q5586067,Gordon–Newell theorem,near,,Judgement: closed network of exponential queues: product form stationary distribution; balance equations
+Q5588002,Gottesman–Knill theorem,near,,Judgement: Clifford circuits on stabiliser states are simulated by tableau updates: correctness statement; Pauli group matrices; the complexity claim excluded
+Q5597098,Graph structure theorem,large,,Judgement: graph minors
+Q5609384,Grinberg's theorem,near,,Judgement: Grinberg's formula for Hamiltonian planar graphs: sum (k-2)(f_k - g_k) = 0; needs combinatorial planar maps with Euler's formula
+Q5610188,Gromov's compactness theorem (geometry),near,,Judgement: uniformly totally bounded families of compact metric spaces are precompact for the Gromov-Hausdorff distance; Mathlib's GHSpace is complete; the corollary on Ricci curvature is not included
+Q5610190,Gromov's compactness theorem (topology),large,,Judgement: pseudoholomorphic curves (symplectic topology)
+Q5610718,Grothendieck's connectedness theorem,large,,"Judgement: local cohomology, connectedness of hyperplane sections"
+Q5612131,Grunsky's theorem,large,,Judgement: univalent functions and starlikeness radius tanh(pi/4); needs Loewner or area method sharp constants; or finite groups (Grunsky)
+Q5612159,Grunwald–Wang theorem,large,,Judgement: local-global for n-th powers; class field theory
+Q5612871,Grötzsch's theorem,large,,Judgement: planar triangle-free graphs are 3-colourable
+Q5638112,Hadwiger's theorem,large,,Judgement: classification of valuations on convex bodies; Klain's theorem missing
+Q5643485,Halpern–Läuchli theorem,large,,Judgement: Ramsey theorem for products of trees; borderline near
+Q5645731,Hammersley–Clifford theorem,near,,"Judgement: positive distribution on a finite graph is Markov iff Gibbs (clique factorisation); Moebius inversion, short"
+Q5656673,Hardy–Littlewood tauberian theorem,near,,"Judgement: sum a_n x^n ~ 1/(1-x), a_n >= 0 implies partial sums ~ n; Karamata's polynomial proof with Weierstrass approximation, short"
+Q5656674,Hardy–Ramanujan theorem,near,,"Judgement: omega(n) is close to loglog n for almost all n; Turan's variance, needs Mertens sum of 1/p"
+Q5657833,Harish–Chandra's regularity theorem,large,,Judgement: invariant eigendistributions on semisimple groups
+Q5659675,Harnack's curve theorem,large,,Judgement: topology of real plane curves; Bezout and ovals
+Q5675112,Hartogs–Rosenthal theorem,near,,"Judgement: rational approximation R(K) = C(K) if K has area zero; Cauchy-Pompeiu formula, Stone-Weierstrass; short after Cauchy transform"
+Q5680041,Hasse–Arf theorem,large,,"Judgement: local fields, upper ramification numbers for abelian extensions"
+Q5697916B,Waldhausen's theorem,large,,Judgement: Heegaard splittings or Haken manifolds
+Q5697916A,Reidemeister–Singer Theorem,large,,Judgement: Heegaard splittings
+Q5697927,Gross–Zagier theorem,large,,Judgement: heights of Heegner points
+Q5709171,Helly–Bray theorem,near,,"Judgement: weak convergence of distribution functions iff integrals of bounded continuous functions converge; Mathlib has the portmanteau theorem and cdf; connect cdf convergence, short"
+Q5709377,Helmholtz theorem (classical mechanics),near,,"Judgement: thermodynamic relations from one-dimensional Hamiltonian averages (entropy as log of phase area); differentiation of the area integral, short"
+Q5761142,Hilbert's irreducibility theorem,large,,Judgement: Hilbert irreducibility over Q; Puiseux series or large sieve; borderline near
+Q5874979,Hobby–Rice theorem,near,,Judgement: for n integrable functions there is a sign change partition with at most n points annihilating them; needs Borsuk-Ulam
+Q5876058,Hodge index theorem,large,,Judgement: intersection form on surfaces
+Q5988409,Identity theorem for Riemann surfaces,near,,"Judgement: holomorphic maps of a connected Riemann surface agreeing on a set with an accumulation point are equal; AnalyticOnNhd identity theorem in charts, short"
+Q6015420,Increment theorem,near,,"Judgement: f(x+h) - f(x) = f'(x) h + eps h with eps -> 0 (nonstandard: infinitesimal); rewriting of HasDerivAt, a few lines"
+Q6059532,Aronszajn–Smith theorem,near,,"Judgement: compact operators on a Banach space have nontrivial invariant subspaces; Hilden's proof of Lomonosov's theorem with spectral radius, Mathlib compact spectral theory"
+Q6086104,Isomorphism extension theorem,mathlib,IsAlgClosed.lift,an embedding of the base field into an algebraically closed field extends to every algebraic extension; the isomorphism F -> F' is encoded as the algebra structure
+Q6119825,Jacobson–Bourbaki theorem,near,,Judgement: Jacobson-Bourbaki correspondence between finite index division subrings and closed endomorphism rings; density theorem in Mathlib
+Q6276298,Jordan's theorem (multiply transitive groups),large,,"Judgement: Jordan's classification of sharply multiply (4- and 5-) transitive groups; the theorem on primitive groups containing a p-cycle, also due to Jordan, would be near (Mathlib has the p = 2, 3 cases)"
+Q6344729,Kachurovskii's theorem,near,,"Judgement: a Gateaux differentiable function is convex iff its derivative is monotone; one variable theorem in Mathlib along segments, short"
+Q6360586,Kanamori–McAloon theorem,large,,Judgement: independence from PA
+Q6373327,Karp–Lipton theorem,large,,Judgement: polynomial hierarchy and circuits
+Q6378596,Katz–Lang finiteness theorem,large,,Judgement: class field theory for schemes
+Q6379606,Kawamata–Viehweg vanishing theorem,large,,Judgement: vanishing theorems
+Q6379715,Kawasaki's theorem,near,,Judgement: single vertex crease pattern folds flat iff alternating sum of angles is 0; model as piecewise isometries of a circle
+Q6387087,Kempf–Ness theorem,large,,Judgement: geometric invariant theory; finite-dimensional torus version near
+Q6400676,Kharitonov's theorem,near,,"Judgement: interval polynomial family is Hurwitz stable iff the four Kharitonov polynomials are; zero exclusion and continuity of roots, polynomial phase monotonicity"
+Q6402928,Lagrange reversion theorem,near,,Judgement: series solution of v = x + y f(v); from Lagrange inversion (Q544292)
+Q6403282,Lagrange's theorem (number theory),mathlib,Polynomial.card_roots',a polynomial of degree n over the field ZMod p has at most n roots: take R = ZMod p
+Q6407842,Killing–Hopf theorem,large,,Judgement: space forms; Riemannian geometry
+Q6414200,Kinoshita–Lee–Nauenberg theorem,large,,Judgement: infrared divergences
+Q6421981,Kneser's theorem,unclear,,combinatorics has its own entry (addition theorem); remaining readings are on differential equations (funnel connectedness) or Hadwiger numbers
+Q6425088,Kodaira embedding theorem,large,,Judgement: Kaehler geometry
+Q6436753,Krener's theorem,large,,Judgement: geometric control: accessible sets have interior; flows and Lie brackets; borderline near
+Q6442276,Kuiper's theorem,near,,"Judgement: the unitary (or general linear) group of an infinite-dimensional Hilbert space is contractible; swindle argument and simplicial approximation; norm topology version long, upper end of the range"
+Q6446396,Kurosh subgroup theorem,near,,Judgement: subgroups of free products are free products of conjugates and a free group; groupoid proof as Mathlib's Nielsen-Schreier; upper end of the range
+Q6455211,Kōmura's theorem,large,,Judgement: differentiability of absolutely continuous functions in reflexive spaces / nonlinear semigroups
+Q6456122,L-balance theorem,large,,"Judgement: finite group theory, layers of centralisers"
+Q6471668,Lafforgue's theorem,large,,Judgement: Langlands for function fields
+Q6481192,Lambek–Moser theorem,near,,"Judgement: complementary sequences from a non-decreasing function: n + f(n) and n + f*(n) partition the positive integers; short, Beatty's theorem in Mathlib"
+Q6484331,Landau prime ideal theorem,large,,"Judgement: prime ideal counting; Wiener-Ikehara is in Mathlib, continuation of the Dedekind zeta function to Re s = 1 and non-vanishing to be checked; borderline near"
+Q6501470,Lauricella's theorem,near,,"Judgement: Lauricella: a complete orthonormal system in L2 criterion: closed iff a complete set's elements satisfy Parseval; HilbertBasis, short"
+Q6513990,Lee Hwa Chung theorem,near,,Judgement: a line-bundle form invariant under all Hamiltonian flows is a multiple of a power of the symplectic form; linear algebra of Sp invariants; 2-form case short
+Q6516611,Lee–Yang theorem,near,,"Judgement: zeros of the ferromagnetic Ising partition function in z lie on the unit circle; Asano contraction, polynomials, short"
+Q6516731,Lefschetz hyperplane theorem,large,,Judgement: topology of complex projective varieties
+Q6516736,"Lefschetz theorem on (1,1)-classes",large,,Judgement: Hodge theory
+Q6528747,Leray's theorem,large,,Judgement: acyclic covers compute sheaf cohomology; Cech complex in Mathlib; borderline near (also other theorems of Leray)
+Q6528751,Leray–Hirsch theorem,large,,Judgement: fibre bundle cohomology
+Q6528849,Lerner symmetry theorem,near,,"Judgement: import tariff and export tax are equivalent; relative prices in a small model, short"
+Q6535568,Levi's theorem,large,,Judgement: Levi decomposition of Lie algebras; Casimir elements and Whitehead's lemmas were not found in Mathlib; borderline near
+Q6535741,Levitzky's theorem,near,,Judgement: nil one-sided ideals of a right Noetherian ring are nilpotent; Utumi's short proof
+Q6544508,Lie–Palais theorem,large,,Judgement: integration of infinitesimal actions of simply connected groups
+Q6701653,Lukacs's proportion-sum independence theorem,near,,"Judgement: X, Y independent positive, X+Y independent of X/(X+Y) implies Gamma laws; characteristic functions and an ODE"
+Q6707093,Lyapunov&ndash;Malkin theorem,near,,"Judgement: stability in the critical case with a zero block: nonlinear system; Gronwall, our linear stability results"
+Q6711207,Lévy's modulus of continuity theorem,near,,"Judgement: modulus of continuity of Brownian motion sqrt(2 h log 1/h); needs a continuous Brownian motion; Gaussian tails, Borel-Cantelli"
+Q6722024,MacMahon Master theorem,near,,"Judgement: coefficient of x^m in prod (sum a_ij x_j)^{m_i} = coefficient in 1/det(I - XA); symmetric powers traces or Foata, MvPowerSeries"
+Q6733278,Maharam's theorem,large,,Judgement: classification of complete (measure) Boolean algebras; Maharam; also the lifting theorem; upper range
+Q6734194,Mahler's compactness theorem,near,,Judgement: sets of lattices with bounded covolume and no short vectors are relatively compact in SL_n(R)/SL_n(Z); reduced bases
+Q6735549,Maier's theorem,large,,Judgement: irregularities of primes in short intervals; Buchstab function
+Q6743217,Malgrange preparation theorem,large,,Judgement: smooth division theorem
+Q6749789,Manin–Drinfeld theorem,large,,Judgement: cusps have finite order; Hecke operators and modular units
+Q6760432,Marginal value theorem,near,,"Judgement: optimal patch residence time: marginal rate equals average rate; calculus, short"
+Q6771536,Markus−Yamabe theorem,large,,Judgement: global asymptotic stability in the plane (Jacobian condition)
+Q6777133,Martingale representation theorem,large,,Judgement: stochastic integral missing
+Q6795637,Maximal ergodic theorem,mathlib,setIntegral_birkhoffSumSup_nonneg mul_measureReal_lt_birkhoffAverageSup_le_integral,
+Q6795830,Separating axis theorem,mathlib,geometric_hahn_banach_compact_closed,"disjoint convex sets, one compact and one closed, in a locally convex space are strictly separated"
+Q6796056,Maxwell's theorem,unclear,,"Maxwell on rotation invariant independent laws (near), reciprocal figures, or rigidity"
+Q6799039,Mazur's control theorem,large,,Judgement: Iwasawa theory of elliptic curves
+Q6859627,Milliken's tree theorem,large,,Judgement: Ramsey theory on trees; Halpern-Lauchli
+Q6859648,Milliken–Taylor theorem,near,,Judgement: finite colourings of k-subsets of finite sets: homogeneous block sequences; idempotent ultrafilters as in Mathlib's Hindman
+Q6860180,Milman–Pettis theorem,near,,"Judgement: uniformly convex Banach spaces are reflexive; Goldstine, short; listed as a TODO in Mathlib"
+Q6867853,Minkowski's second theorem,near,,Judgement: product of successive minima of a symmetric convex body <= 2^n vol(K)^{-1} covol; needs careful measure argument; Minkowski's first theorem in Mathlib
+Q6867867,Minkowski–Hlawka theorem,near,,"Judgement: lattices with packing density at least zeta(n)/2^(n-1); averaging over lattices with a prime, upper end of the range"
+Q6867878,Minlos's theorem,large,,Judgement: measures on duals of nuclear spaces
+Q6911202,Moreau's theorem,near,,"Judgement: Moreau decomposition or envelope in Hilbert space: x = prox_f x + prox_f* x; convex analysis, short"
+Q6914794,Morton's theorem,unclear,,an informal poker principle without fixed hypotheses
+Q6925496,Mountain pass theorem,near,,Judgement: C1 functional with the Palais-Smale condition and mountain geometry has a critical point; deformation or Ekeland's principle
+Q6927135,Moving equilibrium theorem,unclear,,Moran-type statement on genetic loads or Price equation; no fixed statement
+Q6935007,Multiplicity-one theorem,large,,Judgement: automorphic representations or unitary dual
+Q6935403,Mumford vanishing theorem,large,,Judgement: vanishing on surfaces
+Q6957141,Nachbin's theorem,near,,Judgement: Nachbin: a real Banach space is injective with constant 1 iff balls have the binary intersection property; or the Stone-Weierstrass theorem for smooth functions; title ambiguous
+Q6967039,Nash–Moser theorem,large,,Judgement: inverse function theorem in Frechet spaces
+Q7020025,Newton's theorem about ovals,near,,Judgement: area cut off an oval is not an algebraic function of the line; monodromy argument for infinitely many branches; short informal proof but algebraic functions needed
+Q7031618,Nielsen realization problem,large,,Judgement: Teichmueller theory
+Q7031621,Nielsen fixed-point theorem,large,,Judgement: fixed point classes and traces
+Q7042768,No-broadcasting theorem,near,,Judgement: broadcasting is possible only for commuting states; finite-dimensional proof by fidelity or relative entropy
+Q7042801,No-trade theorem,near,,"Judgement: no speculative trade with a common prior and common knowledge of rationality; partitions, short; as Aumann's agreement"
+Q7043732,Kuhn's theorem,near,,"Judgement: mixed and behavioural strategies are equivalent with perfect recall; game trees must be defined, finite products"
+Q7045226,No free lunch theorem,near,,"Judgement: averaged over all functions X -> Y between finite sets, all search algorithms have equal performance; bijection argument, short"
+Q7047379,Noether's theorem on rationality for surfaces,large,,Judgement: rational surfaces over number fields
+Q7098850,Optical equivalence theorem,large,,"Judgement: quantum optics, Glauber-Sudarshan P distributions"
+Q7100033A,Orbit theorem (Nagano–Sussmann),large,,Judgement: orbits of families of vector fields are immersed submanifolds
+Q7100033B,Rashevsky–Chow theorem,large,,Judgement: bracket generating implies controllable; flows and brackets; borderline near in R^n
+Q7103669,Ornstein theorem,large,,Judgement: Bernoulli shifts of equal entropy are isomorphic
+Q7106480,Oseledec theorem,large,,Judgement: multiplicative ergodic theorem; Kingman's subadditive theorem and Birkhoff missing; borderline near
+Q7127466,Paley's theorem,unclear,,"several theorems (Hadamard matrices, gaps, Paley-Wiener); Paley's graph or Hardy space"
+Q7130794,Pandya theorem,large,,Judgement: nuclear shell model relation; angular momentum recoupling coefficients
+Q7137494,Paris–Harrington theorem,large,,Judgement: unprovability in PA; the combinatorial principle itself is near
+Q7139570,Parovicenko's theorem,large,,Judgement: characterisation of the remainder of beta N under CH; also Parovicenko's universality; borderline near
+Q7140218,Parthasarathy's theorem,near,,"Judgement: Parthasarathy: a game on [0,1]^2 with discontinuities on a curve set has a value; weak compactness of measures (Prokhorov in Mathlib), Sion's theorem; statement to be fixed"
+Q7160302,Peeling theorem,large,,Judgement: asymptotics of spacetimes
+Q7160489,Peetre theorem,large,,Judgement: local operators on sections are differential operators; local version in R^n near
+Q7160983,Peixoto's theorem,large,,Judgement: structural stability on surfaces
+Q7190748,Pickands–Balkema–de Haan theorem,large,,Judgement: generalised Pareto limit; with Fisher-Tippett-Gnedenko
+Q7200963,Planar separator theorem,large,,Judgement: planar graph theory missing
+Q7239984,Preimage theorem,near,,"Judgement: preimage of a regular value is a submanifold of codimension p; in R^n from Undergrad.Submanifold (local equations), on manifolds longer"
+Q7245073,Principal axis theorem,here,Undergrad.Quadrics.reduction,reduction of a quadratic function in an orthonormal frame of a Euclidean affine space; the matrix form is Matrix.IsHermitian.spectral_theorem in Mathlib
+Q7255475,Pseudorandom generator theorem,large,,Judgement: computational cryptography
+Q7269076,No-deleting theorem,near,,"Judgement: no unitary deletes one of two copies of an unknown state; inner products, short after fixing the model"
+Q7269106,Quantum threshold theorem,large,,Judgement: fault-tolerant quantum computation
+Q7269437,Denjoy–Carleman theorem,near,,Judgement: C{M_n} quasi-analytic iff sum 1/M_n^{1/n}-type series diverges; Rudin's proof with H2 of half-plane
+Q7269559,Sylvester pentahedral theorem,large,,Judgement: general cubic form in 4 variables as sum of five cubes
+Q7272004,Quillen–Suslin theorem,near,,Judgement: finitely generated projective modules over k[x1..xn] are free; Vaserstein's unimodular row proof with Horrocks; Mathlib modules
+Q7272898,Quotient of subspace theorem,large,,Judgement: Milman's theorem on quotients of subspaces; asymptotic convex geometry
+Q7283856,Raikov's theorem,large,,Judgement: if a sum of independent variables is Poisson so are the summands; characteristic functions as entire functions; borderline near
+Q7288988,Ramanujam vanishing theorem,large,,Judgement: vanishing theorem on surfaces
+Q7295875,Ratner's theorems,large,,Judgement: unipotent flows
+Q7296106,Rauch comparison theorem,large,,Judgement: Jacobi fields comparison; the scalar Sturm form near
+Q7307252,Reflection theorem,unclear,,"reflection in set theory (near: L or V_alpha), in Iwasawa theory (Leopoldt), or of Brownian motion"
+Q7308146,Regev's theorem,large,,Judgement: SIS/LWE hardness reductions
+Q7310041,Reider's theorem,large,,Judgement: adjoint line bundles on surfaces
+Q7312009,Remmert–Stein theorem,large,,Judgement: analytic sets extension
+Q7318284,Reversed compound agent theorem,large,,Judgement: compound agents; stochastic processes in queueing/reliability with unclear statement
+Q7322366,Ribet's theorem,large,,Judgement: level lowering
+Q7323144,Rice–Shapiro theorem,near,,Judgement: index set of a class of r.e. sets is r.e. iff determined by finite subsets; Nat.Partrec.Code and Rice's theorem in Mathlib
+Q7333126,Riemann–Roch theorem for surfaces,large,,"Judgement: surfaces, intersection theory"
+Q7341043,Robbins theorem,near,,"Judgement: graph has a strong orientation iff bridgeless and connected; ear decomposition, SimpleGraph bridges"
+Q7352955,Robinson's joint consistency theorem,large,,Judgement: consistency of union theories; equivalent to Craig interpolation; elementary amalgamation near with Mathlib's compactness
+Q7359997,Rokhlin's theorem,large,,Judgement: signature of spin 4-manifolds
+Q7396621,Saccheri–Legendre theorem,large,,Judgement: neutral geometry needs an axiom system; short once Hilbert's or Tarski's axioms are formalised
+Q7430892,Schaefer's dichotomy theorem,near,,Judgement: Boolean constraint languages are tractable or NP-complete: needs NP; the algebraic classification (Post's lattice part) near; intend the polymorphism trichotomy
+Q7431298,Schilder's theorem,large,,Judgement: large deviations of Brownian motion
+Q7431925,Schnyder's theorem,large,,Judgement: planar graphs iff order dimension of the incidence poset at most 3
+Q7432872,Schreier refinement theorem,near,,"Judgement: two subnormal series have equivalent refinements; Zassenhaus lemma; Mathlib has Jordan-Hoelder lattices, short"
+Q7432918,Schröder–Bernstein theorems for operator algebras,near,,"Judgement: comparison of projections in a von Neumann algebra is antisymmetric; partial isometries, Cantor-Bernstein argument, short"
+Q7433034,Great orthogonality theorem,near,,Judgement: matrix elements of inequivalent irreducible unitary representations of a finite group are orthogonal; Schur's lemma; Undergrad.Characters has the character relations only
+Q7433295,Osterwalder–Schrader theorem,large,,Judgement: Euclidean quantum field theory
+Q7437564,Scott core theorem,large,,Judgement: cores of 3-manifolds
+Q7455422,Swan's theorem,near,,"Judgement: Serre-Swan: vector bundles over a compact Hausdorff space are the finitely generated projective C(X)-modules; partition of unity, Mathlib vector bundles API heavy"
+Q7496252,Shift theorem,near,,"Judgement: P(D)(e^{ax} y) = e^{ax} P(D+a) y; induction on polynomials, a few lines"
+Q7510574,Siegel–Walfisz theorem,large,,Judgement: primes in progressions uniform in the modulus; Siegel's theorem missing
+Q7512855,Hirzebruch signature theorem,large,,Judgement: cobordism and Pontryagin classes
+Q7516736,Silverman–Toeplitz theorem,near,,"Judgement: an infinite matrix sums convergent sequences to their limits iff three conditions hold; Banach-Steinhaus in Mathlib, short"
+Q7524563,Sinkhorn's theorem,near,,"Judgement: positive square matrix A: D1 A D2 is doubly stochastic for some positive diagonals, unique up to scale; minimise a convex function or Brouwer"
+Q7525341,Sion's minimax theorem,mathlib,Sion.minimax Sion.exists_isSaddlePointOn,one compact convex set; exists_isSaddlePointOn has both compact
+Q7525845,Sipser–Lautemann theorem,large,,Judgement: BPP in the polynomial hierarchy; classes missing
+Q7532192,Siu's semicontinuity theorem,large,,Judgement: closed positive currents
+Q7536097,Skoda–El Mir theorem,large,,Judgement: closed positive currents
+Q7536350,Skorokhod's embedding theorem,large,,"Judgement: embedding in Brownian motion; needs Brownian motion, stopping"
+Q7572588,Space hierarchy theorem,large,,Judgement: space bounded computation
+Q7574438,Specht's theorem,near,,"Judgement: two complex matrices are unitarily equivalent iff traces of all words in A, A* agree; *-algebra representations, semisimplicity"
+Q7597316,Stallings theorem about ends of groups,large,,Judgement: ends of groups; Dunwoody tracks
+Q7597317,Stallings–Zeeman theorem,large,,Judgement: piecewise linear topology
+Q7599389,Stanley's reciprocity theorem,near,,Judgement: Ehrhart-type generating functions of rational cones at inverse arguments; Mathlib has no cone decompositions; upper end of the range
+Q7601243,Star of David theorem,near,,"Judgement: gcd version: gcd of alternate neighbours in Pascal's triangle are equal; valuations of binomials, short"
+Q7606897,Steinitz theorem,large,,Judgement: 3-connected planar graphs are polyhedral graphs
+Q7606940,Stein–Strömberg theorem,near,,Judgement: Hardy-Littlewood maximal function bound C n in dimension n for weak type (or dimension-free strong type); heat semigroup maximal theorem; after Q3075250
+Q7617407,Stinespring factorization theorem,near,,"Judgement: completely positive maps are V* pi(a) V; GNS-like construction on A tensor H, CompletelyPositiveMap in Mathlib"
+Q7619060,The duality theorem,unclear,,generic name
+Q7619449,Stone–von Neumann theorem,large,,Judgement: uniqueness of the Weyl relations; Weyl transform Gaussian projection; borderline near
+Q7621715,Strassmann's theorem,near,,"Judgement: a power series over a complete nonarchimedean field with coefficients tending to 0 has at most N zeros; Weierstrass division induction, short; not found by name in Mathlib"
+Q7625164,Structure theorem for Gaussian measures,large,,"Judgement: support and Cameron-Martin space of Gaussian measures, abstract Wiener space; Mathlib has Gaussian measures on Banach spaces and Fernique; borderline near"
+Q7632041,Subspace theorem,large,,Judgement: Schmidt's subspace theorem
+Q7644264,Supersymmetry nonrenormalization theorems,large,,Judgement: supersymmetric quantum field theory
+Q7661308,Symmetric hypergraph theorem,unclear,,"statement on hypergraph colourings (Graham-Rothschild-Spencer); a transitive group gives a bound on the number of colours; near once fixed, chi < 1 + (|V|/alpha) log|V|"
+Q7664013,Sz.-Nagy's dilation theorem,near,,"Judgement: a contraction on a Hilbert space has a unitary dilation; explicit matrix on an l2 sum, adjoint square roots from the functional calculus"
+Q7686760,Bang's theorem,near,,Judgement: a tetrahedron with faces of equal area (or equal perimeters) has congruent faces; coordinates or vectors (the plank theorem is another)
+Q7782345,Bertini's theorem,large,,Judgement: general hyperplane sections are smooth; dimension counting in algebraic geometry
+Q7782346,Theorem of the cube,large,,Judgement: line bundles on complete varieties
+Q7782348,Theorem of three moments,near,,"Judgement: Clapeyron's three moment equation for a continuous beam; integration of M = EI y'', short"
+Q7795825,Thompson transitivity theorem,large,,Judgement: odd order theorem machinery
+Q7795828,Thompson uniqueness theorem,large,,Judgement: odd order theorem machinery
+Q7809920,Titchmarsh convolution theorem,near,,"Judgement: convolution zero on [0,T] forces supports; Mikusinski's or Phragmen-Lindelof proof"
+Q7818977,Tomita's theorem,large,,Judgement: modular theory of von Neumann algebras
+Q7820874,Tonelli's theorem (functional analysis),near,,Judgement: integral functional is weakly lower semicontinuous iff the integrand is convex; Mazur's lemma and Fatou; statement in L^p over a finite measure
+Q7824894,Topkis's theorem,near,,"Judgement: supermodular objective with increasing differences: optimal choices are monotone; lattice order, short"
+Q7825061,Toponogov's theorem,large,,Judgement: Riemannian comparison geometry
+Q7825663,Torelli theorem,large,,Judgement: Jacobians determine curves
+Q7827204,Mazur's torsion theorem,large,,Judgement: torsion of elliptic curves over Q; modular curves
+Q7841060,Trichotomy theorem,unclear,,"ordering of reals, simple groups, or Borel sets; the group theoretic reading is large"
+Q7845353,Trombi–Varadarajan theorem,large,,Judgement: harmonic analysis on semisimple groups
+Q7847268,Trudinger's theorem,near,,"Judgement: functions with n-th power integrable gradient have exponential integrability; potential estimate, after Hardy-Littlewood maximal or Hedberg; W^{1,n}_0 for smooth compact support"
+Q7849521,Tsen's theorem,near,,"Judgement: function fields of curves over algebraically closed fields are C1; counting argument with polynomials, norm forms for the finite extension"
+Q7853325,Tunnell's theorem,large,,Judgement: congruent numbers; modular forms of half-integral weight
+Q7856599,Turán–Kubilius theorem,near,,"Judgement: variance of an additive function; double counting with prime sums, short (needs sum 1/p bounds)"
+Q7857350,Tverberg's theorem,near,,Judgement: (r-1)(d+1)+1 points split into r parts with intersecting hulls; Sarkaria's tensor trick and colourful Caratheodory; Mathlib has Radon and Caratheodory
+Q7894110,Universal approximation theorem,near,,Judgement: one hidden layer networks with a non-polynomial (or sigmoidal) activation are dense in C(K); Stone-Weierstrass or Hahn-Banach with measures; sigmoid version
+Q7911648,Valiant–Vazirani theorem,large,,"Judgement: NP, randomised reductions; the isolation lemma is near"
+Q7928688,Vietoris–Begle mapping theorem,large,,Judgement: sheaf cohomology of proper maps with acyclic fibres
+Q7936914,Vitali–Hahn–Saks theorem,near,,"Judgement: setwise limits of measures absolutely continuous to mu are uniformly so; Baire category on the measure algebra, short"
+Q7941491,Von Neumann's theorem,unclear,,"many theorems of von Neumann (T*T self-adjoint, ergodic, minimax, bicommutant)"
+Q7959587,Wagner's theorem,large,,Judgement: planarity by minors; planar graph theory missing
+Q7966545,Walter theorem,large,,Judgement: simple groups with abelian Sylow 2-subgroups
+Q7978735,Weber's theorem (Algebraic curves),large,,Judgement: maps of curves of equal genus; genus and Riemann-Hurwitz
+Q7980241,Weinberg–Witten theorem,large,,Judgement: massless particles and currents
+Q7996766,Whitney extension theorem,near,,"Judgement: C^m jets on a closed set with Whitney's conditions extend to R^n; dyadic Whitney cubes, smooth partition of unity; upper end of the range"
+Q7996769,Whitney immersion theorem,large,,Judgement: immersion in R^(2n-1) needs the Whitney trick-like deformation; the 2n version near for compact manifolds with Sard
+Q7999797,Beer's theorem,unclear,,"several (metric space hyperspaces, geometry)"
+Q8002487,Wilkie's theorem,large,,Judgement: model completeness of the real exponential field
+Q8028529,Witt's theorem,near,,"Judgement: isometries between subspaces of a nondegenerate quadratic space extend; reflections, Mathlib QuadraticForm; cancellation corollary"
+Q8062800,Z* theorem,large,,Judgement: modular block theory
+Q8063120,ZJ theorem,large,,Judgement: Glauberman's ZJ theorem; p-stability; borderline near
+Q8064722,Zahorski theorem,near,,"Judgement: sets of points of non-differentiability of continuous functions are G_delta-sigma unions; constructions, upper end of the range"
+Q8066611,Kövari–Sós–Turán theorem,near,,"Judgement: a graph without K_{s,t} has O(n^{2-1/s}) edges; double counting and convexity, short; Mathlib has the Zarankiewicz function"
+Q8066795,Zariski's main theorem,mathlib,Algebra.ZariskisMainProperty.of_finiteType AlgebraicGeometry.Scheme.Hom.exists_isIso_morphismRestrict_toNormalization,"Grothendieck's form for quasi-finite points, algebras and schemes; the connectedness of fibres is a different entry"
+Q8074796,Zsigmondy's theorem,near,,Judgement: a^n - b^n has a primitive prime divisor except listed cases; cyclotomic polynomials; the yaml records a Lean proof outside Mathlib
+Q8081891,Śleszyński–Pringsheim theorem,near,,"Judgement: |b_n| >= |a_n| + 1 implies convergence of the continued fraction, value at most 1 in absolute value; induction, short"
+Q10369454,Noether's second theorem,large,,Judgement: Noether's second theorem: gauge symmetries with arbitrary functions give identities among Euler-Lagrange expressions; the first-order field version near
+Q10859514,Vafa–Witten theorem,large,,Judgement: quantum field theory
+Q10942247,Hironaka theorem,large,,Judgement: resolution of singularities (if that is the intended theorem)
+Q11573495,Plancherel theorem for spherical functions,large,,Judgement: spherical functions on symmetric spaces
+Q11704319,Chern–Gauss–Bonnet theorem,large,,Judgement: Euler class and characteristic forms
+Q11722674,Takens's theorem,large,,Judgement: generic delay maps are embeddings; transversality (Sard) needed
+Q11883897,Nagata's compactification theorem,large,,Judgement: compactification of separated schemes of finite type
+Q15080987,Lie's third theorem,large,,"Judgement: Ado's theorem or cohomology, Lie groups from Lie algebras"
+Q15813392,Barban–Davenport–Halberstam theorem,large,,Judgement: large sieve and Siegel-Walfisz
+Q15830473,Morley's categoricity theorem,large,,"Judgement: stability theory, Morley rank"
+Q15844093,Van Schooten's theorem,near,,"Judgement: for P on the arc of the circumcircle of equilateral ABC: PA = PB + PC; Ptolemy in Mathlib, a few lines"
+Q15859323,Anne's theorem,near,,"Judgement: in a quadrilateral (no parallelogram) with P on the Newton line opposite triangle areas have equal sums; determinants, short"
+Q15872491,Newton's theorem (quadrilateral),near,,"Judgement: the centre of the incircle of a tangential quadrilateral lies on the Newton line; from Anne's theorem, short"
+Q15895894,Finsler–Hadwiger theorem,near,,"Judgement: squares sharing a vertex: midpoints and centres form a square; complex numbers, short"
+Q16680059,Strong perfect graph theorem,large,,Judgement: perfect graphs by forbidden odd holes and antiholes
+Q16978447,Grauert–Riemenschneider vanishing theorem,large,,Judgement: vanishing theorems and resolution
+Q17001601,2-factor theorem,near,,"Judgement: a 2k-regular graph decomposes in 2-factors; Euler tours and Hall's theorem (Petersen), short"
+Q17002391,Arrow-Lind theorem,near,,"Judgement: Arrow-Lind: risk cost of a project spread over n people tends to 0; expected utility expansion, short"
+Q17003552,Alexandrov's uniqueness theorem,large,,Judgement: convex polyhedra by intrinsic metrics
+Q17008559,Davenport–Schmidt theorem,large,,Judgement: approximation by quadratic irrationals; geometry of numbers; borderline near
+Q17017973,Godunov's theorem,near,,"Judgement: linear monotone schemes are at most first order accurate; algebra of stencil coefficients, short"
+Q17018210,Golod–Shafarevich theorem,near,,Judgement: graded algebra with few relations is infinite-dimensional (r <= d^2/4); Hilbert series; the class field tower consequence large
+Q17019684,Grushko theorem,near,,"Judgement: rank of a free product is the sum of the ranks; Stallings' folding or Lyndon's argument, Mathlib Monoid.Coprod; upper end of the range"
+Q17029787,Higman's embedding theorem,large,,"Judgement: finitely generated recursively presented groups embed in finitely presented ones; HNN extensions are in Mathlib, Higman's operations long"
+Q17080564,Zariski's connectedness theorem,large,,Judgement: connected fibres of proper birational morphisms; theorem on formal functions; partly Zariski's main theorem in Mathlib
+Q17081508,Bing metrization theorem,near,,Judgement: regular T0 with sigma-discrete base iff metrizable; with Nagata-Smirnov
+Q17082552,Mutual fund separation theorem,near,,"Judgement: mean-variance efficient portfolios are combinations of two funds; Lagrange multipliers, positive definite quadratic form, short"
+Q17089994X,Tikhonov fixed-point theorem,near,,Judgement: continuous self-map of a compact convex subset of a locally convex Hausdorff space has a fixed point; Discipline.Brouwer with finite-dimensional approximations
+Q17089994,Fixed-point theorems in infinite-dimensional spaces,unclear,,"a class of theorems (Schauder, Tikhonov, ...), not one statement"
+Q17098075,Jurkat–Richert theorem,large,,Judgement: linear sieve
+Q17098379,Kaplansky's theorem on quadratic forms,near,,"Judgement: Kaplansky: a prime p = 1 mod 16 is represented by both or none of x^2+32y^2, x^2+64y^2; quartic and octic residues; upper end of the range"
+Q17101806,Intersection theorem,unclear,,"projective geometry (two lines meet), homological conjectures, or hypergraphs"
+Q17102744,Riemann–Roch theorem for smooth manifolds,large,,Judgement: characteristic classes and pushforward in K-theory
+Q17103352,Maximum power theorem,near,,"Judgement: load resistance equal to the source resistance maximises the power; one-variable calculus, a few lines"
+Q17104025,Riemann singularity theorem,large,,Judgement: theta divisors on Jacobians
+Q17104863,Nielsen–Ninomiya theorem,large,,Judgement: lattice fermion doubling; degree theory on the torus
+Q17125544,Lickorish–Wallace theorem,large,,Judgement: 3-manifolds by surgery
+Q18205730,Byers–Yang theorem,large,,Judgement: flux periodicity of superconducting rings; gauge transformation argument is short but the model is not fixed
+Q18206032,Closed subgroup theorem,large,,Judgement: closed subgroups of Lie groups are Lie subgroups; for GL_n(R) near with the matrix exponential
+Q19323571,Chomsky–Schützenberger enumeration theorem,near,,Judgement: number of words of an unambiguous context-free grammar has an algebraic generating function; MvPowerSeries elimination
+Q19779530,Thomsen's theorem,near,,"Judgement: path parallel to the sides of a triangle closes after six steps; affine coordinates, short"
+Q20278711,Cramer's theorem (algebraic curves),unclear,,number of points determining a curve of degree n: a count d(d+3)/2 in general position; the existence part (some curve through that many points) is near by linear algebra
+Q25099402,Kolmogorov–Arnold representation theorem,near,,Judgement: continuous functions of n variables as superpositions of one-variable functions and addition; Baire category proof (Kahane)
+Q25303622,Browder–Minty theorem,near,,"Judgement: coercive monotone hemicontinuous operator on a real reflexive Banach space (Hilbert space) is onto; Galerkin and Brouwer, Discipline.Brouwer; Hilbert space version"
+Q25304227,Arakelyan's theorem,large,,Judgement: uniform approximation by entire functions on closed sets; Mergelyan needed
+Q25304301,Bregman–Minc inequality,near,,"Judgement: permanent of a 0-1 matrix <= prod (r_i!)^{1/r_i}; Schrijver's proof, Matrix.permanent, short"
+Q25345219,"Decomposition theorem of Beilinson, Bernstein and Deligne",large,,Judgement: perverse sheaves
+Q26877569,Furry's theorem,near,,"Judgement: Feynman graphs with an odd number of photon lines at a fermion loop cancel; charge conjugation trace identity of gamma matrices; the field theory statement large, trace identity near"
+Q28194853,Lovelock's theorem,large,,Judgement: natural tensors of second order in four dimensions; invariant theory
+Q28458131,Glivenko's theorem (probability theory),mathlib,MeasureTheory.ProbabilityMeasure.tendsto_iff_tendsto_charFun,DOUBTFUL reading: pointwise convergence of characteristic functions implies weak convergence (Glivenko-Cantelli has its own entry Q544369)
+Q31838822,Kirchberger's theorem,near,,"Judgement: two finite (compact) sets are strictly separable iff every subset of d+2 points is; Helly's theorem in Mathlib, short"
+Q48996535,Solèr's theorem,large,,"Judgement: orthomodular spaces with an infinite orthonormal sequence are over R, C, H"
+Q48998319,Frobenius reciprocity theorem,mathlib,Rep.indResAdjunction Rep.resCoindAdjunction,adjunctions for a group homomorphism over a commutative ring; the formula for inner products of characters is not stated
+Q55647729,Cramér's theorem (large deviations),near,,"Judgement: limits of (1/n) log P(S_n/n >= a) = -I(a); Chernoff bound in Mathlib, exponential tilting and law of large numbers"
+Q56291669,Alspach's theorem,large,,Judgement: cycle decompositions of complete graphs; or characterisation of arc reversible tournaments; long constructions
+Q60681777,Constant chord theorem,near,,"Judgement: chords cut on a circle by lines through an intersection point have constant length; inscribed angles in Mathlib, short"
+Q61163749,Theorem of the gnomon,near,,"Judgement: parallelograms about the diagonal: complements have equal area; determinants, a few lines"
+Q62051012,Behrend's theorem,near,,Judgement: Behrend: primitive sets have sum 1/a over a <= x at most C log x / sqrt(loglog x); Sperner type counting (reading assumed; the theorem on sets without 3-term progressions is Behrend.roth_lower_bound in Mathlib)
+Q96375449,Conway circle theorem,near,,"Judgement: six points at distances of opposite side lengths lie on a circle about the incentre; tangent lengths, short"
+Q96377355,Erdős–Dushnik–Miller theorem,near,,"Judgement: kappa -> (kappa, aleph_0)^2 for infinite kappa; cardinal arithmetic, regular case short"
+Q97359729,Stahl's theorem,large,,"Judgement: tr exp(A - tB) is a Laplace transform of a positive measure; Eremenko's proof with Riemann surfaces, Clivaz; borderline near"
+Q104841721,Jacobson–Morozov theorem,near,,Judgement: a nilpotent element of a semisimple Lie algebra lies in an sl2 triple; Killing form and Engel in Mathlib; short with IsSl2Triple
+Q104871594,Joubert's theorem,near,,"Judgement: sextic equations reduce to t^6 + a t^4 + b t^2 + c t + d; symmetric function identities, heavy polynomial computation"
+Q105222412,Five color theorem,large,,Judgement: planar graph theory (Euler's formula for graphs) missing; the colouring argument is short
+Q107535899,Bochner's tube theorem,large,,Judgement: holomorphic functions on tubes extend to the convex hull; envelopes of holomorphy; borderline near
+Q107547910,Malgrange–Zerner theorem,large,,Judgement: separate holomorphy on crosses
+Q107709489,Büchi-Elgot-Trakhtenbrot theorem,near,,"Judgement: languages of finite words are regular iff definable in monadic second-order logic; Mathlib DFA/NFA closure, syntax of MSO"
+Q110921617,Feferman–Vaught theorem,large,,Judgement: first-order theory of products; generalised products; borderline near
+Q111982312,Friedberg–Muchnik theorem,near,,"Judgement: two incomparable r.e. Turing degrees; finite injury, oracle computability (Mathlib TuringDegree) lacks use principle; upper end of the range"
+Q112659261,Gamas's Theorem,near,,"Judgement: Gamas: character immanant vanishes on tensor symmetrised vectors iff no partition into independent sets of sizes; representation theory of S_n; upper end, doubtful"
+Q112740521,Netto's theorem,near,,"Judgement: there is no continuous bijection from [0,1] to [0,1]^2 (dimensions m and n in general need invariance of domain); connectedness, short for the line case"

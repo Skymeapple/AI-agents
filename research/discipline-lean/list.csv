@@ -1,0 +1,85 @@
+id,discipline,title,statement
+1,physics,Central forces,"For a C2 motion in the plane or space under a central force, angular momentum is constant and equal areas are swept in equal times (Kepler's second law)"
+2,physics,Kepler's first law,"Every solution of the inverse-square equation with nonzero angular momentum lies on a conic with focus at the centre, with eccentricity given by energy and angular momentum"
+3,physics,Kepler's third law,"For a bound orbit, T^2 = 4 pi^2 a^3 / mu"
+4,physics,Euler-Lagrange equation,A C2 curve that is an extremum of the action among curves with fixed ends satisfies the Euler-Lagrange equation
+5,physics,Noether's theorem (mechanics),A one-parameter symmetry of the Lagrangian gives a conserved quantity along solutions of the Euler-Lagrange equations
+6,physics,Liouville's theorem (Hamiltonian mechanics),The Jacobian determinant of a Hamiltonian flow is 1; the energy is conserved
+7,physics,Harmonic oscillator,All solutions of the damped equation in the three regimes; amplitude and resonance of the forced response
+8,physics,Canonical ensemble,On a finite state space the Gibbs distribution is the unique maximiser of entropy at given mean energy; U = -d(log Z)/d(beta) and Var(E) = d2(log Z)/d(beta)2
+9,physics,Carnot's bound,"From Clausius' inequality for a cycle with two reservoirs, efficiency is at most 1 - Tc/Th, with equality exactly in the reversible case"
+10,physics,Uncertainty relation,"Robertson's inequality for symmetric operators, and the Heisenberg inequality for position and momentum on Schwartz functions"
+11,physics,Quantum harmonic oscillator,"The Hermite functions are eigenfunctions with energies (n + 1/2), and they form a Hilbert basis of L2(R)"
+12,physics,Particle in a box,"The Dirichlet eigenvalues of -u'' on [0, L] are exactly (n pi / L)^2, n >= 1, with one-dimensional eigenspaces"
+13,physics,Maxwell equations,"In vacuum each field component satisfies the wave equation; with sources, charge is conserved"
+14,physics,Lorentz transformations,Linear maps of 1+1 (and boosts of 1+3) spacetime preserving the interval; composition of collinear velocities stays below c; time dilation
+15,physics,One-dimensional Ising model,The partition function of the periodic chain by the transfer matrix; the free energy per site in the limit is a smooth function of temperature and field (no phase transition for T > 0)
+16,chemistry,Stoichiometric conservation laws,"For a reaction network with any rate functions, linear forms vanishing on the stoichiometric subspace are constant along solutions; for mass action the positive orthant is invariant"
+17,chemistry,Integrated rate laws,"The solutions of first and second order kinetics, half-lives"
+18,chemistry,Michaelis-Menten,"Enzyme conservation, the quasi-steady-state rate Vmax S / (Km + S), its monotonicity, half-saturation and Lineweaver-Burk form"
+19,chemistry,Chemical equilibrium,"For an ideal mixture and one reaction, the Gibbs energy along the extent of reaction has a unique minimum, characterised by the law of mass action; van 't Hoff's equation"
+20,chemistry,Langmuir isotherm,"Steady state coverage for adsorption-desorption, for one and for several competing species"
+21,chemistry,Nernst equation,The potential at which the electrochemical potentials of an ion balance
+22,chemistry,Crystallographic restriction,"A rotation of finite order n that preserves a lattice in the plane or in space has n in {1, 2, 3, 4, 6}"
+23,chemistry,Horn-Jackson theorem,"For a complex balanced mass action system the pseudo-Helmholtz function decreases along positive solutions, and each positive stoichiometric class has exactly one equilibrium (existence may be separate)"
+24,biology,Hardy-Weinberg law,"One round of random mating gives genotype frequencies p^2, 2pq, q^2 that are then constant; any finite number of alleles"
+25,biology,Price equation,The change of a population mean is the selection covariance plus the transmission term
+26,biology,Fisher's fundamental theorem,"Under selection at one locus the rate of increase of mean fitness equals the additive genetic variance (continuous time), and mean fitness does not decrease (discrete time, symmetric fitness matrix)"
+27,biology,Wright-Fisher model,Allele frequency is a martingale; expected heterozygosity decays by 1 - 1/N per generation; fixation probability equals the initial frequency
+28,biology,Kingman coalescent,"The expected time to the common ancestor of n lineages is 2(1 - 1/n) and the expected total branch length is 2 sum 1/k, from independent exponential waiting times"
+29,biology,SIR epidemic,"Nonnegativity and conservation, the threshold S0 R0 > 1 for initial growth, infection tends to zero, and the final size equation has the stated unique solution"
+30,biology,SEIR threshold,"The disease-free equilibrium of SEIR with demography is linearly stable exactly when R0 < 1, with R0 the spectral radius of the next-generation matrix"
+31,biology,Lotka-Volterra system,"The conserved quantity, positivity, and that every non-constant positive solution is periodic; time averages equal the equilibrium"
+32,biology,Logistic growth,"The explicit solution, global existence for positive data, and convergence to the carrying capacity"
+33,biology,Competitive exclusion,"For two-species competition, the conditions under which one species excludes the other, with convergence of every positive solution"
+34,biology,Counting phylogenies,The number of rooted binary trees with n labelled leaves is (2n-3)!!
+35,biology,Sequence alignment,The dynamic programme with affine gap penalties computes the optimal global alignment score
+36,medicine,Diagnostic tests,"Predictive values from sensitivity, specificity and prevalence; monotone in prevalence"
+37,medicine,Neyman-Pearson lemma,The likelihood ratio test is most powerful at its level
+38,medicine,Multiple testing,Bonferroni and Holm control the family-wise error rate; Benjamini-Hochberg controls the false discovery rate for independent p-values
+39,medicine,Kaplan-Meier estimator,The product-limit estimator maximises the nonparametric likelihood for finite censored data
+40,medicine,Repeated dosing,"One-compartment pharmacokinetics: superposition, steady-state peak and trough, accumulation ratio"
+41,earth,Barometric formula,"Hydrostatic balance of an ideal gas, isothermal and with constant lapse rate"
+42,earth,Energy balance model,"Equilibria of the zero-dimensional climate model, the stability criterion, and bistability with ice-albedo feedback"
+43,earth,Taylor-Proudman theorem,A steady geostrophic flow of constant density does not vary along the rotation axis
+44,earth,Shallow water waves,Linearised shallow water equations give the wave equation with speed sqrt(g H); energy is conserved
+45,earth,Kelvin's circulation theorem,For a barotropic ideal fluid with conservative forces the circulation around a material loop is constant
+46,earth,Snell's law,"Fermat's principle for two media gives the law of refraction, and the minimising path is unique"
+47,earth,Isochron dating,"The decay law, and that samples with a common initial ratio lie on a line whose slope gives the age"
+48,engineering,Kalman controllability,x' = A x + B u is controllable exactly when the controllability matrix has full rank
+49,engineering,Observability,"Rank criterion for observability, and duality with controllability"
+50,engineering,Linear quadratic regulator,"The finite-horizon discrete problem is solved by the Riccati recursion, with the optimal feedback and cost"
+51,engineering,Kalman filter,"The gain minimising the mean square error of a linear update, and the covariance recursion"
+52,engineering,Routh-Hurwitz criterion,"Necessary and sufficient coefficient conditions for stability, degrees 2, 3 and 4"
+53,engineering,Sampling theorem,"A band-limited function is determined by, and reconstructed from, its samples at the Nyquist rate"
+54,engineering,Euler buckling,The critical load of a pinned column is pi^2 E I / L^2
+55,engineering,Resistor networks,"On a connected network with given boundary potentials, Kirchhoff's laws have a unique solution, which minimises dissipated power"
+56,engineering,Codes,"Hamming and Singleton bounds, and that Reed-Solomon codes meet the Singleton bound"
+57,economics,Expected utility,"The von Neumann-Morgenstern theorem for lotteries on a finite set, with uniqueness up to affine maps"
+58,economics,Law of demand,Compensated demand: (p' - p).(x' - x) <= 0; the expenditure function is concave; Shephard's lemma
+59,economics,First welfare theorem,With locally non-satiated preferences a competitive equilibrium is Pareto optimal
+60,economics,Second welfare theorem,With convex preferences a Pareto optimal allocation is supported by prices (quasi-equilibrium)
+61,economics,Dynamic programming,The Bellman operator is a contraction; the value function is its unique fixed point and a greedy policy is optimal
+62,economics,Solow model,"Existence, uniqueness and global stability of the steady state; the golden rule"
+63,economics,Median voter theorem,With single-peaked preferences and an odd number of voters the median peak is a Condorcet winner
+64,economics,May's theorem,"Majority rule is the only anonymous, neutral, positively responsive rule for two alternatives"
+65,economics,Arrow's theorem,A social welfare function for at least three alternatives satisfying Pareto and independence is dictatorial
+66,economics,Gibbard-Satterthwaite theorem,A strategy-proof social choice function onto at least three alternatives is dictatorial
+67,economics,Binomial option pricing,"The unique no-arbitrage price of a claim in the n-period binomial model, and the replicating portfolio"
+68,economics,Fundamental theorem of asset pricing,"In a finite one-period market, no arbitrage is equivalent to the existence of an equivalent martingale measure"
+69,economics,Vickrey auction,"Truthful bidding is weakly dominant in the second-price auction, and the outcome is efficient; the VCG mechanism"
+70,economics,Competitive equilibrium exists,"A pure exchange economy with continuous, strictly convex, monotone preferences has an equilibrium"
+71,computing,Comparison sorting bound,Every comparison sort needs at least log2(n!) comparisons in the worst case
+72,computing,Dijkstra's algorithm,Correctness for nonnegative weights on a finite graph
+73,computing,Max-flow min-cut,For a finite network the maximum flow value equals the minimum cut capacity
+74,computing,Kraft inequality and Huffman codes,"Kraft-McMillan inequality, its converse, and optimality of Huffman's code"
+75,computing,Hoare logic,Soundness and relative completeness for a while language
+76,computing,Type safety,"Progress and preservation for the simply typed lambda calculus, and strong normalisation"
+77,computing,Consensus safety,Single-decree Paxos never decides two different values
+78,computing,Cryptographic correctness,"RSA decryption inverts encryption; the one-time pad has perfect secrecy, and perfect secrecy needs as many keys as messages"
+79,computing,Undecidability,The halting problem and Rice's theorem
+80,computing,Amortised analysis and recurrences,Dynamic array insertion costs O(1) amortised; the master theorem
+81,law and language,Progressive tax schedule,"A bracket schedule with rates in [0, 1) is continuous, convex when rates increase, and after-tax income strictly increases with income"
+82,law and language,Regular and context-free languages,"Pumping lemmas, and {a^n b^n c^n} is not context-free"
+83,law and language,Deontic consistency,Standard deontic logic (KD) is sound and complete for serial Kripke frames
+84,law and language,Apportionment,Divisor methods are population monotone; no quota method is population monotone (Balinski-Young) for at least 4 states and 7 seats

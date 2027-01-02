@@ -4,8 +4,10 @@ import numpy as np
 sys.path.insert(0, ".")
 import gcode as G
 
-NPERM = int(sys.argv[1]) if len(sys.argv) > 1 else 200_000
-NCHEAP = int(sys.argv[2]) if len(sys.argv) > 2 else 2_000_000
+# argv is parsed in __main__ only: this module is imported by the other scripts,
+# which pass their own arguments.
+NPERM = 200_000
+NCHEAP = 2_000_000
 BATCH = 25_000
 OUT = "./out/results_v2.json"
 
@@ -172,6 +174,10 @@ def run(mobile_stop, include_nonsense, tag, rng):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        NPERM = int(sys.argv[1])
+    if len(sys.argv) > 2:
+        NCHEAP = int(sys.argv[2])
     G._check_formulas()
     print("side-chain formulas verified", flush=True)
     rng = np.random.default_rng(20270102)

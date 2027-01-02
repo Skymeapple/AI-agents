@@ -1,0 +1,5502 @@
+{
+ "polar_requirement": {
+  "polar_requirement_abs": {
+   "mean_rank": 3e-05,
+   "cmax_rank": 0.02938,
+   "band_n": 13,
+   "better_worstcase": null,
+   "sgc_cmax": 4.4852459016393444,
+   "band_median_cmax": null
+  },
+  "polar_requirement_sq": {
+   "mean_rank": 0.00014,
+   "cmax_rank": 0.018075,
+   "band_n": 33,
+   "better_worstcase": null,
+   "sgc_cmax": 22.484918032786886,
+   "band_median_cmax": null
+  }
+ },
+ "sweep": [
+  {
+   "mean_rank": 0.05223,
+   "cmax_rank": 0.060475,
+   "band_n": 9088,
+   "better_worstcase": 0.39579665492957744,
+   "sgc_cmax": 0.4840983606557376,
+   "band_median_cmax": 0.48901639344262304,
+   "acc": "ANDN920101",
+   "description": "alpha-CH chemical shifts (Andersen et al., 1992)"
+  },
+  {
+   "mean_rank": 0.09335,
+   "cmax_rank": 0.223745,
+   "band_n": 15160,
+   "better_worstcase": 0.7036279683377309,
+   "sgc_cmax": 1.671639344262295,
+   "band_median_cmax": 1.6359016393442616,
+   "acc": "ARGP820101",
+   "description": "Hydrophobicity index (Argos et al., 1982)"
+  },
+  {
+   "mean_rank": 0.0798,
+   "cmax_rank": 0.38742,
+   "band_n": 11245,
+   "better_worstcase": 0.9835482436638506,
+   "sgc_cmax": 1.8636065573770493,
+   "band_median_cmax": 1.6698360655737703,
+   "acc": "ARGP820102",
+   "description": "Signal sequence helical potential (Argos et al., 1982)"
+  },
+  {
+   "mean_rank": 0.022915,
+   "cmax_rank": 0.28817,
+   "band_n": 4464,
+   "better_worstcase": 0.994847670250896,
+   "sgc_cmax": 1.7167213114754099,
+   "band_median_cmax": 1.5141803278688521,
+   "acc": "ARGP820103",
+   "description": "Membrane-buried preference parameters (Argos et al., 1982)"
+  },
+  {
+   "mean_rank": 0.435845,
+   "cmax_rank": 0.39182,
+   "band_n": 33654,
+   "better_worstcase": 0.4056278599869258,
+   "sgc_cmax": 0.3991803278688525,
+   "band_median_cmax": 0.4032786885245902,
+   "acc": "AURR980101",
+   "description": "Normalized positional residue frequency at helix termini N4'(Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.667415,
+   "cmax_rank": 0.67942,
+   "band_n": 24122,
+   "better_worstcase": 0.5941878782853827,
+   "sgc_cmax": 0.4460655737704918,
+   "band_median_cmax": 0.4383606557377049,
+   "acc": "AURR980102",
+   "description": "Normalized positional residue frequency at helix termini N'' (Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.30251,
+   "cmax_rank": 0.44925,
+   "band_n": 24846,
+   "better_worstcase": 0.809144329067053,
+   "sgc_cmax": 0.44409836065573777,
+   "band_median_cmax": 0.42983606557377035,
+   "acc": "AURR980103",
+   "description": "Normalized positional residue frequency at helix termini N' (Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.54457,
+   "cmax_rank": 0.38684,
+   "band_n": 33198,
+   "better_worstcase": 0.21688053497198626,
+   "sgc_cmax": 0.5698360655737704,
+   "band_median_cmax": 0.5918032786885244,
+   "acc": "AURR980104",
+   "description": "Normalized positional residue frequency at helix termini N'(Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.658665,
+   "cmax_rank": 0.477865,
+   "band_n": 30237,
+   "better_worstcase": 0.1579521777954162,
+   "sgc_cmax": 0.6054098360655737,
+   "band_median_cmax": 0.629344262295082,
+   "acc": "AURR980105",
+   "description": "Normalized positional residue frequency at helix termini Nc (Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.27462,
+   "cmax_rank": 0.29228,
+   "band_n": 21838,
+   "better_worstcase": 0.5396098543822695,
+   "sgc_cmax": 0.84,
+   "band_median_cmax": 0.8363934426229507,
+   "acc": "AURR980106",
+   "description": "Normalized positional residue frequency at helix termini N1 (Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.012015,
+   "cmax_rank": 0.01771,
+   "band_n": 2483,
+   "better_worstcase": 0.42408376963350786,
+   "sgc_cmax": 0.7213114754098361,
+   "band_median_cmax": 0.7267213114754095,
+   "acc": "AURR980107",
+   "description": "Normalized positional residue frequency at helix termini N2 (Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.235825,
+   "cmax_rank": 0.297785,
+   "band_n": 29964,
+   "better_worstcase": 0.5314043518889334,
+   "sgc_cmax": 0.9498360655737704,
+   "band_median_cmax": 0.9468852459016396,
+   "acc": "AURR980108",
+   "description": "Normalized positional residue frequency at helix termini N3 (Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.35717,
+   "cmax_rank": 0.531685,
+   "band_n": 33688,
+   "better_worstcase": 0.7752612206126811,
+   "sgc_cmax": 1.094426229508197,
+   "band_median_cmax": 1.056065573770492,
+   "acc": "AURR980109",
+   "description": "Normalized positional residue frequency at helix termini N4 (Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.93275,
+   "cmax_rank": 0.911295,
+   "band_n": 14686,
+   "better_worstcase": 0.5915838213264334,
+   "sgc_cmax": 1.131967213114754,
+   "band_median_cmax": 1.1245901639344262,
+   "acc": "AURR980110",
+   "description": "Normalized positional residue frequency at helix termini N5 (Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.59343,
+   "cmax_rank": 0.688465,
+   "band_n": 38145,
+   "better_worstcase": 0.7284834185345392,
+   "sgc_cmax": 0.9281967213114753,
+   "band_median_cmax": 0.908688524590164,
+   "acc": "AURR980111",
+   "description": "Normalized positional residue frequency at helix termini C5 (Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.509825,
+   "cmax_rank": 0.445685,
+   "band_n": 38395,
+   "better_worstcase": 0.39562443026435734,
+   "sgc_cmax": 0.9662295081967213,
+   "band_median_cmax": 0.9755737704918029,
+   "acc": "AURR980112",
+   "description": "Normalized positional residue frequency at helix termini C4 (Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.61601,
+   "cmax_rank": 0.53827,
+   "band_n": 34797,
+   "better_worstcase": 0.36997442308244965,
+   "sgc_cmax": 1.1634426229508197,
+   "band_median_cmax": 1.178360655737705,
+   "acc": "AURR980113",
+   "description": "Normalized positional residue frequency at helix termini C3 (Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.443905,
+   "cmax_rank": 0.7094,
+   "band_n": 39357,
+   "better_worstcase": 0.877505907462459,
+   "sgc_cmax": 1.146393442622951,
+   "band_median_cmax": 1.099672131147541,
+   "acc": "AURR980114",
+   "description": "Normalized positional residue frequency at helix termini C2 (Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.904305,
+   "cmax_rank": 0.95665,
+   "band_n": 19358,
+   "better_worstcase": 0.8766918070048558,
+   "sgc_cmax": 1.2921311475409836,
+   "band_median_cmax": 1.2470491803278685,
+   "acc": "AURR980115",
+   "description": "Normalized positional residue frequency at helix termini C1 (Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.575715,
+   "cmax_rank": 0.843495,
+   "band_n": 37907,
+   "better_worstcase": 0.9236552615611893,
+   "sgc_cmax": 0.962295081967213,
+   "band_median_cmax": 0.9016393442622949,
+   "acc": "AURR980116",
+   "description": "Normalized positional residue frequency at helix termini Cc (Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.516525,
+   "cmax_rank": 0.69915,
+   "band_n": 21268,
+   "better_worstcase": 0.9255689298476585,
+   "sgc_cmax": 1.222950819672131,
+   "band_median_cmax": 1.0675409836065572,
+   "acc": "AURR980117",
+   "description": "Normalized positional residue frequency at helix termini C' (Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.599535,
+   "cmax_rank": 0.362525,
+   "band_n": 35047,
+   "better_worstcase": 0.10842582817359546,
+   "sgc_cmax": 0.39639344262295073,
+   "band_median_cmax": 0.4139344262295083,
+   "acc": "AURR980118",
+   "description": "Normalized positional residue frequency at helix termini C' (Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.50215,
+   "cmax_rank": 0.6278,
+   "band_n": 25343,
+   "better_worstcase": 0.812295308369175,
+   "sgc_cmax": 0.7649180327868852,
+   "band_median_cmax": 0.7244262295081965,
+   "acc": "AURR980119",
+   "description": "Normalized positional residue frequency at helix termini C'' (Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.67765,
+   "cmax_rank": 0.86474,
+   "band_n": 25260,
+   "better_worstcase": 0.9545526524148852,
+   "sgc_cmax": 0.8213114754098361,
+   "band_median_cmax": 0.7576721311475411,
+   "acc": "AURR980120",
+   "description": "Normalized positional residue frequency at helix termini C4' (Aurora-Rose, 1998)"
+  },
+  {
+   "mean_rank": 0.00865,
+   "cmax_rank": 0.141495,
+   "band_n": 2130,
+   "better_worstcase": 0.9427230046948357,
+   "sgc_cmax": 0.486016393442623,
+   "band_median_cmax": 0.45503852459016386,
+   "acc": "BAEK050101",
+   "description": "Linker index (Bae et al., 2005)"
+  },
+  {
+   "mean_rank": 0.00285,
+   "cmax_rank": 0.753585,
+   "band_n": 745,
+   "better_worstcase": 0.9959731543624161,
+   "sgc_cmax": 0.40352622950819667,
+   "band_median_cmax": 0.3425622950819672,
+   "acc": "BASU050101",
+   "description": "Interactivity scale obtained from the contact matrix (Bastolla et al., 2005)"
+  },
+  {
+   "mean_rank": 0.001655,
+   "cmax_rank": 0.16703,
+   "band_n": 433,
+   "better_worstcase": 0.8775981524249422,
+   "sgc_cmax": 0.37020491803278693,
+   "band_median_cmax": 0.34337540983606557,
+   "acc": "BASU050102",
+   "description": "Interactivity scale obtained by maximizing the mean of correlation coefficient over single-domain globular proteins (Bastolla et al., 2005)"
+  },
+  {
+   "mean_rank": 0.004645,
+   "cmax_rank": 0.771375,
+   "band_n": 1289,
+   "better_worstcase": 0.9984484096198604,
+   "sgc_cmax": 0.35393934426229506,
+   "band_median_cmax": 0.30571475409836063,
+   "acc": "BASU050103",
+   "description": "Interactivity scale obtained by maximizing the mean of correlation coefficient over pairs of sequences sharing the TIM barrel fold (Bastolla et al., 2005)"
+  },
+  {
+   "mean_rank": 0.431155,
+   "cmax_rank": 0.55206,
+   "band_n": 35116,
+   "better_worstcase": 0.7276170406652238,
+   "sgc_cmax": 0.5937704918032786,
+   "band_median_cmax": 0.5801639344262293,
+   "acc": "BEGF750101",
+   "description": "Conformational parameter of inner helix (Beghin-Dirkx, 1975)"
+  },
+  {
+   "mean_rank": 0.05929,
+   "cmax_rank": 0.269035,
+   "band_n": 10593,
+   "better_worstcase": 0.822429906542056,
+   "sgc_cmax": 0.3160655737704917,
+   "band_median_cmax": 0.3044262295081966,
+   "acc": "BEGF750102",
+   "description": "Conformational parameter of beta-structure (Beghin-Dirkx, 1975)"
+  },
+  {
+   "mean_rank": 0.05566,
+   "cmax_rank": 0.53329,
+   "band_n": 9737,
+   "better_worstcase": 0.9774057717982951,
+   "sgc_cmax": 0.45213114754098366,
+   "band_median_cmax": 0.41409836065573763,
+   "acc": "BEGF750103",
+   "description": "Conformational parameter of beta-turn (Beghin-Dirkx, 1975)"
+  },
+  {
+   "mean_rank": 0.08883,
+   "cmax_rank": 0.183305,
+   "band_n": 14947,
+   "better_worstcase": 0.602930353917174,
+   "sgc_cmax": 0.1688032786885246,
+   "band_median_cmax": 0.16726229508196727,
+   "acc": "BHAR880101",
+   "description": "Average flexibility indices (Bhaskaran-Ponnuswamy, 1988)"
+  },
+  {
+   "mean_rank": 0.05922,
+   "cmax_rank": 0.159725,
+   "band_n": 10833,
+   "better_worstcase": 0.7647004523216099,
+   "sgc_cmax": 48.84098360655737,
+   "band_median_cmax": 47.47049180327868,
+   "acc": "BIGC670101",
+   "description": "Residue volume (Bigelow, 1967)"
+  },
+  {
+   "mean_rank": 8.5e-05,
+   "cmax_rank": 0.039015,
+   "band_n": 46,
+   "better_worstcase": null,
+   "sgc_cmax": 204.45901639344262,
+   "band_median_cmax": null,
+   "acc": "BIOV880101",
+   "description": "Information value for accessibility; average fraction 35% (Biou et al., 1988)"
+  },
+  {
+   "mean_rank": 3.5e-05,
+   "cmax_rank": 0.003755,
+   "band_n": 12,
+   "better_worstcase": null,
+   "sgc_cmax": 189.4262295081967,
+   "band_median_cmax": null,
+   "acc": "BIOV880102",
+   "description": "Information value for accessibility; average fraction 23% (Biou et al., 1988)"
+  },
+  {
+   "mean_rank": 0.83075,
+   "cmax_rank": 0.83948,
+   "band_n": 6971,
+   "better_worstcase": 0.7967293071295366,
+   "sgc_cmax": 1.7898360655737704,
+   "band_median_cmax": 1.7603278688524586,
+   "acc": "BLAM930101",
+   "description": "Alpha helix propensity of position 44 in T4 lysozyme (Blaber et al., 1993)"
+  },
+  {
+   "mean_rank": 0.008825,
+   "cmax_rank": 0.45749,
+   "band_n": 2306,
+   "better_worstcase": 0.9839549002601908,
+   "sgc_cmax": 0.7125245901639343,
+   "band_median_cmax": 0.6496557377049179,
+   "acc": "BLAS910101",
+   "description": "Scaled side chain hydrophobicity values (Black-Mould, 1991)"
+  },
+  {
+   "mean_rank": 0.07512,
+   "cmax_rank": 0.233275,
+   "band_n": 11182,
+   "better_worstcase": 0.877123949204078,
+   "sgc_cmax": 16.91147540983607,
+   "band_median_cmax": 16.018032786885247,
+   "acc": "BROC820101",
+   "description": "Retention coefficient in TFA (Browne et al., 1982)"
+  },
+  {
+   "mean_rank": 0.024425,
+   "cmax_rank": 0.026795,
+   "band_n": 4558,
+   "better_worstcase": 0.3734093900833699,
+   "sgc_cmax": 14.262295081967213,
+   "band_median_cmax": 14.439344262295084,
+   "acc": "BROC820102",
+   "description": "Retention coefficient in HFBA (Browne et al., 1982)"
+  },
+  {
+   "mean_rank": 0.004825,
+   "cmax_rank": 0.21579,
+   "band_n": 993,
+   "better_worstcase": 0.94662638469285,
+   "sgc_cmax": 1.9075409836065575,
+   "band_median_cmax": 1.7363934426229508,
+   "acc": "BULH740101",
+   "description": "Transfer free energy to surface (Bull-Breese, 1974)"
+  },
+  {
+   "mean_rank": 0.423065,
+   "cmax_rank": 0.54677,
+   "band_n": 39104,
+   "better_worstcase": 0.7004142798690671,
+   "sgc_cmax": 0.1732786885245902,
+   "band_median_cmax": 0.1699344262295082,
+   "acc": "BULH740102",
+   "description": "Apparent partial specific volume (Bull-Breese, 1974)"
+  },
+  {
+   "mean_rank": 0.694,
+   "cmax_rank": 0.723275,
+   "band_n": 32752,
+   "better_worstcase": 0.5345322423058134,
+   "sgc_cmax": 3.990573770491803,
+   "band_median_cmax": 3.9883770491803276,
+   "acc": "BUNA790101",
+   "description": "alpha-NH chemical shifts (Bundi-Wuthrich, 1979)"
+  },
+  {
+   "mean_rank": 0.021415,
+   "cmax_rank": 0.04657,
+   "band_n": 4714,
+   "better_worstcase": 0.5163343232923208,
+   "sgc_cmax": 0.39578688524590155,
+   "band_median_cmax": 0.3952377049180328,
+   "acc": "BUNA790102",
+   "description": "alpha-CH chemical shifts (Bundi-Wuthrich, 1979)"
+  },
+  {
+   "mean_rank": 0.117095,
+   "cmax_rank": 0.17781,
+   "band_n": 8502,
+   "better_worstcase": 0.7426487885203481,
+   "sgc_cmax": 5.1245901639344265,
+   "band_median_cmax": 4.913114754098362,
+   "acc": "BUNA790103",
+   "description": "Spin-spin coupling constants 3JHalpha-NH (Bundi-Wuthrich, 1979)"
+  },
+  {
+   "mean_rank": 0.078485,
+   "cmax_rank": 0.31295,
+   "band_n": 13754,
+   "better_worstcase": 0.8473898502253889,
+   "sgc_cmax": 0.24867213114754097,
+   "band_median_cmax": 0.23891803278688523,
+   "acc": "BURA740101",
+   "description": "Normalized frequency of alpha-helix (Burgess et al., 1974)"
+  },
+  {
+   "mean_rank": 0.027685,
+   "cmax_rank": 0.190435,
+   "band_n": 6012,
+   "better_worstcase": 0.9342980705256154,
+   "sgc_cmax": 0.17611475409836067,
+   "band_median_cmax": 0.1651803278688525,
+   "acc": "BURA740102",
+   "description": "Normalized frequency of extended structure (Burgess et al., 1974)"
+  },
+  {
+   "mean_rank": 0.000355,
+   "cmax_rank": 0.01287,
+   "band_n": 132,
+   "better_worstcase": 0.7651515151515151,
+   "sgc_cmax": 1.924590163934426,
+   "band_median_cmax": 1.8581967213114752,
+   "acc": "CASG920101",
+   "description": "Hydrophobicity scale from native protein structures (Casari-Sippl, 1992)"
+  },
+  {
+   "mean_rank": 0.40188,
+   "cmax_rank": 0.26209,
+   "band_n": 36529,
+   "better_worstcase": 0.19094418133537738,
+   "sgc_cmax": 4.342622950819671,
+   "band_median_cmax": 4.468852459016394,
+   "acc": "CEDJ970101",
+   "description": "Composition of amino acids in extracellular proteins (percent) (Cedano et al., 1997)"
+  },
+  {
+   "mean_rank": 0.135915,
+   "cmax_rank": 0.20439,
+   "band_n": 20156,
+   "better_worstcase": 0.601756300853344,
+   "sgc_cmax": 4.249180327868853,
+   "band_median_cmax": 4.208196721311476,
+   "acc": "CEDJ970102",
+   "description": "Composition of amino acids in anchored proteins (percent) (Cedano et al., 1997)"
+  },
+  {
+   "mean_rank": 0.273335,
+   "cmax_rank": 0.527805,
+   "band_n": 29411,
+   "better_worstcase": 0.8649484886607052,
+   "sgc_cmax": 5.165573770491803,
+   "band_median_cmax": 4.8770491803278695,
+   "acc": "CEDJ970103",
+   "description": "Composition of amino acids in membrane proteins (percent) (Cedano et al., 1997)"
+  },
+  {
+   "mean_rank": 0.044955,
+   "cmax_rank": 0.030605,
+   "band_n": 8920,
+   "better_worstcase": 0.21199551569506728,
+   "sgc_cmax": 3.9967213114754094,
+   "band_median_cmax": 4.11311475409836,
+   "acc": "CEDJ970104",
+   "description": "Composition of amino acids in intracellular proteins (percent) (Cedano et al., 1997)"
+  },
+  {
+   "mean_rank": 0.079485,
+   "cmax_rank": 0.076995,
+   "band_n": 14465,
+   "better_worstcase": 0.3244382993432423,
+   "sgc_cmax": 4.975409836065574,
+   "band_median_cmax": 5.052459016393443,
+   "acc": "CEDJ970105",
+   "description": "Composition of amino acids in nuclear proteins (percent) (Cedano et al., 1997)"
+  },
+  {
+   "mean_rank": 0.58986,
+   "cmax_rank": 0.80575,
+   "band_n": 23488,
+   "better_worstcase": 0.9641944822888283,
+   "sgc_cmax": 0.5285245901639345,
+   "band_median_cmax": 0.4747540983606557,
+   "acc": "CHAM810101",
+   "description": "Steric parameter (Charton, 1981)"
+  },
+  {
+   "mean_rank": 0.08122,
+   "cmax_rank": 0.08332,
+   "band_n": 13075,
+   "better_worstcase": 0.3889866156787763,
+   "sgc_cmax": 0.1870655737704918,
+   "band_median_cmax": 0.18899999999999995,
+   "acc": "CHAM820101",
+   "description": "Polarizability parameter (Charton-Charton, 1982)"
+  },
+  {
+   "mean_rank": 0.010735,
+   "cmax_rank": 0.09612,
+   "band_n": 2448,
+   "better_worstcase": 0.9424019607843137,
+   "sgc_cmax": 3.1442622950819668,
+   "band_median_cmax": 2.923172131147541,
+   "acc": "CHAM820102",
+   "description": "Free energy of solution in water, kcal/mole (Charton-Charton, 1982)"
+  },
+  {
+   "mean_rank": 0.20591,
+   "cmax_rank": 0.76715,
+   "band_n": 26280,
+   "better_worstcase": 0.9898401826484018,
+   "sgc_cmax": 0.6862295081967213,
+   "band_median_cmax": 0.6219672131147541,
+   "acc": "CHAM830101",
+   "description": "The Chou-Fasman parameter of the coil conformation (Charton-Charton, 1983)"
+  },
+  {
+   "mean_rank": 0.40613,
+   "cmax_rank": 0.54103,
+   "band_n": 31735,
+   "better_worstcase": 0.7765558531589728,
+   "sgc_cmax": 0.3948360655737705,
+   "band_median_cmax": 0.3820327868852459,
+   "acc": "CHAM830102",
+   "description": "A parameter defined from the residuals obtained from the best correlation of the Chou-Fasman parameter of beta-sheet (Charton-Charton, 1983)"
+  },
+  {
+   "mean_rank": 0.686365,
+   "cmax_rank": 0.932935,
+   "band_n": 23674,
+   "better_worstcase": 0.9532820816085157,
+   "sgc_cmax": 1.2950819672131149,
+   "band_median_cmax": 1.1967213114754098,
+   "acc": "CHAM830103",
+   "description": "The number of atoms in the side chain labelled 1+1 (Charton-Charton, 1983)"
+  },
+  {
+   "mean_rank": 0.43877,
+   "cmax_rank": 0.909665,
+   "band_n": 30017,
+   "better_worstcase": 0.9692840723589966,
+   "sgc_cmax": 1.2622950819672132,
+   "band_median_cmax": 1.1147540983606556,
+   "acc": "CHAM830104",
+   "description": "The number of atoms in the side chain labelled 2+1 (Charton-Charton, 1983)"
+  },
+  {
+   "mean_rank": 0.040275,
+   "cmax_rank": 0.00355,
+   "band_n": 5243,
+   "better_worstcase": 0.008201411405683768,
+   "sgc_cmax": 0.9672131147540983,
+   "band_median_cmax": 1.0491803278688525,
+   "acc": "CHAM830105",
+   "description": "The number of atoms in the side chain labelled 3+1 (Charton-Charton, 1983)"
+  },
+  {
+   "mean_rank": 0.11031,
+   "cmax_rank": 0.365165,
+   "band_n": 16200,
+   "better_worstcase": 0.8611728395061728,
+   "sgc_cmax": 3.442622950819672,
+   "band_median_cmax": 3.2950819672131146,
+   "acc": "CHAM830106",
+   "description": "The number of bonds in the longest chain (Charton-Charton, 1983)"
+  },
+  {
+   "mean_rank": 0.07785,
+   "cmax_rank": 0.070945,
+   "band_n": 1378,
+   "better_worstcase": 0.465166908563135,
+   "sgc_cmax": 0.6721311475409836,
+   "band_median_cmax": 0.6721311475409836,
+   "acc": "CHAM830107",
+   "description": "A parameter of charge transfer capability (Charton-Charton, 1983)"
+  },
+  {
+   "mean_rank": 0.01614,
+   "cmax_rank": 0.000935,
+   "band_n": 2134,
+   "better_worstcase": 0.00046860356138706655,
+   "sgc_cmax": 0.9016393442622951,
+   "band_median_cmax": 0.9672131147540983,
+   "acc": "CHAM830108",
+   "description": "A parameter of charge transfer donor capability (Charton-Charton, 1983)"
+  },
+  {
+   "mean_rank": 0.09521,
+   "cmax_rank": 0.171465,
+   "band_n": 14939,
+   "better_worstcase": 0.6707945645625544,
+   "sgc_cmax": 84.93442622950819,
+   "band_median_cmax": 83.45901639344264,
+   "acc": "CHOC750101",
+   "description": "Average volume of buried residue (Chothia, 1975)"
+  },
+  {
+   "mean_rank": 0.16909,
+   "cmax_rank": 0.311525,
+   "band_n": 23043,
+   "better_worstcase": 0.7780236948314022,
+   "sgc_cmax": 90.81967213114754,
+   "band_median_cmax": 88.11475409836065,
+   "acc": "CHOC760101",
+   "description": "Residue accessible surface area in tripeptide (Chothia, 1976)"
+  },
+  {
+   "mean_rank": 0.09239,
+   "cmax_rank": 0.28851,
+   "band_n": 13746,
+   "better_worstcase": 0.8705805325185508,
+   "sgc_cmax": 47.459016393442624,
+   "band_median_cmax": 44.80327868852459,
+   "acc": "CHOC760102",
+   "description": "Residue accessible surface area in folded protein (Chothia, 1976)"
+  },
+  {
+   "mean_rank": 0.008975,
+   "cmax_rank": 0.256745,
+   "band_n": 2278,
+   "better_worstcase": 0.9811237928007024,
+   "sgc_cmax": 0.3624590163934427,
+   "band_median_cmax": 0.3321311475409836,
+   "acc": "CHOC760103",
+   "description": "Proportion of residues 95% buried (Chothia, 1976)"
+  },
+  {
+   "mean_rank": 0.02046,
+   "cmax_rank": 0.32667,
+   "band_n": 4014,
+   "better_worstcase": 0.9377179870453413,
+   "sgc_cmax": 0.15721311475409835,
+   "band_median_cmax": 0.14688524590163937,
+   "acc": "CHOC760104",
+   "description": "Proportion of residues 100% buried (Chothia, 1976)"
+  },
+  {
+   "mean_rank": 0.207565,
+   "cmax_rank": 0.81022,
+   "band_n": 26671,
+   "better_worstcase": 0.9865396873008137,
+   "sgc_cmax": 0.8070491803278689,
+   "band_median_cmax": 0.7427868852459016,
+   "acc": "CHOP780101",
+   "description": "Normalized frequency of beta-turn (Chou-Fasman, 1978a)"
+  },
+  {
+   "mean_rank": 0.189415,
+   "cmax_rank": 0.353755,
+   "band_n": 24610,
+   "better_worstcase": 0.766111336854937,
+   "sgc_cmax": 0.5840983606557376,
+   "band_median_cmax": 0.5685245901639344,
+   "acc": "CHOP780201",
+   "description": "Normalized frequency of alpha-helix (Chou-Fasman, 1978b)"
+  },
+  {
+   "mean_rank": 0.06176,
+   "cmax_rank": 0.341075,
+   "band_n": 11835,
+   "better_worstcase": 0.9474440219687368,
+   "sgc_cmax": 0.7724590163934427,
+   "band_median_cmax": 0.7260655737704915,
+   "acc": "CHOP780202",
+   "description": "Normalized frequency of beta-sheet (Chou-Fasman, 1978b)"
+  },
+  {
+   "mean_rank": 0.252145,
+   "cmax_rank": 0.790985,
+   "band_n": 29976,
+   "better_worstcase": 0.9786495863357353,
+   "sgc_cmax": 0.8042622950819672,
+   "band_median_cmax": 0.7478688524590164,
+   "acc": "CHOP780203",
+   "description": "Normalized frequency of beta-turn (Chou-Fasman, 1978b)"
+  },
+  {
+   "mean_rank": 0.113245,
+   "cmax_rank": 0.31443,
+   "band_n": 11224,
+   "better_worstcase": 0.9227548111190307,
+   "sgc_cmax": 1.168360655737705,
+   "band_median_cmax": 1.0842622950819671,
+   "acc": "CHOP780204",
+   "description": "Normalized frequency of N-terminal helix (Chou-Fasman, 1978b)"
+  },
+  {
+   "mean_rank": 0.25083,
+   "cmax_rank": 0.50247,
+   "band_n": 27557,
+   "better_worstcase": 0.8947635809413216,
+   "sgc_cmax": 1.0,
+   "band_median_cmax": 0.9481967213114757,
+   "acc": "CHOP780205",
+   "description": "Normalized frequency of C-terminal helix (Chou-Fasman, 1978b)"
+  },
+  {
+   "mean_rank": 0.970165,
+   "cmax_rank": 0.98744,
+   "band_n": 7146,
+   "better_worstcase": 0.8982647635040583,
+   "sgc_cmax": 0.7655737704918033,
+   "band_median_cmax": 0.7367213114754095,
+   "acc": "CHOP780206",
+   "description": "Normalized frequency of N-terminal non helical region (Chou-Fasman, 1978b)"
+  },
+  {
+   "mean_rank": 0.11844,
+   "cmax_rank": 0.140655,
+   "band_n": 17872,
+   "better_worstcase": 0.4742614145031334,
+   "sgc_cmax": 0.9314754098360656,
+   "band_median_cmax": 0.9337704918032783,
+   "acc": "CHOP780207",
+   "description": "Normalized frequency of C-terminal non helical region (Chou-Fasman, 1978b)"
+  },
+  {
+   "mean_rank": 0.027665,
+   "cmax_rank": 0.124195,
+   "band_n": 5953,
+   "better_worstcase": 0.7673441962035948,
+   "sgc_cmax": 0.928360655737705,
+   "band_median_cmax": 0.9022950819672129,
+   "acc": "CHOP780208",
+   "description": "Normalized frequency of N-terminal beta-sheet (Chou-Fasman, 1978b)"
+  },
+  {
+   "mean_rank": 0.01944,
+   "cmax_rank": 0.1931,
+   "band_n": 3946,
+   "better_worstcase": 0.9766852508869741,
+   "sgc_cmax": 0.810655737704918,
+   "band_median_cmax": 0.7454098360655741,
+   "acc": "CHOP780209",
+   "description": "Normalized frequency of C-terminal beta-sheet (Chou-Fasman, 1978b)"
+  },
+  {
+   "mean_rank": 0.076215,
+   "cmax_rank": 0.346585,
+   "band_n": 13737,
+   "better_worstcase": 0.8895683191380942,
+   "sgc_cmax": 0.9239344262295082,
+   "band_median_cmax": 0.8798360655737706,
+   "acc": "CHOP780210",
+   "description": "Normalized frequency of N-terminal non beta region (Chou-Fasman, 1978b)"
+  },
+  {
+   "mean_rank": 0.30311,
+   "cmax_rank": 0.684885,
+   "band_n": 32398,
+   "better_worstcase": 0.9495647879498734,
+   "sgc_cmax": 0.8716393442622951,
+   "band_median_cmax": 0.8221311475409837,
+   "acc": "CHOP780211",
+   "description": "Normalized frequency of C-terminal non beta region (Chou-Fasman, 1978b)"
+  },
+  {
+   "mean_rank": 0.149545,
+   "cmax_rank": 0.049355,
+   "band_n": 18284,
+   "better_worstcase": 0.057044410413476264,
+   "sgc_cmax": 0.0688032786885246,
+   "band_median_cmax": 0.07329508196721309,
+   "acc": "CHOP780212",
+   "description": "Frequency of the 1st residue in turn (Chou-Fasman, 1978b)"
+  },
+  {
+   "mean_rank": 0.60716,
+   "cmax_rank": 0.66259,
+   "band_n": 19461,
+   "better_worstcase": 0.7016597297158419,
+   "sgc_cmax": 0.14285245901639343,
+   "band_median_cmax": 0.1377049180327869,
+   "acc": "CHOP780213",
+   "description": "Frequency of the 2nd residue in turn (Chou-Fasman, 1978b)"
+  },
+  {
+   "mean_rank": 0.05662,
+   "cmax_rank": 0.155785,
+   "band_n": 9259,
+   "better_worstcase": 0.7690895345069662,
+   "sgc_cmax": 0.11034426229508197,
+   "band_median_cmax": 0.10672131147540985,
+   "acc": "CHOP780214",
+   "description": "Frequency of the 3rd residue in turn (Chou-Fasman, 1978b)"
+  },
+  {
+   "mean_rank": 0.007685,
+   "cmax_rank": 0.046895,
+   "band_n": 1824,
+   "better_worstcase": 0.7955043859649122,
+   "sgc_cmax": 0.06162295081967214,
+   "band_median_cmax": 0.05967213114754098,
+   "acc": "CHOP780215",
+   "description": "Frequency of the 4th residue in turn (Chou-Fasman, 1978b)"
+  },
+  {
+   "mean_rank": 0.431815,
+   "cmax_rank": 0.84125,
+   "band_n": 36516,
+   "better_worstcase": 0.9803921568627451,
+   "sgc_cmax": 1.1388524590163938,
+   "band_median_cmax": 1.0403278688524586,
+   "acc": "CHOP780216",
+   "description": "Normalized frequency of the 2nd and 3rd residues in turn (Chou-Fasman, 1978b)"
+  },
+  {
+   "mean_rank": 0.002305,
+   "cmax_rank": 0.05069,
+   "band_n": 740,
+   "better_worstcase": 0.6648648648648648,
+   "sgc_cmax": 2.0047540983606558,
+   "band_median_cmax": 1.9679508196721307,
+   "acc": "CIDH920101",
+   "description": "Normalized hydrophobicity scales for alpha-proteins (Cid et al., 1992)"
+  },
+  {
+   "mean_rank": 0.000265,
+   "cmax_rank": 0.01474,
+   "band_n": 109,
+   "better_worstcase": 0.7247706422018348,
+   "sgc_cmax": 1.9262295081967213,
+   "band_median_cmax": 1.8844262295081966,
+   "acc": "CIDH920102",
+   "description": "Normalized hydrophobicity scales for beta-proteins (Cid et al., 1992)"
+  },
+  {
+   "mean_rank": 0.004785,
+   "cmax_rank": 0.2885,
+   "band_n": 1326,
+   "better_worstcase": 0.9351432880844646,
+   "sgc_cmax": 2.09,
+   "band_median_cmax": 1.9512295081967213,
+   "acc": "CIDH920103",
+   "description": "Normalized hydrophobicity scales for alpha+beta-proteins (Cid et al., 1992)"
+  },
+  {
+   "mean_rank": 0.000905,
+   "cmax_rank": 0.104645,
+   "band_n": 312,
+   "better_worstcase": 0.9262820512820513,
+   "sgc_cmax": 2.0352459016393443,
+   "band_median_cmax": 1.9103278688524585,
+   "acc": "CIDH920104",
+   "description": "Normalized hydrophobicity scales for alpha/beta-proteins (Cid et al., 1992)"
+  },
+  {
+   "mean_rank": 0.000975,
+   "cmax_rank": 0.11566,
+   "band_n": 337,
+   "better_worstcase": 0.9050445103857567,
+   "sgc_cmax": 2.032950819672131,
+   "band_median_cmax": 1.919672131147541,
+   "acc": "CIDH920105",
+   "description": "Normalized average hydrophobicity scales (Cid et al., 1992)"
+  },
+  {
+   "mean_rank": 0.122905,
+   "cmax_rank": 0.51818,
+   "band_n": 17389,
+   "better_worstcase": 0.9825176835930761,
+   "sgc_cmax": 0.19622950819672133,
+   "band_median_cmax": 0.17983606557377052,
+   "acc": "COHE430101",
+   "description": "Partial specific volume (Cohn-Edsall, 1943)"
+  },
+  {
+   "mean_rank": 0.001395,
+   "cmax_rank": 0.071295,
+   "band_n": 458,
+   "better_worstcase": 0.9672489082969432,
+   "sgc_cmax": 9.180819672131147,
+   "band_median_cmax": 8.608196721311478,
+   "acc": "CORJ870101",
+   "description": "NNEIG index (Cornette et al., 1987)"
+  },
+  {
+   "mean_rank": 1e-05,
+   "cmax_rank": 0.052175,
+   "band_n": 3,
+   "better_worstcase": null,
+   "sgc_cmax": 1.9493442622950818,
+   "band_median_cmax": null,
+   "acc": "CORJ870102",
+   "description": "SWEIG index (Cornette et al., 1987)"
+  },
+  {
+   "mean_rank": 0.000645,
+   "cmax_rank": 0.324265,
+   "band_n": 226,
+   "better_worstcase": 0.9867256637168141,
+   "sgc_cmax": 8.706229508196722,
+   "band_median_cmax": 7.824672131147541,
+   "acc": "CORJ870103",
+   "description": "PRIFT index (Cornette et al., 1987)"
+  },
+  {
+   "mean_rank": 0.001145,
+   "cmax_rank": 0.497675,
+   "band_n": 337,
+   "better_worstcase": 0.9851632047477745,
+   "sgc_cmax": 1.8304918032786885,
+   "band_median_cmax": 1.5949180327868853,
+   "acc": "CORJ870104",
+   "description": "PRILS index (Cornette et al., 1987)"
+  },
+  {
+   "mean_rank": 0.000855,
+   "cmax_rank": 0.28523,
+   "band_n": 292,
+   "better_worstcase": 0.9931506849315068,
+   "sgc_cmax": 7.7647540983606556,
+   "band_median_cmax": 6.921065573770492,
+   "acc": "CORJ870105",
+   "description": "ALTFT index (Cornette et al., 1987)"
+  },
+  {
+   "mean_rank": 0.00144,
+   "cmax_rank": 0.22383,
+   "band_n": 474,
+   "better_worstcase": 0.9767932489451476,
+   "sgc_cmax": 16.48032786885246,
+   "band_median_cmax": 15.204836065573774,
+   "acc": "CORJ870106",
+   "description": "ALTLS index (Cornette et al., 1987)"
+  },
+  {
+   "mean_rank": 0.00028,
+   "cmax_rank": 0.37242,
+   "band_n": 126,
+   "better_worstcase": 1.0,
+   "sgc_cmax": 5.822459016393443,
+   "band_median_cmax": 5.120901639344263,
+   "acc": "CORJ870107",
+   "description": "TOTFT index (Cornette et al., 1987)"
+  },
+  {
+   "mean_rank": 0.000405,
+   "cmax_rank": 0.436105,
+   "band_n": 140,
+   "better_worstcase": 0.9928571428571429,
+   "sgc_cmax": 12.249672131147541,
+   "band_median_cmax": 10.749180327868853,
+   "acc": "CORJ870108",
+   "description": "TOTLS index (Cornette et al., 1987)"
+  },
+  {
+   "mean_rank": 0.74392,
+   "cmax_rank": 0.82351,
+   "band_n": 34772,
+   "better_worstcase": 0.7625675831128494,
+   "sgc_cmax": 0.08934098360655739,
+   "band_median_cmax": 0.08660327868852459,
+   "acc": "COSI940101",
+   "description": "Electron-ion interaction potential values (Cosic, 1994)"
+  },
+  {
+   "mean_rank": 0.005995,
+   "cmax_rank": 0.138665,
+   "band_n": 1746,
+   "better_worstcase": 0.927262313860252,
+   "sgc_cmax": 2.5450819672131146,
+   "band_median_cmax": 2.394262295081967,
+   "acc": "COWR900101",
+   "description": "Hydrophobicity index, 3.0 pH (Cowan-Whittaker, 1990)"
+  },
+  {
+   "mean_rank": 0.189105,
+   "cmax_rank": 0.23208,
+   "band_n": 25409,
+   "better_worstcase": 0.524302412530993,
+   "sgc_cmax": 0.6880327868852458,
+   "band_median_cmax": 0.686393442622951,
+   "acc": "CRAJ730101",
+   "description": "Normalized frequency of middle helix (Crawford et al., 1973)"
+  },
+  {
+   "mean_rank": 0.111975,
+   "cmax_rank": 0.58154,
+   "band_n": 18171,
+   "better_worstcase": 0.983104947443729,
+   "sgc_cmax": 0.9159016393442623,
+   "band_median_cmax": 0.8442622950819672,
+   "acc": "CRAJ730102",
+   "description": "Normalized frequency of beta-sheet (Crawford et al., 1973)"
+  },
+  {
+   "mean_rank": 0.2778,
+   "cmax_rank": 0.65227,
+   "band_n": 33407,
+   "better_worstcase": 0.8962792229173526,
+   "sgc_cmax": 0.6765573770491804,
+   "band_median_cmax": 0.6465573770491801,
+   "acc": "CRAJ730103",
+   "description": "Normalized frequency of turn (Crawford et al., 1973)"
+  },
+  {
+   "mean_rank": 0.29652,
+   "cmax_rank": 0.378895,
+   "band_n": 27929,
+   "better_worstcase": 0.6220416054996598,
+   "sgc_cmax": 3.860655737704918,
+   "band_median_cmax": 3.80327868852459,
+   "acc": "DAWD720101",
+   "description": "Size (Dawson, 1972)"
+  },
+  {
+   "mean_rank": 0.004165,
+   "cmax_rank": 0.013545,
+   "band_n": 1120,
+   "better_worstcase": 0.5142857142857142,
+   "sgc_cmax": 1.0311475409836066,
+   "band_median_cmax": 1.029672131147541,
+   "acc": "DESM900101",
+   "description": "Membrane preference for cytochrome b: MPH89 (Degli Esposti et al., 1990)"
+  },
+  {
+   "mean_rank": 0.001905,
+   "cmax_rank": 0.02785,
+   "band_n": 587,
+   "better_worstcase": 0.6984667802385008,
+   "sgc_cmax": 0.8737704918032787,
+   "band_median_cmax": 0.8522950819672128,
+   "acc": "DESM900102",
+   "description": "Average membrane preference: AMP07 (Degli Esposti et al., 1990)"
+  },
+  {
+   "mean_rank": 0.17378,
+   "cmax_rank": 0.438105,
+   "band_n": 23871,
+   "better_worstcase": 0.8997947300071216,
+   "sgc_cmax": 0.4971311475409836,
+   "band_median_cmax": 0.47321311475409844,
+   "acc": "DIGM050101",
+   "description": "Hydrostatic pressure asymmetry index, PAI (Di Giulio, 2005)"
+  },
+  {
+   "mean_rank": 0.136185,
+   "cmax_rank": 0.796895,
+   "band_n": 19196,
+   "better_worstcase": 0.9998958116274224,
+   "sgc_cmax": 1.4903278688524593,
+   "band_median_cmax": 1.245901639344262,
+   "acc": "EISD840101",
+   "description": "Consensus normalized hydrophobicity scale (Eisenberg, 1984)"
+  },
+  {
+   "mean_rank": 0.022255,
+   "cmax_rank": 0.44427,
+   "band_n": 5148,
+   "better_worstcase": 0.9932012432012433,
+   "sgc_cmax": 2.765573770491803,
+   "band_median_cmax": 2.4966393442622947,
+   "acc": "EISD860101",
+   "description": "Solvation free energy (Eisenberg-McLachlan, 1986)"
+  },
+  {
+   "mean_rank": 0.83139,
+   "cmax_rank": 0.813715,
+   "band_n": 8039,
+   "better_worstcase": 0.4754322676949869,
+   "sgc_cmax": 5.73672131147541,
+   "band_median_cmax": 5.756065573770492,
+   "acc": "EISD860102",
+   "description": "Atom-based hydrophobic moment (Eisenberg-McLachlan, 1986)"
+  },
+  {
+   "mean_rank": 0.0001,
+   "cmax_rank": 0.165285,
+   "band_n": 34,
+   "better_worstcase": null,
+   "sgc_cmax": 1.5885245901639342,
+   "band_median_cmax": null,
+   "acc": "EISD860103",
+   "description": "Direction of hydrophobic moment (Eisenberg-McLachlan, 1986)"
+  },
+  {
+   "mean_rank": 0.04747,
+   "cmax_rank": 0.576335,
+   "band_n": 7222,
+   "better_worstcase": 0.9955690944336749,
+   "sgc_cmax": 10.742622950819671,
+   "band_median_cmax": 9.359016393442623,
+   "acc": "ENGD860101",
+   "description": "Hydrophobicity index (Engelman et al., 1986)"
+  },
+  {
+   "mean_rank": 0.109315,
+   "cmax_rank": 0.17534,
+   "band_n": 16188,
+   "better_worstcase": 0.663639733135656,
+   "sgc_cmax": 61.87475409836065,
+   "band_median_cmax": 60.86622950819671,
+   "acc": "FASG760101",
+   "description": "Molecular weight (Fasman, 1976)"
+  },
+  {
+   "mean_rank": 0.189925,
+   "cmax_rank": 0.367655,
+   "band_n": 23350,
+   "better_worstcase": 0.8212419700214133,
+   "sgc_cmax": 91.40983606557377,
+   "band_median_cmax": 87.95081967213115,
+   "acc": "FASG760102",
+   "description": "Melting point (Fasman, 1976)"
+  },
+  {
+   "mean_rank": 0.50521,
+   "cmax_rank": 0.628615,
+   "band_n": 27120,
+   "better_worstcase": 0.7734513274336283,
+   "sgc_cmax": 54.43147540983606,
+   "band_median_cmax": 50.356721311475404,
+   "acc": "FASG760103",
+   "description": "Optical rotation (Fasman, 1976)"
+  },
+  {
+   "mean_rank": 0.32823,
+   "cmax_rank": 0.66859,
+   "band_n": 26032,
+   "better_worstcase": 0.9756453595574678,
+   "sgc_cmax": 1.0575409836065572,
+   "band_median_cmax": 0.943442622950819,
+   "acc": "FASG760104",
+   "description": "pK-N (Fasman, 1976)"
+  },
+  {
+   "mean_rank": 0.34915,
+   "cmax_rank": 0.435905,
+   "band_n": 35186,
+   "better_worstcase": 0.6254476212129825,
+   "sgc_cmax": 0.4047540983606557,
+   "band_median_cmax": 0.4003278688524589,
+   "acc": "FASG760105",
+   "description": "pK-C (Fasman, 1976)"
+  },
+  {
+   "mean_rank": 0.00064,
+   "cmax_rank": 0.257445,
+   "band_n": 209,
+   "better_worstcase": 0.9856459330143541,
+   "sgc_cmax": 5.988688524590164,
+   "band_median_cmax": 5.332459016393441,
+   "acc": "FASG890101",
+   "description": "Hydrophobicity index (Fasman, 1989)"
+  },
+  {
+   "mean_rank": 0.00048,
+   "cmax_rank": 0.087825,
+   "band_n": 174,
+   "better_worstcase": 0.9425287356321839,
+   "sgc_cmax": 2.0342622950819673,
+   "band_median_cmax": 1.8922131147540986,
+   "acc": "FAUJ830101",
+   "description": "Hydrophobic parameter pi (Fauchere-Pliska, 1983)"
+  },
+  {
+   "mean_rank": 0.44202,
+   "cmax_rank": 0.65993,
+   "band_n": 34185,
+   "better_worstcase": 0.8681000438788943,
+   "sgc_cmax": 2.1798360655737703,
+   "band_median_cmax": 2.0647540983606554,
+   "acc": "FAUJ880101",
+   "description": "Graph shape index (Fauchere et al., 1988)"
+  },
+  {
+   "mean_rank": 0.658515,
+   "cmax_rank": 0.877695,
+   "band_n": 22434,
+   "better_worstcase": 0.9861816885085138,
+   "sgc_cmax": 0.6245901639344262,
+   "band_median_cmax": 0.5757377049180328,
+   "acc": "FAUJ880102",
+   "description": "Smoothed upsilon steric parameter (Fauchere et al., 1988)"
+  },
+  {
+   "mean_rank": 0.106475,
+   "cmax_rank": 0.125035,
+   "band_n": 15827,
+   "better_worstcase": 0.4803184431667404,
+   "sgc_cmax": 3.81,
+   "band_median_cmax": 3.817540983606557,
+   "acc": "FAUJ880103",
+   "description": "Normalized van der Waals volume (Fauchere et al., 1988)"
+  },
+  {
+   "mean_rank": 0.11028,
+   "cmax_rank": 0.344915,
+   "band_n": 15062,
+   "better_worstcase": 0.9361306599389191,
+   "sgc_cmax": 3.055901639344262,
+   "band_median_cmax": 2.876721311475409,
+   "acc": "FAUJ880104",
+   "description": "STERIMOL length of the side chain (Fauchere et al., 1988)"
+  },
+  {
+   "mean_rank": 0.71527,
+   "cmax_rank": 0.76239,
+   "band_n": 13131,
+   "better_worstcase": 0.6897418323052319,
+   "sgc_cmax": 0.4181967213114754,
+   "band_median_cmax": 0.40344262295081956,
+   "acc": "FAUJ880105",
+   "description": "STERIMOL minimum width of the side chain (Fauchere et al., 1988)"
+  },
+  {
+   "mean_rank": 0.297745,
+   "cmax_rank": 0.242815,
+   "band_n": 31588,
+   "better_worstcase": 0.3259782195770546,
+   "sgc_cmax": 3.012950819672131,
+   "band_median_cmax": 3.0654098360655744,
+   "acc": "FAUJ880106",
+   "description": "STERIMOL maximum width of the side chain (Fauchere et al., 1988)"
+  },
+  {
+   "mean_rank": 0.70489,
+   "cmax_rank": 0.838885,
+   "band_n": 24346,
+   "better_worstcase": 0.8998192721596977,
+   "sgc_cmax": 10.006557377049182,
+   "band_median_cmax": 9.391803278688524,
+   "acc": "FAUJ880107",
+   "description": "N.m.r. chemical shift of alpha-carbon (Fauchere et al., 1988)"
+  },
+  {
+   "mean_rank": 0.58031,
+   "cmax_rank": 0.40932,
+   "band_n": 32559,
+   "better_worstcase": 0.21699069381737768,
+   "sgc_cmax": 0.09836065573770493,
+   "band_median_cmax": 0.10180327868852461,
+   "acc": "FAUJ880108",
+   "description": "Localized electrical effect (Fauchere et al., 1988)"
+  },
+  {
+   "mean_rank": 0.546965,
+   "cmax_rank": 0.81575,
+   "band_n": 28086,
+   "better_worstcase": 0.9418215481022574,
+   "sgc_cmax": 2.442622950819672,
+   "band_median_cmax": 2.098360655737705,
+   "acc": "FAUJ880109",
+   "description": "Number of hydrogen bond donors (Fauchere et al., 1988)"
+  },
+  {
+   "mean_rank": 0.093715,
+   "cmax_rank": 0.35415,
+   "band_n": 11599,
+   "better_worstcase": 0.7895508233468402,
+   "sgc_cmax": 3.0,
+   "band_median_cmax": 2.8852459016393444,
+   "acc": "FAUJ880110",
+   "description": "Number of full nonbonding orbitals (Fauchere et al., 1988)"
+  },
+  {
+   "mean_rank": 0.638515,
+   "cmax_rank": 0.293915,
+   "band_n": 19909,
+   "better_worstcase": 0.0,
+   "sgc_cmax": 0.6721311475409836,
+   "band_median_cmax": 0.7868852459016393,
+   "acc": "FAUJ880111",
+   "description": "Positive charge (Fauchere et al., 1988)"
+  },
+  {
+   "mean_rank": 0.06338,
+   "cmax_rank": 0.22662,
+   "band_n": 4319,
+   "better_worstcase": 0.24473257698541329,
+   "sgc_cmax": 0.4262295081967213,
+   "band_median_cmax": 0.4262295081967213,
+   "acc": "FAUJ880112",
+   "description": "Negative charge (Fauchere et al., 1988)"
+  },
+  {
+   "mean_rank": 0.469175,
+   "cmax_rank": 0.62773,
+   "band_n": 20782,
+   "better_worstcase": 0.9117505533634876,
+   "sgc_cmax": 2.683114754098361,
+   "band_median_cmax": 2.321065573770492,
+   "acc": "FAUJ880113",
+   "description": "pK-a(RCOOH) (Fauchere et al., 1988)"
+  },
+  {
+   "mean_rank": 0.874725,
+   "cmax_rank": 0.89337,
+   "band_n": 19801,
+   "better_worstcase": 0.7024897732437756,
+   "sgc_cmax": 0.43426229508196723,
+   "band_median_cmax": 0.4252459016393443,
+   "acc": "FINA770101",
+   "description": "Helix-coil equilibrium constant (Finkelstein-Ptitsyn, 1977)"
+  },
+  {
+   "mean_rank": 0.465065,
+   "cmax_rank": 0.38493,
+   "band_n": 20206,
+   "better_worstcase": 0.288280708700386,
+   "sgc_cmax": 1.1409836065573769,
+   "band_median_cmax": 1.170491803278689,
+   "acc": "FINA910101",
+   "description": "Helix initiation parameter at posision i-1 (Finkelstein et al., 1991)"
+  },
+  {
+   "mean_rank": 0.70392,
+   "cmax_rank": 0.784045,
+   "band_n": 28828,
+   "better_worstcase": 0.8454974330512002,
+   "sgc_cmax": 5.8213114754098365,
+   "band_median_cmax": 5.763934426229508,
+   "acc": "FINA910102",
+   "description": "Helix initiation parameter at posision i,i+1,i+2 (Finkelstein et al., 1991)"
+  },
+  {
+   "mean_rank": 0.693295,
+   "cmax_rank": 0.74785,
+   "band_n": 24877,
+   "better_worstcase": 0.6806688909434417,
+   "sgc_cmax": 0.663934426229508,
+   "band_median_cmax": 0.6524590163934425,
+   "acc": "FINA910103",
+   "description": "Helix termination parameter at posision j-2,j-1,j (Finkelstein et al., 1991)"
+  },
+  {
+   "mean_rank": 0.64114,
+   "cmax_rank": 0.787325,
+   "band_n": 18071,
+   "better_worstcase": 0.8777599468762105,
+   "sgc_cmax": 0.8180327868852457,
+   "band_median_cmax": 0.7704918032786885,
+   "acc": "FINA910104",
+   "description": "Helix termination parameter at posision j+1 (Finkelstein et al., 1991)"
+  },
+  {
+   "mean_rank": 0.025795,
+   "cmax_rank": 0.086595,
+   "band_n": 5447,
+   "better_worstcase": 0.7145217550945474,
+   "sgc_cmax": 0.7719672131147539,
+   "band_median_cmax": 0.7549180327868851,
+   "acc": "FODM020101",
+   "description": "Propensity of amino acids within pi-helices (Fodje-Al-Karadaghi, 2002)"
+  },
+  {
+   "mean_rank": 0.01379,
+   "cmax_rank": 0.007695,
+   "band_n": 2935,
+   "better_worstcase": 0.17410562180579217,
+   "sgc_cmax": 6.6734426229508195,
+   "band_median_cmax": 6.941475409836067,
+   "acc": "FUKS010101",
+   "description": "Surface composition of amino acids in intracellular proteins of thermophiles (percent) (Fukuchi-Nishikawa, 2001)"
+  },
+  {
+   "mean_rank": 5.5e-05,
+   "cmax_rank": 0.000145,
+   "band_n": 16,
+   "better_worstcase": null,
+   "sgc_cmax": 5.261311475409836,
+   "band_median_cmax": null,
+   "acc": "FUKS010102",
+   "description": "Surface composition of amino acids in intracellular proteins of mesophiles (percent) (Fukuchi-Nishikawa, 2001)"
+  },
+  {
+   "mean_rank": 0.005695,
+   "cmax_rank": 0.02686,
+   "band_n": 1602,
+   "better_worstcase": 0.46192259675405745,
+   "sgc_cmax": 6.4852459016393444,
+   "band_median_cmax": 6.50795081967213,
+   "acc": "FUKS010103",
+   "description": "Surface composition of amino acids in extracellular proteins of mesophiles (percent) (Fukuchi-Nishikawa, 2001)"
+  },
+  {
+   "mean_rank": 0.000745,
+   "cmax_rank": 0.001375,
+   "band_n": 216,
+   "better_worstcase": 0.2916666666666667,
+   "sgc_cmax": 5.37672131147541,
+   "band_median_cmax": 5.515000000000001,
+   "acc": "FUKS010104",
+   "description": "Surface composition of amino acids in nuclear proteins (percent) (Fukuchi-Nishikawa, 2001)"
+  },
+  {
+   "mean_rank": 0.24015,
+   "cmax_rank": 0.43552,
+   "band_n": 21458,
+   "better_worstcase": 0.8496131978749184,
+   "sgc_cmax": 7.911475409836066,
+   "band_median_cmax": 7.538360655737705,
+   "acc": "FUKS010105",
+   "description": "Interior composition of amino acids in intracellular proteins of thermophiles (percent) (Fukuchi-Nishikawa, 2001)"
+  },
+  {
+   "mean_rank": 0.29423,
+   "cmax_rank": 0.479545,
+   "band_n": 24421,
+   "better_worstcase": 0.8055771671921707,
+   "sgc_cmax": 7.532622950819671,
+   "band_median_cmax": 7.253770491803275,
+   "acc": "FUKS010106",
+   "description": "Interior composition of amino acids in intracellular proteins of mesophiles (percent) (Fukuchi-Nishikawa, 2001)"
+  },
+  {
+   "mean_rank": 0.13618,
+   "cmax_rank": 0.421055,
+   "band_n": 19017,
+   "better_worstcase": 0.8688015985697007,
+   "sgc_cmax": 5.970000000000001,
+   "band_median_cmax": 5.707213114754096,
+   "acc": "FUKS010107",
+   "description": "Interior composition of amino acids in extracellular proteins of mesophiles (percent) (Fukuchi-Nishikawa, 2001)"
+  },
+  {
+   "mean_rank": 0.577655,
+   "cmax_rank": 0.640485,
+   "band_n": 24867,
+   "better_worstcase": 0.6570555354485865,
+   "sgc_cmax": 8.4,
+   "band_median_cmax": 8.044918032786883,
+   "acc": "FUKS010108",
+   "description": "Interior composition of amino acids in nuclear proteins (percent) (Fukuchi-Nishikawa, 2001)"
+  },
+  {
+   "mean_rank": 0.01188,
+   "cmax_rank": 0.006675,
+   "band_n": 2956,
+   "better_worstcase": 0.15933694181326116,
+   "sgc_cmax": 5.174098360655738,
+   "band_median_cmax": 5.366721311475409,
+   "acc": "FUKS010109",
+   "description": "Entire chain composition of amino acids in intracellular proteins of thermophiles (percent) (Fukuchi-Nishikawa, 2001)"
+  },
+  {
+   "mean_rank": 0.016745,
+   "cmax_rank": 0.042745,
+   "band_n": 3993,
+   "better_worstcase": 0.5707488104182319,
+   "sgc_cmax": 4.662786885245902,
+   "band_median_cmax": 4.634098360655738,
+   "acc": "FUKS010110",
+   "description": "Entire chain composition of amino acids in intracellular proteins of mesophiles (percent) (Fukuchi-Nishikawa, 2001)"
+  },
+  {
+   "mean_rank": 0.112315,
+   "cmax_rank": 0.19171,
+   "band_n": 18106,
+   "better_worstcase": 0.6345962664310173,
+   "sgc_cmax": 4.810163934426229,
+   "band_median_cmax": 4.751229508196722,
+   "acc": "FUKS010111",
+   "description": "Entire chain composition of amino acids in extracellular proteins of mesophiles (percent) (Fukuchi-Nishikawa, 2001)"
+  },
+  {
+   "mean_rank": 0.182395,
+   "cmax_rank": 0.332465,
+   "band_n": 22880,
+   "better_worstcase": 0.7738199300699301,
+   "sgc_cmax": 4.559016393442623,
+   "band_median_cmax": 4.42311475409836,
+   "acc": "FUKS010112",
+   "description": "Entire chain compositino of amino acids in nuclear proteins (percent) (Fukuchi-Nishikawa, 2001)"
+  },
+  {
+   "mean_rank": 0.00165,
+   "cmax_rank": 0.0033,
+   "band_n": 396,
+   "better_worstcase": 0.5883838383838383,
+   "sgc_cmax": 1.4744262295081967,
+   "band_median_cmax": 1.4639344262295078,
+   "acc": "GARJ730101",
+   "description": "Partition coefficient (Garel et al., 1973)"
+  },
+  {
+   "mean_rank": 0.406945,
+   "cmax_rank": 0.15518,
+   "band_n": 38977,
+   "better_worstcase": 0.08135567129332684,
+   "sgc_cmax": 0.5698360655737705,
+   "band_median_cmax": 0.5978688524590162,
+   "acc": "GEIM800101",
+   "description": "Alpha-helix indices (Geisow-Roberts, 1980)"
+  },
+  {
+   "mean_rank": 0.240695,
+   "cmax_rank": 0.445565,
+   "band_n": 28135,
+   "better_worstcase": 0.8552336946863337,
+   "sgc_cmax": 0.3059016393442623,
+   "band_median_cmax": 0.2945901639344262,
+   "acc": "GEIM800102",
+   "description": "Alpha-helix indices for alpha-proteins (Geisow-Roberts, 1980)"
+  },
+  {
+   "mean_rank": 0.54266,
+   "cmax_rank": 0.54887,
+   "band_n": 37016,
+   "better_worstcase": 0.5288253728117571,
+   "sgc_cmax": 1.055409836065574,
+   "band_median_cmax": 1.0529508196721309,
+   "acc": "GEIM800103",
+   "description": "Alpha-helix indices for beta-proteins (Geisow-Roberts, 1980)"
+  },
+  {
+   "mean_rank": 0.212865,
+   "cmax_rank": 0.051195,
+   "band_n": 26090,
+   "better_worstcase": 0.018244538137217325,
+   "sgc_cmax": 0.5065573770491804,
+   "band_median_cmax": 0.5440983606557378,
+   "acc": "GEIM800104",
+   "description": "Alpha-helix indices for alpha/beta-proteins (Geisow-Roberts, 1980)"
+  },
+  {
+   "mean_rank": 0.02479,
+   "cmax_rank": 0.20706,
+   "band_n": 5375,
+   "better_worstcase": 0.9562790697674418,
+   "sgc_cmax": 0.5367213114754099,
+   "band_median_cmax": 0.5016393442622952,
+   "acc": "GEIM800105",
+   "description": "Beta-strand indices (Geisow-Roberts, 1980)"
+  },
+  {
+   "mean_rank": 0.04468,
+   "cmax_rank": 0.205025,
+   "band_n": 7899,
+   "better_worstcase": 0.9063172553487783,
+   "sgc_cmax": 0.5539344262295083,
+   "band_median_cmax": 0.5240983606557378,
+   "acc": "GEIM800106",
+   "description": "Beta-strand indices for beta-proteins (Geisow-Roberts, 1980)"
+  },
+  {
+   "mean_rank": 0.04879,
+   "cmax_rank": 0.256865,
+   "band_n": 8797,
+   "better_worstcase": 0.9558940547914062,
+   "sgc_cmax": 0.5306557377049181,
+   "band_median_cmax": 0.4929508196721312,
+   "acc": "GEIM800107",
+   "description": "Beta-strand indices for alpha/beta-proteins (Geisow-Roberts, 1980)"
+  },
+  {
+   "mean_rank": 0.29864,
+   "cmax_rank": 0.6421,
+   "band_n": 28227,
+   "better_worstcase": 0.9520671697311085,
+   "sgc_cmax": 0.7585245901639344,
+   "band_median_cmax": 0.711639344262295,
+   "acc": "GEIM800108",
+   "description": "Aperiodic indices (Geisow-Roberts, 1980)"
+  },
+  {
+   "mean_rank": 0.198885,
+   "cmax_rank": 0.39746,
+   "band_n": 24828,
+   "better_worstcase": 0.8521024649589174,
+   "sgc_cmax": 1.2621311475409835,
+   "band_median_cmax": 1.2160655737704922,
+   "acc": "GEIM800109",
+   "description": "Aperiodic indices for alpha-proteins (Geisow-Roberts, 1980)"
+  },
+  {
+   "mean_rank": 0.05464,
+   "cmax_rank": 0.553445,
+   "band_n": 9934,
+   "better_worstcase": 0.9951681095228508,
+   "sgc_cmax": 0.82,
+   "band_median_cmax": 0.7291803278688525,
+   "acc": "GEIM800110",
+   "description": "Aperiodic indices for beta-proteins (Geisow-Roberts, 1980)"
+  },
+  {
+   "mean_rank": 0.22324,
+   "cmax_rank": 0.805635,
+   "band_n": 26132,
+   "better_worstcase": 0.9982397061074545,
+   "sgc_cmax": 0.7050819672131149,
+   "band_median_cmax": 0.6177049180327867,
+   "acc": "GEIM800111",
+   "description": "Aperiodic indices for alpha/beta-proteins (Geisow-Roberts, 1980)"
+  },
+  {
+   "mean_rank": 0.468815,
+   "cmax_rank": 0.63542,
+   "band_n": 30671,
+   "better_worstcase": 0.8441198526295197,
+   "sgc_cmax": 0.2592950819672131,
+   "band_median_cmax": 0.24598360655737708,
+   "acc": "GEOR030101",
+   "description": "Linker propensity from all dataset (George-Heringa, 2003)"
+  },
+  {
+   "mean_rank": 0.652,
+   "cmax_rank": 0.65439,
+   "band_n": 25377,
+   "better_worstcase": 0.5685857272333215,
+   "sgc_cmax": 0.2735245901639345,
+   "band_median_cmax": 0.26936065573770496,
+   "acc": "GEOR030102",
+   "description": "Linker propensity from 1-linker dataset (George-Heringa, 2003)"
+  },
+  {
+   "mean_rank": 0.48391,
+   "cmax_rank": 0.48335,
+   "band_n": 32985,
+   "better_worstcase": 0.516901621949371,
+   "sgc_cmax": 0.27949836065573774,
+   "band_median_cmax": 0.27891803278688526,
+   "acc": "GEOR030103",
+   "description": "Linker propensity from 2-linker dataset (George-Heringa, 2003)"
+  },
+  {
+   "mean_rank": 0.471605,
+   "cmax_rank": 0.30758,
+   "band_n": 25238,
+   "better_worstcase": 0.11213249861320232,
+   "sgc_cmax": 0.34665573770491803,
+   "band_median_cmax": 0.3667377049180327,
+   "acc": "GEOR030104",
+   "description": "Linker propensity from 3-linker dataset (George-Heringa, 2003)"
+  },
+  {
+   "mean_rank": 3.5e-05,
+   "cmax_rank": 0.000675,
+   "band_n": 24,
+   "better_worstcase": null,
+   "sgc_cmax": 0.3771803278688525,
+   "band_median_cmax": null,
+   "acc": "GEOR030105",
+   "description": "Linker propensity from small dataset (linker length is less than six residues) (George-Heringa, 2003)"
+  },
+  {
+   "mean_rank": 0.422515,
+   "cmax_rank": 0.471,
+   "band_n": 29352,
+   "better_worstcase": 0.615392477514309,
+   "sgc_cmax": 0.30383606557377046,
+   "band_median_cmax": 0.29968032786885246,
+   "acc": "GEOR030106",
+   "description": "Linker propensity from medium dataset (linker length is between six and 14 residues) (George-Heringa, 2003)"
+  },
+  {
+   "mean_rank": 0.289725,
+   "cmax_rank": 0.271245,
+   "band_n": 32258,
+   "better_worstcase": 0.4125798251596503,
+   "sgc_cmax": 0.287655737704918,
+   "band_median_cmax": 0.29008196721311474,
+   "acc": "GEOR030107",
+   "description": "Linker propensity from long dataset (linker length is greater than 14 residues) (George-Heringa, 2003)"
+  },
+  {
+   "mean_rank": 0.872335,
+   "cmax_rank": 0.88921,
+   "band_n": 22213,
+   "better_worstcase": 0.6991851618421645,
+   "sgc_cmax": 0.4011147540983607,
+   "band_median_cmax": 0.39470491803278707,
+   "acc": "GEOR030108",
+   "description": "Linker propensity from helical (annotated by DSSP) dataset (George-Heringa, 2003)"
+  },
+  {
+   "mean_rank": 0.75787,
+   "cmax_rank": 0.67061,
+   "band_n": 15844,
+   "better_worstcase": 0.21591769755112344,
+   "sgc_cmax": 0.49568852459016405,
+   "band_median_cmax": 0.5093770491803279,
+   "acc": "GEOR030109",
+   "description": "Linker propensity from non-helical (annotated by DSSP) dataset (George-Heringa, 2003)"
+  },
+  {
+   "mean_rank": 0.09704,
+   "cmax_rank": 0.30256,
+   "band_n": 15319,
+   "better_worstcase": 0.7674130165154384,
+   "sgc_cmax": 2.2854098360655737,
+   "band_median_cmax": 2.224262295081967,
+   "acc": "GOLD730101",
+   "description": "Hydrophobicity factor (Goldsack-Chalifoux, 1973)"
+  },
+  {
+   "mean_rank": 0.057235,
+   "cmax_rank": 0.153595,
+   "band_n": 10632,
+   "better_worstcase": 0.7533860045146726,
+   "sgc_cmax": 81.94754098360654,
+   "band_median_cmax": 79.77540983606556,
+   "acc": "GOLD730102",
+   "description": "Residue volume (Goldsack-Chalifoux, 1973)"
+  },
+  {
+   "mean_rank": 0.109825,
+   "cmax_rank": 0.202905,
+   "band_n": 14053,
+   "better_worstcase": 0.6992101330676724,
+   "sgc_cmax": 1.3088524590163932,
+   "band_median_cmax": 1.2765573770491803,
+   "acc": "GRAR740101",
+   "description": "Composition (Grantham, 1974)"
+  },
+  {
+   "mean_rank": 1e-05,
+   "cmax_rank": 0.02001,
+   "band_n": 2,
+   "better_worstcase": null,
+   "sgc_cmax": 5.063934426229507,
+   "band_median_cmax": null,
+   "acc": "GRAR740102",
+   "description": "Polarity (Grantham, 1974)"
+  },
+  {
+   "mean_rank": 0.042605,
+   "cmax_rank": 0.2571,
+   "band_n": 8554,
+   "better_worstcase": 0.9130231470657002,
+   "sgc_cmax": 87.93442622950819,
+   "band_median_cmax": 83.26229508196721,
+   "acc": "GRAR740103",
+   "description": "Volume (Grantham, 1974)"
+  },
+  {
+   "mean_rank": 0.000555,
+   "cmax_rank": 0.13928,
+   "band_n": 150,
+   "better_worstcase": 0.9866666666666667,
+   "sgc_cmax": 87.93442622950819,
+   "band_median_cmax": 78.79508196721312,
+   "acc": "GUOD860101",
+   "description": "Retention coefficient at pH 2 (Guo et al., 1986)"
+  },
+  {
+   "mean_rank": 0.01107,
+   "cmax_rank": 0.224,
+   "band_n": 2675,
+   "better_worstcase": 0.9641121495327103,
+   "sgc_cmax": 2.2301639344262294,
+   "band_median_cmax": 2.0645901639344264,
+   "acc": "GUYH850101",
+   "description": "Partition energy (Guy, 1985)"
+  },
+  {
+   "mean_rank": 0.00023,
+   "cmax_rank": 0.02039,
+   "band_n": 84,
+   "better_worstcase": 0.6785714285714286,
+   "sgc_cmax": 0.9368852459016394,
+   "band_median_cmax": 0.9172131147540985,
+   "acc": "GUYH850102",
+   "description": "Apparent partition energies calculated from Wertz-Scheraga index (Guy, 1985)"
+  },
+  {
+   "mean_rank": 0.03234,
+   "cmax_rank": 0.227595,
+   "band_n": 6457,
+   "better_worstcase": 0.9355737958804399,
+   "sgc_cmax": 1.3759016393442625,
+   "band_median_cmax": 1.2886885245901643,
+   "acc": "GUYH850104",
+   "description": "Apparent partition energies calculated from Janin index (Guy, 1985)"
+  },
+  {
+   "mean_rank": 0.21996,
+   "cmax_rank": 0.70198,
+   "band_n": 24648,
+   "better_worstcase": 0.9950503083414476,
+   "sgc_cmax": 1.5639344262295083,
+   "band_median_cmax": 1.3577049180327865,
+   "acc": "GUYH850105",
+   "description": "Apparent partition energies calculated from Chothia index (Guy, 1985)"
+  },
+  {
+   "mean_rank": 0.107475,
+   "cmax_rank": 0.33358,
+   "band_n": 17133,
+   "better_worstcase": 0.9025272865230841,
+   "sgc_cmax": 86.27049180327867,
+   "band_median_cmax": 81.84918032786885,
+   "acc": "HARY940101",
+   "description": "Mean volumes of residues buried in protein interiors (Harpaz et al., 1994)"
+  },
+  {
+   "mean_rank": 0.0013,
+   "cmax_rank": 0.051625,
+   "band_n": 454,
+   "better_worstcase": 0.9647577092511013,
+   "sgc_cmax": 3.19672131147541,
+   "band_median_cmax": 2.968852459016393,
+   "acc": "HOPA770101",
+   "description": "Hydration number (Hopfinger, 1971), Cited by Charton-Charton (1982)"
+  },
+  {
+   "mean_rank": 0.01371,
+   "cmax_rank": 0.12829,
+   "band_n": 2760,
+   "better_worstcase": 0.9260869565217391,
+   "sgc_cmax": 3.7540983606557377,
+   "band_median_cmax": 3.5213114754098362,
+   "acc": "HOPT810101",
+   "description": "Hydrophilicity value (Hopp-Woods, 1981)"
+  },
+  {
+   "mean_rank": 0.004795,
+   "cmax_rank": 0.04041,
+   "band_n": 1340,
+   "better_worstcase": 0.8373134328358209,
+   "sgc_cmax": 22.473606557377046,
+   "band_median_cmax": 21.700163934426225,
+   "acc": "HUTJ700101",
+   "description": "Heat capacity (Hutchens, 1970)"
+  },
+  {
+   "mean_rank": 0.212585,
+   "cmax_rank": 0.466755,
+   "band_n": 26637,
+   "better_worstcase": 0.9029545369223261,
+   "sgc_cmax": 24.945901639344267,
+   "band_median_cmax": 23.764754098360665,
+   "acc": "HUTJ700102",
+   "description": "Absolute entropy (Hutchens, 1970)"
+  },
+  {
+   "mean_rank": 0.82362,
+   "cmax_rank": 0.804625,
+   "band_n": 18534,
+   "better_worstcase": 0.5104672493795187,
+   "sgc_cmax": 111.90147540983605,
+   "band_median_cmax": 111.7811475409836,
+   "acc": "HUTJ700103",
+   "description": "Entropy of formation (Hutchens, 1970)"
+  },
+  {
+   "mean_rank": 0.596385,
+   "cmax_rank": 0.67611,
+   "band_n": 36209,
+   "better_worstcase": 0.7053494987434064,
+   "sgc_cmax": 0.8475409836065574,
+   "band_median_cmax": 0.830983606557377,
+   "acc": "ISOY800101",
+   "description": "Normalized relative frequency of alpha-helix (Isogai et al., 1980)"
+  },
+  {
+   "mean_rank": 0.022465,
+   "cmax_rank": 0.140055,
+   "band_n": 5108,
+   "better_worstcase": 0.8216523101018011,
+   "sgc_cmax": 0.4759016393442623,
+   "band_median_cmax": 0.4588524590163935,
+   "acc": "ISOY800102",
+   "description": "Normalized relative frequency of extended structure (Isogai et al., 1980)"
+  },
+  {
+   "mean_rank": 0.111135,
+   "cmax_rank": 0.46272,
+   "band_n": 17400,
+   "better_worstcase": 0.9601724137931035,
+   "sgc_cmax": 0.879016393442623,
+   "band_median_cmax": 0.8193442622950821,
+   "acc": "ISOY800103",
+   "description": "Normalized relative frequency of bend (Isogai et al., 1980)"
+  },
+  {
+   "mean_rank": 0.429755,
+   "cmax_rank": 0.6502,
+   "band_n": 22918,
+   "better_worstcase": 0.9916223056113099,
+   "sgc_cmax": 1.2916393442622949,
+   "band_median_cmax": 1.0314754098360657,
+   "acc": "ISOY800104",
+   "description": "Normalized relative frequency of bend R (Isogai et al., 1980)"
+  },
+  {
+   "mean_rank": 0.19336,
+   "cmax_rank": 0.24851,
+   "band_n": 19357,
+   "better_worstcase": 0.602831017203079,
+   "sgc_cmax": 1.3357377049180326,
+   "band_median_cmax": 1.3190163934426233,
+   "acc": "ISOY800105",
+   "description": "Normalized relative frequency of bend S (Isogai et al., 1980)"
+  },
+  {
+   "mean_rank": 0.653865,
+   "cmax_rank": 0.603875,
+   "band_n": 25568,
+   "better_worstcase": 0.4052331038798498,
+   "sgc_cmax": 0.6980327868852457,
+   "band_median_cmax": 0.7047540983606556,
+   "acc": "ISOY800106",
+   "description": "Normalized relative frequency of helix end (Isogai et al., 1980)"
+  },
+  {
+   "mean_rank": 0.647205,
+   "cmax_rank": 0.60538,
+   "band_n": 30910,
+   "better_worstcase": 0.4468456810093821,
+   "sgc_cmax": 1.7149180327868851,
+   "band_median_cmax": 1.7239344262295084,
+   "acc": "ISOY800107",
+   "description": "Normalized relative frequency of double bend (Isogai et al., 1980)"
+  },
+  {
+   "mean_rank": 0.67609,
+   "cmax_rank": 0.750185,
+   "band_n": 18721,
+   "better_worstcase": 0.7351637198867582,
+   "sgc_cmax": 1.524590163934426,
+   "band_median_cmax": 1.4849180327868854,
+   "acc": "ISOY800108",
+   "description": "Normalized relative frequency of coil (Isogai et al., 1980)"
+  },
+  {
+   "mean_rank": 0.479025,
+   "cmax_rank": 0.83429,
+   "band_n": 25295,
+   "better_worstcase": 0.9913816959873493,
+   "sgc_cmax": 3.629836065573771,
+   "band_median_cmax": 3.0300000000000007,
+   "acc": "JACR890101",
+   "description": "Weights from the IFH scale (Jacobs-White, 1989)"
+  },
+  {
+   "mean_rank": 0.04764,
+   "cmax_rank": 0.311365,
+   "band_n": 8583,
+   "better_worstcase": 0.9608528486543166,
+   "sgc_cmax": 49.15573770491803,
+   "band_median_cmax": 45.136065573770495,
+   "acc": "JANJ780101",
+   "description": "Average accessible surface area (Janin et al., 1978)"
+  },
+  {
+   "mean_rank": 0.00866,
+   "cmax_rank": 0.276605,
+   "band_n": 2350,
+   "better_worstcase": 0.9719148936170213,
+   "sgc_cmax": 44.21311475409836,
+   "band_median_cmax": 40.98360655737705,
+   "acc": "JANJ780102",
+   "description": "Percentage of buried residues (Janin et al., 1978)"
+  },
+  {
+   "mean_rank": 0.013775,
+   "cmax_rank": 0.08525,
+   "band_n": 3179,
+   "better_worstcase": 0.7417426863793646,
+   "sgc_cmax": 42.36065573770492,
+   "band_median_cmax": 41.31147540983606,
+   "acc": "JANJ780103",
+   "description": "Percentage of exposed residues (Janin et al., 1978)"
+  },
+  {
+   "mean_rank": 0.0139,
+   "cmax_rank": 0.36742,
+   "band_n": 2889,
+   "better_worstcase": 0.9979231568016614,
+   "sgc_cmax": 2.5016393442622946,
+   "band_median_cmax": 2.20327868852459,
+   "acc": "JANJ790101",
+   "description": "Ratio of buried and accessible molar fractions (Janin, 1979)"
+  },
+  {
+   "mean_rank": 0.033775,
+   "cmax_rank": 0.26752,
+   "band_n": 6747,
+   "better_worstcase": 0.9595375722543352,
+   "sgc_cmax": 1.4262295081967213,
+   "band_median_cmax": 1.318032786885246,
+   "acc": "JANJ790102",
+   "description": "Transfer free energy (Janin, 1979)"
+  },
+  {
+   "mean_rank": 0.09479,
+   "cmax_rank": 0.22357,
+   "band_n": 15312,
+   "better_worstcase": 0.7019331243469175,
+   "sgc_cmax": 2.3734426229508196,
+   "band_median_cmax": 2.32344262295082,
+   "acc": "JOND750101",
+   "description": "Hydrophobicity (Jones, 1975)"
+  },
+  {
+   "mean_rank": 0.843685,
+   "cmax_rank": 0.822725,
+   "band_n": 14048,
+   "better_worstcase": 0.5029185649202733,
+   "sgc_cmax": 0.7298360655737705,
+   "band_median_cmax": 0.7295081967213116,
+   "acc": "JOND750102",
+   "description": "pK (-COOH) (Jones, 1975)"
+  },
+  {
+   "mean_rank": 0.14106,
+   "cmax_rank": 0.10996,
+   "band_n": 21579,
+   "better_worstcase": 0.2827749200611706,
+   "sgc_cmax": 2.6032786885245898,
+   "band_median_cmax": 2.654098360655739,
+   "acc": "JUKT750101",
+   "description": "Amino acid distribution (Jukes et al., 1975)"
+  },
+  {
+   "mean_rank": 0.100515,
+   "cmax_rank": 0.05237,
+   "band_n": 16167,
+   "better_worstcase": 0.15445042370260406,
+   "sgc_cmax": 336.9836065573771,
+   "band_median_cmax": 348.9672131147541,
+   "acc": "JUNJ780101",
+   "description": "Sequence frequency (Jungck, 1978)"
+  },
+  {
+   "mean_rank": 0.003605,
+   "cmax_rank": 0.4724,
+   "band_n": 1068,
+   "better_worstcase": 0.9971910112359551,
+   "sgc_cmax": 6.409508196721311,
+   "band_median_cmax": 5.648934426229508,
+   "acc": "JURD980101",
+   "description": "Modified Kyte-Doolittle hydrophobicity scale (Juretic et al., 1998)"
+  },
+  {
+   "mean_rank": 0.3671,
+   "cmax_rank": 0.500895,
+   "band_n": 34447,
+   "better_worstcase": 0.7519958196649926,
+   "sgc_cmax": 0.5570491803278689,
+   "band_median_cmax": 0.5436065573770492,
+   "acc": "KANM800101",
+   "description": "Average relative probability of helix (Kanehisa-Tsong, 1980)"
+  },
+  {
+   "mean_rank": 0.09567,
+   "cmax_rank": 0.471225,
+   "band_n": 15459,
+   "better_worstcase": 0.9752894753865062,
+   "sgc_cmax": 0.63,
+   "band_median_cmax": 0.5770491803278688,
+   "acc": "KANM800102",
+   "description": "Average relative probability of beta-sheet (Kanehisa-Tsong, 1980)"
+  },
+  {
+   "mean_rank": 0.5639,
+   "cmax_rank": 0.6173,
+   "band_n": 35033,
+   "better_worstcase": 0.642679759084292,
+   "sgc_cmax": 0.8832786885245902,
+   "band_median_cmax": 0.8704918032786884,
+   "acc": "KANM800103",
+   "description": "Average relative probability of inner helix (Kanehisa-Tsong, 1980)"
+  },
+  {
+   "mean_rank": 0.105775,
+   "cmax_rank": 0.49166,
+   "band_n": 14484,
+   "better_worstcase": 0.9834299917149959,
+   "sgc_cmax": 1.0519672131147542,
+   "band_median_cmax": 0.9587704918032789,
+   "acc": "KANM800104",
+   "description": "Average relative probability of inner beta-sheet (Kanehisa-Tsong, 1980)"
+  },
+  {
+   "mean_rank": 0.068875,
+   "cmax_rank": 0.25307,
+   "band_n": 12528,
+   "better_worstcase": 0.8271871008939975,
+   "sgc_cmax": 0.1596557377049181,
+   "band_median_cmax": 0.15401639344262294,
+   "acc": "KARP850101",
+   "description": "Flexibility parameter for no rigid neighbors (Karplus-Schulz, 1985)"
+  },
+  {
+   "mean_rank": 0.01376,
+   "cmax_rank": 0.02892,
+   "band_n": 3495,
+   "better_worstcase": 0.39799713876967097,
+   "sgc_cmax": 0.14216393442622952,
+   "band_median_cmax": 0.14359016393442622,
+   "acc": "KARP850102",
+   "description": "Flexibility parameter for one rigid neighbor (Karplus-Schulz, 1985)"
+  },
+  {
+   "mean_rank": 0.009585,
+   "cmax_rank": 0.00906,
+   "band_n": 1757,
+   "better_worstcase": 0.2868525896414343,
+   "sgc_cmax": 0.08844262295081969,
+   "band_median_cmax": 0.09075409836065575,
+   "acc": "KARP850103",
+   "description": "Flexibility parameter for two rigid neighbors (Karplus-Schulz, 1985)"
+  },
+  {
+   "mean_rank": 0.04163,
+   "cmax_rank": 0.08448,
+   "band_n": 7846,
+   "better_worstcase": 0.6303849095080296,
+   "sgc_cmax": 4.622950819672131,
+   "band_median_cmax": 4.557377049180328,
+   "acc": "KARS160101",
+   "description": "Number of vertices (order of the graph) (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.030885,
+   "cmax_rank": 0.028375,
+   "band_n": 5181,
+   "better_worstcase": 0.2885543331403204,
+   "sgc_cmax": 5.032786885245901,
+   "band_median_cmax": 5.131147540983607,
+   "acc": "KARS160102",
+   "description": "Number of edges (size of the graph) (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.013325,
+   "cmax_rank": 0.00467,
+   "band_n": 2844,
+   "better_worstcase": 0.07348804500703235,
+   "sgc_cmax": 9.21311475409836,
+   "band_median_cmax": 9.704918032786885,
+   "acc": "KARS160103",
+   "description": "Total weighted degree of the graph (obtained by adding all the weights of all the vertices) (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.098415,
+   "cmax_rank": 0.06263,
+   "band_n": 14140,
+   "better_worstcase": 0.18267326732673267,
+   "sgc_cmax": 3.5245901639344264,
+   "band_median_cmax": 3.639344262295082,
+   "acc": "KARS160104",
+   "description": "Weighted domination number (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.06604,
+   "cmax_rank": 0.084155,
+   "band_n": 11785,
+   "better_worstcase": 0.4643190496393721,
+   "sgc_cmax": 5.337377049180328,
+   "band_median_cmax": 5.355737704918032,
+   "acc": "KARS160105",
+   "description": "Average eccentricity (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.044185,
+   "cmax_rank": 0.06053,
+   "band_n": 7861,
+   "better_worstcase": 0.39676885892380104,
+   "sgc_cmax": 4.262295081967213,
+   "band_median_cmax": 4.295081967213115,
+   "acc": "KARS160106",
+   "description": "Radius (minimum eccentricity) (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.070195,
+   "cmax_rank": 0.19707,
+   "band_n": 12170,
+   "better_worstcase": 0.8032046014790468,
+   "sgc_cmax": 7.80327868852459,
+   "band_median_cmax": 7.540983606557377,
+   "acc": "KARS160107",
+   "description": "Diameter (maximum eccentricity) (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.35374,
+   "cmax_rank": 0.5079,
+   "band_n": 21102,
+   "better_worstcase": 0.8811487062837646,
+   "sgc_cmax": 0.9360327868852459,
+   "band_median_cmax": 0.8724918032786886,
+   "acc": "KARS160108",
+   "description": "Average weighted degree (total degree, divided by the number of vertices) (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.4021,
+   "cmax_rank": 0.40781,
+   "band_n": 25226,
+   "better_worstcase": 0.48977245698882105,
+   "sgc_cmax": 8.258065573770493,
+   "band_median_cmax": 8.269926229508194,
+   "acc": "KARS160109",
+   "description": "Maximum eigenvalue of the weighted Laplacian matrix of the graph (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.653945,
+   "cmax_rank": 0.71776,
+   "band_n": 27245,
+   "better_worstcase": 0.696274545788218,
+   "sgc_cmax": 4.434901639344262,
+   "band_median_cmax": 4.346,
+   "acc": "KARS160110",
+   "description": "Minimum eigenvalue of the weighted Laplacian matrix of the graph (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.412305,
+   "cmax_rank": 0.46614,
+   "band_n": 29248,
+   "better_worstcase": 0.6072893873085339,
+   "sgc_cmax": 2.413803278688525,
+   "band_median_cmax": 2.377295081967213,
+   "acc": "KARS160111",
+   "description": "Average eigenvalue of the Laplacian matrix of the the graph (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.43176,
+   "cmax_rank": 0.61775,
+   "band_n": 39246,
+   "better_worstcase": 0.7941701065076696,
+   "sgc_cmax": 4.267737704918033,
+   "band_median_cmax": 4.141631147540984,
+   "acc": "KARS160112",
+   "description": "Second smallest eigenvalue of the Laplacian matrix of the graph (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.084375,
+   "cmax_rank": 0.13791,
+   "band_n": 12281,
+   "better_worstcase": 0.5520723068154059,
+   "sgc_cmax": 10.934426229508198,
+   "band_median_cmax": 10.852459016393443,
+   "acc": "KARS160113",
+   "description": "Weighted domination number using the atomic number (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.20877,
+   "cmax_rank": 0.523,
+   "band_n": 26773,
+   "better_worstcase": 0.924438800283868,
+   "sgc_cmax": 16.31416393442623,
+   "band_median_cmax": 15.418508196721314,
+   "acc": "KARS160114",
+   "description": "Average weighted eccentricity based on the the atomic number (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.29066,
+   "cmax_rank": 0.3312,
+   "band_n": 30165,
+   "better_worstcase": 0.5315431791811702,
+   "sgc_cmax": 10.770491803278688,
+   "band_median_cmax": 10.721311475409836,
+   "acc": "KARS160115",
+   "description": "Weighted radius based on the atomic number (minimum eccentricity) (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.114815,
+   "cmax_rank": 0.25949,
+   "band_n": 17923,
+   "better_worstcase": 0.7681749707080288,
+   "sgc_cmax": 20.229508196721312,
+   "band_median_cmax": 19.704918032786885,
+   "acc": "KARS160116",
+   "description": "Weighted diameter based on the atomic number (maximum eccentricity) (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.03071,
+   "cmax_rank": 0.041295,
+   "band_n": 6150,
+   "better_worstcase": 0.4504065040650406,
+   "sgc_cmax": 26.573426229508197,
+   "band_median_cmax": 26.703827868852457,
+   "acc": "KARS160117",
+   "description": "Total weighted atomic number of the graph (obtained by summing all the atomic number of each of the vertices in the graph) (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.35577,
+   "cmax_rank": 0.441935,
+   "band_n": 24815,
+   "better_worstcase": 0.705258915978239,
+   "sgc_cmax": 2.588409836065573,
+   "band_median_cmax": 2.5229836065573776,
+   "acc": "KARS160118",
+   "description": "Average weighted atomic number or degree based on atomic number in the graph (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.31247,
+   "cmax_rank": 0.4327,
+   "band_n": 19898,
+   "better_worstcase": 0.8106844909036084,
+   "sgc_cmax": 12.453032786885245,
+   "band_median_cmax": 11.714606557377051,
+   "acc": "KARS160119",
+   "description": "Weighted maximum eigenvalue based on the atomic numbers (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.61404,
+   "cmax_rank": 0.669245,
+   "band_n": 15261,
+   "better_worstcase": 0.6806893388375598,
+   "sgc_cmax": 2.4089180327868855,
+   "band_median_cmax": 2.307852459016394,
+   "acc": "KARS160120",
+   "description": "Weighted minimum eigenvalue based on the atomic numbers (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.263995,
+   "cmax_rank": 0.47719,
+   "band_n": 22321,
+   "better_worstcase": 0.9100846736257336,
+   "sgc_cmax": 4.922278688524591,
+   "band_median_cmax": 4.538786885245903,
+   "acc": "KARS160121",
+   "description": "Weighted average eigenvalue based on the atomic numbers (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.74631,
+   "cmax_rank": 0.75265,
+   "band_n": 19696,
+   "better_worstcase": 0.6069252640129975,
+   "sgc_cmax": 6.551131147540984,
+   "band_median_cmax": 6.451975409836066,
+   "acc": "KARS160122",
+   "description": "Weighted second smallest eigenvalue of the weighted Laplacian matrix (Karkbara-Knisley, 2016)"
+  },
+  {
+   "mean_rank": 0.46726,
+   "cmax_rank": 0.70458,
+   "band_n": 31016,
+   "better_worstcase": 0.9022117616713954,
+   "sgc_cmax": 80.21967213114753,
+   "band_median_cmax": 72.34426229508195,
+   "acc": "KHAG800101",
+   "description": "The Kerr-constant increments (Khanarian-Moore, 1980)"
+  },
+  {
+   "mean_rank": 0.01853,
+   "cmax_rank": 0.09781,
+   "band_n": 4311,
+   "better_worstcase": 0.7742983066573881,
+   "sgc_cmax": 2.031475409836066,
+   "band_median_cmax": 1.9729508196721313,
+   "acc": "KIDA850101",
+   "description": "Hydrophobicity-related index (Kidera et al., 1985)"
+  },
+  {
+   "mean_rank": 0.614745,
+   "cmax_rank": 0.76231,
+   "band_n": 21721,
+   "better_worstcase": 0.912020625201418,
+   "sgc_cmax": 0.3031147540983607,
+   "band_median_cmax": 0.28131147540983614,
+   "acc": "KIMC930101",
+   "description": "Thermodynamic beta sheet propensity (Kim-Berg, 1993)"
+  },
+  {
+   "mean_rank": 0.303755,
+   "cmax_rank": 0.29977,
+   "band_n": 12545,
+   "better_worstcase": 0.3826225587883619,
+   "sgc_cmax": 0.8688524590163934,
+   "band_median_cmax": 0.8688524590163934,
+   "acc": "KLEP840101",
+   "description": "Net charge (Klein et al., 1984)"
+  },
+  {
+   "mean_rank": 0.674225,
+   "cmax_rank": 0.684885,
+   "band_n": 22906,
+   "better_worstcase": 0.5832096393957915,
+   "sgc_cmax": 0.8665573770491805,
+   "band_median_cmax": 0.854262295081967,
+   "acc": "KOEP990101",
+   "description": "Alpha-helix propensity derived from designed sequences (Koehl-Levitt, 1999)"
+  },
+  {
+   "mean_rank": 0.13478,
+   "cmax_rank": 0.25118,
+   "band_n": 20024,
+   "better_worstcase": 0.6126148621654015,
+   "sgc_cmax": 1.6837704918032785,
+   "band_median_cmax": 1.6657377049180324,
+   "acc": "KOEP990102",
+   "description": "Beta-sheet propensity derived from designed sequences (Koehl-Levitt, 1999)"
+  },
+  {
+   "mean_rank": 0.00809,
+   "cmax_rank": 0.18013,
+   "band_n": 1972,
+   "better_worstcase": 0.9949290060851927,
+   "sgc_cmax": 4.2098360655737705,
+   "band_median_cmax": 3.811475409836066,
+   "acc": "KRIW710101",
+   "description": "Side chain interaction parameter (Krigbaum-Rubin, 1971)"
+  },
+  {
+   "mean_rank": 0.000705,
+   "cmax_rank": 0.003175,
+   "band_n": 254,
+   "better_worstcase": 0.33070866141732286,
+   "sgc_cmax": 3.333606557377049,
+   "band_median_cmax": 3.381311475409837,
+   "acc": "KRIW790101",
+   "description": "Side chain interaction parameter (Krigbaum-Komoriya, 1979)"
+  },
+  {
+   "mean_rank": 0.001255,
+   "cmax_rank": 0.004685,
+   "band_n": 381,
+   "better_worstcase": 0.5065616797900262,
+   "sgc_cmax": 0.22442622950819677,
+   "band_median_cmax": 0.22442622950819666,
+   "acc": "KRIW790102",
+   "description": "Fraction of site occupied by water (Krigbaum-Komoriya, 1979)"
+  },
+  {
+   "mean_rank": 0.02452,
+   "cmax_rank": 0.135465,
+   "band_n": 5551,
+   "better_worstcase": 0.8454332552693209,
+   "sgc_cmax": 72.08524590163935,
+   "band_median_cmax": 69.18524590163933,
+   "acc": "KRIW790103",
+   "description": "Side chain volume (Krigbaum-Komoriya, 1979)"
+  },
+  {
+   "mean_rank": 0.087895,
+   "cmax_rank": 0.800185,
+   "band_n": 14617,
+   "better_worstcase": 0.9981528357392078,
+   "sgc_cmax": 0.7668852459016393,
+   "band_median_cmax": 0.6734426229508198,
+   "acc": "KUHL950101",
+   "description": "Hydrophilicity scale (Kuhn et al., 1995)"
+  },
+  {
+   "mean_rank": 0.006135,
+   "cmax_rank": 0.075035,
+   "band_n": 1696,
+   "better_worstcase": 0.8673349056603774,
+   "sgc_cmax": 4.918032786885246,
+   "band_median_cmax": 4.693442622950819,
+   "acc": "KUMS000101",
+   "description": "Distribution of amino acid residues in the 18 non-redundant families of thermophilic proteins (Kumar et al., 2000)"
+  },
+  {
+   "mean_rank": 0.01555,
+   "cmax_rank": 0.126325,
+   "band_n": 3736,
+   "better_worstcase": 0.8915952890792291,
+   "sgc_cmax": 4.934426229508196,
+   "band_median_cmax": 4.698360655737705,
+   "acc": "KUMS000102",
+   "description": "Distribution of amino acid residues in the 18 non-redundant families of mesophilic proteins (Kumar et al., 2000)"
+  },
+  {
+   "mean_rank": 0.630005,
+   "cmax_rank": 0.72258,
+   "band_n": 28648,
+   "better_worstcase": 0.7595992739458252,
+   "sgc_cmax": 7.637704918032787,
+   "band_median_cmax": 7.2934426229508205,
+   "acc": "KUMS000103",
+   "description": "Distribution of amino acid residues in the alpha-helices in thermophilic proteins (Kumar et al., 2000)"
+  },
+  {
+   "mean_rank": 0.577345,
+   "cmax_rank": 0.758345,
+   "band_n": 28481,
+   "better_worstcase": 0.8869070608475826,
+   "sgc_cmax": 7.370491803278689,
+   "band_median_cmax": 6.927868852459017,
+   "acc": "KUMS000104",
+   "description": "Distribution of amino acid residues in the alpha-helices in mesophilic proteins (Kumar et al., 2000)"
+  },
+  {
+   "mean_rank": 0.00313,
+   "cmax_rank": 0.487445,
+   "band_n": 888,
+   "better_worstcase": 0.9932432432432432,
+   "sgc_cmax": 6.3213114754098365,
+   "band_median_cmax": 5.585245901639345,
+   "acc": "KYTJ820101",
+   "description": "Hydropathy index (Kyte-Doolittle, 1982)"
+  },
+  {
+   "mean_rank": 0.02496,
+   "cmax_rank": 0.5741,
+   "band_n": 5234,
+   "better_worstcase": 0.9971341230416507,
+   "sgc_cmax": 1.7098360655737705,
+   "band_median_cmax": 1.4921311475409835,
+   "acc": "LAWE840101",
+   "description": "Transfer free energy, CHP/water (Lawson et al., 1984)"
+  },
+  {
+   "mean_rank": 0.032945,
+   "cmax_rank": 0.19058,
+   "band_n": 6094,
+   "better_worstcase": 0.9325566130620282,
+   "sgc_cmax": 3.7311475409836063,
+   "band_median_cmax": 3.5081967213114744,
+   "acc": "LEVM760101",
+   "description": "Hydrophobic parameter (Levitt, 1976)"
+  },
+  {
+   "mean_rank": 0.207175,
+   "cmax_rank": 0.517315,
+   "band_n": 26529,
+   "better_worstcase": 0.9239323005013381,
+   "sgc_cmax": 2.08,
+   "band_median_cmax": 1.9554098360655738,
+   "acc": "LEVM760102",
+   "description": "Distance between C-alpha and centroid of side chain (Levitt, 1976)"
+  },
+  {
+   "mean_rank": 0.79059,
+   "cmax_rank": 0.840045,
+   "band_n": 6514,
+   "better_worstcase": 0.8101013202333436,
+   "sgc_cmax": 67.01147540983605,
+   "band_median_cmax": 65.21803278688526,
+   "acc": "LEVM760103",
+   "description": "Side chain angle theta(AAR) (Levitt, 1976)"
+  },
+  {
+   "mean_rank": 0.502175,
+   "cmax_rank": 0.613675,
+   "band_n": 19718,
+   "better_worstcase": 0.831828785880921,
+   "sgc_cmax": 51.55245901639345,
+   "band_median_cmax": 45.19016393442623,
+   "acc": "LEVM760104",
+   "description": "Side chain torsion angle phi(AAAR) (Levitt, 1976)"
+  },
+  {
+   "mean_rank": 0.302915,
+   "cmax_rank": 0.51107,
+   "band_n": 32154,
+   "better_worstcase": 0.843689743111277,
+   "sgc_cmax": 1.0214754098360654,
+   "band_median_cmax": 0.9811475409836062,
+   "acc": "LEVM760105",
+   "description": "Radius of gyration of side chain (Levitt, 1976)"
+  },
+  {
+   "mean_rank": 0.01746,
+   "cmax_rank": 0.194945,
+   "band_n": 3749,
+   "better_worstcase": 0.9194451853827688,
+   "sgc_cmax": 1.822950819672131,
+   "band_median_cmax": 1.7131147540983607,
+   "acc": "LEVM760106",
+   "description": "van der Waals parameter R0 (Levitt, 1976)"
+  },
+  {
+   "mean_rank": 0.012195,
+   "cmax_rank": 0.010185,
+   "band_n": 2404,
+   "better_worstcase": 0.25374376039933444,
+   "sgc_cmax": 0.22155737704918033,
+   "band_median_cmax": 0.22827868852459018,
+   "acc": "LEVM760107",
+   "description": "van der Waals parameter epsilon (Levitt, 1976)"
+  },
+  {
+   "mean_rank": 0.520275,
+   "cmax_rank": 0.501125,
+   "band_n": 37895,
+   "better_worstcase": 0.4763689141047632,
+   "sgc_cmax": 0.5747540983606558,
+   "band_median_cmax": 0.5759016393442625,
+   "acc": "LEVM780101",
+   "description": "Normalized frequency of alpha-helix, with weights (Levitt, 1978)"
+  },
+  {
+   "mean_rank": 0.171025,
+   "cmax_rank": 0.491885,
+   "band_n": 22805,
+   "better_worstcase": 0.9248848936636702,
+   "sgc_cmax": 0.537704918032787,
+   "band_median_cmax": 0.5057377049180328,
+   "acc": "LEVM780102",
+   "description": "Normalized frequency of beta-sheet, with weights (Levitt, 1978)"
+  },
+  {
+   "mean_rank": 0.393515,
+   "cmax_rank": 0.82197,
+   "band_n": 32554,
+   "better_worstcase": 0.9923511703630891,
+   "sgc_cmax": 0.941967213114754,
+   "band_median_cmax": 0.8444262295081965,
+   "acc": "LEVM780103",
+   "description": "Normalized frequency of reverse turn, with weights (Levitt, 1978)"
+  },
+  {
+   "mean_rank": 0.623685,
+   "cmax_rank": 0.553905,
+   "band_n": 37438,
+   "better_worstcase": 0.4104118809765479,
+   "sgc_cmax": 0.5477049180327869,
+   "band_median_cmax": 0.5518032786885245,
+   "acc": "LEVM780104",
+   "description": "Normalized frequency of alpha-helix, unweighted (Levitt, 1978)"
+  },
+  {
+   "mean_rank": 0.0737,
+   "cmax_rank": 0.300385,
+   "band_n": 13088,
+   "better_worstcase": 0.8902811735941321,
+   "sgc_cmax": 0.5178688524590164,
+   "band_median_cmax": 0.49311475409836064,
+   "acc": "LEVM780105",
+   "description": "Normalized frequency of beta-sheet, unweighted (Levitt, 1978)"
+  },
+  {
+   "mean_rank": 0.54066,
+   "cmax_rank": 0.87001,
+   "band_n": 32946,
+   "better_worstcase": 0.9871608085958842,
+   "sgc_cmax": 0.8852459016393441,
+   "band_median_cmax": 0.8162295081967215,
+   "acc": "LEVM780106",
+   "description": "Normalized frequency of reverse turn, unweighted (Levitt, 1978)"
+  },
+  {
+   "mean_rank": 0.43122,
+   "cmax_rank": 0.357835,
+   "band_n": 37564,
+   "better_worstcase": 0.3601852837823448,
+   "sgc_cmax": 0.3840983606557377,
+   "band_median_cmax": 0.38967213114754096,
+   "acc": "LEWP710101",
+   "description": "Frequency of occurrence in beta-bends (Lewis et al., 1971)"
+  },
+  {
+   "mean_rank": 0.0626,
+   "cmax_rank": 0.371105,
+   "band_n": 11186,
+   "better_worstcase": 0.960665117110674,
+   "sgc_cmax": 0.8785245901639346,
+   "band_median_cmax": 0.8160655737704918,
+   "acc": "LIFS790101",
+   "description": "Conformational preference for all beta-strands (Lifson-Sander, 1979)"
+  },
+  {
+   "mean_rank": 0.047115,
+   "cmax_rank": 0.415245,
+   "band_n": 7097,
+   "better_worstcase": 0.9998590953924194,
+   "sgc_cmax": 1.3965573770491806,
+   "band_median_cmax": 1.1627868852459016,
+   "acc": "LIFS790102",
+   "description": "Conformational preference for parallel beta-strands (Lifson-Sander, 1979)"
+  },
+  {
+   "mean_rank": 0.06137,
+   "cmax_rank": 0.2071,
+   "band_n": 11549,
+   "better_worstcase": 0.8094207290674518,
+   "sgc_cmax": 0.8136065573770491,
+   "band_median_cmax": 0.7880327868852458,
+   "acc": "LIFS790103",
+   "description": "Conformational preference for antiparallel beta-strands (Lifson-Sander, 1979)"
+  },
+  {
+   "mean_rank": 0.00971,
+   "cmax_rank": 0.798775,
+   "band_n": 2194,
+   "better_worstcase": 0.9986326344576116,
+   "sgc_cmax": 3.530819672131148,
+   "band_median_cmax": 2.99360655737705,
+   "acc": "MANP780101",
+   "description": "Average surrounding hydrophobicity (Manavalan-Ponnuswamy, 1978)"
+  },
+  {
+   "mean_rank": 0.548955,
+   "cmax_rank": 0.556685,
+   "band_n": 38655,
+   "better_worstcase": 0.5431897555296857,
+   "sgc_cmax": 0.7332786885245901,
+   "band_median_cmax": 0.730327868852459,
+   "acc": "MAXF760101",
+   "description": "Normalized frequency of alpha-helix (Maxfield-Scheraga, 1976)"
+  },
+  {
+   "mean_rank": 0.052115,
+   "cmax_rank": 0.097725,
+   "band_n": 9894,
+   "better_worstcase": 0.5872245805538711,
+   "sgc_cmax": 0.39,
+   "band_median_cmax": 0.38688524590163925,
+   "acc": "MAXF760102",
+   "description": "Normalized frequency of extended structure (Maxfield-Scheraga, 1976)"
+  },
+  {
+   "mean_rank": 0.08124,
+   "cmax_rank": 0.05262,
+   "band_n": 9412,
+   "better_worstcase": 0.2036761580960476,
+   "sgc_cmax": 1.1260655737704917,
+   "band_median_cmax": 1.1640983606557378,
+   "acc": "MAXF760103",
+   "description": "Normalized frequency of zeta R (Maxfield-Scheraga, 1976)"
+  },
+  {
+   "mean_rank": 0.426145,
+   "cmax_rank": 0.65609,
+   "band_n": 15766,
+   "better_worstcase": 0.9838893822148929,
+   "sgc_cmax": 2.6650819672131147,
+   "band_median_cmax": 2.2257377049180334,
+   "acc": "MAXF760104",
+   "description": "Normalized frequency of left-handed alpha-helix (Maxfield-Scheraga, 1976)"
+  },
+  {
+   "mean_rank": 0.508185,
+   "cmax_rank": 0.614135,
+   "band_n": 15032,
+   "better_worstcase": 0.9517030335284726,
+   "sgc_cmax": 1.8247540983606556,
+   "band_median_cmax": 1.47672131147541,
+   "acc": "MAXF760105",
+   "description": "Normalized frequency of zeta L (Maxfield-Scheraga, 1976)"
+  },
+  {
+   "mean_rank": 0.564565,
+   "cmax_rank": 0.501515,
+   "band_n": 31817,
+   "better_worstcase": 0.38620863060627963,
+   "sgc_cmax": 0.8191803278688524,
+   "band_median_cmax": 0.8301639344262299,
+   "acc": "MAXF760106",
+   "description": "Normalized frequency of alpha region (Maxfield-Scheraga, 1976)"
+  },
+  {
+   "mean_rank": 0.00521,
+   "cmax_rank": 0.01449,
+   "band_n": 1453,
+   "better_worstcase": 0.5712319339298004,
+   "sgc_cmax": 19.33622950819672,
+   "band_median_cmax": 19.221475409836067,
+   "acc": "MCMT640101",
+   "description": "Refractivity (McMeekin et al., 1964), Cited by Jones (1975)"
+  },
+  {
+   "mean_rank": 0.00074,
+   "cmax_rank": 0.00214,
+   "band_n": 213,
+   "better_worstcase": 0.4647887323943662,
+   "sgc_cmax": 13.239344262295083,
+   "band_median_cmax": 13.290163934426229,
+   "acc": "MEEJ800101",
+   "description": "Retention coefficient in HPLC, pH7.4 (Meek, 1980)"
+  },
+  {
+   "mean_rank": 0.011095,
+   "cmax_rank": 0.036445,
+   "band_n": 2561,
+   "better_worstcase": 0.6270987895353377,
+   "sgc_cmax": 13.254098360655739,
+   "band_median_cmax": 13.06885245901639,
+   "acc": "MEEJ800102",
+   "description": "Retention coefficient in HPLC, pH2.1 (Meek, 1980)"
+  },
+  {
+   "mean_rank": 0.001675,
+   "cmax_rank": 0.01061,
+   "band_n": 524,
+   "better_worstcase": 0.5610687022900763,
+   "sgc_cmax": 10.891803278688524,
+   "band_median_cmax": 10.819672131147538,
+   "acc": "MEEJ810101",
+   "description": "Retention coefficient in NaClO4 (Meek-Rossetti, 1981)"
+  },
+  {
+   "mean_rank": 0.00206,
+   "cmax_rank": 0.01894,
+   "band_n": 686,
+   "better_worstcase": 0.6618075801749271,
+   "sgc_cmax": 9.62295081967213,
+   "band_median_cmax": 9.452459016393442,
+   "acc": "MEEJ810102",
+   "description": "Retention coefficient in NaH2PO4 (Meek-Rossetti, 1981)"
+  },
+  {
+   "mean_rank": 0.002875,
+   "cmax_rank": 0.2203,
+   "band_n": 807,
+   "better_worstcase": 0.9417596034696406,
+   "sgc_cmax": 0.18131147540983605,
+   "band_median_cmax": 0.16721311475409842,
+   "acc": "MEIH800101",
+   "description": "Average reduced distance for C-alpha (Meirovitch et al., 1980)"
+  },
+  {
+   "mean_rank": 0.00058,
+   "cmax_rank": 0.058715,
+   "band_n": 190,
+   "better_worstcase": 0.8736842105263158,
+   "sgc_cmax": 0.26622950819672137,
+   "band_median_cmax": 0.25000000000000006,
+   "acc": "MEIH800102",
+   "description": "Average reduced distance for side chain (Meirovitch et al., 1980)"
+  },
+  {
+   "mean_rank": 1e-05,
+   "cmax_rank": 0.00842,
+   "band_n": 10,
+   "better_worstcase": null,
+   "sgc_cmax": 24.885245901639344,
+   "band_median_cmax": null,
+   "acc": "MEIH800103",
+   "description": "Average side chain orientation angle (Meirovitch et al., 1980)"
+  },
+  {
+   "mean_rank": 0.0123,
+   "cmax_rank": 0.00869,
+   "band_n": 1746,
+   "better_worstcase": 0.21534936998854526,
+   "sgc_cmax": 3.0614754098360657,
+   "band_median_cmax": 3.1806557377049183,
+   "acc": "MITS020101",
+   "description": "Amphiphilicity index (Mitaku et al., 2002)"
+  },
+  {
+   "mean_rank": 4e-05,
+   "cmax_rank": 0.0612,
+   "band_n": 13,
+   "better_worstcase": null,
+   "sgc_cmax": 2.02,
+   "band_median_cmax": null,
+   "acc": "MIYS850101",
+   "description": "Effective partition energy (Miyazawa-Jernigan, 1985)"
+  },
+  {
+   "mean_rank": 0.00028,
+   "cmax_rank": 0.431815,
+   "band_n": 96,
+   "better_worstcase": 1.0,
+   "sgc_cmax": 2.3004918032786885,
+   "band_median_cmax": 1.9901639344262292,
+   "acc": "MIYS990101",
+   "description": "Relative partition energies derived by the Bethe approximation (Miyazawa-Jernigan, 1999)"
+  },
+  {
+   "mean_rank": 0.00026,
+   "cmax_rank": 0.429965,
+   "band_n": 90,
+   "better_worstcase": 1.0,
+   "sgc_cmax": 0.3750819672131148,
+   "band_median_cmax": 0.32540983606557383,
+   "acc": "MIYS990102",
+   "description": "Optimized relative partition energies - method A (Miyazawa-Jernigan, 1999)"
+  },
+  {
+   "mean_rank": 0.00019,
+   "cmax_rank": 0.10979,
+   "band_n": 71,
+   "better_worstcase": 0.9154929577464789,
+   "sgc_cmax": 0.45999999999999996,
+   "band_median_cmax": 0.4298360655737706,
+   "acc": "MIYS990103",
+   "description": "Optimized relative partition energies - method B (Miyazawa-Jernigan, 1999)"
+  },
+  {
+   "mean_rank": 0.000105,
+   "cmax_rank": 0.036515,
+   "band_n": 44,
+   "better_worstcase": null,
+   "sgc_cmax": 0.4724590163934426,
+   "band_median_cmax": null,
+   "acc": "MIYS990104",
+   "description": "Optimized relative partition energies - method C (Miyazawa-Jernigan, 1999)"
+  },
+  {
+   "mean_rank": 2.5e-05,
+   "cmax_rank": 0.02485,
+   "band_n": 11,
+   "better_worstcase": null,
+   "sgc_cmax": 0.3980327868852459,
+   "band_median_cmax": null,
+   "acc": "MIYS990105",
+   "description": "Optimized relative partition energies - method D (Miyazawa-Jernigan, 1999)"
+  },
+  {
+   "mean_rank": 0.008335,
+   "cmax_rank": 0.10765,
+   "band_n": 1861,
+   "better_worstcase": 0.6442772702847931,
+   "sgc_cmax": 1.0999999999999999,
+   "band_median_cmax": 1.0852459016393443,
+   "acc": "MONM990101",
+   "description": "Turn propensity scale for transmembrane helices (Monne et al., 1999)"
+  },
+  {
+   "mean_rank": 0.003995,
+   "cmax_rank": 0.395975,
+   "band_n": 1275,
+   "better_worstcase": 0.9607843137254902,
+   "sgc_cmax": 0.9704918032786887,
+   "band_median_cmax": 0.8983606557377047,
+   "acc": "MONM990201",
+   "description": "Averaged turn propensities in a transmembrane helix (Monne et al., 1999)"
+  },
+  {
+   "mean_rank": 0.746995,
+   "cmax_rank": 0.782275,
+   "band_n": 17034,
+   "better_worstcase": 0.6951978396148879,
+   "sgc_cmax": 0.8845901639344262,
+   "band_median_cmax": 0.8651311475409835,
+   "acc": "MUNV940101",
+   "description": "Free energy in alpha-helical conformation (Munoz-Serrano, 1994)"
+  },
+  {
+   "mean_rank": 0.809755,
+   "cmax_rank": 0.86892,
+   "band_n": 15400,
+   "better_worstcase": 0.8274025974025974,
+   "sgc_cmax": 0.6641803278688524,
+   "band_median_cmax": 0.641983606557377,
+   "acc": "MUNV940102",
+   "description": "Free energy in alpha-helical region (Munoz-Serrano, 1994)"
+  },
+  {
+   "mean_rank": 0.06491,
+   "cmax_rank": 0.4983,
+   "band_n": 11776,
+   "better_worstcase": 0.9867527173913043,
+   "sgc_cmax": 0.5048032786885246,
+   "band_median_cmax": 0.4602131147540982,
+   "acc": "MUNV940103",
+   "description": "Free energy in beta-strand conformation (Munoz-Serrano, 1994)"
+  },
+  {
+   "mean_rank": 0.66533,
+   "cmax_rank": 0.83554,
+   "band_n": 19132,
+   "better_worstcase": 0.9946163495713987,
+   "sgc_cmax": 1.1781803278688525,
+   "band_median_cmax": 1.093434426229508,
+   "acc": "MUNV940104",
+   "description": "Free energy in beta-strand region (Munoz-Serrano, 1994)"
+  },
+  {
+   "mean_rank": 0.719425,
+   "cmax_rank": 0.84615,
+   "band_n": 17130,
+   "better_worstcase": 0.9838879159369527,
+   "sgc_cmax": 1.6634426229508197,
+   "band_median_cmax": 1.5663934426229509,
+   "acc": "MUNV940105",
+   "description": "Free energy in beta-strand region (Munoz-Serrano, 1994)"
+  },
+  {
+   "mean_rank": 0.030835,
+   "cmax_rank": 0.55551,
+   "band_n": 6619,
+   "better_worstcase": 0.9864027798761142,
+   "sgc_cmax": 199.0,
+   "band_median_cmax": 181.13114754098362,
+   "acc": "NADH010101",
+   "description": "Hydropathy scale based on self-information values in the two-state model (5% accessibility) (Naderi-Manesh et al., 2001)"
+  },
+  {
+   "mean_rank": 0.000895,
+   "cmax_rank": 0.060225,
+   "band_n": 338,
+   "better_worstcase": 0.9053254437869822,
+   "sgc_cmax": 193.9344262295082,
+   "band_median_cmax": 184.86065573770492,
+   "acc": "NADH010102",
+   "description": "Hydropathy scale based on self-information values in the two-state model (9% accessibility) (Naderi-Manesh et al., 2001)"
+  },
+  {
+   "mean_rank": 0.000495,
+   "cmax_rank": 0.055685,
+   "band_n": 192,
+   "better_worstcase": 0.875,
+   "sgc_cmax": 182.9344262295082,
+   "band_median_cmax": 173.74590163934425,
+   "acc": "NADH010103",
+   "description": "Hydropathy scale based on self-information values in the two-state model (16% accessibility) (Naderi-Manesh et al., 2001)"
+  },
+  {
+   "mean_rank": 0.00036,
+   "cmax_rank": 0.065305,
+   "band_n": 148,
+   "better_worstcase": 0.8445945945945946,
+   "sgc_cmax": 178.95081967213116,
+   "band_median_cmax": 170.14754098360655,
+   "acc": "NADH010104",
+   "description": "Hydropathy scale based on self-information values in the two-state model (20% accessibility) (Naderi-Manesh et al., 2001)"
+  },
+  {
+   "mean_rank": 0.00281,
+   "cmax_rank": 0.20618,
+   "band_n": 874,
+   "better_worstcase": 0.9508009153318078,
+   "sgc_cmax": 170.55737704918033,
+   "band_median_cmax": 158.0655737704918,
+   "acc": "NADH010105",
+   "description": "Hydropathy scale based on self-information values in the two-state model (25% accessibility) (Naderi-Manesh et al., 2001)"
+  },
+  {
+   "mean_rank": 0.008745,
+   "cmax_rank": 0.24691,
+   "band_n": 2162,
+   "better_worstcase": 0.9690101757631823,
+   "sgc_cmax": 175.19672131147541,
+   "band_median_cmax": 162.37704918032787,
+   "acc": "NADH010106",
+   "description": "Hydropathy scale based on self-information values in the two-state model (36% accessibility) (Naderi-Manesh et al., 2001)"
+  },
+  {
+   "mean_rank": 0.16633,
+   "cmax_rank": 0.32195,
+   "band_n": 22327,
+   "better_worstcase": 0.7641868589600036,
+   "sgc_cmax": 252.40983606557376,
+   "band_median_cmax": 244.72131147540983,
+   "acc": "NADH010107",
+   "description": "Hydropathy scale based on self-information values in the two-state model (50% accessibility) (Naderi-Manesh et al., 2001)"
+  },
+  {
+   "mean_rank": 0.26288,
+   "cmax_rank": 0.28568,
+   "band_n": 30889,
+   "better_worstcase": 0.4813040240862443,
+   "sgc_cmax": 0.4998360655737705,
+   "band_median_cmax": 0.5008196721311475,
+   "acc": "NAGK730101",
+   "description": "Normalized frequency of alpha-helix (Nagano, 1973)"
+  },
+  {
+   "mean_rank": 0.088715,
+   "cmax_rank": 0.32233,
+   "band_n": 15121,
+   "better_worstcase": 0.8910786323655843,
+   "sgc_cmax": 0.6168852459016394,
+   "band_median_cmax": 0.5859016393442623,
+   "acc": "NAGK730102",
+   "description": "Normalized frequency of bata-structure (Nagano, 1973)"
+  },
+  {
+   "mean_rank": 0.241465,
+   "cmax_rank": 0.778905,
+   "band_n": 28355,
+   "better_worstcase": 0.9667430788220772,
+   "sgc_cmax": 0.6316393442622952,
+   "band_median_cmax": 0.5924590163934428,
+   "acc": "NAGK730103",
+   "description": "Normalized frequency of coil (Nagano, 1973)"
+  },
+  {
+   "mean_rank": 0.09227,
+   "cmax_rank": 0.133345,
+   "band_n": 15160,
+   "better_worstcase": 0.5437994722955145,
+   "sgc_cmax": 4.1855737704918035,
+   "band_median_cmax": 4.168278688524589,
+   "acc": "NAKH900101",
+   "description": "AA composition of total proteins (Nakashima et al., 1990)"
+  },
+  {
+   "mean_rank": 0.02756,
+   "cmax_rank": 0.00709,
+   "band_n": 5902,
+   "better_worstcase": 0.06336834971196205,
+   "sgc_cmax": 1.335573770491803,
+   "band_median_cmax": 1.4098360655737705,
+   "acc": "NAKH900102",
+   "description": "SD of AA composition of total proteins (Nakashima et al., 1990)"
+  },
+  {
+   "mean_rank": 0.72449,
+   "cmax_rank": 0.75184,
+   "band_n": 21130,
+   "better_worstcase": 0.662612399432087,
+   "sgc_cmax": 7.855409836065573,
+   "band_median_cmax": 7.694180327868852,
+   "acc": "NAKH900103",
+   "description": "AA composition of mt-proteins (Nakashima et al., 1990)"
+  },
+  {
+   "mean_rank": 0.00743,
+   "cmax_rank": 0.07046,
+   "band_n": 1987,
+   "better_worstcase": 0.8475088072471062,
+   "sgc_cmax": 1.9934426229508198,
+   "band_median_cmax": 1.9144262295081973,
+   "acc": "NAKH900104",
+   "description": "Normalized composition of mt-proteins (Nakashima et al., 1990)"
+  },
+  {
+   "mean_rank": 0.75565,
+   "cmax_rank": 0.79078,
+   "band_n": 18922,
+   "better_worstcase": 0.7035197125039636,
+   "sgc_cmax": 8.67967213114754,
+   "band_median_cmax": 8.483032786885246,
+   "acc": "NAKH900105",
+   "description": "AA composition of mt-proteins from animal (Nakashima et al., 1990)"
+  },
+  {
+   "mean_rank": 0.01767,
+   "cmax_rank": 0.06226,
+   "band_n": 3973,
+   "better_worstcase": 0.7082808960483262,
+   "sgc_cmax": 2.237868852459017,
+   "band_median_cmax": 2.1901639344262294,
+   "acc": "NAKH900106",
+   "description": "Normalized composition from animal (Nakashima et al., 1990)"
+  },
+  {
+   "mean_rank": 0.501875,
+   "cmax_rank": 0.6854,
+   "band_n": 32140,
+   "better_worstcase": 0.8541381456129433,
+   "sgc_cmax": 6.626065573770492,
+   "band_median_cmax": 6.249672131147541,
+   "acc": "NAKH900107",
+   "description": "AA composition of mt-proteins from fungi and plant (Nakashima et al., 1990)"
+  },
+  {
+   "mean_rank": 0.02516,
+   "cmax_rank": 0.01058,
+   "band_n": 5027,
+   "better_worstcase": 0.11895762880445594,
+   "sgc_cmax": 1.600655737704918,
+   "band_median_cmax": 1.667868852459016,
+   "acc": "NAKH900108",
+   "description": "Normalized composition from fungi and plant (Nakashima et al., 1990)"
+  },
+  {
+   "mean_rank": 0.243305,
+   "cmax_rank": 0.46992,
+   "band_n": 26815,
+   "better_worstcase": 0.8620921126235316,
+   "sgc_cmax": 5.602131147540983,
+   "band_median_cmax": 5.338196721311474,
+   "acc": "NAKH900109",
+   "description": "AA composition of membrane proteins (Nakashima et al., 1990)"
+  },
+  {
+   "mean_rank": 0.008425,
+   "cmax_rank": 0.06372,
+   "band_n": 2164,
+   "better_worstcase": 0.783271719038817,
+   "sgc_cmax": 0.9880327868852459,
+   "band_median_cmax": 0.9572131147540984,
+   "acc": "NAKH900110",
+   "description": "Normalized composition of membrane proteins (Nakashima et al., 1990)"
+  },
+  {
+   "mean_rank": 0.196165,
+   "cmax_rank": 0.7013,
+   "band_n": 19977,
+   "better_worstcase": 0.9738699504430095,
+   "sgc_cmax": 10.228524590163934,
+   "band_median_cmax": 9.131311475409838,
+   "acc": "NAKH900111",
+   "description": "Transmembrane regions of non-mt-proteins (Nakashima et al., 1990)"
+  },
+  {
+   "mean_rank": 0.61657,
+   "cmax_rank": 0.72294,
+   "band_n": 24047,
+   "better_worstcase": 0.7976462760427496,
+   "sgc_cmax": 12.323114754098361,
+   "band_median_cmax": 11.62655737704918,
+   "acc": "NAKH900112",
+   "description": "Transmembrane regions of mt-proteins (Nakashima et al., 1990)"
+  },
+  {
+   "mean_rank": 0.18528,
+   "cmax_rank": 0.651605,
+   "band_n": 20423,
+   "better_worstcase": 0.9923125887479802,
+   "sgc_cmax": 1.4821311475409835,
+   "band_median_cmax": 1.238032786885246,
+   "acc": "NAKH900113",
+   "description": "Ratio of average and computed composition (Nakashima et al., 1990)"
+  },
+  {
+   "mean_rank": 0.08413,
+   "cmax_rank": 0.090515,
+   "band_n": 14974,
+   "better_worstcase": 0.370241752370776,
+   "sgc_cmax": 4.915245901639345,
+   "band_median_cmax": 4.975409836065574,
+   "acc": "NAKH920101",
+   "description": "AA composition of CYT of single-spanning proteins (Nakashima-Nishikawa, 1992)"
+  },
+  {
+   "mean_rank": 0.117465,
+   "cmax_rank": 0.088375,
+   "band_n": 18786,
+   "better_worstcase": 0.2656233365272011,
+   "sgc_cmax": 5.782459016393443,
+   "band_median_cmax": 5.9109836065573775,
+   "acc": "NAKH920102",
+   "description": "AA composition of CYT2 of single-spanning proteins (Nakashima-Nishikawa, 1992)"
+  },
+  {
+   "mean_rank": 0.29505,
+   "cmax_rank": 0.20216,
+   "band_n": 33195,
+   "better_worstcase": 0.236782647989155,
+   "sgc_cmax": 3.9657377049180322,
+   "band_median_cmax": 4.061967213114754,
+   "acc": "NAKH920103",
+   "description": "AA composition of EXT of single-spanning proteins (Nakashima-Nishikawa, 1992)"
+  },
+  {
+   "mean_rank": 0.770835,
+   "cmax_rank": 0.776545,
+   "band_n": 27781,
+   "better_worstcase": 0.6061696843166192,
+   "sgc_cmax": 4.77049180327869,
+   "band_median_cmax": 4.713278688524591,
+   "acc": "NAKH920104",
+   "description": "AA composition of EXT2 of single-spanning proteins (Nakashima-Nishikawa, 1992)"
+  },
+  {
+   "mean_rank": 0.47241,
+   "cmax_rank": 0.73678,
+   "band_n": 25830,
+   "better_worstcase": 0.9312427409988385,
+   "sgc_cmax": 14.416065573770494,
+   "band_median_cmax": 13.167459016393444,
+   "acc": "NAKH920105",
+   "description": "AA composition of MEM of single-spanning proteins (Nakashima-Nishikawa, 1992)"
+  },
+  {
+   "mean_rank": 0.05672,
+   "cmax_rank": 0.01722,
+   "band_n": 10552,
+   "better_worstcase": 0.06794920394238059,
+   "sgc_cmax": 4.080819672131148,
+   "band_median_cmax": 4.288196721311476,
+   "acc": "NAKH920106",
+   "description": "AA composition of CYT of multi-spanning proteins (Nakashima-Nishikawa, 1992)"
+  },
+  {
+   "mean_rank": 0.40553,
+   "cmax_rank": 0.460485,
+   "band_n": 33147,
+   "better_worstcase": 0.6063897185265635,
+   "sgc_cmax": 3.5670491803278686,
+   "band_median_cmax": 3.5311475409836066,
+   "acc": "NAKH920107",
+   "description": "AA composition of EXT of multi-spanning proteins (Nakashima-Nishikawa, 1992)"
+  },
+  {
+   "mean_rank": 0.14341,
+   "cmax_rank": 0.64588,
+   "band_n": 15937,
+   "better_worstcase": 0.9907761812135283,
+   "sgc_cmax": 11.18967213114754,
+   "band_median_cmax": 9.923606557377049,
+   "acc": "NAKH920108",
+   "description": "AA composition of MEM of multi-spanning proteins (Nakashima-Nishikawa, 1992)"
+  },
+  {
+   "mean_rank": 0.005015,
+   "cmax_rank": 0.275565,
+   "band_n": 1522,
+   "better_worstcase": 0.9822601839684626,
+   "sgc_cmax": 1.786393442622951,
+   "band_median_cmax": 1.6336885245901638,
+   "acc": "NISK800101",
+   "description": "8 A contact number (Nishikawa-Ooi, 1980)"
+  },
+  {
+   "mean_rank": 0.000185,
+   "cmax_rank": 0.188045,
+   "band_n": 61,
+   "better_worstcase": 0.8852459016393442,
+   "sgc_cmax": 7.33967213114754,
+   "band_median_cmax": 6.8790163934426225,
+   "acc": "NISK860101",
+   "description": "14 A contact number (Nishikawa-Ooi, 1986)"
+  },
+  {
+   "mean_rank": 0.00066,
+   "cmax_rank": 0.03393,
+   "band_n": 148,
+   "better_worstcase": 0.9256756756756757,
+   "sgc_cmax": 1.9311475409836067,
+   "band_median_cmax": 1.8196721311475401,
+   "acc": "NOZY710101",
+   "description": "Transfer energy, organic solvent/water (Nozaki-Tanford, 1971)"
+  },
+  {
+   "mean_rank": 0.00875,
+   "cmax_rank": 0.154795,
+   "band_n": 2258,
+   "better_worstcase": 0.9530558015943312,
+   "sgc_cmax": 1.3068852459016393,
+   "band_median_cmax": 1.2209836065573771,
+   "acc": "OLSK800101",
+   "description": "Average internal preferences (Olsen, 1980)"
+  },
+  {
+   "mean_rank": 0.84729,
+   "cmax_rank": 0.85481,
+   "band_n": 3884,
+   "better_worstcase": 0.7286302780638517,
+   "sgc_cmax": 3.6016393442622947,
+   "band_median_cmax": 3.5557377049180325,
+   "acc": "ONEK900101",
+   "description": "Delta G values for the peptides extrapolated to 0 M urea (O'Neil-DeGrado, 1990)"
+  },
+  {
+   "mean_rank": 0.84375,
+   "cmax_rank": 0.84414,
+   "band_n": 4926,
+   "better_worstcase": 0.8231831100284206,
+   "sgc_cmax": 1.8877049180327867,
+   "band_median_cmax": 1.8619672131147538,
+   "acc": "ONEK900102",
+   "description": "Helix formation parameters (delta delta G) (O'Neil-DeGrado, 1990)"
+  },
+  {
+   "mean_rank": 0.006495,
+   "cmax_rank": 0.123225,
+   "band_n": 1786,
+   "better_worstcase": 0.8790593505039194,
+   "sgc_cmax": 0.39334426229508196,
+   "band_median_cmax": 0.37382786885245906,
+   "acc": "OOBM770101",
+   "description": "Average non-bonded energy per atom (Oobatake-Ooi, 1977)"
+  },
+  {
+   "mean_rank": 0.599895,
+   "cmax_rank": 0.81269,
+   "band_n": 36819,
+   "better_worstcase": 0.9119204758412776,
+   "sgc_cmax": 0.2923770491803278,
+   "band_median_cmax": 0.27655737704918026,
+   "acc": "OOBM770102",
+   "description": "Short and medium range non-bonded energy per atom (Oobatake-Ooi, 1977)"
+  },
+  {
+   "mean_rank": 1e-05,
+   "cmax_rank": 0.001995,
+   "band_n": 2,
+   "better_worstcase": null,
+   "sgc_cmax": 0.2727377049180328,
+   "band_median_cmax": null,
+   "acc": "OOBM770103",
+   "description": "Long range non-bonded energy per atom (Oobatake-Ooi, 1977)"
+  },
+  {
+   "mean_rank": 0.008105,
+   "cmax_rank": 0.004485,
+   "band_n": 1840,
+   "better_worstcase": 0.15434782608695652,
+   "sgc_cmax": 7.132573770491804,
+   "band_median_cmax": 7.416040983606557,
+   "acc": "OOBM770104",
+   "description": "Average non-bonded energy per residue (Oobatake-Ooi, 1977)"
+  },
+  {
+   "mean_rank": 0.01817,
+   "cmax_rank": 0.007095,
+   "band_n": 3772,
+   "better_worstcase": 0.0911983032873807,
+   "sgc_cmax": 3.566508196721312,
+   "band_median_cmax": 3.740991803278688,
+   "acc": "OOBM770105",
+   "description": "Short and medium range non-bonded energy per residue (Oobatake-Ooi, 1977)"
+  },
+  {
+   "mean_rank": 0.092575,
+   "cmax_rank": 0.100585,
+   "band_n": 14336,
+   "better_worstcase": 0.41817801339285715,
+   "sgc_cmax": 2.6801639344262296,
+   "band_median_cmax": 2.701393442622951,
+   "acc": "OOBM850101",
+   "description": "Optimized beta-structure-coil equilibrium constant (Oobatake et al., 1985)"
+  },
+  {
+   "mean_rank": 0.001485,
+   "cmax_rank": 0.003845,
+   "band_n": 441,
+   "better_worstcase": 0.5941043083900227,
+   "sgc_cmax": 2.1404918032786884,
+   "band_median_cmax": 2.1234426229508196,
+   "acc": "OOBM850102",
+   "description": "Optimized propensity to form reverse turn (Oobatake et al., 1985)"
+  },
+  {
+   "mean_rank": 0.120335,
+   "cmax_rank": 0.31716,
+   "band_n": 17369,
+   "better_worstcase": 0.839368990730612,
+   "sgc_cmax": 2.643114754098361,
+   "band_median_cmax": 2.5318032786885247,
+   "acc": "OOBM850103",
+   "description": "Optimized transfer energy parameter (Oobatake et al., 1985)"
+  },
+  {
+   "mean_rank": 0.00029,
+   "cmax_rank": 0.005105,
+   "band_n": 114,
+   "better_worstcase": 0.7280701754385965,
+   "sgc_cmax": 12.077049180327869,
+   "band_median_cmax": 11.740573770491803,
+   "acc": "OOBM850104",
+   "description": "Optimized average non-bonded energy per atom (Oobatake et al., 1985)"
+  },
+  {
+   "mean_rank": 0.107445,
+   "cmax_rank": 0.28694,
+   "band_n": 15136,
+   "better_worstcase": 0.8984540169133193,
+   "sgc_cmax": 5.619180327868853,
+   "band_median_cmax": 5.322459016393443,
+   "acc": "OOBM850105",
+   "description": "Optimized side chain interaction parameter (Oobatake et al., 1985)"
+  },
+  {
+   "mean_rank": 0.636455,
+   "cmax_rank": 0.492455,
+   "band_n": 38760,
+   "better_worstcase": 0.2938080495356037,
+   "sgc_cmax": 0.517704918032787,
+   "band_median_cmax": 0.52672131147541,
+   "acc": "PALJ810101",
+   "description": "Normalized frequency of alpha-helix from LG (Palau et al., 1981)"
+  },
+  {
+   "mean_rank": 0.20339,
+   "cmax_rank": 0.27338,
+   "band_n": 26153,
+   "better_worstcase": 0.601919473865331,
+   "sgc_cmax": 0.550327868852459,
+   "band_median_cmax": 0.5452459016393443,
+   "acc": "PALJ810102",
+   "description": "Normalized frequency of alpha-helix from CF (Palau et al., 1981)"
+  },
+  {
+   "mean_rank": 0.04696,
+   "cmax_rank": 0.238535,
+   "band_n": 9034,
+   "better_worstcase": 0.9258357316803187,
+   "sgc_cmax": 0.4988524590163934,
+   "band_median_cmax": 0.47180327868852456,
+   "acc": "PALJ810103",
+   "description": "Normalized frequency of beta-sheet from LG (Palau et al., 1981)"
+  },
+  {
+   "mean_rank": 0.1761,
+   "cmax_rank": 0.460655,
+   "band_n": 22768,
+   "better_worstcase": 0.9111911454673226,
+   "sgc_cmax": 0.767704918032787,
+   "band_median_cmax": 0.7270491803278688,
+   "acc": "PALJ810104",
+   "description": "Normalized frequency of beta-sheet from CF (Palau et al., 1981)"
+  },
+  {
+   "mean_rank": 0.506655,
+   "cmax_rank": 0.8504,
+   "band_n": 37503,
+   "better_worstcase": 0.9678425725941925,
+   "sgc_cmax": 0.8547540983606557,
+   "band_median_cmax": 0.788360655737705,
+   "acc": "PALJ810105",
+   "description": "Normalized frequency of turn from LG (Palau et al., 1981)"
+  },
+  {
+   "mean_rank": 0.30104,
+   "cmax_rank": 0.857015,
+   "band_n": 32319,
+   "better_worstcase": 0.9797642253782605,
+   "sgc_cmax": 0.769016393442623,
+   "band_median_cmax": 0.7185245901639344,
+   "acc": "PALJ810106",
+   "description": "Normalized frequency of turn from CF (Palau et al., 1981)"
+  },
+  {
+   "mean_rank": 0.16782,
+   "cmax_rank": 0.32713,
+   "band_n": 23162,
+   "better_worstcase": 0.7991537863742336,
+   "sgc_cmax": 0.23180327868852457,
+   "band_median_cmax": 0.2245901639344262,
+   "acc": "PALJ810107",
+   "description": "Normalized frequency of alpha-helix in all-alpha class (Palau et al., 1981)"
+  },
+  {
+   "mean_rank": 0.717625,
+   "cmax_rank": 0.672665,
+   "band_n": 31022,
+   "better_worstcase": 0.4584488427567533,
+   "sgc_cmax": 0.6896721311475409,
+   "band_median_cmax": 0.6926229508196718,
+   "acc": "PALJ810108",
+   "description": "Normalized frequency of alpha-helix in alpha+beta class (Palau et al., 1981)"
+  },
+  {
+   "mean_rank": 0.33285,
+   "cmax_rank": 0.10055,
+   "band_n": 33796,
+   "better_worstcase": 0.02340513670256835,
+   "sgc_cmax": 0.45360655737704914,
+   "band_median_cmax": 0.48475409836065575,
+   "acc": "PALJ810109",
+   "description": "Normalized frequency of alpha-helix in alpha/beta class (Palau et al., 1981)"
+  },
+  {
+   "mean_rank": 0.174235,
+   "cmax_rank": 0.535295,
+   "band_n": 21542,
+   "better_worstcase": 0.9558536811809488,
+   "sgc_cmax": 0.5603278688524589,
+   "band_median_cmax": 0.514590163934426,
+   "acc": "PALJ810110",
+   "description": "Normalized frequency of beta-sheet in all-beta class (Palau et al., 1981)"
+  },
+  {
+   "mean_rank": 0.16004,
+   "cmax_rank": 0.119565,
+   "band_n": 21856,
+   "better_worstcase": 0.27278550512445093,
+   "sgc_cmax": 0.5962295081967213,
+   "band_median_cmax": 0.6109836065573769,
+   "acc": "PALJ810111",
+   "description": "Normalized frequency of beta-sheet in alpha+beta class (Palau et al., 1981)"
+  },
+  {
+   "mean_rank": 0.12007,
+   "cmax_rank": 0.32939,
+   "band_n": 18547,
+   "better_worstcase": 0.8517280422709872,
+   "sgc_cmax": 0.5624590163934426,
+   "band_median_cmax": 0.5388524590163936,
+   "acc": "PALJ810112",
+   "description": "Normalized frequency of beta-sheet in alpha/beta class (Palau et al., 1981)"
+  },
+  {
+   "mean_rank": 0.727755,
+   "cmax_rank": 0.81053,
+   "band_n": 33071,
+   "better_worstcase": 0.7612107284327658,
+   "sgc_cmax": 1.9011475409836067,
+   "band_median_cmax": 1.8529508196721314,
+   "acc": "PALJ810113",
+   "description": "Normalized frequency of turn in all-alpha class (Palau et al., 1981)"
+  },
+  {
+   "mean_rank": 0.037815,
+   "cmax_rank": 0.079575,
+   "band_n": 7659,
+   "better_worstcase": 0.639117378247813,
+   "sgc_cmax": 0.82,
+   "band_median_cmax": 0.809344262295082,
+   "acc": "PALJ810114",
+   "description": "Normalized frequency of turn in all-beta class (Palau et al., 1981)"
+  },
+  {
+   "mean_rank": 0.4912,
+   "cmax_rank": 0.72586,
+   "band_n": 39335,
+   "better_worstcase": 0.8781492309647896,
+   "sgc_cmax": 0.8506557377049182,
+   "band_median_cmax": 0.8159016393442622,
+   "acc": "PALJ810115",
+   "description": "Normalized frequency of turn in alpha+beta class (Palau et al., 1981)"
+  },
+  {
+   "mean_rank": 0.17714,
+   "cmax_rank": 0.308505,
+   "band_n": 23230,
+   "better_worstcase": 0.7107619457597933,
+   "sgc_cmax": 0.8563934426229508,
+   "band_median_cmax": 0.8373770491803278,
+   "acc": "PALJ810116",
+   "description": "Normalized frequency of turn in alpha/beta class (Palau et al., 1981)"
+  },
+  {
+   "mean_rank": 0.00059,
+   "cmax_rank": 0.178055,
+   "band_n": 198,
+   "better_worstcase": 0.9747474747474747,
+   "sgc_cmax": 12.836065573770492,
+   "band_median_cmax": 11.365573770491803,
+   "acc": "PARJ860101",
+   "description": "HPLC parameter (Parker et al., 1986)"
+  },
+  {
+   "mean_rank": 0.01051,
+   "cmax_rank": 0.08587,
+   "band_n": 2689,
+   "better_worstcase": 0.7065823726292302,
+   "sgc_cmax": 0.12296721311475409,
+   "band_median_cmax": 0.12047540983606556,
+   "acc": "PARS000101",
+   "description": "p-Values of mesophilic proteins based on the distributions of B values (Parthasarathy-Murthy, 2000)"
+  },
+  {
+   "mean_rank": 0.00661,
+   "cmax_rank": 0.012905,
+   "band_n": 1596,
+   "better_worstcase": 0.47869674185463656,
+   "sgc_cmax": 0.12401639344262295,
+   "band_median_cmax": 0.12428688524590165,
+   "acc": "PARS000102",
+   "description": "p-Values of thermophilic proteins based on the distributions of B values (Parthasarathy-Murthy, 2000)"
+  },
+  {
+   "mean_rank": 0.00149,
+   "cmax_rank": 0.38934,
+   "band_n": 463,
+   "better_worstcase": 0.9676025917926566,
+   "sgc_cmax": 1.3545901639344262,
+   "band_median_cmax": 1.2063934426229508,
+   "acc": "PLIV810101",
+   "description": "Partition coefficient (Pliska et al., 1981)"
+  },
+  {
+   "mean_rank": 0.105775,
+   "cmax_rank": 0.24501,
+   "band_n": 15810,
+   "better_worstcase": 0.8253636938646426,
+   "sgc_cmax": 84.3295081967213,
+   "band_median_cmax": 81.31065573770492,
+   "acc": "PONJ960101",
+   "description": "Average volumes of residues (Pontius et al., 1996)"
+  },
+  {
+   "mean_rank": 0.004045,
+   "cmax_rank": 0.58687,
+   "band_n": 1091,
+   "better_worstcase": 0.995417048579285,
+   "sgc_cmax": 3.158360655737705,
+   "band_median_cmax": 2.7521311475409824,
+   "acc": "PONP800101",
+   "description": "Surrounding hydrophobicity in folded form (Ponnuswamy et al., 1980)"
+  },
+  {
+   "mean_rank": 0.00031,
+   "cmax_rank": 0.227965,
+   "band_n": 113,
+   "better_worstcase": 1.0,
+   "sgc_cmax": 3.218688524590164,
+   "band_median_cmax": 2.819180327868852,
+   "acc": "PONP800102",
+   "description": "Average gain in surrounding hydrophobicity (Ponnuswamy et al., 1980)"
+  },
+  {
+   "mean_rank": 1e-05,
+   "cmax_rank": 0.032845,
+   "band_n": 8,
+   "better_worstcase": null,
+   "sgc_cmax": 0.6759016393442622,
+   "band_median_cmax": null,
+   "acc": "PONP800103",
+   "description": "Average gain ratio in surrounding hydrophobicity (Ponnuswamy et al., 1980)"
+  },
+  {
+   "mean_rank": 0.401175,
+   "cmax_rank": 0.824145,
+   "band_n": 37802,
+   "better_worstcase": 0.9688376276387493,
+   "sgc_cmax": 2.947868852459017,
+   "band_median_cmax": 2.7319672131147543,
+   "acc": "PONP800104",
+   "description": "Surrounding hydrophobicity in alpha-helix (Ponnuswamy et al., 1980)"
+  },
+  {
+   "mean_rank": 0.307205,
+   "cmax_rank": 0.357375,
+   "band_n": 30181,
+   "better_worstcase": 0.5782445909678274,
+   "sgc_cmax": 2.717868852459017,
+   "band_median_cmax": 2.6986885245901644,
+   "acc": "PONP800105",
+   "description": "Surrounding hydrophobicity in beta-sheet (Ponnuswamy et al., 1980)"
+  },
+  {
+   "mean_rank": 0.000515,
+   "cmax_rank": 0.081725,
+   "band_n": 204,
+   "better_worstcase": 0.9852941176470589,
+   "sgc_cmax": 2.758032786885246,
+   "band_median_cmax": 2.5186065573770495,
+   "acc": "PONP800106",
+   "description": "Surrounding hydrophobicity in turn (Ponnuswamy et al., 1980)"
+  },
+  {
+   "mean_rank": 0.00546,
+   "cmax_rank": 0.459535,
+   "band_n": 1089,
+   "better_worstcase": 0.9954086317722681,
+   "sgc_cmax": 4.026885245901639,
+   "band_median_cmax": 3.379836065573771,
+   "acc": "PONP800107",
+   "description": "Accessibility reduction ratio (Ponnuswamy et al., 1980)"
+  },
+  {
+   "mean_rank": 0.001235,
+   "cmax_rank": 0.274415,
+   "band_n": 415,
+   "better_worstcase": 0.9903614457831326,
+   "sgc_cmax": 1.9388524590163934,
+   "band_median_cmax": 1.7037704918032794,
+   "acc": "PONP800108",
+   "description": "Average number of surrounding residues (Ponnuswamy et al., 1980)"
+  },
+  {
+   "mean_rank": 0.011475,
+   "cmax_rank": 0.34943,
+   "band_n": 2903,
+   "better_worstcase": 0.9789872545642438,
+   "sgc_cmax": 2.790819672131147,
+   "band_median_cmax": 2.5580327868852453,
+   "acc": "PONP930101",
+   "description": "Hydrophobicity scales (Ponnuswamy, 1993)"
+  },
+  {
+   "mean_rank": 0.721375,
+   "cmax_rank": 0.586215,
+   "band_n": 31226,
+   "better_worstcase": 0.2525779798885544,
+   "sgc_cmax": 0.10783606557377048,
+   "band_median_cmax": 0.11039344262295084,
+   "acc": "PRAM820101",
+   "description": "Intercept in regression analysis (Prabhakaran-Ponnuswamy, 1982)"
+  },
+  {
+   "mean_rank": 0.07322,
+   "cmax_rank": 0.20051,
+   "band_n": 12109,
+   "better_worstcase": 0.8045255595011974,
+   "sgc_cmax": 0.07850819672131149,
+   "band_median_cmax": 0.07583606557377048,
+   "acc": "PRAM820102",
+   "description": "Slope in regression analysis x 1.0E1 (Prabhakaran-Ponnuswamy, 1982)"
+  },
+  {
+   "mean_rank": 0.007545,
+   "cmax_rank": 0.091625,
+   "band_n": 1876,
+   "better_worstcase": 0.9408315565031983,
+   "sgc_cmax": 0.22624590163934424,
+   "band_median_cmax": 0.2121311475409836,
+   "acc": "PRAM820103",
+   "description": "Correlation coefficient in regression analysis (Prabhakaran-Ponnuswamy, 1982)"
+  },
+  {
+   "mean_rank": 0.047495,
+   "cmax_rank": 0.576925,
+   "band_n": 7230,
+   "better_worstcase": 0.9955739972337483,
+   "sgc_cmax": 44.970491803278684,
+   "band_median_cmax": 39.17704918032787,
+   "acc": "PRAM900101",
+   "description": "Hydrophobicity (Prabhakaran, 1990)"
+  },
+  {
+   "mean_rank": 0.520275,
+   "cmax_rank": 0.501125,
+   "band_n": 37895,
+   "better_worstcase": 0.4763689141047632,
+   "sgc_cmax": 0.5747540983606558,
+   "band_median_cmax": 0.5759016393442625,
+   "acc": "PRAM900102",
+   "description": "Relative frequency in alpha-helix (Prabhakaran, 1990)"
+  },
+  {
+   "mean_rank": 0.171025,
+   "cmax_rank": 0.491885,
+   "band_n": 22805,
+   "better_worstcase": 0.9248848936636702,
+   "sgc_cmax": 0.537704918032787,
+   "band_median_cmax": 0.5057377049180328,
+   "acc": "PRAM900103",
+   "description": "Relative frequency in beta-sheet (Prabhakaran, 1990)"
+  },
+  {
+   "mean_rank": 0.383595,
+   "cmax_rank": 0.811125,
+   "band_n": 32474,
+   "better_worstcase": 0.9920859764734865,
+   "sgc_cmax": 0.9434426229508196,
+   "band_median_cmax": 0.8470491803278688,
+   "acc": "PRAM900104",
+   "description": "Relative frequency in reverse-turn (Prabhakaran, 1990)"
+  },
+  {
+   "mean_rank": 0.76753,
+   "cmax_rank": 0.76386,
+   "band_n": 18608,
+   "better_worstcase": 0.571152192605331,
+   "sgc_cmax": 0.6221311475409835,
+   "band_median_cmax": 0.6163934426229507,
+   "acc": "PTIO830101",
+   "description": "Helix-coil equilibrium constant (Ptitsyn-Finkelstein, 1983)"
+  },
+  {
+   "mean_rank": 0.057085,
+   "cmax_rank": 0.362795,
+   "band_n": 8789,
+   "better_worstcase": 0.9672317669814541,
+   "sgc_cmax": 2.4524590163934423,
+   "band_median_cmax": 2.2327868852459014,
+   "acc": "PTIO830102",
+   "description": "Beta-coil equilibrium constant (Ptitsyn-Finkelstein, 1983)"
+  },
+  {
+   "mean_rank": 0.02309,
+   "cmax_rank": 0.178825,
+   "band_n": 5292,
+   "better_worstcase": 0.9136432350718064,
+   "sgc_cmax": 0.46393442622950815,
+   "band_median_cmax": 0.44081967213114753,
+   "acc": "PUNT030101",
+   "description": "Knowledge-based membrane-propensity scale from 1D_Helix in MPtopo databases (Punta-Maritan, 2003)"
+  },
+  {
+   "mean_rank": 0.05287,
+   "cmax_rank": 0.67234,
+   "band_n": 10685,
+   "better_worstcase": 0.9940102948058025,
+   "sgc_cmax": 0.5060655737704918,
+   "band_median_cmax": 0.45672131147540973,
+   "acc": "PUNT030102",
+   "description": "Knowledge-based membrane-propensity scale from 3D_Helix in MPtopo databases (Punta-Maritan, 2003)"
+  },
+  {
+   "mean_rank": 0.48291,
+   "cmax_rank": 0.50685,
+   "band_n": 30345,
+   "better_worstcase": 0.5694842642939528,
+   "sgc_cmax": 0.2478688524590164,
+   "band_median_cmax": 0.2459016393442622,
+   "acc": "QIAN880101",
+   "description": "Weights for alpha-helix at the window position of -6 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.532015,
+   "cmax_rank": 0.74151,
+   "band_n": 35420,
+   "better_worstcase": 0.8955392433653303,
+   "sgc_cmax": 0.390983606557377,
+   "band_median_cmax": 0.3740983606557378,
+   "acc": "QIAN880102",
+   "description": "Weights for alpha-helix at the window position of -5 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.557465,
+   "cmax_rank": 0.82975,
+   "band_n": 32615,
+   "better_worstcase": 0.9639123102866779,
+   "sgc_cmax": 0.6704918032786885,
+   "band_median_cmax": 0.6267213114754098,
+   "acc": "QIAN880103",
+   "description": "Weights for alpha-helix at the window position of -4 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.731405,
+   "cmax_rank": 0.8994,
+   "band_n": 30008,
+   "better_worstcase": 0.9299186883497734,
+   "sgc_cmax": 0.6698360655737706,
+   "band_median_cmax": 0.6247540983606558,
+   "acc": "QIAN880104",
+   "description": "Weights for alpha-helix at the window position of -3 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.820055,
+   "cmax_rank": 0.912745,
+   "band_n": 22142,
+   "better_worstcase": 0.8899376750067745,
+   "sgc_cmax": 0.8899999999999999,
+   "band_median_cmax": 0.8532786885245902,
+   "acc": "QIAN880105",
+   "description": "Weights for alpha-helix at the window position of -2 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.678285,
+   "cmax_rank": 0.93621,
+   "band_n": 30058,
+   "better_worstcase": 0.9897864129349924,
+   "sgc_cmax": 0.8555737704918033,
+   "band_median_cmax": 0.7824590163934427,
+   "acc": "QIAN880106",
+   "description": "Weights for alpha-helix at the window position of -1 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.74891,
+   "cmax_rank": 0.94354,
+   "band_n": 29392,
+   "better_worstcase": 0.97778307022319,
+   "sgc_cmax": 1.0734426229508198,
+   "band_median_cmax": 0.9891803278688528,
+   "acc": "QIAN880107",
+   "description": "Weights for alpha-helix at the window position of 0 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.612105,
+   "cmax_rank": 0.729725,
+   "band_n": 22752,
+   "better_worstcase": 0.8592651195499297,
+   "sgc_cmax": 1.3213114754098363,
+   "band_median_cmax": 1.2293442622950823,
+   "acc": "QIAN880108",
+   "description": "Weights for alpha-helix at the window position of 1 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.622625,
+   "cmax_rank": 0.683595,
+   "band_n": 24411,
+   "better_worstcase": 0.6918192618082012,
+   "sgc_cmax": 1.0401639344262295,
+   "band_median_cmax": 1.0022950819672127,
+   "acc": "QIAN880109",
+   "description": "Weights for alpha-helix at the window position of 2 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.650445,
+   "cmax_rank": 0.671985,
+   "band_n": 30187,
+   "better_worstcase": 0.5993970914632126,
+   "sgc_cmax": 1.107704918032787,
+   "band_median_cmax": 1.091639344262295,
+   "acc": "QIAN880110",
+   "description": "Weights for alpha-helix at the window position of 3 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.708665,
+   "cmax_rank": 0.68882,
+   "band_n": 26295,
+   "better_worstcase": 0.5127590796729417,
+   "sgc_cmax": 0.9049180327868853,
+   "band_median_cmax": 0.9034426229508198,
+   "acc": "QIAN880111",
+   "description": "Weights for alpha-helix at the window position of 4 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.846885,
+   "cmax_rank": 0.86939,
+   "band_n": 20284,
+   "better_worstcase": 0.6901005718793137,
+   "sgc_cmax": 0.8027868852459016,
+   "band_median_cmax": 0.7859016393442624,
+   "acc": "QIAN880112",
+   "description": "Weights for alpha-helix at the window position of 5 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.30245,
+   "cmax_rank": 0.394625,
+   "band_n": 31763,
+   "better_worstcase": 0.6582501652866543,
+   "sgc_cmax": 0.5006557377049181,
+   "band_median_cmax": 0.4929508196721311,
+   "acc": "QIAN880113",
+   "description": "Weights for alpha-helix at the window position of 6 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.48156,
+   "cmax_rank": 0.801365,
+   "band_n": 37704,
+   "better_worstcase": 0.9489178866963718,
+   "sgc_cmax": 0.5467213114754097,
+   "band_median_cmax": 0.5157377049180327,
+   "acc": "QIAN880114",
+   "description": "Weights for beta-sheet at the window position of -6 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.05074,
+   "cmax_rank": 0.19799,
+   "band_n": 9507,
+   "better_worstcase": 0.8807194698643105,
+   "sgc_cmax": 0.5114754098360657,
+   "band_median_cmax": 0.48868852459016393,
+   "acc": "QIAN880115",
+   "description": "Weights for beta-sheet at the window position of -5 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.530505,
+   "cmax_rank": 0.79363,
+   "band_n": 37172,
+   "better_worstcase": 0.9392553534918756,
+   "sgc_cmax": 0.4318032786885246,
+   "band_median_cmax": 0.409672131147541,
+   "acc": "QIAN880116",
+   "description": "Weights for beta-sheet at the window position of -4 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.826415,
+   "cmax_rank": 0.88096,
+   "band_n": 22951,
+   "better_worstcase": 0.7867631040041828,
+   "sgc_cmax": 0.6609836065573771,
+   "band_median_cmax": 0.6436065573770491,
+   "acc": "QIAN880117",
+   "description": "Weights for beta-sheet at the window position of -3 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.020285,
+   "cmax_rank": 0.07492,
+   "band_n": 4409,
+   "better_worstcase": 0.6561578589249263,
+   "sgc_cmax": 0.6749180327868852,
+   "band_median_cmax": 0.6639344262295083,
+   "acc": "QIAN880118",
+   "description": "Weights for beta-sheet at the window position of -2 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.12752,
+   "cmax_rank": 0.335195,
+   "band_n": 19219,
+   "better_worstcase": 0.8436963421614028,
+   "sgc_cmax": 1.1283606557377048,
+   "band_median_cmax": 1.0850819672131147,
+   "acc": "QIAN880119",
+   "description": "Weights for beta-sheet at the window position of -1 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.078915,
+   "cmax_rank": 0.31311,
+   "band_n": 14108,
+   "better_worstcase": 0.9172100935639353,
+   "sgc_cmax": 1.302295081967213,
+   "band_median_cmax": 1.2350819672131148,
+   "acc": "QIAN880120",
+   "description": "Weights for beta-sheet at the window position of 0 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.18389,
+   "cmax_rank": 0.60944,
+   "band_n": 23907,
+   "better_worstcase": 0.9878278328523027,
+   "sgc_cmax": 1.176393442622951,
+   "band_median_cmax": 1.069672131147541,
+   "acc": "QIAN880121",
+   "description": "Weights for beta-sheet at the window position of 1 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.037405,
+   "cmax_rank": 0.146015,
+   "band_n": 7411,
+   "better_worstcase": 0.8525165294832007,
+   "sgc_cmax": 0.7424590163934427,
+   "band_median_cmax": 0.7132786885245902,
+   "acc": "QIAN880122",
+   "description": "Weights for beta-sheet at the window position of 2 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.57341,
+   "cmax_rank": 0.7292,
+   "band_n": 34556,
+   "better_worstcase": 0.8399699039240652,
+   "sgc_cmax": 0.5872131147540983,
+   "band_median_cmax": 0.563606557377049,
+   "acc": "QIAN880123",
+   "description": "Weights for beta-sheet at the window position of 3 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.81816,
+   "cmax_rank": 0.740965,
+   "band_n": 27177,
+   "better_worstcase": 0.40361334952349415,
+   "sgc_cmax": 0.5852459016393442,
+   "band_median_cmax": 0.5900000000000002,
+   "acc": "QIAN880124",
+   "description": "Weights for beta-sheet at the window position of 4 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.671345,
+   "cmax_rank": 0.675885,
+   "band_n": 30307,
+   "better_worstcase": 0.5622793414062758,
+   "sgc_cmax": 0.5177049180327868,
+   "band_median_cmax": 0.5149180327868852,
+   "acc": "QIAN880125",
+   "description": "Weights for beta-sheet at the window position of 5 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.08734,
+   "cmax_rank": 0.38558,
+   "band_n": 15221,
+   "better_worstcase": 0.9335786085014125,
+   "sgc_cmax": 0.6439344262295084,
+   "band_median_cmax": 0.6093442622950821,
+   "acc": "QIAN880126",
+   "description": "Weights for beta-sheet at the window position of 6 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.181925,
+   "cmax_rank": 0.22392,
+   "band_n": 23681,
+   "better_worstcase": 0.5198260208606056,
+   "sgc_cmax": 0.37213114754098353,
+   "band_median_cmax": 0.3713114754098361,
+   "acc": "QIAN880127",
+   "description": "Weights for coil at the window position of -6 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.254885,
+   "cmax_rank": 0.13103,
+   "band_n": 30705,
+   "better_worstcase": 0.14453672040384302,
+   "sgc_cmax": 0.4554098360655737,
+   "band_median_cmax": 0.4729508196721311,
+   "acc": "QIAN880128",
+   "description": "Weights for coil at the window position of -5 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.14602,
+   "cmax_rank": 0.188595,
+   "band_n": 21905,
+   "better_worstcase": 0.49203378224149735,
+   "sgc_cmax": 0.488360655737705,
+   "band_median_cmax": 0.48868852459016404,
+   "acc": "QIAN880129",
+   "description": "Weights for coil at the window position of -4 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.02136,
+   "cmax_rank": 0.06569,
+   "band_n": 4809,
+   "better_worstcase": 0.5668538157621127,
+   "sgc_cmax": 0.47163934426229515,
+   "band_median_cmax": 0.4683606557377051,
+   "acc": "QIAN880130",
+   "description": "Weights for coil at the window position of -3 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.03445,
+   "cmax_rank": 0.460095,
+   "band_n": 7009,
+   "better_worstcase": 0.989727493222999,
+   "sgc_cmax": 0.8781967213114754,
+   "band_median_cmax": 0.7918032786885245,
+   "acc": "QIAN880131",
+   "description": "Weights for coil at the window position of -2 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.49437,
+   "cmax_rank": 0.905315,
+   "band_n": 34960,
+   "better_worstcase": 0.9961098398169337,
+   "sgc_cmax": 1.4934426229508198,
+   "band_median_cmax": 1.3439344262295083,
+   "acc": "QIAN880132",
+   "description": "Weights for coil at the window position of -1 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.53091,
+   "cmax_rank": 0.815465,
+   "band_n": 34469,
+   "better_worstcase": 0.9639386115059909,
+   "sgc_cmax": 1.8539344262295083,
+   "band_median_cmax": 1.7237704918032788,
+   "acc": "QIAN880133",
+   "description": "Weights for coil at the window position of 0 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.43314,
+   "cmax_rank": 0.84185,
+   "band_n": 27766,
+   "better_worstcase": 0.9992796945905064,
+   "sgc_cmax": 1.8273770491803278,
+   "band_median_cmax": 1.4959016393442623,
+   "acc": "QIAN880134",
+   "description": "Weights for coil at the window position of 1 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.48805,
+   "cmax_rank": 0.759575,
+   "band_n": 29163,
+   "better_worstcase": 0.9720879196241813,
+   "sgc_cmax": 1.2824590163934426,
+   "band_median_cmax": 1.1281967213114752,
+   "acc": "QIAN880135",
+   "description": "Weights for coil at the window position of 2 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.65216,
+   "cmax_rank": 0.709855,
+   "band_n": 24037,
+   "better_worstcase": 0.6966759578982402,
+   "sgc_cmax": 1.0149180327868854,
+   "band_median_cmax": 0.9901639344262295,
+   "acc": "QIAN880136",
+   "description": "Weights for coil at the window position of 3 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.401205,
+   "cmax_rank": 0.744695,
+   "band_n": 26915,
+   "better_worstcase": 0.9855470926992383,
+   "sgc_cmax": 0.6555737704918032,
+   "band_median_cmax": 0.5772131147540984,
+   "acc": "QIAN880137",
+   "description": "Weights for coil at the window position of 4 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.852745,
+   "cmax_rank": 0.98268,
+   "band_n": 22473,
+   "better_worstcase": 0.9845592488764295,
+   "sgc_cmax": 0.7762295081967213,
+   "band_median_cmax": 0.7172131147540985,
+   "acc": "QIAN880138",
+   "description": "Weights for coil at the window position of 5 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.195115,
+   "cmax_rank": 0.330145,
+   "band_n": 24969,
+   "better_worstcase": 0.757339100484601,
+   "sgc_cmax": 0.5163934426229507,
+   "band_median_cmax": 0.5031147540983606,
+   "acc": "QIAN880139",
+   "description": "Weights for coil at the window position of 6 (Qian-Sejnowski, 1988)"
+  },
+  {
+   "mean_rank": 0.007115,
+   "cmax_rank": 0.45772,
+   "band_n": 1911,
+   "better_worstcase": 0.9905808477237049,
+   "sgc_cmax": 0.2059344262295082,
+   "band_median_cmax": 0.18390163934426235,
+   "acc": "RACS770101",
+   "description": "Average reduced distance for C-alpha (Rackovsky-Scheraga, 1977)"
+  },
+  {
+   "mean_rank": 0.000955,
+   "cmax_rank": 0.128465,
+   "band_n": 300,
+   "better_worstcase": 0.9633333333333334,
+   "sgc_cmax": 0.3005737704918033,
+   "band_median_cmax": 0.27750819672131144,
+   "acc": "RACS770102",
+   "description": "Average reduced distance for side chain (Rackovsky-Scheraga, 1977)"
+  },
+  {
+   "mean_rank": 0.0001,
+   "cmax_rank": 0.00442,
+   "band_n": 59,
+   "better_worstcase": 0.6101694915254238,
+   "sgc_cmax": 1.80672131147541,
+   "band_median_cmax": 1.767049180327869,
+   "acc": "RACS770103",
+   "description": "Side chain orientational preference (Rackovsky-Scheraga, 1977)"
+  },
+  {
+   "mean_rank": 0.39569,
+   "cmax_rank": 0.570445,
+   "band_n": 37424,
+   "better_worstcase": 0.7292913638306969,
+   "sgc_cmax": 0.9034426229508198,
+   "band_median_cmax": 0.8827868852459015,
+   "acc": "RACS820101",
+   "description": "Average relative fractional occurrence in A0(i) (Rackovsky-Scheraga, 1982)"
+  },
+  {
+   "mean_rank": 0.25662,
+   "cmax_rank": 0.35261,
+   "band_n": 30021,
+   "better_worstcase": 0.665833916258619,
+   "sgc_cmax": 0.5513114754098362,
+   "band_median_cmax": 0.5431147540983606,
+   "acc": "RACS820102",
+   "description": "Average relative fractional occurrence in AR(i) (Rackovsky-Scheraga, 1982)"
+  },
+  {
+   "mean_rank": 0.052095,
+   "cmax_rank": 0.049165,
+   "band_n": 9045,
+   "better_worstcase": 0.22553897180762852,
+   "sgc_cmax": 2.1936065573770493,
+   "band_median_cmax": 2.249508196721311,
+   "acc": "RACS820103",
+   "description": "Average relative fractional occurrence in AL(i) (Rackovsky-Scheraga, 1982)"
+  },
+  {
+   "mean_rank": 0.188035,
+   "cmax_rank": 0.301085,
+   "band_n": 17580,
+   "better_worstcase": 0.8427189988623436,
+   "sgc_cmax": 1.032295081967213,
+   "band_median_cmax": 0.9944262295081968,
+   "acc": "RACS820104",
+   "description": "Average relative fractional occurrence in EL(i) (Rackovsky-Scheraga, 1982)"
+  },
+  {
+   "mean_rank": 0.01189,
+   "cmax_rank": 0.04105,
+   "band_n": 2436,
+   "better_worstcase": 0.6494252873563219,
+   "sgc_cmax": 0.7352459016393443,
+   "band_median_cmax": 0.7245901639344263,
+   "acc": "RACS820105",
+   "description": "Average relative fractional occurrence in E0(i) (Rackovsky-Scheraga, 1982)"
+  },
+  {
+   "mean_rank": 0.558755,
+   "cmax_rank": 0.76632,
+   "band_n": 25770,
+   "better_worstcase": 0.9379123011253395,
+   "sgc_cmax": 1.6708196721311475,
+   "band_median_cmax": 1.5655737704918031,
+   "acc": "RACS820106",
+   "description": "Average relative fractional occurrence in ER(i) (Rackovsky-Scheraga, 1982)"
+  },
+  {
+   "mean_rank": 0.08594,
+   "cmax_rank": 0.06463,
+   "band_n": 13036,
+   "better_worstcase": 0.26388462718625344,
+   "sgc_cmax": 1.3891803278688521,
+   "band_median_cmax": 1.4224590163934425,
+   "acc": "RACS820107",
+   "description": "Average relative fractional occurrence in A0(i-1) (Rackovsky-Scheraga, 1982)"
+  },
+  {
+   "mean_rank": 0.62653,
+   "cmax_rank": 0.72933,
+   "band_n": 30829,
+   "better_worstcase": 0.7574361802199228,
+   "sgc_cmax": 0.7560655737704918,
+   "band_median_cmax": 0.7306557377049179,
+   "acc": "RACS820108",
+   "description": "Average relative fractional occurrence in AR(i-1) (Rackovsky-Scheraga, 1982)"
+  },
+  {
+   "mean_rank": 0.664235,
+   "cmax_rank": 0.804045,
+   "band_n": 18874,
+   "better_worstcase": 0.8749072798558865,
+   "sgc_cmax": 4.197868852459016,
+   "band_median_cmax": 3.9181147540983616,
+   "acc": "RACS820109",
+   "description": "Average relative fractional occurrence in AL(i-1) (Rackovsky-Scheraga, 1982)"
+  },
+  {
+   "mean_rank": 0.786545,
+   "cmax_rank": 0.87089,
+   "band_n": 18178,
+   "better_worstcase": 0.8591704257894158,
+   "sgc_cmax": 1.426393442622951,
+   "band_median_cmax": 1.367540983606557,
+   "acc": "RACS820110",
+   "description": "Average relative fractional occurrence in EL(i-1) (Rackovsky-Scheraga, 1982)"
+  },
+  {
+   "mean_rank": 0.468435,
+   "cmax_rank": 0.451525,
+   "band_n": 38520,
+   "better_worstcase": 0.47191069574247146,
+   "sgc_cmax": 0.7162295081967213,
+   "band_median_cmax": 0.7178688524590167,
+   "acc": "RACS820111",
+   "description": "Average relative fractional occurrence in E0(i-1) (Rackovsky-Scheraga, 1982)"
+  },
+  {
+   "mean_rank": 0.523045,
+   "cmax_rank": 0.52542,
+   "band_n": 22303,
+   "better_worstcase": 0.5198852172353495,
+   "sgc_cmax": 0.9236065573770491,
+   "band_median_cmax": 0.9218032786885245,
+   "acc": "RACS820112",
+   "description": "Average relative fractional occurrence in ER(i-1) (Rackovsky-Scheraga, 1982)"
+  },
+  {
+   "mean_rank": 0.42808,
+   "cmax_rank": 0.64541,
+   "band_n": 28568,
+   "better_worstcase": 0.9015681881825819,
+   "sgc_cmax": 15.087540983606559,
+   "band_median_cmax": 14.211147540983609,
+   "acc": "RACS820113",
+   "description": "Value of theta(i) (Rackovsky-Scheraga, 1982)"
+  },
+  {
+   "mean_rank": 0.820635,
+   "cmax_rank": 0.900105,
+   "band_n": 11693,
+   "better_worstcase": 0.9128538441802788,
+   "sgc_cmax": 23.85655737704918,
+   "band_median_cmax": 22.60327868852458,
+   "acc": "RACS820114",
+   "description": "Value of theta(i-1) (Rackovsky-Scheraga, 1982)"
+  },
+  {
+   "mean_rank": 0.262435,
+   "cmax_rank": 0.928785,
+   "band_n": 28873,
+   "better_worstcase": 0.9999307311328923,
+   "sgc_cmax": 12.86311475409836,
+   "band_median_cmax": 10.649180327868853,
+   "acc": "RADA880101",
+   "description": "Transfer free energy from chx to wat (Radzicka-Wolfenden, 1988)"
+  },
+  {
+   "mean_rank": 0.03455,
+   "cmax_rank": 0.2672,
+   "band_n": 6181,
+   "better_worstcase": 0.9305937550558162,
+   "sgc_cmax": 2.1021311475409834,
+   "band_median_cmax": 1.9763934426229504,
+   "acc": "RADA880102",
+   "description": "Transfer free energy from oct to wat (Radzicka-Wolfenden, 1988)"
+  },
+  {
+   "mean_rank": 0.059975,
+   "cmax_rank": 0.05629,
+   "band_n": 9920,
+   "better_worstcase": 0.3350806451612903,
+   "sgc_cmax": 4.1375409836065575,
+   "band_median_cmax": 4.204426229508197,
+   "acc": "RADA880103",
+   "description": "Transfer free energy from vap to chx (Radzicka-Wolfenden, 1988)"
+  },
+  {
+   "mean_rank": 0.495355,
+   "cmax_rank": 0.869625,
+   "band_n": 31495,
+   "better_worstcase": 0.9889188760120654,
+   "sgc_cmax": 10.244262295081965,
+   "band_median_cmax": 8.823442622950822,
+   "acc": "RADA880104",
+   "description": "Transfer free energy from chx to oct (Radzicka-Wolfenden, 1988)"
+  },
+  {
+   "mean_rank": 0.38878,
+   "cmax_rank": 0.8241,
+   "band_n": 33872,
+   "better_worstcase": 0.9761159659896079,
+   "sgc_cmax": 12.885081967213114,
+   "band_median_cmax": 11.384590163934426,
+   "acc": "RADA880105",
+   "description": "Transfer free energy from vap to oct (Radzicka-Wolfenden, 1988)"
+  },
+  {
+   "mean_rank": 0.4046,
+   "cmax_rank": 0.59163,
+   "band_n": 31636,
+   "better_worstcase": 0.8493488430901505,
+   "sgc_cmax": 147.9344262295082,
+   "band_median_cmax": 140.72950819672138,
+   "acc": "RADA880106",
+   "description": "Accessible surface area (Radzicka-Wolfenden, 1988)"
+  },
+  {
+   "mean_rank": 0.33137,
+   "cmax_rank": 0.690545,
+   "band_n": 28262,
+   "better_worstcase": 0.9692166159507466,
+   "sgc_cmax": 1.7350819672131148,
+   "band_median_cmax": 1.5554098360655737,
+   "acc": "RADA880107",
+   "description": "Energy transfer from out to in(95%buried) (Radzicka-Wolfenden, 1988)"
+  },
+  {
+   "mean_rank": 0.000125,
+   "cmax_rank": 0.197175,
+   "band_n": 60,
+   "better_worstcase": 0.9333333333333333,
+   "sgc_cmax": 1.7711475409836064,
+   "band_median_cmax": 1.6350819672131147,
+   "acc": "RADA880108",
+   "description": "Mean polarity (Radzicka-Wolfenden, 1988)"
+  },
+  {
+   "mean_rank": 0.548115,
+   "cmax_rank": 0.560095,
+   "band_n": 35787,
+   "better_worstcase": 0.5506748260541537,
+   "sgc_cmax": 0.9491803278688526,
+   "band_median_cmax": 0.945901639344262,
+   "acc": "RICJ880101",
+   "description": "Relative preference value at N' (Richardson-Richardson, 1988)"
+  },
+  {
+   "mean_rank": 0.548115,
+   "cmax_rank": 0.560095,
+   "band_n": 35787,
+   "better_worstcase": 0.5506748260541537,
+   "sgc_cmax": 0.9491803278688526,
+   "band_median_cmax": 0.945901639344262,
+   "acc": "RICJ880102",
+   "description": "Relative preference value at N' (Richardson-Richardson, 1988)"
+  },
+  {
+   "mean_rank": 0.53535,
+   "cmax_rank": 0.41396,
+   "band_n": 27184,
+   "better_worstcase": 0.25091965862271925,
+   "sgc_cmax": 1.862295081967213,
+   "band_median_cmax": 1.9327868852459018,
+   "acc": "RICJ880103",
+   "description": "Relative preference value at N-cap (Richardson-Richardson, 1988)"
+  },
+  {
+   "mean_rank": 0.26494,
+   "cmax_rank": 0.54564,
+   "band_n": 20963,
+   "better_worstcase": 0.9342174307112532,
+   "sgc_cmax": 1.439344262295082,
+   "band_median_cmax": 1.3393442622950817,
+   "acc": "RICJ880104",
+   "description": "Relative preference value at N1 (Richardson-Richardson, 1988)"
+  },
+  {
+   "mean_rank": 0.046825,
+   "cmax_rank": 0.141685,
+   "band_n": 6894,
+   "better_worstcase": 0.9039744705541051,
+   "sgc_cmax": 1.0934426229508194,
+   "band_median_cmax": 1.0360655737704918,
+   "acc": "RICJ880105",
+   "description": "Relative preference value at N2 (Richardson-Richardson, 1988)"
+  },
+  {
+   "mean_rank": 0.02657,
+   "cmax_rank": 0.055545,
+   "band_n": 4574,
+   "better_worstcase": 0.6665937909925667,
+   "sgc_cmax": 1.1901639344262296,
+   "band_median_cmax": 1.1655737704918034,
+   "acc": "RICJ880106",
+   "description": "Relative preference value at N3 (Richardson-Richardson, 1988)"
+  },
+  {
+   "mean_rank": 0.10809,
+   "cmax_rank": 0.07584,
+   "band_n": 15579,
+   "better_worstcase": 0.24738429937736697,
+   "sgc_cmax": 1.5360655737704918,
+   "band_median_cmax": 1.5786885245901638,
+   "acc": "RICJ880107",
+   "description": "Relative preference value at N4 (Richardson-Richardson, 1988)"
+  },
+  {
+   "mean_rank": 0.191155,
+   "cmax_rank": 0.226335,
+   "band_n": 25571,
+   "better_worstcase": 0.5200422353447265,
+   "sgc_cmax": 0.9229508196721311,
+   "band_median_cmax": 0.9213114754098359,
+   "acc": "RICJ880108",
+   "description": "Relative preference value at N5 (Richardson-Richardson, 1988)"
+  },
+  {
+   "mean_rank": 0.62467,
+   "cmax_rank": 0.940785,
+   "band_n": 35405,
+   "better_worstcase": 0.9955091088829261,
+   "sgc_cmax": 0.90327868852459,
+   "band_median_cmax": 0.8147540983606558,
+   "acc": "RICJ880109",
+   "description": "Relative preference value at Mid (Richardson-Richardson, 1988)"
+  },
+  {
+   "mean_rank": 0.290025,
+   "cmax_rank": 0.240305,
+   "band_n": 28353,
+   "better_worstcase": 0.32391634042253026,
+   "sgc_cmax": 1.4278688524590164,
+   "band_median_cmax": 1.455737704918033,
+   "acc": "RICJ880110",
+   "description": "Relative preference value at C5 (Richardson-Richardson, 1988)"
+  },
+  {
+   "mean_rank": 0.026825,
+   "cmax_rank": 0.02653,
+   "band_n": 4768,
+   "better_worstcase": 0.32802013422818793,
+   "sgc_cmax": 1.4688524590163934,
+   "band_median_cmax": 1.4934426229508193,
+   "acc": "RICJ880111",
+   "description": "Relative preference value at C4 (Richardson-Richardson, 1988)"
+  },
+  {
+   "mean_rank": 0.04473,
+   "cmax_rank": 0.399215,
+   "band_n": 8598,
+   "better_worstcase": 0.9875552454059083,
+   "sgc_cmax": 1.2868852459016393,
+   "band_median_cmax": 1.1737704918032787,
+   "acc": "RICJ880112",
+   "description": "Relative preference value at C3 (Richardson-Richardson, 1988)"
+  },
+  {
+   "mean_rank": 0.760775,
+   "cmax_rank": 0.771615,
+   "band_n": 35607,
+   "better_worstcase": 0.6337798747437302,
+   "sgc_cmax": 1.373770491803279,
+   "band_median_cmax": 1.3590163934426231,
+   "acc": "RICJ880113",
+   "description": "Relative preference value at C2 (Richardson-Richardson, 1988)"
+  },
+  {
+   "mean_rank": 0.10775,
+   "cmax_rank": 0.28569,
+   "band_n": 14217,
+   "better_worstcase": 0.9121474291341352,
+   "sgc_cmax": 1.5950819672131147,
+   "band_median_cmax": 1.5081967213114753,
+   "acc": "RICJ880114",
+   "description": "Relative preference value at C1 (Richardson-Richardson, 1988)"
+  },
+  {
+   "mean_rank": 0.52812,
+   "cmax_rank": 0.65744,
+   "band_n": 15671,
+   "better_worstcase": 0.9310190798289835,
+   "sgc_cmax": 1.8918032786885244,
+   "band_median_cmax": 1.5721311475409834,
+   "acc": "RICJ880115",
+   "description": "Relative preference value at C-cap (Richardson-Richardson, 1988)"
+  },
+  {
+   "mean_rank": 0.422725,
+   "cmax_rank": 0.36686,
+   "band_n": 31905,
+   "better_worstcase": 0.3687196364206237,
+   "sgc_cmax": 0.8344262295081966,
+   "band_median_cmax": 0.8459016393442625,
+   "acc": "RICJ880116",
+   "description": "Relative preference value at C' (Richardson-Richardson, 1988)"
+  },
+  {
+   "mean_rank": 0.096305,
+   "cmax_rank": 0.08502,
+   "band_n": 13958,
+   "better_worstcase": 0.3356498065625448,
+   "sgc_cmax": 1.1442622950819674,
+   "band_median_cmax": 1.1622950819672133,
+   "acc": "RICJ880117",
+   "description": "Relative preference value at C' (Richardson-Richardson, 1988)"
+  },
+  {
+   "mean_rank": 0.44611,
+   "cmax_rank": 0.69759,
+   "band_n": 34470,
+   "better_worstcase": 0.9174644618508848,
+   "sgc_cmax": 9.83934426229508,
+   "band_median_cmax": 9.349180327868854,
+   "acc": "ROBB760101",
+   "description": "Information measure for alpha-helix (Robson-Suzuki, 1976)"
+  },
+  {
+   "mean_rank": 0.268335,
+   "cmax_rank": 0.512085,
+   "band_n": 24045,
+   "better_worstcase": 0.8888750259929299,
+   "sgc_cmax": 9.924590163934427,
+   "band_median_cmax": 9.355737704918031,
+   "acc": "ROBB760102",
+   "description": "Information measure for N-terminal helix (Robson-Suzuki, 1976)"
+  },
+  {
+   "mean_rank": 0.549595,
+   "cmax_rank": 0.78145,
+   "band_n": 25062,
+   "better_worstcase": 0.9758598675285293,
+   "sgc_cmax": 16.172131147540984,
+   "band_median_cmax": 13.785245901639342,
+   "acc": "ROBB760103",
+   "description": "Information measure for middle helix (Robson-Suzuki, 1976)"
+  },
+  {
+   "mean_rank": 0.706485,
+   "cmax_rank": 0.761475,
+   "band_n": 18611,
+   "better_worstcase": 0.7427865240986513,
+   "sgc_cmax": 16.57704918032787,
+   "band_median_cmax": 16.12295081967213,
+   "acc": "ROBB760104",
+   "description": "Information measure for C-terminal helix (Robson-Suzuki, 1976)"
+  },
+  {
+   "mean_rank": 0.01521,
+   "cmax_rank": 0.19245,
+   "band_n": 3620,
+   "better_worstcase": 0.9306629834254143,
+   "sgc_cmax": 7.398360655737706,
+   "band_median_cmax": 6.972131147540981,
+   "acc": "ROBB760105",
+   "description": "Information measure for extended (Robson-Suzuki, 1976)"
+  },
+  {
+   "mean_rank": 0.051155,
+   "cmax_rank": 0.361825,
+   "band_n": 9933,
+   "better_worstcase": 0.9570119802677942,
+   "sgc_cmax": 9.193442622950819,
+   "band_median_cmax": 8.572131147540983,
+   "acc": "ROBB760106",
+   "description": "Information measure for pleated-sheet (Robson-Suzuki, 1976)"
+  },
+  {
+   "mean_rank": 0.578615,
+   "cmax_rank": 0.692595,
+   "band_n": 36636,
+   "better_worstcase": 0.7400371219565455,
+   "sgc_cmax": 7.055737704918033,
+   "band_median_cmax": 6.860655737704917,
+   "acc": "ROBB760107",
+   "description": "Information measure for extended without H-bond (Robson-Suzuki, 1976)"
+  },
+  {
+   "mean_rank": 0.01932,
+   "cmax_rank": 0.51457,
+   "band_n": 3988,
+   "better_worstcase": 0.9829488465396189,
+   "sgc_cmax": 8.12950819672131,
+   "band_median_cmax": 7.409836065573769,
+   "acc": "ROBB760108",
+   "description": "Information measure for turn (Robson-Suzuki, 1976)"
+  },
+  {
+   "mean_rank": 0.124535,
+   "cmax_rank": 0.23588,
+   "band_n": 17139,
+   "better_worstcase": 0.7488768306202229,
+   "sgc_cmax": 6.0147540983606556,
+   "band_median_cmax": 5.852459016393446,
+   "acc": "ROBB760109",
+   "description": "Information measure for N-terminal turn (Robson-Suzuki, 1976)"
+  },
+  {
+   "mean_rank": 0.010725,
+   "cmax_rank": 0.471025,
+   "band_n": 2665,
+   "better_worstcase": 0.9838649155722327,
+   "sgc_cmax": 9.195081967213115,
+   "band_median_cmax": 8.444262295081966,
+   "acc": "ROBB760110",
+   "description": "Information measure for middle turn (Robson-Suzuki, 1976)"
+  },
+  {
+   "mean_rank": 0.057165,
+   "cmax_rank": 0.26294,
+   "band_n": 10180,
+   "better_worstcase": 0.9367387033398821,
+   "sgc_cmax": 6.942622950819672,
+   "band_median_cmax": 6.5401639344262295,
+   "acc": "ROBB760111",
+   "description": "Information measure for C-terminal turn (Robson-Suzuki, 1976)"
+  },
+  {
+   "mean_rank": 0.41011,
+   "cmax_rank": 0.58409,
+   "band_n": 37121,
+   "better_worstcase": 0.7827914118692924,
+   "sgc_cmax": 7.034426229508196,
+   "band_median_cmax": 6.837704918032788,
+   "acc": "ROBB760112",
+   "description": "Information measure for coil (Robson-Suzuki, 1976)"
+  },
+  {
+   "mean_rank": 0.027555,
+   "cmax_rank": 0.547895,
+   "band_n": 5471,
+   "better_worstcase": 0.9720343630049351,
+   "sgc_cmax": 8.43606557377049,
+   "band_median_cmax": 7.785245901639341,
+   "acc": "ROBB760113",
+   "description": "Information measure for loop (Robson-Suzuki, 1976)"
+  },
+  {
+   "mean_rank": 0.00152,
+   "cmax_rank": 0.05208,
+   "band_n": 482,
+   "better_worstcase": 0.8257261410788381,
+   "sgc_cmax": 3.022950819672131,
+   "band_median_cmax": 2.911475409836065,
+   "acc": "ROBB790101",
+   "description": "Hydration free energy (Robson-Osguthorpe, 1979)"
+  },
+  {
+   "mean_rank": 0.00468,
+   "cmax_rank": 0.045755,
+   "band_n": 1362,
+   "better_worstcase": 0.7812041116005873,
+   "sgc_cmax": 79.75901639344262,
+   "band_median_cmax": 77.40081967213114,
+   "acc": "ROSG850101",
+   "description": "Mean area buried on transfer (Rose et al., 1985)"
+  },
+  {
+   "mean_rank": 0.000175,
+   "cmax_rank": 0.028965,
+   "band_n": 73,
+   "better_worstcase": 0.726027397260274,
+   "sgc_cmax": 0.2183606557377049,
+   "band_median_cmax": 0.21081967213114755,
+   "acc": "ROSG850102",
+   "description": "Mean fractional area loss (Rose et al., 1985)"
+  },
+  {
+   "mean_rank": 0.117605,
+   "cmax_rank": 0.866895,
+   "band_n": 17681,
+   "better_worstcase": 0.9987557264860585,
+   "sgc_cmax": 10.717377049180328,
+   "band_median_cmax": 9.317704918032785,
+   "acc": "ROSM880101",
+   "description": "Side chain hydropathy, uncorrected for solvation (Roseman, 1988)"
+  },
+  {
+   "mean_rank": 0.00448,
+   "cmax_rank": 0.597875,
+   "band_n": 1288,
+   "better_worstcase": 0.9992236024844721,
+   "sgc_cmax": 4.674918032786885,
+   "band_median_cmax": 4.11172131147541,
+   "acc": "ROSM880102",
+   "description": "Side chain hydropathy, corrected for solvation (Roseman, 1988)"
+  },
+  {
+   "mean_rank": 0.01687,
+   "cmax_rank": 0.08378,
+   "band_n": 3468,
+   "better_worstcase": 0.7949826989619377,
+   "sgc_cmax": 0.6295081967213114,
+   "band_median_cmax": 0.6081967213114752,
+   "acc": "ROSM880103",
+   "description": "Loss of Side chain hydropathy by helix formation (Roseman, 1988)"
+  },
+  {
+   "mean_rank": 0.134005,
+   "cmax_rank": 0.337055,
+   "band_n": 19244,
+   "better_worstcase": 0.7654333818332987,
+   "sgc_cmax": 2.2981967213114753,
+   "band_median_cmax": 2.239672131147541,
+   "acc": "SIMZ760101",
+   "description": "Transfer free energy (Simon, 1976), Cited by Charton-Charton (1982)"
+  },
+  {
+   "mean_rank": 0.285655,
+   "cmax_rank": 0.533255,
+   "band_n": 33502,
+   "better_worstcase": 0.8466360217300459,
+   "sgc_cmax": 0.07790163934426231,
+   "band_median_cmax": 0.07516393442622953,
+   "acc": "SNEP660101",
+   "description": "Principal component I (Sneath, 1966)"
+  },
+  {
+   "mean_rank": 0.034095,
+   "cmax_rank": 0.338195,
+   "band_n": 7195,
+   "better_worstcase": 0.9822098679638638,
+   "sgc_cmax": 0.47960655737704916,
+   "band_median_cmax": 0.4414918032786884,
+   "acc": "SNEP660102",
+   "description": "Principal component II (Sneath, 1966)"
+  },
+  {
+   "mean_rank": 0.0109,
+   "cmax_rank": 0.00072,
+   "band_n": 2223,
+   "better_worstcase": 0.011246063877642825,
+   "sgc_cmax": 0.3782295081967213,
+   "band_median_cmax": 0.4124754098360656,
+   "acc": "SNEP660103",
+   "description": "Principal component III (Sneath, 1966)"
+  },
+  {
+   "mean_rank": 0.36996,
+   "cmax_rank": 0.353415,
+   "band_n": 34306,
+   "better_worstcase": 0.4415845624672069,
+   "sgc_cmax": 0.4825573770491804,
+   "band_median_cmax": 0.4851147540983607,
+   "acc": "SNEP660104",
+   "description": "Principal component IV (Sneath, 1966)"
+  },
+  {
+   "mean_rank": 0.53213,
+   "cmax_rank": 0.737115,
+   "band_n": 38970,
+   "better_worstcase": 0.859481652553246,
+   "sgc_cmax": 0.3934754098360655,
+   "band_median_cmax": 0.37849180327868853,
+   "acc": "SUEM840101",
+   "description": "Zimm-Bragg parameter s at 20 C (Sueki et al., 1984)"
+  },
+  {
+   "mean_rank": 0.069915,
+   "cmax_rank": 0.16905,
+   "band_n": 10002,
+   "better_worstcase": 0.6390721855628875,
+   "sgc_cmax": 54.1016393442623,
+   "band_median_cmax": 53.21967213114756,
+   "acc": "SUEM840102",
+   "description": "Zimm-Bragg parameter sigma x 1.0E4 (Sueki et al., 1984)"
+  },
+  {
+   "mean_rank": 0.01621,
+   "cmax_rank": 0.057815,
+   "band_n": 3554,
+   "better_worstcase": 0.6916150815981992,
+   "sgc_cmax": 0.4682950819672131,
+   "band_median_cmax": 0.4585409836065574,
+   "acc": "SUYM030101",
+   "description": "Linker propensity index (Suyama-Ohara, 2003)"
+  },
+  {
+   "mean_rank": 5e-06,
+   "cmax_rank": 0.053905,
+   "band_n": 3,
+   "better_worstcase": null,
+   "sgc_cmax": 1.9457377049180324,
+   "band_median_cmax": null,
+   "acc": "SWER830101",
+   "description": "Optimal matching hydrophobicity (Sweet-Eisenberg, 1983)"
+  },
+  {
+   "mean_rank": 0.032745,
+   "cmax_rank": 0.0658,
+   "band_n": 6930,
+   "better_worstcase": 0.5164502164502165,
+   "sgc_cmax": 13.690163934426227,
+   "band_median_cmax": 13.668852459016394,
+   "acc": "TAKK010101",
+   "description": "Side-chain contribution to protein stability (kJ/mol) (Takano-Yutani, 2001)"
+  },
+  {
+   "mean_rank": 0.47617,
+   "cmax_rank": 0.66263,
+   "band_n": 37052,
+   "better_worstcase": 0.8216020727626039,
+   "sgc_cmax": 0.6459016393442624,
+   "band_median_cmax": 0.6209836065573773,
+   "acc": "TANS770101",
+   "description": "Normalized frequency of alpha-helix (Tanaka-Scheraga, 1977)"
+  },
+  {
+   "mean_rank": 0.128725,
+   "cmax_rank": 0.078785,
+   "band_n": 19176,
+   "better_worstcase": 0.2034313725490196,
+   "sgc_cmax": 1.22555737704918,
+   "band_median_cmax": 1.2631639344262293,
+   "acc": "TANS770102",
+   "description": "Normalized frequency of isolated helix (Tanaka-Scheraga, 1977)"
+  },
+  {
+   "mean_rank": 0.022215,
+   "cmax_rank": 0.195865,
+   "band_n": 4781,
+   "better_worstcase": 0.9261660740430873,
+   "sgc_cmax": 0.5172622950819671,
+   "band_median_cmax": 0.4867868852459017,
+   "acc": "TANS770103",
+   "description": "Normalized frequency of extended structure (Tanaka-Scheraga, 1977)"
+  },
+  {
+   "mean_rank": 0.562195,
+   "cmax_rank": 0.62688,
+   "band_n": 15351,
+   "better_worstcase": 0.7644453130089245,
+   "sgc_cmax": 1.3558688524590166,
+   "band_median_cmax": 1.2302295081967207,
+   "acc": "TANS770104",
+   "description": "Normalized frequency of chain reversal R (Tanaka-Scheraga, 1977)"
+  },
+  {
+   "mean_rank": 0.06956,
+   "cmax_rank": 0.303515,
+   "band_n": 11610,
+   "better_worstcase": 0.8927648578811369,
+   "sgc_cmax": 1.0508032786885246,
+   "band_median_cmax": 0.9953524590163936,
+   "acc": "TANS770105",
+   "description": "Normalized frequency of chain reversal S (Tanaka-Scheraga, 1977)"
+  },
+  {
+   "mean_rank": 0.715265,
+   "cmax_rank": 0.77168,
+   "band_n": 28148,
+   "better_worstcase": 0.7147221827483302,
+   "sgc_cmax": 0.8384590163934427,
+   "band_median_cmax": 0.8187049180327868,
+   "acc": "TANS770106",
+   "description": "Normalized frequency of chain reversal D (Tanaka-Scheraga, 1977)"
+  },
+  {
+   "mean_rank": 0.290655,
+   "cmax_rank": 0.59739,
+   "band_n": 20989,
+   "better_worstcase": 0.9466863595216543,
+   "sgc_cmax": 2.6316065573770495,
+   "band_median_cmax": 2.363868852459016,
+   "acc": "TANS770107",
+   "description": "Normalized frequency of left-handed helix (Tanaka-Scheraga, 1977)"
+  },
+  {
+   "mean_rank": 0.55752,
+   "cmax_rank": 0.4987,
+   "band_n": 33188,
+   "better_worstcase": 0.42590695432083886,
+   "sgc_cmax": 1.8692459016393443,
+   "band_median_cmax": 1.8891721311475407,
+   "acc": "TANS770108",
+   "description": "Normalized frequency of zeta R (Tanaka-Scheraga, 1977)"
+  },
+  {
+   "mean_rank": 0.729595,
+   "cmax_rank": 0.730815,
+   "band_n": 18160,
+   "better_worstcase": 0.5529735682819383,
+   "sgc_cmax": 1.0090983606557378,
+   "band_median_cmax": 1.0034754098360654,
+   "acc": "TANS770109",
+   "description": "Normalized frequency of coil (Tanaka-Scheraga, 1977)"
+  },
+  {
+   "mean_rank": 0.257345,
+   "cmax_rank": 0.609065,
+   "band_n": 30613,
+   "better_worstcase": 0.928494430470715,
+   "sgc_cmax": 0.5824098360655738,
+   "band_median_cmax": 0.549311475409836,
+   "acc": "TANS770110",
+   "description": "Normalized frequency of chain reversal (Tanaka-Scheraga, 1977)"
+  },
+  {
+   "mean_rank": 0.05343,
+   "cmax_rank": 0.142065,
+   "band_n": 10030,
+   "better_worstcase": 0.7426719840478564,
+   "sgc_cmax": 81.09508196721312,
+   "band_median_cmax": 79.07049180327868,
+   "acc": "TSAJ990101",
+   "description": "Volumes including the crystallographic waters using the ProtOr (Tsai et al., 1999)"
+  },
+  {
+   "mean_rank": 0.06117,
+   "cmax_rank": 0.153195,
+   "band_n": 11133,
+   "better_worstcase": 0.7437348423605498,
+   "sgc_cmax": 81.97704918032788,
+   "band_median_cmax": 79.91967213114756,
+   "acc": "TSAJ990102",
+   "description": "Volumes not including the crystallographic waters using the ProtOr (Tsai et al., 1999)"
+  },
+  {
+   "mean_rank": 0.889875,
+   "cmax_rank": 0.792675,
+   "band_n": 19945,
+   "better_worstcase": 0.3256455251942843,
+   "sgc_cmax": 0.1830163934426229,
+   "band_median_cmax": 0.18567213114754097,
+   "acc": "VASM830101",
+   "description": "Relative population of conformational state A (Vasquez et al., 1983)"
+  },
+  {
+   "mean_rank": 0.102885,
+   "cmax_rank": 0.07371,
+   "band_n": 17333,
+   "better_worstcase": 0.24963941614261811,
+   "sgc_cmax": 0.42172131147540987,
+   "band_median_cmax": 0.4313606557377047,
+   "acc": "VASM830102",
+   "description": "Relative population of conformational state C (Vasquez et al., 1983)"
+  },
+  {
+   "mean_rank": 0.280025,
+   "cmax_rank": 0.1177,
+   "band_n": 24843,
+   "better_worstcase": 0.04737753089401441,
+   "sgc_cmax": 0.37924590163934424,
+   "band_median_cmax": 0.4077704918032786,
+   "acc": "VASM830103",
+   "description": "Relative population of conformational state E (Vasquez et al., 1983)"
+  },
+  {
+   "mean_rank": 0.7439,
+   "cmax_rank": 0.82381,
+   "band_n": 34766,
+   "better_worstcase": 0.7629868262095151,
+   "sgc_cmax": 0.08935360655737705,
+   "band_median_cmax": 0.08661188524590163,
+   "acc": "VELV850101",
+   "description": "Electron-ion interaction potential (Veljkovic et al., 1985)"
+  },
+  {
+   "mean_rank": 0.01624,
+   "cmax_rank": 0.66581,
+   "band_n": 1772,
+   "better_worstcase": 0.968961625282167,
+   "sgc_cmax": 0.9672131147540983,
+   "band_median_cmax": 0.819672131147541,
+   "acc": "VENT840101",
+   "description": "Bitterness (Venanzi, 1984)"
+  },
+  {
+   "mean_rank": 0.33053,
+   "cmax_rank": 0.81752,
+   "band_n": 30436,
+   "better_worstcase": 0.9969444079379682,
+   "sgc_cmax": 36.62311475409836,
+   "band_median_cmax": 31.683852459016386,
+   "acc": "VHEG790101",
+   "description": "Transfer free energy to lipophilic phase (von Heijne-Blomberg, 1979)"
+  },
+  {
+   "mean_rank": 0.000515,
+   "cmax_rank": 0.010535,
+   "band_n": 187,
+   "better_worstcase": 0.5026737967914439,
+   "sgc_cmax": 0.12263934426229509,
+   "band_median_cmax": 0.12262295081967217,
+   "acc": "VINM940101",
+   "description": "Normalized flexibility parameters (B-values), average (Vihinen et al., 1994)"
+  },
+  {
+   "mean_rank": 0.000775,
+   "cmax_rank": 0.051555,
+   "band_n": 287,
+   "better_worstcase": 0.8153310104529616,
+   "sgc_cmax": 0.13326229508196719,
+   "band_median_cmax": 0.12840983606557368,
+   "acc": "VINM940102",
+   "description": "Normalized flexibility parameters (B-values) for each residue surrounded by none rigid neighbours (Vihinen et al., 1994)"
+  },
+  {
+   "mean_rank": 0.00215,
+   "cmax_rank": 0.00478,
+   "band_n": 650,
+   "better_worstcase": 0.29846153846153844,
+   "sgc_cmax": 0.06834426229508198,
+   "band_median_cmax": 0.06973770491803281,
+   "acc": "VINM940103",
+   "description": "Normalized flexibility parameters (B-values) for each residue surrounded by one rigid neighbours (Vihinen et al., 1994)"
+  },
+  {
+   "mean_rank": 0.039935,
+   "cmax_rank": 0.09111,
+   "band_n": 7712,
+   "better_worstcase": 0.5888226141078838,
+   "sgc_cmax": 0.035311475409836035,
+   "band_median_cmax": 0.03501639344262291,
+   "acc": "VINM940104",
+   "description": "Normalized flexibility parameters (B-values) for each residue surrounded by two rigid neighbours (Vihinen et al., 1994)"
+  },
+  {
+   "mean_rank": 0.006055,
+   "cmax_rank": 0.08625,
+   "band_n": 1611,
+   "better_worstcase": 0.8814400993171942,
+   "sgc_cmax": 2.9845901639344263,
+   "band_median_cmax": 2.8454098360655733,
+   "acc": "WARP780101",
+   "description": "Average interactions per side chain atom (Warme-Morgan, 1978)"
+  },
+  {
+   "mean_rank": 0.001415,
+   "cmax_rank": 0.00257,
+   "band_n": 384,
+   "better_worstcase": 0.4114583333333333,
+   "sgc_cmax": 0.280655737704918,
+   "band_median_cmax": 0.2830327868852459,
+   "acc": "WEBA780101",
+   "description": "RF value in high salt chromatography (Weber-Lacey, 1978)"
+  },
+  {
+   "mean_rank": 8.5e-05,
+   "cmax_rank": 0.00156,
+   "band_n": 27,
+   "better_worstcase": null,
+   "sgc_cmax": 0.3660655737704918,
+   "band_median_cmax": null,
+   "acc": "WERD780101",
+   "description": "Propensity to be buried inside (Wertz-Scheraga, 1978)"
+  },
+  {
+   "mean_rank": 0.170005,
+   "cmax_rank": 0.22698,
+   "band_n": 17756,
+   "better_worstcase": 0.6679995494480739,
+   "sgc_cmax": 0.6950819672131148,
+   "band_median_cmax": 0.6837704918032788,
+   "acc": "WERD780102",
+   "description": "Free energy change of epsilon(i) to epsilon(ex) (Wertz-Scheraga, 1978)"
+  },
+  {
+   "mean_rank": 0.48938,
+   "cmax_rank": 0.43135,
+   "band_n": 25814,
+   "better_worstcase": 0.33803362516463936,
+   "sgc_cmax": 0.7319672131147541,
+   "band_median_cmax": 0.7518032786885244,
+   "acc": "WERD780103",
+   "description": "Free energy change of alpha(Ri) to alpha(Rh) (Wertz-Scheraga, 1978)"
+  },
+  {
+   "mean_rank": 0.00565,
+   "cmax_rank": 0.033175,
+   "band_n": 1582,
+   "better_worstcase": 0.6308470290771175,
+   "sgc_cmax": 0.6519672131147541,
+   "band_median_cmax": 0.6437704918032787,
+   "acc": "WERD780104",
+   "description": "Free energy change of epsilon(i) to alpha(Rh) (Wertz-Scheraga, 1978)"
+  },
+  {
+   "mean_rank": 0.09468,
+   "cmax_rank": 0.15296,
+   "band_n": 12859,
+   "better_worstcase": 0.6558052725717396,
+   "sgc_cmax": 3.4768852459016393,
+   "band_median_cmax": 3.4219672131147547,
+   "acc": "WILM950101",
+   "description": "Hydrophobicity coefficient in RP-HPLC, C18 with 0.1%TFA/MeCN/H2O (Wilce et al. 1995)"
+  },
+  {
+   "mean_rank": 0.077265,
+   "cmax_rank": 0.11655,
+   "band_n": 11722,
+   "better_worstcase": 0.5875277256440881,
+   "sgc_cmax": 6.494262295081968,
+   "band_median_cmax": 6.437049180327867,
+   "acc": "WILM950102",
+   "description": "Hydrophobicity coefficient in RP-HPLC, C8 with 0.1%TFA/MeCN/H2O (Wilce et al. 1995)"
+  },
+  {
+   "mean_rank": 0.337335,
+   "cmax_rank": 0.35117,
+   "band_n": 28305,
+   "better_worstcase": 0.5180003532944709,
+   "sgc_cmax": 6.393770491803279,
+   "band_median_cmax": 6.379672131147543,
+   "acc": "WILM950103",
+   "description": "Hydrophobicity coefficient in RP-HPLC, C4 with 0.1%TFA/MeCN/H2O (Wilce et al. 1995)"
+  },
+  {
+   "mean_rank": 0.117435,
+   "cmax_rank": 0.09957,
+   "band_n": 16543,
+   "better_worstcase": 0.32303693405065587,
+   "sgc_cmax": 4.82967213114754,
+   "band_median_cmax": 4.9093442622950825,
+   "acc": "WILM950104",
+   "description": "Hydrophobicity coefficient in RP-HPLC, C18 with 0.1%TFA/2-PrOH/MeCN/H2O (Wilce et al. 1995)"
+  },
+  {
+   "mean_rank": 3e-05,
+   "cmax_rank": 0.00049,
+   "band_n": 12,
+   "better_worstcase": null,
+   "sgc_cmax": 1.2932786885245902,
+   "band_median_cmax": null,
+   "acc": "WIMW960101",
+   "description": "Free energies of transfer of AcWl-X-LL peptides from bilayer interface to water (Wimley-White, 1996)"
+  },
+  {
+   "mean_rank": 3e-05,
+   "cmax_rank": 0.02938,
+   "band_n": 13,
+   "better_worstcase": null,
+   "sgc_cmax": 4.4852459016393444,
+   "band_median_cmax": null,
+   "acc": "WOEC730101",
+   "description": "Polar requirement (Woese, 1973)"
+  },
+  {
+   "mean_rank": 0.259055,
+   "cmax_rank": 0.936165,
+   "band_n": 28569,
+   "better_worstcase": 0.9996149672722181,
+   "sgc_cmax": 2.422295081967213,
+   "band_median_cmax": 1.9803278688524586,
+   "acc": "WOLR790101",
+   "description": "Hydrophobicity index (Wolfenden et al., 1979)"
+  },
+  {
+   "mean_rank": 0.210935,
+   "cmax_rank": 0.930135,
+   "band_n": 25866,
+   "better_worstcase": 0.9998066960488673,
+   "sgc_cmax": 14.39672131147541,
+   "band_median_cmax": 11.74827868852459,
+   "acc": "WOLR810101",
+   "description": "Hydration potential (Wolfenden et al., 1981)"
+  },
+  {
+   "mean_rank": 0.00066,
+   "cmax_rank": 0.153205,
+   "band_n": 205,
+   "better_worstcase": 0.9463414634146341,
+   "sgc_cmax": 6.025737704918034,
+   "band_median_cmax": 5.498196721311476,
+   "acc": "WOLS870101",
+   "description": "Principal property value z1 (Wold et al., 1987)"
+  },
+  {
+   "mean_rank": 0.19343,
+   "cmax_rank": 0.474745,
+   "band_n": 24558,
+   "better_worstcase": 0.899136737519342,
+   "sgc_cmax": 4.532295081967214,
+   "band_median_cmax": 4.254754098360655,
+   "acc": "WOLS870102",
+   "description": "Principal property value z2 (Wold et al., 1987)"
+  },
+  {
+   "mean_rank": 0.541695,
+   "cmax_rank": 0.43056,
+   "band_n": 31857,
+   "better_worstcase": 0.2600056502495527,
+   "sgc_cmax": 3.789016393442623,
+   "band_median_cmax": 3.884426229508196,
+   "acc": "WOLS870103",
+   "description": "Principal property value z3 (Wold et al., 1987)"
+  },
+  {
+   "mean_rank": 0.60883,
+   "cmax_rank": 0.82655,
+   "band_n": 25350,
+   "better_worstcase": 0.956646942800789,
+   "sgc_cmax": 8.47704918032787,
+   "band_median_cmax": 7.783606557377048,
+   "acc": "YUTK870101",
+   "description": "Unfolding Gibbs energy in water, pH7.0 (Yutani et al., 1987)"
+  },
+  {
+   "mean_rank": 0.900725,
+   "cmax_rank": 0.93136,
+   "band_n": 12065,
+   "better_worstcase": 0.792789059262329,
+   "sgc_cmax": 6.321311475409835,
+   "band_median_cmax": 6.142622950819674,
+   "acc": "YUTK870102",
+   "description": "Unfolding Gibbs energy in water, pH9.0 (Yutani et al., 1987)"
+  },
+  {
+   "mean_rank": 0.929565,
+   "cmax_rank": 0.94379,
+   "band_n": 11813,
+   "better_worstcase": 0.9080673833911792,
+   "sgc_cmax": 10.271967213114753,
+   "band_median_cmax": 10.177540983606557,
+   "acc": "YUTK870103",
+   "description": "Activation Gibbs energy of unfolding, pH7.0 (Yutani et al., 1987)"
+  },
+  {
+   "mean_rank": 0.88296,
+   "cmax_rank": 0.926975,
+   "band_n": 12474,
+   "better_worstcase": 0.9364277697611031,
+   "sgc_cmax": 10.519180327868854,
+   "band_median_cmax": 10.040491803278687,
+   "acc": "YUTK870104",
+   "description": "Activation Gibbs energy of unfolding, pH9.0 (Yutani et al., 1987)"
+  },
+  {
+   "mean_rank": 9e-05,
+   "cmax_rank": 0.00089,
+   "band_n": 42,
+   "better_worstcase": null,
+   "sgc_cmax": 0.22244262295081968,
+   "band_median_cmax": null,
+   "acc": "ZASB820101",
+   "description": "Dependence of partition coefficient on ionic strength (Zaslavsky et al., 1982)"
+  },
+  {
+   "mean_rank": 0.00068,
+   "cmax_rank": 0.01049,
+   "band_n": 228,
+   "better_worstcase": 0.7192982456140351,
+   "sgc_cmax": 2.7680327868852457,
+   "band_median_cmax": 2.7181147540983606,
+   "acc": "ZHOH040101",
+   "description": "The stability scale from the knowledge-based atom-atom potential (Zhou-Zhou, 2004)"
+  },
+  {
+   "mean_rank": 0.000145,
+   "cmax_rank": 0.030115,
+   "band_n": 64,
+   "better_worstcase": 0.8125,
+   "sgc_cmax": 12.401639344262295,
+   "band_median_cmax": 11.911475409836067,
+   "acc": "ZHOH040103",
+   "description": "Buriability (Zhou-Zhou, 2004)"
+  },
+  {
+   "mean_rank": 0.19978,
+   "cmax_rank": 0.397575,
+   "band_n": 25238,
+   "better_worstcase": 0.7658293050162454,
+   "sgc_cmax": 2.182786885245901,
+   "band_median_cmax": 2.1252459016393437,
+   "acc": "ZIMJ680101",
+   "description": "Hydrophobicity (Zimmerman et al., 1968)"
+  },
+  {
+   "mean_rank": 0.243965,
+   "cmax_rank": 0.696865,
+   "band_n": 27099,
+   "better_worstcase": 0.9841322558027972,
+   "sgc_cmax": 10.457049180327868,
+   "band_median_cmax": 9.265901639344264,
+   "acc": "ZIMJ680102",
+   "description": "Bulkiness (Zimmerman et al., 1968)"
+  },
+  {
+   "mean_rank": 0.24293,
+   "cmax_rank": 0.112895,
+   "band_n": 15695,
+   "better_worstcase": 0.10117871933736859,
+   "sgc_cmax": 40.942131147540984,
+   "band_median_cmax": 43.61836065573771,
+   "acc": "ZIMJ680103",
+   "description": "Polarity (Zimmerman et al., 1968)"
+  },
+  {
+   "mean_rank": 0.463175,
+   "cmax_rank": 0.465675,
+   "band_n": 20910,
+   "better_worstcase": 0.4983739837398374,
+   "sgc_cmax": 3.858196721311475,
+   "band_median_cmax": 3.8589344262295073,
+   "acc": "ZIMJ680104",
+   "description": "Isoelectric point (Zimmerman et al., 1968)"
+  },
+  {
+   "mean_rank": 0.002245,
+   "cmax_rank": 0.08849,
+   "band_n": 696,
+   "better_worstcase": 0.7887931034482759,
+   "sgc_cmax": 11.116393442622952,
+   "band_median_cmax": 10.70737704918033,
+   "acc": "ZIMJ680105",
+   "description": "RF rank (Zimmerman et al., 1968)"
+  }
+ ]
+}

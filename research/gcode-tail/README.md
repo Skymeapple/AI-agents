@@ -12,7 +12,11 @@ Not part of the sciscout package or its test suite, and `biopython` is
 deliberately **not** added to this project's dependencies.
 
 ```bash
-pip install biopython numpy
+pip install biopython numpy aaindex
+python3 -I aaindex_sweep.py 200000   # polar requirement + all 548 scales, ~20 min
+python3 -I polar_deep.py 10000000    # conditional test on polar requirement, ~7 min
+python3 -I polar_deep.py 10000000 sq # same, MS0 as Haig & Hurst
+python3 -I variants.py 30             # the 27 natural codes
 python3 -I diag.py        # headline numbers, N=1e6, seeded, ~3 min
 python3 -I run2.py 50000 200000   # full grid: 3 nulls x 4 metrics + controls
 python3 -I jackknife.py   # leave-one-amino-acid-out robustness
@@ -28,6 +32,9 @@ python3 -I robust_jack.py 20   # localisation across rulers, ~4 min
 | `jackknife.py` | bars each amino acid in turn from being the worst-case culprit |
 | `robust.py` | sweeps the ruler family x mistranslation-weighting family, in place of constants that could not be obtained |
 | `robust_jack.py` | repeats the leave-one-out across that family; this is where the Arg/Ser result comes from |
+| `aaindex_sweep.py` | Woese polar requirement + a sweep over all 548 usable published AAindex1 scales |
+| `polar_deep.py` | two-pass conditional test on polar requirement at N=1e7, where the band is too sparse at 2e5 |
+| `variants.py` | the 27 natural codes, against the (refuted) late-addition reading |
 | `out/` | archived stdout of the runs reported in the note |
 
 Every input carries provenance; see the module docstring of `gcode.py`. PAM,

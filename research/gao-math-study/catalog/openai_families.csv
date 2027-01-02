@@ -1,0 +1,383 @@
+family,title,area,claim_type,n_papers,formalized,withdrawn_or_revised,internal_overlap,headline_tier,classification,note,contents_line,overview_line
+001,Milne’s rationality conjecture and algebraic specialization,Number theory,proof,1,no,citation-only update (1 paper(s)),032 (explicitly combined),B,GAP-unformalized,,16,78
+002,The full BSD formula from low Selmer corank,Number theory,proof,3,no,citation-only update (3 paper(s)),006; 386; 387 (BSD for all E/Q and all A/K subsumes the corank<=1 formula),C,REDUNDANT-internal,REDUNDANT-internal: superseded by 387 (strong BSD for all abelian varieties over number fields),32,80
+003,The quasi-Riemann hypothesis,Number theory,proof,3,partial,,384 (GRH/ERH implies the 7/8 zero-free half-plane),A,REDUNDANT-internal,REDUNDANT-internal: superseded by 384 (ERH/GRH) in same collection | Lean doc does not cover: The-Quasi-Riemann-Hypothesis-October-5-2026,66,82
+004,Hilbert’s tenth problem over ℚ,Number theory,disproof/counterexample,2,no,citation-only update (2 paper(s)),,A,GAP-unformalized,,100,84
+005,Irrationality of Catalan’s constant,Number theory,proof,1,yes,,,A,ORIGINAL,,125,86
+006,Goldfeld’s conjecture: densities and mean analytic rank,Number theory,bound,2,no,citation-only update (2 paper(s)),002,B,GAP-unformalized,,141,88
+007,Ordinary two-point correlations and the corrected Elliott conjecture,Number theory,bound,1,yes,,,B,ORIGINAL,,166,90
+008,The Deligne–Drinfeld conjecture,Number theory,proof,1,yes,,,B,ORIGINAL,,182,92
+009,Function-field reconstruction from Milnor K-theory and Galois data,Number theory,proof,3,partial,,,C,GAP-partial,Lean doc does not cover: Reconstruction-of-Function-Fields-from-Mod-ell-Milnor-K-Theory-October-5-2026; Reconstruction-from-Milnor-K-theory-modulo-the-characteristic-October-5-2026,198,94
+010,Unrestricted pro-modularity at the prime two,Number theory,other,3,no,citation-only update (2 paper(s)),,C,GAP-unformalized,,232,96
+011,Prime-factor statistics of $`p-1`$,Number theory,proof,3,no,,,C,GAP-unformalized,,266,98
+012,Independent largest prime factors of consecutive integers,Number theory,bound,1,yes,,Erdos #371,C,ORIGINAL,,300,100
+013,Ostmann’s inverse Goldbach conjecture,Number theory,proof,1,yes,,Erdos #431,B,ORIGINAL,,316,102
+014,"Restricted geometric Langlands, global Arthur enhancements, and generic Ramanujan",Number theory,proof,8,no,,,B,GAP-unformalized,,332,104
+015,"Torus-packet equidistribution in prime, quartic, and sextic degrees",Number theory,proof,3,partial,,,C,GAP-partial,Lean doc does not cover: Equidistribution-of-Primitive-Quartic-Torus-Packets-for-Arbitrary-Orders-October-5-2026; Equidistribution-of-Primitive-Sextic-Torus-Packets-October-5-2026,411,106
+016,Zilber–Pink in abelian varieties and the Siegel threefold,Number theory,proof,4,no,,383 (Zilber-Pink: abelian vs effective mixed Shimura),B,GAP-unformalized,,445,108
+017,The irrationality exponent of π is 2,Number theory,bound,1,yes,,,A,ORIGINAL,,488,110
+018,The Margulis–Platonov conjecture over global fields,Number theory,proof,2,no,,,B,GAP-unformalized,,504,112
+019,The local p-adic section conjecture and global consequences,Number theory,proof,2,no,citation-only update (1 paper(s)),,B,GAP-unformalized,,529,114
+020,Squarefree quartics and power-free polynomial values,Number theory,bound,1,yes,,,C,ORIGINAL,,554,116
+021,A quadratic bound for Jacobsthal’s function,Number theory,bound,1,yes,,Erdos #970,B,ORIGINAL,,570,118
+022,The weak inhomogeneous Duffin–Schaeffer conjecture,Number theory,proof,1,no,,,B,GAP-unformalized,,586,120
+023,Patterson's first moment for cubic Gauss sums,Number theory,bound,1,yes,,,B,ORIGINAL,,602,122
+024,An asymptotic formula for the number of totients,Number theory,bound,1,yes,,,C,ORIGINAL,,618,124
+025,Short Egyptian fractions,Number theory,other,1,yes,,,C,ORIGINAL,,634,126
+026,Positive lower density of large prime gaps,Number theory,bound,1,yes,,Erdos #968,C,ORIGINAL,,650,128
+027,Potential integral density on curve character varieties,Number theory,bound,1,partial,,,C,GAP-partial,Lean doc does not cover: headline not formalized; Lean doc says only a supporting/weaker result is formalized,666,130
+028,Uniformly bounded components of Gaussian-prime graphs,Number theory,proof,1,yes,,Erdos #952,C,ORIGINAL,,682,132
+029,Primitive roots for every admissible integer base,Number theory,disproof/counterexample,2,no,,,C,GAP-unformalized,,698,134
+030,Modularity of elliptic curves over imaginary quadratic fields,Number theory,proof,1,no,,,C,GAP-unformalized,,723,136
+031,Uchida’s conjecture for open homomorphisms of Galois groups,Number theory,proof,1,no,,,B,GAP-unformalized,,739,138
+032,The rational Hodge conjecture for CM abelian varieties,Algebraic and complex geometry,proof,5,partial,"citation-only update (3 paper(s)); 3 related K3/Kuga-Satake/split-eightfold manuscripts WITHDRAWN 2026-10-06 (sign error), removed from catalog; family assignment inferred",001; withdrawn K3/Kuga-Satake papers (see history),A,GAP-partial,fidelity: challenge imports a ~52k-line vendored HodgeConjecture statement library (not Mathlib) plus custom CM definition | Lean doc does not cover: Algebraic-Kuga-Satake-correspondences-and-Hodge-conjectures-on-a-K3-quadratic-locus-September-30-2026; Weil-classes-and-Hodge-classes-on-abelian-powers-October-6-2026; Abelian-covers-Gale-correspondences-and-the-Hodge-conjecture-for-powers-October-6-2026; A-Conditional-Reduction-for-Algebraic-Kuga-S,755,155
+033,"Iitaka subadditivity, variation, and logarithmic additivity",Algebraic and complex geometry,proof,5,partial,,034; 036; 056; 068 (Kahler MMP cluster),B,GAP-partial,Lean doc does not cover: Orbifold-and-logarithmic-Iitaka-subadditivity-September-26-2026; Logarithmic-Kodaira-dimension-and-whole-fiber-variation-September-26-2026; Projective-Hodge-lines-and-ordinary-Iitaka-subadditivity-September-27-2026; B-semiampleness-for-compact-log-smooth-Kahler-fibrations-September-10-2026,807,157
+034,Log abundance for compact Kähler spaces under logarithmic Iitaka subadditivity,Algebraic and complex geometry,proof,14,no,"REVISED: Version note: This version supplies base-presentation and multiplier-ideal arguments for the induction, including the adjoint pullback and contraction-descent steps; see the [previous version](../Log-abundance-for-compac || Version note: This version clarifies the independent ordinary-MMP input and states the remaining Iitaka-subadditivity and effective-abundance hypotheses explicitly; see the [previous version](../Conditional-good-minimal-",033; 036; 056,A,GAP-revised,,859,159
+035,Log-canonical threefold abundance in numerical dimension one,Algebraic and complex geometry,proof,2,no,,,C,GAP-unformalized,,992,161
+036,Numerical semiampleness and generalized minimal models,Algebraic and complex geometry,proof,4,no,"REVISED: Version note: This version states the Iitaka, model, and contraction inputs used in the divisorial-decomposition argument explicitly; see the [previous version](../Numerical-semiampleness-of-nef-adjoint-classes-on-compac",034; 056,C,GAP-revised,,1017,163
+037,The ordinary-double-point volume gap,Algebraic and complex geometry,bound,2,no,,,C,GAP-unformalized,,1060,165
+038,Fujita’s freeness conjecture,Algebraic and complex geometry,bound,1,no,,,B,GAP-unformalized,,1085,167
+039,Nagata’s conjecture and maximal Seshadri constants,Algebraic and complex geometry,proof,4,partial,,,A,GAP-partial,Lean doc does not cover: Maximal-Multipoint-Seshadri-Constants-in-Higher-Dimensions-October-5-2026; Maximal-multipoint-Seshadri-constants-in-positive-characteristic-October-5-2026,1101,169
+040,Bloch’s conjecture for complex surfaces,Algebraic and complex geometry,proof,1,no,,,A,GAP-unformalized,,1144,171
+041,Hyperkähler SYZ and projective-space bases,Algebraic and complex geometry,proof,2,no,,,C,GAP-unformalized,,1160,173
+042,Oka classification for minimal compact complex surfaces: Kodaira dimension zero and class VII,Algebraic and complex geometry,proof,1,no,,,C,GAP-unformalized,,1185,175
+043,P = W for fixed-determinant SLn moduli spaces,Algebraic and complex geometry,proof,1,no,,,C,GAP-unformalized,,1201,177
+044,The equivariant cohomological Hikita conjecture,Algebraic and complex geometry,proof,1,no,,,B,GAP-unformalized,,1217,179
+046,Shafarevich counterexamples in dimension two and with large fundamental group,Algebraic and complex geometry,disproof/counterexample,2,no,,,B,GAP-unformalized,,1233,181
+047,Zariski cancellation and affine fibrations over the complex numbers,Algebraic and complex geometry,disproof/counterexample,1,yes,,,A,ORIGINAL,,1258,183
+048,A characteristic-zero counterexample to Lipman–Zariski,Algebraic and complex geometry,disproof/counterexample,1,no,,,B,GAP-unformalized,,1274,185
+049,A stable-coordinate counterexample in four variables,Algebraic and complex geometry,disproof/counterexample,2,yes,,,C,ORIGINAL,,1290,187
+050,A counterexample to Griffiths’ positivity conjecture,Algebraic and complex geometry,disproof/counterexample,1,yes,,,B,ORIGINAL,,1315,189
+051,Kobayashi’s canonical-ampleness conjecture,Algebraic and complex geometry,other,1,no,,,B,GAP-unformalized,,1331,191
+052,Tangent splittings and product decompositions,Algebraic and complex geometry,other,2,yes,,,C,ORIGINAL,,1347,193
+053,A counterexample to Pixton completeness in Chow,Algebraic and complex geometry,disproof/counterexample,1,no,,,B,GAP-unformalized,,1372,195
+054,Irrational cubic fourfolds with Hodge-theoretic and categorical K3 associations,Algebraic and complex geometry,other,1,no,,,C,GAP-unformalized,,1388,197
+055,Gepner symmetry and large-volume stability on threefolds,Algebraic and complex geometry,proof,2,no,,,C,GAP-unformalized,,1404,199
+056,Termination of projective and Kähler fourfold minimal model programs,Algebraic and complex geometry,proof,5,no,"REVISED: Version note: This version clarifies the independent relative MMP and birational-comparison inputs used by the proof and updates citations to revised companion papers; see the [previous version](../Termination-of-general || Version note: This version clarifies that only independent negativity, codimension-two smoothness, and cycle-comparison results are used from the companion fourfold paper; see the [previous version](../Termination-of-gen || Version note: This version adds carrier-positivity and multiplier-ideal arguments and revises the contraction induction for ordinary negative-ray programs; see the [previous version](../Finite-ordinary-minimal-model-prog",034; 036,C,GAP-revised,,1429,201
+057,Fundamental groups of special complex varieties and root orbifolds,Algebraic and complex geometry,proof,3,no,,,C,GAP-unformalized,,1481,203
+058,Semialgebraic universal covers and bounded domains,Algebraic and complex geometry,proof,2,partial,,,C,GAP-partial,Lean doc does not cover: Semialgebraic-universal-covers-of-normal-projective-varieties-September-24-2026,1515,205
+059,Counterexamples to Zariski’s multiplicity conjecture,Algebraic and complex geometry,disproof/counterexample,2,no,,,B,GAP-unformalized,,1540,207
+060,The Global Spherical Shell conjecture,Algebraic and complex geometry,other,1,no,,,B,GAP-unformalized,,1565,209
+062,Projective contact classification and the LeBrun–Salamon conjecture,Algebraic and complex geometry,proof,1,no,,,B,GAP-unformalized,,1581,211
+063,The generalized Mukai conjecture,Algebraic and complex geometry,proof,1,no,,,B,GAP-unformalized,,1597,213
+064,Topological triviality of μ-constant surface singularities,Algebraic and complex geometry,proof,1,no,,,C,GAP-unformalized,,1613,215
+065,Virasoro constraints for complete intersections and projective-bundle towers,Algebraic and complex geometry,proof,2,no,,,C,GAP-unformalized,,1629,217
+066,Bounded klt complements for Fano contractions,Algebraic and complex geometry,proof,2,partial,,,C,GAP-partial,Lean doc does not cover: Bounded-klt-complements-for-Fano-contractions-September-25-2026,1654,219
+067,The Campana–Peternell conjecture in dimension six,Algebraic and complex geometry,proof,1,no,,,B,GAP-unformalized,,1679,221
+068,Anticanonical nonvanishing in every dimension,Algebraic and complex geometry,other,7,no,,,C,GAP-unformalized,,1695,223
+069,Global quantum geometric Langlands at irrational level,Algebraic and complex geometry,proof,1,no,,,B,GAP-unformalized,,1765,225
+071,Koebe’s circle-domain conjecture,Real and complex analysis,proof,2,yes,,,B,ORIGINAL,,1781,229
+072,Brennan's conjecture and the integral-means spectrum,Real and complex analysis,bound,2,yes,,,B,ORIGINAL,,1806,231
+073,The Falconer distance conjecture,Real and complex analysis,proof,1,yes,,,A,ORIGINAL,,1831,233
+074,Kakeya in three and four dimensions,Real and complex analysis,proof,2,no,,,A,GAP-unformalized,,1847,235
+075,The $`L\log L`$ Fourier-convergence conjecture,Real and complex analysis,proof,1,yes,,,B,ORIGINAL,,1872,237
+076,Real ultraflat Littlewood polynomials and unbounded binary merit factors,Real and complex analysis,proof,3,partial,,Erdos #1150,C,GAP-partial,Lean doc does not cover: Ultraflat-real-Littlewood-polynomials-October-5-2026; Nearly-minimal-maxima-and-positive-minima-of-Littlewood-polynomials-October-5-2026,1888,239
+077,Fourier restriction for positively curved surfaces,Real and complex analysis,proof,2,no,,,A,GAP-unformalized,,1922,241
+078,The three-dimensional Bochner–Riesz conjecture,Real and complex analysis,proof,1,no,,,A,GAP-unformalized,,1947,243
+079,Local smoothing for the Euclidean wave equation,Real and complex analysis,bound,2,yes,,,A,ORIGINAL,,1963,245
+080,The exact Sobolev endpoint for Schrödinger convergence,Real and complex analysis,proof,2,no,,,C,GAP-unformalized,,1988,247
+081,Riesz transforms and rectifiability in higher codimension,Real and complex analysis,proof,1,yes,,,C,ORIGINAL,,2013,249
+082,Annular variation and dyadic absolute bounds for the triangular Hilbert transform,Real and complex analysis,bound,3,partial,,,B,GAP-partial,Lean doc does not cover: Annular-variation-of-the-triangular-Hilbert-transform-at-the-symmetric-point-October-5-2026; An-L3-bound-for-the-dyadic-triangular-Hilbert-form-October-5-2026,2029,251
+083,Hilbert transforms along Lipschitz directions,Real and complex analysis,bound,1,yes,,,B,ORIGINAL,,2063,253
+084,The geometric case of the Erdős similarity conjecture,Real and complex analysis,proof,2,partial,,,B,GAP-partial,Lean doc does not cover: The-geometric-case-of-the-Erdos-similarity-conjecture-October-5-2026,2079,255
+085,Endpoint Sobolev regularity of centered disk averages,Real and complex analysis,proof,1,yes,,,C,ORIGINAL,,2104,257
+086,An L3 bound for the trilinear Hilbert transform,Real and complex analysis,bound,1,no,,,B,GAP-unformalized,,2120,259
+087,"The Mahler conjectures, functional inequalities and polar-product symplectic width",Convex and metric geometry,proof,3,yes,,,A,ORIGINAL,,2136,263
+088,Sharp projection-body inequalities and a counterexample to simplex maximization,Convex and metric geometry,disproof/counterexample,2,yes,,,C,ORIGINAL,,2170,265
+089,Bounded-distortion L1 embeddings of planar and bounded-treewidth graphs,Convex and metric geometry,proof,2,yes,,,C,ORIGINAL,,2195,267
+090,"Triangular-lattice optimality, long-range Riesz and Coulomb energies, and spherical logarithmic energy",Convex and metric geometry,bound,4,partial,,,C,GAP-partial,Lean doc does not cover: Universal-optimality-of-the-triangular-lattice-September-23-2026; Triangular-minimality-for-planar-Coulomb-renormalized-energy-September-23-2026,2220,269
+091,Logarithmic and Lp Brunn–Minkowski inequalities and the B-conjecture,Convex and metric geometry,proof,1,yes,,,B,ORIGINAL,,2263,271
+092,The optimal order of convex-body covering density,Convex and metric geometry,bound,2,yes,,,C,ORIGINAL,,2279,273
+093,Dimension-free logarithmic Sobolev inequality for subgaussian log-concave measures,Convex and metric geometry,proof,1,no,,,C,GAP-unformalized,,2304,275
+094,Subpolynomial dimension reduction in Lp,Convex and metric geometry,bound,1,yes,,,C,ORIGINAL,,2320,277
+095,Hyperbolicity cones without semidefinite lifts,Convex and metric geometry,disproof/counterexample,3,partial,,,C,GAP-partial,Lean doc does not cover: Hyperbolicity-Cones-Without-Semidefinite-Lifts-October-5-2026; An-Exact-Semidefinite-Lift-of-a-Nonspectrahedral-Hyperbolicity-Cone-October-5-2026,2336,279
+096,The Gaussian propeller conjecture in every dimension,Convex and metric geometry,bound,1,yes,,,B,ORIGINAL,,2370,281
+097,The Euclidean Steinitz–Bergström bound,Convex and metric geometry,bound,1,yes,,,B,ORIGINAL,,2386,283
+098,Compact counterexamples to bi-Lipschitz dimension reduction,Convex and metric geometry,disproof/counterexample,1,yes,,,B,ORIGINAL,,2402,285
+099,The sharp exponential scale of edit-distance distortion,Convex and metric geometry,bound,3,yes,,,C,ORIGINAL,,2418,287
+100,Cylinder coverings below the half-area bound,Convex and metric geometry,bound,4,yes,,,C,ORIGINAL,,2452,289
+101,The sharp simplex conjecture for isotropic constants,Convex and metric geometry,bound,1,no,,,B,GAP-unformalized,,2495,291
+102,The Unique Games Conjecture and optimal approximation thresholds,Theoretical computer science,bound,5,yes,,105; 106; 117; 125 (hardness-of-approximation cluster),A,ORIGINAL,,2511,295
+103,Exact derandomization of logarithmic space: $`\mathsf L=\mathsf{RL}=\mathsf{BPL}`$,Theoretical computer science,algorithm,1,yes,,,A,ORIGINAL,,2563,297
+104,"Quasipolynomial algorithms for mean-payoff, stochastic and parity games",Theoretical computer science,algorithm,4,partial,,(parity-games quasipolynomial part known: Calude-Jain-Khoussainov-Li-Stephan 2017),C,GAP-partial,Lean doc does not cover: Turn-Based-Stochastic-Mean-Payoff-Games-in-Deterministic-Quasipolynomial-Time-October-5-2026; Mean-payoff-parity-games-in-quasipolynomial-time-October-5-2026 | parity-game quasipolynomial algorithms already known (2017); mean-payoff/stochastic claims new,2579,299
+105,Perfect completeness for 2-to-1 games,Theoretical computer science,bound,1,yes,,102,C,ORIGINAL,,2622,301
+106,Hardness of coloring three-colorable graphs,Theoretical computer science,other,1,yes,,102,C,ORIGINAL,,2638,303
+107,Matrix multiplication with exponent at most 9/4,Theoretical computer science,algorithm,3,partial,,379 (379 claims omega=9/4 exactly over every field; supersedes 107),A,REDUNDANT-internal,REDUNDANT-internal: superseded by 379 (omega=9/4 exactly) | Lean doc does not cover: Matrix-Multiplication-Nine-Fourths-October-2-2026,2654,305
+108,A cubic permanent–determinant lower bound,Theoretical computer science,bound,1,yes,,379; ten-proofs C (permanent lower bounds),C,ORIGINAL,,2688,307
+109,Integer multiplication below $`n\log n`$,Theoretical computer science,algorithm,1,yes,,379 (log exponent of integer multiplication 1/2+o(1) supersedes 1-kappa),C,REDUNDANT-internal,REDUNDANT-internal: superseded by 379 (integer multiplication exponent 1/2+o(1)),2704,309
+110,Optimal-order randomized k-server on arbitrary metrics,Theoretical computer science,bound,2,yes,,,A,ORIGINAL,,2720,311
+111,One-sample matroid prophet inequalities against an almighty adversary,Theoretical computer science,proof,1,yes,,,C,ORIGINAL,,2745,313
+112,Beyond the square-root exponent for depth-three circuits,Theoretical computer science,algorithm,1,yes,,,C,ORIGINAL,,2761,315
+113,Approximate counting and entropy of perfect matchings,Theoretical computer science,algorithm,2,yes,,,C,ORIGINAL,,2777,317
+114,Approximate counting of common integer polymatroid bases,Theoretical computer science,algorithm,2,partial,,,C,GAP-partial,Lean doc does not cover: An-FPRAS-for-Common-Integer-Polymatroid-Bases-with-Binary-Capacities-October-5-2026,2806,319
+115,Sampling and counting contingency tables with arbitrary margins,Theoretical computer science,algorithm,2,yes,,,C,ORIGINAL,,2831,321
+116,Uniform black-box noncommutative identity testing across characteristics,Theoretical computer science,algorithm,3,partial,,,C,GAP-partial,Lean doc does not cover: Uniform-Matrix-Hitting-Points-in-Every-Positive-Characteristic-October-4-2026,2856,323
+117,Uniform sparsest cut: hardness and semidefinite gaps,Theoretical computer science,proof,2,partial,,102,C,GAP-partial,Lean doc does not cover: Constant-factor-hardness-of-uniform-sparsest-cut-September-24-2026,2890,325
+118,Bin packing and unbounded configuration-LP gaps,Theoretical computer science,disproof/counterexample,1,yes,,,C,ORIGINAL,,2915,327
+119,The Courtade–Kumar and Hellinger conjectures,Theoretical computer science,proof,2,partial,,,B,GAP-partial,Lean doc does not cover: Hellinger-contraction-with-arbitrary-Boolean-output-bias-September-24-2026,2931,329
+120,Almost-linear-time exact matching and prescribed-degree factors in general graphs,Theoretical computer science,algorithm,1,no,,,C,GAP-unformalized,,2956,331
+121,Almost-linear approximation of edit distance,Theoretical computer science,algorithm,1,yes,,,C,ORIGINAL,,2972,333
+122,Quantitative trace-reconstruction bounds with a uniform decoder,Theoretical computer science,bound,3,partial,,,C,GAP-partial,Lean doc does not cover: Uniform-quasipolynomial-time-trace-reconstruction-October-5-2026; A-latest-anchor-induction-with-spectrally-compact-masks-for-worst-case-trace-reconstruction-October-5-2026,2988,335
+124,Polynomial-time scheduling on three identical machines,Theoretical computer science,algorithm,1,yes,,,C,ORIGINAL,,3022,338
+125,The metric k-median approximation threshold and recovery,Theoretical computer science,bound,2,yes,,,C,ORIGINAL,,3038,340
+126,Exponential semidefinite complexity of perfect matching,Theoretical computer science,bound,1,yes,,,C,ORIGINAL,,3063,342
+127,Average sensitivity of polynomial threshold functions,Theoretical computer science,bound,1,yes,,,C,ORIGINAL,,3079,344
+128,A factor-two approximation for shortest common superstring,Theoretical computer science,algorithm,1,yes,,,C,ORIGINAL,,3095,346
+129,Exponential state costs for two-way automata,Theoretical computer science,bound,2,yes,,,C,ORIGINAL,,3111,348
+130,Exact Fourier transforms below $`n\log n`$,Theoretical computer science,algorithm,2,yes,,379 (Fourier log exponent 1/2 supersedes 1-delta),C,REDUNDANT-internal,REDUNDANT-internal: superseded by 379 (Fourier log exponent 1/2),3136,350
+131,Rapid mixing of graph switches for every degree sequence,Theoretical computer science,proof,1,yes,,,C,ORIGINAL,,3161,352
+132,A superquadratic separation of sensitivity and block sensitivity,Theoretical computer science,disproof/counterexample,1,yes,,,C,ORIGINAL,,3177,354
+133,The computational complexity of Weisfeiler–Leman refinement,Theoretical computer science,bound,4,yes,,,B,ORIGINAL,,3193,356
+134,Generalized star height at most three,Theoretical computer science,bound,3,yes,,,C,ORIGINAL,,3236,358
+135,Homogeneous depth-five lower bounds for iterated matrix multiplication,Theoretical computer science,bound,1,yes,,379,C,ORIGINAL,,3270,360
+136,A quasilinear PCP theorem for PPAD,Theoretical computer science,proof,1,no,,,C,GAP-unformalized,,3286,362
+137,One-tape time simulation in two-fifths-power space,Theoretical computer science,bound,1,yes,,,C,ORIGINAL,,3302,364
+138,Subset Sum in $`O(2^{0.49n})`$ time,Theoretical computer science,algorithm,2,no,,,A,GAP-unformalized,,3318,366
+139,Subpolynomial query complexity for log-concave sampling,Theoretical computer science,proof,1,yes,,,C,ORIGINAL,,3343,368
+140,Memory–sample lower bounds for noiseless Gaussian regression,Theoretical computer science,bound,6,yes,,,C,ORIGINAL,,3359,370
+141,Existential–universal real sentences in the counting hierarchy,Theoretical computer science,proof,1,no,,,C,GAP-unformalized,,3420,372
+142,Deterministic polynomial factorization over prime fields,Theoretical computer science,algorithm,1,no,,,A,GAP-unformalized,,3436,374
+143,Hilbert's sixteenth problem: uniform bounds for limit cycles,Dynamical systems and ergodic theory,bound,2,partial,,,A,GAP-partial,Lean doc does not cover: uniform-bounds-for-planar-polynomial-limit-cycles-September-24-2026,3452,384
+144,Banach’s simple Lebesgue-spectrum problem,Dynamical systems and ergodic theory,proof,1,yes,,,A,ORIGINAL,,3477,386
+145,Rokhlin’s multiple-mixing problem,Dynamical systems and ergodic theory,proof,1,yes,,,A,ORIGINAL,,3493,388
+146,Positive metric entropy for the standard map,Dynamical systems and ergodic theory,proof,1,yes,,,A,ORIGINAL,,3509,390
+147,The near-boundary Birkhoff conjecture,Dynamical systems and ergodic theory,proof,2,no,,,B,GAP-unformalized,,3525,392
+148,The entropy-rate dimension formula for self-similar measures,Dynamical systems and ergodic theory,bound,1,yes,,,C,ORIGINAL,,3550,394
+149,Classwise permanence for weakly reversible mass-action systems,Dynamical systems and ergodic theory,bound,2,partial,,,C,GAP-partial,Lean doc does not cover: Uniform-Permanence-in-Weakly-Reversible-Mass-Action-Systems-October-5-2026,3566,396
+150,Weak mixing of triangular billiards with an irrational angle,Dynamical systems and ergodic theory,proof,2,partial,,,C,GAP-partial,Lean doc does not cover: Weak-mixing-of-triangular-billiards-with-an-irrational-angle-October-5-2026,3591,398
+151,A C1 counterexample to the entropy conjecture,Dynamical systems and ergodic theory,disproof/counterexample,1,yes,,,B,ORIGINAL,,3616,400
+152,Zero entropy does not guarantee a smooth positive-volume model,Dynamical systems and ergodic theory,disproof/counterexample,1,partial,,,C,GAP-partial,Lean doc does not cover: headline not formalized; Lean doc says only a supporting/weaker result is formalized,3632,402
+153,Arithmetic classification and non-Pisot singularity for Bernoulli convolutions,Dynamical systems and ergodic theory,proof,1,no,,,C,GAP-unformalized,,3648,404
+154,Pointwise multiple ergodic averages for mixing transformations,Dynamical systems and ergodic theory,proof,4,no,,,C,GAP-unformalized,,3664,406
+155,A counterexample to periodic tiling in dimension three,Combinatorics,disproof/counterexample,1,yes,,,C,ORIGINAL,,3711,410
+156,Borsuk's conjecture fails in dimension nine,Combinatorics,disproof/counterexample,1,yes,,-,B,ORIGINAL,Borsuk already false since 1993 (Kahn-Kalai); claim lowers dimension to 9,3727,412
+157,"Graph coloring, clique minors, and Colin de Verdière invariants",Combinatorics,disproof/counterexample,3,partial,,-,A,GAP-partial,Lean doc does not cover: A-counterexample-to-the-Colin-de-Verdiere-chromatic-conjecture-September-23-2026,3743,414
+158,The Euclidean plane cannot be colored with five colors,Combinatorics,disproof/counterexample,1,yes,,-,A,ORIGINAL,7-colour upper bound is classical; 5-colour impossibility is the new part,3777,416
+159,Erdős’s reciprocal-sum conjecture and quasipolynomial Szemerédi bounds,Combinatorics,bound,1,yes,,160 (Erdos AP / vdW problems); Erdos #3,A,ORIGINAL,,3793,418
+160,Superexponential van der Waerden numbers,Combinatorics,bound,1,yes,,159; 170; Erdos #138,C,ORIGINAL,,3813,420
+161,Counterexamples to Sidorenko’s conjecture and the forcing conjecture,Combinatorics,disproof/counterexample,1,yes,,,A,ORIGINAL,,3829,422
+162,Counterexamples to Ryser’s covering conjecture,Combinatorics,disproof/counterexample,2,yes,,,B,ORIGINAL,,3845,424
+164,Hindman’s finite sums and products conjecture,Combinatorics,algorithm,1,no,,,B,GAP-unformalized,,3870,426
+165,The Harary–Hill and Zarankiewicz crossing-number formulas,Combinatorics,proof,2,yes,,,C,ORIGINAL,,3886,428
+166,The higher-dimensional Erdős distinct-distances conjecture,Combinatorics,proof,1,no,,167,B,GAP-unformalized,,3915,430
+167,Planar distinct distances and unit-distance bounds,Combinatorics,bound,2,yes,,166,C,ORIGINAL,,3931,432
+168,Combinatorial invariance of Kazhdan–Lusztig polynomials,Combinatorics,proof,1,yes,,,A,ORIGINAL,,3956,434
+169,Shareshian–Wachs elementary positivity,Combinatorics,proof,1,yes,,,C,ORIGINAL,,3972,436
+170,Sharp logarithmic exponents for off-diagonal Ramsey numbers,Combinatorics,bound,2,yes,,160; 189; ten-proofs I (Ramsey numbers),B,ORIGINAL,,3988,438
+171,The hypercube Ramsey conjecture,Combinatorics,proof,1,no,,,B,GAP-unformalized,,4017,440
+172,Classification of finite Euclidean Ramsey configurations,Combinatorics,bound,1,yes,,,B,ORIGINAL,,4033,442
+173,Seymour’s second-neighborhood conjecture,Combinatorics,proof,1,yes,,,A,ORIGINAL,,4049,444
+174,Deterministic construction of strong thin spanning trees,Combinatorics,proof,2,yes,,,C,ORIGINAL,,4065,446
+175,"Talagrand’s expectation thresholds, discrete convexity, and graph decompositions",Combinatorics,disproof/counterexample,3,partial,,,B,GAP-partial,Lean doc does not cover: Graph-Decompositions-at-the-Integral-Expectation-Threshold-October-5-2026,4090,448
+176,The second Kahn–Kalai conjecture with an edge-count bound,Combinatorics,bound,1,yes,,,B,ORIGINAL,,4124,450
+177,Bounded-degree coboundary expanders,Combinatorics,bound,1,yes,,,C,ORIGINAL,,4140,452
+178,Deterministic nonbipartite Ramanujan graphs in every fixed degree,Combinatorics,algorithm,1,no,,,C,GAP-unformalized,,4156,454
+179,The circulant Hadamard and Barker-sequence conjectures,Combinatorics,proof,1,yes,,,A,ORIGINAL,,4172,456
+180,Barnette’s Hamiltonian-cycle conjecture,Combinatorics,proof,1,yes,,,B,ORIGINAL,,4188,458
+181,The Erdős–Gallai cycle-decomposition conjecture,Combinatorics,bound,1,yes,,Erdos #184,B,ORIGINAL,,4204,460
+182,Power savings for intersective polynomial differences and prime arguments,Combinatorics,bound,3,partial,,,C,GAP-partial,Lean doc does not cover: A-power-saving-for-intersective-polynomial-differences-with-an-exponent-depending-only-on-the-degree-October-5-2026; A-Power-Saving-for-Polynomial-Differences-at-Prime-Arguments-October-5-2026,4220,462
+183,Power savings for planar halving lines and k-sets,Combinatorics,bound,1,yes,,,C,ORIGINAL,,4254,464
+184,Correspondence coloring with a fixed forbidden subgraph,Combinatorics,proof,2,partial,,,C,GAP-partial,Lean doc does not cover: Correspondence-Coloring-Graphs-with-a-Forbidden-Clique-October-5-2026,4270,466
+185,Counterexamples to infinite matroid intersection and packing/covering,Combinatorics,disproof/counterexample,1,yes,,,C,ORIGINAL,,4295,468
+186,Uniform influence and sharp thresholds for graph and hypergraph properties,Combinatorics,bound,2,partial,,,C,GAP-partial,Lean doc does not cover: A-uniform-influence-bound-for-hypergraph-properties-October-5-2026,4311,470
+187,Snaky in 21 Maker moves,Combinatorics,other,1,yes,,,C,ORIGINAL,,4336,472
+188,The sharp terminal leave in random triangle removal,Combinatorics,bound,1,yes,,,C,ORIGINAL,,4352,474
+189,Cycle–clique Ramsey numbers,Combinatorics,bound,1,yes,,170; ten-proofs I,B,ORIGINAL,,4368,476
+190,Polynomial removal fails for ordered binary matrices,Combinatorics,disproof/counterexample,1,yes,,,C,ORIGINAL,,4384,478
+191,A power improvement in the Heilbronn triangle lower bound,Combinatorics,bound,1,yes,,,C,ORIGINAL,,4400,480
+192,Boolean functions violate the square-root degree bound by arbitrary factors,Combinatorics,disproof/counterexample,1,yes,,,C,ORIGINAL,,4416,482
+193,Serre’s intersection-multiplicity conjecture,Algebra,proof,1,no,,,A,GAP-unformalized,,4436,486
+194,Lech’s multiplicity conjecture,Algebra,proof,1,partial,,,B,GAP-partial,Lean doc does not cover: headline not formalized; Lean doc says only a supporting/weaker result is formalized,4452,488
+195,A counterexample to the small Cohen–Macaulay module conjecture,Algebra,disproof/counterexample,1,yes,,,A,ORIGINAL,,4468,490
+196,A counterexample to Kaplansky’s zero-divisor conjecture,Algebra,disproof/counterexample,1,yes,,197; 285,A,ORIGINAL,,4484,492
+197,A torsion-free group algebra that is not directly finite,Algebra,disproof/counterexample,4,partial,,"196; 294; ten-proofs D (197 claims a nonsofic group, ten-proofs D claims one)",A,GAP-partial,"fidelity: headline says torsion-free and nonsofic; Lean challenges (KaplanskyDirectFiniteness.lean, KaplanskyFinitelyPresented.lean:7) have torsion and omit nonsoficity | Lean doc does not cover: A-Torsion-Free-Group-Algebra-That-Is-Not-Directly-Finite-October-4-2026",4500,494
+198,A counterexample to finitistic-dimension finiteness,Algebra,disproof/counterexample,1,yes,,,A,ORIGINAL,,4543,496
+199,"Counterexamples to Auslander–Reiten, Tachikawa and related homological conjectures",Algebra,disproof/counterexample,2,yes,,,B,ORIGINAL,,4559,498
+200,Eisenbud–Green–Harris and lex-plus-powers,Algebra,proof,2,no,,,C,GAP-unformalized,,4584,500
+201,A counterexample to Kurosh’s division-ring problem,Algebra,disproof/counterexample,1,no,,,B,GAP-unformalized,,4609,502
+202,The blockwise Alperin weight conjecture,Algebra,proof,1,no,,,A,GAP-unformalized,,4625,504
+203,Donovan's conjecture over fields and complete mixed-characteristic DVRs,Algebra,proof,2,no,,,B,GAP-unformalized,,4641,506
+204,Tensor saturation for even spin groups,Algebra,proof,1,no,,,C,GAP-unformalized,,4666,508
+205,Saxl’s conjecture and universal tensor squares,Algebra,proof,2,yes,,,B,ORIGINAL,,4682,510
+206,Finite lattice representation and undecidability,Algebra,disproof/counterexample,2,partial,,,C,GAP-partial,Lean doc does not cover: A-Negative-Solution-to-the-Finite-Lattice-Representation-Problem-September-24-2026,4707,512
+207,The ℓ¹-Bass conjecture for all discrete groups,Algebra,proof,2,partial,,285,B,GAP-partial,Lean doc does not cover: The-l1-Bass-Conjecture-for-Discrete-Groups-October-5-2026,4732,514
+208,Finite symmetric tensor categories and the Verlinde tower,Algebra,proof,1,no,,,C,GAP-unformalized,,4757,516
+209,Integral counterexamples to Gersten’s conjecture,Algebra,disproof/counterexample,2,no,,,B,GAP-unformalized,,4773,518
+210,Foulkes' conjecture for sixth powers and quadratic stabilization,Algebra,proof,2,partial,,,B,GAP-partial,Lean doc does not cover: Foulkes-Conjecture-for-the-Sixth-Symmetric-Power-September-25-2026,4798,520
+211,"The geometric phase diagram, diffusion, and spectra of random planar maps",Probability and statistical mechanics,other,7,partial,,,C,GAP-partial,Lean doc does not cover: Random-Walks-on-Critical-FK-Ising-Maps-and-Liouville-Brownian-Motion-October-5-2026; Spectral-convergence-for-critical-FK-Ising-planar-maps-October-5-2026; A-Linear-Clock-for-Random-Walk-on-Tree-Weighted-Planar-Maps-October-5-2026; Canonical-conformal-limits-of-subcritical-FK-planar-maps-September-2,4823,524
+212,Planar first-passage geometry and the absence of bigeodesics,Probability and statistical mechanics,proof,2,partial,,,C,GAP-partial,Lean doc does not cover: No-bigeodesics-in-planar-first-passage-percolation-September-24-2026,4893,526
+213,Critical percolation on every quasi-transitive graph,Probability and statistical mechanics,proof,2,yes,,,A,ORIGINAL,,4918,528
+214,The Benjamini–Schramm nonuniqueness conjecture,Probability and statistical mechanics,disproof/counterexample,1,yes,,,B,ORIGINAL,,4943,530
+215,Canonical $`O(3)`$ continuum limit and exact $`O(4)`$ mass asymptotics,Probability and statistical mechanics,bound,5,partial,,,C,GAP-partial,Lean doc does not cover: The-canonical-massive-continuum-limit-of-the-two-dimensional-O3-model-October-4-2026; An-Isolated-Particle-Pole-for-the-Two-Dimensional-O3-Spin-Field-October-4-2026; Exact-mass-asymptotics-for-the-two-dimensional-O4-lattice-model-October-5-2026; Sharp-mass-bounds-for-the-two-dimensional-O4-model-Sep,4959,532
+216,Critical and near-critical XY scaling and BKT universality,Probability and statistical mechanics,proof,6,no,,,A,GAP-unformalized,,5015,534
+217,The low-temperature Sherrington–Kirkpatrick fluctuation law,Probability and statistical mechanics,bound,2,no,,,C,GAP-unformalized,,5084,536
+218,Conformal universality for weakly interacting and random-bond Ising models,Probability and statistical mechanics,other,6,partial,,,B,GAP-partial,Lean doc does not cover: Quenched-SLE3-limits-for-general-weak-random-bond-Ising-models-October-5-2026; Quenched-SLE3-Universality-for-the-Weak-Random-Bond-Ising-Model-October-5-2026; Logarithmic-Relative-Fluctuations-in-the-Weakly-Disordered-Planar-Ising-Model-October-5-2026; Conformal-universality-of-bulk-Ising-correlatio,5109,538
+219,GOE bulk universality for regular graphs with weak Anderson disorder,Probability and statistical mechanics,other,2,no,,,B,GAP-unformalized,,5170,540
+220,Directional zero–one laws beyond iid environments and iid ballisticity,Probability and statistical mechanics,other,3,partial,,,C,GAP-partial,Lean doc does not cover: A-directional-zero-one-law-for-finite-range-dependent-random-environments-October-5-2026,5195,542
+221,The Mézard–Parisi formula for diluted spin glasses,Probability and statistical mechanics,algorithm,1,yes,,,B,ORIGINAL,,5229,544
+222,Perceptron free energies and microscopic jamming exponents,Probability and statistical mechanics,bound,4,partial,,,C,GAP-partial,Lean doc does not cover: headline not formalized; Lean doc says only a supporting/weaker result is formalized; Microscopic-jamming-in-the-negative-spherical-perceptron-September-24-2026; The-spherical-perceptron-with-bi-orthogonally-invariant-disorder-September-24-2026,5245,546
+223,"Random-cluster interfaces: critical, disordered, thermal, and natural-time scaling",Probability and statistical mechanics,proof,6,no,,,C,GAP-unformalized,,5292,548
+224,Critical and quenched near-critical universality for Poisson–Voronoi percolation,Probability and statistical mechanics,proof,3,no,,,C,GAP-unformalized,,5353,550
+225,Gaussian free field limits throughout the balanced six-vertex regime,Probability and statistical mechanics,other,1,no,,,C,GAP-unformalized,,5387,552
+226,The double-dimer loop ensemble converges to CLE4,Probability and statistical mechanics,proof,1,no,,,C,GAP-unformalized,,5403,554
+227,Critical SK autocorrelation processes and dynamics across the temperature transition,Probability and statistical mechanics,bound,8,partial,,,C,GAP-partial,Lean doc does not cover: headline not formalized; Lean doc says only a supporting/weaker result is formalized; Universality-of-critical-quench-autocorrelations-in-the-Sherrington-Kirkpatrick-model-October-5-2026; Functional-universality-of-critical-SK-autocorrelations-October-5-2026; A-typical-start-upper-bound-for-low-temp,5419,556
+228,Continuum phase transitions for radial pair potentials,Probability and statistical mechanics,bound,2,yes,,,C,ORIGINAL,,5498,558
+229,Exact three- and four-state reconstruction thresholds and four-state tree capacity,Probability and statistical mechanics,bound,3,partial,,,C,GAP-partial,Lean doc does not cover: The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026; A-Capacity-Criterion-for-Four-State-Potts-Reconstruction-on-Trees-October-5-2026,5523,560
+230,Exact Hausdorff gauges for SLE,Probability and statistical mechanics,proof,2,yes,,,B,ORIGINAL,,5557,562
+231,The free uniform spanning forest is a factor of IID,Probability and statistical mechanics,other,1,yes,,,C,ORIGINAL,,5582,564
+232,Gaussian fields and interfaces for triangular-lattice Lipschitz heights,Probability and statistical mechanics,proof,3,no,"REVISED: Version note: This version supplies the annulus proof of the circuit estimate used in the discrete argument; see the [previous version](../Gaussian-free-field-limits-of-weighted-integer-Lipschitz-heights-September-25-202 || Version note: This version derives the conditional cut and loop estimates from the companion weighted annulus circuit theorem at $x=1$; see the [previous version](../The-Gaussian-free-field-limit-of-integer-Lipschitz-hei || Version note: This version repairs the boundary-attachment, landing-comparison, and multiscale separation arguments, including the conditional walk and hookup steps, and supplies terminal-side identification and harmonic",233,B,GAP-revised,,5598,566
+233,The joint critical Ashkin–Teller current limit,Probability and statistical mechanics,other,1,no,"REVISED: Version note: This version corrects the transmission and boundary-collar arguments, replaces excursion convergence with a signed-loop-soup/GMC argument tied to the same limiting field, and updates the companion-paper cit",232,C,GAP-revised,,5632,568
+234,All-temperature pressure of orthogonally invariant Ising spin glasses,Probability and statistical mechanics,proof,1,yes,,,B,ORIGINAL,,5648,570
+235,"Limiting random SAT thresholds, sharp variance and computability",Probability and statistical mechanics,bound,4,partial,,,C,GAP-partial,Lean doc does not cover: Linear-Variance-of-the-Random-3-SAT-Hitting-Time-October-5-2026,5664,572
+236,The exact factor-of-IID threshold for free Ising spins on trees,Probability and statistical mechanics,bound,1,yes,,,B,ORIGINAL,,5707,574
+237,The three-quarter exponent for honeycomb self-avoiding walk,Probability and statistical mechanics,bound,13,partial,,,C,GAP-partial,Lean doc does not cover: headline not formalized; Lean doc says only a supporting/weaker result is formalized; Radial-transfer-estimates-and-polygon-length-laws-for-honeycomb-walks-September-26-2026; Cylinder-loop-weights-and-planar-nesting-September-26-2026; Mass-and-covering-exponents-for-fixed-length-honeycomb-walks-Sept,5723,576
+238,Optimal logarithmic mixing of the Thorp shuffle,Probability and statistical mechanics,bound,12,partial,,,B,GAP-partial,Lean doc does not cover: Random-coordinate-frames-and-partial-permutation-laws-September-26-2026; Conditional-information-under-deterministic-coordinate-sweeps-September-26-2026,5847,578
+239,Sharp singularity rates for symmetric random sign matrices,Probability and statistical mechanics,bound,2,no,,,C,GAP-unformalized,,5962,580
+240,Shelah's eventual categoricity and the prescribed-threshold obstruction,Mathematical logic,bound,2,partial,,,A,GAP-partial,Lean doc does not cover: Eventual-Categoricity-for-Abstract-Elementary-Classes-September-24-2026,5989,584
+241,Rigidity of the Turing degrees,Mathematical logic,proof,1,yes,,,A,ORIGINAL,,6014,586
+242,Single-fold Diophantine representations and undecidability under an at-most-one-solution promise,Mathematical logic,disproof/counterexample,1,yes,,,C,ORIGINAL,,6030,588
+243,Separating choiceless counting from polynomial time and witnessed choice,Mathematical logic,disproof/counterexample,2,yes,,,C,ORIGINAL,,6046,590
+244,The Partition Principle does not imply Choice,Mathematical logic,disproof/counterexample,1,yes,,,A,ORIGINAL,,6071,592
+245,Weak normalization implies strong normalization in pure type systems,Mathematical logic,proof,1,yes,,,C,ORIGINAL,,6087,594
+246,Cannon's conjecture,Group theory,proof,1,yes,,,A,ORIGINAL,,6103,598
+247,An infinite finitely presented residually finite 2-group and a finitely presented nil algebra,Group theory,proof,2,partial,,,C,GAP-partial,Lean doc does not cover: An-infinite-finitely-presented-residually-finite-2-group-October-5-2026,6119,600
+248,Thompson's group F is nonamenable,Group theory,disproof/counterexample,1,yes,,,A,ORIGINAL,,6144,602
+249,A finitely generated Eilenberg–Ganea counterexample,Group theory,disproof/counterexample,1,yes,,,A,ORIGINAL,,6160,604
+250,Boone–Higman embeddings with higher finiteness,Group theory,other,3,yes,,,B,ORIGINAL,,6176,606
+251,"Amenability, unitarizability, and strong Ulam stability",Group theory,proof,2,partial,,,A,GAP-partial,Lean doc does not cover: Strong-Ulam-Stability-Characterizes-Amenability-October-5-2026,6210,608
+252,A torsion-free hyperbolic group that is neither residually finite nor linear over any field,Group theory,disproof/counterexample,1,yes,,,C,ORIGINAL,,6235,610
+253,An infinite finitely presented simple amenable group,Group theory,proof,1,yes,,,C,ORIGINAL,,6251,612
+254,Classifying spaces and geometric obstructions for Artin groups,Group theory,proof,3,yes,,,C,ORIGINAL,,6267,614
+255,Quasi-isometric recognition of virtually polycyclic groups,Group theory,proof,1,yes,,,C,ORIGINAL,,6301,616
+256,Nonsingular systems of equations over arbitrary groups,Group theory,bound,2,partial,,,C,GAP-partial,Lean doc does not cover: Nonsingular-systems-of-equations-over-arbitrary-groups-October-5-2026,6317,618
+257,A hyperbolic group without a geometric CAT(0) action,Group theory,disproof/counterexample,1,yes,,,C,ORIGINAL,,6342,620
+258,Gersten’s conjecture and virtual compact specialness of one-relator groups,Group theory,proof,2,no,,,B,GAP-unformalized,,6358,622
+259,A group without fixed price,Group theory,disproof/counterexample,1,no,,,C,GAP-unformalized,,6383,624
+260,"Spacetime Penrose inequalities: enclosing area, charge, rotation, and anti-de Sitter extensions",Mathematical physics,bound,13,partial,,,B,GAP-partial,Lean doc does not cover: headline not formalized; Lean doc says only a supporting/weaker result is formalized; The-spacetime-Penrose-inequality-with-charge-and-original-data-rigidity-October-5-2026; A-Charged-Reduction-of-the-Spacetime-Penrose-Inequality-in-Spatial-Dimensions-at-Least-Four-October-5-2026; Spacetime-Penrose-,6399,628
+261,Localization and delocalization in the Anderson model,Mathematical physics,proof,2,partial,,,A,GAP-partial,Lean doc does not cover: headline not formalized; Lean doc says only a supporting/weaker result is formalized; Absolutely-Continuous-Spectrum-for-Weak-Disorder-Anderson-Models-in-Dimensions-at-Least-Three-September-23-2026,6527,630
+262,Sharp finite-matrix Lieb–Thirring inequalities and all equality cases,Mathematical physics,bound,3,partial,,,B,GAP-partial,Lean doc does not cover: Equality-cases-in-the-sharp-one-dimensional-matrix-Lieb-Thirring-inequality-October-5-2026; Sharp-one-dimensional-Lieb-Thirring-inequalities-for-matrix-potentials-October-5-2026,6552,632
+263,The ionization and generalized ionization conjectures,Mathematical physics,bound,3,partial,,,A,GAP-partial,Lean doc does not cover: Uniform-excess-charge-for-Coulomb-molecules-and-the-outer-radius-of-neutral-atoms-September-24-2026,6586,634
+264,Strong cosmic censorship near two-ended Kerr data,Mathematical physics,proof,3,no,,,C,GAP-unformalized,,6620,636
+265,Area laws and tensor networks for two-dimensional gapped systems,Mathematical physics,bound,2,no,,,C,GAP-unformalized,,6654,638
+266,Exactly three mutually unbiased bases in dimension six,Mathematical physics,disproof/counterexample,2,partial,,,A,GAP-partial,Lean doc does not cover: headline not formalized; Lean doc says only a supporting/weaker result is formalized | Lean proves only <=5 MUBs; N(6)=3 rests on certified binary64 C++ computation,6679,640
+267,Positive-temperature Bose–Einstein condensation and exact quantum depletion,Mathematical physics,bound,5,partial,,,A,GAP-partial,Lean doc does not cover: Bose-Einstein-condensation-at-positive-temperature-in-the-dilute-hard-sphere-gas-October-5-2026; Quantum-Depletion-and-Momentum-Distribution-in-the-Dilute-Hard-Sphere-Bose-Gas-October-5-2026; Quantum-Depletion-for-Fixed-Bounded-Repulsive-Potentials-October-5-2026; A-density-uniform-condensate-bound-,6704,642
+268,The spin-one Haldane gap,Mathematical physics,bound,2,no,,,A,GAP-unformalized,,6756,644
+269,Uniform Laughlin gap and stability under bounded scalar disorder,Mathematical physics,bound,2,yes,,,B,ORIGINAL,,6781,646
+270,Threshold and positive-energy bound states of the BFSS matrix model,Mathematical physics,bound,2,no,,,B,GAP-unformalized,,6806,648
+271,"Bloch's law, its lattice correction, and the spherical magnetization law",Mathematical physics,proof,4,partial,,,A,GAP-partial,Lean doc does not cover: Blochs-Law-for-Finite-Range-Heisenberg-Ferromagnets-in-Three-Dimensions-October-5-2026; The-first-lattice-correction-to-Blochs-law-October-5-2026; The-spherical-magnetization-law-for-the-three-dimensional-quantum-Heisenberg-ferromagnet-October-5-2026,6831,650
+272,Entanglement without distillable secret key,Mathematical physics,proof,1,yes,,,C,ORIGINAL,,6874,652
+273,The entropy photon-number inequality,Mathematical physics,disproof/counterexample,1,yes,,,C,ORIGINAL,,6890,654
+274,Parity is not in QAC0,Mathematical physics,disproof/counterexample,2,yes,,,C,ORIGINAL,,6906,656
+275,QMA-hardness of continuum Coulomb energy,Mathematical physics,proof,2,yes,,,B,ORIGINAL,,6931,658
+276,Classical capacity of generalized amplitude damping,Mathematical physics,bound,1,yes,,,C,ORIGINAL,,6956,660
+277,Threshold repetition for entangled games,Mathematical physics,bound,1,yes,,ten-proofs G (entangled-game repetition; same delta^13/log(|A||B|) form - strong overlap),C,ORIGINAL,,6972,662
+278,Failure of Kohn–Sham ensemble representation,Mathematical physics,disproof/counterexample,1,no,,,B,GAP-unformalized,,6988,664
+279,Exact quantum factoring over a fixed finite gate set,Mathematical physics,algorithm,1,yes,,,C,ORIGINAL,,7004,666
+280,Unitary vertex operator algebras and conformal nets,Mathematical physics,proof,1,yes,,,C,ORIGINAL,,7020,668
+281,QAOA attains the SK optimum in the thermodynamic-first limit,Mathematical physics,proof,2,yes,,,B,ORIGINAL,,7036,670
+282,From scale symmetry to local conformal symmetry in four-dimensional QFT,Mathematical physics,bound,1,no,,,A,GAP-unformalized,,7061,673
+283,Polynomial-time unitary synthesis from a Boolean oracle,Mathematical physics,algorithm,1,no,,,C,GAP-unformalized,,7077,675
+284,The optimal quartic separation between randomized and quantum queries,Mathematical physics,disproof/counterexample,1,no,,,C,GAP-unformalized,,7093,677
+285,Counterexamples to Baum–Connes and Kadison–Kaplansky,Operator algebras,disproof/counterexample,3,no,,207; 196,A,GAP-unformalized,,7109,681
+286,Rigidity and arithmetic of lattice von Neumann algebras,Operator algebras,proof,2,no,,ten-proofs E (Connes rigidity; related topic),C,GAP-unformalized,,7143,683
+287,Isomorphism of the free group factors,Operator algebras,proof,1,yes,,,A,ORIGINAL,,7168,685
+288,Kadison's similarity conjecture,Operator algebras,proof,1,yes,,,A,ORIGINAL,,7184,687
+289,Strong Kadison–Kastler stability and its spatial boundaries,Operator algebras,proof,3,partial,,,B,GAP-partial,Lean doc does not cover: Near-Inclusions-of-von-Neumann-Algebras-Without-Small-Spatial-Embeddings-October-5-2026; Close-Separable-Cstar-Algebras-Without-Spatial-Conjugacy-October-5-2026,7200,689
+290,Relative bicentralizers and modular spectral recovery,Operator algebras,proof,2,partial,,,C,GAP-partial,Lean doc does not cover: Expected-amenable-subalgebras-preserving-core-commutants-September-23-2026,7234,691
+291,"Cuntz comparison, nuclear dimension, and equivariant Jiang–Su stability",Operator algebras,proof,4,partial,,,C,GAP-partial,Lean doc does not cover: Equivariant-Jiang-Su-Stability-for-Amenable-Actions-in-the-Unital-Stably-Finite-Case-October-5-2026; Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026; Nuclear-dimension-and-Jiang-Su-stability-without-elementary-subquotients-September-23-2026,7259,693
+292,Kirchberg's $`\mathcal O_2`$ norm-ultrapower embedding problem,Operator algebras,disproof/counterexample,1,yes,,,B,ORIGINAL,,7302,695
+293,"Invariant projections, hyperinvariant subspaces, and transitive algebras",Operator algebras,proof,2,yes,,,C,ORIGINAL,,7318,697
+294,Kaplansky's quasitrace conjecture and failure of tensor-product stable finiteness,Operator algebras,disproof/counterexample,1,yes,,197,B,ORIGINAL,,7343,699
+295,The Kadison–Ringrose cohomology conjecture,Operator algebras,proof,1,yes,,,B,ORIGINAL,,7359,701
+296,The generator problem for finite factors,Operator algebras,proof,1,yes,,,A,ORIGINAL,,7375,703
+297,A ZFC counterexample to Naimark's problem,Operator algebras,disproof/counterexample,1,yes,,,B,ORIGINAL,,7391,705
+298,Two notions of free entropy differ even when both are finite,Operator algebras,disproof/counterexample,1,yes,,,C,ORIGINAL,,7407,707
+299,The Kirchberg–Rørdam character criterion and infinite tensor-power Jiang–Su stability,Operator algebras,other,1,yes,,,B,ORIGINAL,,7423,709
+300,Approximation and quadratic strong-operator paving,Operator algebras,proof,2,no,,,C,GAP-unformalized,,7439,711
+301,Trace cones and Razak–Jacelon stabilization,Operator algebras,bound,1,partial,,,C,GAP-partial,Lean doc does not cover: headline not formalized; Lean doc says only a supporting/weaker result is formalized,7464,713
+302,Radius of comparison equals half the mean dimension,Operator algebras,other,2,no,,,C,GAP-unformalized,,7480,715
+303,Weak pure infiniteness and Cuntz-algebra absorption,Operator algebras,proof,1,yes,,,C,ORIGINAL,,7505,717
+304,The Hilbert–Smith conjecture in every dimension,Topology,proof,1,no,,,A,GAP-unformalized,,7521,721
+305,Four-dimensional disk embedding and Wall's conjecture,Topology,disproof/counterexample,3,no,,381,A,GAP-unformalized,,7537,723
+306,The purely cosmetic surgery conjecture,Topology,disproof/counterexample,1,no,,,B,GAP-unformalized,,7571,725
+307,Failure of rational injectivity for maximal coarse assembly,Topology,disproof/counterexample,2,partial,,,C,GAP-partial,Lean doc does not cover: Failure-of-rational-injectivity-for-maximal-coarse-assembly-October-5-2026,7587,727
+308,Finite Smith–Toda complexes at every height,Topology,proof,2,no,,,C,GAP-unformalized,,7612,729
+309,The Kervaire invariant problem at the prime three,Topology,proof,1,no,,,B,GAP-unformalized,,7637,731
+310,Quillen's conjecture in rational homology,Topology,proof,1,no,,,B,GAP-unformalized,,7653,733
+311,The Hovey–Strickland and Chai conjectures,Topology,proof,1,no,,,B,GAP-unformalized,,7669,735
+312,The Grothendieck homotopy hypothesis,Topology,proof,1,yes,,,B,ORIGINAL,,7685,737
+313,Finite generation for the $`K(n)`$-local sphere,Topology,proof,1,no,,,C,GAP-unformalized,,7701,739
+314,Cyclic length and chromatic fixed-point loss,Topology,bound,1,no,,,C,GAP-unformalized,,7717,741
+315,The four-dimensional Singer conjecture,Topology,proof,1,no,,,B,GAP-unformalized,,7733,743
+316,Curtis’s conjecture,Topology,proof,1,no,,,B,GAP-unformalized,,7749,745
+317,Thomason model structures in all strict higher dimensions,Topology,proof,1,yes,,,C,ORIGINAL,,7765,747
+318,Chromatic splitting: filtrations and counterexamples,Topology,disproof/counterexample,5,no,,,C,GAP-unformalized,,7781,749
+319,Counterexamples to finite generation at chromatic height two,Topology,disproof/counterexample,1,no,,,C,GAP-unformalized,,7833,751
+320,Nonhomeomorphic closed aspherical four-manifolds,Topology,disproof/counterexample,1,no,,,C,GAP-unformalized,,7849,753
+321,A counterexample to Wall's finite D(2) problem,Topology,disproof/counterexample,1,no,,,B,GAP-unformalized,,7865,755
+322,Tingley’s sphere-isometry problem,Functional analysis,proof,1,yes,,,B,ORIGINAL,,7881,761
+323,Independence of the separable quotient problem,Functional analysis,disproof/counterexample,1,yes,,,A,ORIGINAL,,7897,763
+324,Lipschitz equivalent Banach spaces need not be linearly isomorphic,Functional analysis,disproof/counterexample,2,yes,,,B,ORIGINAL,,7913,765
+325,The complete Crouzeix conjecture,Functional analysis,proof,2,yes,,,A,ORIGINAL,,7938,767
+326,The cotype–cotype conjecture under the approximation property,Functional analysis,proof,1,yes,,,B,ORIGINAL,,7963,769
+327,Markov type characterizes superreflexivity,Functional analysis,proof,1,yes,,,C,ORIGINAL,,7979,771
+328,Nonexpansive fixed points in reflexive Banach spaces,Functional analysis,proof,1,yes,,,B,ORIGINAL,,7995,773
+329,A counterexample to metric-entropy duality,Functional analysis,disproof/counterexample,1,yes,,,C,ORIGINAL,,8011,775
+330,A uniformly discrete counterexample to bounded approximation in Lipschitz-free spaces,Functional analysis,disproof/counterexample,1,yes,,,B,ORIGINAL,,8027,777
+331,Reflexive midpoint convexity and diamond distortion,Functional analysis,bound,7,yes,,,C,ORIGINAL,,8043,779
+332,Metric Markov cotype of ℓ1 and Hilbert-space Lipschitz extension,Functional analysis,proof,1,no,,,B,GAP-unformalized,,8113,781
+333,Smooth isometric immersions of surfaces into ℝ4,Differential geometry,other,1,yes,,,C,ORIGINAL,,8129,785
+334,A smooth surface metric with no local isometric immersion in ℝ3,Differential geometry,disproof/counterexample,1,yes,,,C,ORIGINAL,,8145,787
+335,Gromov’s integral scalar-curvature bound for simplicial volume,Differential geometry,bound,2,no,,,B,GAP-unformalized,,8161,789
+336,"Spectral scalar curvature, Urysohn width, and macroscopic dimension",Differential geometry,bound,3,no,,,C,GAP-unformalized,,8190,791
+337,Sharp Cartan–Hadamard isoperimetry and rigidity,Differential geometry,bound,2,partial,,,C,GAP-partial,Lean doc does not cover: Generalized-Cartan-Hadamard-isoperimetry-and-Euclidean-equality-rigidity-September-23-2026; Sharp-integral-fillings-in-CAT(0)-spaces-September-23-2026,8224,793
+338,Yau's uniformization conjecture,Differential geometry,proof,1,no,,,A,GAP-unformalized,,8249,795
+339,Katok's entropy rigidity conjecture,Differential geometry,proof,1,no,,,B,GAP-unformalized,,8265,797
+340,A counterexample to the nearby Lagrangian conjecture,Differential geometry,disproof/counterexample,1,no,,,A,GAP-unformalized,,8281,799
+341,Donaldson's hypersymplectic deformation conjecture,Differential geometry,proof,1,no,"REVISED: Version note: This version clarifies the prescribed cohomology-class criterion used in the deformation argument, removes an unnecessary cone-comparison citation, and updates the companion-paper citation; see the [previou",342,B,GAP-revised,,8297,801
+342,Donaldson's tamed-to-compatible conjecture,Differential geometry,proof,1,partial,"REVISED: Version note: This version characterizes the compatible cone by intersection positivity, restricts the cone-sum equality to $h_J^-=b_2^+-1$, and adds a four-torus example of strict inclusion; see the [previous version](.",341,B,GAP-revised,Lean doc does not cover: Taming-implies-compatibility-on-four-manifolds-October-6-2026,8313,803
+343,Symplectic ball packing in higher dimensions,Differential geometry,bound,1,yes,,,C,ORIGINAL,,8329,805
+344,The metric Blaschke conjecture,Differential geometry,proof,1,no,,,B,GAP-unformalized,,8349,807
+345,Infinitely many closed geodesics on Riemannian spheres and closed three-manifolds,Differential geometry,proof,1,no,,,B,GAP-unformalized,,8365,809
+346,Sharp singular-set bounds for stationary integral varifolds,Differential geometry,bound,2,no,,,C,GAP-unformalized,,8381,811
+347,Counterexamples to stable-Morse and strong Arnold fixed-point bounds,Differential geometry,disproof/counterexample,5,partial,,,C,GAP-partial,Lean doc does not cover: Hamiltonian-Fixed-Points-Below-the-Stable-Morse-Number-in-Dimension-Twenty-Two-October-5-2026; Sharpness-of-the-Cyclic-Integral-Floer-Bound-Below-the-Stable-Morse-Number-October-5-2026; Hamiltonian-Fixed-Points-Below-the-Stable-Morse-Number-October-5-2026; A-nondegenerate-counterexample-to-the-Morse,8406,813
+348,Nonnegative-curvature Einstein classification and an L2 topological gap,Differential geometry,bound,3,partial,,,C,GAP-partial,Lean doc does not cover: Zero-Plane-Rigidity-for-Einstein-Four-Manifolds-October-4-2026; An-L2-Einstein-Gap-for-Nonnegatively-Curved-Four-Manifolds-October-5-2026,8458,815
+349,The Solomon–Yau least-volume conjecture,Differential geometry,proof,1,no,,,B,GAP-unformalized,,8492,817
+350,Yau’s nodal bounds: surfaces and higher dimensions,Differential geometry,bound,3,yes,,,B,ORIGINAL,,8508,819
+351,Scalar curvature and finite-time Ricci-flow singularities,Differential geometry,proof,3,no,,,C,GAP-unformalized,,8542,821
+352,A finite-time singularity of Calabi flow,Differential geometry,disproof/counterexample,1,no,,,B,GAP-unformalized,,8576,823
+353,Affine Bernstein rigidity through dimension nine and a smooth dimension-ten counterexample,Differential geometry,disproof/counterexample,2,partial,,,B,GAP-partial,Lean doc does not cover: Smooth-Nonquadratic-Affine-Maximal-Graph-in-Dimension-Ten-October-5-2026,8592,825
+354,The isoperimetric profile of the cubic three-torus,Differential geometry,proof,1,yes,,,C,ORIGINAL,,8617,827
+355,Unique tangent flows at the first surface singularity,Differential geometry,proof,1,no,,,C,GAP-unformalized,,8633,829
+356,Gigli’s characterization of Alexandrov curvature,Differential geometry,proof,2,partial,,,B,GAP-partial,Lean doc does not cover: Giglis-distributional-curvature-characterization-of-Alexandrov-spaces-September-24-2026,8649,831
+357,Bi-Lipschitz coordinates at every regular RCD point,Differential geometry,proof,1,no,,,B,GAP-unformalized,,8674,833
+358,A three-manifold without conjugate points or nonpositive curvature,Differential geometry,disproof/counterexample,1,yes,,,C,ORIGINAL,,8690,835
+359,Negative Kähler curvature without bounded holomorphic coordinates,Differential geometry,disproof/counterexample,2,partial,,,C,GAP-partial,Lean doc does not cover: One-sided-negative-sectional-curvature-and-the-holomorphic-Liouville-property-September-25-2026,8706,837
+360,Weak MTW curvature gives convexity and regular optimal transport,Differential geometry,bound,2,yes,,,C,ORIGINAL,,8731,839
+361,Failure of integer-degree harmonic dimension comparison,Differential geometry,disproof/counterexample,2,partial,,,C,GAP-partial,Lean doc does not cover: A-Three-Dimensional-Counterexample-to-Integer-Degree-Harmonic-Dimension-Comparison-September-26-2026,8756,841
+362,Global smoothness for relativistic Vlasov–Maxwell,Partial differential equations,proof,1,yes,,,A,ORIGINAL,,8781,845
+363,Nonuniqueness with local conservation for the hard-sphere Boltzmann equation,Partial differential equations,disproof/counterexample,2,partial,,,B,GAP-partial,Lean doc does not cover: Nonuniqueness-with-local-conservation-for-the-hard-sphere-Boltzmann-equation-October-5-2026,8797,847
+364,Kinetic limits and fluctuations over the Boltzmann lifespan,Partial differential equations,other,2,no,,,B,GAP-unformalized,,8822,849
+365,Joint metric and connection recovery from one boundary patch,Partial differential equations,proof,3,partial,,,C,GAP-partial,Lean doc does not cover: Determination-of-a-metric-and-a-unitary-connection-from-one-boundary-patch-October-5-2026; Smooth-Anisotropic-Uniqueness-in-the-Calderon-Problem-from-One-Boundary-Patch-September-24-2026,8847,851
+366,The planar Mumford–Shah regularity conjecture and local weak-L4 gradient bounds,Partial differential equations,bound,1,no,,,B,GAP-unformalized,,8881,853
+367,The critical dimension for the one-phase Bernoulli problem,Partial differential equations,proof,1,yes,,,B,ORIGINAL,,8897,855
+368,The three-dimensional Ball–Evans approximation problem,Partial differential equations,proof,2,no,,,B,GAP-unformalized,,8913,858
+369,The hot spots conjecture for simply connected planar domains,Partial differential equations,proof,1,yes,,,B,ORIGINAL,,8938,860
+370,The Lane–Emden and Hénon–Lane–Emden conjectures,Partial differential equations,proof,1,yes,,,B,ORIGINAL,,8954,862
+371,Stable blowup for the defocusing Schrödinger equation,Partial differential equations,proof,1,yes,,,C,ORIGINAL,,8970,864
+372,Global uniqueness in smooth isotropic elasticity,Partial differential equations,proof,1,yes,,,C,ORIGINAL,,8986,867
+373,Nonattainment of the three-marginal Coulomb Monge problem,Partial differential equations,disproof/counterexample,1,yes,,,B,ORIGINAL,,9002,869
+374,Sharp one-third stability of Brenier maps,Partial differential equations,bound,1,yes,,,C,ORIGINAL,,9018,871
+375,De Giorgi's conjecture in dimension eight,Partial differential equations,bound,1,no,,,A,GAP-unformalized,,9034,873
+376,Universal computation in forced Navier–Stokes flows,Partial differential equations,proof,9,partial,"REVISED: Version note: This version supplies effective torus-projection and common-clock decay estimates, including the projected-force and pressure bounds; see the [previous version](../Incompressible-Box-Transport-and-Finite-Co",,B,GAP-revised,Lean doc does not cover: Finite-Instructions-and-Solenoidal-Shear-Flows-September-27-2026; A-Fixed-Particle-Test-for-Computation-in-a-Forced-Viscous-Flow-September-27-2026; Universal-Computation-with-Eventually-Stationary-Navier-Stokes-Forcing-September-27-2026; Prefix-Instructions-and-Incompressible-Flows-September-27-2026,9050,876
+377,"Interior $`C^{1,\alpha}`$ regularity for infinity-harmonic functions",Partial differential equations,bound,1,no,,,C,GAP-unformalized,,9138,878
+378,Disproof of the Exponential Time Hypothesis,Theoretical computer science,disproof/counterexample,1,yes,,379 (complexity cluster; 379 Weak-ETH is consistent with 378),A,ORIGINAL,,9154,376
+379,Euclidean tensor geometry and its applications to complexity and combinatorics,Theoretical computer science,bound,7,yes,,107; 108; 109; 130; 135; 378,A,ORIGINAL,,9170,378
+380,Strongly polynomial-time linear programming,Theoretical computer science,algorithm,2,yes,,-,A,GAP-fidelity,fidelity: Lean statement covers rational LP only; overview claims arbitrary real coefficients (Smale 9 is over reals) - ComparatorChallenges/LinearProgramming.lean,9240,380
+381,Exotic four-spheres and the smooth Poincaré conjecture,Topology,disproof/counterexample,6,yes,,305 (4-manifold topology),A,ORIGINAL,,9265,757
+382,"Arithmetic tensor geometry, periods and transcendence",Number theory,proof,8,yes,,017; 005 (transcendence cluster),A,ORIGINAL,,9326,140
+383,Diophantine problems,Number theory,proof,3,yes,,"385; 016; Anthropic/Claude (Alpoge, announced 2026-12-07, per history.md)",A,REDUNDANT-cross-lab,"REDUNDANT-cross-lab: Alpoge+Claude announced results on these problems 2026-12-07, before OpenAI release 2026-12-12 (history.md)",9405,142
+384,The extended Riemann hypothesis for Dedekind zeta functions,Number theory,proof,1,yes,,"003; Anthropic/Claude (Alpoge, announced 2026-12-07, per history.md)",A,REDUNDANT-cross-lab,"REDUNDANT-cross-lab: Alpoge+Claude announced results on these problems 2026-12-07, before OpenAI release 2026-12-12 (history.md)",9439,144
+385,Beal’s conjecture and powerful progressions,Number theory,proof,4,yes,,383 (abc); FLT (Wiles 1995) reproved,A,ORIGINAL,FLT consequence is a known theorem (Wiles); Beal itself new,9455,146
+386,The Birch and Swinnerton-Dyer rank conjecture and Tate–Shafarevich groups,Number theory,bound,4,yes,"REVISED: Correction (December 25, 2026): In the proof of [Proposition 18.3 (p. 479)](paper.pdf#page=479), the moderateness bound at $S$ applies only to the station list. **Original sentence** > The station and generator lists are",002; 387,A,GAP-revised,"lean/docs/386.md exists but CONTENTS.md does not link it | GAP-revised here = Dec 25 one-sentence correction (Prop 18.3, generator count), theorem statement unchanged; rank statement formalized (BSD.lean)",9498,149
+387,The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields,Number theory,proof,8,yes,,386; 002,A,GAP-fidelity,"fidelity: challenge defines abelian varieties, Euler factors, Sha, Neron models, periods, heights from scratch (~600 lines, NumberFieldBSD.lean); fidelity depends on bespoke defs",9543,151

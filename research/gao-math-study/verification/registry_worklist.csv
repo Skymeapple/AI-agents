@@ -1,0 +1,37 @@
+registry_file,registry_theorem,openai_module,openai_challenge,challenge_family,proof_closure_lines,non_mathlib_deps,bridge_theorem,status,openai_proof_checked_here
+Arxiv/2208.14736/ZariskiCancellation.lean,zariski_cancellation_problem,OAI.Algebra.AffineCancellation.Main,ComplexCancellation,047,5605,,GAOStudy.ZariskiBridge.fc_zariski_of_oai,bridged,ComplexCancellation:accepted
+Arxiv/2208.14736/ZariskiCancellation.lean,zariski_cancellation_problem.variants.false_complex_four,OAI.Algebra.AffineCancellation.Main,ComplexCancellation,047,5605,,GAOStudy.ZariskiBridge.fc_false_complex_four_of_oai,bridged,ComplexCancellation:accepted
+Arxiv/2402.13202/CirculantHadamard.lean,circulant_hadamard_conjecture,OAI.LinearAlgebra.CirculantHadamard.Main,CirculantHadamard,179,9526,,GAOStudy.CirculantHadamardBridge.fc_circulant_hadamard_of_oai,bridged,
+ErdosProblems/1150.lean,erdos_1150,OAI.Analysis.Littlewood.Main,AsymptoticallyMinimalLittlewood,076,9338,,GAOStudy.Erdos1150Bridge.fc_erdos_1150_of_oai,bridged,AsymptoticallyMinimalLittlewood:accepted
+ErdosProblems/138.lean,erdos_138,OAI.Combinatorics.ProgressionColoring.Main,QuantitativeVanDerWaerden,160,14870,,GAOStudy.Erdos138Bridge.fc_erdos_138_of_oai,bridged,QuantitativeVanDerWaerden:accepted
+ErdosProblems/184.lean,erdos_184,OAI.Combinatorics.CycleDecomposition.Main,CycleDecomposition,181,21489,,GAOStudy.Erdos184Bridge.fc_erdos_184_of_oai,bridged,CycleDecomposition:accepted
+ErdosProblems/3.lean,erdos_3,OAI.Combinatorics.Progressions.Results.Conclusions,-,,,,GAOStudy.ErdosRegistryBridges.fc_erdos_3_of_oai,bridged,
+ErdosProblems/304.lean,upper_bound,OAI.NumberTheory.ShortEgyptian.Main,ShortEgyptianFractions,025,8167,,GAOStudy.Erdos304Bridge.fc_erdos_304_upper_bound_of_oai,bridged,ShortEgyptianFractions:accepted
+ErdosProblems/371.lean,erdos_371,OAI.NumberTheory.JointDickman.PaperMain,JointDickman,012,176527,PrimeNumberTheoremAnd;StrongPNT,,blocked: needs Nat.maxPrimeFac (newer Mathlib),
+ErdosProblems/416.lean,erdos_416.parts.i,OAI.NumberTheory.TotientAsymptotic.UnconditionalMain,TotientAsymptotic,024,72919,PrimeNumberTheoremAnd,,not attempted,
+ErdosProblems/416.lean,erdos_416.variants.regularly_varying,OAI.NumberTheory.TotientAsymptotic.UnconditionalMain,TotientAsymptotic,024,72919,PrimeNumberTheoremAnd,,not attempted,
+ErdosProblems/431.lean,erdos_431,OAI.NumberTheory.Ostmann.Complete,OstmannComplete,013,286963,BernoulliRegular;PrimeNumberTheoremAnd,GAOStudy.Erdos431Bridge.fc_erdos_431_of_oai,bridged,
+ErdosProblems/431.lean,erdos_431.variants.ostmann,OAI.NumberTheory.Ostmann.Result,-,,,,GAOStudy.Erdos431Bridge.fc_erdos_431_of_oai,bridged,
+ErdosProblems/508.lean,HadwigerNelsonAtLeastSix,OAI.Geometry.PlaneColoring.Five,EuclideanFiveColor,158,30351,,GAOStudy.HadwigerNelsonBridge.fc_hadwiger_nelson_at_least_six_of_oai,bridged,
+ErdosProblems/508.lean,HadwigerNelsonAtMostSeven,OAI.Geometry.PlaneColoring.Seven,-,,,,,no-challenge,
+ErdosProblems/952.lean,erdos_952,OAI.NumberTheory.GaussianMoat.Main,GaussianMoat,028,12744,,GAOStudy.Erdos952Bridge.fc_erdos_952_of_oai,bridged,GaussianMoat:accepted
+ErdosProblems/968.lean,erdos_968,OAI.NumberTheory.PrimeGaps.RatioCorollary,PrimeGaps,026,22580,,GAOStudy.Erdos968Bridge.fc_erdos_968_of_oai,bridged,PrimeGaps:accepted
+ErdosProblems/970.lean,erdos_970,OAI.NumberTheory.Jacobsthal.Conclusions.QuadraticBound,-,,,,GAOStudy.Erdos970Bridge.fc_erdos_970_of_oai,bridged,
+ErdosProblems/970.lean,erdos_970.variants.iterated_log,OAI.NumberTheory.Jacobsthal.Conclusions.IteratedLogBound,-,,,,GAOStudy.Erdos970Bridge.fc_erdos_970_iterated_log_of_oai,bridged,
+ErdosProblems/978.lean,erdos_978.parts.ii,OAI.NumberTheory.PowerFree.Main,PowerFreeValues,020,23315,,GAOStudy.Erdos978Bridge.fc_erdos_978_ii_of_oai,bridged,
+ErdosProblems/978.lean,erdos_978.parts.iii,OAI.NumberTheory.PowerFree.Main,PowerFreeValues,020,23315,,GAOStudy.Erdos978Bridge.fc_erdos_978_iii_of_oai,bridged,
+GreensOpenProblems/42.lean,green_42,OAI.Analysis.PlanarPacking.Main,PlanarPacking,090,916242,,,planned (SYSTEM.md §7 item 6),
+GreensOpenProblems/94.lean,green_94,OAI.MeasureTheory.DyadicAvoidance.Main,DyadicAvoidance,084,8479,,GAOStudy.Green94Bridge.fc_green_94_of_oai,bridged,
+Millennium/Poincare.lean,poincare_conjecture.variants.smooth_dimension_four,OAI.Geometry.SmoothPoincare,SmoothPoincare,381,428182,,GAOStudy.PoincareBridge.fc_smooth_dimension_four_of_oai,bridged,
+OpenQuantumProblems/13.lean,mutuallyUnbiasedBases_dim6_bounds.variants.upper_five,OAI.Analysis.MutuallyUnbiased.Main,MUBSix,266,2834693,,GAOStudy.MUBBridge.fc_mub_upper_five_of_oai,bridged,
+Paper/AuslanderReiten.lean,auslander_reiten,OAI.Algebra.AuslanderReiten.All,AuslanderReiten,199,55608,,GAOStudy.AuslanderReitenBridge.fc_auslander_reiten_of_oai,bridged,
+Paper/StrongSensitivityConjecture.lean,strong_sensitivity_conjecture,OAI.Combinatorics.Sensitivity.Separation,SensitivitySeparation,132,3878,,GAOStudy.SensitivityBridge.fc_strong_sensitivity_of_oai,bridged,SensitivitySeparation:accepted
+Wikipedia/BorsukConjecture.lean,borsuk_conjecture,OAI.Geometry.Borsuk.Main,BorsukNine,156,78998,,GAOStudy.BorsukBridge.fc_borsuk_of_oai,bridged,
+Wikipedia/BorsukConjecture.lean,borsuk_conjecture.not_nine,OAI.Geometry.Borsuk.Main,BorsukNine,156,78998,,GAOStudy.BorsukBridge.fc_borsuk_not_nine_of_oai,bridged,
+Wikipedia/Brennanconjecture.lean,brennan_universalSpectrum,OAI.Analysis.IntegralMeans.Main,Brennan,072,13759,,,not bridged: real-valued vs EReal limsup,Brennan:accepted
+Wikipedia/Irrational.lean,irrational_catalanConstant,OAI.NumberTheory.Catalan.Results.Conclusions,-,,,,,no-challenge,
+Wikipedia/Kaplansky.lean,zero_divisor_conjecture,OAI.Algebra.GroupRing.Main,TorsionFreeZeroDivisors,196,44380,,GAOStudy.KaplanskyBridge.fc_zero_divisor_of_oai,bridged,
+Wikipedia/Kaplansky.lean,counter_zero_divisor_conjecture,OAI.Algebra.GroupRing.Main,TorsionFreeZeroDivisors,196,44380,,GAOStudy.KaplanskyBridge.fc_counter_zero_divisor_of_oai,bridged,
+Wikipedia/SidorenkoConjecture.lean,sidorenko_conjecture,OAI.Combinatorics.Sidorenko.RandomHost,SidorenkoCounterexample,161,23808,,GAOStudy.SidorenkoBridge.fc_sidorenko_of_oai,bridged,SidorenkoCounterexample:accepted
+Wikipedia/SurjunctiveGroup.lean,gottschalk_surjunctivity_conjecture,OAI.Algebra.OddKaplansky.Main,OddKaplansky,197,18550,,GAOStudy.SurjunctivityBridge.fc_gottschalk_of_oai,bridged,
+Wikipedia/SurjunctiveGroup.lean,counter_gottschalk_surjunctivity,OAI.Algebra.OddKaplansky.Main,OddKaplansky,197,18550,,GAOStudy.SurjunctivityBridge.fc_counter_gottschalk_of_oai,bridged,

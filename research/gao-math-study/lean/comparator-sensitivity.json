@@ -1,0 +1,13 @@
+{
+  "challenge_module": "GAOChallengeSensitivity",
+  "solution_module": "GAOStudy.SensitivityBridge",
+  "theorem_names": [
+    "GAOStudy.SensitivityBridge.fc_strong_sensitivity_of_oai"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

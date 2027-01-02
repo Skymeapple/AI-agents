@@ -1,0 +1,14 @@
+{
+  "challenge_module": "GAOChallengeErdos970",
+  "solution_module": "GAOStudy.Erdos970Bridge",
+  "theorem_names": [
+    "GAOStudy.Erdos970Bridge.fc_erdos_970_of_oai",
+    "GAOStudy.Erdos970Bridge.fc_erdos_970_iterated_log_of_oai"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

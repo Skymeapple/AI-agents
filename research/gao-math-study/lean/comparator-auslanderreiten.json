@@ -1,0 +1,13 @@
+{
+  "challenge_module": "GAOChallengeAuslanderReiten",
+  "solution_module": "GAOStudy.AuslanderReitenBridge",
+  "theorem_names": [
+    "GAOStudy.AuslanderReitenBridge.fc_auslander_reiten_of_oai"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

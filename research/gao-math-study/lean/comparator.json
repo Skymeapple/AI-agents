@@ -1,0 +1,23 @@
+{
+  "challenge_module": "GAOChallenge",
+  "solution_module": "GAOStudy",
+  "theorem_names": [
+    "GAOStudy.DigitSums.lowerDensity_digitSet_add_eq_zero",
+    "GAOStudy.DigitSums.erdos_125_lowerDensity",
+    "GAOStudy.DigitSums.base3_base7_lowerDensity",
+    "GAOStudy.DigitSums.lowerDensity_sum_digitSet_eq_zero",
+    "GAOStudy.DigitSums.base4567_lowerDensity",
+    "GAOStudy.Ramsey183.explicitBound_lt_one",
+    "GAOStudy.ISPBridge.commutant_isClosed_sot",
+    "GAOStudy.ISPBridge.onL2_bridge",
+    "GAOStudy.ISPBridge.fullClaim_of_quasinilpotent",
+    "GAOStudy.Quasinilpotent.tendsto_norm_pow_root_zero_of_nilpotent_approx",
+    "GAOStudy.Quasinilpotent.fullClaim_of_noInvariant_of_nilpotent_approx"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

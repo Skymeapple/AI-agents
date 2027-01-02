@@ -1,0 +1,89 @@
+name = "gao_study"
+version = "0.1.0"
+defaultTargets = ["GAOStudy"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.32.0"
+
+[[lean_lib]]
+name = "GAOStudy"
+
+[[lean_lib]]
+name = "GAOChallenge"
+
+[[lean_lib]]
+name = "GAOChallenge183"
+
+[[lean_lib]]
+name = "GAOChallengeISPLp"
+
+[[lean_lib]]
+name = "GAOChallengeISPDefs"
+
+[[lean_lib]]
+name = "GAOChallengeErdosReg"
+
+[[lean_lib]]
+name = "GAOChallenge184b"
+
+[[lean_lib]]
+name = "GAOChallengeErdos970"
+
+[[lean_lib]]
+name = "GAOChallengeErdos952"
+
+[[lean_lib]]
+name = "GAOChallengeErdos1150"
+
+[[lean_lib]]
+name = "GAOChallengeErdos968"
+
+[[lean_lib]]
+name = "GAOChallengeErdos431"
+
+[[lean_lib]]
+name = "GAOChallengeErdos138"
+
+[[lean_lib]]
+name = "GAOChallengeSensitivity"
+
+[[lean_lib]]
+name = "GAOChallengeZariski"
+
+[[lean_lib]]
+name = "GAOChallengeCirculantHadamard"
+
+[[lean_lib]]
+name = "GAOChallengeSidorenko"
+
+[[lean_lib]]
+name = "GAOChallengeKaplansky"
+
+[[lean_lib]]
+name = "GAOChallengeGreen94"
+
+[[lean_lib]]
+name = "GAOChallengeSurjunctivity"
+
+[[lean_lib]]
+name = "GAOChallengeHadwigerNelson"
+
+[[lean_lib]]
+name = "GAOChallengeBorsuk"
+
+[[lean_lib]]
+name = "GAOChallengeAuslanderReiten"
+
+[[lean_lib]]
+name = "GAOChallengePoincare"
+
+[[lean_lib]]
+name = "GAOChallengeErdos978"
+
+[[lean_lib]]
+name = "GAOChallengeErdos304"
+
+[[lean_lib]]
+name = "GAOChallengeMUB"

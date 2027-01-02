@@ -1,0 +1,59 @@
+lab,item_id,title,area,claim_type,status_external,lean,classification,note
+DeepMind,APN-erdos-12i,"Erdős 12(i): good set with liminf |A∩[1,N]|/√N>0",number theory,construction,PY #12 open (part iii open); FC parts.i solved by DeepMind,yes,ORIGINAL,CRT blocks + base-3 3-AP-free set; literature unchecked; erdos_12.parts.i.lean:1228
+DeepMind,APN-erdos-12ii,"Erdős 12(ii): no c>0 with |A∩[1,N]|<N^{1-c} infinitely often",number theory,disproof,PY #12 open; FC parts.ii solved,yes,ORIGINAL,CRT blocks + Behrend sets; erdos_12.parts.ii.lean:762
+DeepMind,APN-erdos-26-tenenbaum,Erdős 26 Tenenbaum variant (weakly Behrend),number theory,disproof,PY #26 disproved (Lean) 2025-12-28,yes,ORIGINAL,variant stronger than main disproof; method adapts Ruzsa counterexample
+DeepMind,APN-erdos-125-lowerdensity,"Erdős 125: A+B (base3/base4 {0,1} digits) has zero lower density",number theory,disproof,PY #125 disproved (Lean) 2026-03-30,yes,ORIGINAL,Dirichlet approx 4^m≈3^k self-similar density decay; implies FC main
+DeepMind,APN-erdos-138-difference,Erdős 138 difference variant W(k+1)-W(k)->inf,combinatorics,proof,"PY #138 open (Lean, main by OpenAI); FC: variant also solved in arxiv/2605.22763",yes,REDUNDANT,one-paragraph greedy W(k+1)>=W(k)+k; independently solved elsewhere per FC; main problem is OpenAI's
+DeepMind,APN-erdos-152,Erdős 152: isolated sums of Sidon sets f(n)->inf,additive combinatorics,proof,PY #152 proved (Lean) 2026-08-23,yes,ORIGINAL,main problem; new counting method f(n)>=(n^2-100n-16)/16 also gives square variant (not in repo)
+DeepMind,APN-erdos-741-exactdensity,Erdős 741 exact-density variant (file named parts.i),additive combinatorics,disproof,PY #741 solved since 2025-08-31 (pre-APN),yes,GAP,Lean file proves FC variants.exact_density not FC parts.i; PDF erdos741i proves upper-density 'yes' (different statement); construction named SandorA likely from literature (unchecked)
+DeepMind,APN-erdos-741ii,Erdős 741(ii): order-2 basis with no syndetic split,additive combinatorics,construction,PY #741 solved since 2025-08-31,yes,ORIGINAL,forbidden zones + oasis; priority vs pre-existing solution unchecked
+DeepMind,APN-erdos-846,Erdős 846: ε-non-trilinear infinite set not finite union of non-trilinear sets,discrete geometry,disproof,PY #846 disproved (Lean) 2026-02-25,yes,ORIGINAL,"edges of K_inf -> points, collinear iff triangle, infinite Ramsey; short trick"
+DeepMind,APN-OEIS-38,38 OEIS conjectures (A224515...A368692),number theory/combinatorics,proof,OEIS 'conjectured' comments,yes,ORIGINAL,"conjecture-level, mostly elementary; literature priority unchecked per item"
+DeepMind,APN-green57,Ben Green open problem 57: Phi(Z/3) != Phi'(Z/3),additive combinatorics,disproof,Green's list: open,yes,ORIGINAL,explicit functional separates; file still tags green_57 'research open'
+DeepMind,APN-hilbert-P5,Pure O-sequences codim 3 type 2 log-concave,commutative algebra,proof,stated open >10 years (hilbert.pdf),yes,ORIGINAL,P1/P2/P8 trivial or known; P3/P4/P7 literature unchecked; P6 unproved
+DeepMind,APN-hilbert-P4,Pure O-sequences codim 3 type 2 unimodal,commutative algebra,proof,likely known (BMMNZ memoir) - unchecked,yes,REDUNDANT,implied by P5; prior literature status unchecked
+DeepMind,APN-wowii-conj2,Graffiti WOWII Conjecture 2: Ls(G)>=2(l(G)-1),graph theory,proof,Graffiti conjecture; status unchecked,yes,ORIGINAL,literature status unchecked
+DeepMind,APN-bip-reconstruction,Weak bipartite deck reconstruction under distinct vertex types,graph theory,proof,Bondy-Hemminger program; special case,yes,ORIGINAL,strong hypotheses; minor
+DeepMind,APN-anchored-simgd,Anchored SimGD last-iterate O(1/T) at p=1/2,optimization,proof,boundary case of arXiv:1905.10899 Thm 3,yes,ORIGINAL,incremental extension
+DeepMind,APN-AME-11-5,"AME(11,5) state exists",quantum information,construction,listed open in file (Open Quantum Problem 35),yes,ORIGINAL,circulant Z5 graph state; rank check by decide; other AME cases sorry
+DeepMind,APN-monochromatic-quantum-graph,Monochromatic quantum graph equation systems,quantum optics,proof,Krenn problems,partial,GAP,"6/55 proved, 49 sorry, 7 native_decide"
+DeepMind,APN-Stacks-11,"11 Stacks Project lemmas (geometric irreducibility/reducedness, normal rings, separability)",commutative algebra,formalization,textbook,yes,REDUNDANT,valuable as formalization; local definitions fidelity unchecked
+DeepMind,Aletheia-erdos-1051,Erdős 1051 irrationality of sum 1/(a_n a_{n+1}),number theory,proof,PY proved (Lean),no,ORIGINAL,only 'slightly non-trivial' result per 2601.22401; generalized in BKKKZ26 arXiv 2601.21442
+DeepMind,Aletheia-erdos-652,Erdős 652,geometry,proof,PY proved (Lean),no,ORIGINAL,immediate reduction to literature (authors); independently obtained by others
+DeepMind,Aletheia-erdos-654,Erdős 654 (one part),geometry,disproof,PY open,no,ORIGINAL,partial; elementary counterexample; rest open
+DeepMind,Aletheia-erdos-1040,Erdős 1040 (first question),analysis,proof,PY open,no,ORIGINAL,partial; rest open
+DeepMind,Aletheia-erdos-397,Erdős 397,number theory,disproof,PY disproved (Lean),no,REDUNDANT,independent rediscovery; China TST 2012; also GPT-5.2 Pro + Aristotle
+DeepMind,Aletheia-erdos-659,Erdős 659,geometry,construction,PY proved (Lean),no,REDUNDANT,independent rediscovery
+DeepMind,Aletheia-erdos-935,Erdős 935,number theory,proof,PY open (Lean),no,REDUNDANT,reclassified: same construction as van Doorn comment on Erdős-367
+DeepMind,Aletheia-erdos-1089,Erdős 1089,geometry,proof,PY solved (Lean),no,REDUNDANT,offhand remark Bannai-Bannai 1981
+DeepMind,Aletheia-erdos-333,Erdős 333,additive number theory,disproof,PY disproved (Lean),no,REDUNDANT,literature identification
+DeepMind,Aletheia-erdos-591,Erdős 591,set theory,proof,PY proved,no,REDUNDANT,literature identification (Darby/Schipperus)
+DeepMind,Aletheia-erdos-705,Erdős 705,graph theory,disproof,PY disproved (Lean),no,REDUNDANT,literature identification (O'Donnell)
+DeepMind,Aletheia-erdos-992,Erdős 992,discrepancy,disproof,PY disproved,no,REDUNDANT,literature identification (Berkes-Philipp 1994)
+DeepMind,Aletheia-erdos-1105,Erdős 1105,graph theory,proof,PY proved (Lean),no,REDUNDANT,literature identification (Montellano-Ballesteros-Neumann-Lara)
+DeepMind,Aletheia-erdos-75,Erdős 75,set theory/graph theory,proof,PY open,no,GAP,reduction to Lambie-Hanson 2020; listed formulation flawed; second output not from Aletheia
+DeepMind,Aletheia-F26,Eigenweights for arithmetic Hirzebruch proportionality (Feng26),arithmetic geometry,proof,arXiv 2601.23245,no,ORIGINAL,fully AI-generated content per authors; unrefereed
+DeepMind,Aletheia-FYZ26,Initial eigenweight computation,arithmetic geometry,proof,answer already known to Feng-Yun-Zhang,no,REDUNDANT,new proof adopted in FYZ26
+DeepMind,Aletheia-ACGKMP,Dyadic-interval bound via Siegel lemma for robust MDPs,number theory/algorithms,bound,arXiv 2601.23229,no,ORIGINAL,improves human Siegel-lemma bound
+DeepMind,Aletheia-LeeSeo26,Multivariate independence polynomial inequality,combinatorics,proof,arXiv 2602.02450,no,ORIGINAL,"human-AI collaboration; displayed output from Gemini 3, not Aletheia"
+DeepMind,Aletheia-FirstProof,"FirstProof problems 2,5,7,8,9,10",various,proof,FirstProof challenge,no,GAP,no grading in repo; correctness unchecked
+DeepMind,Aletheia-HodgeBundle,Hodge bundle on M_g has no nontrivial subbundles,algebraic geometry,proof,arXiv 2603.19052,no,ORIGINAL,claimed; unchecked
+DeepMind,Aletheia-Kirby-5.16,Stable tame isomorphism of free DGAs undecidable,topology/algebra,proof,Kirby3 list 5.16,no,ORIGINAL,claimed; unchecked
+DeepMind,Aletheia-Kirby-3.39b,Kirby3 3.39b,topology,proof,reduces to Chen-Lodha arXiv 2510.26073,no,REDUNDANT,literature reduction
+DeepMind,Cogentic-ErdosHajnal-paths,Erdős-Hajnal for paths P_k and co-paths,graph theory,proof,Tung Nguyen arXiv 2610.24887 first,yes,REDUNDANT,human priority for P_k; Lean Proof.lean 0 sorry
+DeepMind,Cogentic-ErdosHajnal-families,"Erdős-Hajnal for brooms, spiders, small trees, towers",graph theory,proof,claimed new,yes,ORIGINAL,novelty vs Nguyen and others unchecked
+DeepMind,Cogentic-CL-5torsion,Average 5-torsion of imaginary quadratic class groups = 2,number theory,proof,Cohen-Lenstra prediction,partial,ORIGINAL,Lean tarball not inspected; corollary proves rescaled limit only
+DeepMind,Cogentic-CL-3torsion-moment,Second moment of 3-torsion bounded,number theory,bound,new claim,partial,ORIGINAL,Lean covers imaginary quadratic only
+DeepMind,AE-tensor-16,"16 matrix-multiplication tensor ranks (e.g. <4,4,4> rank 48 over C)",algebraic complexity,construction,AlphaEvolve 2025,no,ORIGINAL,later improvements not checked locally
+DeepMind,AE-B1,Autocorrelation C1 <= 1.5053,analysis,bound,1.5029 Yuksekgonul et al. Jan 2026,no,REDUNDANT,superseded
+DeepMind,AE-B2,Autocorrelation C2 >= 0.8962,analysis,bound,0.901564 Boyer-Li,no,REDUNDANT,superseded
+DeepMind,AE-B3,Autocorrelation C3 <= 1.4557,analysis,bound,world_record per status.json,no,ORIGINAL,incremental
+DeepMind,AE-B4,Uncertainty C4 <= 0.3521/0.3216,analysis,bound,0.3102 Cohn-de Laat-Goncalves (unpublished),no,REDUNDANT,superseded
+DeepMind,AE-B5,Erdős minimum overlap <= 0.380924,combinatorics,bound,0.380876 Yuksekgonul et al. Jan 2026,no,REDUNDANT,superseded; status.json stale
+DeepMind,AE-B6,Sum-difference exponent >= 1.1584,additive combinatorics,bound,Gerbicz; Fan Zheng improvements,no,REDUNDANT,superseded
+DeepMind,AE-B7,"Hexagon packing n=11,12",geometry,construction,unchecked,no,ORIGINAL,incremental
+DeepMind,AE-B8,"Max/min distance ratio 16 pts (2D), 14 pts (3D)",geometry,construction,world_record per status.json (mapping unverified),no,ORIGINAL,incremental
+DeepMind,AE-B9-B10,"Heilbronn triangle n=11; convex n=13,14",geometry,construction,world_record per status.json (mapping unverified),no,ORIGINAL,incremental
+DeepMind,AE-B11,Kissing number d=11 >= 593,geometry,construction,world_record per status.json,no,ORIGINAL,incremental
+DeepMind,AE-B12,"Circle packing sum of radii n=26,32",geometry,construction,"improved by Berthold, Deza",no,REDUNDANT,superseded
+DeepMind,AE-B13,"Circles in rectangle perimeter 4, n=21",geometry,construction,unchecked,no,ORIGINAL,incremental

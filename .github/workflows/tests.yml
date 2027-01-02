@@ -31,8 +31,12 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
 
+      # provelift checks its COBOL semantics against the real compiler.
+      - name: Install GnuCOBOL
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq gnucobol3
+
       - name: Install
-        run: pip install -e ".[dev,cosmos]"
+        run: pip install -e ".[dev,cosmos,provelift]"
 
       - name: Test
         run: python -m pytest -q

@@ -1,0 +1,163 @@
+{
+ "checker": "0d3404568db4e36c",
+ "model": "claude-haiku-5-5",
+ "usd": 0.1505,
+ "programs": {
+  "CBACT02C": {
+   "paragraphs": {
+    "PROGRAM-START": [
+     "proved"
+    ],
+    "0000-CARDFILE-OPEN": [
+     "proved"
+    ],
+    "1000-CARDFILE-GET-NEXT": [
+     "proved"
+    ],
+    "9000-CARDFILE-CLOSE": [
+     "proved"
+    ],
+    "9910-DISPLAY-IO-STATUS": [
+     "proved"
+    ],
+    "9999-ABEND-PROGRAM": [
+     "proved"
+    ]
+   },
+   "proved": true,
+   "runs": 60,
+   "differ": 0,
+   "lines_shown": 1676,
+   "exit_codes": {
+    "0": 59,
+    "231": 1
+   }
+  },
+  "CBACT03C": {
+   "paragraphs": {
+    "PROGRAM-START": [
+     "proved"
+    ],
+    "0000-XREFFILE-OPEN": [
+     "proved"
+    ],
+    "1000-XREFFILE-GET-NEXT": [
+     "proved"
+    ],
+    "9000-XREFFILE-CLOSE": [
+     "proved"
+    ],
+    "9910-DISPLAY-IO-STATUS": [
+     "proved"
+    ],
+    "9999-ABEND-PROGRAM": [
+     "proved"
+    ]
+   },
+   "proved": true,
+   "runs": 60,
+   "differ": 0,
+   "lines_shown": 2622,
+   "exit_codes": {
+    "0": 57,
+    "231": 3
+   }
+  },
+  "CBCUS01C": {
+   "paragraphs": {
+    "PROGRAM-START": [
+     "proved"
+    ],
+    "0000-CUSTFILE-OPEN": [
+     "proved"
+    ],
+    "1000-CUSTFILE-GET-NEXT": [
+     "proved"
+    ],
+    "9000-CUSTFILE-CLOSE": [
+     "proved"
+    ],
+    "Z-DISPLAY-IO-STATUS": [
+     "proved"
+    ],
+    "Z-ABEND-PROGRAM": [
+     "proved"
+    ]
+   },
+   "proved": true,
+   "runs": 60,
+   "differ": 0,
+   "lines_shown": 2636,
+   "exit_codes": {
+    "0": 57,
+    "231": 3
+   }
+  },
+  "CBTRN01C": {
+   "paragraphs": {
+    "MAIN-PARA": [
+     "proved"
+    ],
+    "0000-DALYTRAN-OPEN": [
+     "proved"
+    ],
+    "0100-CUSTFILE-OPEN": [
+     "proved"
+    ],
+    "0200-XREFFILE-OPEN": [
+     "proved"
+    ],
+    "0300-CARDFILE-OPEN": [
+     "proved"
+    ],
+    "0400-ACCTFILE-OPEN": [
+     "proved"
+    ],
+    "0500-TRANFILE-OPEN": [
+     "proved"
+    ],
+    "1000-DALYTRAN-GET-NEXT": [
+     "proved"
+    ],
+    "2000-LOOKUP-XREF": [
+     "proved"
+    ],
+    "3000-READ-ACCOUNT": [
+     "proved"
+    ],
+    "9000-DALYTRAN-CLOSE": [
+     "proved"
+    ],
+    "9100-CUSTFILE-CLOSE": [
+     "proved"
+    ],
+    "9200-XREFFILE-CLOSE": [
+     "proved"
+    ],
+    "9300-CARDFILE-CLOSE": [
+     "proved"
+    ],
+    "9400-ACCTFILE-CLOSE": [
+     "proved"
+    ],
+    "9500-TRANFILE-CLOSE": [
+     "proved"
+    ],
+    "Z-DISPLAY-IO-STATUS": [
+     "proved"
+    ],
+    "Z-ABEND-PROGRAM": [
+     "proved"
+    ]
+   },
+   "proved": true,
+   "runs": 60,
+   "differ": 0,
+   "lines_shown": 33595,
+   "exit_codes": {
+    "0": 45,
+    "231": 15
+   }
+  }
+ }
+}

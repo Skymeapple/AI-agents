@@ -19,19 +19,21 @@ cosmos = ["scipy>=1.11", "matplotlib>=3.8"]
 sciscout = "sciscout.cli:main"
 autoscout = "autoscout.cli:main"
 airadar = "airadar.cli:main"
+ladder = "ladder.cli:main"
 
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["sciscout*", "autoscout*", "airadar*", "cosmos*", "worldsim*"]
+include = ["sciscout*", "autoscout*", "airadar*", "cosmos*", "worldsim*", "ladder*"]
 
 [tool.setuptools.package-data]
 sciscout = ["priors/*.yaml"]
 autoscout = ["agenda.yaml"]
 cosmos = ["data/*"]
 worldsim = ["*.yaml"]
+ladder = ["catalogue.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

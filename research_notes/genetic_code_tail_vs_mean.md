@@ -1,4 +1,4 @@
-# The standard genetic code is average-case optimised and worst-case mediocre
+# The genetic code’s worst-case deficit is carried by Arg and Ser, not by its architecture
 
 Date: 2027-01-02. Code and archived output: `research/gcode-tail/`.
 
@@ -82,7 +82,8 @@ upheld. The band-matched numbers above are still facts about the code, but
 "the code's residual sub-optimality is concentrated in the worst case" must be
 read as "…and that concentration is itself carried by Arg, and under hydropathy
 Leu", not as a diffuse architectural property. The question that replaces it:
-**is the worst-case deficit of the code entirely the price of where Arg sits?**
+**is the worst-case deficit of the code entirely the price of where Arg and Ser
+sit?** (Answered below, across the whole ruler family.)
 Arg's codon allocation is already the standing exception in biosynthetic and
 coevolution accounts of code expansion `[LIT]`, which makes this testable
 against the late-addition hypothesis rather than merely suggestive.
@@ -101,6 +102,63 @@ The Leu/Arg case is systematic, not incidental: it is the whole second-position
 U↔G step between the CUN and CGN blocks. Also `[OBSERVED]`: **0 of 61** sense
 codons have a fully synonymous neighbourhood, so degeneracy protects no codon
 completely.
+
+### Closing the two gaps: sweep the parameters instead of inventing them
+
+Both admitted gaps — no Woese polar requirement, no mistranslation weighting —
+are "the right constants cannot be obtained". Rather than invent them, the
+plausible region was swept (`robust.py`, `out/robust.json`):
+
+- **ruler family**: random non-negative weightings of seven amino-acid features,
+  every one derivable from the side-chain structure and checkable by hand
+  (atom counts, charge, aromaticity, H-bond donors, H-bond acceptors, Pro's
+  ring constraint). `[ASSUMED]` weights, sampled, not chosen.
+- **mistranslation family**: per-position weights with w2 <= w1 <= w3 = 1
+  (position 2 least error-prone, 3 most) and transition:transversion
+  kappa in [1, 6]. Worst case becomes the largest *weighted* per-channel risk.
+
+`[OBSERVED]` 150 sampled (ruler x weighting) settings, N = 150k codes each:
+
+| stratum | n | median fraction of mean-matched codes with a better worst case | >0.50 |
+|---|---|---|---|
+| all sampled rulers | 150 | 0.899 | 91% |
+| rulers with SGC mean rank < 0.05 | 79 | 0.868 | 86% |
+| rulers with SGC mean rank < 0.01 | 23 | 0.886 | 96% |
+
+So mistranslation weighting does **not** overturn it, and the direction survives
+the ruler family — but the magnitude does not: the ~0.99 seen under
+Kyte-Doolittle is typically ~0.87-0.90. Transition bias is irrelevant
+(Spearman of the fraction against kappa = -0.04); the effect is *stronger* when
+first-position errors are weighted more (against w1, +0.52).
+
+### Where the deficit actually lives: Arg and Ser
+
+`[OBSERVED]` Repeating the leave-one-out across 20 independently sampled rulers
+and weightings (`robust_jack.py`, `out/robust_jack.json`):
+
+- In **20 of 20** settings, barring a **single** amino acid pushes the fraction
+  below 0.5 — median 0.910 to 0.077, a median drop of 0.766.
+- The number of residues whose single removal does this is **median 3 of 20**.
+  A diffuse architectural property would give ~0; "any residue matters" would
+  give 20.
+- The load-bearing residue is **Arg in 9/20 and Ser in 7/20** settings (16/20
+  together; a uniform argmin over 20 residues would put 2/20 on any named pair),
+  then Pro 2, Leu 1, Cys 1.
+
+This is the result, stated at the strength the evidence supports:
+
+> **The standard code's worst-case deficit, relative to codes that match its
+> average-case optimality, is not an architectural property. Across every ruler
+> tested it is carried by a handful of residues, and predominantly by Arg and
+> Ser.**
+
+Those are exactly the two standing anomalies of code-evolution theory `[LIT]`:
+Arg is the classic exception to biosynthetic and coevolution accounts and is
+often argued to be a late addition, and Ser is the only amino acid with two
+disjoint, non-adjacent codon blocks (UCN and AGY). The claim is therefore
+testable against the late-addition hypothesis, and it predicts that variant and
+engineered codes which reassign Arg or Ser codons should move the worst-case
+statistic disproportionately to their effect on the mean.
 
 ## What this contradicts
 
@@ -164,4 +222,6 @@ pip install biopython numpy   # NOT added to this project's dependencies
 cd research/gcode-tail && python3 -I diag.py      # ~3 min, seeded, exact
 cd research/gcode-tail && python3 -I run2.py 50000 200000
 cd research/gcode-tail && python3 -I jackknife.py  # ~6 min
+cd research/gcode-tail && python3 -I robust.py 150       # ruler x weighting sweep, ~7 min
+cd research/gcode-tail && python3 -I robust_jack.py 20   # localisation across rulers, ~4 min
 ```

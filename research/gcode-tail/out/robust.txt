@@ -1,0 +1,29 @@
+  20/150
+  40/150
+  60/150
+  80/150
+  100/150
+  120/150
+  140/150
+
+sampled metric x mistranslation weightings: n = 150
+  SGC mean rank:       median 4.63e-02 | < 0.05 in 53% | < 0.01 in 15%
+  SGC worst-case rank: median 0.189 | < 0.05 in 17%
+  band-matched testable: 150/150
+  fraction of mean-matched codes with a BETTER worst case:
+     all sampled rulers      : median 0.899  | >0.90 in 50% | >0.50 in 91%
+     rulers with mean rank <0.05  : median 0.868  | >0.90 in 41% | >0.50 in 86%   (n=79)
+     rulers with mean rank <0.01  : median 0.886  | >0.90 in 39% | >0.50 in 96%   (n=23)
+     rulers with mean rank <0.001 : n=1, too few
+
+  Spearman of that fraction against each swept parameter:
+     size                 -0.313
+     heteroatom_density   +0.034
+     charge               +0.120
+     aromatic             -0.265
+     hb_donors            -0.007
+     hb_acceptors         +0.406
+     ring_constraint      +0.121
+     w1                   +0.523
+     w2                   +0.300
+     kappa                -0.043

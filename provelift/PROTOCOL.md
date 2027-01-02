@@ -92,3 +92,15 @@ Re-checking that run's stored translations with the wider reader, with the gate'
 longer refuted. Because many attempts on hard programs end `unknown`, one
 secondary measure is added: the share of first attempts with no difference found
 (`proved` or `unknown`). The primary measure stays as it was.
+
+## After the experiment: a wider reader
+
+All results above were produced by the checker of commit `be7291b`. The reader
+was later extended (text, groups, tables, REDEFINES, byte views, GO TO and more)
+and the translator's description of the readable Java with it, so a rerun will not
+reproduce the stored numbers. The 326 distinct translations stored as proved or
+refuted were checked again with the extended version: all 156 proofs stand, 168 of
+170 refutations stand, and 2 refutations of one program (H2-PROPSETL) ended
+`unknown` in that run. An earlier run of the extended version refuted all 170 and
+left 1 proof `unknown`, so verdicts near the time limit vary with machine load.
+No verdict moved between proved and refuted.

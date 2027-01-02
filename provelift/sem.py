@@ -43,10 +43,35 @@ def Not(a):
     return (not a) if isinstance(a, bool) else z3.Not(a)
 
 
+class Undefined(Unsupported):
+    """The COBOL has no defined result on this input."""
+
+
 @dataclass(frozen=True)
-class Chr:
-    """One character (PIC X), held as its code point."""
-    t: object
+class Txt:
+    """Text of a fixed length: one code point (int or Z3 term) per character."""
+    t: tuple
+    # When set: the characters are the decimal digits of this whole Val.
+    num: object = None
+
+    def __len__(self):
+        return len(self.t)
+
+
+def text(s: str) -> Txt:
+    return Txt(tuple(map(ord, s)))
+
+
+class _Unset:
+    """Content of a data item or local that nothing has written yet."""
+    def __repr__(self):
+        return "UNSET"
+
+    def __reduce__(self):
+        return "UNSET"
+
+
+UNSET = _Unset()
 
 
 @dataclass(frozen=True)
@@ -93,20 +118,33 @@ def ite(c, a, b):
         return b if a is None else a
     if a is b:
         return a
-    if isinstance(a, str) or isinstance(b, str) or type(a).__name__ == "Mode":
+    if a is UNSET or b is UNSET:
+        return UNSET
+    if type(a).__name__ == "Mode":
         if a == b:
             return a
-        raise Unsupported("a string or rounding mode chosen by the data")
-    if isinstance(a, Chr):
-        return a if a == b else Chr(z3.If(c, _z(a.t), _z(b.t)))
+        raise Unsupported("a rounding mode chosen by the data")
+    if isinstance(a, Txt) or isinstance(b, Txt):
+        if not (isinstance(a, Txt) and isinstance(b, Txt) and len(a) == len(b)):
+            raise Unsupported("text whose length depends on the data")
+        t = tuple(x if same(x, y) else z3.If(c, _z(x), _z(y)) for x, y in zip(a.t, b.t))
+        keep = a.num if a.num is not None and a.num is b.num else None
+        return Txt(t, keep)
     if isinstance(a, (bool, z3.BoolRef)):
         return Or(And(c, a), And(Not(c), b))
-    if a is b:
-        return a
     a, b = align(a, b)
     if a.const and b.const and a.t == b.t:
         return a
     return Val(z3.If(c, _z(a.t), _z(b.t)), a.s, min(a.lo, b.lo), max(a.hi, b.hi))
+
+
+def same(x, y):
+    """Certainly the same term."""
+    if x is y:
+        return True
+    if isinstance(x, int) or isinstance(y, int):
+        return isinstance(x, int) and isinstance(y, int) and x == y
+    return x.eq(y)
 
 
 def _z(t):
@@ -156,10 +194,17 @@ def lt(a, b):
 
 
 def eq(a, b):
-    if isinstance(a, Chr) or isinstance(b, Chr):
-        if not (isinstance(a, Chr) and isinstance(b, Chr)):
+    if isinstance(a, Txt) or isinstance(b, Txt):
+        if not (isinstance(a, Txt) and isinstance(b, Txt)):
             raise Unsupported("comparison between a number and text")
-        return a.t == b.t
+        if len(a) != len(b):
+            return False
+        if a.num is not None and b.num is not None:
+            return eq(a.num, b.num)
+        out = True
+        for x, y in zip(a.t, b.t):
+            out = And(out, True if same(x, y) else x == y)
+        return out
     a, b = align(a, b)
     if a.hi < b.lo or b.hi < a.lo:
         return False
@@ -168,15 +213,27 @@ def eq(a, b):
     return a.t == b.t
 
 
+def text_lt(a: Txt, b: Txt):
+    """a sorts before b, by code point; both equally long."""
+    out = False
+    for x, y in reversed(list(zip(a.t, b.t))):
+        if not same(x, y):
+            out = Or(x < y, And(x == y, out))
+    return out
+
+
 def compare(op, a, b):
     if op == "=":
         return eq(a, b)
     if op == "<>":
         return Not(eq(a, b))
-    if isinstance(a, Chr) or isinstance(b, Chr):
-        raise Unsupported("ordering comparison on text")
-    return {"<": lambda: lt(a, b), ">": lambda: lt(b, a),
-            "<=": lambda: Not(lt(b, a)), ">=": lambda: Not(lt(a, b))}[op]()
+    less = lt
+    if isinstance(a, Txt) or isinstance(b, Txt):
+        if not (isinstance(a, Txt) and isinstance(b, Txt) and len(a) == len(b)):
+            raise Unsupported("ordering between texts of different lengths")
+        less = text_lt
+    return {"<": lambda: less(a, b), ">": lambda: less(b, a),
+            "<=": lambda: Not(less(b, a)), ">=": lambda: Not(less(a, b))}[op]()
 
 
 def absv(a):
@@ -305,3 +362,29 @@ def remainder(a: Val, b: Val) -> Val:
         return a
     v = _signed(_divmod(_raw(a), _raw(b))[1], lt(_raw(a), num(0)))
     return mk(v.t, a.s, v.lo, v.hi)
+
+
+def digits(v: Val, n: int) -> Txt:
+    """The last n decimal digits of |v|, v being a whole number."""
+    v, out, rest = absv(v), [], absv(v)
+    for _ in range(n):
+        rest, d = _divmod(rest, num(10))
+        out.append(d.t + 48)
+    return Txt(tuple(reversed(out)), v if v.hi < 10 ** n else None)
+
+
+def all_digits(chars):
+    out = True
+    for c in chars:
+        out = And(out, And(c >= 48, c <= 57))
+    return out
+
+
+def whole(txt: Txt) -> Val:
+    """The number written by txt; the caller excludes anything but digits."""
+    if txt.num is not None:
+        return txt.num
+    t = 0
+    for c in txt.t:
+        t = t * 10 + (c - 48)
+    return num(t) if isinstance(t, int) else Val(t, 0, 0, 10 ** len(txt) - 1)

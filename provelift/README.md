@@ -42,6 +42,39 @@
 给反例与只说“不对”相比，旧模型不带笔记时两者修复后都是 0%，
 所以这里**看不出反例的价值**，也不能说它没有价值。
 
+以上实验用的是旧版检查器（提交 `be7291b`）。扩大语言范围后重判当时全部 326 个
+“已证明”或“已反证”的译文，结果见 [PROTOCOL.md](PROTOCOL.md) 末尾；
+提示词已随子集更新，重跑实验的数字会不同。
+
+## 真实代码：AWS CardDemo
+
+[CardDemo](https://github.com/aws-samples/aws-mainframe-modernization-carddemo)
+（提交 `59cc6c2`，44 个程序，约 3 万行）是 AWS 公开的大型机示例系统。它是示例，
+不是企业生产代码，但不是为本项目写的。没有一个程序能整体读入，因此按段落切片检查。
+
+| | 数量 |
+|---|---|
+| 有内容的段落 | 651 |
+| 在第一个外部操作之前没有可比内容 | 204 |
+| 可读的切片 | 201（旧版检查器能读其中约 5 个） |
+| 与 cobc 对跑的输入 | 57,223 组，零分歧 |
+| 首次得证（`claude-haiku-5-5`，无笔记） | 183（91%） |
+| 两次修复后得证 | 193（96%），其余 8 个：7 个未决，1 个 Java 超出可读范围 |
+| 得证译文在 cobc 与 JVM 上实跑，每个最多 300 组输入 | 193 个，零分歧 |
+| 模型费用 | 0.70 美元（全部切片合计） |
+
+读这些数字要注意：
+
+- 可读段落多数简单：语句数中位为 7，以 MOVE 和 IF 为主，带算术的不到一成，带表格的只有 2 个。
+  高得证率说明这类代码容易，不说明困难程序的可证率提高了。
+- 切片只到第一个外部操作为止，约八成的可读切片有这样的终点。
+- 首轮扩展后，5 个段落与 cobc 不一致（REDEFINES 之下的 COMP 字段被当成数字字符读），
+  随机测试没有发现它，真实代码发现了；现已改为拒绝并加了回归测试。
+
+不可读的原因：用到 `FUNCTION` 80 个，CICS、MQ 的系统字段没有随附的抄本 44 个，
+编辑型 PICTURE 32 个，STRING 等未支持的语句 22 个，按字节查看 COMP 或 COMP-3 共 20 个，
+其他 48 个。明细见 [results/carddemo.json](results/carddemo.json)。
+
 ## 工作方式
 
 ```
@@ -56,6 +89,10 @@ COBOL ─┬─> 语言模型（可带笔记）─> Java ─> javac ─┐
 - `sem.py`：精确定点数，同一份代码既做具体执行，也生成证明条件。COBOL 的截断、
   ROUNDED、高位丢失、无符号取绝对值、SIZE ERROR、商的 38 位精度都精确建模。
 - `cobol.py`、`java.py`：两侧的解析与解释。没有建模的写法一律拒绝，不猜。
+  COBOL 的存储按字节建模，组项、REDEFINES、引用修改看到的是同一份内容。
+- `slicer.py`：从真实程序里切出一个段落，连同它调用的段落和用到的数据，
+  变成能独立编译的子程序。切片运行到第一个外部操作（文件、CICS、SQL、CALL）为止，
+  `STOPPED-AT` 记录停在哪一步。
 - `sweep.py`：SMT sweeping，借自硬件等价检查。先用随机仿真猜哪些中间量相等，
   再从小到大逐个证明并合并。开发集上一个 45 秒证不出的程序，合并后 1.4 秒得证。
 - `calibrate.py`：随机生成程序，与 cobc、JVM 对跑。它抓到过本检查器的两个错误
@@ -69,11 +106,13 @@ COBOL ─┬─> 语言模型（可带笔记）─> Java ─> javac ─┐
 
 ```bash
 python -m provelift.cli check PROGRAM.cbl T.java   # 得证时退出码为 0
-python -m provelift.cli scope src/*.cbl            # 哪些程序读得懂，其余为什么不行
+python -m provelift.cli scope -I src src/*.cbl     # 哪些程序、段落读得懂，其余为什么不行
+python -m provelift.cli slice -I src PROG.cbl 1300-COMPUTE-INTEREST > slice.cbl
 python -m provelift.cli calibrate 200              # 与真实编译器对跑
 python -m provelift.experiment learn CACHE_DIR     # 重跑实验，会调用 claude 命令并产生费用
 python -m provelift.experiment arms CACHE_DIR
 python -m provelift.experiment audit
+python -m provelift.experiment real CACHE_DIR CODE_DIR   # 真实代码：可读、可证的段落
 python -m provelift.analyze
 ```
 
@@ -99,8 +138,13 @@ python -m provelift.analyze
 
 ## 局限
 
-- **子集很小。** 单个子程序、一层 LINKAGE、数字与单字符字段、有界循环。不支持文件、
-  OCCURS、REDEFINES、CALL、COMP、GO TO、REMAINDER、CICS、SQL。真实系统多数程序目前读不进来。
+- **子集仍有限。** 支持：文本与组项、限定名、COMP、COMP-3、固定长度 OCCURS、REDEFINES、
+  引用修改、88 级、PERFORM THRU、向前的 GO TO、EXIT、INITIALIZE、DIVIDE REMAINDER、缩写条件。
+  不支持：FUNCTION、STRING、INSPECT、编辑型 PICTURE、向后的 GO TO、OCCURS DEPENDING ON、
+  按字节查看 COMP 或 COMP-3。文件、CICS、SQL、CALL 只作为切片的终点。
+- **“已证明”有前提。** COBOL 本身没有确定结果的输入（下标越界、数字字段里不是数字等）
+  不在证明范围内，DISPLAY 的输出不比较。判决会列出用到的前提。
+- **切片只证到第一个外部操作。** 之后的代码没有检查，所以段落得证不等于整个程序得证。
 - **语料是另一个模型写的**，不是企业生产代码；训练与测试来自同一份写作说明。
 - **基准是 GnuCOBOL**，不是 IBM 大型机，后者的中间精度规则不同。
 - 检查器本身没有被形式化证明，它的可信度来自与真实编译器对跑。
@@ -112,7 +156,9 @@ python -m provelift.analyze
 
 ## 下一步，按预期收益排序
 
-1. 扩大可读范围：OCCURS、REDEFINES、COMP、顺序文件。先用 `scope` 统计真实代码卡在哪里。
-2. 提高可证率：按月循环的复利、乘积与除法嵌套是目前主要的未决来源。
-3. 换成真实的企业代码和 IBM 编译器重做校准。
-4. 有了前三项，再回头检验自进化在专有规则（无法靠常识写出的知识）上是否有用。
+1. **跨过外部操作。** 真实代码里，挡路的主要是文件、CICS 和 SQL，不是语法。需要给外部操作
+   定义接口：两侧以相同数据、相同次序调用它，返回值视为任意但相同。
+2. 补 `FUNCTION`（TRIM、UPPER-CASE、CURRENT-DATE 占多数）、`STRING` 和编辑型 PICTURE。
+3. 提高可证率：按月循环的复利、乘积与除法嵌套、上千字节的记录比较。
+4. 换成企业生产代码和 IBM 编译器重做校准。
+5. 再回头检验自进化在专有规则（无法靠常识写出的知识）上是否有用。

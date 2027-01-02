@@ -2,7 +2,9 @@
 
 Verdicts: proved | refuted (with an input) | unknown | unsupported.
 Only `proved` opens the gate. The input space is every value the LINKAGE
-PICTUREs admit, and the observable result is the final LINKAGE contents.
+PICTUREs admit: text bytes are printable ASCII, LOW-VALUE or HIGH-VALUE. Inputs
+on which the COBOL has no defined result are left out, and the observable
+result is the final LINKAGE contents. Verdict.assumes names both omissions.
 """
 from __future__ import annotations
 
@@ -15,7 +17,7 @@ import z3
 
 from . import cobol, java, sem
 from .sweep import Sweeper
-from .sem import Chr, Not, Or, Unsupported, Val, num
+from .sem import Not, Or, Txt, Undefined, Unsupported, Val, num
 
 LEAF_MS = 4_000     # one solver call
 BUDGET_S = 60       # one whole proof
@@ -35,18 +37,20 @@ class Verdict:
     expected: dict | None = None
     actual: dict | None = None
     by: str = ""
+    assumes: tuple = ()
 
 
 def sample(prog, n, rng):
     """Inputs biased to boundaries and to the constants the program mentions."""
     consts = sorted({v for v in _constants(prog)})
-    chars = sorted({c for c in _chars(prog)} | {32, 65, 90})
+    texts = sorted({t for t in _texts(prog)})
+    chars = sorted({*"".join(texts), " ", "A", "Z"})
     rows = []
     for i in range(n):
         row = {}
         for f in prog.linkage:
             if f.text:
-                row[f.name] = rng.choice(chars) if rng.random() < .9 else rng.randint(33, 126)
+                row[f.name] = _some_text(f.size, texts, chars, rng)
                 continue
             top = 10 ** f.digits - 1
             kind = rng.random()
@@ -70,37 +74,44 @@ def sample(prog, n, rng):
     return rows
 
 
+def _some_text(n, texts, chars, rng):
+    kind = rng.random()
+    if kind < .45 and texts:
+        return rng.choice(texts)[:n].ljust(n)
+    if kind < .6:
+        return "".join(rng.choice("0123456789") for _ in range(n))
+    if kind < .65:
+        return rng.choice(" \0\xff") * n
+    if kind < .95:
+        k = rng.randint(1, n)
+        return "".join(rng.choice(chars) for _ in range(k)).ljust(n)
+    return "".join(chr(rng.randint(32, 126)) for _ in range(n))
+
+
 def _walk(node):
-    if isinstance(node, (Val, Chr)):
+    if isinstance(node, (Val, Txt)):
         yield node
     elif isinstance(node, (list, tuple)):
         for x in node:
             yield from _walk(x)
-    elif isinstance(node, cobol.Field):
-        pass
 
 
 def _nodes(prog):
-    yield from _walk(prog.main)
-    for p in prog.paras.values():
-        yield from _walk(p)
-    for _, vals in prog.conds.values():
-        yield from _walk(vals)
-    for f in prog.fields.values():
-        if f.value is not None:
-            yield f.value
+    yield from _walk([body for _, body in prog.paras])
+    yield from _walk([vals for found in prog.conds.values() for _, vals in found])
+    yield from _walk(list(prog.initial.values()))
 
 
 def _constants(prog):
     return [Fraction(v.t, 10 ** v.s) for v in _nodes(prog) if isinstance(v, Val)]
 
 
-def _chars(prog):
-    return [v.t for v in _nodes(prog) if isinstance(v, Chr)]
+def _texts(prog):
+    return ["".join(map(chr, v.t)) for v in _nodes(prog) if isinstance(v, Txt)]
 
 
 def _concrete(prog, row):
-    return {f.name: Chr(row[f.name]) if f.text else num(row[f.name], f.scale)
+    return {f.name: sem.text(row[f.name]) if f.text else num(row[f.name], f.scale)
             for f in prog.linkage}
 
 
@@ -108,11 +119,12 @@ def _plain(prog, out):
     res = {}
     for f in prog.linkage:
         v = out[f.name]
-        res[f.name] = v.t if f.text else Fraction(v.t, 10 ** v.s) * 10 ** f.scale
+        res[f.name] = "".join(map(chr, v.t)) if f.text else Fraction(v.t, 10 ** v.s) * 10 ** f.scale
     return res
 
 
 def eval_cobol(prog, row):
+    """Output fields; raises Undefined when the COBOL has no defined result."""
     return _plain(prog, cobol.Interp(prog).run(_concrete(prog, row)))
 
 
@@ -140,8 +152,11 @@ def check(prog, source, tests=300, seed=0, budget_s=BUDGET_S) -> Verdict:
         jv = java.Interp(source)
         rng = random.Random(seed)
         for row in sample(prog, tests, rng):
-            if bad := _diff(prog, jv, row, "test"):
-                return bad
+            try:
+                if bad := _diff(prog, jv, row, "test"):
+                    return bad
+            except Undefined:
+                continue
         return _prove(prog, jv, budget_s)
     except Unsupported as e:
         return Verdict("unsupported", str(e))
@@ -149,27 +164,57 @@ def check(prog, source, tests=300, seed=0, budget_s=BUDGET_S) -> Verdict:
         return Verdict("unsupported", "expression too deep")
 
 
-def _prove(prog, jv, budget_s):
+def symbols(prog):
+    """(solver variables by cell, what the PICTUREs say about them, inputs)"""
     syms, domain, inputs = {}, [], {}
     for f in prog.linkage:
+        if f.text:
+            chars = [z3.Int(f"{f.name}#{i}") for i in range(f.size)]
+            syms[f.name] = chars
+            for x in chars:
+                domain += [x >= 0, x <= 255, z3.Or(x == 0, x == 255, z3.And(x >= 32, x <= 126))]
+            inputs[f.name] = Txt(tuple(chars))
+            continue
         x = syms[f.name] = z3.Int(f.name)
-        lo, hi = (32, 126) if f.text else \
-            (-(10 ** f.digits - 1) if f.signed else 0, 10 ** f.digits - 1)
+        lo, hi = -(10 ** f.digits - 1) if f.signed else 0, 10 ** f.digits - 1
         domain += [x >= lo, x <= hi]
-        inputs[f.name] = Chr(x) if f.text else Val(x, f.scale, lo, hi)
+        inputs[f.name] = Val(x, f.scale, lo, hi)
+    return syms, domain, inputs
+
+
+def _flat(syms, rows):
+    """Sampled inputs as values of the solver variables."""
+    out = {}
+    for n, x in syms.items():
+        if isinstance(x, list):
+            out.update({str(c): [ord(r[n][i]) for r in rows] for i, c in enumerate(x)})
+        else:
+            out[n] = [r[n] for r in rows]
+    return out
+
+
+def _prove(prog, jv, budget_s):
+    syms, domain, inputs = symbols(prog)
     sem.LEMMAS.clear()
-    want = cobol_term(prog, inputs, domain)
+    want, undef = cobol_term(prog, inputs, domain)
+    assumes = tuple(sorted(f"{x} is not compared" for x in prog.ignored))
+    rows = sample(prog, SIMULATE, random.Random(1))
+    if undef is not False:
+        rows = [r for r in rows if _defined(prog, r)]
+        if not rows:
+            raise OutOfScope("no sampled input has a defined result")
+        domain.append(Not(undef))
+        assumes += ("inputs with no defined COBOL result are left out",)
     jv.domain = domain
     got, throws = jv.run({f.java: inputs[f.name] for f in prog.linkage})
     goals = [("Java never throws", throws)]
     for f in prog.linkage:
-        if got[f.java] is None:
+        if got[f.java] is None or got[f.java] is sem.UNSET:
             raise Unsupported(f"{f.java} may be null")
         goals.append((f.name, Not(sem.eq(want[f.name], got[f.java]))))
     deadline = time.monotonic() + budget_s
     facts = [*domain, *sem.LEMMAS]
-    rows = sample(prog, SIMULATE, random.Random(1))
-    rows = {n: [r[n] for r in rows] for n in syms}
+    rows = _flat(syms, rows)
     for name, bad in goals:
         if bad is False:
             continue
@@ -179,17 +224,35 @@ def _prove(prog, jv, budget_s):
             continue
         if res == z3.unknown:
             return Verdict("unknown", f"solver gave up on {name}")
-        row = {k: m.eval(x, model_completion=True).as_long() for k, x in syms.items()}
+        def val(x):
+            return m.eval(x, model_completion=True).as_long()
+        row = {k: "".join(chr(val(c)) for c in x) if isinstance(x, list) else val(x)
+               for k, x in syms.items()}
         # A model is only reported once it reproduces on concrete values.
-        return _diff(prog, jv, row, "solver") or \
-            Verdict("unknown", f"counterexample for {name} did not replay")
-    return Verdict("proved")
+        try:
+            bad = _diff(prog, jv, row, "solver")
+        except Undefined:
+            bad = None
+        return bad or Verdict("unknown", f"counterexample for {name} did not replay")
+    return Verdict("proved", assumes=assumes)
+
+
+def _defined(prog, row):
+    try:
+        eval_cobol(prog, row)
+        return True
+    except Undefined:
+        return False
 
 
 def cobol_term(prog, inputs, domain):
-    """Symbolic run of the COBOL. Failure here is about the program itself."""
+    """Symbolic run of the COBOL: (outputs, condition for no defined result).
+
+    Failure here is about the program itself.
+    """
     try:
-        return cobol.Interp(prog, domain).run(inputs)
+        run = cobol.Interp(prog, domain)
+        return run.run(inputs), run.undef
     except Unsupported as e:
         raise OutOfScope(str(e)) from e
 

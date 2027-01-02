@@ -1,0 +1,1096 @@
+{
+ "checker": "0ad69c5332d97e62",
+ "model": "claude-haiku-5-5",
+ "usd": 0.6956,
+ "paragraphs": 651,
+ "readable": 201,
+ "inputs_run_on_cobc": 57223,
+ "inputs_disagreeing": 0,
+ "proved_first": 183,
+ "proved": 193,
+ "proved_but_differ_when_run": 0,
+ "slices": {
+  "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:4000-CHECK-IF-EXPIRED": [
+   "proved"
+  ],
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:5100-READ-XREF-RECORD": [
+   "proved"
+  ],
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:5200-READ-ACCT-RECORD": [
+   "proved"
+  ],
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:5300-READ-CUST-RECORD": [
+   "proved"
+  ],
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:5500-READ-AUTH-SUMMRY": [
+   "proved"
+  ],
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:PROCESS-ENTER-KEY": [
+   "proved"
+  ],
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:RETURN-TO-PREV-SCREEN": [
+   "proved"
+  ],
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:GETCARDXREF-BYACCT": [
+   "proved"
+  ],
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:GETACCTDATA-BYACCT": [
+   "proved"
+  ],
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:GETCUSTDATA-BYCUST": [
+   "proved"
+  ],
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:MARK-AUTH-FRAUD": [
+   "proved"
+  ],
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:RETURN-TO-PREV-SCREEN": [
+   "proved"
+  ],
+  "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:2000-FIND-NEXT-AUTH-SUMMARY": [
+   "proved"
+  ],
+  "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:3100-INSERT-CHILD-SEG": [
+   "proved"
+  ],
+  "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:2000-FIND-NEXT-AUTH-SUMMARY": [
+   "proved"
+  ],
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1220-EDIT-TYPECD": [
+   "proved"
+  ],
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1220-EDIT-TYPECD-EXIT": [
+   "proved"
+  ],
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1230-EDIT-DESC-EXIT": [
+   "proved"
+  ],
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:9300-DELETE-RECORD": [
+   "refuted",
+   "proved"
+  ],
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:0001-CHECK-PFKEYS": [
+   "proved"
+  ],
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:2000-DECIDE-ACTION": [
+   "proved"
+  ],
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:3200-SETUP-SCREEN-VARS": [
+   "proved"
+  ],
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:3201-SHOW-INITIAL-VALUES": [
+   "proved"
+  ],
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:3202-SHOW-ORIGINAL-VALUES": [
+   "proved"
+  ],
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:3203-SHOW-UPDATED-VALUES": [
+   "proved"
+  ],
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:3400-SEND-SCREEN": [
+   "proved"
+  ],
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:9000-READ-TRANTYPE": [
+   "proved"
+  ],
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:9100-GET-TRANSACTION-TYPE": [
+   "proved"
+  ],
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:ABEND-ROUTINE": [
+   "proved"
+  ],
+  "app/app-vsam-mq/cbl/COACCT01.cbl:1000-CONTROL": [
+   "refuted",
+   "proved"
+  ],
+  "app/app-vsam-mq/cbl/CODATE01.cbl:1000-CONTROL": [
+   "refuted",
+   "proved"
+  ],
+  "app/cbl/CBACT01C.cbl:1300-POPUL-ACCT-RECORD": [
+   "proved"
+  ],
+  "app/cbl/CBACT01C.cbl:1400-POPUL-ARRAY-RECORD": [
+   "proved"
+  ],
+  "app/cbl/CBACT01C.cbl:1500-POPUL-VBRC-RECORD": [
+   "proved"
+  ],
+  "app/cbl/CBACT01C.cbl:1550-WRITE-VB1-RECORD": [
+   "unknown",
+   "proved"
+  ],
+  "app/cbl/CBACT01C.cbl:1575-WRITE-VB2-RECORD": [
+   "unknown",
+   "unknown",
+   "proved"
+  ],
+  "app/cbl/CBACT01C.cbl:0000-ACCTFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBACT01C.cbl:2000-OUTFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBACT01C.cbl:3000-ARRFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBACT01C.cbl:4000-VBRFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBACT01C.cbl:9000-ACCTFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBACT01C.cbl:9999-ABEND-PROGRAM": [
+   "proved"
+  ],
+  "app/cbl/CBACT02C.cbl:0000-CARDFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBACT02C.cbl:9000-CARDFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBACT02C.cbl:9999-ABEND-PROGRAM": [
+   "proved"
+  ],
+  "app/cbl/CBACT03C.cbl:0000-XREFFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBACT03C.cbl:9000-XREFFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBACT03C.cbl:9999-ABEND-PROGRAM": [
+   "proved"
+  ],
+  "app/cbl/CBACT04C.cbl:0000-TCATBALF-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBACT04C.cbl:0100-XREFFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBACT04C.cbl:0200-DISCGRP-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBACT04C.cbl:0300-ACCTFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBACT04C.cbl:0400-TRANFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBACT04C.cbl:1050-UPDATE-ACCOUNT": [
+   "proved"
+  ],
+  "app/cbl/CBACT04C.cbl:1300-COMPUTE-INTEREST": [
+   "proved"
+  ],
+  "app/cbl/CBACT04C.cbl:9000-TCATBALF-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBACT04C.cbl:9100-XREFFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBACT04C.cbl:9200-DISCGRP-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBACT04C.cbl:9300-ACCTFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBACT04C.cbl:9400-TRANFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBACT04C.cbl:9999-ABEND-PROGRAM": [
+   "proved"
+  ],
+  "app/cbl/CBCUS01C.cbl:0000-CUSTFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBCUS01C.cbl:9000-CUSTFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBCUS01C.cbl:Z-ABEND-PROGRAM": [
+   "proved"
+  ],
+  "app/cbl/CBSTM03A.CBL:1000-XREFFILE-GET-NEXT": [
+   "proved"
+  ],
+  "app/cbl/CBSTM03A.CBL:5100-WRITE-HTML-HEADER": [
+   "proved"
+  ],
+  "app/cbl/CBSTM03A.CBL:8100-TRNXFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBSTM03A.CBL:8200-XREFFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBSTM03A.CBL:8300-CUSTFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBSTM03A.CBL:8400-ACCTFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBSTM03A.CBL:9100-TRNXFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBSTM03A.CBL:9200-XREFFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBSTM03A.CBL:9300-CUSTFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBSTM03A.CBL:9400-ACCTFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBSTM03B.CBL:1000-TRNXFILE-PROC": [
+   "proved"
+  ],
+  "app/cbl/CBSTM03B.CBL:1900-EXIT": [
+   "proved"
+  ],
+  "app/cbl/CBSTM03B.CBL:2000-XREFFILE-PROC": [
+   "proved"
+  ],
+  "app/cbl/CBSTM03B.CBL:2900-EXIT": [
+   "proved"
+  ],
+  "app/cbl/CBSTM03B.CBL:3900-EXIT": [
+   "proved"
+  ],
+  "app/cbl/CBSTM03B.CBL:4900-EXIT": [
+   "proved"
+  ],
+  "app/cbl/CBTRN01C.cbl:2000-LOOKUP-XREF": [
+   "proved"
+  ],
+  "app/cbl/CBTRN01C.cbl:3000-READ-ACCOUNT": [
+   "proved"
+  ],
+  "app/cbl/CBTRN01C.cbl:0000-DALYTRAN-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBTRN01C.cbl:0100-CUSTFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBTRN01C.cbl:0200-XREFFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBTRN01C.cbl:0300-CARDFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBTRN01C.cbl:0400-ACCTFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBTRN01C.cbl:0500-TRANFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBTRN01C.cbl:9000-DALYTRAN-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN01C.cbl:9100-CUSTFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN01C.cbl:9200-XREFFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN01C.cbl:9300-CARDFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN01C.cbl:9400-ACCTFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN01C.cbl:9500-TRANFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN01C.cbl:Z-ABEND-PROGRAM": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:0000-DALYTRAN-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:0100-TRANFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:0200-XREFFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:0300-DALYREJS-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:0400-ACCTFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:0500-TCATBALF-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:1500-A-LOOKUP-XREF": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:1500-B-LOOKUP-ACCT": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:2500-WRITE-REJECT-REC": [
+   "unsupported",
+   "unsupported",
+   "unsupported"
+  ],
+  "app/cbl/CBTRN02C.cbl:2700-UPDATE-TCATBAL": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:2700-A-CREATE-TCATBAL-REC": [
+   "refuted",
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:2700-B-UPDATE-TCATBAL-REC": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:2800-UPDATE-ACCOUNT-REC": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:2900-WRITE-TRANSACTION-FILE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:9000-DALYTRAN-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:9100-TRANFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:9200-XREFFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:9300-DALYREJS-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:9400-ACCTFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:9500-TCATBALF-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:9999-ABEND-PROGRAM": [
+   "proved"
+  ],
+  "app/cbl/CBTRN03C.cbl:1120-WRITE-HEADERS": [
+   "proved"
+  ],
+  "app/cbl/CBTRN03C.cbl:0000-TRANFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBTRN03C.cbl:0100-REPTFILE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBTRN03C.cbl:0200-CARDXREF-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBTRN03C.cbl:0300-TRANTYPE-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBTRN03C.cbl:0400-TRANCATG-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBTRN03C.cbl:0500-DATEPARM-OPEN": [
+   "proved"
+  ],
+  "app/cbl/CBTRN03C.cbl:9000-TRANFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN03C.cbl:9100-REPTFILE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN03C.cbl:9200-CARDXREF-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN03C.cbl:9300-TRANTYPE-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN03C.cbl:9400-TRANCATG-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN03C.cbl:9500-DATEPARM-CLOSE": [
+   "proved"
+  ],
+  "app/cbl/CBTRN03C.cbl:9999-ABEND-PROGRAM": [
+   "proved"
+  ],
+  "app/cbl/COACTUPC.cbl:3201-SHOW-INITIAL-VALUES": [
+   "proved"
+  ],
+  "app/cbl/COACTUPC.cbl:3250-SETUP-INFOMSG": [
+   "proved"
+  ],
+  "app/cbl/COACTUPC.cbl:3400-SEND-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COACTUPC.cbl:9000-READ-ACCT": [
+   "proved"
+  ],
+  "app/cbl/COACTUPC.cbl:9500-STORE-FETCHED-DATA": [
+   "unknown",
+   "unknown",
+   "unknown"
+  ],
+  "app/cbl/COACTUPC.cbl:9600-WRITE-PROCESSING": [
+   "proved"
+  ],
+  "app/cbl/COACTVWC.cbl:1400-SEND-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COACTVWC.cbl:2200-EDIT-MAP-INPUTS": [
+   "unsupported",
+   "unknown",
+   "unknown"
+  ],
+  "app/cbl/COACTVWC.cbl:2210-EDIT-ACCOUNT": [
+   "proved"
+  ],
+  "app/cbl/COACTVWC.cbl:9000-READ-ACCT": [
+   "proved"
+  ],
+  "app/cbl/COACTVWC.cbl:ABEND-ROUTINE": [
+   "proved"
+  ],
+  "app/cbl/COADM01C.cbl:RETURN-TO-SIGNON-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COBIL00C.cbl:RETURN-TO-PREV-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COBIL00C.cbl:CLEAR-CURRENT-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COBIL00C.cbl:INITIALIZE-ALL-FIELDS": [
+   "proved"
+  ],
+  "app/cbl/COCRDLIC.cbl:1200-SCREEN-ARRAY-INIT": [
+   "proved"
+  ],
+  "app/cbl/COCRDLIC.cbl:2210-EDIT-ACCOUNT": [
+   "proved"
+  ],
+  "app/cbl/COCRDLIC.cbl:2220-EDIT-CARD": [
+   "unsupported",
+   "proved"
+  ],
+  "app/cbl/COCRDLIC.cbl:9000-READ-FORWARD": [
+   "proved"
+  ],
+  "app/cbl/COCRDLIC.cbl:9100-READ-BACKWARDS": [
+   "proved"
+  ],
+  "app/cbl/COCRDSLC.cbl:1400-SEND-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COCRDSLC.cbl:2200-EDIT-MAP-INPUTS": [
+   "unknown",
+   "unknown",
+   "unknown"
+  ],
+  "app/cbl/COCRDSLC.cbl:2210-EDIT-ACCOUNT": [
+   "proved"
+  ],
+  "app/cbl/COCRDSLC.cbl:2220-EDIT-CARD": [
+   "proved"
+  ],
+  "app/cbl/COCRDSLC.cbl:9100-GETCARD-BYACCTCARD": [
+   "proved"
+  ],
+  "app/cbl/COCRDSLC.cbl:ABEND-ROUTINE": [
+   "proved"
+  ],
+  "app/cbl/COCRDUPC.cbl:1210-EDIT-ACCOUNT": [
+   "proved"
+  ],
+  "app/cbl/COCRDUPC.cbl:1220-EDIT-CARD": [
+   "proved"
+  ],
+  "app/cbl/COCRDUPC.cbl:1240-EDIT-CARDSTATUS": [
+   "proved"
+  ],
+  "app/cbl/COCRDUPC.cbl:1250-EDIT-EXPIRY-MON": [
+   "proved"
+  ],
+  "app/cbl/COCRDUPC.cbl:1260-EDIT-EXPIRY-YEAR": [
+   "proved"
+  ],
+  "app/cbl/COCRDUPC.cbl:2000-DECIDE-ACTION": [
+   "refuted",
+   "unknown",
+   "unknown"
+  ],
+  "app/cbl/COCRDUPC.cbl:3200-SETUP-SCREEN-VARS": [
+   "proved"
+  ],
+  "app/cbl/COCRDUPC.cbl:3250-SETUP-INFOMSG": [
+   "proved"
+  ],
+  "app/cbl/COCRDUPC.cbl:3400-SEND-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COCRDUPC.cbl:9100-GETCARD-BYACCTCARD": [
+   "proved"
+  ],
+  "app/cbl/COCRDUPC.cbl:9200-WRITE-PROCESSING": [
+   "proved"
+  ],
+  "app/cbl/COCRDUPC.cbl:ABEND-ROUTINE": [
+   "proved"
+  ],
+  "app/cbl/COMEN01C.cbl:RETURN-TO-SIGNON-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/CORPT00C.cbl:RETURN-TO-PREV-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/CORPT00C.cbl:INITIALIZE-ALL-FIELDS": [
+   "refuted",
+   "proved"
+  ],
+  "app/cbl/COTRN00C.cbl:PROCESS-ENTER-KEY": [
+   "unknown",
+   "unknown",
+   "unknown"
+  ],
+  "app/cbl/COTRN00C.cbl:PROCESS-PF7-KEY": [
+   "refuted",
+   "proved"
+  ],
+  "app/cbl/COTRN00C.cbl:PROCESS-PF8-KEY": [
+   "proved"
+  ],
+  "app/cbl/COTRN00C.cbl:INITIALIZE-TRAN-DATA": [
+   "proved"
+  ],
+  "app/cbl/COTRN00C.cbl:RETURN-TO-PREV-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COTRN01C.cbl:RETURN-TO-PREV-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COTRN01C.cbl:CLEAR-CURRENT-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COTRN01C.cbl:INITIALIZE-ALL-FIELDS": [
+   "proved"
+  ],
+  "app/cbl/COTRN02C.cbl:RETURN-TO-PREV-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COTRN02C.cbl:CLEAR-CURRENT-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COTRN02C.cbl:INITIALIZE-ALL-FIELDS": [
+   "compile",
+   "proved"
+  ],
+  "app/cbl/COUSR00C.cbl:PROCESS-ENTER-KEY": [
+   "unknown",
+   "unknown",
+   "unknown"
+  ],
+  "app/cbl/COUSR00C.cbl:PROCESS-PF7-KEY": [
+   "proved"
+  ],
+  "app/cbl/COUSR00C.cbl:PROCESS-PF8-KEY": [
+   "proved"
+  ],
+  "app/cbl/COUSR00C.cbl:POPULATE-USER-DATA": [
+   "proved"
+  ],
+  "app/cbl/COUSR00C.cbl:INITIALIZE-USER-DATA": [
+   "proved"
+  ],
+  "app/cbl/COUSR00C.cbl:RETURN-TO-PREV-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COUSR01C.cbl:PROCESS-ENTER-KEY": [
+   "unknown",
+   "unknown",
+   "unknown"
+  ],
+  "app/cbl/COUSR01C.cbl:RETURN-TO-PREV-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COUSR01C.cbl:CLEAR-CURRENT-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COUSR01C.cbl:INITIALIZE-ALL-FIELDS": [
+   "proved"
+  ],
+  "app/cbl/COUSR02C.cbl:PROCESS-ENTER-KEY": [
+   "proved"
+  ],
+  "app/cbl/COUSR02C.cbl:RETURN-TO-PREV-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COUSR02C.cbl:CLEAR-CURRENT-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COUSR02C.cbl:INITIALIZE-ALL-FIELDS": [
+   "proved"
+  ],
+  "app/cbl/COUSR03C.cbl:PROCESS-ENTER-KEY": [
+   "proved"
+  ],
+  "app/cbl/COUSR03C.cbl:DELETE-USER-INFO": [
+   "proved"
+  ],
+  "app/cbl/COUSR03C.cbl:RETURN-TO-PREV-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COUSR03C.cbl:CLEAR-CURRENT-SCREEN": [
+   "proved"
+  ],
+  "app/cbl/COUSR03C.cbl:INITIALIZE-ALL-FIELDS": [
+   "proved"
+  ]
+ },
+ "not_readable": {
+  "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:MAIN-PARA": "nothing to compare before the first outside step",
+  "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:1000-INITIALIZE": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:2000-FIND-NEXT-AUTH-SUMMARY": "nothing to compare before the first outside step",
+  "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:3000-FIND-NEXT-AUTH-DTL": "nothing to compare before the first outside step",
+  "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:5000-DELETE-AUTH-DTL": "nothing to compare before the first outside step",
+  "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:6000-DELETE-AUTH-SUMMARY": "nothing to compare before the first outside step",
+  "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:9000-TAKE-CHECKPOINT": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:9999-ABEND": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:MAIN-PARA": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:1000-INITIALIZE": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:1100-OPEN-REQUEST-QUEUE": "MQM-OD-REQUEST has no PICTURE",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:1200-SCHEDULE-PSB": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:2000-MAIN-PROCESS": "PICTURE +9(10).99",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:2100-EXTRACT-REQUEST-MSG": "PICTURE +9(10).99",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:3100-READ-REQUEST-MQ": "MQM-MD-REQUEST has no PICTURE",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:5000-PROCESS-AUTH": "PICTURE -zzzzzzzzz9.99",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:6000-MAKE-DECISION": "PICTURE -zzzzzzzzz9.99",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:7100-SEND-RESPONSE": "MQM-OD-REPLY has no PICTURE",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:8000-WRITE-AUTH-TO-DB": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:8400-UPDATE-SUMMARY": "INITIALIZE with options",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:8500-INSERT-AUTH": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:9000-TERMINATE": "nothing to compare before the first outside step",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:9100-CLOSE-REQUEST-QUEUE": "unknown data name MQCC-OK",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:9500-LOG-ERROR": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:9990-END-ROUTINE": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:MAIN-PARA": "data clause TO on LK-COMMAREA",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:GATHER-DETAILS": "unknown data name DFHBMPRO",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:PROCESS-PF7-KEY": "unknown data name DFHBMPRO",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:PROCESS-PF8-KEY": "unknown data name DFHBMPRO",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:PROCESS-PAGE-FORWARD": "PICTURE -zzzzzzz9.99",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:GET-AUTHORIZATIONS": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:REPOSITION-AUTHORIZATIONS": "the bytes of COMP-3 item PA-AUTH-DATE-9C",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:POPULATE-AUTH-LIST": "PICTURE -zzzzzzz9.99",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:INITIALIZE-AUTH-DATA": "unknown data name DFHBMPRO",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:SEND-PAULST-SCREEN": "unknown data name FUNCTION",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:RECEIVE-PAULST-SCREEN": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:POPULATE-HEADER-INFO": "unknown data name FUNCTION",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:GATHER-ACCOUNT-DETAILS": "PICTURE -zzzzzzz9.99",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:GET-AUTH-SUMMARY": "nothing to compare before the first outside step",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:SCHEDULE-PSB": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:MAIN-PARA": "data clause TO on LK-COMMAREA",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:PROCESS-ENTER-KEY": "PICTURE -zzzzzzz9.99",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:PROCESS-PF8-KEY": "PICTURE -zzzzzzz9.99",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:POPULATE-AUTH-DETAILS": "PICTURE -zzzzzzz9.99",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:SEND-AUTHVIEW-SCREEN": "unknown data name FUNCTION",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:RECEIVE-AUTHVIEW-SCREEN": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:POPULATE-HEADER-INFO": "unknown data name FUNCTION",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:READ-AUTH-RECORD": "nothing to compare before the first outside step",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:READ-NEXT-AUTH-RECORD": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:UPDATE-AUTH-DETAILS": "the bytes of COMP-3 item PA-AUTH-DATE-9C",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:TAKE-SYNCPOINT": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:ROLL-BACK": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:SCHEDULE-PSB": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:MAIN-PARA": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:FRAUD-UPDATE": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:MAIN-PARA": "expected a supported statement near '. MAIN-PARA . ENTRY DLITCBL USING PAUTBPCB'",
+  "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:1000-INITIALIZE": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:3000-FIND-NEXT-AUTH-DTL": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:3100-INSERT-PARENT-SEG-GSAM": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:3200-INSERT-CHILD-SEG-GSAM": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:4000-FILE-CLOSE": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:9999-ABEND": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:MAIN-PARA": "expected a supported statement near '. MAIN-PARA . ENTRY DLITCBL USING PAUTBPCB'",
+  "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:1000-INITIALIZE": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:2000-READ-ROOT-SEG-FILE": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:2100-INSERT-ROOT-SEG": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:3000-READ-CHILD-SEG-FILE": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:3200-INSERT-IMS-CALL": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:4000-FILE-CLOSE": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:9999-ABEND": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:MAIN-PARA": "expected a supported statement near '. MAIN-PARA . ENTRY DLITCBL USING PAUTBPCB'",
+  "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:1000-INITIALIZE": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:3000-FIND-NEXT-AUTH-DTL": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:4000-FILE-CLOSE": "touches no data",
+  "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:9999-ABEND": "touches no data",
+  "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:0001-OPEN-FILES": "touches no data",
+  "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:1001-READ-NEXT-RECORDS": "nothing to compare before the first outside step",
+  "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:1002-READ-RECORDS": "touches no data",
+  "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:1003-TREAT-RECORD": "expected a supported statement near 'IGNORING COMMENTED LINE WHEN OTHER STRING ERROR: TYPE NOT VALID DELIMITED BY'",
+  "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:10031-INSERT-DB": "touches no data",
+  "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:10032-UPDATE-DB": "touches no data",
+  "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:10033-DELETE-DB": "touches no data",
+  "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:9999-ABEND": "unknown data name RETURN-CODE",
+  "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:2001-CLOSE-STOP": "touches no data",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:0000-MAIN": "data clause TO on FILLER",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:COMMON-RETURN": "unknown data name LENGTH",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1000-RECEIVE-MAP": "touches no data",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1100-RECEIVE-SCREEN": "touches no data",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1200-EDIT-INPUTS": "expected a supported statement near 'TO 1210-EDIT-ARRAY-EXIT ELSE INSPECT WS-EDIT-SELECT-FLAGS TALLYING WS-NO-ACTIONS-SELECTED'",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1210-EDIT-ARRAY": "expected a supported statement near 'TO 1210-EDIT-ARRAY-EXIT ELSE INSPECT WS-EDIT-SELECT-FLAGS TALLYING WS-NO-ACTIONS-SELECTED'",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1211-EDIT-ARRAY-DESC": "unknown data name FUNCTION",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1230-EDIT-DESC": "expected a supported statement near 'END-IF IF FLG-DESCFILTER-ISVALID STRING % FUNCTION TRIM'",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1240-EDIT-ALPHANUM-REQD": "unknown data name FUNCTION",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1290-CROSS-EDITS": "nothing to compare before the first outside step",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2000-SEND-MAP": "FILLER-131 redefines an unknown or shorter record",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2100-SCREEN-INIT": "unknown data name FUNCTION",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2200-SETUP-ARRAY-ATTRIBS": "FILLER-130 redefines an unknown or shorter record",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2300-SCREEN-ARRAY-INIT": "FILLER-127 redefines an unknown or shorter record",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2400-SETUP-SCREEN-ATTRS": "unknown data name EIBCALEN",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2500-SETUP-MESSAGE": "unknown data name FUNCTION",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2600-SEND-SCREEN": "touches no data",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:8000-READ-FORWARD": "PICTURE ----9",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:8100-READ-BACKWARDS": "PICTURE ----9",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:8100-READ-BACKWARDS-EXIT": "touches no data",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:9100-CHECK-FILTERS": "touches no data",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:9200-UPDATE-RECORD": "unknown data name FUNCTION",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:9400-OPEN-FORWARD-CURSOR": "touches no data",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:9450-CLOSE-FORWARD-CURSOR": "touches no data",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:9500-OPEN-BACKWARD-CURSOR": "touches no data",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:9550-CLOSE-BACK-CURSOR": "touches no data",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:9550-CLOSE-BACK-CURSOR-EXIT": "touches no data",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:SEND-PLAIN-TEXT": "touches no data",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:SEND-LONG-TEXT": "touches no data",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:0000-MAIN": "touches no data",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:COMMON-RETURN": "unknown data name LENGTH",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1000-PROCESS-INPUTS": "unknown data name FUNCTION",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1100-RECEIVE-MAP": "touches no data",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1150-STORE-MAP-IN-NEW": "unknown data name FUNCTION",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1200-EDIT-MAP-INPUTS": "unknown data name FUNCTION",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1205-COMPARE-OLD-NEW": "unknown data name FUNCTION",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1210-EDIT-TRANTYPE": "unknown data name FUNCTION",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1230-EDIT-ALPHANUM-REQD": "unknown data name FUNCTION",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1245-EDIT-NUM-REQD": "unknown data name FUNCTION",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:3000-SEND-MAP": "unknown data name FUNCTION",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:3100-SCREEN-INIT": "unknown data name FUNCTION",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:3250-SETUP-INFOMSG": "unknown data name FUNCTION",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:3300-SETUP-SCREEN-ATTRS": "unknown data name DFHBMFSE",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:3310-PROTECT-ALL-ATTRS": "unknown data name DFHBMPRF",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:3320-UNPROTECT-FEW-ATTRS": "unknown data name DFHBMFSE",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:3390-SETUP-INFOMSG-ATTRS": "unknown data name DFHBMDAR",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:3391-SETUP-PFKEY-ATTRS": "unknown data name DFHBMDAR",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:9500-STORE-FETCHED-DATA": "reference modification that depends on the data",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:9600-WRITE-PROCESSING": "unknown data name FUNCTION",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:9700-INSERT-RECORD": "touches no data",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:9800-DELETE-PROCESSING": "expected a supported statement near '. EXIT . COPY CSSTRPFY .'",
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:9800-DELETE-PROCESSING-EXIT": "touches no data",
+  "app/app-vsam-mq/cbl/COACCT01.cbl:2300-OPEN-INPUT-QUEUE": "unknown data name MQOD-OBJECTQMGRNAME",
+  "app/app-vsam-mq/cbl/COACCT01.cbl:2400-OPEN-OUTPUT-QUEUE": "unknown data name MQOD-OBJECTQMGRNAME",
+  "app/app-vsam-mq/cbl/COACCT01.cbl:2100-OPEN-ERROR-QUEUE": "unknown data name MQOD-OBJECTQMGRNAME",
+  "app/app-vsam-mq/cbl/COACCT01.cbl:4000-MAIN-PROCESS": "touches no data",
+  "app/app-vsam-mq/cbl/COACCT01.cbl:3000-GET-REQUEST": "unknown data name MQGMO-WAITINTERVAL",
+  "app/app-vsam-mq/cbl/COACCT01.cbl:4000-PROCESS-REQUEST-REPLY": "INITIALIZE with options",
+  "app/app-vsam-mq/cbl/COACCT01.cbl:4100-PUT-REPLY": "unknown data name MQMD-MSGID",
+  "app/app-vsam-mq/cbl/COACCT01.cbl:9000-ERROR": "unknown data name MQFMT-STRING",
+  "app/app-vsam-mq/cbl/COACCT01.cbl:8000-TERMINATION": "nothing to compare before the first outside step",
+  "app/app-vsam-mq/cbl/COACCT01.cbl:5000-CLOSE-INPUT-QUEUE": "unknown data name MQCO-NONE",
+  "app/app-vsam-mq/cbl/COACCT01.cbl:5100-CLOSE-OUTPUT-QUEUE": "unknown data name MQCO-NONE",
+  "app/app-vsam-mq/cbl/COACCT01.cbl:5200-CLOSE-ERROR-QUEUE": "unknown data name MQCO-NONE",
+  "app/app-vsam-mq/cbl/CODATE01.cbl:2300-OPEN-INPUT-QUEUE": "unknown data name MQOD-OBJECTQMGRNAME",
+  "app/app-vsam-mq/cbl/CODATE01.cbl:2400-OPEN-OUTPUT-QUEUE": "unknown data name MQOD-OBJECTQMGRNAME",
+  "app/app-vsam-mq/cbl/CODATE01.cbl:2100-OPEN-ERROR-QUEUE": "unknown data name MQOD-OBJECTQMGRNAME",
+  "app/app-vsam-mq/cbl/CODATE01.cbl:4000-MAIN-PROCESS": "touches no data",
+  "app/app-vsam-mq/cbl/CODATE01.cbl:3000-GET-REQUEST": "unknown data name MQGMO-WAITINTERVAL",
+  "app/app-vsam-mq/cbl/CODATE01.cbl:4000-PROCESS-REQUEST-REPLY": "INITIALIZE with options",
+  "app/app-vsam-mq/cbl/CODATE01.cbl:4100-PUT-REPLY": "unknown data name MQMD-MSGID",
+  "app/app-vsam-mq/cbl/CODATE01.cbl:9000-ERROR": "unknown data name MQFMT-STRING",
+  "app/app-vsam-mq/cbl/CODATE01.cbl:8000-TERMINATION": "nothing to compare before the first outside step",
+  "app/app-vsam-mq/cbl/CODATE01.cbl:5000-CLOSE-INPUT-QUEUE": "unknown data name MQCO-NONE",
+  "app/app-vsam-mq/cbl/CODATE01.cbl:5100-CLOSE-OUTPUT-QUEUE": "unknown data name MQCO-NONE",
+  "app/app-vsam-mq/cbl/CODATE01.cbl:5200-CLOSE-ERROR-QUEUE": "unknown data name MQCO-NONE",
+  "app/cbl/CBACT01C.cbl:1000-ACCTFILE-GET-NEXT": "touches no data",
+  "app/cbl/CBACT01C.cbl:1100-DISPLAY-ACCT-RECORD": "nothing to compare before the first outside step",
+  "app/cbl/CBACT01C.cbl:1350-WRITE-ACCT-RECORD": "touches no data",
+  "app/cbl/CBACT01C.cbl:1450-WRITE-ARRY-RECORD": "touches no data",
+  "app/cbl/CBACT01C.cbl:9910-DISPLAY-IO-STATUS": "the bytes of COMP item TWO-BYTES-BINARY",
+  "app/cbl/CBACT02C.cbl:1000-CARDFILE-GET-NEXT": "touches no data",
+  "app/cbl/CBACT02C.cbl:9910-DISPLAY-IO-STATUS": "the bytes of COMP item TWO-BYTES-BINARY",
+  "app/cbl/CBACT03C.cbl:1000-XREFFILE-GET-NEXT": "touches no data",
+  "app/cbl/CBACT03C.cbl:9910-DISPLAY-IO-STATUS": "the bytes of COMP item TWO-BYTES-BINARY",
+  "app/cbl/CBACT04C.cbl:1000-TCATBALF-GET-NEXT": "touches no data",
+  "app/cbl/CBACT04C.cbl:1100-GET-ACCT-DATA": "touches no data",
+  "app/cbl/CBACT04C.cbl:1110-GET-XREF-DATA": "touches no data",
+  "app/cbl/CBACT04C.cbl:1200-GET-INTEREST-RATE": "touches no data",
+  "app/cbl/CBACT04C.cbl:1200-A-GET-DEFAULT-INT-RATE": "touches no data",
+  "app/cbl/CBACT04C.cbl:1300-B-WRITE-TX": "expected . near '1 TO WS-TRANID-SUFFIX STRING PARM-DATE WS-TRANID-SUFFIX DELIMITED'",
+  "app/cbl/CBACT04C.cbl:Z-GET-DB2-FORMAT-TIMESTAMP": "unknown data name FUNCTION",
+  "app/cbl/CBACT04C.cbl:9910-DISPLAY-IO-STATUS": "the bytes of COMP item TWO-BYTES-BINARY",
+  "app/cbl/CBCUS01C.cbl:1000-CUSTFILE-GET-NEXT": "touches no data",
+  "app/cbl/CBCUS01C.cbl:Z-DISPLAY-IO-STATUS": "the bytes of COMP item TWO-BYTES-BINARY",
+  "app/cbl/CBEXPORT.cbl:0000-MAIN-PROCESSING": "touches no data",
+  "app/cbl/CBEXPORT.cbl:1000-INITIALIZE": "nothing to compare before the first outside step",
+  "app/cbl/CBEXPORT.cbl:1050-GENERATE-TIMESTAMP": "touches no data",
+  "app/cbl/CBEXPORT.cbl:1100-OPEN-FILES": "touches no data",
+  "app/cbl/CBEXPORT.cbl:2000-EXPORT-CUSTOMERS": "nothing to compare before the first outside step",
+  "app/cbl/CBEXPORT.cbl:2100-READ-CUSTOMER-RECORD": "touches no data",
+  "app/cbl/CBEXPORT.cbl:2200-CREATE-CUSTOMER-EXP-REC": "the bytes of COMP item EXP-CUST-ID",
+  "app/cbl/CBEXPORT.cbl:3000-EXPORT-ACCOUNTS": "nothing to compare before the first outside step",
+  "app/cbl/CBEXPORT.cbl:3100-READ-ACCOUNT-RECORD": "touches no data",
+  "app/cbl/CBEXPORT.cbl:3200-CREATE-ACCOUNT-EXP-REC": "the bytes of COMP-3 item EXP-ACCT-CURR-BAL",
+  "app/cbl/CBEXPORT.cbl:4000-EXPORT-XREFS": "nothing to compare before the first outside step",
+  "app/cbl/CBEXPORT.cbl:4100-READ-XREF-RECORD": "touches no data",
+  "app/cbl/CBEXPORT.cbl:4200-CREATE-XREF-EXPORT-RECORD": "the bytes of COMP item EXP-XREF-ACCT-ID",
+  "app/cbl/CBEXPORT.cbl:5000-EXPORT-TRANSACTIONS": "nothing to compare before the first outside step",
+  "app/cbl/CBEXPORT.cbl:5100-READ-TRANSACTION-RECORD": "touches no data",
+  "app/cbl/CBEXPORT.cbl:5200-CREATE-TRAN-EXP-REC": "the bytes of COMP-3 item EXP-TRAN-AMT",
+  "app/cbl/CBEXPORT.cbl:5500-EXPORT-CARDS": "nothing to compare before the first outside step",
+  "app/cbl/CBEXPORT.cbl:5600-READ-CARD-RECORD": "touches no data",
+  "app/cbl/CBEXPORT.cbl:5700-CREATE-CARD-EXPORT-RECORD": "the bytes of COMP item EXP-CARD-ACCT-ID",
+  "app/cbl/CBEXPORT.cbl:6000-FINALIZE": "touches no data",
+  "app/cbl/CBEXPORT.cbl:9999-ABEND-PROGRAM": "touches no data",
+  "app/cbl/CBIMPORT.cbl:0000-MAIN-PROCESSING": "touches no data",
+  "app/cbl/CBIMPORT.cbl:1000-INITIALIZE": "unknown data name FUNCTION",
+  "app/cbl/CBIMPORT.cbl:1100-OPEN-FILES": "touches no data",
+  "app/cbl/CBIMPORT.cbl:2000-PROCESS-EXPORT-FILE": "nothing to compare before the first outside step",
+  "app/cbl/CBIMPORT.cbl:2100-READ-EXPORT-RECORD": "touches no data",
+  "app/cbl/CBIMPORT.cbl:2200-PROCESS-RECORD-BY-TYPE": "nothing to compare before the first outside step",
+  "app/cbl/CBIMPORT.cbl:2300-PROCESS-CUSTOMER-RECORD": "COMP item EXP-CUST-ID under REDEFINES",
+  "app/cbl/CBIMPORT.cbl:2400-PROCESS-ACCOUNT-RECORD": "COMP-3 item EXP-ACCT-CURR-BAL under REDEFINES",
+  "app/cbl/CBIMPORT.cbl:2500-PROCESS-XREF-RECORD": "COMP item EXP-XREF-ACCT-ID under REDEFINES",
+  "app/cbl/CBIMPORT.cbl:2600-PROCESS-TRAN-RECORD": "COMP-3 item EXP-TRAN-AMT under REDEFINES",
+  "app/cbl/CBIMPORT.cbl:2650-PROCESS-CARD-RECORD": "COMP item EXP-CARD-ACCT-ID under REDEFINES",
+  "app/cbl/CBIMPORT.cbl:2700-PROCESS-UNKNOWN-RECORD": "unknown data name FUNCTION",
+  "app/cbl/CBIMPORT.cbl:2750-WRITE-ERROR": "touches no data",
+  "app/cbl/CBIMPORT.cbl:3000-VALIDATE-IMPORT": "touches no data",
+  "app/cbl/CBIMPORT.cbl:4000-FINALIZE": "touches no data",
+  "app/cbl/CBIMPORT.cbl:9999-ABEND-PROGRAM": "touches no data",
+  "app/cbl/CBSTM03A.CBL:0000-START": "expected a supported statement near 'WS-FL-DD WHEN TRNXFILE ALTER 8100-FILE-OPEN TO PROCEED'",
+  "app/cbl/CBSTM03A.CBL:1000-MAINLINE": "PICTURE, USAGE or VALUE on group COMP-VARIABLES",
+  "app/cbl/CBSTM03A.CBL:9999-GOBACK": "touches no data",
+  "app/cbl/CBSTM03A.CBL:2000-CUSTFILE-GET": "unknown data name LENGTH",
+  "app/cbl/CBSTM03A.CBL:3000-ACCTFILE-GET": "unknown data name LENGTH",
+  "app/cbl/CBSTM03A.CBL:4000-TRNXFILE-GET": "PICTURE, USAGE or VALUE on group COMP-VARIABLES",
+  "app/cbl/CBSTM03A.CBL:5000-CREATE-STATEMENT": "PICTURE 9(9).99-",
+  "app/cbl/CBSTM03A.CBL:5200-WRITE-HTML-NMADBS": "expected . near 'SPACES TO FD-HTMLFILE-REC STRING <p style=\"font-size:16px\"> DELIMITED BY'",
+  "app/cbl/CBSTM03A.CBL:6000-WRITE-TRANS": "PICTURE Z(9).99-",
+  "app/cbl/CBSTM03A.CBL:8100-FILE-OPEN": "touches no data",
+  "app/cbl/CBSTM03A.CBL:8500-READTRNX-READ": "PICTURE, USAGE or VALUE on group COMP-VARIABLES",
+  "app/cbl/CBSTM03A.CBL:8599-EXIT": "PICTURE, USAGE or VALUE on group COMP-VARIABLES",
+  "app/cbl/CBSTM03A.CBL:9999-ABEND-PROGRAM": "touches no data",
+  "app/cbl/CBSTM03B.CBL:0000-START": "expected END-EVALUATE near 'GO TO 9999-GOBACK . 1000-TRNXFILE-PROC . MOVE'",
+  "app/cbl/CBSTM03B.CBL:9999-GOBACK": "touches no data",
+  "app/cbl/CBSTM03B.CBL:3000-CUSTFILE-PROC": "reference modification that depends on the data",
+  "app/cbl/CBSTM03B.CBL:4000-ACCTFILE-PROC": "reference modification that depends on the data",
+  "app/cbl/CBTRN01C.cbl:MAIN-PARA": "nothing to compare before the first outside step",
+  "app/cbl/CBTRN01C.cbl:1000-DALYTRAN-GET-NEXT": "touches no data",
+  "app/cbl/CBTRN01C.cbl:Z-DISPLAY-IO-STATUS": "the bytes of COMP item TWO-BYTES-BINARY",
+  "app/cbl/CBTRN02C.cbl:1000-DALYTRAN-GET-NEXT": "touches no data",
+  "app/cbl/CBTRN02C.cbl:1500-VALIDATE-TRAN": "nothing to compare before the first outside step",
+  "app/cbl/CBTRN02C.cbl:2000-POST-TRANSACTION": "unknown data name FUNCTION",
+  "app/cbl/CBTRN02C.cbl:Z-GET-DB2-FORMAT-TIMESTAMP": "unknown data name FUNCTION",
+  "app/cbl/CBTRN02C.cbl:9910-DISPLAY-IO-STATUS": "the bytes of COMP item TWO-BYTES-BINARY",
+  "app/cbl/CBTRN03C.cbl:0550-DATEPARM-READ": "touches no data",
+  "app/cbl/CBTRN03C.cbl:1000-TRANFILE-GET-NEXT": "touches no data",
+  "app/cbl/CBTRN03C.cbl:1100-WRITE-TRANSACTION-REPORT": "unknown data name FUNCTION",
+  "app/cbl/CBTRN03C.cbl:1110-WRITE-PAGE-TOTALS": "PICTURE +ZZZ,ZZZ,ZZZ.ZZ",
+  "app/cbl/CBTRN03C.cbl:1120-WRITE-ACCOUNT-TOTALS": "PICTURE +ZZZ,ZZZ,ZZZ.ZZ",
+  "app/cbl/CBTRN03C.cbl:1110-WRITE-GRAND-TOTALS": "PICTURE +ZZZ,ZZZ,ZZZ.ZZ",
+  "app/cbl/CBTRN03C.cbl:1111-WRITE-REPORT-REC": "touches no data",
+  "app/cbl/CBTRN03C.cbl:1120-WRITE-DETAIL": "PICTURE -ZZZ,ZZZ,ZZZ.ZZ",
+  "app/cbl/CBTRN03C.cbl:1500-A-LOOKUP-XREF": "touches no data",
+  "app/cbl/CBTRN03C.cbl:1500-B-LOOKUP-TRANTYPE": "touches no data",
+  "app/cbl/CBTRN03C.cbl:1500-C-LOOKUP-TRANCATG": "touches no data",
+  "app/cbl/CBTRN03C.cbl:9910-DISPLAY-IO-STATUS": "the bytes of COMP item TWO-BYTES-BINARY",
+  "app/cbl/COACTUPC.cbl:0000-MAIN": "touches no data",
+  "app/cbl/COACTUPC.cbl:COMMON-RETURN": "unknown data name LENGTH",
+  "app/cbl/COACTUPC.cbl:1000-PROCESS-INPUTS": "unknown data name FUNCTION",
+  "app/cbl/COACTUPC.cbl:1100-RECEIVE-MAP": "touches no data",
+  "app/cbl/COACTUPC.cbl:1200-EDIT-MAP-INPUTS": "unknown data name FUNCTION",
+  "app/cbl/COACTUPC.cbl:1205-COMPARE-OLD-NEW": "unknown data name FUNCTION",
+  "app/cbl/COACTUPC.cbl:1210-EDIT-ACCOUNT": "expected a supported statement near 'TRUE IF WS-RETURN-MSG-OFF STRING Account Number if supplied must be a 11 digit  Non-Zero Number DELIMITED'",
+  "app/cbl/COACTUPC.cbl:1215-EDIT-MANDATORY": "unknown data name FUNCTION",
+  "app/cbl/COACTUPC.cbl:1220-EDIT-YESNO": "expected a supported statement near 'TRUE IF WS-RETURN-MSG-OFF STRING FUNCTION TRIM ('",
+  "app/cbl/COACTUPC.cbl:1225-EDIT-ALPHA-REQD": "unknown data name FUNCTION",
+  "app/cbl/COACTUPC.cbl:1230-EDIT-ALPHANUM-REQD": "unknown data name FUNCTION",
+  "app/cbl/COACTUPC.cbl:1235-EDIT-ALPHA-OPT": "unknown data name FUNCTION",
+  "app/cbl/COACTUPC.cbl:1240-EDIT-ALPHANUM-OPT": "unknown data name FUNCTION",
+  "app/cbl/COACTUPC.cbl:1245-EDIT-NUM-REQD": "unknown data name FUNCTION",
+  "app/cbl/COACTUPC.cbl:1250-EDIT-SIGNED-9V2": "expected a supported statement near 'TRUE IF WS-RETURN-MSG-OFF STRING FUNCTION TRIM ('",
+  "app/cbl/COACTUPC.cbl:1260-EDIT-US-PHONE-NUM": "expected a supported statement near 'TRUE IF WS-RETURN-MSG-OFF STRING FUNCTION TRIM ('",
+  "app/cbl/COACTUPC.cbl:EDIT-AREA-CODE": "expected a supported statement near 'TRUE IF WS-RETURN-MSG-OFF STRING FUNCTION TRIM ('",
+  "app/cbl/COACTUPC.cbl:EDIT-US-PHONE-PREFIX": "expected a supported statement near 'TRUE IF WS-RETURN-MSG-OFF STRING FUNCTION TRIM ('",
+  "app/cbl/COACTUPC.cbl:EDIT-US-PHONE-LINENUM": "expected a supported statement near 'TRUE IF WS-RETURN-MSG-OFF STRING FUNCTION TRIM ('",
+  "app/cbl/COACTUPC.cbl:1265-EDIT-US-SSN": "unknown data name FUNCTION",
+  "app/cbl/COACTUPC.cbl:1270-EDIT-US-STATE-CD": "expected a supported statement near 'TRUE IF WS-RETURN-MSG-OFF STRING FUNCTION TRIM ('",
+  "app/cbl/COACTUPC.cbl:1275-EDIT-FICO-SCORE": "expected a supported statement near 'TRUE IF WS-RETURN-MSG-OFF STRING FUNCTION TRIM ('",
+  "app/cbl/COACTUPC.cbl:1280-EDIT-US-STATE-ZIP-CD": "expected a supported statement near '. 1280-EDIT-US-STATE-ZIP-CD . STRING ACUP-NEW-CUST-ADDR-STATE-CD ACUP-NEW-CUST-ADDR-ZIP ('",
+  "app/cbl/COACTUPC.cbl:2000-DECIDE-ACTION": "expected a supported statement near '. EXIT . COPY CSUTLDPY .'",
+  "app/cbl/COACTUPC.cbl:3000-SEND-MAP": "PICTURE +ZZZ,ZZZ,ZZZ.99",
+  "app/cbl/COACTUPC.cbl:3100-SCREEN-INIT": "unknown data name FUNCTION",
+  "app/cbl/COACTUPC.cbl:3200-SETUP-SCREEN-VARS": "PICTURE +ZZZ,ZZZ,ZZZ.99",
+  "app/cbl/COACTUPC.cbl:3202-SHOW-ORIGINAL-VALUES": "PICTURE +ZZZ,ZZZ,ZZZ.99",
+  "app/cbl/COACTUPC.cbl:3203-SHOW-UPDATED-VALUES": "PICTURE +ZZZ,ZZZ,ZZZ.99",
+  "app/cbl/COACTUPC.cbl:3300-SETUP-SCREEN-ATTRS": "unknown data name DFHBMFSE",
+  "app/cbl/COACTUPC.cbl:3310-PROTECT-ALL-ATTRS": "unknown data name DFHBMPRF",
+  "app/cbl/COACTUPC.cbl:3320-UNPROTECT-FEW-ATTRS": "unknown data name DFHBMFSE",
+  "app/cbl/COACTUPC.cbl:3390-SETUP-INFOMSG-ATTRS": "unknown data name DFHBMDAR",
+  "app/cbl/COACTUPC.cbl:9200-GETCARDXREF-BYACCT": "touches no data",
+  "app/cbl/COACTUPC.cbl:9300-GETACCTDATA-BYACCT": "touches no data",
+  "app/cbl/COACTUPC.cbl:9400-GETCUSTDATA-BYCUST": "touches no data",
+  "app/cbl/COACTUPC.cbl:9700-CHECK-CHANGE-IN-REC": "unknown data name FUNCTION",
+  "app/cbl/COACTUPC.cbl:9700-CHECK-CHANGE-IN-REC-EXIT": "touches no data",
+  "app/cbl/COACTUPC.cbl:ABEND-ROUTINE": "expected a supported statement near '. EXIT . COPY CSUTLDPY .'",
+  "app/cbl/COACTUPC.cbl:ABEND-ROUTINE-EXIT": "touches no data",
+  "app/cbl/COACTVWC.cbl:0000-MAIN": "touches no data",
+  "app/cbl/COACTVWC.cbl:COMMON-RETURN": "unknown data name LENGTH",
+  "app/cbl/COACTVWC.cbl:1000-SEND-MAP": "PICTURE +ZZZ,ZZZ,ZZZ.99",
+  "app/cbl/COACTVWC.cbl:1100-SCREEN-INIT": "PICTURE +ZZZ,ZZZ,ZZZ.99",
+  "app/cbl/COACTVWC.cbl:1200-SETUP-SCREEN-VARS": "PICTURE +ZZZ,ZZZ,ZZZ.99",
+  "app/cbl/COACTVWC.cbl:1300-SETUP-SCREEN-ATTRS": "PICTURE +ZZZ,ZZZ,ZZZ.99",
+  "app/cbl/COACTVWC.cbl:2000-PROCESS-INPUTS": "nothing to compare before the first outside step",
+  "app/cbl/COACTVWC.cbl:2100-RECEIVE-MAP": "touches no data",
+  "app/cbl/COACTVWC.cbl:9200-GETCARDXREF-BYACCT": "touches no data",
+  "app/cbl/COACTVWC.cbl:9300-GETACCTDATA-BYACCT": "touches no data",
+  "app/cbl/COACTVWC.cbl:9400-GETCUSTDATA-BYCUST": "touches no data",
+  "app/cbl/COACTVWC.cbl:SEND-PLAIN-TEXT": "touches no data",
+  "app/cbl/COACTVWC.cbl:SEND-LONG-TEXT": "touches no data",
+  "app/cbl/COACTVWC.cbl:SEND-LONG-TEXT-EXIT": "touches no data",
+  "app/cbl/COADM01C.cbl:MAIN-PARA": "touches no data",
+  "app/cbl/COADM01C.cbl:PROCESS-ENTER-KEY": "data clause JUST on WS-OPTION-X",
+  "app/cbl/COADM01C.cbl:SEND-MENU-SCREEN": "CDEMO-ADMIN-OPTIONS is longer than what it redefines",
+  "app/cbl/COADM01C.cbl:RECEIVE-MENU-SCREEN": "touches no data",
+  "app/cbl/COADM01C.cbl:POPULATE-HEADER-INFO": "unknown data name FUNCTION",
+  "app/cbl/COADM01C.cbl:BUILD-MENU-OPTIONS": "CDEMO-ADMIN-OPTIONS is longer than what it redefines",
+  "app/cbl/COADM01C.cbl:PGMIDERR-ERR-PARA": "unknown data name DFHGREEN",
+  "app/cbl/COBIL00C.cbl:MAIN-PARA": "data clause TO on LK-COMMAREA",
+  "app/cbl/COBIL00C.cbl:PROCESS-ENTER-KEY": "PICTURE +9999999999.99",
+  "app/cbl/COBIL00C.cbl:GET-CURRENT-TIMESTAMP": "touches no data",
+  "app/cbl/COBIL00C.cbl:SEND-BILLPAY-SCREEN": "unknown data name FUNCTION",
+  "app/cbl/COBIL00C.cbl:RECEIVE-BILLPAY-SCREEN": "touches no data",
+  "app/cbl/COBIL00C.cbl:POPULATE-HEADER-INFO": "unknown data name FUNCTION",
+  "app/cbl/COBIL00C.cbl:READ-ACCTDAT-FILE": "touches no data",
+  "app/cbl/COBIL00C.cbl:UPDATE-ACCTDAT-FILE": "touches no data",
+  "app/cbl/COBIL00C.cbl:READ-CXACAIX-FILE": "touches no data",
+  "app/cbl/COBIL00C.cbl:STARTBR-TRANSACT-FILE": "touches no data",
+  "app/cbl/COBIL00C.cbl:READPREV-TRANSACT-FILE": "touches no data",
+  "app/cbl/COBIL00C.cbl:ENDBR-TRANSACT-FILE": "touches no data",
+  "app/cbl/COBIL00C.cbl:WRITE-TRANSACT-FILE": "touches no data",
+  "app/cbl/COCRDLIC.cbl:0000-MAIN": "data clause TO on FILLER",
+  "app/cbl/COCRDLIC.cbl:COMMON-RETURN": "unknown data name LENGTH",
+  "app/cbl/COCRDLIC.cbl:1000-SEND-MAP": "unknown data name FUNCTION",
+  "app/cbl/COCRDLIC.cbl:1100-SCREEN-INIT": "unknown data name FUNCTION",
+  "app/cbl/COCRDLIC.cbl:1250-SETUP-ARRAY-ATTRIBS": "unknown data name DFHBMPRF",
+  "app/cbl/COCRDLIC.cbl:1300-SETUP-SCREEN-ATTRS": "unknown data name EIBCALEN",
+  "app/cbl/COCRDLIC.cbl:1400-SETUP-MESSAGE": "unknown data name DFHNEUTR",
+  "app/cbl/COCRDLIC.cbl:1500-SEND-SCREEN": "touches no data",
+  "app/cbl/COCRDLIC.cbl:2000-RECEIVE-MAP": "expected . near 'TO 2250-EDIT-ARRAY-EXIT END-IF INSPECT WS-EDIT-SELECT-FLAGS TALLYING I'",
+  "app/cbl/COCRDLIC.cbl:2100-RECEIVE-SCREEN": "touches no data",
+  "app/cbl/COCRDLIC.cbl:2200-EDIT-INPUTS": "expected . near 'TO 2250-EDIT-ARRAY-EXIT END-IF INSPECT WS-EDIT-SELECT-FLAGS TALLYING I'",
+  "app/cbl/COCRDLIC.cbl:2250-EDIT-ARRAY": "expected . near 'TO 2250-EDIT-ARRAY-EXIT END-IF INSPECT WS-EDIT-SELECT-FLAGS TALLYING I'",
+  "app/cbl/COCRDLIC.cbl:9100-READ-BACKWARDS-EXIT": "touches no data",
+  "app/cbl/COCRDLIC.cbl:9500-FILTER-RECORDS": "expected a supported statement near '. EXIT . COPY CSSTRPFY .'",
+  "app/cbl/COCRDLIC.cbl:9500-FILTER-RECORDS-EXIT": "touches no data",
+  "app/cbl/COCRDLIC.cbl:SEND-PLAIN-TEXT": "touches no data",
+  "app/cbl/COCRDLIC.cbl:SEND-LONG-TEXT": "touches no data",
+  "app/cbl/COCRDSLC.cbl:0000-MAIN": "touches no data",
+  "app/cbl/COCRDSLC.cbl:COMMON-RETURN": "unknown data name LENGTH",
+  "app/cbl/COCRDSLC.cbl:1000-SEND-MAP": "unknown data name FUNCTION",
+  "app/cbl/COCRDSLC.cbl:1100-SCREEN-INIT": "unknown data name FUNCTION",
+  "app/cbl/COCRDSLC.cbl:1200-SETUP-SCREEN-VARS": "unknown data name EIBCALEN",
+  "app/cbl/COCRDSLC.cbl:1300-SETUP-SCREEN-ATTRS": "unknown data name DFHBMPRF",
+  "app/cbl/COCRDSLC.cbl:2000-PROCESS-INPUTS": "nothing to compare before the first outside step",
+  "app/cbl/COCRDSLC.cbl:2100-RECEIVE-MAP": "touches no data",
+  "app/cbl/COCRDSLC.cbl:9000-READ-DATA": "touches no data",
+  "app/cbl/COCRDSLC.cbl:9150-GETCARD-BYACCT": "touches no data",
+  "app/cbl/COCRDSLC.cbl:SEND-LONG-TEXT": "touches no data",
+  "app/cbl/COCRDSLC.cbl:SEND-PLAIN-TEXT": "touches no data",
+  "app/cbl/COCRDSLC.cbl:SEND-PLAIN-TEXT-EXIT": "touches no data",
+  "app/cbl/COCRDUPC.cbl:0000-MAIN": "touches no data",
+  "app/cbl/COCRDUPC.cbl:COMMON-RETURN": "unknown data name LENGTH",
+  "app/cbl/COCRDUPC.cbl:1000-PROCESS-INPUTS": "unknown data name FUNCTION",
+  "app/cbl/COCRDUPC.cbl:1100-RECEIVE-MAP": "touches no data",
+  "app/cbl/COCRDUPC.cbl:1200-EDIT-MAP-INPUTS": "unknown data name FUNCTION",
+  "app/cbl/COCRDUPC.cbl:1230-EDIT-NAME": "expected . near 'CCUP-NEW-CRDNAME TO CARD-NAME-CHECK INSPECT CARD-NAME-CHECK CONVERTING LIT-ALL-ALPHA-FROM'",
+  "app/cbl/COCRDUPC.cbl:3000-SEND-MAP": "unknown data name FUNCTION",
+  "app/cbl/COCRDUPC.cbl:3100-SCREEN-INIT": "unknown data name FUNCTION",
+  "app/cbl/COCRDUPC.cbl:3300-SETUP-SCREEN-ATTRS": "unknown data name DFHBMFSE",
+  "app/cbl/COCRDUPC.cbl:9000-READ-DATA": "IF without END-IF",
+  "app/cbl/COCRDUPC.cbl:9300-CHECK-CHANGE-IN-REC": "expected a supported statement near '. 9300-CHECK-CHANGE-IN-REC . INSPECT CARD-EMBOSSED-NAME CONVERTING LIT-LOWER'",
+  "app/cbl/COCRDUPC.cbl:9300-CHECK-CHANGE-IN-REC-EXIT": "touches no data",
+  "app/cbl/COMEN01C.cbl:MAIN-PARA": "data clause TO on LK-COMMAREA",
+  "app/cbl/COMEN01C.cbl:PROCESS-ENTER-KEY": "data clause JUST on WS-OPTION-X",
+  "app/cbl/COMEN01C.cbl:SEND-MENU-SCREEN": "unknown data name FUNCTION",
+  "app/cbl/COMEN01C.cbl:RECEIVE-MENU-SCREEN": "touches no data",
+  "app/cbl/COMEN01C.cbl:POPULATE-HEADER-INFO": "unknown data name FUNCTION",
+  "app/cbl/COMEN01C.cbl:BUILD-MENU-OPTIONS": "expected END-PERFORM near 'SPACES TO WS-MENU-OPT-TXT STRING CDEMO-MENU-OPT-NUM ( WS-IDX'",
+  "app/cbl/CORPT00C.cbl:MAIN-PARA": "data clause TO on LK-COMMAREA",
+  "app/cbl/CORPT00C.cbl:PROCESS-ENTER-KEY": "unknown data name FUNCTION",
+  "app/cbl/CORPT00C.cbl:SUBMIT-JOB-TO-INTRDR": "duplicate name FILLER-1",
+  "app/cbl/CORPT00C.cbl:WIRTE-JOBSUB-TDQ": "touches no data",
+  "app/cbl/CORPT00C.cbl:SEND-TRNRPT-SCREEN": "unknown data name FUNCTION",
+  "app/cbl/CORPT00C.cbl:RETURN-TO-CICS": "touches no data",
+  "app/cbl/CORPT00C.cbl:RECEIVE-TRNRPT-SCREEN": "touches no data",
+  "app/cbl/CORPT00C.cbl:POPULATE-HEADER-INFO": "unknown data name FUNCTION",
+  "app/cbl/COSGN00C.cbl:MAIN-PARA": "unknown data name EIBCALEN",
+  "app/cbl/COSGN00C.cbl:PROCESS-ENTER-KEY": "touches no data",
+  "app/cbl/COSGN00C.cbl:SEND-SIGNON-SCREEN": "nothing to compare before the first outside step",
+  "app/cbl/COSGN00C.cbl:SEND-PLAIN-TEXT": "touches no data",
+  "app/cbl/COSGN00C.cbl:POPULATE-HEADER-INFO": "unknown data name FUNCTION",
+  "app/cbl/COSGN00C.cbl:READ-USER-SEC-FILE": "touches no data",
+  "app/cbl/COTRN00C.cbl:MAIN-PARA": "data clause TO on LK-COMMAREA",
+  "app/cbl/COTRN00C.cbl:PROCESS-PAGE-FORWARD": "PICTURE +99999999.99",
+  "app/cbl/COTRN00C.cbl:PROCESS-PAGE-BACKWARD": "PICTURE +99999999.99",
+  "app/cbl/COTRN00C.cbl:POPULATE-TRAN-DATA": "PICTURE +99999999.99",
+  "app/cbl/COTRN00C.cbl:SEND-TRNLST-SCREEN": "unknown data name FUNCTION",
+  "app/cbl/COTRN00C.cbl:RECEIVE-TRNLST-SCREEN": "touches no data",
+  "app/cbl/COTRN00C.cbl:POPULATE-HEADER-INFO": "unknown data name FUNCTION",
+  "app/cbl/COTRN00C.cbl:STARTBR-TRANSACT-FILE": "touches no data",
+  "app/cbl/COTRN00C.cbl:READNEXT-TRANSACT-FILE": "touches no data",
+  "app/cbl/COTRN00C.cbl:READPREV-TRANSACT-FILE": "touches no data",
+  "app/cbl/COTRN00C.cbl:ENDBR-TRANSACT-FILE": "touches no data",
+  "app/cbl/COTRN01C.cbl:MAIN-PARA": "data clause TO on LK-COMMAREA",
+  "app/cbl/COTRN01C.cbl:PROCESS-ENTER-KEY": "PICTURE +99999999.99",
+  "app/cbl/COTRN01C.cbl:SEND-TRNVIEW-SCREEN": "unknown data name FUNCTION",
+  "app/cbl/COTRN01C.cbl:RECEIVE-TRNVIEW-SCREEN": "touches no data",
+  "app/cbl/COTRN01C.cbl:POPULATE-HEADER-INFO": "unknown data name FUNCTION",
+  "app/cbl/COTRN01C.cbl:READ-TRANSACT-FILE": "touches no data",
+  "app/cbl/COTRN02C.cbl:MAIN-PARA": "data clause TO on LK-COMMAREA",
+  "app/cbl/COTRN02C.cbl:PROCESS-ENTER-KEY": "nothing to compare before the first outside step",
+  "app/cbl/COTRN02C.cbl:VALIDATE-INPUT-KEY-FIELDS": "unknown data name FUNCTION",
+  "app/cbl/COTRN02C.cbl:VALIDATE-INPUT-DATA-FIELDS": "PICTURE +99999999.99",
+  "app/cbl/COTRN02C.cbl:ADD-TRANSACTION": "unknown data name FUNCTION",
+  "app/cbl/COTRN02C.cbl:COPY-LAST-TRAN-DATA": "PICTURE +99999999.99",
+  "app/cbl/COTRN02C.cbl:SEND-TRNADD-SCREEN": "unknown data name FUNCTION",
+  "app/cbl/COTRN02C.cbl:RECEIVE-TRNADD-SCREEN": "touches no data",
+  "app/cbl/COTRN02C.cbl:POPULATE-HEADER-INFO": "unknown data name FUNCTION",
+  "app/cbl/COTRN02C.cbl:READ-CXACAIX-FILE": "touches no data",
+  "app/cbl/COTRN02C.cbl:READ-CCXREF-FILE": "touches no data",
+  "app/cbl/COTRN02C.cbl:STARTBR-TRANSACT-FILE": "touches no data",
+  "app/cbl/COTRN02C.cbl:READPREV-TRANSACT-FILE": "touches no data",
+  "app/cbl/COTRN02C.cbl:ENDBR-TRANSACT-FILE": "touches no data",
+  "app/cbl/COTRN02C.cbl:WRITE-TRANSACT-FILE": "touches no data",
+  "app/cbl/COUSR00C.cbl:MAIN-PARA": "data clause TO on LK-COMMAREA",
+  "app/cbl/COUSR00C.cbl:PROCESS-PAGE-FORWARD": "unknown data name EIBAID",
+  "app/cbl/COUSR00C.cbl:PROCESS-PAGE-BACKWARD": "unknown data name EIBAID",
+  "app/cbl/COUSR00C.cbl:SEND-USRLST-SCREEN": "unknown data name FUNCTION",
+  "app/cbl/COUSR00C.cbl:RECEIVE-USRLST-SCREEN": "touches no data",
+  "app/cbl/COUSR00C.cbl:POPULATE-HEADER-INFO": "unknown data name FUNCTION",
+  "app/cbl/COUSR00C.cbl:STARTBR-USER-SEC-FILE": "touches no data",
+  "app/cbl/COUSR00C.cbl:READNEXT-USER-SEC-FILE": "touches no data",
+  "app/cbl/COUSR00C.cbl:READPREV-USER-SEC-FILE": "touches no data",
+  "app/cbl/COUSR00C.cbl:ENDBR-USER-SEC-FILE": "touches no data",
+  "app/cbl/COUSR01C.cbl:MAIN-PARA": "data clause TO on LK-COMMAREA",
+  "app/cbl/COUSR01C.cbl:SEND-USRADD-SCREEN": "unknown data name FUNCTION",
+  "app/cbl/COUSR01C.cbl:RECEIVE-USRADD-SCREEN": "touches no data",
+  "app/cbl/COUSR01C.cbl:POPULATE-HEADER-INFO": "unknown data name FUNCTION",
+  "app/cbl/COUSR01C.cbl:WRITE-USER-SEC-FILE": "touches no data",
+  "app/cbl/COUSR02C.cbl:MAIN-PARA": "data clause TO on LK-COMMAREA",
+  "app/cbl/COUSR02C.cbl:UPDATE-USER-INFO": "unknown data name DFHRED",
+  "app/cbl/COUSR02C.cbl:SEND-USRUPD-SCREEN": "unknown data name FUNCTION",
+  "app/cbl/COUSR02C.cbl:RECEIVE-USRUPD-SCREEN": "touches no data",
+  "app/cbl/COUSR02C.cbl:POPULATE-HEADER-INFO": "unknown data name FUNCTION",
+  "app/cbl/COUSR02C.cbl:READ-USER-SEC-FILE": "touches no data",
+  "app/cbl/COUSR02C.cbl:UPDATE-USER-SEC-FILE": "touches no data",
+  "app/cbl/COUSR03C.cbl:MAIN-PARA": "data clause TO on LK-COMMAREA",
+  "app/cbl/COUSR03C.cbl:SEND-USRDEL-SCREEN": "unknown data name FUNCTION",
+  "app/cbl/COUSR03C.cbl:RECEIVE-USRDEL-SCREEN": "touches no data",
+  "app/cbl/COUSR03C.cbl:POPULATE-HEADER-INFO": "unknown data name FUNCTION",
+  "app/cbl/COUSR03C.cbl:READ-USER-SEC-FILE": "touches no data",
+  "app/cbl/COUSR03C.cbl:DELETE-USER-SEC-FILE": "touches no data",
+  "app/cbl/CSUTLDTC.cbl:A000-MAIN": "data clause TO on VSTRING-CHAR"
+ }
+}

@@ -27,8 +27,10 @@ REPAIRS = 2
 SUBSET = """- static helper methods, static final constants, BigDecimal / int / String / boolean locals, if/else, for and while loops with a fixed small number of iterations, ternaries, return, break
 - new BigDecimal("literal") or of an int, BigDecimal.valueOf(int), ZERO, ONE, TEN; int + - * / %
 - add, subtract, multiply, divide(x, scale, RoundingMode), setScale(n, RoundingMode), remainder, abs, negate, min, max, pow(constant), intValue, signum, compareTo (the last two only compared with 0)
-- String equals with one-character strings
-- imports of java.math only; no switch, arrays, collections, exceptions, records or other classes
+- String literals, +, equals, compareTo (only between equal lengths, compared with 0), length, isBlank, startsWith, concat, repeat, substring with constant bounds, matches("[0-9]+"), String.format("%05d", x.toBigInteger()) for a whole number that is never negative and always fits
+- new BigDecimal(string) where matches("[0-9]+") has just been tested or the string is a literal
+- array fields of the record as r.tab[i], r.tab.length; no array locals or parameters
+- imports of java.math only; no switch, lambdas, collections, exceptions, records or other classes
 """
 
 TASK = """Translate this COBOL subprogram to Java. The Java must leave every field of the record with exactly the value the COBOL (GnuCOBOL 3.1, default flags) leaves in it, for every input the PICTUREs admit. A prover checks this.
@@ -37,7 +39,7 @@ Record class, already defined:
 ```java
 {rec}```
 
-Write one class `T` with `static void run(Rec r)` that updates `r` in place. Numeric fields are BigDecimal and always arrive within their PICTURE; PIC X fields are one-character Strings. The prover reads this subset of Java only:
+Write one class `T` with `static void run(Rec r)` that updates `r` in place. Numeric fields are BigDecimal and always arrive within their PICTURE. PIC X(n) fields are Strings of exactly n characters, before and after; each character is printable ASCII, \\u0000 (LOW-VALUE) or \\u00ff (HIGH-VALUE). Groups, REDEFINES and FILLER: the record holds only the elementary items with storage of their own, so build any other view from those. Inputs for which the COBOL has no defined result (a subscript outside its table, a non-digit in a numeric item) do not matter. DISPLAY output is not compared. GOBACK ends the whole run, also from inside a performed paragraph. The prover reads this subset of Java only:
 {subset}{lessons}
 COBOL:
 ```cobol
@@ -123,11 +125,17 @@ def show(prog, row):
     for f in prog.linkage:
         v = row[f.name]
         if f.text:
-            out.append(f'{f.java}="{chr(v)}"')
+            out.append(f"{f.java}={_java_string(v)}")
         else:
             x = f"{float(v) / 10 ** f.scale:.{f.scale + 4}f}".rstrip("0").rstrip(".")
             out.append(f"{f.java}={x}")
     return ", ".join(out)
+
+
+def _java_string(v):
+    return '"' + "".join(c if " " <= c <= "~" and c not in '"\\' else
+                         f"\\u{ord(c):04x}" if c not in '"\\' else "\\" + c
+                         for c in v) + '"'
 
 
 _slots = threading.Semaphore(os.cpu_count() or 1)
@@ -195,8 +203,11 @@ def prompt_for(prog, lessons=""):
 
 
 def translate(llm, name, lessons="", repairs=REPAIRS, counterexample=True, draw=0):
-    """Attempts up to the first proof. Each is {source, status, detail, ...}."""
-    prog, base, attempts = load(name), None, []
+    """Attempts up to the first proof. Each is {source, status, detail, ...}.
+
+    `name` is a corpus program or a parsed Program.
+    """
+    prog, attempts = load(name) if isinstance(name, str) else name, []
     base = prompt = prompt_for(prog, lessons)
     for _ in range(repairs + 1):
         reply = llm(prompt, draw)

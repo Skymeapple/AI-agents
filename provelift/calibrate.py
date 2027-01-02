@@ -8,9 +8,11 @@ from __future__ import annotations
 import random
 import textwrap
 from concurrent.futures import ThreadPoolExecutor
+from fractions import Fraction
 
 from . import check, cobol, java, runtime
-from .sem import Unsupported
+from .sem import Undefined, Unsupported
+from .sweep import Sweeper
 
 
 def random_cobol(rng: random.Random) -> str:
@@ -20,7 +22,7 @@ def random_cobol(rng: random.Random) -> str:
         ints = max(ints, 1 if not decs else 0)
         sign = rng.choice(("S", ""))
         pic = sign + (f"9({ints})" if ints else "") + (f"V9({decs})" if decs else "")
-        fields.append((f"F{i}", pic + rng.choice(("", " COMP-3"))))
+        fields.append((f"F{i}", pic + rng.choice(("", " COMP-3", " COMP"))))
     names = [f[0] for f in fields] + ["W1", "W2"]
 
     def lit():
@@ -177,6 +179,226 @@ class T {{
 """
 
 
+def random_records(rng: random.Random) -> str:
+    """Text, nested groups, tables, REDEFINES, byte views and control flow."""
+    n1, n2, n3 = (rng.randint(1, 5) for _ in range(3))
+    rows, use = rng.randint(2, 4), rng.choice(("", " COMP", " COMP-3"))
+    sg = rng.choice(("", "S"))
+    nums = ["N1", "N2", "C1", "TN ({})", "DAY-NO", "S1", "PART-A", "PART-B"]
+    texts = ["T1", "T2", "TX ({})", "YMD", "PART-C", "KEY-A OF G1", "KEY-A OF G2"]
+    groups = ["G1", "G2", "DATE-G", "TR ({})", "G3"]
+    words = ['"A"', '"AB"', '"B "', '"00"', '"12"', '"0123"', "SPACES", "LOW-VALUES",
+             "HIGH-VALUES", "ZEROS", '"ABCDEFGH"']
+
+    def sub():
+        return rng.choice(("1", "2", "IX", "IX", "IX", "IX", str(rows), str(rows),
+                           rng.choice(("C1", "IX + 1", "IX - 1"))))
+
+    def at(name):
+        return name.format(sub())
+
+    def num():
+        return at(rng.choice(nums)) if rng.random() < .75 else rng.choice(("0", "1", "7", "12", "305"))
+
+    def txt():
+        r = rng.random()
+        if r < .55:
+            return at(rng.choice(texts))
+        if r < .7:
+            return rng.choice(("DATE-G (1:4)", "DATE-G (5:2)", "T1 (1:1)", "G1 (2:)",
+                               "YMD (3:2)", "G2 (1:3)", "N1 (1:1)"))
+        return at(rng.choice(groups))
+
+    def cond():
+        r = rng.random()
+        op = rng.choice(("=", "NOT =", "<", ">", ">="))
+        if r < .25:
+            return f"{txt()} {op} {rng.choice(words)}"
+        if r < .4:
+            return f"{txt()} {op} {txt()}"
+        if r < .5:
+            return f"{at(rng.choice(nums))} {op} {num()}"
+        if r < .58:
+            return f"T1 {rng.choice(('=', '=', 'NOT =', '<'))} {rng.choice(words[:5])} " \
+                   f"{rng.choice(('OR', 'OR', 'AND'))} {rng.choice(('', '', 'NOT = '))}{rng.choice(words[:5])}"
+        if r < .66:
+            return f"{rng.choice(('N1', 'N2'))} > 1 AND < {rng.randint(3, 400)}"
+        if r < .74:
+            return f"{rng.choice(('IS-GOOD', 'HOT (1)', 'HOT (IX)'))}"
+        if r < .82:
+            return f"{rng.choice(('T1', 'YMD', 'T2'))} IS {rng.choice(('', 'NOT '))}NUMERIC"
+        if r < .88:
+            return f'YMD {op} "{rng.choice(("19991231", "2000", "20240101"))}"'
+        if r < .92:
+            return f'{rng.choice(("N1", "DAY-NO"))} {op} {rng.choice(words[3:7] + words[7:10])}'
+        return f"({cond()}) {rng.choice(('AND', 'OR'))} ({cond()})"
+
+    def stmt(d=0):
+        r = rng.random()
+        if r < .18:
+            return f"MOVE {txt()} TO {txt()}"
+        if r < .26:
+            return f"MOVE {rng.choice(words)} TO {txt()}"
+        if r < .36:
+            return f"MOVE {num()} TO {at(rng.choice(nums))} {at(rng.choice(nums))}"
+        if r < .42:
+            return f"MOVE {rng.choice(('N1', 'C1', 'DAY-NO', 'SN', '5', '017', 'TN (1)'))} " \
+                   f"TO {at(rng.choice(texts))}"
+        if r < .46:
+            return f"MOVE {rng.choice(('T1', 'YMD', 'T2', 'YMD (1:4)'))} TO {rng.choice(('N1', 'N2', 'C1', 'SN'))}"
+        if r < .51:
+            return f"INITIALIZE {at(rng.choice(groups[:3] + ['TABLE-G', 'TR (1)', 'TR (2)', 'N1', 'T2']))}"
+        if r < .6:
+            return f"COMPUTE {at(rng.choice(nums))} = {num()} {rng.choice('+-*')} {num()}"
+        if r < .66:
+            return f"ADD {num()} TO {at(rng.choice(nums))}"
+        if r < .7:
+            size = " ON SIZE ERROR MOVE 1 TO N1 END-DIVIDE" if rng.random() < .5 else ""
+            return f"DIVIDE {num()} BY {rng.choice(('N1', '7', 'S1'))} GIVING " \
+                   f"{rng.choice(('N2', 'C1'))}{rng.choice(('', ' ROUNDED'))} REMAINDER {rng.choice(('SN', 'DAY-NO', 'W1'))}{size}"
+        if r < .73:
+            return rng.choice(("SET IS-GOOD TO TRUE", "SET IX TO 2", "SET IX UP BY 1", "SET HOT (2) TO TRUE"))
+        if d > 1:
+            return "CONTINUE"
+        if r < .84:
+            return f"IF {cond()} {stmt(d + 1)} ELSE {stmt(d + 1)} {stmt(d + 1)} END-IF"
+        if r < .88:
+            return (f'EVALUATE T1 WHEN "A" WHEN "B" {stmt(d + 1)} WHEN "C" THRU "K" '
+                    f"{stmt(d + 1)} WHEN OTHER {stmt(d + 1)} END-EVALUATE")
+        if r < .92:
+            return f"PERFORM SUB-P THRU SUB-X"
+        leave = rng.choice(("", f"IF {cond()} EXIT PERFORM END-IF",
+                            f"IF {cond()} EXIT PERFORM CYCLE END-IF"))
+        return (f"PERFORM VARYING IX FROM 1 BY 1 UNTIL IX > {rows} {stmt(d + 1)} "
+                f"{leave} {stmt(d + 1)} END-PERFORM")
+
+    def some(n):
+        return "\n".join(textwrap.fill(stmt(), 90, break_long_words=False,
+                                       break_on_hyphens=False) for _ in range(n))
+
+    def sub_stmt():
+        s = stmt(1)
+        return "CONTINUE" if "SUB-P" in s else s
+    return f"""IDENTIFICATION DIVISION.
+PROGRAM-ID. FZ IS INITIAL.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 W1 PIC S9(4)V99 VALUE 0.
+LINKAGE SECTION.
+01 REC.
+   05 G1.
+      10 KEY-A PIC X({n1}).
+      10 N1 PIC 9({n2}).
+      10 T1 PIC X({n3}).
+         88 IS-GOOD VALUE "A" "AB" SPACES.
+   05 G2.
+      10 KEY-A PIC X({n1}).
+      10 N2 PIC 9({n2}).
+      10 FILLER PIC X({n3}).
+   05 DATE-G.
+      10 YR PIC 9(4).
+      10 MO PIC 9(2).
+      10 DAY-NO PIC 9(2).
+   05 YMD REDEFINES DATE-G PIC X(8).
+   05 PARTS REDEFINES DATE-G.
+      10 PART-A PIC 9(3).
+      10 PART-B PIC S9(3){rng.choice(("", "", " COMP"))}.
+      10 PART-C PIC X(2).
+   05 TABLE-G.
+      10 TR OCCURS {rows} TIMES INDEXED BY IY.
+         15 TN PIC {sg}9(3){use}.
+            88 HOT VALUE 100 THRU 999.
+         15 TX PIC X(2).
+   05 G3.
+      10 SN PIC S9(3).
+      10 T2 PIC X(3).
+01 C1 PIC S9(4) COMP.
+01 S1 PIC S9(3)V99 COMP-3.
+01 IX PIC 9(2).
+PROCEDURE DIVISION USING REC C1 S1 IX.
+MAIN-PARA.
+    IF IX < 1 OR > {rows} MOVE 1 TO IX END-IF
+{some(rng.randint(1, 4))}
+    PERFORM SUB-P THRU SUB-X
+    {"IF " + cond() + " GOBACK END-IF" if rng.random() < .3 else "CONTINUE"}
+{some(1)}
+    GOBACK.
+SUB-P.
+    IF {cond()} GO TO {rng.choice(("SUB-X", "SUB-M"))} END-IF
+    {sub_stmt()}.
+SUB-M.
+    {"IF " + cond() + " EXIT PARAGRAPH END-IF" if rng.random() < .4 else "CONTINUE"}
+    {sub_stmt()}.
+SUB-X.
+    EXIT.
+"""
+
+
+def random_java_text(rng: random.Random) -> str:
+    """Strings and arrays over the record of JAVA_TEXT_SHAPE."""
+    def idx():
+        return rng.choice(("0", "1", "2", "i", "i", "r.k.intValue()"))
+
+    def four():
+        return rng.choice((
+            "r.s", "r.s", f"r.t[{idx()}] + r.t[{idx()}]", '"AB" + " ".repeat(2)', '"    "',
+            "r.s.substring(1, 4) + r.s.substring(0, 1)", 'String.format("%04d", r.n.toBigInteger())',
+            'r.s.substring(2).concat("\\u0000\\u00ff")', f"({cond()} ? r.s : \"0012\")"))
+
+    def cond():
+        return rng.choice((
+            f'r.s.equals({rng.choice(("r.s", chr(34) + "AB  " + chr(34)))})', "r.s.isBlank()",
+            f'r.t[{idx()}].compareTo("AB") {rng.choice(("<", ">=", "=="))} 0',
+            'r.s.matches("[0-9]+")', 'r.s.matches("\\\\d{4}")', 'r.s.startsWith("A")',
+            f"r.v[{idx()}].signum() > 0", "r.s.substring(0, 2).compareTo(r.s.substring(2)) < 0",
+            f"r.v[{idx()}].compareTo(r.n) < 0", "r.s.length() == r.t.length + 1"))
+
+    def stmt(d=0):
+        x = rng.random()
+        if x < .2:
+            return f"r.s = {four()};"
+        if x < .4:
+            a = rng.randint(0, 2)
+            return f"r.t[{idx()}] = ({four()}).substring({a}, {a + 2});"
+        if x < .55:
+            return f"r.v[{idx()}] = r.v[{idx()}].add(r.n).remainder(new BigDecimal(1000));"
+        if x < .65:
+            return 'if (r.s.matches("[0-9]*")) { r.n = new BigDecimal(r.s); }'
+        if d > 1:
+            return "r.n = r.v[i];"
+        if x < .85:
+            return f"if ({cond()}) {{ {stmt(d + 1)} }} else {{ {stmt(d + 1)} }}"
+        return f"for (i = 0; i < r.v.length; i++) {{ {stmt(d + 1)} {stmt(d + 1)} }} i = 1;"
+
+    body = "\n    ".join(stmt() for _ in range(rng.randint(2, 5)))
+    return f"""import java.math.BigDecimal;
+class T {{
+  static void run(Rec r) {{
+    int i = 0;
+    {body}
+  }}
+}}
+"""
+
+
+JAVA_TEXT_SHAPE = """IDENTIFICATION DIVISION.
+PROGRAM-ID. SH IS INITIAL.
+DATA DIVISION.
+LINKAGE SECTION.
+01 REC.
+   05 S PIC X(4).
+   05 N PIC 9(4).
+   05 K PIC 9.
+   05 TAB OCCURS 3.
+      10 T PIC X(2).
+      10 V PIC S9(3).
+PROCEDURE DIVISION USING REC.
+M.
+    CONTINUE
+    GOBACK.
+"""
+
+
 JAVA_SHAPE = """IDENTIFICATION DIVISION.
 PROGRAM-ID. SH IS INITIAL.
 DATA DIVISION.
@@ -193,21 +415,36 @@ M.
 """
 
 
-def one_cobol(seed, rows):
+def one_cobol(seed, rows, make=random_cobol):
     """(status, detail). status: agree | disagree | unsupported."""
-    src = random_cobol(random.Random(seed))
+    src = make(random.Random(seed))
     try:
         prog = cobol.parse(src)
-        data = check.sample(prog, rows, random.Random(seed))
-        mine = [check.eval_cobol(prog, r) for r in data]
+        data, mine = [], []
+        for r in check.sample(prog, rows, random.Random(seed)):
+            try:
+                mine.append(check.eval_cobol(prog, r))
+                data.append(r)
+            except Undefined:
+                pass
+        if not data:
+            return "unsupported", "no input with a defined result"
     except Unsupported as e:
         return "unsupported", str(e)
     return _compare(src, data, mine, runtime.run_cobol(prog, data))
 
 
-def one_java(seed, rows):
-    src = random_java(random.Random(seed))
-    prog = cobol.parse(JAVA_SHAPE)
+def one_records(seed, rows):
+    return one_cobol(seed, rows, random_records)
+
+
+def one_java_text(seed, rows):
+    return one_java(seed, rows, random_java_text, JAVA_TEXT_SHAPE)
+
+
+def one_java(seed, rows, make=random_java, shape=JAVA_SHAPE):
+    src = make(random.Random(seed))
+    prog = cobol.parse(shape)
     data = check.sample(prog, rows, random.Random(seed))
     try:
         jv = java.Interp(src)
@@ -215,6 +452,61 @@ def one_java(seed, rows):
     except Unsupported as e:
         return "unsupported", str(e)
     return _compare(src, data, mine, runtime.compile_java(prog, src, data))
+
+
+def one_symbolic(seed, rows, make=random_records):
+    """The symbolic run, which proofs rest on, against the concrete one."""
+    src = make(random.Random(seed))
+    try:
+        prog = cobol.parse(src)
+        syms, domain, inputs = check.symbols(prog)
+        want, undef = check.cobol_term(prog, inputs, domain)
+    except (Unsupported, check.OutOfScope) as e:
+        return "unsupported", str(e)
+    data = check.sample(prog, rows, random.Random(seed))
+    mine = []
+    for r in data:
+        try:
+            mine.append(check.eval_cobol(prog, r))
+        except Undefined:
+            mine.append(None)
+    return _compare(src, data, mine, _at(prog, want, undef, syms, data))
+
+
+def one_symbolic_java(seed, rows):
+    src, prog = random_java_text(random.Random(seed)), cobol.parse(JAVA_TEXT_SHAPE)
+    data = check.sample(prog, rows, random.Random(seed))
+    try:
+        jv = java.Interp(src)
+        mine = [check.eval_java(prog, jv, r) for r in data]
+        syms, jv.domain, inputs = check.symbols(prog)
+        got, throws = jv.run({c.java: inputs[c.name] for c in prog.linkage})
+    except Unsupported as e:
+        return "unsupported", str(e)
+    got = {c.name: got[c.java] for c in prog.linkage}
+    return _compare(src, data, mine, _at(prog, got, throws, syms, data))
+
+
+def _at(prog, out, off, syms, data):
+    """Symbolic outputs evaluated on each input; None where `off` holds."""
+    import z3
+    flat = check._flat(syms, data)
+    sw = Sweeper([], flat, 0)
+
+    def values(t):
+        return [t] * len(data) if isinstance(t, (int, bool)) else sw.values(z3.simplify(t))
+    offs, res = values(off), [{} for _ in data]
+    for c in prog.linkage:
+        v = out[c.name]
+        if c.text:
+            # Whatever an input without a defined result gives is dropped below.
+            col = ["".join(chr(ch) if 0 <= ch < 256 else "?" for ch in t)
+                   for t in zip(*[values(t) for t in v.t])]
+        else:
+            col = [Fraction(t, 10 ** v.s) * 10 ** c.scale for t in values(v.t)]
+        for r, x in zip(res, col):
+            r[c.name] = x
+    return [None if o else r for o, r in zip(offs, res)]
 
 
 def _compare(src, data, mine, real):
@@ -227,7 +519,8 @@ def _compare(src, data, mine, real):
 def run(n, rows=200, seed=0, workers=4):
     out = {}
     with ThreadPoolExecutor(workers) as ex:
-        for kind, fn in (("cobol", one_cobol), ("java", one_java)):
+        for kind, fn in (("cobol", one_cobol), ("records", one_records), ("java", one_java),
+                         ("java text", one_java_text)):
             res = list(ex.map(lambda s: fn(s, rows), range(seed, seed + n)))
             out[kind] = {k: sum(r[0] == k for r in res)
                          for k in ("agree", "disagree", "unsupported")}

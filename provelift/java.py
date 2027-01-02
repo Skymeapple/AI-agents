@@ -9,8 +9,8 @@ import re
 from dataclasses import dataclass
 
 from . import sem
-from .cobol import MAX_LOOP, merge, settle
-from .sem import And, Chr, Not, Or, Unsupported, num
+from .cobol import MAX_LOOP, MAX_PLACES, merge, settle
+from .sem import And, Not, Or, Txt, Unsupported, num
 
 TOKEN = re.compile(r"""\s*(?:(//[^\n]*|/\*.*?\*/)|("(?:[^"\\]|\\.)*")|(\d+[lL]?)(?![\w.])
     |([A-Za-z_$][\w$]*)|(<=|>=|==|!=|&&|\|\||\+\+|--|\+=|-=|[-+*/%<>=!(){}\[\];,.?:&|@]))""",
@@ -56,6 +56,25 @@ def tokenize(src):
         if c:
             continue
         out.append(("str", s[1:-1]) if s else ("num", n) if n else ("w", w or p))
+    return out
+
+
+def unescape(s):
+    """The characters of a string literal."""
+    def one(m):
+        if m[1]:
+            code = int(m[1], 16)
+            if code and not 32 <= code <= 255:
+                raise Unsupported(f"character {m[0]}")
+            return chr(code)
+        if m[2] not in ("\\", '"', "'", "0"):
+            raise Unsupported(f"escape {m[0]}")
+        return "\0" if m[2] == "0" else m[2]
+    if re.search(r"\\0[0-7]", s):
+        raise Unsupported("octal escape")
+    out = re.sub(r"\\(?:u+([0-9a-fA-F]{4})|(.))", one, s)
+    if any(126 < ord(c) < 160 or ord(c) > 255 for c in out):
+        raise Unsupported("a character outside Latin-1")
     return out
 
 
@@ -189,7 +208,7 @@ class Parser:
         return ("do", e)
 
     def lvalue(self, e):
-        if e[0] not in ("var", "get"):
+        if e[0] not in ("var", "get", "at"):
             raise Unsupported("assignment target")
         return e
 
@@ -241,7 +260,7 @@ class Parser:
             e = ("lit", num(int(t)))
         elif k == "str":
             self.i += 1
-            e = ("str", t)
+            e = ("str", unescape(t) if "\\d" not in t else t)
         elif self.take("true", "false"):
             e = ("lit", t == "true")
         elif self.take("new"):
@@ -254,7 +273,11 @@ class Parser:
             e = ("var", self.name())
             if self.peek() == "(":
                 e = ("call", None, e[1], self.args())
-        while self.take("."):
+        while op := self.take(".", "["):
+            if op == "[":
+                e = ("at", e, self.expr())
+                self.need("]")
+                continue
             m = self.name()
             e = ("call", e, m, self.args()) if self.peek() == "(" else ("get", e, m)
         return e
@@ -334,8 +357,15 @@ class Interp:
             v = None if s[3] is None else self.ev(s[3], env, g)
             return {**env, **self._after(env), s[2]: self.plain(v)}
         if k == "set":
-            v = self.plain(self.ev(s[2], env, g))
-            env = {**env, **self._after(env)}
+            v, wrote = self.plain(self.ev(s[2], env, g)), self._after(env)
+            env = {**env, **wrote}
+            if s[1][0] == "at":
+                if wrote:  # Java fixes the element before the right side runs
+                    raise Unsupported("array element set from a helper with side effects")
+                new = dict(env)
+                for c, slot in self.elements(s[1], env, g):
+                    new[slot] = sem.ite(c, v, env[slot])
+                return new
             return {**env, self.slot(s[1], env): v}
         if k == "do":
             self.ev(s[1], env, g)
@@ -377,10 +407,41 @@ class Interp:
             if e[1] not in env:
                 raise Unsupported(f"assignment to {e[1]}")
             return e[1]
-        if e[1][0] == "var" and isinstance(env.get(e[1][1]), RecRef):
+        if e[0] == "get" and e[1][0] == "var" and isinstance(env.get(e[1][1]), RecRef):
             if "r." + e[2] in env:
                 return "r." + e[2]
         raise Unsupported("assignment target")
+
+    def elements(self, e, env, g):
+        """Elements r.tab[i]... may denote, as [(condition, slot)]."""
+        subs = []
+        while e[0] == "at":
+            subs.insert(0, e[2])
+            e = e[1]
+        if not (e[0] == "get" and e[1][0] == "var" and
+                isinstance(env.get(e[1][1]), RecRef)):
+            raise Unsupported("array that is not a record field")
+        name, out = "r." + e[2], [(True, "")]
+        for sub in subs:
+            v = self.val(self.plain(self.ev(sub, env, g)))
+            have = self.size_of(name + out[0][1], env)
+            self.throw(g, Or(sem.lt(v, num(0)), Not(sem.lt(v, num(have)))))
+            hits = [(sem.eq(v, num(k)), k) for k in range(max(0, v.lo), min(have - 1, v.hi) + 1)]
+            # Always out of range: it throws, so which element follows is moot.
+            hits = [(h, k) for h, k in hits if h is not False] or [(True, 0)]
+            out = [(And(c, h), f"{at}[{k}]") for c, at in out for h, k in hits]
+            if len(out) > MAX_PLACES:
+                raise Unsupported("array index with too many values")
+        if name + out[0][1] not in env:
+            raise Unsupported("use of a whole array")
+        return [(c, name + at) for c, at in out]
+
+    @staticmethod
+    def size_of(slot, env):
+        n = len({k[len(slot):].split("]")[0] for k in env if k.startswith(slot + "[")})
+        if not n:
+            raise Unsupported(f"{slot} is not an array")
+        return n
 
     @staticmethod
     def plain(v):
@@ -396,15 +457,17 @@ class Interp:
         if k == "lit":
             return e[1]
         if k == "str":
-            return Chr(ord(e[1])) if len(e[1]) == 1 else e[1]
+            return sem.text(e[1])
+        if k == "at":
+            out = None
+            for c, slot in reversed(self.elements(e, env, g)):
+                out = env[slot] if out is None else sem.ite(c, env[slot], out)
+            return out
         if k == "new":
             v = self.ev(e[1], env, g)
             if isinstance(v, sem.Val):
                 return v
-            text = chr(v.t) if isinstance(v, Chr) and isinstance(v.t, int) else v
-            if not isinstance(text, str) or not re.fullmatch(r"[+-]?\d+(\.\d+)?", text):
-                raise Unsupported('BigDecimal must be built from a plain "123.45" string')
-            return sem.parse_num(text)
+            return self.parsed(v, g)
         if k == "var":
             if e[1] in env:
                 return env[e[1]]
@@ -419,6 +482,12 @@ class Interp:
             if e[1][0] == "var" and isinstance(env.get(e[1][1]), RecRef) and \
                     "r." + e[2] in env:
                 return env["r." + e[2]]
+            if e[2] == "length":
+                base = e[1]
+                while base[0] == "at":
+                    base = base[1]
+                if base[0] == "get":
+                    return num(self.size_of("r." + base[2] + "[0]" * _depth(e[1]), env))
             raise Unsupported(f"member {e[2]}")
         if k == "!":
             return Not(self.ev(e[1], env, g))
@@ -431,6 +500,20 @@ class Interp:
             return self.binop(e, env, g)
         return self.invoke(e, env, g)
 
+    def parsed(self, v, g):
+        """The number a string spells, as new BigDecimal(String) reads it."""
+        if not isinstance(v, Txt):
+            raise Unsupported("BigDecimal constructor argument")
+        if all(isinstance(c, int) for c in v.t):
+            text = "".join(map(chr, v.t))
+            if re.fullmatch(r"[+-]?\d+(\.\d+)?", text):
+                return sem.parse_num(text)
+        # Signs, points and exponents would also parse: declined, not guessed.
+        ok = sem.all_digits(v.t)
+        if v.num is None and settle(ok, [*self.domain, g]) is not True:
+            raise Unsupported("BigDecimal from a string that may hold more than digits")
+        return sem.whole(v)
+
     def binop(self, e, env, g):
         op = e[1]
         a = self.ev(e[2], env, g)
@@ -442,6 +525,11 @@ class Interp:
             if isinstance(b, Cmp) or not (b.const and b.t == 0):
                 raise Unsupported("compareTo/signum must be compared with 0")
             return sem.compare({"==": "=", "!=": "<>"}.get(op, op), a.a, a.b)
+        if op == "+" and isinstance(a, Txt) and isinstance(b, Txt):
+            return Txt(a.t + b.t)
+        if op in ("==", "!=") and isinstance(a, (bool, sem.z3.BoolRef)):
+            same = Or(And(a, b), And(Not(a), Not(b)))
+            return same if op == "==" else Not(same)
         if not (isinstance(a, sem.Val) and isinstance(b, sem.Val)):
             raise Unsupported(f"operator {op} on these types")
         if op in "+-*":
@@ -479,12 +567,12 @@ class Interp:
         if recv == ("var", "BigDecimal") and name == "valueOf" and len(argx) == 1:
             v = self.ev(argx[0], env, g)
             return self.val(v)
+        if recv == ("var", "String") and name == "format" and len(argx) == 2:
+            return self.formatted(argx[0], self.val(self.ev(argx[1], env, g)))
         a = self.ev(recv, env, g)
         args = [self.ev(x, env, g) for x in argx]
-        if isinstance(a, Chr):
-            if name == "equals" and len(args) == 1 and isinstance(args[0], (Chr, str)):
-                return sem.eq(a, args[0]) if isinstance(args[0], Chr) else False
-            raise Unsupported(f"String.{name}")
+        if isinstance(a, Txt):
+            return self.string(a, name, args)
         a = self.val(a)
         n = len(args)
         if n == 1 and name in ("add", "subtract", "multiply", "min", "max",
@@ -507,6 +595,8 @@ class Interp:
             if v.lo < -INT or v.hi >= INT:
                 raise Unsupported("intValue may overflow")
             return v
+        if name == "toBigInteger" and n == 0:
+            return sem.rescale(a, 0)
         if name == "pow" and n == 1:
             k = self.const_int(args[0])
             if not 0 <= k <= 20:
@@ -526,9 +616,55 @@ class Interp:
             return sem.divide(a, b, s, args[2].name)
         raise Unsupported(f"BigDecimal.{name} with {n} argument(s)")
 
+    def string(self, a, name, args):
+        n = len(args)
+        if name == "equals" and n == 1 and isinstance(args[0], Txt):
+            return sem.eq(a, args[0])
+        if name == "compareTo" and n == 1 and isinstance(args[0], Txt) and \
+                len(a) == len(args[0]):
+            return Cmp(a, args[0])
+        if name == "length" and n == 0:
+            return num(len(a))
+        if name == "isEmpty" and n == 0:
+            return len(a) == 0
+        if name == "isBlank" and n == 0:
+            # Spaces are the only white space that can occur in modelled text.
+            return sem.eq(a, sem.text(" " * len(a)))
+        if name == "concat" and n == 1 and isinstance(args[0], Txt):
+            return Txt(a.t + args[0].t)
+        if name == "substring" and n in (1, 2):
+            i = self.const_int(args[0])
+            j = self.const_int(args[1]) if n == 2 else len(a)
+            if not 0 <= i <= j <= len(a):
+                raise Unsupported("substring out of range")
+            return a if (i, j) == (0, len(a)) else Txt(a.t[i:j])
+        if name == "startsWith" and n == 1 and isinstance(args[0], Txt):
+            k = len(args[0])
+            return k <= len(a) and sem.eq(Txt(a.t[:k]), args[0])
+        if name == "repeat" and n == 1:
+            return Txt(a.t * max(0, self.const_int(args[0])))
+        if name == "matches" and n == 1 and isinstance(args[0], Txt):
+            m = re.fullmatch(r"(?:\\\\d|\[0-9\])(\+|\*|\{(\d+)\})",
+                             "".join(map(chr, args[0].t)))
+            if m:
+                if m[2] and int(m[2]) != len(a) or m[1] == "+" and not len(a):
+                    return False
+                return sem.all_digits(a.t)
+        raise Unsupported(f"String.{name}")
+
+    def formatted(self, spec, v):
+        """String.format("%05d", whole number that is not negative and fits)."""
+        m = spec[0] == "str" and re.fullmatch(r"%0([1-9]\d?)d", spec[1])
+        if not m or v.s or v.lo < 0 or v.hi >= 10 ** int(m[1]):
+            raise Unsupported("String.format other than %0Nd of a number that surely fits")
+        return sem.digits(v, int(m[1]))
+
     @staticmethod
     def val(v):
         if not isinstance(v, sem.Val):
             raise Unsupported("expected a number")
         return v
 
+
+def _depth(e):
+    return 1 + _depth(e[1]) if e[0] == "at" else 0

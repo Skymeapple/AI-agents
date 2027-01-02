@@ -294,8 +294,11 @@ class Interp:
         self.top = self.pending = None
         self.steps = re.search(r"\.\s*outside\s*\(", src) is not None
         self.target, self.tape, self.events = None, None, []
+        self.where, self.envs = [], []
         for name, _, e in p.consts:
-            self.consts[name] = self.ev(e, {}, True)
+            self.consts[name] = self.ev(e, {"r.$stop": False}, True)
+        if self.throws is not False:
+            raise Unsupported("a constant whose value may throw")
         run = self.methods.get(("run", 1))
         if not run or [t for t, _ in run.params] != ["Rec"] or run.type != "void":
             raise Unsupported("expected `static void run(Rec r)`")
@@ -743,8 +746,18 @@ class Interp:
         if name == "isEmpty" and n == 0:
             return len(a) == 0
         if name == "isBlank" and n == 0:
-            # Spaces are the only white space that can occur in modelled text.
-            return sem.eq(a, sem.text(" " * len(a)))
+            blank = True  # Character.isWhitespace, for one byte
+            for c in a.t:
+                c, white = sem.upto(c, 255), False
+                for lo, hi in ((9, 13), (28, 32)):
+                    white = Or(white, Not(Or(sem.lt(c, num(lo)), sem.lt(num(hi), c))))
+                blank = And(blank, white)
+            return blank
+        if name == "charAt" and n == 1:
+            i = self.const_int(args[0])
+            if not 0 <= i < len(a):
+                raise Unsupported("charAt out of range")
+            return sem.upto(a.t[i], 255)
         if name == "concat" and n == 1 and isinstance(args[0], Txt):
             return Txt(a.t + args[0].t)
         if name == "substring" and n in (1, 2):

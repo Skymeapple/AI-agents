@@ -1,15 +1,15 @@
 {
- "checker": "99a3956db522f9ff",
+ "checker": "c305e8d71737a32b",
  "model": "claude-haiku-5-5",
- "usd": 1.6991,
+ "usd": 2.3717,
  "paragraphs": 654,
- "readable": 283,
- "with_outside_steps": 239,
- "runs_on_cobc": 40196,
- "outside_steps_in_them": 62004,
+ "readable": 295,
+ "with_outside_steps": 243,
+ "runs_on_cobc": 39598,
+ "outside_steps_in_them": 53445,
  "runs_disagreeing": 0,
- "proved_first": 252,
- "proved": 269,
+ "proved_first": 258,
+ "proved": 285,
  "proved_but_differ_when_run": 0,
  "slices": {
   "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:4000-CHECK-IF-EXPIRED": [
@@ -22,28 +22,23 @@
    "proved"
   ],
   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:5100-READ-XREF-RECORD": [
-   "unknown",
    "proved"
   ],
   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:5200-READ-ACCT-RECORD": [
-   "unsupported",
+   "refuted",
    "proved"
   ],
   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:5300-READ-CUST-RECORD": [
-   "unsupported",
    "proved"
   ],
   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:9000-TERMINATE": [
    "proved"
   ],
   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:9500-LOG-ERROR": [
-   "refuted",
    "proved"
   ],
   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:PROCESS-ENTER-KEY": [
-   "unknown",
-   "unknown",
-   "unknown"
+   "proved"
   ],
   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:GATHER-DETAILS": [
    "proved"
@@ -137,6 +132,7 @@
    "proved"
   ],
   "app/cbl/CBACT01C.cbl:1000-ACCTFILE-GET-NEXT": [
+   "refuted",
    "proved"
   ],
   "app/cbl/CBACT01C.cbl:1100-DISPLAY-ACCT-RECORD": [
@@ -155,24 +151,31 @@
    "proved"
   ],
   "app/cbl/CBACT01C.cbl:1500-POPUL-VBRC-RECORD": [
+   "unsupported",
    "proved"
   ],
   "app/cbl/CBACT01C.cbl:0000-ACCTFILE-OPEN": [
    "proved"
   ],
   "app/cbl/CBACT01C.cbl:2000-OUTFILE-OPEN": [
+   "unsupported",
    "proved"
   ],
   "app/cbl/CBACT01C.cbl:3000-ARRFILE-OPEN": [
+   "unsupported",
    "proved"
   ],
   "app/cbl/CBACT01C.cbl:4000-VBRFILE-OPEN": [
+   "unsupported",
    "proved"
   ],
   "app/cbl/CBACT01C.cbl:9000-ACCTFILE-CLOSE": [
    "proved"
   ],
   "app/cbl/CBACT01C.cbl:9999-ABEND-PROGRAM": [
+   "proved"
+  ],
+  "app/cbl/CBACT01C.cbl:9910-DISPLAY-IO-STATUS": [
    "proved"
   ],
   "app/cbl/CBACT02C.cbl:PROGRAM-START": [
@@ -190,6 +193,9 @@
   "app/cbl/CBACT02C.cbl:9999-ABEND-PROGRAM": [
    "proved"
   ],
+  "app/cbl/CBACT02C.cbl:9910-DISPLAY-IO-STATUS": [
+   "proved"
+  ],
   "app/cbl/CBACT03C.cbl:PROGRAM-START": [
    "proved"
   ],
@@ -205,13 +211,15 @@
   "app/cbl/CBACT03C.cbl:9999-ABEND-PROGRAM": [
    "proved"
   ],
+  "app/cbl/CBACT03C.cbl:9910-DISPLAY-IO-STATUS": [
+   "proved"
+  ],
   "app/cbl/CBACT04C.cbl:PROGRAM-START": [
-   "unsupported",
-   "unsupported",
+   "unknown",
+   "unknown",
    "unknown"
   ],
   "app/cbl/CBACT04C.cbl:0000-TCATBALF-OPEN": [
-   "refuted",
    "proved"
   ],
   "app/cbl/CBACT04C.cbl:0100-XREFFILE-OPEN": [
@@ -242,9 +250,11 @@
    "proved"
   ],
   "app/cbl/CBACT04C.cbl:1200-A-GET-DEFAULT-INT-RATE": [
+   "unsupported",
    "proved"
   ],
   "app/cbl/CBACT04C.cbl:1300-COMPUTE-INTEREST": [
+   "refuted",
    "proved"
   ],
   "app/cbl/CBACT04C.cbl:9000-TCATBALF-CLOSE": [
@@ -254,6 +264,7 @@
    "proved"
   ],
   "app/cbl/CBACT04C.cbl:9200-DISCGRP-CLOSE": [
+   "compile",
    "proved"
   ],
   "app/cbl/CBACT04C.cbl:9300-ACCTFILE-CLOSE": [
@@ -263,6 +274,9 @@
    "proved"
   ],
   "app/cbl/CBACT04C.cbl:9999-ABEND-PROGRAM": [
+   "proved"
+  ],
+  "app/cbl/CBACT04C.cbl:9910-DISPLAY-IO-STATUS": [
    "proved"
   ],
   "app/cbl/CBCUS01C.cbl:PROGRAM-START": [
@@ -280,8 +294,10 @@
   "app/cbl/CBCUS01C.cbl:Z-ABEND-PROGRAM": [
    "proved"
   ],
+  "app/cbl/CBCUS01C.cbl:Z-DISPLAY-IO-STATUS": [
+   "proved"
+  ],
   "app/cbl/CBEXPORT.cbl:1000-INITIALIZE": [
-   "refuted",
    "proved"
   ],
   "app/cbl/CBEXPORT.cbl:1100-OPEN-FILES": [
@@ -305,6 +321,11 @@
   "app/cbl/CBEXPORT.cbl:4100-READ-XREF-RECORD": [
    "proved"
   ],
+  "app/cbl/CBEXPORT.cbl:4200-CREATE-XREF-EXPORT-RECORD": [
+   "unsupported",
+   "compile",
+   "unsupported"
+  ],
   "app/cbl/CBEXPORT.cbl:5000-EXPORT-TRANSACTIONS": [
    "proved"
   ],
@@ -316,6 +337,11 @@
   ],
   "app/cbl/CBEXPORT.cbl:5600-READ-CARD-RECORD": [
    "proved"
+  ],
+  "app/cbl/CBEXPORT.cbl:5700-CREATE-CARD-EXPORT-RECORD": [
+   "unsupported",
+   "compile",
+   "unsupported"
   ],
   "app/cbl/CBEXPORT.cbl:6000-FINALIZE": [
    "proved"
@@ -332,6 +358,14 @@
   "app/cbl/CBIMPORT.cbl:2200-PROCESS-RECORD-BY-TYPE": [
    "proved"
   ],
+  "app/cbl/CBIMPORT.cbl:2500-PROCESS-XREF-RECORD": [
+   "refuted",
+   "proved"
+  ],
+  "app/cbl/CBIMPORT.cbl:2650-PROCESS-CARD-RECORD": [
+   "refuted",
+   "proved"
+  ],
   "app/cbl/CBIMPORT.cbl:2750-WRITE-ERROR": [
    "proved"
   ],
@@ -342,7 +376,6 @@
    "proved"
   ],
   "app/cbl/CBSTM03A.CBL:5100-WRITE-HTML-HEADER": [
-   "unknown",
    "proved"
   ],
   "app/cbl/CBSTM03A.CBL:9100-TRNXFILE-CLOSE": [
@@ -406,6 +439,7 @@
    "proved"
   ],
   "app/cbl/CBTRN01C.cbl:9200-XREFFILE-CLOSE": [
+   "unsupported",
    "proved"
   ],
   "app/cbl/CBTRN01C.cbl:9300-CARDFILE-CLOSE": [
@@ -418,6 +452,9 @@
    "proved"
   ],
   "app/cbl/CBTRN01C.cbl:Z-ABEND-PROGRAM": [
+   "proved"
+  ],
+  "app/cbl/CBTRN01C.cbl:Z-DISPLAY-IO-STATUS": [
    "proved"
   ],
   "app/cbl/CBTRN02C.cbl:0000-DALYTRAN-OPEN": [
@@ -439,6 +476,7 @@
    "proved"
   ],
   "app/cbl/CBTRN02C.cbl:1000-DALYTRAN-GET-NEXT": [
+   "unsupported",
    "proved"
   ],
   "app/cbl/CBTRN02C.cbl:1500-VALIDATE-TRAN": [
@@ -455,10 +493,10 @@
   ],
   "app/cbl/CBTRN02C.cbl:2500-WRITE-REJECT-REC": [
    "unsupported",
-   "unsupported",
-   "unknown"
+   "proved"
   ],
   "app/cbl/CBTRN02C.cbl:2700-UPDATE-TCATBAL": [
+   "refuted",
    "proved"
   ],
   "app/cbl/CBTRN02C.cbl:2700-A-CREATE-TCATBAL-REC": [
@@ -487,13 +525,16 @@
    "proved"
   ],
   "app/cbl/CBTRN02C.cbl:9400-ACCTFILE-CLOSE": [
-   "refuted",
+   "unsupported",
    "proved"
   ],
   "app/cbl/CBTRN02C.cbl:9500-TCATBALF-CLOSE": [
    "proved"
   ],
   "app/cbl/CBTRN02C.cbl:9999-ABEND-PROGRAM": [
+   "proved"
+  ],
+  "app/cbl/CBTRN02C.cbl:9910-DISPLAY-IO-STATUS": [
    "proved"
   ],
   "app/cbl/CBTRN03C.cbl:0550-DATEPARM-READ": [
@@ -533,6 +574,7 @@
    "proved"
   ],
   "app/cbl/CBTRN03C.cbl:9200-CARDXREF-CLOSE": [
+   "unsupported",
    "proved"
   ],
   "app/cbl/CBTRN03C.cbl:9300-TRANTYPE-CLOSE": [
@@ -547,6 +589,9 @@
   "app/cbl/CBTRN03C.cbl:9999-ABEND-PROGRAM": [
    "proved"
   ],
+  "app/cbl/CBTRN03C.cbl:9910-DISPLAY-IO-STATUS": [
+   "proved"
+  ],
   "app/cbl/COACTUPC.cbl:1000-PROCESS-INPUTS": [
    "proved"
   ],
@@ -559,9 +604,8 @@
    "unknown"
   ],
   "app/cbl/COACTUPC.cbl:3200-SETUP-SCREEN-VARS": [
-   "unknown",
-   "unknown",
-   "unknown"
+   "compile",
+   "proved"
   ],
   "app/cbl/COACTUPC.cbl:3201-SHOW-INITIAL-VALUES": [
    "proved"
@@ -573,21 +617,17 @@
    "proved"
   ],
   "app/cbl/COACTUPC.cbl:9500-STORE-FETCHED-DATA": [
-   "unknown",
-   "unknown",
-   "unknown"
+   "proved"
   ],
   "app/cbl/COACTVWC.cbl:1400-SEND-SCREEN": [
    "proved"
   ],
   "app/cbl/COACTVWC.cbl:2000-PROCESS-INPUTS": [
-   "unsupported",
+   "refuted",
    "proved"
   ],
   "app/cbl/COACTVWC.cbl:2200-EDIT-MAP-INPUTS": [
-   "unsupported",
-   "unknown",
-   "unknown"
+   "proved"
   ],
   "app/cbl/COACTVWC.cbl:2210-EDIT-ACCOUNT": [
    "proved"
@@ -606,6 +646,7 @@
    "proved"
   ],
   "app/cbl/COBIL00C.cbl:READ-ACCTDAT-FILE": [
+   "refuted",
    "proved"
   ],
   "app/cbl/COBIL00C.cbl:UPDATE-ACCTDAT-FILE": [
@@ -648,13 +689,12 @@
    "proved"
   ],
   "app/cbl/COCRDLIC.cbl:2220-EDIT-CARD": [
-   "unsupported",
    "proved"
   ],
   "app/cbl/COCRDLIC.cbl:9000-READ-FORWARD": [
-   "unsupported",
    "unknown",
-   "unsupported"
+   "unknown",
+   "unknown"
   ],
   "app/cbl/COCRDSLC.cbl:1400-SEND-SCREEN": [
    "proved"
@@ -676,13 +716,9 @@
    "proved"
   ],
   "app/cbl/COCRDSLC.cbl:9100-GETCARD-BYACCTCARD": [
-   "unknown",
-   "unknown",
-   "unknown"
+   "proved"
   ],
   "app/cbl/COCRDSLC.cbl:9150-GETCARD-BYACCT": [
-   "unknown",
-   "unknown",
    "proved"
   ],
   "app/cbl/COCRDSLC.cbl:ABEND-ROUTINE": [
@@ -725,7 +761,7 @@
    "proved"
   ],
   "app/cbl/COCRDUPC.cbl:9100-GETCARD-BYACCTCARD": [
-   "unknown",
+   "refuted",
    "proved"
   ],
   "app/cbl/COCRDUPC.cbl:ABEND-ROUTINE": [
@@ -744,7 +780,6 @@
    "proved"
   ],
   "app/cbl/CORPT00C.cbl:INITIALIZE-ALL-FIELDS": [
-   "refuted",
    "proved"
   ],
   "app/cbl/COSGN00C.cbl:SEND-SIGNON-SCREEN": [
@@ -777,6 +812,7 @@
    "proved"
   ],
   "app/cbl/COTRN00C.cbl:READNEXT-TRANSACT-FILE": [
+   "refuted",
    "proved"
   ],
   "app/cbl/COTRN00C.cbl:READPREV-TRANSACT-FILE": [
@@ -804,6 +840,7 @@
    "proved"
   ],
   "app/cbl/COTRN02C.cbl:SEND-TRNADD-SCREEN": [
+   "refuted",
    "proved"
   ],
   "app/cbl/COTRN02C.cbl:READ-CXACAIX-FILE": [
@@ -816,13 +853,13 @@
    "proved"
   ],
   "app/cbl/COTRN02C.cbl:READPREV-TRANSACT-FILE": [
+   "refuted",
    "proved"
   ],
   "app/cbl/COTRN02C.cbl:CLEAR-CURRENT-SCREEN": [
    "proved"
   ],
   "app/cbl/COTRN02C.cbl:INITIALIZE-ALL-FIELDS": [
-   "compile",
    "proved"
   ],
   "app/cbl/COUSR00C.cbl:PROCESS-ENTER-KEY": [
@@ -946,7 +983,7 @@
   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:GET-AUTH-SUMMARY": "unknown data name DIBSTAT",
   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:SCHEDULE-PSB": "unknown data name DIBSTAT",
   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:MAIN-PARA": "data clause TO on LK-COMMAREA",
-  "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:PROCESS-ENTER-KEY": "the bytes of COMP item TRNNAMEL",
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:PROCESS-ENTER-KEY": "class test on a number",
   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:MARK-AUTH-FRAUD": "unknown data name EIBRESP",
   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:PROCESS-PF8-KEY": "the bytes of COMP-3 item PA-AUTH-DATE-9C",
   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:POPULATE-AUTH-DETAILS": "PICTURE -zzzzzzz9.99",
@@ -997,7 +1034,7 @@
   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1290-CROSS-EDITS": "GO TO backwards or out of the performed range",
   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2000-SEND-MAP": "nothing but outside steps",
   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2100-SCREEN-INIT": "unknown data name FUNCTION",
-  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2200-SETUP-ARRAY-ATTRIBS": "FILLER-130 redefines an unknown or shorter record",
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2200-SETUP-ARRAY-ATTRIBS": "FILLER-136 redefines an unknown or shorter record",
   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2300-SCREEN-ARRAY-INIT": "FILLER-127 redefines an unknown or shorter record",
   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2400-SETUP-SCREEN-ATTRS": "unknown data name EIBCALEN",
   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2500-SETUP-MESSAGE": "unknown data name FUNCTION",
@@ -1064,28 +1101,19 @@
   "app/app-vsam-mq/cbl/CODATE01.cbl:5200-CLOSE-ERROR-QUEUE": "unknown data name MQCO-NONE",
   "app/cbl/CBACT01C.cbl:1550-WRITE-VB1-RECORD": "reference modification that depends on the data",
   "app/cbl/CBACT01C.cbl:1575-WRITE-VB2-RECORD": "reference modification that depends on the data",
-  "app/cbl/CBACT01C.cbl:9910-DISPLAY-IO-STATUS": "the bytes of COMP item TWO-BYTES-BINARY",
-  "app/cbl/CBACT02C.cbl:9910-DISPLAY-IO-STATUS": "the bytes of COMP item TWO-BYTES-BINARY",
-  "app/cbl/CBACT03C.cbl:9910-DISPLAY-IO-STATUS": "the bytes of COMP item TWO-BYTES-BINARY",
   "app/cbl/CBACT04C.cbl:1300-B-WRITE-TX": "expected . near '1 TO WS-TRANID-SUFFIX STRING PARM-DATE WS-TRANID-SUFFIX DELIMITED'",
   "app/cbl/CBACT04C.cbl:Z-GET-DB2-FORMAT-TIMESTAMP": "unknown data name FUNCTION",
-  "app/cbl/CBACT04C.cbl:9910-DISPLAY-IO-STATUS": "the bytes of COMP item TWO-BYTES-BINARY",
-  "app/cbl/CBCUS01C.cbl:Z-DISPLAY-IO-STATUS": "the bytes of COMP item TWO-BYTES-BINARY",
   "app/cbl/CBEXPORT.cbl:0000-MAIN-PROCESSING": "nothing but outside steps",
   "app/cbl/CBEXPORT.cbl:1050-GENERATE-TIMESTAMP": "expected . near 'OUTSIDE-STEP PERFORM OUTSIDE-CALL END-STRING STRING WS-CURR-HOUR :'",
-  "app/cbl/CBEXPORT.cbl:2200-CREATE-CUSTOMER-EXP-REC": "the bytes of COMP item EXP-CUST-ID",
+  "app/cbl/CBEXPORT.cbl:2200-CREATE-CUSTOMER-EXP-REC": "the bytes of COMP-3 item EXP-CUST-FICO-CREDIT-SCORE",
   "app/cbl/CBEXPORT.cbl:3200-CREATE-ACCOUNT-EXP-REC": "the bytes of COMP-3 item EXP-ACCT-CURR-BAL",
-  "app/cbl/CBEXPORT.cbl:4200-CREATE-XREF-EXPORT-RECORD": "the bytes of COMP item EXP-XREF-ACCT-ID",
   "app/cbl/CBEXPORT.cbl:5200-CREATE-TRAN-EXP-REC": "the bytes of COMP-3 item EXP-TRAN-AMT",
-  "app/cbl/CBEXPORT.cbl:5700-CREATE-CARD-EXPORT-RECORD": "the bytes of COMP item EXP-CARD-ACCT-ID",
   "app/cbl/CBEXPORT.cbl:9999-ABEND-PROGRAM": "nothing but outside steps",
   "app/cbl/CBIMPORT.cbl:0000-MAIN-PROCESSING": "nothing but outside steps",
   "app/cbl/CBIMPORT.cbl:1000-INITIALIZE": "unknown data name FUNCTION",
-  "app/cbl/CBIMPORT.cbl:2300-PROCESS-CUSTOMER-RECORD": "COMP item EXP-CUST-ID under REDEFINES",
+  "app/cbl/CBIMPORT.cbl:2300-PROCESS-CUSTOMER-RECORD": "COMP-3 item EXP-CUST-FICO-CREDIT-SCORE under REDEFINES",
   "app/cbl/CBIMPORT.cbl:2400-PROCESS-ACCOUNT-RECORD": "COMP-3 item EXP-ACCT-CURR-BAL under REDEFINES",
-  "app/cbl/CBIMPORT.cbl:2500-PROCESS-XREF-RECORD": "COMP item EXP-XREF-ACCT-ID under REDEFINES",
   "app/cbl/CBIMPORT.cbl:2600-PROCESS-TRAN-RECORD": "COMP-3 item EXP-TRAN-AMT under REDEFINES",
-  "app/cbl/CBIMPORT.cbl:2650-PROCESS-CARD-RECORD": "COMP item EXP-CARD-ACCT-ID under REDEFINES",
   "app/cbl/CBIMPORT.cbl:2700-PROCESS-UNKNOWN-RECORD": "unknown data name FUNCTION",
   "app/cbl/CBIMPORT.cbl:3000-VALIDATE-IMPORT": "touches no data",
   "app/cbl/CBIMPORT.cbl:9999-ABEND-PROGRAM": "nothing but outside steps",
@@ -1113,10 +1141,8 @@
   "app/cbl/CBSTM03B.CBL:2000-XREFFILE-PROC": "GO TO backwards or out of the performed range",
   "app/cbl/CBSTM03B.CBL:3000-CUSTFILE-PROC": "reference modification that depends on the data",
   "app/cbl/CBSTM03B.CBL:4000-ACCTFILE-PROC": "reference modification that depends on the data",
-  "app/cbl/CBTRN01C.cbl:Z-DISPLAY-IO-STATUS": "the bytes of COMP item TWO-BYTES-BINARY",
   "app/cbl/CBTRN02C.cbl:PROGRAM-START": "unknown data name RETURN-CODE",
   "app/cbl/CBTRN02C.cbl:Z-GET-DB2-FORMAT-TIMESTAMP": "unknown data name FUNCTION",
-  "app/cbl/CBTRN02C.cbl:9910-DISPLAY-IO-STATUS": "the bytes of COMP item TWO-BYTES-BINARY",
   "app/cbl/CBTRN03C.cbl:PROGRAM-START": "NEXT SENTENCE",
   "app/cbl/CBTRN03C.cbl:1100-WRITE-TRANSACTION-REPORT": "unknown data name FUNCTION",
   "app/cbl/CBTRN03C.cbl:1110-WRITE-PAGE-TOTALS": "PICTURE +ZZZ,ZZZ,ZZZ.ZZ",
@@ -1126,7 +1152,6 @@
   "app/cbl/CBTRN03C.cbl:1500-A-LOOKUP-XREF": "MOVE of a number to a group",
   "app/cbl/CBTRN03C.cbl:1500-B-LOOKUP-TRANTYPE": "MOVE of a number to a group",
   "app/cbl/CBTRN03C.cbl:1500-C-LOOKUP-TRANCATG": "MOVE of a number to a group",
-  "app/cbl/CBTRN03C.cbl:9910-DISPLAY-IO-STATUS": "the bytes of COMP item TWO-BYTES-BINARY",
   "app/cbl/COACTUPC.cbl:0000-MAIN": "data clause TO on FILLER",
   "app/cbl/COACTUPC.cbl:COMMON-RETURN": "unknown data name LENGTH",
   "app/cbl/COACTUPC.cbl:1100-RECEIVE-MAP": "unknown data name FUNCTION",
@@ -1225,7 +1250,7 @@
   "app/cbl/COMEN01C.cbl:PROCESS-ENTER-KEY": "data clause JUST on WS-OPTION-X",
   "app/cbl/COMEN01C.cbl:RECEIVE-MENU-SCREEN": "nothing but outside steps",
   "app/cbl/COMEN01C.cbl:POPULATE-HEADER-INFO": "unknown data name FUNCTION",
-  "app/cbl/COMEN01C.cbl:BUILD-MENU-OPTIONS": "expected END-PERFORM near 'SPACES TO WS-MENU-OPT-TXT STRING CDEMO-MENU-OPT-NUM ( WS-IDX'",
+  "app/cbl/COMEN01C.cbl:BUILD-MENU-OPTIONS": "CDEMO-MENU-OPTIONS is longer than what it redefines",
   "app/cbl/CORPT00C.cbl:MAIN-PARA": "data clause TO on LK-COMMAREA",
   "app/cbl/CORPT00C.cbl:PROCESS-ENTER-KEY": "unknown data name FUNCTION",
   "app/cbl/CORPT00C.cbl:SUBMIT-JOB-TO-INTRDR": "duplicate name FILLER-1",

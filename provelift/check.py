@@ -2,9 +2,9 @@
 
 Verdicts: proved | refuted (with an input) | unknown | unsupported.
 Only `proved` opens the gate. The input space is every value the LINKAGE
-PICTUREs admit: text bytes are printable ASCII, LOW-VALUE or HIGH-VALUE. Inputs
-on which the COBOL has no defined result are left out, and the observable
-result is the final LINKAGE contents. Verdict.assumes names both omissions.
+PICTUREs admit, with any of the 256 bytes in text. Inputs on which the COBOL
+has no defined result are left out, and the observable result is the final
+LINKAGE contents. Verdict.assumes names what was left out.
 
 With outside steps (see cobol.py) the contents at each step are observable too,
 and an outside step may answer anything. The proof goes from one step to the
@@ -54,12 +54,14 @@ def sample(prog, n, rng):
     consts = sorted({v for v in _constants(prog)})
     texts = sorted({t for t in _texts(prog)})
     chars = sorted({*"".join(texts), " ", "A", "Z"})
-    rows = []
+    views, rows = _number_views(prog), []
     for i in range(n):
         row = {}
         for f in prog.linkage:
             if f.text:
                 row[f.name] = _some_text(f.size, texts, chars, rng)
+                if f.name in views and rng.random() < .6:
+                    row[f.name] = _with_numbers(row[f.name], views[f.name], rng)
                 continue
             top = 10 ** f.digits - 1
             kind = rng.random()
@@ -83,6 +85,28 @@ def sample(prog, n, rng):
     return rows
 
 
+def _number_views(prog):
+    """{text cell: [(offset in it, field)]}: numbers that REDEFINES it. Text at
+    random would hardly ever hold digits in all of them."""
+    out = {}
+    for f in {id(f): f for found in prog.names.values() for _, f in found}.values():
+        if f.alias and f.kind == "num" and not f.dims and f.usage in ("DISPLAY", "COMP"):
+            for c in prog.linkage:
+                if c.text and c.field.area == f.area and \
+                        c.offset <= f.offset and f.offset + f.size <= c.offset + c.size:
+                    out.setdefault(c.name, []).append((f.offset - c.offset, f))
+    return out
+
+
+def _with_numbers(text, views, rng):
+    for at, f in views:
+        v = rng.randint(0, 10 ** rng.randint(1, f.digits) - 1)
+        raw = v.to_bytes(f.size, "big").decode("latin-1") if f.usage == "COMP" else \
+            f"{v:0{f.size}d}"
+        text = text[:at] + raw + text[at + f.size:]
+    return text
+
+
 def _some_text(n, texts, chars, rng):
     kind = rng.random()
     if kind < .45 and texts:
@@ -94,7 +118,7 @@ def _some_text(n, texts, chars, rng):
     if kind < .95:
         k = rng.randint(1, n)
         return "".join(rng.choice(chars) for _ in range(k)).ljust(n)
-    return "".join(chr(rng.randint(32, 126)) for _ in range(n))
+    return "".join(chr(rng.randint(0, 255)) for _ in range(n))
 
 
 def _walk(node):
@@ -254,7 +278,7 @@ def symbols(prog):
             chars = [z3.Int(f"{f.name}#{i}") for i in range(f.size)]
             syms[f.name] = chars
             for x in chars:
-                domain += [x >= 0, x <= 255, z3.Or(x == 0, x == 255, z3.And(x >= 32, x <= 126))]
+                domain += [x >= 0, x <= 255]
             inputs[f.name] = Txt(tuple(chars))
             continue
         x = syms[f.name] = z3.Int(f.name)

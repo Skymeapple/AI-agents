@@ -1,5 +1,6 @@
 """provelift: the checker proves, refutes or declines, and never guesses."""
 import random
+import re
 import textwrap
 from fractions import Fraction
 
@@ -8,7 +9,7 @@ import pytest
 z3 = pytest.importorskip("z3")
 
 from provelift import (calibrate, check, cli, cobol, java, loop, runtime,  # noqa: E402
-                       sem, slicer)
+                       sem, slicer, whole)
 from provelift.sem import Unsupported, num  # noqa: E402
 
 needs_toolchains = pytest.mark.skipif(not runtime.available,
@@ -188,7 +189,7 @@ def test_proves_text_tables_and_redefines():
     p = program("""IF CODE-A = "AB" OR SPACES MOVE "202401" TO YM
         ELSE MOVE N TO CODE-A (2:1) END-IF
         PERFORM VARYING N FROM 1 BY 1 UNTIL N > 3 ADD 1 TO RATE (N) END-PERFORM""", link=RECORD)
-    good = """if (r.codeA.equals("AB ") || r.codeA.isBlank()) {
+    good = """if (r.codeA.equals("AB ") || r.codeA.equals("   ")) {
           r.yr = new BigDecimal("2024"); r.mo = BigDecimal.ONE;
         } else { r.codeA = r.codeA.substring(0, 1) + String.format("%01d", r.n.toBigInteger())
                    + r.codeA.substring(2); }
@@ -197,7 +198,8 @@ def test_proves_text_tables_and_redefines():
         r.n = new BigDecimal(4);"""
     assert check.check(p, klass(good, CAP)).status == "proved"
     for a, b in (("substring(2)", "substring(0, 1)"), ("i = 0", "i = 1"), ('"AB "', '"AB"'),
-                 ("i < r.rate.length", "i <= r.rate.length")):
+                 ("i < r.rate.length", "i <= r.rate.length"),
+                 ('r.codeA.equals("   ")', "r.codeA.isBlank()")):  # so is a tab
         assert check.check(p, klass(good.replace(a, b), CAP)).status == "refuted", b
 
 
@@ -218,7 +220,7 @@ def test_a_program_without_any_defined_result_is_not_proved():
 
 @pytest.mark.parametrize("body, link", [
     # read as digits, this once disagreed with cobc on real code
-    ("MOVE PB TO N", "05 X PIC X(4).\n05 G REDEFINES X.\n 10 PB PIC 9(4) COMP.\n05 N PIC 9(4)."),
+    ("MOVE PB TO N", "05 X PIC X(4).\n05 G REDEFINES X.\n 10 PB PIC 9(4) COMP-3.\n05 N PIC 9(4)."),
     ('IF N < "0123" MOVE 1 TO N END-IF', "05 N PIC 9(2)."),
     ("MOVE G (1:3) TO G (2:3)", "05 G PIC X(6)."),
 ])
@@ -503,3 +505,178 @@ def test_corpus_programs_agree_with_cobc():
         p = loop.load(name)
         rows = check.sample(p, 200, random.Random(5))
         assert runtime.run_cobol(p, rows) == [check.eval_cobol(p, r) for r in rows], name
+
+
+@needs_toolchains
+@pytest.mark.parametrize("pic", ["9(2)", "S9(2)", "9(4)", "S9(4)", "9(9)", "S9(9)", "S9(18)"])
+def test_bytes_of_binary_items_agree_with_cobc(pic):
+    n = int(re.search(r"\d+\)", pic)[0][:-1])
+    size = 1 if n <= 2 else 2 if n <= 4 else 4 if n <= 9 else 8
+    p = program("MOVE B TO C MOVE X TO Y MOVE T TO X2 MOVE B2 TO D",
+                link=f"05 B PIC {pic} COMP.\n05 X REDEFINES B PIC X({size}).\n05 C PIC S9({n}).\n"
+                     f"05 Y PIC X({size}).\n05 T PIC X({size}).\n05 B2 PIC {pic} COMP.\n"
+                     f"05 X2 REDEFINES B2 PIC X({size}).\n05 D PIC S9({n}).")
+    rng, rows, mine = random.Random(4), [], []
+    for row in check.sample(p, 200, rng):
+        # the bytes of a number that fits, else the COBOL has no defined result
+        v = rng.randint(-(10 ** n) + 1 if "S" in pic else 0, 10 ** n - 1) // rng.choice((1, 10 ** (n // 2)))
+        row["T"] = v.to_bytes(size, "big", signed="S" in pic).decode("latin-1")
+        mine.append(check.eval_cobol(p, row))
+        assert mine[-1]["D"] == v
+        rows.append(row)
+    assert mine == runtime.run_cobol(p, rows)
+
+
+def test_binary_bytes_beyond_the_picture_are_undefined():
+    p = program("MOVE T TO X", link="05 T PIC X(2).\n05 B PIC 9(4) COMP.\n05 X REDEFINES B PIC X(2).")
+    assert check.eval_cobol(p, {"T": "\x27\x0f", "B": 0})["B"] == 9999
+    with pytest.raises(sem.Undefined):
+        check.eval_cobol(p, {"T": "\x27\x10", "B": 0})
+
+
+def test_every_byte_counts_as_input():
+    """A file status such as 9 and hex 04 is the usual case, not a rare one."""
+    p = program("MOVE 0 TO N MOVE S TO R", link="05 S PIC X.\n05 N PIC 9(4) COMP.\n"
+                "05 G REDEFINES N.\n 10 L PIC X.\n 10 R PIC X.")
+    assert check.check(p, klass("r.n = new BigDecimal(r.s.charAt(0));")).status == "proved"
+    v = check.check(p, klass("r.n = new BigDecimal(r.s.charAt(0) == 4 ? 5 : r.s.charAt(0));"))
+    assert v.status == "refuted" and v.case["S"] == "\x04"
+    p = program('IF S = SPACES MOVE "Y" TO S END-IF', link="05 S PIC X(2).")
+    v = check.check(p, klass('if (r.s.isBlank()) r.s = "Y ";'))
+    assert v.status == "refuted"  # a tab is blank in Java only
+
+
+def test_samples_hold_numbers_where_text_is_read_as_such():
+    p = program("MOVE P TO N MOVE Q TO M", link="05 X PIC X(300).\n05 G REDEFINES X.\n"
+                " 10 P PIC 9(9).\n 10 Q PIC 9(11) COMP.\n05 N PIC 9(9).\n05 M PIC 9(11).")
+    java = 'if (r.x.substring(0, 9).matches("[0-9]+")) r.n = new BigDecimal(r.x.substring(0, 9));'
+    assert check.check(p, klass(java)).status == "refuted"  # M is not set
+
+
+def test_constants_made_by_a_helper():
+    p = program("MOVE 7 TO N", link="05 N PIC 9.")
+    extra = """static int f(int x) { if (x > 3) return x; return x / (x - 2); }
+      static final BigDecimal C = new BigDecimal(f(%d));"""
+    assert check.check(p, klass("r.n = C;", extra % 7)).status == "proved"
+    v = check.check(p, klass("r.n = new BigDecimal(7);", extra % 2))
+    assert v.status == "unsupported" and "may throw" in v.detail
+
+
+def test_part_of_a_redefining_group_keeps_its_place_in_a_slice():
+    src = slicer.Source("""IDENTIFICATION DIVISION.
+PROGRAM-ID. P.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 B PIC 9(4) BINARY.
+01 V REDEFINES B.
+   05 HIGH-PART PIC X.
+   05 LOW-PART PIC X.
+PROCEDURE DIVISION.
+MAIN-P.
+    MOVE 0 TO B MOVE "A" TO LOW-PART.
+""")
+    assert check.eval_cobol(cobol.parse(src.slice("MAIN-P")), {"B": 7})["B"] == 65
+
+
+WHOLE = """IDENTIFICATION DIVISION.
+PROGRAM-ID. LISTING.
+ENVIRONMENT DIVISION.
+INPUT-OUTPUT SECTION.
+FILE-CONTROL.
+    SELECT IN-FILE ASSIGN TO INDATA
+        ORGANIZATION IS INDEXED ACCESS MODE IS SEQUENTIAL
+        RECORD KEY IS IN-KEY FILE STATUS IS STAT.
+DATA DIVISION.
+FILE SECTION.
+FD IN-FILE.
+01 IN-REC.
+   05 IN-KEY PIC X(3).
+   05 FILLER PIC X(5).
+WORKING-STORAGE SECTION.
+01 ROW.
+   05 K PIC X(3).
+   05 V PIC 9(3).
+   05 FILLER PIC X(2).
+01 STAT PIC X(2).
+01 SHOWN PIC 9(4) VALUE 7.
+01 RC PIC S9(9) BINARY.
+01 TM PIC S9(9) BINARY.
+PROCEDURE DIVISION.
+MAIN-P.
+    OPEN INPUT IN-FILE.
+    PERFORM CHECK-P.
+    PERFORM NEXT-P UNTIL STAT = "10".
+    CLOSE IN-FILE.
+    DISPLAY "COUNT " SHOWN.
+    GOBACK.
+NEXT-P.
+    READ IN-FILE INTO ROW AT END CONTINUE
+      NOT AT END ADD 1 TO SHOWN DISPLAY K " " V "." ROW
+    END-READ.
+CHECK-P.
+    IF STAT NOT = "00"
+      DISPLAY "STATUS " STAT
+      MOVE 12 TO RC MOVE 0 TO TM
+      CALL "CEE3ABD" USING RC, TM
+    END-IF.
+"""
+WHOLE_JAVA = {"MAIN-P": """
+    r.outsideStep = BigDecimal.ZERO;
+    r.outsideStep = new BigDecimal(3); r.outside();
+    r.outsideStep = new BigDecimal(1); r.outside();
+    while (!r.stat.equals("10")) { r.outsideStep = new BigDecimal(2); r.outside(); }
+    r.outsideStep = new BigDecimal(4); r.outside();
+    r.outsideStep = new BigDecimal(5); r.outside();""", "NEXT-P": """
+    r.outsideStep = BigDecimal.ONE; r.outside();
+    if (r.outsideResult.compareTo(BigDecimal.ONE) != 0) {
+      r.shown = r.shown.add(BigDecimal.ONE).remainder(new BigDecimal(10000));
+      r.outsideStep = new BigDecimal(2); r.outside();
+    }""", "CHECK-P": """
+    r.outsideStep = BigDecimal.ZERO;
+    if (!r.stat.equals("00")) {
+      r.outsideStep = BigDecimal.ONE; r.outside();
+      r.rc = new BigDecimal(12); r.tm = BigDecimal.ZERO;
+      r.outsideStep = new BigDecimal(2); r.outside();
+    }"""}
+
+
+def _whole_java():
+    java = {k: klass(v) for k, v in WHOLE_JAVA.items()}
+    java["NEXT-P"] = java["NEXT-P"].replace("r.outsideStep = BigDecimal.ONE;",
+                                            "r.outsideStep = BigDecimal.ZERO; r.outsideStep = BigDecimal.ONE;")
+    return java
+
+
+def test_every_paragraph_of_a_whole_program_is_proved():
+    cut = whole.slices(slicer.Source(WHOLE, display=True))
+    assert [s.name for s in cut] == ["MAIN-P", "CHECK-P", "NEXT-P"]
+    for s in cut:
+        v = check.check(s.prog, _whole_java()[s.name])
+        assert v.status == "proved", (s.name, s.steps, v)
+
+
+@needs_toolchains
+def test_whole_program_runs_like_the_original(tmp_path):
+    path = tmp_path / "p.cbl"
+    path.write_text("\n".join("       " + x for x in WHOLE.splitlines()))
+    good = _whole_java()
+    bad = {**good, "CHECK-P": good["CHECK-P"].replace("new BigDecimal(12)", "new BigDecimal(13)")}
+    cases = [["AAA001xx", "BBB002\x00\xff"], [], None]
+    for java, same in ((good, [True, True, True]), (bad, [True, True, False])):
+        d = tmp_path / str(len(list(tmp_path.iterdir())))
+        d.mkdir()
+        b = whole.Bench(d, path, [], whole.assemble(path.read_text(), [], java))
+        got = [b.run({"INDATA": c}) for c in cases]
+        assert [x == y for x, y in got] == same, got
+    assert got[0][0] == (0, b"AAA 001.AAA001xx\nBBB 002.BBB002\x00\xff\nCOUNT 0009\n")
+    assert got[2][0] == (12, b"STATUS 35\n")
+
+
+@pytest.mark.parametrize("old, new, why", [
+    ("    GOBACK.\nNEXT-P", "    IF SHOWN = 1 GOBACK END-IF.\nNEXT-P", "does not end with GOBACK"),
+    ('DISPLAY "STATUS " STAT', "GOBACK", "the end of the run below CHECK-P"),
+])
+def test_whole_programs_that_do_not_fit_the_argument_are_declined(old, new, why):
+    assert WHOLE.count(old) == 1
+    with pytest.raises(Unsupported, match=why):
+        whole.slices(slicer.Source(WHOLE.replace(old, new), display=True))

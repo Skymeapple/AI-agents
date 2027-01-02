@@ -1233,7 +1233,7 @@ class Interp:
     def choose(self, cell, c, a, b):
         """c ? a : b, for two contents of a cell."""
         if isinstance(a, Txt) != isinstance(b, Txt) and UNSET not in (a, b):
-            if cell.signed and self.minus_zero is not False:
+            if cell.signed and cell.field.usage == "DISPLAY" and self.minus_zero is not False:
                 # bytes_of would rule out inputs on which nobody reads the bytes
                 raise Unsupported(f"{cell.name}: bytes or a possible negative zero")
             a, b = self.bytes_of(cell, a), self.bytes_of(cell, b)
@@ -1339,6 +1339,8 @@ class Interp:
         return self.as_number(cell.field, v) if isinstance(v, Txt) and not cell.text else v
 
     def as_number(self, f, raw):
+        if f.usage == "COMP":
+            return self.as_binary(f, raw)
         *rest, last = raw.t
         if raw.num is not None and not f.signed:
             v = raw.num
@@ -1354,14 +1356,36 @@ class Interp:
             v = sem.ite(minus, sem.neg(v), v)
         return sem.mk(v.t, f.scale, v.lo, v.hi)
 
+    def as_binary(self, f, raw):
+        """COMP is big-endian two's complement."""
+        t, top = 0, 256 ** len(raw)
+        for ch in raw.t:
+            t = t * 256 + ch
+        v = sem.upto(t, top - 1)
+        if f.signed:
+            v = sem.ite(sem.lt(v, num(top // 2)), v, sem.sub(v, num(top)))
+        most = num(10 ** f.digits - 1)
+        self.undefined(Or(sem.lt(most, v), sem.lt(v, sem.neg(most))),
+                       f"{f.name} holds more than its PICTURE")
+        if v.const:
+            return num(v.t, f.scale)
+        return sem.mk(v.t, f.scale, max(v.lo, -most.t), min(v.hi, most.t))
+
     def bytes_of(self, cell, v) -> Txt:
         f = cell.field
         if v is UNSET:
             raise Unsupported(f"{cell.name} is used before it is set")
-        if f.usage != "DISPLAY":
+        if f.usage == "COMP-3":
             raise Unsupported(f"the bytes of {f.usage} item {f.name}")
         if isinstance(v, Txt):
             return v
+        if f.usage == "COMP":
+            t = v.t
+            if f.signed:
+                whole = num(v.t) if v.const else Val(v.t, 0, v.lo, v.hi)
+                t = sem.ite(sem.lt(v, num(0)), sem.add(whole, num(256 ** f.size)), whole).t
+            return Txt(tuple(t // 256 ** i % 256 if isinstance(t, int) else
+                             z3.simplify(t / 256 ** i % 256) for i in reversed(range(f.size))))
         raw = sem.digits(Val(v.t, 0, v.lo, v.hi), f.digits)
         minus = sem.lt(v, num(0)) if f.signed else False
         if f.signed:
@@ -1386,7 +1410,7 @@ class Interp:
                 if not f.view and not ref.mod:
                     cell = self.p.cells[cell_name(f, index)]
                     return self.content(cell, env[cell.name])
-                if f.usage != "DISPLAY":
+                if f.usage == "COMP-3":
                     raise Unsupported(f"{f.usage} item {f.name} under REDEFINES")
                 at, n = self.window(ref, index, env)
                 whole = [None] * n
@@ -1416,7 +1440,7 @@ class Interp:
                     self.bytes_of(Cell(f, index), value)
                 changes = []
                 for cell, off in self.overlap(f.area, at, n):
-                    if cell.field.usage != "DISPLAY":
+                    if cell.field.usage == "COMP-3":
                         raise Unsupported(f"the bytes of {cell.field.usage} item {cell.name}")
                     if 0 <= off and off + cell.size <= n:
                         part = Txt(raw.t[off:off + cell.size],

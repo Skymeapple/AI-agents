@@ -5,6 +5,7 @@ import hashlib
 import json
 import random
 import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -197,6 +198,70 @@ def real(cache, folder):
         "not_readable": {k: why for k, (s, why) in cut.items() if not s}})
 
 
+WHOLE = ("CBACT02C", "CBACT03C", "CBCUS01C", "CBTRN01C")
+DATA = {"CARDFILE": "carddata", "XREFFILE": "cardxref", "CUSTFILE": "custdata",
+        "DALYTRAN": "dailytran", "ACCTFILE": "acctdata", "TRANFILE": "dailytran"}
+
+
+def whole(cache, folder, n=60):
+    """Whole programs: prove every paragraph, put the Java together, run both on files."""
+    from . import slicer, whole as w
+    app, llm, out = Path(folder) / "app", loop.LLM(cache), {}
+    cut = {p: w.slices(slicer.Source((app / f"cbl/{p}.cbl").read_text(), [app / "cpy"], True))
+           for p in WHOLE}
+    jobs = [(p, s) for p in WHOLE for s in cut[p]]
+    res = loop.batch(llm, [(s.prog, {}) for _, s in jobs])
+    for p in WHOLE:
+        mine = {s.name: r for (q, s), r in zip(jobs, res) if q == p}
+        out[p] = {"paragraphs": {k: [a["status"] for a in r] for k, r in mine.items()},
+                  "proved": all(r[-1]["status"] == "proved" for r in mine.values())}
+        print(p, out[p], flush=True)
+        if not out[p]["proved"]:
+            continue
+        path = app / f"cbl/{p}.cbl"
+        java = w.assemble(path.read_text(), [app / "cpy"],
+                          {k: r[-1]["source"] for k, r in mine.items()})
+        with tempfile.TemporaryDirectory() as d:
+            bench = w.Bench(d, path, [app / "cpy"], java)
+            cases = _file_cases(bench.files, app / "data/ASCII", n)
+            with ThreadPoolExecutor(4) as ex:
+                got = list(ex.map(bench.run, cases))
+        out[p] |= {"runs": len(got), "differ": sum(a != b for a, b in got),
+                   "lines_shown": sum(a[1].count(b"\n") for a, _ in got),
+                   "exit_codes": {str(c): sum(a[0] == c for a, _ in got)
+                                  for c in sorted({a[0] for a, _ in got})}}
+        print({k: v for k, v in out[p].items() if k != "paragraphs"}, flush=True)
+        for c, (a, b) in zip(cases, got):
+            if a != b:
+                print({k: v and len(v) for k, v in c.items()}, a[0], b[0], a[1][-300:], b[1][-300:])
+                break
+    save("whole", {"model": llm.model, "usd": round(sum(a["usd"] for r in res for a in r), 4),
+                   "programs": out})
+
+
+def _file_cases(files, folder, n):
+    """The sample files, each file missing, each empty, then random changes."""
+    full = {f: [x for x in (folder / f"{DATA[f]}.txt").read_text("latin-1").split("\n") if x]
+            for f in files}
+    cases = [full, *({**full, f: x} for f in files for x in (None, []))]
+    rng = random.Random(5)
+    while len(cases) < n:
+        case = {}
+        for f, rows in full.items():
+            size, at, key = files[f]
+            rows = rng.sample(rows, rng.randint(0, len(rows)))
+            for i in range(len(rows)):  # other bytes, but not in a key or a number
+                if at is None and rng.random() < .2:  # a card number nobody has
+                    rows[i] = rows[i][:262] + f"{rng.randrange(10 ** 16):016d}" + rows[i][278:]
+                if f in ("CARDFILE", "CUSTFILE") and rng.random() < .2:
+                    j = rng.randrange(40, size)
+                    c = chr(rng.choice((0, 9, 32, 65, 127, 200, 255)))
+                    rows[i] = (rows[i].ljust(size))[:j] + c + rows[i].ljust(size)[j + 1:]
+            case[f] = None if rng.random() < .05 else rows
+        cases.append(case)
+    return cases
+
+
 if __name__ == "__main__":
     step, cache = sys.argv[1], Path(sys.argv[2] if len(sys.argv) > 2 else ".provelift-cache")
     if step == "learn":
@@ -207,3 +272,5 @@ if __name__ == "__main__":
         audit()
     elif step == "real":
         real(cache, sys.argv[3])
+    elif step == "whole":
+        whole(cache, sys.argv[3])

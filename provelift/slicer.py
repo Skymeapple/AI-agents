@@ -25,7 +25,11 @@ from .cobol import VERBS, Unsupported
 _QUOTED = re.compile(r""""[^"]*"|'[^']*'""")
 _OUTSIDE = ("ACCEPT", "CALL", "CANCEL", "CLOSE", "DELETE", "EXEC", "MERGE", "OPEN", "READ",
             "RELEASE", "RETURN", "REWRITE", "SORT", "START", "STOP", "UNLOCK", "WRITE")
-_STEP = re.compile(r"(?<![\w-])(" + "|".join(_OUTSIDE) + r")(?![\w-])", re.I)
+
+def _verbs(*verbs):
+    return re.compile(r"(?<![\w-])(" + "|".join(verbs) + r")(?![\w-])", re.I)
+
+
 _PHRASE = re.compile(r"(?<![\w-])(NOT\s+)?((?:AT\s+)?END(?:-OF-PAGE)?|(?:AT\s+)?EOP|INVALID(?:\s+KEY)?"
                      r"|(?:ON\s+)?(?:EXCEPTION|OVERFLOW))(?![\w-])", re.I)
 _NEST = re.compile(r"(?<![\w-])(IF|EVALUATE|ELSE|WHEN|END-[A-Z]+|PERFORM(?=\s+(?:UNTIL|VARYING|WITH"
@@ -90,10 +94,16 @@ def _blank(text):
     return _QUOTED.sub(lambda m: '"' + " " * (len(m[0]) - 2) + '"', text)
 
 
+_STEP = _verbs(*_OUTSIDE)
+
+
 class Source:
     """A program cut into paragraphs and data records."""
 
-    def __init__(self, source: str, folders=()):
+    def __init__(self, source: str, folders=(), display=False):
+        """With display, each DISPLAY is an outside step: what it shows then has
+        to be the same, too. Otherwise a slice ignores it."""
+        self.outside = _verbs(*_OUTSIDE, *(["DISPLAY"] if display else []))
         text = free(source)
         text = _RESP.sub(r"DFHRESP-\1", text)
         parts = re.split(r"\bPROCEDURE\s+DIVISION\b[^.]*\.", text, maxsplit=1, flags=re.I)
@@ -166,7 +176,7 @@ class Source:
         if not using:
             raise Unsupported("touches no data")
         link, using = "\n".join(link), "\n    ".join(using)
-        note = "".join(f"*> OUTSIDE-STEP {i}: {s}\n" for i, s in enumerate(self.steps, 1))
+        note = "".join(f"*> OUTSIDE-STEP {i}: {s[:60]}\n" for i, s in enumerate(self.steps, 1))
         name = re.sub(r"[^A-Z0-9]", "", self.name)[:6] + "SL"
         start = "    MOVE 0 TO OUTSIDE-STEP\n" if self.steps else ""
         if self.result:
@@ -183,7 +193,7 @@ class Source:
 
     def _step(self, what):
         """The number of an outside step."""
-        what = " ".join(what.split())[:60]
+        what = " ".join(what.split())
         if not (what in self.steps and what.startswith("PERFORM ")):
             self.steps.append(what)
         return self.steps.index(what) + 1 if what.startswith("PERFORM ") else len(self.steps)
@@ -195,7 +205,7 @@ class Source:
     def _outside(self, name, seen=()):
         """Whether the paragraph, or one it performs, reaches outside."""
         text = _blank(self.paras[name])
-        return bool(_STEP.search(text)) or any(
+        return bool(self.outside.search(text)) or any(
             self._outside(n, (*seen, name))
             for m in _PERFORM.finditer(text) if m[1].upper() in self.paras
             for n in self._span(m[1].upper(), (m[2] or m[1]).upper())
@@ -239,7 +249,7 @@ class Source:
     def _split(self, text):
         """text with each outside statement made a step."""
         plain, out, at = _blank(text), [], 0
-        while m := _STEP.search(plain, at):
+        while m := self.outside.search(plain, at):
             verb, rest = m[1].upper(), plain[m.end():]
             out.append(text[at:m.start()])
             if verb == "STOP":
@@ -270,8 +280,7 @@ class Source:
         found = [x.start() for x in (_NEXT.search(plain, at), _PHRASE.search(plain, at)) if x]
         return min(found, default=len(plain))
 
-    @staticmethod
-    def _phrases(plain, text, at, verb):
+    def _phrases(self, plain, text, at, verb):
         """(what to do in the exceptional case, otherwise, end of the statement)"""
         parts, kinds = {True: "", False: ""}, set()
         end = re.compile(rf"\s*END-{verb}(?![\w-])", re.I)
@@ -324,6 +333,7 @@ class Source:
                 keep.add(it)
                 base = it.clauses.get("REDEFINES")
                 if base:
+                    whole(it)  # without its other parts it would lie elsewhere
                     for s in (it.parent.children if it.parent else self.roots):
                         if s.name == base:
                             whole(s)

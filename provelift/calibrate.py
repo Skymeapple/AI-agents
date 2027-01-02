@@ -366,7 +366,9 @@ def random_java_text(rng: random.Random) -> str:
         if x < .55:
             return f"r.v[{idx()}] = r.v[{idx()}].add(r.n).remainder(new BigDecimal(1000));"
         if x < .65:
-            return 'if (r.s.matches("[0-9]*")) { r.n = new BigDecimal(r.s); }'
+            return rng.choice((
+                'if (r.s.matches("[0-9]*")) { r.n = new BigDecimal(r.s); }',
+                f"r.n = new BigDecimal(r.s.charAt({rng.randrange(4)}) * 9 + 1);"))
         if d > 1:
             return "r.n = r.v[i];"
         if x < .85:

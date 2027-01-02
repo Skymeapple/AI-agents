@@ -107,3 +107,7 @@ No verdict moved between proved and refuted.
 
 Outside steps were added after that. Checked once more with that version, all 156
 proofs and all 170 refutations stand.
+
+Text inputs then became all 256 byte values instead of printable ASCII, LOW-VALUE
+and HIGH-VALUE, and the prompt says so. Checked again with that version, all 156
+proofs and all 170 refutations stand.

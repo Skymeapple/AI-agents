@@ -96,6 +96,11 @@ def num(n: int, s: int = 0) -> Val:
     return Val(n, s, n, n)
 
 
+def upto(t, hi) -> Val:
+    """A whole number t that is known to lie in 0..hi."""
+    return num(t) if isinstance(t, int) else Val(t, 0, 0, hi)
+
+
 def parse_num(text: str) -> Val:
     whole, _, frac = text.partition(".")
     neg = whole.startswith("-")

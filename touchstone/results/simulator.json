@@ -1,0 +1,77 @@
+{
+ "faults": {
+  "correct": {
+   "conservation": true,
+   "order": true,
+   "closed_form": true,
+   "snapshot_of_good": true,
+   "snapshot_of_bad": false
+  },
+  "euler": {
+   "conservation": false,
+   "order": false,
+   "closed_form": false,
+   "snapshot_of_good": false,
+   "snapshot_of_bad": false
+  },
+  "stiffness_2pct": {
+   "conservation": false,
+   "order": true,
+   "closed_form": false,
+   "snapshot_of_good": false,
+   "snapshot_of_bad": true
+  },
+  "damping_sign": {
+   "conservation": true,
+   "order": false,
+   "closed_form": false,
+   "snapshot_of_good": false,
+   "snapshot_of_bad": false
+  },
+  "no_damping": {
+   "conservation": true,
+   "order": true,
+   "closed_form": false,
+   "snapshot_of_good": false,
+   "snapshot_of_bad": false
+  },
+  "step_coupled_damping": {
+   "conservation": false,
+   "order": false,
+   "closed_form": false,
+   "snapshot_of_good": false,
+   "snapshot_of_bad": false
+  },
+  "extra_step": {
+   "conservation": true,
+   "order": false,
+   "closed_form": false,
+   "snapshot_of_good": false,
+   "snapshot_of_bad": false
+  },
+  "quadratic_damping": {
+   "conservation": true,
+   "order": true,
+   "closed_form": false,
+   "snapshot_of_good": false,
+   "snapshot_of_bad": false
+  },
+  "rk4_weight": {
+   "conservation": false,
+   "order": false,
+   "closed_form": false,
+   "snapshot_of_good": false,
+   "snapshot_of_bad": false
+  }
+ },
+ "design_search": {
+  "designs": 80,
+  "chosen_k": 40.0,
+  "claimed_gain": 6936329.7480150135,
+  "true_gain": 0.22518129531431913,
+  "step_halving_accepts_euler": 0,
+  "step_halving_accepts_rk4": 80,
+  "step_halving_accepts_rk4_fine": 80,
+  "max_true_gain": 0.25354576048781463
+ }
+}

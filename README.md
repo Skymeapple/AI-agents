@@ -478,6 +478,7 @@ worldsim/
   params.yaml            couplings, lever effects and scenarios, graded by provenance
 data/world/              observed series, manifest, cited report figures, results
 airadar/                 self-tuning radar for the fastest-growing AI apps
+touchstone/              tests verifiers: equivalence suite, anti-cheat grader, simulator checks
 cosmos/                  data and simulations for ten open problems in cosmology
 open-problems-sim/       numerical experiments for ten open mathematical problems
 aisci-verifiers/         verifier suite and autonomous-science prototypes
@@ -592,3 +593,27 @@ runbook).
 4. **Opportunities are heuristics.** "Fast and uncrowded" or "open source ahead
    of product" are patterns in the radar's own table, graded `assumed`. They
    generate research questions; the agent's analysis is where they are tested.
+
+
+# touchstone: testing the verifiers
+
+Measures how often a check accepts something wrong. Eleven small integer tasks
+have finite domains, so the truth is enumerated and never judged.
+
+```bash
+python -m touchstone.cli grade midpoint my_solution.py  # anti-cheat grading of one file
+python -m touchstone.cli run      # rerun the experiments (about a minute)
+python -m touchstone.cli audit    # mutation-test sciscout's own tests (about two minutes)
+python -m touchstone.cli build    # rebuild the equivalence suite
+```
+
+- `suite.json`: 41 inputs distilled from faulty programs. They miss 3 of 432 new
+  faults of the kinds they were built from, but 52 of 176 when a whole kind of
+  fault is held out. Coverage of fault kinds matters more than size.
+- `grader.py`: five cumulative defences against seven attacks. The published
+  suite can be memorised, so the last defence draws inputs at grading time. The
+  source allowlist suits pure functions only; it is not a sandbox for agents.
+- `simulator.py`: conservation and convergence checks find wrong numerics, not
+  wrong physics.
+
+The study is in `reports/Verification as the scarce asset.md` (Chinese).

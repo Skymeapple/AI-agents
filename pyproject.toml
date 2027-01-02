@@ -25,13 +25,14 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["sciscout*", "autoscout*", "airadar*", "cosmos*", "worldsim*"]
+include = ["sciscout*", "autoscout*", "airadar*", "cosmos*", "worldsim*", "touchstone*"]
 
 [tool.setuptools.package-data]
 sciscout = ["priors/*.yaml"]
 autoscout = ["agenda.yaml"]
 cosmos = ["data/*"]
 worldsim = ["*.yaml"]
+touchstone = ["suite.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

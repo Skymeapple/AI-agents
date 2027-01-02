@@ -3,6 +3,8 @@
 Is the standard genetic code extreme in the **tail** of its substitution-damage
 distribution once you control for how extreme it is on the **mean**?
 
+Short answer: the question has no metric-free answer. See the note.
+
 Write-up and caveats: `../../research_notes/genetic_code_tail_vs_mean.md`.
 Prediction and pass/fail criteria, fixed before any result: `PREREGISTRATION.md`.
 Question ledger for the big-question-engine run that produced this:
@@ -13,6 +15,8 @@ deliberately **not** added to this project's dependencies.
 
 ```bash
 pip install biopython numpy aaindex
+python3 -I tailfamily.py 10000000    # the tail-measure family, ~5 min
+python3 -I tailfamily.py 10000000 sq # same under MS0
 python3 -I aaindex_sweep.py 200000   # polar requirement + all 548 scales, ~20 min
 python3 -I polar_deep.py 10000000    # conditional test on polar requirement, ~7 min
 python3 -I polar_deep.py 10000000 sq # same, MS0 as Haig & Hurst
@@ -35,6 +39,7 @@ python3 -I robust_jack.py 20   # localisation across rulers, ~4 min
 | `aaindex_sweep.py` | Woese polar requirement + a sweep over all 548 usable published AAindex1 scales |
 | `polar_deep.py` | two-pass conditional test on polar requirement at N=1e7, where the band is too sparse at 2e5 |
 | `variants.py` | the 27 natural codes, against the (refuted) late-addition reading |
+| `tailfamily.py` | CVaR / quantile / gmax / cmax family; this is what overturned the headline |
 | `out/` | archived stdout of the runs reported in the note |
 
 Every input carries provenance; see the module docstring of `gcode.py`. PAM,

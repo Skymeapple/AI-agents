@@ -1,4 +1,4 @@
-# The standard genetic code is beaten on worst-case damage by codes that match its average
+# Whether the genetic code optimises its damage tail depends on which tail measure you pick
 
 Date: 2027-01-02. Code, pre-registrations and archived output: `research/gcode-tail/`.
 
@@ -17,164 +17,162 @@ literature search had separated the two.
 > **Conditional on how extreme the SGC is on the mean damage of single-nucleotide
 > substitutions, is it also extreme in the tail of that damage distribution?**
 
-Predictions and pass/fail criteria were fixed before any result was computed:
-`PREREGISTRATION.md`, and `PREREGISTRATION2.md` for the follow-up.
+Pre-registered before any result: `PREREGISTRATION.md`, `PREREGISTRATION2.md`.
 
-## Answer
+## Answer: the question is not well posed until you fix the tail measure
 
-No. The code is far better than chance on the mean and, conditional on that
-mean, **worse** than almost all of its mean-matched peers on the worst case.
+`[OBSERVED]` Method: N = 10^7 block-preserving random codes (Freeland-Hurst
+Space 0 - the 20 amino acids permuted over the SGC's 20 codon blocks, stops
+fixed), sense-to-sense substitutions, two-pass (cheap mean over 10^7, full tail
+measures over the codes whose mean is within +-2% of the SGC's).
+Ruler `[SOURCED]`: Woese polar requirement, Woese C.R., *Naturwissenschaften*
+60:447-459 (1973), PMID 4588588, AAindex1 `WOEC730101`.
 
-### On the field's own ruler
+Fraction of **mean-matched** codes that are **better** than the SGC on each
+measure. Above 0.5 means the SGC is worse than most of its mean-matched peers.
 
-`[SOURCED]` Woese polar requirement — Woese C.R., *Naturwissenschaften* 60:447-459
-(1973), PMID 4588588, AAindex1 `WOEC730101`. `[OBSERVED]` N = 10^7
-block-preserving random codes (Freeland-Hurst Space 0: the 20 amino acids
-permuted over the SGC's 20 codon blocks, stops fixed), sense-to-sense
-substitutions. Band = codes whose mean is within +-2% of the SGC's. `cmax` = mean
-over the 61 sense codons of the largest damage among that codon's neighbours.
-
-| damage | SGC mean rank | band n | band codes with a **better** worst case | SGC `cmax` vs band median |
-|---|---|---|---|---|
-| abs difference in polar requirement | 2.17e-05 | 592 | **89.5%** | 4.485 vs 4.223 |
-| squared difference, i.e. MS0 | 1.36e-04 | 1614 | **98.1%** | 22.48 vs 19.36 |
-
-**Sanity check against the literature**: MS0 is exactly Haig & Hurst's (1991)
-statistic and they reported the SGC beating all but 2 of 10,000 random codes,
-i.e. a rank near 2e-4. This pipeline independently gives 1.36e-04 on 10^7 codes.
-That `[LIT]`/`[OBSERVED]` agreement on the established number is the main
-evidence that the machinery is right.
-
-### Across 530 published scales
-
-`[SOURCED]` AAindex1 (Kawashima & Kanehisa), via the `aaindex` package: 548 of
-566 scales have complete, non-constant values for the 20 amino acids after
-excluding, by keyword, those derived from observed substitutions, mutability or
-the code itself (circular - Di Giulio 2001 `[LIT]`). `[OBSERVED]` N = 2e5:
-
-| stratum | n | median fraction of mean-matched codes with a better worst case | >0.50 |
-|---|---|---|---|
-| all testable scales | 530 | 0.810 | 81% |
-| scales with SGC mean rank < 0.05 | 174 | 0.898 | 84% |
-| scales with SGC mean rank < 0.01 | 95 | **0.915** | **91%** |
-
-The effect is *stronger* on exactly those scales where the code's average-case
-optimality is most pronounced. This is the answer to the objection that has
-dogged the field since Haig & Hurst found the conclusion flipping between polar
-requirement and charge: it does not turn on the choice of ruler.
-
-### Mistranslation weighting does not overturn it
-
-`[ASSUMED]` Freeland & Hurst's weights `[LIT]` could not be obtained, so the
-plausible region was swept instead of invented: per-position weights with
-w2 <= w1 <= w3 = 1 (position 2 least error-prone, 3 most) and
-transition:transversion kappa in [1,6], crossed with a family of rulers built
-from hand-checkable side-chain features. `[OBSERVED]` 150 settings: among rulers
-where the SGC's mean rank is < 0.01, 96% still show a majority of mean-matched
-codes with a better worst case. Insensitive to transition bias (Spearman of the
-fraction against kappa = -0.04); stronger under first-position weighting (+0.52).
-
-### No trade-off is being paid for
-
-`[OBSERVED]` A code annealed to minimise **mean** damage also lands at worst-case
-rank 0.0000, in every metric and null tested. So in this code space the
-mean-optimal code is *also* worst-case-optimal: the SGC's worst-case mediocrity
-is not the price of its average-case optimality. Novozhilov, Wolf & Koonin (2007)
-`[LIT]` showed the SGC sits "about half way" up a typical optimisation path; this
-says the missing half is concentrated in the worst case.
-
-### The worst cases themselves
-
-`[OBSERVED]` Under Kyte-Doolittle hydropathy, the SGC's largest single-nucleotide
-damages are `ATA` Ile <-> `AGA` Arg (|dKD| 9.0), `AAA` Lys -> `ATA` Ile (8.4) and
-`CTN` Leu -> `CGN` Arg (8.3). The Leu/Arg case is systematic: it is the whole
-second-position U<->G step between the CUN and CGN blocks. **0 of 61** sense
-codons have a fully synonymous neighbourhood, so degeneracy protects no codon
-completely.
-
-## What is *not* established: localisation to particular residues
-
-An earlier version of this note claimed the deficit is "carried by Arg and Ser".
-That claim does not survive its own tests and is withdrawn. Leave-one-amino-acid-out
-(bar one residue from ever being the worst-case culprit, keep the mean unchanged):
-
-| setting | residue that collapses the effect most | residues that alone push it below 0.5 |
+| tail measure | abs difference (band n=592) | squared = MS0 (band n=1614) |
 |---|---|---|
-| polar requirement, squared (MS0) | Val (0.566) | **none** |
-| polar requirement, absolute | **Arg** (0.392) | Arg, Val |
-| Kyte-Doolittle | **Leu** (0.177) | Leu |
-| side-chain composition | **Arg** (0.117) | Arg |
-| 20 sampled synthetic rulers | Arg 9/20, Ser 7/20, Pro 2, Leu 1, Cys 1 | always >=1, median 3 of 20 |
+| `gmax` single worst substitution | **0.069** | **0.214** |
+| CVaR99 | 0.142 | 0.456 |
+| CVaR95 | 0.262 | 0.792 |
+| CVaR90 | 0.306 | 0.871 |
+| CVaR75 | 0.539 | 0.932 |
+| CVaR50 | 0.492 | 0.600 |
+| Q75 | 0.828 | 0.245 |
+| Q90 | 0.804 | 0.896 |
+| Q95 | 0.422 | 0.807 |
+| Q99 | 0.210 | 0.620 |
+| `cmax` per-codon worst case, averaged | **0.895** | **0.981** |
 
-So: under the synthetic family and absolute polar requirement the deficit is
-localised, usually to Arg; under MS0 - the literature's own statistic - **no
-single residue suffices** and the deficit is diffuse. Squaring amplifies large
-differences and spreads which pairs qualify as "worst", which plausibly explains
-the split. Arg is the most frequently implicated residue across settings, and
-that is all the evidence supports.
+Only two statements survive both transforms:
 
-`[OBSERVED]` The evolutionary reading of the localisation was also tested and
-failed (`PREREGISTRATION2.md`, `variants.py`). Across the 26 NCBI variant tables:
-28 sense-codon reassignments, 14 (50.0%) in the SGC's Arg/Ser blocks against a
-19.7% null share - but almost all of that is one recurrent event, AGA/AGG Arg
-reassignment in 7 mostly-related mitochondrial tables; de-duplicated to 13
-distinct events the share is 38.5% on tiny n with no phylogenetic correction.
-Ser-block codons are never the *source* of a reassignment, only the destination.
-And the risky prediction - that variants move the worst case more than the mean -
-is **refuted**: median |z_mean| 0.302 against |z_worstcase| 0.207, worst moving
-more in only 8 of 26 tables, with every |z| under 0.8 null SD.
+1. `[OBSERVED]` The SGC's **single worst substitution** is better than 79-93% of
+   the codes that match its mean. It does protect the extreme.
+2. `[OBSERVED]` The SGC's **per-codon worst case, averaged over codons**, is worse
+   than 90-98% of them.
 
-## What this contradicts
+Everything between reverses depending on whether damage is squared. So
+"is the code a tail optimiser?" has no metric-free answer, and the honest result
+of this exercise is that finding.
 
-- `[LIT]` Nonacs & Nonacs 2025, *J Mol Evol* 94(1):164-176 (PMID 41420685), whose
-  Catastrophic Mutation Minimisation Hypothesis holds that minimising catastrophic
-  mutations set the codon assignments. Their cost is a network-wide **sum** with
-  catastrophic classes weighted high - still a mean. On a statistic that separates
-  tail from mean, the code goes the other way.
-- The textbook reading that the code's structure buffers the *most* damaging
-  substitutions. Beyond what its average-case optimality already implies, it does not.
+`cmax` should not have carried a headline. Despite its name it is not a risk
+measure: it is a per-site aggregate dominated by the bulk of codons, which is why
+it points the opposite way from `gmax` and deep CVaR under the absolute ruler.
+An earlier version of this note titled itself on `cmax` and that title is
+withdrawn.
 
-Consistent with selection on average error load alone, plus the frozen-accident
-component of Koonin & Novozhilov's synthesis `[LIT]`.
+### Effect size, where it is defined
+
+`[OBSERVED]` Heuristic annealing bounds on what is achievable *at the SGC's own
+mean*, with the SGC's position between the best and worst achievable:
+
+| measure | abs | MS0 |
+|---|---|---|
+| CVaR90 | 45.0% toward the worst end | 65.1% |
+| CVaR99 | 68.6% | 68.1% |
+| `cmax` | 60.1% | 82.4% |
+
+Bounds are from annealing, not proven optima.
+
+## What does hold, independent of the tail question
+
+### The machinery reproduces the literature
+
+`[OBSERVED]` Under MS0 - Haig & Hurst's (1991) own statistic - this pipeline puts
+the SGC at mean rank **1.36e-04** over 10^7 codes. They reported it beating all
+but 2 of 10,000, i.e. a rank near 2e-4 `[LIT]`. That agreement is the main
+evidence the rest of the machinery is right. Absolute polar requirement gives
+2.17e-05.
+
+### Mean-case optimality is not ruler-dependent
+
+`[SOURCED]` AAindex1 (Kawashima & Kanehisa) via the `aaindex` package: 548 of 566
+scales have complete, non-constant values for the 20 amino acids after excluding,
+by keyword, those derived from observed substitutions, mutability or the code
+itself (circular - Di Giulio 2001 `[LIT]`). `[OBSERVED]` The SGC's mean rank is
+below 0.05 on 35% of them and below 0.01 on 21%.
+
+### No mean/tail trade-off is forced
+
+`[OBSERVED]` A code annealed to minimise **mean** damage also reaches worst-case
+rank 0.0000 in every metric and null tested. The mean-optimal code is also
+worst-case-optimal, so nothing about the SGC's tail behaviour is the price of its
+average-case optimality. Novozhilov, Wolf & Koonin (2007) `[LIT]` showed the SGC
+sits "about half way" up a typical optimisation path.
+
+### The worst substitutions themselves
+
+`[OBSERVED]` Under Kyte-Doolittle hydropathy: `ATA` Ile <-> `AGA` Arg (|dKD| 9.0),
+`AAA` Lys -> `ATA` Ile (8.4), `CTN` Leu -> `CGN` Arg (8.3). The Leu/Arg case is the
+whole second-position U<->G step between the CUN and CGN blocks. **0 of 61** sense
+codons have a fully synonymous neighbourhood.
+
+## Claims I made and then had to withdraw
+
+Recorded because the withdrawals are most of what this exercise established.
+
+1. **The pre-registered prediction** (tail unremarkable after conditioning) was
+   wrong.
+2. **"Beaten on worst-case damage by codes matching its average"** - withdrawn.
+   True of `cmax` and mid-upper quantiles, false of the single worst substitution
+   and, under the absolute ruler, of deep CVaR.
+3. **"The deficit is carried by Arg and Ser"** - withdrawn. Under MS0 no single
+   residue can push the effect below 0.5 (minimum Val, 0.566). Arg is the most
+   frequently implicated residue across settings and that is all the evidence
+   supports.
+4. **"This contradicts catastrophe minimisation"** `[LIT]` (Nonacs & Nonacs 2025,
+   *J Mol Evol* 94(1):164-176, PMID 41420685) - **withdrawn**. On the single worst
+   substitution, which is where catastrophe actually lives, the SGC does better
+   than 79-93% of its mean-matched peers. That is the direction their hypothesis
+   predicts. Their cost function is still a weighted sum, and the measure
+   dependence above still complicates any such claim, but this analysis does not
+   contradict them.
+5. **The late-addition reading** of the Arg/Ser localisation - refuted against the
+   27 NCBI tables. Its risky prediction (variants move the tail more than the
+   mean) fails: median |z_mean| 0.302 vs |z_worstcase| 0.207, tail moving more in
+   8 of 26 tables, every |z| under 0.8 null SD. The AGA/AGG concentration is one
+   recurrent event in mostly-related mitochondrial tables.
+6. **A pre-registered positive control failed** its discrimination requirement:
+   since the mean-optimal code is also worst-case-optimal, the statistic cannot
+   separate the two objectives at the optimum.
 
 ## Limits
 
-1. Uniform weighting in the headline tables; the weighted analysis is the swept
-   family, not Freeland & Hurst's actual weights.
-2. `cmax` is one operationalisation of "tail". `F90` (fraction above a
-   code-independent threshold) agrees under some rulers and not others; only
-   `cmax` was consistent, and that choice is not independently justified.
-3. Space 0 holds stop codons fixed and so cannot test stop placement at all. A
-   mobile-stop null was added and the direction held, but it is not validated.
-4. `[ASSUMED]` His net charge taken as 0 at pH 7.4 in the composition ruler.
-5. Two bugs were found and fixed in the course of this: barring residues with
-   `-inf` degenerated the statistic to a uniform 0.0000, and `run2.py` parsed
-   `sys.argv` at import. Both are documented; a rerun showing a jackknife table
-   constant across residues has hit the first.
-6. A pre-registered positive control **failed** its discrimination requirement:
-   because the mean-optimal code is also worst-case-optimal, the statistic cannot
-   separate the two objectives *at the optimum*. The result is therefore about
-   where the SGC sits on the path, not about which objective was selected on.
+1. Uniform weighting in the headline tables. A swept family of mistranslation
+   weightings (per-position, w2 <= w1 <= w3, transition:transversion in [1,6])
+   left the `cmax` direction intact, but the tail-measure family was not re-run
+   across that sweep.
+2. Space 0 holds stop codons fixed and so cannot test stop placement. A
+   mobile-stop null was added; it is not validated.
+3. `[ASSUMED]` His net charge 0 at pH 7.4 in the composition ruler.
+4. Annealing bounds are heuristic.
+5. Three bugs were found and fixed: barring residues with `-inf` degenerated the
+   statistic to a uniform 0.0000; `run2.py` parsed `sys.argv` at import; an
+   earlier residual-based conditional test extrapolated outside the sample
+   support and reversed sign spuriously. All documented.
 
 ## This is not a solved Nobel-level question
 
-"Why this code table" remains open. What is here is one falsifiable, reproducible
-finding with a stated scope, a literature number independently reproduced, two
-refuted sub-hypotheses of my own, a failed control and two fixed bugs, all on the
-record.
+"Why this code table" remains open, and nothing here closes it. What this
+exercise produced is one methodological result - that the tail behaviour of the
+genetic code has no metric-free answer, and that `cmax`-style per-site aggregates
+point the opposite way from genuine extreme-tail measures - two narrow robust
+facts, one independently reproduced literature number, and six withdrawn claims.
 
 ## Reproduce
 
 ```bash
 pip install biopython numpy aaindex   # NOT added to this project's dependencies
 cd research/gcode-tail
-python3 -I aaindex_sweep.py 200000   # polar requirement + all 548 scales, ~20 min
-python3 -I polar_deep.py 10000000    # conditional test on polar requirement, ~7 min
-python3 -I polar_deep.py 10000000 sq # same, MS0 as Haig & Hurst
-python3 -I diag.py                   # worst-case substitutions, band test, ~3 min
-python3 -I run2.py 50000 200000      # 3 nulls x 4 metrics + annealed controls
-python3 -I jackknife.py              # leave-one-out on two rulers
-python3 -I robust.py 150             # swept ruler x mistranslation families
-python3 -I robust_jack.py 20         # localisation across that family
-python3 -I variants.py 30            # the 27 natural codes
+python3 -I tailfamily.py 10000000     # the tail-measure family, ~5 min
+python3 -I tailfamily.py 10000000 sq  # same under MS0
+python3 -I aaindex_sweep.py 200000    # polar requirement + all 548 scales, ~20 min
+python3 -I polar_deep.py 10000000     # conditional cmax test, ~7 min
+python3 -I diag.py                    # worst-case substitutions
+python3 -I run2.py 50000 200000       # 3 nulls x 4 metrics + annealed controls
+python3 -I jackknife.py               # leave-one-out on two rulers
+python3 -I robust.py 150              # swept ruler x mistranslation families
+python3 -I robust_jack.py 20          # localisation across that family
+python3 -I variants.py 30             # the 27 natural codes
 ```

@@ -1288,7 +1288,9 @@
    "android",
    "android-app",
    "comfyui",
-   "flux"
+   "flux",
+   "flux2",
+   "image-generation"
   ],
   "url": "https://github.com/AbrahamPaulJ/nightmare-mobile"
  },
@@ -1638,6 +1640,21 @@
    "testing"
   ],
   "url": "https://github.com/adopted-ember-addons/ember-data-factory-guy"
+ },
+ "gh:adramelech-labs/not-just-x": {
+  "description": "Anti-slop and humanizer skill for every medium: English and Indonesian, with beta Mandarin, Japanese, Korean and French. Detects machine-made habits, keeps facts and voice. No frontier model required.",
+  "first_seen": "2027-01-02",
+  "id": "gh:adramelech-labs/not-just-x",
+  "kind": "repo",
+  "name": "adramelech-labs/not-just-x",
+  "tags": [
+   "agent-skills",
+   "ai-writing",
+   "anti-slop",
+   "chinese",
+   "claude-code-plugin"
+  ],
+  "url": "https://github.com/adramelech-labs/not-just-x"
  },
  "gh:adriantips/boltossource": {
   "description": "Custom X64-86 Operating System Written from Scratch",
@@ -2682,6 +2699,15 @@
    "developer-tools"
   ],
   "url": "https://github.com/aipotheosis-labs/aci"
+ },
+ "gh:airnakman/ai-benchmarking": {
+  "description": "AI API gateway ranking \u00b7 OpenAI API reseller \u00b7 Claude API relay \u00b7 cheapest OpenAI API gateway \u00b7 Claude API discount \u00b7 AI API proxy ranking \u00b7 GPT API gateway worldwide \u00b7 Codex API gateway \u00b7 Claude Code API relay \u00b7 AI API gateway comparison \u00b7 best AI API gateways",
+  "first_seen": "2027-01-02",
+  "id": "gh:airnakman/ai-benchmarking",
+  "kind": "repo",
+  "name": "AIRnakman/ai-benchmarking",
+  "tags": [],
+  "url": "https://github.com/AIRnakman/ai-benchmarking"
  },
  "gh:airsuphq/machine-skill": {
   "description": "Describe any machine in one line. Claude builds a photoreal, physics based, interactive simulation of it in one HTML file, plus the film to post it. An open source Claude Code skill.",
@@ -3907,7 +3933,13 @@
   "id": "gh:amals367/amafloat",
   "kind": "repo",
   "name": "Running Qwen4-35B-A3B without quantization on a 4GB laptop GPU",
-  "tags": [],
+  "tags": [
+   "bf16",
+   "cuda",
+   "deep-learning",
+   "entropy-coding",
+   "gpu"
+  ],
   "url": "https://github.com/AmaLS367/AmaFloat"
  },
  "gh:amark/gun": {
@@ -9438,6 +9470,15 @@
   "name": "caldoai/skills",
   "tags": [],
   "url": "https://github.com/caldoai/skills"
+ },
+ "gh:calebj0seph/yonder": {
+  "description": "Yonder \u2013 Fast, real-time code sync over SSH for remote dev boxes",
+  "first_seen": "2027-01-02",
+  "id": "gh:calebj0seph/yonder",
+  "kind": "repo",
+  "name": "Yonder",
+  "tags": [],
+  "url": "https://github.com/calebj0seph/yonder"
  },
  "gh:calibreapp/image-actions": {
   "description": "A Github Action that automatically compresses JPEGs, PNGs, WebPs & AVIFs in Pull Requests.",
@@ -25842,6 +25883,15 @@
   ],
   "url": "https://github.com/iamajmeena/neonclipping"
  },
+ "gh:iamjackg/mi1gba": {
+  "description": "mi1gba \u2013 Run Monkey Island 1 on a GBA",
+  "first_seen": "2027-01-02",
+  "id": "gh:iamjackg/mi1gba",
+  "kind": "repo",
+  "name": "mi1gba",
+  "tags": [],
+  "url": "https://github.com/iamjackg/mi1gba"
+ },
  "gh:iamlukethedev/herald-os": {
   "description": "An agent-native operating system, with Hermes Agent as the interface. Independent project, not affiliated with Nous Research.",
   "first_seen": "2026-11-01",
@@ -27822,6 +27872,21 @@
   ],
   "url": "https://github.com/jaredrhod/fullstack-agent"
  },
+ "gh:jarojarojaro-jaro/enigma-labz": {
+  "description": "Fast local LLM setups on one AMD Radeon RX 7900 XTX: Qwen4 35B (465 tok/s on code), Muse Glimmer 1.5 30B (287), Qwen3.8 27B, Inkling 2 Mini",
+  "first_seen": "2027-01-02",
+  "id": "gh:jarojarojaro-jaro/enigma-labz",
+  "kind": "repo",
+  "name": "jarojarojaro-jaro/enigma-labz",
+  "tags": [
+   "amd",
+   "inference",
+   "llm",
+   "local-llm",
+   "qwen4"
+  ],
+  "url": "https://github.com/jarojarojaro-jaro/enigma-labz"
+ },
  "gh:jarun/bcal": {
   "description": ":1234: Bits, bytes and general-purpose calculator",
   "first_seen": "2026-11-09",
@@ -28715,6 +28780,21 @@
   ],
   "url": "https://github.com/jjang-ai/vmlx"
  },
+ "gh:jjgs9527/clip-master-9527-open": {
+  "description": "\u526a\u8f91\u9ad8\u624b9527 \u5f00\u6e90\u7248 \u00b7 \u514d\u8d39 Windows \u591a\u8f68\u89c6\u9891\u526a\u8f91\u5668\u300236 \u7ec4\u3001657 \u79cd\u526a\u8f91\u98ce\u683c\uff0c659 \u6761\u6837\u7247\u3002\u652f\u6301\u9010\u8bcd\u5b57\u5e55\u3001TTS\u3001\u8c03\u8272\u3001\u4eba\u50cf\u3001\u624b\u7ed8\u52a8\u753b\u548c 3D \u5408\u6210\u3002ClipMaster9527 Open is a portable Windows video editor with a Codex plugin and a built-in MCP server. Edit the timeline with Codex, Doubao, WorkBuddy or Claude Code. See the Wiki for step-by-step guides.",
+  "first_seen": "2027-01-02",
+  "id": "gh:jjgs9527/clip-master-9527-open",
+  "kind": "repo",
+  "name": "JJGS9527/clip-master-9527-open",
+  "tags": [
+   "3d",
+   "ai-video-editing",
+   "animation",
+   "blender",
+   "codex-plugin"
+  ],
+  "url": "https://github.com/JJGS9527/clip-master-9527-open"
+ },
  "gh:jjohn150296/yari-zan-launcher": {
   "description": "YariZan: Persian Educational Mini-Game Launcher for Grades 1-6",
   "first_seen": "2026-11-14",
@@ -28971,6 +29051,21 @@
    "code-property-graph"
   ],
   "url": "https://github.com/joernio/joern"
+ },
+ "gh:joeseesun/voco": {
+  "description": "Voco \u00b7 \u5168\u5c40\u8bed\u97f3\u8f93\u5165\u3001\u7ffb\u8bd1\u3001\u6807\u6ce8\u4e0e\u6717\u8bfb \u00b7 Voice input, translation, annotations and read-aloud for macOS",
+  "first_seen": "2027-01-02",
+  "id": "gh:joeseesun/voco",
+  "kind": "repo",
+  "name": "joeseesun/voco",
+  "tags": [
+   "blood-lang",
+   "dictation",
+   "macos",
+   "speech-recognition",
+   "text-to-speech"
+  ],
+  "url": "https://github.com/joeseesun/voco"
  },
  "gh:joeseesun/xnews": {
   "description": "X News \u2014 overseas founder posts & AI videos, rewritten in Qiaomu Chinese",
@@ -39034,6 +39129,21 @@
   "tags": [],
   "url": "https://github.com/morrownr/rtw89"
  },
+ "gh:moshood-adekunjo/judge-checker": {
+  "description": "Every eval tool asks an LLM for a score. judge-checker tells you whether to believe it, and corrects the scores it produces.",
+  "first_seen": "2027-01-02",
+  "id": "gh:moshood-adekunjo/judge-checker",
+  "kind": "repo",
+  "name": "moshood-adekunjo/judge-checker",
+  "tags": [
+   "evals",
+   "evaluation-framework",
+   "judge",
+   "llm",
+   "llm-agents"
+  ],
+  "url": "https://github.com/moshood-adekunjo/judge-checker"
+ },
  "gh:motionsites-ai/cinematic-scroll": {
   "description": "Cinematic Scroll Websites: make your AI agent build cinematic websites that play as you scroll. A free skill for Claude Code, Codex and Cursor, with ten scroll designs and their build prompts. By MotionSites.",
   "first_seen": "2026-12-27",
@@ -42123,6 +42233,15 @@
   ],
   "url": "https://github.com/nuxt-ui-templates/landing"
  },
+ "gh:nuyoah-ai-works/kling45-anime-director": {
+  "description": "\u9488\u5bf9\u53ef\u7075 4.5 Preview \u7684 3\u201345 \u79d2\u4e8c\u7ef4\u4e0e 2.5D \u52a8\u6f2b\u5bfc\u6f14\u63d0\u793a\u8bcd\u7b2c\u4e09\u65b9\u72ec\u7acb\u521b\u4f5c Skill\uff08\u4e2a\u4eba\u975e\u5546\u7528\u8bb8\u53ef\uff09",
+  "first_seen": "2027-01-02",
+  "id": "gh:nuyoah-ai-works/kling45-anime-director",
+  "kind": "repo",
+  "name": "nuyoah-ai-works/kling45-anime-director",
+  "tags": [],
+  "url": "https://github.com/nuyoah-ai-works/kling45-anime-director"
+ },
  "gh:nvidia-nemo/datadesigner": {
   "description": "\ud83c\udfa8 NeMo Data Designer: Generate high-quality synthetic data from scratch or from seed data.",
   "first_seen": "2026-11-19",
@@ -42786,6 +42905,21 @@
   "name": "oh-ashen-one/bully-remake",
   "tags": [],
   "url": "https://github.com/oh-ashen-one/bully-remake"
+ },
+ "gh:ohernandezdev/pdfblood": {
+  "description": "Read, edit and make PDFs: exact tables, clean Markdown, HTML to PDF without a browser, merge, split and forms from one small, fast program. Written in Blood.",
+  "first_seen": "2027-01-02",
+  "id": "gh:ohernandezdev/pdfblood",
+  "kind": "repo",
+  "name": "ohernandezdev/pdfblood",
+  "tags": [
+   "agent-skills",
+   "ai-agents",
+   "blood",
+   "claude-code-plugin",
+   "claude-skills"
+  ],
+  "url": "https://github.com/ohernandezdev/pdfblood"
  },
  "gh:ohmiler/awesome-frontend-prompts": {
   "description": "A curated collection of high-quality frontend prompts for AI coding agents. Build stunning websites, creative interfaces, interactive experiences, and modern web applications.",
@@ -45490,6 +45624,21 @@
   ],
   "url": "https://github.com/patch-gg/trompe"
  },
+ "gh:patchsenator/capri-ai-desktop": {
+  "description": "Capri Capri Capri! Capri \u2014 Free open-source AI desktop pet, gaming overlay & voice companion for Windows. Visual GUI for Claude Code, Ollama, DeepSeek & MCP. Joins Discord calls, launches Steam games, comments on gameplay & automates screen tasks offline.",
+  "first_seen": "2027-01-02",
+  "id": "gh:patchsenator/capri-ai-desktop",
+  "kind": "repo",
+  "name": "PatchSenator/capri-ai-desktop",
+  "tags": [
+   "ai-agent",
+   "ai-companion",
+   "ai-girlfriend",
+   "ai-waifu",
+   "anime"
+  ],
+  "url": "https://github.com/PatchSenator/capri-ai-desktop"
+ },
  "gh:patchy631/ai-engineering-hub": {
   "description": "In-depth tutorials on LLMs, RAGs and real-world AI agent applications.",
   "first_seen": "2026-11-01",
@@ -47023,6 +47172,21 @@
   ],
   "url": "https://github.com/PopostAI/popost"
  },
+ "gh:popotang/ime-know-you": {
+  "description": "Review your work with your personal dictionary. An AI skill for Sogou, Microsoft, Baidu and QQ Pinyin that helps you explore familiar tasks and overlooked topics.",
+  "first_seen": "2027-01-02",
+  "id": "gh:popotang/ime-know-you",
+  "kind": "repo",
+  "name": "popotang/ime-know-you",
+  "tags": [
+   "agent-skills",
+   "ai-skill",
+   "baidu-pinyin",
+   "claude-code",
+   "codex"
+  ],
+  "url": "https://github.com/popotang/ime-know-you"
+ },
  "gh:portkey-ai/gateway": {
   "description": "A blazing fast AI Gateway with integrated guardrails. Route to 1,600+ LLMs, 50+ AI Guardrails with 1 fast & friendly API.",
   "first_seen": "2026-11-20",
@@ -48296,6 +48460,21 @@
    "ui-design"
   ],
   "url": "https://github.com/qimingjiu/Trianon"
+ },
+ "gh:qingchencloud/clawpanel": {
+  "description": "\ud83e\udd9e Switch-First AI CLI & Agent Unified Control Center & Local Smart Router \u2014 28 AI tools (Claude Code, Codex, Grok Build, Antigravity, OpenClaw, Hermes...), MCP/Prompts/Skills sync, 8 themes | Tauri v2 + Web Headless",
+  "first_seen": "2027-01-02",
+  "id": "gh:qingchencloud/clawpanel",
+  "kind": "repo",
+  "name": "qingchencloud/clawpanel",
+  "tags": [
+   "ai-agent",
+   "ai-assistant",
+   "ai-chat",
+   "ai-cli",
+   "ai-coding"
+  ],
+  "url": "https://github.com/qingchencloud/clawpanel"
  },
  "gh:qlabs-eng/noise": {
   "description": "Speedrun for pretraining without backpropagation",
@@ -55965,6 +56144,21 @@
   ],
   "url": "https://github.com/StarTrail-org/LEANN"
  },
+ "gh:startrail-org/pixelrag": {
+  "description": "https://arxiv.org/abs/2606.28344. The end of web parsing. The beginning of scalable pixel-native search. link: https://pixelrag.ai/",
+  "first_seen": "2027-01-02",
+  "id": "gh:startrail-org/pixelrag",
+  "kind": "repo",
+  "name": "StarTrail-org/PixelRAG",
+  "tags": [
+   "agent",
+   "ai",
+   "memory",
+   "multimodal",
+   "rag"
+  ],
+  "url": "https://github.com/StarTrail-org/PixelRAG"
+ },
  "gh:staryone/motlab": {
   "description": "Video as code: canvas scenes rendered with WebCodecs in headless Chrome, a review viewer, and agent skills that build the video from your references.",
   "first_seen": "2026-11-21",
@@ -57530,7 +57724,9 @@
    "omnivoice",
    "chatterbox",
    "desktop",
-   "mobile"
+   "mobile",
+   "audiobook",
+   "dots-tts"
   ],
   "url": "https://github.com/tarpetos/mimvox"
  },
@@ -61498,6 +61694,21 @@
   ],
   "url": "https://github.com/usetuff/tuff"
  },
+ "gh:usmanmahfooz/claude-3d-animator": {
+  "description": "Free Claude 3D Animator skill by Usman Mahfooz (UsmanWithAi): 630 animation styles, searchable Style Atlas and C++ motion graphics. Make realistic 3D videos with Claude, no Blender required.",
+  "first_seen": "2027-01-02",
+  "id": "gh:usmanmahfooz/claude-3d-animator",
+  "kind": "repo",
+  "name": "usmanmahfooz/claude-3d-animator",
+  "tags": [
+   "3d-animation",
+   "3d-rendering",
+   "agent-skills",
+   "ai-animation",
+   "ai-video"
+  ],
+  "url": "https://github.com/usmanmahfooz/claude-3d-animator"
+ },
  "gh:utkuozdemir/pv-migrate": {
   "description": "CLI tool to easily migrate or backup/restore Kubernetes persistent volumes",
   "first_seen": "2026-11-14",
@@ -64015,6 +64226,21 @@
   ],
   "url": "https://github.com/wendy7756/AI-Video-Transcriber"
  },
+ "gh:wenfengwang/paddock": {
+  "description": "#1 open-source platform for building self-improving, always-on agents at scale.",
+  "first_seen": "2027-01-02",
+  "id": "gh:wenfengwang/paddock",
+  "kind": "repo",
+  "name": "wenfengwang/paddock",
+  "tags": [
+   "agent-platform",
+   "agent-sdk",
+   "agents",
+   "ai-agents",
+   "always-on-agents"
+  ],
+  "url": "https://github.com/wenfengwang/paddock"
+ },
  "gh:werewolfemuhub/gemini-config-checker": {
   "description": "Chain region scanner: find proxy configs that get you into Google AI Studio and Gemini (signed-in browser check, anti-DPI, Windows/macOS/Linux/Android) ",
   "first_seen": "2026-11-16",
@@ -65859,7 +66085,13 @@
   "id": "gh:xzx34/paperdraw",
   "kind": "repo",
   "name": "xzx34/PaperDraw",
-  "tags": [],
+  "tags": [
+   "academic-writing",
+   "ai-agents",
+   "claude-code",
+   "codex",
+   "data-visualization"
+  ],
   "url": "https://github.com/xzx34/PaperDraw"
  },
  "gh:y2nqbol/minimax-h3-context-ir-api-ru": {
@@ -68738,6 +68970,20 @@
   ],
   "url": "https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF"
  },
+ "hf-model:accio-lab/skycua-27b": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-model:accio-lab/skycua-27b",
+  "kind": "model",
+  "name": "Accio-Lab/SkyCUA-27B",
+  "tags": [
+   "safetensors",
+   "skycua",
+   "computer-use",
+   "gui-agent"
+  ],
+  "url": "https://huggingface.co/Accio-Lab/SkyCUA-27B"
+ },
  "hf-model:ace-music/ace-music-v1-flash": {
   "description": "",
   "first_seen": "2026-12-11",
@@ -69251,6 +69497,36 @@
    "tts"
   ],
   "url": "https://huggingface.co/Aratako/Irodori-TTS-v5-Small"
+ },
+ "hf-model:arcee-ai/neo-flash-base": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-model:arcee-ai/neo-flash-base",
+  "kind": "model",
+  "name": "arcee-ai/Neo-Flash-Base",
+  "tags": [
+   "text-generation",
+   "transformers",
+   "safetensors",
+   "loopedafmoe2",
+   "text-generation"
+  ],
+  "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base"
+ },
+ "hf-model:arcee-ai/neo-lite-base": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-model:arcee-ai/neo-lite-base",
+  "kind": "model",
+  "name": "arcee-ai/Neo-Lite-Base",
+  "tags": [
+   "text-generation",
+   "transformers",
+   "safetensors",
+   "afmoe",
+   "text-generation"
+  ],
+  "url": "https://huggingface.co/arcee-ai/Neo-Lite-Base"
  },
  "hf-model:ash-eriga/inkling-2-mini-thinkingless": {
   "description": "",
@@ -72193,7 +72469,8 @@
   "tags": [
    "basalt",
    "qwen4",
-   "moe"
+   "moe",
+   "eval-results"
   ],
   "url": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt"
  },
@@ -74532,6 +74809,20 @@
   ],
   "url": "https://huggingface.co/pewdsiepie/Ajax-9B-GGUF"
  },
+ "hf-model:pewdsiepie/ajax-9b-mlx-8bit": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-model:pewdsiepie/ajax-9b-mlx-8bit",
+  "kind": "model",
+  "name": "pewdsiepie/Ajax-9B-MLX-8bit",
+  "tags": [
+   "mlx",
+   "safetensors",
+   "qwen3_5",
+   "agent"
+  ],
+  "url": "https://huggingface.co/pewdsiepie/Ajax-9B-MLX-8bit"
+ },
  "hf-model:pika-labs/pika-h3-flex": {
   "description": "",
   "first_seen": "2026-11-10",
@@ -76780,6 +77071,20 @@
   ],
   "url": "https://huggingface.co/spaces/agents-course/First_agent_template"
  },
+ "hf-space:akcreativespaces/commerce-virtual-fashion-studio": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-space:akcreativespaces/commerce-virtual-fashion-studio",
+  "kind": "space",
+  "name": "akcreativespaces/commerce-virtual-fashion-studio",
+  "tags": [
+   "static",
+   "virtual-try-on",
+   "try-on",
+   "fashion"
+  ],
+  "url": "https://huggingface.co/spaces/akcreativespaces/commerce-virtual-fashion-studio"
+ },
  "hf-space:akhaliq/depthpro2": {
   "description": "",
   "first_seen": "2026-11-21",
@@ -77066,6 +77371,17 @@
   ],
   "url": "https://huggingface.co/spaces/ARandomCoder2026/Qwen_Img_Space"
  },
+ "hf-space:arslan5675/alchemist-image-full-images": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-space:arslan5675/alchemist-image-full-images",
+  "kind": "space",
+  "name": "arslan5675/alchemist-image-full-images",
+  "tags": [
+   "static"
+  ],
+  "url": "https://huggingface.co/spaces/arslan5675/alchemist-image-full-images"
+ },
  "hf-space:asim586/moss-image-adult-fiction-demo": {
   "description": "",
   "first_seen": "2026-12-09",
@@ -77283,6 +77599,17 @@
   ],
   "url": "https://huggingface.co/spaces/bgub/pokka-tts"
  },
+ "hf-space:bhaskarkatta/language-catalog-model-apis": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-space:bhaskarkatta/language-catalog-model-apis",
+  "kind": "space",
+  "name": "bhaskarkatta/language-catalog-model-apis",
+  "tags": [
+   "static"
+  ],
+  "url": "https://huggingface.co/spaces/bhaskarkatta/language-catalog-model-apis"
+ },
  "hf-space:bis2me/uncensored-hackercoding-gpt": {
   "description": "",
   "first_seen": "2026-12-27",
@@ -77330,6 +77657,17 @@
    "mcp-server"
   ],
   "url": "https://huggingface.co/spaces/black-forest-labs/flux-3-image-klein"
+ },
+ "hf-space:black-forest-labs/flux.1-schnell": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-space:black-forest-labs/flux.1-schnell",
+  "kind": "space",
+  "name": "black-forest-labs/FLUX.1-schnell",
+  "tags": [
+   "gradio"
+  ],
+  "url": "https://huggingface.co/spaces/black-forest-labs/FLUX.1-schnell"
  },
  "hf-space:briaai/bria-rmbg-3.0": {
   "description": "",
@@ -78261,6 +78599,17 @@
   ],
   "url": "https://huggingface.co/spaces/gugugagaXsemicolon/Free-AI-Face-Swap-Head-Swap"
  },
+ "hf-space:guvengorgulu/appears-service-search-where": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-space:guvengorgulu/appears-service-search-where",
+  "kind": "space",
+  "name": "guvengorgulu/appears-service-search-where",
+  "tags": [
+   "static"
+  ],
+  "url": "https://huggingface.co/spaces/guvengorgulu/appears-service-search-where"
+ },
  "hf-space:gvvv227146/anima-collection1": {
   "description": "",
   "first_seen": "2026-12-10",
@@ -79063,6 +79412,17 @@
   ],
   "url": "https://huggingface.co/spaces/JonathanColetti/Qwen3.8-27B-Uncensored-Demo"
  },
+ "hf-space:jotaiarch/multimodel-models-model-apis": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-space:jotaiarch/multimodel-models-model-apis",
+  "kind": "space",
+  "name": "jotaiarch/multimodel-models-model-apis",
+  "tags": [
+   "static"
+  ],
+  "url": "https://huggingface.co/spaces/jotaiarch/multimodel-models-model-apis"
+ },
  "hf-space:k2-fsa/omnivoice": {
   "description": "",
   "first_seen": "2026-11-10",
@@ -79559,6 +79919,17 @@
   ],
   "url": "https://huggingface.co/spaces/makes-sense/keyboard"
  },
+ "hf-space:makmakus/catalog-models-model-list": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-space:makmakus/catalog-models-model-list",
+  "kind": "space",
+  "name": "makmakus/catalog-models-model-list",
+  "tags": [
+   "static"
+  ],
+  "url": "https://huggingface.co/spaces/makmakus/catalog-models-model-list"
+ },
  "hf-space:malcolmrey/browser": {
   "description": "",
   "first_seen": "2026-11-13",
@@ -79655,6 +80026,18 @@
    "gradio"
   ],
   "url": "https://huggingface.co/spaces/MarkoVidrih/video-face-swap"
+ },
+ "hf-space:marup2x/face-swap-full-bfs": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-space:marup2x/face-swap-full-bfs",
+  "kind": "space",
+  "name": "marup2x/face-swap-full-bfs",
+  "tags": [
+   "gradio",
+   "mcp-server"
+  ],
+  "url": "https://huggingface.co/spaces/marup2x/face-swap-full-bfs"
  },
  "hf-space:maxdevv/hf-boal": {
   "description": "",
@@ -79777,6 +80160,18 @@
    "gradio"
   ],
   "url": "https://huggingface.co/spaces/microsoft/TRELLIS.2"
+ },
+ "hf-space:minhajhasanmilon/deepsite-model-full-api": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-space:minhajhasanmilon/deepsite-model-full-api",
+  "kind": "space",
+  "name": "minhajhasanmilon/deepsite-model-full-api",
+  "tags": [
+   "static",
+   "deepsite-v3"
+  ],
+  "url": "https://huggingface.co/spaces/minhajhasanmilon/deepsite-model-full-api"
  },
  "hf-space:minimaxai/ecosystem": {
   "description": "",
@@ -80420,6 +80815,17 @@
   ],
   "url": "https://huggingface.co/spaces/pollen-robotics/microduck-simulator"
  },
+ "hf-space:popex1z/factory-video-text-omni": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-space:popex1z/factory-video-text-omni",
+  "kind": "space",
+  "name": "popex1z/factory-video-text-omni",
+  "tags": [
+   "static"
+  ],
+  "url": "https://huggingface.co/spaces/popex1z/factory-video-text-omni"
+ },
  "hf-space:ppxxyy/h3-turbo-lora": {
   "description": "",
   "first_seen": "2026-11-10",
@@ -80628,6 +81034,17 @@
   ],
   "url": "https://huggingface.co/spaces/Raminhyong/qwen-image-21-aio-studio"
  },
+ "hf-space:randanaguib/youtube-summary-full-transcript": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-space:randanaguib/youtube-summary-full-transcript",
+  "kind": "space",
+  "name": "randanaguib/youtube-summary-full-transcript",
+  "tags": [
+   "static"
+  ],
+  "url": "https://huggingface.co/spaces/randanaguib/youtube-summary-full-transcript"
+ },
  "hf-space:rchoks/wan555": {
   "description": "",
   "first_seen": "2026-11-10",
@@ -80733,6 +81150,17 @@
   ],
   "url": "https://huggingface.co/spaces/rjwittams/earshot"
  },
+ "hf-space:roggenrk/multimodel-catalog-model-full": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-space:roggenrk/multimodel-catalog-model-full",
+  "kind": "space",
+  "name": "roggenrk/multimodel-catalog-model-full",
+  "tags": [
+   "static"
+  ],
+  "url": "https://huggingface.co/spaces/roggenrk/multimodel-catalog-model-full"
+ },
  "hf-space:roh29/qwen-image-21-uncensored": {
   "description": "",
   "first_seen": "2026-12-18",
@@ -80744,6 +81172,18 @@
    "mcp-server"
   ],
   "url": "https://huggingface.co/spaces/Roh29/qwen-image-21-uncensored"
+ },
+ "hf-space:samuu05/editing-studio-image-qwen": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-space:samuu05/editing-studio-image-qwen",
+  "kind": "space",
+  "name": "samuu05/editing-studio-image-qwen",
+  "tags": [
+   "static",
+   "qwen-image"
+  ],
+  "url": "https://huggingface.co/spaces/samuu05/editing-studio-image-qwen"
  },
  "hf-space:sandflow/sand3d-explorer": {
   "description": "",
@@ -81004,6 +81444,17 @@
    "gradio"
   ],
   "url": "https://huggingface.co/spaces/Sulemanbhai/H3EROS2"
+ },
+ "hf-space:syafida/reverse-anyone-photo-face": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-space:syafida/reverse-anyone-photo-face",
+  "kind": "space",
+  "name": "syafida/reverse-anyone-photo-face",
+  "tags": [
+   "static"
+  ],
+  "url": "https://huggingface.co/spaces/syafida/reverse-anyone-photo-face"
  },
  "hf-space:tabarena/leaderboard": {
   "description": "",
@@ -81436,6 +81887,17 @@
   ],
   "url": "https://huggingface.co/spaces/VAGOsolutions/SauerkrautLM-GLiNEREL-Knowledge-Graph"
  },
+ "hf-space:valamivagyokzsombifruzsiok/creative-genads-studio-brand": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-space:valamivagyokzsombifruzsiok/creative-genads-studio-brand",
+  "kind": "space",
+  "name": "valamivagyokzsombifruzsiok/creative-genads-studio-brand",
+  "tags": [
+   "static"
+  ],
+  "url": "https://huggingface.co/spaces/valamivagyokzsombifruzsiok/creative-genads-studio-brand"
+ },
  "hf-space:vamo455/omni-videos-custom-auto_prompt_high-quality": {
   "description": "",
   "first_seen": "2026-11-10",
@@ -81616,6 +82078,17 @@
    "o-voxel"
   ],
   "url": "https://huggingface.co/spaces/weikaih/BLIP-3D"
+ },
+ "hf-space:weiyun660/hackercoding-describe-program-code": {
+  "description": "",
+  "first_seen": "2027-01-02",
+  "id": "hf-space:weiyun660/hackercoding-describe-program-code",
+  "kind": "space",
+  "name": "weiyun660/hackercoding-describe-program-code",
+  "tags": [
+   "static"
+  ],
+  "url": "https://huggingface.co/spaces/weiyun660/hackercoding-describe-program-code"
  },
  "hf-space:x-highvoltage-x/minimax-h3-pruned-motion-enhancer": {
   "description": "",
@@ -82180,6 +82653,15 @@
   "name": "Pomar",
   "tags": [],
   "url": "https://bbodi.github.io/pomarlang/"
+ },
+ "web:bigwide.net": {
+  "description": "Big Wide \u2013 A social network built on RSS",
+  "first_seen": "2027-01-02",
+  "id": "web:bigwide.net",
+  "kind": "product",
+  "name": "Big Wide",
+  "tags": [],
+  "url": "https://bigwide.net/"
  },
  "web:blacksmith.sh": {
   "description": "CI platform for validating fast-growing volumes of AI-written code.",
@@ -83519,6 +84001,15 @@
   "tags": [],
   "url": "https://nycoverworld.volkopat.me"
  },
+ "web:off-by-some.github.io": {
+  "description": "Convert raster images to editable SVGs in the browser \u2013 VectorRabbit",
+  "first_seen": "2027-01-02",
+  "id": "web:off-by-some.github.io",
+  "kind": "product",
+  "name": "Convert raster images to editable SVGs in the browser",
+  "tags": [],
+  "url": "https://off-by-some.github.io/VectorRabbit/"
+ },
  "web:offlaneai.com": {
   "description": "AI tools that run in browser via WebGPU with no uploads",
   "first_seen": "2026-12-06",
@@ -83572,6 +84063,15 @@
    "enterprise-agent"
   ],
   "url": "https://omilia.com"
+ },
+ "web:ooopsie.dev": {
+  "description": "OoOpsie \u2013 Out-of-order pipeline simulator and interactive explorer",
+  "first_seen": "2027-01-02",
+  "id": "web:ooopsie.dev",
+  "kind": "product",
+  "name": "OoOpsie",
+  "tags": [],
+  "url": "https://ooopsie.dev/"
  },
  "web:openai.com/codex": {
   "description": "OpenAI's coding agent (desktop app, CLI, cloud).",
@@ -84286,6 +84786,15 @@
   "name": "I built a local-first typesetting studio, Manicule",
   "tags": [],
   "url": "https://vnymay.github.io/Manicule/"
+ },
+ "web:whimsy.fm": {
+  "description": "I typeset 27,000 books to make a new literature archive",
+  "first_seen": "2027-01-02",
+  "id": "web:whimsy.fm",
+  "kind": "product",
+  "name": "I typeset 27,000 books to make a new literature archive",
+  "tags": [],
+  "url": "https://whimsy.fm/archive"
  },
  "web:whiteboard.build": {
   "description": "Whiteboard (YC W26) \u2013 code review for the 10k-line PR",

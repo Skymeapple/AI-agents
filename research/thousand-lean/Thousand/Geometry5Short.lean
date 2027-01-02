@@ -56,7 +56,7 @@ theorem Surface.two_mul_edges : 2 * S.edges.card = 3 * Fintype.card F := by
   rw [card_univ, Fintype.card_prod, Fintype.card_fin, sum_const, smul_eq_mul] at h1
   omega
 
-/-- Q2533936, **Descartes's theorem on total angular defect**: the sum of the angular defects of all the vertices of a closed polyhedral surface is `2 π χ`, where `χ = V - E + F` is the Euler characteristic. So it is `4 π` for a surface like the sphere, in particular for a convex polyhedron. -/
+/-- Q2533936, **Descartes's theorem on total angular defect**: the sum of the angular defects of all the vertices of a closed polyhedral surface is `2 π χ`, where `χ = V - E + F` is the Euler characteristic. So it is `4 π` for a surface like the sphere, in particular for a convex polyhedron (given `V - E + F = 2`). -/
 theorem descartes : ∑ v, S.defect v = 2 * Real.pi * ((Fintype.card V : ℝ) - S.edges.card + Fintype.card F) ∧
     ((Fintype.card V : ℤ) - S.edges.card + Fintype.card F = 2 → ∑ v, S.defect v = 4 * Real.pi) := by
   have h1 : ∑ v, S.defect v = 2 * Real.pi * ((Fintype.card V : ℝ) - S.edges.card + Fintype.card F) := by

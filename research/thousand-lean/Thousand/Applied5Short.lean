@@ -68,7 +68,7 @@ def BargainingResult (v : I → X → ℝ) (d : X) (l : I → ℝ) (x : X) (t : 
   Balanced t ∧ Efficient v x t ∧ ∀ i, v i d + l i ≤ v i x + t i
 
 /-- Q1050037, **Coase theorem**: property rights and liability rules are described by the activity `d` and the payments `l` that hold without agreement. If bargaining has no costs and there are no income effects, then under every rule the activities that can result from bargaining
-are the same, namely those that maximize the total value `∑ i, v i x`. So the allocation is efficient and does not depend on the rule (which only changes the payments). -/
+are the same, namely those that maximize the total value `∑ i, v i x`. The efficiency of the agreement is a part of the definition of a bargaining result. So the allocation is efficient and does not depend on the rule (which only changes the payments). -/
 theorem coase (v : I → X → ℝ) (d : X) {l : I → ℝ} (hl : Balanced l) (x : X) :
     (∃ t, BargainingResult v d l x t) ↔ ∀ x', ∑ i, v i x' ≤ ∑ i, v i x := by
   classical

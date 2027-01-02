@@ -94,8 +94,8 @@ def Calculus.answerIn (A : Set D) (φ : Calculus ar D n) (I : Database ar D) : S
 /-- The answer to the query `φ`: the tuples of arbitrary values for which `φ` is true. -/
 def Calculus.answer (φ : Calculus ar D n) (I : Database ar D) : Set (Fin n → D) := φ.answerIn Set.univ I
 
-/-- A query is domain independent if the answer depends only on the database: it is the same for every range of the variables that contains the constants of the query and the values in the database. -/
-def Calculus.DomainIndependent (φ : Calculus ar D n) : Prop := ∀ (I : Database ar D) (A : Set D), φ.consts ∪ values I ⊆ A → φ.answerIn A I = φ.answer I
+/-- A query is domain independent if the answer depends only on the database: it is the same for every nonempty range of the variables that contains the constants of the query and the values in the database. -/
+def Calculus.DomainIndependent (φ : Calculus ar D n) : Prop := ∀ (I : Database ar D) (A : Set D), A.Nonempty → φ.consts ∪ values I ⊆ A → φ.answerIn A I = φ.answer I
 
 /-! ### From the calculus to the algebra -/
 
@@ -400,14 +400,16 @@ theorem codd [Nonempty D] [Finite ι] (n : ℕ) :
     (∀ φ : Calculus ar D n, φ.DomainIndependent → ∃ e : Algebra ar D n, ∀ I, e.eval I = φ.answer I) ∧
       ∀ e : Algebra ar D n, ∃ φ : Calculus ar D n, φ.DomainIndependent ∧ ∀ I, φ.answer I = e.eval I := by
   refine ⟨fun φ hφ => ?_, fun e => ?_⟩
-  · obtain ⟨e, he⟩ := Expr.sat φ.consts_finite φ
-    exact ⟨e, fun I => (he I).trans (hφ I _ subset_rfl)⟩
+  · obtain ⟨d⟩ := ‹Nonempty D›
+    haveI : Nonempty D := ⟨d⟩
+    obtain ⟨e, he⟩ := Expr.sat (φ.consts_finite.union (Set.finite_singleton d)) φ
+    exact ⟨e, fun I => (he I).trans (hφ I _ ⟨d, .inl (.inr rfl)⟩ (Set.union_subset_union_left _ Set.subset_union_left))⟩
   · obtain ⟨φ, h⟩ := exists_formula e
     have key : ∀ (I : Database ar D) (A : Set D), φ.consts ∪ values I ⊆ A → φ.answerIn A I = e.eval I := by
       intro I A hA
       obtain ⟨h1, h2⟩ := h I A hA
       ext v
       exact ⟨fun hv => (h2 v hv.1).1 hv.2, fun hv => ⟨h1 v hv, (h2 v (h1 v hv)).2 hv⟩⟩
-    exact ⟨φ, fun I A hA => (key I A hA).trans (key I _ (Set.subset_univ _)).symm, fun I => key I _ (Set.subset_univ _)⟩
+    exact ⟨φ, fun I A _ hA => (key I A hA).trans (key I _ (Set.subset_univ _)).symm, fun I => key I _ (Set.subset_univ _)⟩
 
 end Thousand.Codd

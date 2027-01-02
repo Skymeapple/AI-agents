@@ -1,11 +1,13 @@
 """Investment engine: the modelling claims that matter, asserted directly."""
 
+from statistics import NormalDist
+
 import numpy as np
 import pytest
 
 from sciscout.commercial.profile import PriorLibrary
 from sciscout.invest.dist import BetaProb, LogNormal, PERT, Point
-from sciscout.invest.engine import MonteCarlo
+from sciscout.invest.engine import MonteCarlo, _normal_quantile
 from sciscout.invest.model import DealTerms, MarketModel
 from sciscout.models import Track
 from sciscout.provenance import assumed
@@ -450,6 +452,12 @@ def test_integrating_out_gate_luck_agrees_with_the_simulation_and_is_tighter():
     assert result.expected_npv() == pytest.approx(result.project_npv.mean(), rel=0.05)
     # At a ~2% success rate nearly all the naive estimator's noise is luck.
     assert errors["integrated"] < 0.25 * errors["naive"]
+
+
+@pytest.mark.parametrize("p", [0.0005, 0.005, 0.02, 0.025, 0.3, 0.5, 0.7, 0.975, 0.98, 0.995, 0.9995])
+def test_normal_quantile_matches_the_standard_library_in_every_branch(p):
+    """The tails use separate formulas, reached only above about 95% confidence."""
+    assert _normal_quantile(p) == pytest.approx(NormalDist().inv_cdf(p), abs=1e-7)
 
 
 def test_the_sampling_interval_narrows_with_more_draws():

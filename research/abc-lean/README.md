@@ -42,6 +42,7 @@ Scholze and Stix dispute (2018). `Cor312` formalises only its real-number skelet
 | `Cor312/Statement.lean` | definitions only for the Corollary 3.12 skeleton |
 | `Cor312/Skeleton.lean` | the proofs in the table below |
 | `Cor312/Multiradial.lean` | the container model of the multiradial step |
+| `Cor312/Reconstruction.lean` | the algorithmic-reconstruction interface and its consequences |
 | `Cor312/Tests.lean` | numeric checks and satisfiability of both hypotheses |
 | `Audit.lean` | `#print axioms` for the main theorems of both libraries |
 
@@ -95,7 +96,8 @@ that question lies outside this model.
 - Lean confirms that `MultiradialComparison` for every curve gives the height bound,
   and that it is satisfiable for any single curve. Whether IUT establishes
   `−|log(q)| ∈ S` is the unproved step. The container model below analyses that
-  step, but the reconstruction mechanism itself is not formalised. The LANA report
+  step, and the reconstruction section formalises its interface. The
+reconstruction mechanism itself is not formalised. The LANA report
   (July 2026, eq. (9-1)) proposes a formulation of this step.
 
 ### The multiradial step (`Cor312/Multiradial.lean`)
@@ -120,12 +122,18 @@ of Corollary 3.12:
 | `hull_mem`, `subset_hull`, `hull_least`, `logVol_hull` | the hull is the box `ρΘ + c + s`, with log-volume `−|log Θ| + avg c + avg s` |
 | `multiradialComparison_of_hull`, `heightBound_of_hull` | a volume-preserving transport with the `q`-pilot in the hull ⇒ `MultiradialComparison` ⇒ height bound |
 | `exists_transport_iff` | such a transport **exists iff Corollary 3.12 already holds**: volume bookkeeping adds nothing, so the containment must come from how the transport is built |
-| `not_qPilotInHull_of_large` | for any `c`, `s` chosen independently of the height (the consistent `s = 0` included), the `q`-pilot leaves the hull once `deg(q_E)` is large |
+| `not_qPilotInHull_of_large` | for fixed `c`, `s` and `d` (the consistent `s = 0` included), the `q`-pilot leaves the hull once `deg(q_E)` is large; that is, containment at fixed data is itself a height bound (see the caveat below) |
 | `qPilotInHull_literal`, `logVol_literal`, `literal_not_volPreserving` | applying the Θ-link literally (Θ-region ↦ `q`-region) always gives containment, but it shifts volume by exactly `−|log q| − (−|log Θ|) − avg c`, so the comparison becomes `−|log q| ≤ −|log q|`; it is not volume-preserving whenever Corollary 3.12 is strict |
 
 **Reading.** In this model, the multiradial step is not a structural fact
-that yields Corollary 3.12. It is equivalent to Corollary 3.12, and no transport
-fixed independently of the height achieves it. Mochizuki's position is that the
+that yields Corollary 3.12: it is equivalent to Corollary 3.12.
+
+*Caveat on `not_qPilotInHull_of_large`.* It fixes `d` and lets `deg(q_E)` grow. For
+real curves, a family with fixed `d(P)` and unbounded height would itself
+contradict abc. So the theorem only says that containment at fixed data is a
+height bound. It is **not** evidence against IUT. (An earlier version of this
+README stated it as "no transport fixed independently of the height achieves
+it", which overstated it.) Mochizuki's position is that the
 multiradial algorithm builds a transport with the needed containment by
 anabelian and Kummer-theoretic reconstruction. That mechanism is exactly what
 the model omits, so the model cannot refute the position. What the model does show:
@@ -133,6 +141,33 @@ the model omits, so the model cannot refute the position. What the model does sh
   In `Tests.lean`, at `ℓ = 5, d = 1, deg(q_E) = 10`, the consistent identification
   fails, while a volume-preserving transport still exists.
 - At `deg(q_E) = 11` no volume-preserving transport with containment exists.
+
+### The reconstruction step (`Cor312/Reconstruction.lean`)
+
+The mathematical content of the anabelian and Kummer-theoretic reconstruction is
+**not** formalised. Mathlib has no local class field theory, tempered fundamental
+groups or étale theta functions. What is formalised is the one property the rest of
+the argument uses: a reconstruction *algorithm* computes its output from the
+isomorphism class of the coric data. Here the coric data are the `F^{⊩×μ}`-prime
+strips, which the Θ-link shares between the two Hodge theatres, and the Θ-link
+forgets the concrete degrees of the pilots. Coric data are an arbitrary type with a
+setoid of isomorphisms.
+
+| Theorem | Statement |
+|---|---|
+| `algorithm_link` | an algorithm gives equal outputs on the two sides of a Θ-link |
+| `concreteDeg_not_reconstructible`, `thetaDeg_not_reconstructible` | no algorithm reads off both concrete pilot degrees, `j²·|log q|` on the Θ-side and `|log q|` on the `q`-side, for `j ≥ 2` (the interface form of `not_consistent_and_reads`) |
+| `reconstructed_eq` | enlargement `c` and transport `s` produced by algorithms agree on all curves with isomorphic coric data |
+| `reconstructed_containment_bound` | for such `c`, `s`, containment gives `3·|log q| ≤ 2·d + B` with `B` depending only on the coric class |
+| `reconstructed_heightBound` | with a volume-preserving reconstructed transport, containment gives the height bound with error `avg c`, uniformly over the coric class |
+
+**Reading.** An algorithmic reconstruction with the containment property amounts to
+a Szpiro-type bound whose constant depends only on the coric data. That is the
+*shape* of the claimed result, neither a proof nor a refutation of it. The test
+file shows that the impossibility of reading off both degrees rests entirely on
+`IsAlgorithm`: a function that also looks at non-coric data can read both. Where the
+theory goes beyond this interface is exactly what remains unformalised: which
+data are coric, and how the Θ-pilot region is recovered up to (Ind1)–(Ind3).
 
 **Modelling choices to check.**
 - Scholze–Stix's `≈` is modelled as equality plus an explicit error `C`.

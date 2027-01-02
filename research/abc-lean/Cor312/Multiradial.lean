@@ -18,10 +18,11 @@ What is proved about the model of `Cor312.Statement`, section "multiradial conta
    transport with the `q`-pilot in the hull **exists if and only if** Corollary 3.12
    (`j²` version) already holds. Volume bookkeeping therefore adds nothing; the
    containment must come from the construction of the transport.
-4. It cannot come from a transport chosen independently of the height: for any
-   fixed enlargement `c` and transport `s`, the `q`-pilot leaves the hull once
-   `deg(q_E)` is large (`not_qPilotInHull_of_large`), in particular for the
-   consistent identification `s = 0`.
+4. For fixed enlargement `c`, transport `s` and `d`, the `q`-pilot leaves the hull
+   once `deg(q_E)` is large (`not_qPilotInHull_of_large`), in particular for the
+   consistent identification `s = 0`: containment at fixed data is itself a
+   height bound. This is not evidence against IUT; for real curves, fixed `d(P)`
+   with unbounded height would already contradict abc.
 5. Dropping volume preservation makes containment free and the comparison
    tautological (`qPilotInHull_literal`, `logVol_literal`): this is the transport
    that applies the Θ-link literally (Θ-pilot region ↦ `q`-pilot region).
@@ -155,7 +156,7 @@ theorem exists_transport_iff {ls : ℕ} (hls : 1 ≤ ls) (c : ℕ → ℝ) (d D 
       simp only [ht] at *
       linarith
 
-/-- **No height-independent transport works.** For fixed `c`, `s` and `d`, with
+/-- **Containment at fixed data bounds the height.** For fixed `c`, `s` and `d`, with
 `ℓ⋆ ≥ 2`, the `q`-pilot leaves the hull for large `deg(q_E)` (at label `2`,
 the Θ-radius falls by `4·|log q|`, the `q`-radius only by `|log q|`). -/
 theorem not_qPilotInHull_of_large {ls : ℕ} (hls : 2 ≤ ls) (c s : ℕ → ℝ) (d : ℝ) :

@@ -1,4 +1,4 @@
-import Cor312.Multiradial
+import Cor312.Reconstruction
 
 /-!
 # Tests of the Corollary 3.12 skeleton
@@ -89,5 +89,34 @@ example : ¬ ∃ s, VolPreserving 2 s ∧ QPilotInHull 2 (fun _ => 0) s 1 11 := 
   have : logVol 2 (fun _ => (0 : ℝ)) = 0 := by simp [logVol]
   rw [this, cor312_sq_iff_heightBound (by norm_num)]
   unfold HeightBound ell; norm_num
+
+/-! ## The reconstruction interface -/
+
+/-- Coric data modelled as pairs, isomorphic when the first coordinates agree
+(the second coordinate plays the role of non-coric information). -/
+def isoFst : Setoid (ℕ × ℕ) := Setoid.ker Prod.fst
+
+/-- Reading the first coordinate is an algorithm. -/
+example : IsAlgorithm isoFst (fun k : ℕ × ℕ => (k.1 : ℝ)) := fun _ _ h => by
+  change (_ : ℕ) = _ at h; simp [h]
+
+/-- Two Θ-linked sides with concrete degrees `4 = 2²·1` and `1`. -/
+def thetaSide : Side (ℕ × ℕ) := ⟨(1, 0), 4⟩
+def qSide : Side (ℕ × ℕ) := ⟨(1, 5), 1⟩
+
+example : ThetaLink isoFst thetaSide qSide := rfl
+
+/-- No algorithm reads off both concrete degrees… -/
+example : ¬ ∃ R : ℕ × ℕ → ℝ, IsAlgorithm isoFst R ∧
+    R thetaSide.coric = thetaSide.concreteDeg ∧ R qSide.coric = qSide.concreteDeg :=
+  thetaDeg_not_reconstructible (j := 2) rfl le_rfl one_ne_zero (by norm_num [thetaSide]) rfl
+
+/-- …but a function that also looks at non-coric information does: the hypothesis
+`IsAlgorithm` is what the impossibility rests on. -/
+example : ∃ R : ℕ × ℕ → ℝ, ¬ IsAlgorithm isoFst R ∧
+    R thetaSide.coric = thetaSide.concreteDeg ∧ R qSide.coric = qSide.concreteDeg := by
+  refine ⟨fun k => if k.2 = 0 then 4 else 1, fun h => ?_, by simp [thetaSide], by simp [qSide]⟩
+  have := h (1, 0) (1, 5) rfl
+  norm_num at this
 
 end Cor312.Tests

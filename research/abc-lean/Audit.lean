@@ -26,3 +26,7 @@ open ABCChain
 #print axioms Cor312.not_qPilotInHull_of_large
 #print axioms Cor312.logVol_literal
 #print axioms Cor312.literal_not_volPreserving
+#print axioms Cor312.concreteDeg_not_reconstructible
+#print axioms Cor312.thetaDeg_not_reconstructible
+#print axioms Cor312.reconstructed_containment_bound
+#print axioms Cor312.reconstructed_heightBound

@@ -157,4 +157,32 @@ def VolPreserving (ls : ℕ) (s : ℕ → ℝ) : Prop := ∑ j ∈ labels ls, s 
 def QPilotInHull (ls : ℕ) (c s : ℕ → ℝ) (d D : ℝ) : Prop :=
   box ls (rhoQ ls D) ⊆ box ls (fun j => rhoTheta ls d D j + c j + s j)
 
+/-! ## Reconstruction from coric data (the interface of the anabelian step)
+
+Mochizuki's multiradial algorithm reconstructs objects from data that the Θ-link
+shares between the two Hodge theatres: the `F^{⊩×μ}`-prime strips
+`G_v ⟲ O^{×μ}`, which Scholze–Stix (§2.1.9) note are "canonically the same on both
+sides". The Θ-link identifies the abstract pilot monoids and forgets the concrete
+embeddings `q ↦ o_{k̄_v}`, `Θ ↦ (q^(j²))_j`.
+
+The content of the anabelian reconstruction is not formalised. What is formalised
+is the property the rest of the argument uses: a reconstruction *algorithm*
+produces its output from the isomorphism class of the coric data. The coric data
+are modelled by an arbitrary type `K` with a setoid of isomorphisms. -/
+
+/-- One Hodge theatre as seen by the Θ-link: its coric data and the concrete degree
+of its pilot (`j²·|log q|` on the Θ-side, `|log q|` on the `q`-side). The Θ-link
+does not see `concreteDeg`. -/
+structure Side (K : Type*) where
+  coric : K
+  concreteDeg : ℝ
+
+/-- The Θ-link: an isomorphism of coric data. Concrete degrees are forgotten. -/
+def ThetaLink {K : Type*} (iso : Setoid K) (h₁ h₂ : Side K) : Prop := iso.r h₁.coric h₂.coric
+
+/-- A reconstruction algorithm: a construction from coric data that gives the
+same output on isomorphic inputs. -/
+def IsAlgorithm {K α : Type*} (iso : Setoid K) (R : K → α) : Prop :=
+  ∀ a b, iso.r a b → R a = R b
+
 end Cor312

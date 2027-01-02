@@ -269,8 +269,19 @@ scenarios:
 ```
 
 ```bash
+python -m sciscout.cli check --file examples/sodium-battery-scenarios.yaml
 python -m sciscout.cli scenarios --file examples/sodium-battery-scenarios.yaml
 ```
+
+`check` validates a file without simulating, and lists every problem at once:
+its line, a stable code, and the edit that fixes it where the file determines
+one. It never proposes a number or a source, which would be inventing evidence.
+`--json` prints a deterministic receipt with the hashes of the scenario file and
+the corpus, for an agent or a CI step to act on; exit status is 0 if the file is
+fit to run, 1 if it has problems and 2 if it could not be checked. `scenarios`
+applies the same checks first, so it refuses whatever `check` does. Unknown and
+repeated keys are errors at every level, because a dropped key otherwise runs to
+completion on a placeholder value.
 
 Scenarios use **common random numbers**: each input draws from its own stream,
 keyed by a stable hash of its name. Change one assumption and only that column

@@ -37,12 +37,22 @@ Example::
               source:
                 grade: observed
                 detail: from three comparable pilot lines in our portfolio
+
+Loading reports every problem in the file at once, each with its line and, where
+the file itself determines it, the edit that fixes it. Whoever is editing -- a
+person or an agent -- then needs one round trip rather than one per mistake.
+Nothing is skipped silently: an unknown or repeated key is an error at every
+level, because a dropped key runs to completion on a placeholder.
 """
 
 from __future__ import annotations
 
+import difflib
+import math
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -50,7 +60,7 @@ from .commercial.profile import CommercialProfile, Stage
 from .invest.dist import Distribution, LogNormal, from_three_point
 from .invest.engine import MonteCarlo, MonteCarloResult, _mean_interval
 from .invest.model import DealTerms, MarketModel
-from .provenance import Grade, parse_provenance
+from .provenance import Grade, assumed, parse_provenance
 
 # Which distribution kind each market field expects, so a probability is not
 # silently built as an unbounded PERT.
@@ -72,29 +82,278 @@ _STAGE_FIELDS: dict[str, str] = {
 }
 
 
-def _build_distribution(spec: dict, context: str, kind: str) -> Distribution:
-    """Build a distribution from a config mapping, provenance required."""
-    if not isinstance(spec, dict):
-        raise ValueError(
-            f"{context}: expected a mapping with a 'source' block, got {type(spec).__name__}"
+_DEAL_NUMBERS = ("check_usd", "entry_ownership", "round_usd")
+_DEAL_DISTRIBUTIONS = ("valuation_step_up", "discount_rate")
+_SOURCE_KEYS = ("grade", "detail", "reference", "retrieved", "needs_review")
+
+# A location in the file: mapping keys and list indices from the root.
+Where = tuple[Any, ...]
+
+
+@dataclass(frozen=True)
+class Problem:
+    """One thing wrong with a scenario file, located, with its fix if known.
+
+    ``fix`` is set only when the file determines the edit. It never proposes a
+    number or a source: those have to come from whoever is making the claim.
+    """
+
+    code: str
+    where: str
+    line: int | None
+    message: str
+    fix: str | None = None
+
+    def __str__(self) -> str:
+        text = f"line {self.line or '?'}: [{self.code}] {self.message}"
+        return f"{text}\n    fix: {self.fix}" if self.fix else text
+
+
+class ScenarioFileError(ValueError):
+    """A scenario file was rejected. ``problems`` lists everything wrong with it."""
+
+    def __init__(self, path: Path, problems: list[Problem]) -> None:
+        self.problems = problems
+        super().__init__(
+            f"{path}: {len(problems)} problem(s)\n" + "\n".join(map(str, problems))
         )
-    provenance = parse_provenance(spec.get("source"), context)
-    if kind == "lognormal":
-        missing = {"median", "spread"} - set(spec)
-        if missing:
-            raise ValueError(
-                f"{context}: a lognormal needs 'median' and 'spread' "
-                f"(p95/median ratio); missing {sorted(missing)}"
+
+
+def _closest(key: str, options: Iterable[str]) -> str | None:
+    matches = difflib.get_close_matches(key, list(options), n=1)
+    return matches[0] if matches else None
+
+
+class _Reader:
+    """Reads a scenario file, collecting problems instead of stopping at one."""
+
+    def __init__(self, path: Path) -> None:
+        self.path = path
+        self.problems: list[Problem] = []
+        self.lines: dict[Where, int] = {}
+
+    def report(
+        self, code: str, where: Where, message: str, fix: str | None = None
+    ) -> None:
+        # A value reached through a YAML alias has no line of its own, so fall
+        # back to the nearest enclosing entry that does.
+        line = next(
+            (
+                self.lines[where[:n]]
+                for n in range(len(where), -1, -1)
+                if where[:n] in self.lines
+            ),
+            None,
+        )
+        dotted = "".join(
+            f"[{part}]" if isinstance(part, int) else f".{part}" for part in where
+        ).lstrip(".")
+        self.problems.append(Problem(code, dotted, line, message, fix))
+
+    def load(self) -> Any:
+        """Parse the YAML, recording line numbers and repeated keys."""
+        raw = self.path.read_bytes()
+        try:
+            root = yaml.compose(raw, Loader=yaml.SafeLoader)
+            data = yaml.safe_load(raw)
+        except (yaml.YAMLError, ValueError) as exc:
+            mark = getattr(exc, "problem_mark", None)
+            if mark:
+                self.lines[()] = mark.line + 1
+            self.report("syntax", (), f"not valid YAML: {' '.join(str(exc).split())}")
+            return None
+        if root is not None:
+            self._index(root, (), set())
+        return data
+
+    def _index(self, node: yaml.Node, where: Where, seen: set[int]) -> None:
+        self.lines.setdefault(where, node.start_mark.line + 1)
+        if id(node) in seen:  # an alias: its contents were indexed at the anchor
+            return
+        seen.add(id(node))
+        if isinstance(node, yaml.SequenceNode):
+            for index, child in enumerate(node.value):
+                self._index(child, (*where, index), seen)
+        elif isinstance(node, yaml.MappingNode):
+            first: dict[str, int] = {}
+            for key_node, child in node.value:
+                key, line = str(key_node.value), key_node.start_mark.line + 1
+                here = (*where, key)
+                self.lines[here] = line
+                if key in first:
+                    self.report(
+                        "duplicate-key",
+                        here,
+                        f"{key!r} is already set on line {first[key]}; YAML would "
+                        "silently keep only the last one",
+                    )
+                first.setdefault(key, line)
+                self._index(child, here, seen)
+
+    def mapping(
+        self, raw: Any, where: Where, known: Iterable[str] | None, what: str
+    ) -> dict[str, Any]:
+        """Return ``raw`` with only known keys, reporting the others.
+
+        A near-miss is read as the key it was meant to be, so that its contents
+        are still checked and it is not also reported as missing.
+        """
+        if not isinstance(raw, dict):
+            self.report("type", where, f"expected a mapping, got {type(raw).__name__}")
+            return {}
+        raw = {str(key): value for key, value in raw.items()}
+        if known is None:
+            return raw
+        known = tuple(known)
+        kept = {key: value for key, value in raw.items() if key in known}
+        for key in raw:
+            if key in known:
+                continue
+            guess = _closest(key, [k for k in known if k not in kept])
+            self.report(
+                "unknown-key",
+                (*where, key),
+                f"unknown {what} field {key!r}; known fields are "
+                f"{', '.join(sorted(known))}",
+                f"rename {key!r} to {guess!r}" if guess else None,
             )
-        return LogNormal(
-            float(spec["median"]), float(spec["spread"]), provenance, context
+            if guess:
+                kept[guess] = raw[key]
+                self._alias(where, key, guess)
+        return kept
+
+    def _alias(self, where: Where, key: str, meant: str) -> None:
+        """Let locations under ``meant`` resolve to the lines under ``key``."""
+        old, new = (*where, key), (*where, meant)
+        for place, line in list(self.lines.items()):
+            if place[: len(old)] == old:
+                self.lines.setdefault(new + place[len(old) :], line)
+
+    def number(self, raw: Any, where: Where) -> float | None:
+        try:
+            value = math.nan if isinstance(raw, bool) else float(raw)
+        except (TypeError, ValueError):
+            value = math.nan
+        if not math.isfinite(value):
+            self.report("type", where, f"{where[-1]}: expected a number, got {raw!r}")
+            return None
+        return value
+
+    def distribution(
+        self, raw: Any, where: Where, context: str, kind: str
+    ) -> Distribution | None:
+        """Build a distribution from a config mapping, provenance required."""
+        if not isinstance(raw, dict):
+            self.report(
+                "provenance",
+                where,
+                f"{context}: expected a mapping with a 'source' block, "
+                f"got {type(raw).__name__}",
+            )
+            return None
+        points = ("median", "spread") if kind == "lognormal" else ("low", "mode", "high")
+        spec = self.mapping(raw, where, (*points, "source"), context)
+
+        # Stands in for a rejected source so the numbers are still checked. It
+        # cannot reach a model: a file with any problem does not load.
+        provenance = assumed("rejected source block")
+        source = spec.get("source")
+        if source:
+            source = self.mapping(source, (*where, "source"), _SOURCE_KEYS, "source")
+        if source or not spec.get("source"):
+            try:
+                provenance = parse_provenance(source, context)
+            except ValueError as exc:
+                self.report("provenance", (*where, "source"), str(exc))
+
+        missing = sorted(set(points) - set(spec))
+        if missing:
+            shape = (
+                "a lognormal needs 'median' and 'spread' (p95/median ratio); missing"
+                if kind == "lognormal"
+                else "three-point spec missing"
+            )
+            self.report("missing", where, f"{context}: {shape} {missing}")
+        values = {
+            key: self.number(spec[key], (*where, key)) for key in points if key in spec
+        }
+        if missing or None in values.values():
+            return None
+        try:
+            if kind == "lognormal":
+                return LogNormal(values["median"], values["spread"], provenance, context)
+            return from_three_point(values, provenance, context, kind=kind)
+        except ValueError as exc:
+            self.report("value", where, str(exc))
+            return None
+
+    def fields(
+        self, raw: Any, where: Where, known: dict[str, str], what: str, context: str
+    ) -> dict[str, Distribution]:
+        """Build a distribution per field; ``known`` maps each to its kind."""
+        built = {
+            key: self.distribution(spec, (*where, key), f"{context}/{key}", known[key])
+            for key, spec in self.mapping(raw, where, known, what).items()
+        }
+        return {key: value for key, value in built.items() if value is not None}
+
+    def market(self, raw: Any, where: Where, name: str) -> MarketModel:
+        market = MarketModel.placeholder()
+        for key, value in self.fields(raw, where, _MARKET_FIELDS, "market", name).items():
+            setattr(market, key, value)
+        return market
+
+    def deal(self, raw: Any, where: Where, name: str) -> DealTerms:
+        spec = self.mapping(raw, where, _DEAL_NUMBERS + _DEAL_DISTRIBUTIONS, "deal")
+        numbers = {
+            key: self.number(spec[key], (*where, key))
+            for key in _DEAL_NUMBERS
+            if key in spec
+        }
+        deal = DealTerms.placeholder()
+        if None not in numbers.values():
+            for key, value in numbers.items():
+                setattr(deal, key, value)
+            try:
+                deal.__post_init__()
+            except ValueError as exc:
+                self.report("value", where, f"{name}/deal: {exc}")
+        for key in _DEAL_DISTRIBUTIONS:
+            if key in spec:
+                built = self.distribution(
+                    spec[key], (*where, key), f"{name}/{key}", "pert"
+                )
+                if built is not None:
+                    setattr(deal, key, built)
+        return deal
+
+    def scenario(self, raw: Any, where: Where, name: str) -> Scenario:
+        spec = self.mapping(
+            raw, where, ("name", "description", "market", "deal", "stages"), "scenario"
         )
-    return from_three_point(
-        {k: spec[k] for k in ("low", "mode", "high") if k in spec},
-        provenance,
-        context,
-        kind=kind,
-    )
+        stages = (*where, "stages")
+        return Scenario(
+            name=name,
+            description=" ".join(str(spec.get("description", "")).split()),
+            market=(
+                self.market(spec["market"], (*where, "market"), name)
+                if "market" in spec
+                else None
+            ),
+            deal=(
+                self.deal(spec["deal"], (*where, "deal"), name)
+                if "deal" in spec
+                else None
+            ),
+            stage_overrides={
+                stage: self.fields(
+                    fields, (*stages, stage), _STAGE_FIELDS, "stage", f"{name}/{stage}"
+                )
+                for stage, fields in self.mapping(
+                    spec.get("stages") or {}, stages, None, "stages"
+                ).items()
+            },
+        )
 
 
 @dataclass
@@ -164,53 +423,6 @@ class Scenario:
         )
 
 
-def _parse_fields(
-    specs: dict, known: dict[str, str], what: str, context: str, name: str, path: Path
-) -> dict[str, Distribution]:
-    """Build a distribution per field, rejecting any field not in ``known``.
-
-    ``known`` maps each permitted field to the distribution kind it takes.
-    """
-    built: dict[str, Distribution] = {}
-    for field_name, spec in specs.items():
-        if field_name not in known:
-            raise ValueError(
-                f"{path}: scenario {name!r} sets unknown {what} field "
-                f"{field_name!r}; known fields are {', '.join(sorted(known))}"
-            )
-        built[field_name] = _build_distribution(
-            spec, f"{context}/{field_name}", known[field_name]
-        )
-    return built
-
-
-def _parse_market(specs: dict, name: str, path: Path) -> MarketModel:
-    market = MarketModel.placeholder()
-    for field_name, distribution in _parse_fields(
-        specs, _MARKET_FIELDS, "market", name, name, path
-    ).items():
-        setattr(market, field_name, distribution)
-    return market
-
-
-def _parse_deal(spec: dict, name: str) -> DealTerms:
-    deal = DealTerms.placeholder(
-        check_usd=float(spec.get("check_usd", 5.0e6)),
-        entry_ownership=float(spec.get("entry_ownership", 0.15)),
-    )
-    if "round_usd" in spec:
-        deal.round_usd = float(spec["round_usd"])
-        deal.__post_init__()
-    for field_name in ("valuation_step_up", "discount_rate"):
-        if field_name in spec:
-            setattr(
-                deal,
-                field_name,
-                _build_distribution(spec[field_name], f"{name}/{field_name}", "pert"),
-            )
-    return deal
-
-
 @dataclass
 class ScenarioOutcome:
     """A scenario paired with what it produced."""
@@ -233,47 +445,80 @@ class ScenarioSet:
 
     @classmethod
     def from_file(cls, path: str | Path) -> "ScenarioSet":
-        path = Path(path)
-        data = yaml.safe_load(path.read_text())
-        if not isinstance(data, dict) or "scenarios" not in data:
-            raise ValueError(
-                f"{path}: expected a mapping with a 'scenarios' list at the top level"
-            )
-        track_id = str(data.get("track", "")).strip()
-        if not track_id:
-            raise ValueError(f"{path}: needs a 'track' naming the direction to model")
+        """Load a file, or raise :class:`ScenarioFileError` listing its problems."""
+        scenario_set, reader = cls._read(Path(path))
+        if reader.problems:
+            raise ScenarioFileError(reader.path, reader.problems)
+        return scenario_set
 
-        scenarios: list[Scenario] = []
+    @classmethod
+    def check(
+        cls,
+        path: str | Path,
+        profiles: Callable[[str], CommercialProfile],
+        track: str | None = None,
+    ) -> tuple["ScenarioSet", list[Problem]]:
+        """Load a file and check it against the science, without simulating.
+
+        ``profiles`` returns the profile for a track id, or raises ``LookupError``
+        saying what is wrong with that track. ``track`` overrides the file's own.
+        The returned set is only fit to run if the list of problems is empty.
+        """
+        scenario_set, reader = cls._read(Path(path))
+        scenario_set.track_id = track or scenario_set.track_id
+        if scenario_set.track_id:
+            try:
+                profile = profiles(scenario_set.track_id)
+            except LookupError as exc:
+                reader.report("track", ("track",), str(exc.args[0]))
+            else:
+                available = sorted({s.name for s in profile.possible_stages()})
+                for index, scenario in enumerate(scenario_set.scenarios):
+                    for stage in scenario.stage_overrides:
+                        if stage in available:
+                            continue
+                        guess = _closest(stage, available)
+                        reader.report(
+                            "unknown-stage",
+                            ("scenarios", index, "stages", stage),
+                            f"scenario {scenario.name!r} overrides stage {stage!r}, "
+                            "which is not in this track's remaining path; remaining "
+                            f"stages are {available}",
+                            f"rename {stage!r} to {guess!r}" if guess else None,
+                        )
+        return scenario_set, sorted(reader.problems, key=lambda p: p.line or 0)
+
+    @classmethod
+    def _read(cls, path: Path) -> tuple["ScenarioSet", _Reader]:
+        reader = _Reader(path)
+        data = reader.load()
+        scenario_set = cls(track_id="", scenarios=[], source_path=path)
+        if reader.problems and data is None:
+            return scenario_set, reader
+        top = reader.mapping(data, (), ("track", "scenarios"), "top-level")
+
+        scenario_set.track_id = str(top.get("track") or "").strip()
+        if not scenario_set.track_id:
+            reader.report("missing", (), "needs a 'track' naming the direction to model")
+        entries = top.get("scenarios")
+        if not isinstance(entries, list) or not entries:
+            reader.report(
+                "missing", ("scenarios",), "needs a non-empty 'scenarios' list"
+            )
+            return scenario_set, reader
+
         seen: set[str] = set()
-        for index, raw in enumerate(data["scenarios"], start=1):
-            name = str(raw.get("name", f"scenario {index}")).strip()
+        for index, raw in enumerate(entries):
+            where = ("scenarios", index)
+            given = raw.get("name") if isinstance(raw, dict) else None
+            name = str(given or f"scenario {index + 1}").strip()
             if name in seen:
-                raise ValueError(f"{path}: duplicate scenario name {name!r}")
+                reader.report(
+                    "duplicate-name", (*where, "name"), f"duplicate scenario name {name!r}"
+                )
             seen.add(name)
-            scenarios.append(cls._parse_scenario(raw, name, path))
-        if not scenarios:
-            raise ValueError(f"{path}: defines no scenarios")
-        return cls(track_id=track_id, scenarios=scenarios, source_path=path)
-
-    @staticmethod
-    def _parse_scenario(raw: dict, name: str, path: Path) -> Scenario:
-        # Market, then deal, then stages: the first invalid section is the one
-        # reported, so the order is part of the error behaviour.
-        market = _parse_market(raw["market"], name, path) if "market" in raw else None
-        deal = _parse_deal(raw["deal"], name) if "deal" in raw else None
-        stage_overrides = {
-            str(stage_name): _parse_fields(
-                fields, _STAGE_FIELDS, "stage", f"{name}/{stage_name}", name, path
-            )
-            for stage_name, fields in (raw.get("stages") or {}).items()
-        }
-        return Scenario(
-            name=name,
-            description=" ".join(str(raw.get("description", "")).split()),
-            market=market,
-            deal=deal,
-            stage_overrides=stage_overrides,
-        )
+            scenario_set.scenarios.append(reader.scenario(raw, where, name))
+        return scenario_set, reader
 
     def run(
         self, profile: CommercialProfile, draws: int = 20_000, seed: int = 20260918

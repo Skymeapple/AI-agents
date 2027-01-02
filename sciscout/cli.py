@@ -1,6 +1,6 @@
 """Command line interface.
 
-Four verbs, matching the four things the platform does:
+The main verbs:
 
 ``discover``
     Find research directions in a corpus with no labels, and route each to a
@@ -12,6 +12,8 @@ Four verbs, matching the four things the platform does:
     Score research directions by importance, urgency and priority.
 ``model``
     Run the investment simulation for one direction.
+``check``
+    Check a scenario file without simulating, listing every problem at once.
 ``report``
     Do all of it and write a markdown report.
 
@@ -21,7 +23,10 @@ Run ``python -m sciscout.cli <verb> --help`` for arguments.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import datetime as dt
+import hashlib
+import json
 import sys
 from pathlib import Path
 
@@ -29,7 +34,7 @@ from .commercial.profile import PriorLibrary
 from .invest.model import DealTerms, MarketModel
 from .pipeline import Pipeline
 from .report import render_portfolio, render_track
-from .scenarios import ScenarioSet, render_comparison
+from .scenarios import ScenarioFileError, ScenarioSet, render_comparison
 from .scoring.sensitivity import weight_sensitivity
 from .sources.base import dump_works
 from .classify import classify, coverage_report
@@ -347,33 +352,74 @@ def cmd_discover(args) -> int:
     return 0
 
 
+def _check_scenarios(args, pipeline: Pipeline):
+    """Check a scenario file, as the `check` and `scenarios` verbs both do.
+
+    Shared so that a file `check` accepts is one `scenarios` will run.
+    """
+    _, tracks = _load_tracks(pipeline, Path(args.corpus), args.label_key)
+    by_id = {t.id: t for t in tracks}
+    profiles = {}
+
+    def profile_for(track_id: str):
+        if track_id not in by_id:
+            raise LookupError(
+                f"track {track_id!r} is not in {args.corpus}; "
+                f"available: {', '.join(by_id)}"
+            )
+        profile = pipeline.priors.profile(by_id[track_id])
+        if not profile.remaining_stages:
+            raise LookupError(
+                f"{profile.track_name} has no development stages remaining at "
+                "its inferred readiness, so there is nothing to model"
+            )
+        profiles[track_id] = profile
+        return profile
+
+    try:
+        scenario_set, problems = ScenarioSet.check(args.file, profile_for, args.track)
+    except OSError as exc:
+        print(f"error: cannot read {args.file}: {exc.strerror}", file=sys.stderr)
+        raise SystemExit(2) from None
+    return scenario_set, problems, profiles.get(scenario_set.track_id)
+
+
+def cmd_check(args) -> int:
+    """Check a scenario file without simulating. Exit 0 if it is fit to run."""
+    scenario_set, problems, _ = _check_scenarios(args, Pipeline())
+    digest = hashlib.sha256(Path(args.file).read_bytes()).hexdigest()
+    if args.json:
+        receipt = {
+            "ok": not problems,
+            "file": args.file,
+            "sha256": digest,
+            "corpus": args.corpus,
+            "corpus_sha256": hashlib.sha256(Path(args.corpus).read_bytes()).hexdigest(),
+            "track": scenario_set.track_id,
+            "scenarios": len(scenario_set.scenarios),
+            "problems": [dataclasses.asdict(p) for p in problems],
+        }
+        print(json.dumps(receipt, indent=2, ensure_ascii=False))
+    elif problems:
+        print(ScenarioFileError(Path(args.file), problems))
+    else:
+        print(
+            f"ok: {args.file}: {len(scenario_set.scenarios)} scenarios for "
+            f"{scenario_set.track_id} (sha256 {digest[:12]})"
+        )
+    return 1 if problems else 0
+
+
 def cmd_scenarios(args) -> int:
     """Compare named scenarios for one research direction."""
-    scenario_set = ScenarioSet.from_file(args.file)
-    track_id = args.track or scenario_set.track_id
-
     pipeline = Pipeline(asof=args.asof, draws=args.draws, seed=args.seed)
-    _, tracks = _load_tracks(pipeline, Path(args.corpus), args.label_key)
-    selected = [t for t in tracks if t.id == track_id]
-    if not selected:
-        print(
-            f"error: scenario file names track {track_id!r}, which is not in "
-            f"{args.corpus}; available: {', '.join(t.id for t in tracks)}",
-            file=sys.stderr,
-        )
-        return 2
-
-    profile = pipeline.priors.profile(selected[0])
-    if not profile.remaining_stages:
-        print(
-            f"error: {selected[0].name} has no development stages remaining at "
-            "its inferred readiness, so there is nothing to model",
-            file=sys.stderr,
-        )
+    scenario_set, problems, profile = _check_scenarios(args, pipeline)
+    if problems:
+        print(f"error: {ScenarioFileError(Path(args.file), problems)}", file=sys.stderr)
         return 2
 
     outcomes = scenario_set.run(profile, draws=args.draws, seed=args.seed)
-    markdown = render_comparison(outcomes, selected[0].name)
+    markdown = render_comparison(outcomes, profile.track_name)
     if args.out:
         Path(args.out).write_text(markdown)
         print(f"wrote {len(outcomes)} scenarios to {args.out}")
@@ -487,6 +533,16 @@ def build_parser() -> argparse.ArgumentParser:
     scenarios.add_argument("--track", help="override the track named in the file")
     scenarios.add_argument("--out", help="output file; prints to stdout if omitted")
     scenarios.set_defaults(func=cmd_scenarios)
+
+    check = sub.add_parser(
+        "check", help="check a scenario file, listing every problem, without simulating"
+    )
+    check.add_argument("--file", required=True, help="scenario YAML file")
+    check.add_argument("--corpus", default="data/demo_corpus.json", help="corpus JSON file")
+    check.add_argument("--label-key", default="track", help="as for `scenarios`")
+    check.add_argument("--track", help="override the track named in the file")
+    check.add_argument("--json", action="store_true", help="machine-readable receipt")
+    check.set_defaults(func=cmd_check)
 
     discovery = sub.add_parser(
         "discover", help="find research directions in a corpus without labels"

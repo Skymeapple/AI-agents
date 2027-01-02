@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Flywheel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a findings report with a design proposal, newspaper graphics-desk calm
+   IDEA a flywheel: one loop that turns each session into input for the next
+   PICTURE the loop drawn large, five stations on a ring with memory at the hub
+   COLOUR white, ink #0b0b10, signal green #00a862 band, mist #eafaf2; night #07130d
+   TYPE Space Grotesk 500/700 + Inter
+   LAYOUT title and verdict across the top, loop beneath at full width; then ruled sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--mute:light-dark(#4a5550,#9db3a6);--g:light-dark(#00a862,#2fd08a);--mist:light-dark(#eafaf2,#0f2219);--rule:light-dark(#d9e4de,#1f3a2c);--warn:light-dark(#c2410c,#fb923c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:700;max-width:22ch}
+h2{font-size:clamp(24px,2.6vw,32px);font-weight:700;margin-bottom:14px;max-width:30ch}
+h3{font-size:18px;font-weight:700;margin-bottom:4px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--g)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--g);color:#fff}
+.top p{color:#eafff4;font-size:18px;max-width:62ch;margin-top:14px}
+.top .k{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px 24px;margin-top:26px;border-top:1px solid #ffffff55;padding-top:16px}
+.k b{display:block;font:700 clamp(28px,3.4vw,40px)/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.k span{font-size:14px;color:#eafff4}
+.fig{position:relative;min-height:420px;background:var(--mist);border-radius:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--mist);stroke-width:4px;font-family:Inter,sans-serif}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:14px;white-space:nowrap}
+.nav a{color:var(--ink);text-decoration:none;flex:none}
+.nav a:hover{color:var(--g)}
+@media(min-width:900px){.nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+section{border-top:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px;padding:5px 0}
+.bar{height:16px;background:var(--g);border-radius:2px}
+.row .n{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px}
+.card{border-top:3px solid var(--ink);padding-top:10px}
+.card p{font-size:15px;color:var(--mute);margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.x{display:grid;grid-template-columns:12em minmax(0,1fr) 4em;gap:10px;align-items:center;padding:6px 0;font-size:15px;border-bottom:1px solid var(--rule)}
+.track{position:relative;height:18px}
+.track i{position:absolute;top:0;height:18px;border-radius:2px}
+.ten{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--ink)}
+.x .n{text-align:right;font-weight:600;white-space:nowrap}
+.tag{font-size:13px;color:var(--mute)}
+ol.steps{padding-left:1.2em;margin:0}
+ol.steps li{margin-bottom:10px;max-width:68ch}
+pre{background:var(--mist);padding:14px;border-radius:6px;overflow-x:auto;font-size:14px}
+@media(max-width:700px){.two{grid-template-columns:1fr}.row{grid-template-columns:7.5em minmax(0,1fr) 2.6em}.x{grid-template-columns:8.5em minmax(0,1fr) 3.4em}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.spin{animation:r 40s linear infinite;transform-origin:center;transform-box:fill-box}@keyframes r{to{transform:rotate(360deg)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Your research repeats seven patterns and has no memory between sessions</h1>
+<p>A study of every session since 22 August shows the same task types again and again, and results stuck in temporary containers that later sessions never see. The Flywheel adds that memory: a repository that each run reads first, answers one question in, and writes back to.</p>
+<div class="k">
+<div><b>300+</b><span>sessions reviewed, Aug 22 to Dec 4</span></div>
+<div><b>200</b><span>recent artifacts catalogued by theme</span></div>
+<div><b>~20</b><span>sessions whose results were left in a temporary folder</span></div>
+<div><b>~25</b><span>scheduled PR check-ins that found nothing</span></div>
+</div>
+</div></header>
+<nav class="nav" aria-label="Sections"><a href="#loop">The loop</a><a href="#themes">What you study</a><a href="#shapes">How you ask</a><a href="#tenx">What the work found</a><a href="#leaks">Where effort leaked</a><a href="#framework">The framework</a><a href="#start">Start it</a></nav>
+
+<section class="band" id="loop"><div class="wrap">
+<h2>One loop, with the repository as its memory</h2>
+<div class="fig" id="loopfig" role="img" aria-label="Flywheel loop: pick, run playbook, verify, write back, reweight, around a shared knowledge hub"><svg></svg></div>
+<p class="note">Daily: one question, start to finish. Weekly: consolidate findings into principles, score forecasts, and reweight topics toward what you engaged with.</p>
+</div></section>
+
+<section class="band" id="themes"><div class="wrap two">
+<div>
+<h2>AI's trajectory leads; math and 10x redesigns are the steadiest</h2>
+<p>Artifacts by theme, tagged by title. The "Ledger" pages were a daily essay series in October and November; they now feed the AI-trajectory and markets themes in the profile.</p>
+<p>The profile weights the topics that run daily from this count and from how often each theme came back over the months, not just its volume.</p>
+</div>
+<div><div id="themebars"></div><p class="note">Source: the 200 most recent artifacts (observed). Themes assigned by keyword; a few titles could fit two.</p></div>
+</div></section>
+
+<section class="band" id="shapes"><div class="wrap">
+<h2>Seven task shapes cover nearly every request, so each became a playbook</h2>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="tenx"><div class="wrap two">
+<div>
+<h2>10x arrived in software pipelines and stopped short everywhere else</h2>
+<p>The clearest finding across sessions. Every 10x brief on a physical system, a human process or model learning ended between 1.5x and 5x, and the reports said why: experiment cycles, measurement noise, physics, data. The pipelines that cleared 10x were pure computation.</p>
+<p>The playbook for 10x redesigns now starts by breaking the target into its bottleneck factors, so the realistic ceiling is visible before the design work.</p>
+</div>
+<div><div id="tenxrows"></div><p class="note">Multiple against each run's own baseline, from session summaries. Where a run reported a range, the bar shows its upper end (geometric midpoint for paper conversion). Dashed line marks 10x; logarithmic scale.</p></div>
+</div></section>
+
+<section class="band" id="leaks"><div class="wrap">
+<h2>Most lost effort came from setup and storage, not from the research</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Leak</th><th>Evidence</th><th>Fix in the Flywheel</th></tr></thead>
+<tbody id="leakrows"></tbody>
+</table></div>
+</div></section>
+
+<section class="band" id="framework"><div class="wrap two">
+<div>
+<h2>The framework is small: four documents, three data files and one tool</h2>
+<p>It keeps what the two earlier loops did well: success criteria written before the work, a learnings file that changes the rules, and a source on every number. The engine is about 250 lines of standard-library Python with 9 passing tests.</p>
+<p><code>fly.py next</code> ranks open questions by topic weight × value × freshness, and every fifth run explores the least-covered topic so the loop doesn't narrow. Forecasts get resolve dates and a Brier score, so the loop can measure whether its own predictions hold up.</p>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>File</th><th>What it holds</th><th>Seeded</th></tr></thead>
+<tbody id="filerows"></tbody>
+</table></div>
+</div></section>
+
+<section class="band" id="start"><div class="wrap two">
+<div>
+<h2>Two steps to start it</h2>
+<ol class="steps">
+<li><b>Give this session push access to Skymeapple/AI-agents.</b> The attempt to attach the repository was refused here, so the files are only in this session's temporary container. Once access is allowed, they go on a <code>flywheel</code> branch and a draft PR.</li>
+<li><b>Approve the schedule.</b> Proposed: a daily run at a quiet hour and a Sunday synthesis, each a fresh session. It pauses itself and asks after three blocked days, instead of logging empty ones.</li>
+</ol>
+<p>The first pick, given today's queue: the weekly AI frontier scan, compared against the AI-proficiency findings.</p>
+</div>
+<div>
+<pre>python tools/fly.py status
+python tools/fly.py next
+# Q004 [ai-trajectory] value 5 (exploit: score 1.200)
+#   Weekly AI frontier scan: new model releases and
+#   benchmark results this week, diffed against our
+#   AI-proficiency findings.</pre>
+</div>
+</div></section>
+
+<script>
+{
+const themes=[["AI trajectory",48],["Ledger series",47],["Product 10x",27],["Space",26],["Math & formal",22],["Markets & macro",12],["Robotics & infra",12],["Creative",6]];
+const mx=Math.max(...themes.map(t=>t[1]));
+document.getElementById('themebars').innerHTML=themes.map(([n,v])=>`<div class="row"><span>${n}</span><div class="bar" style="width:${v/mx*100}%"></div><span class="n">${v}</span></div>`).join('');
+
+const shapes=[["P1 Proficiency scale","Score each field on a fixed scale, explain the gap, then give dates and pathways to the next level."],["P2 10x redesign","One metric, bottleneck factors, design, simulate, verdict against 10x in the first line."],["P3 Scenario model","A quantity with a date, drivers with sourced history, a backtest, then a sensitivity ranking."],["P4 Verify or audit","Atomic claims, a check for each, a verdict table. The most reliable source of real results."],["P5 Frontier scan","Top-N lists and weekly scans; the change since the last scan is the headline."],["P6 Explainer","High-school and university versions, in Chinese or English, built only from verified studies."],["P7 Device OS","Safety requirements, layered build, a verification ladder of unit, simulation, fleet and fuzz tests."]];
+document.getElementById('cards').innerHTML=shapes.map(([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+const tx=[["Paper conversion (midpoint of 9–133x)",35,"sw"],["Scalable discovery",21,"sw"],["Cosmology likelihood",13.5,"sw"],["Tensile prediction (3–5x)",5,"hw"],["EV energy per km",3.7,"hw"],["AI training (2–3x)",3,"hw"],["Curriculum learning (2–2.5x)",2.5,"hw"],["Enterprise processes (1.1–1.5x)",1.5,"hw"]];
+const L=v=>Math.log10(v)/Math.log10(50)*100;
+document.getElementById('tenxrows').innerHTML=tx.map(([n,v,k])=>`<div class="x"><span>${n}<br><span class="tag">${k==='sw'?'software':'physical, human or learning'}</span></span><div class="track"><i style="left:0;width:${L(v)}%;background:${k==='sw'?'var(--g)':'var(--warn)'}"></i><span class="ten" style="left:${L(10)}%"></span></div><span class="n">${v}x</span></div>`).join('');
+
+const leaks=[["Results left in temporary containers","About 20 sessions ended with work in /home/user or the scratchpad, uncommitted","Every run pushes before it reports; nothing counts until saved"],["GitHub access","6+ sessions blocked on installing the Claude GitHub App for Langlands-proof","Access check is step D0; one clear fix, then offline work"],["Fan-outs stalling on limits","AI-100 ran 10 batches; most paused with drafts unreviewed","One question per run; at most 2–3 sessions at once"],["Check-ins with nothing to check","~25 scheduled PR re-checks on drafts #9–#20; none found an event; none merged","No PR babysitting; PR state goes in the weekly digest"],["Single external dependency","research-lab idle 8 days without publish tokens; search quota out 5 days","Fallback source per playbook; pause and ask after 3 blocked days"],["Duplicate sessions","Great-power cycles ×2, RH-in-Lean ×2, art framework ×3, minutes apart","fly.py next lists prior findings before a run starts"]];
+document.getElementById('leakrows').innerHTML=leaks.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+const files=[["PROFILE.md","8 topics with weights, how you ask, the quality bar","8 topics"],["PROTOCOL.md","Daily run D0–D6, weekly synthesis W1–W4, fixed rules","—"],["playbooks/","The seven task shapes, each with past runs and a success criterion","7"],["PRINCIPLES.md","Lessons backed by several sessions: 6 about the world, 7 about how we work","13"],["findings.jsonl","Claims with source, confidence and a re-check date","29"],["questions.jsonl","The research queue, mostly threads earlier sessions left open","15"],["predictions.jsonl","Dated forecasts to score later","3"],["catalog.json","The 200 most recent artifacts with theme and link","200"],["tools/fly.py","status, next, add-*, done, resolve, digest","9 tests"]];
+document.getElementById('filerows').innerHTML=files.map(([a,b,c])=>`<tr><td><code>${a}</code></td><td>${b}</td><td class="num">${c}</td></tr>`).join('');
+
+const s=document.querySelector('#loopfig svg');
+const st=[["Pick","fly.py next"],["Run","a playbook"],["Verify","sources, reruns, kernels"],["Write back","findings, forecasts, questions"],["Reweight","weekly, from your feedback"]];
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,cx=W/2,cy=H/2,narrow=W<520;const R=Math.min(W*(narrow?.34:.3),H*.36);
+let o=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--g)"/></marker></defs>`;
+o+=`<circle class="spin" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--g)" stroke-width="3" stroke-dasharray="4 10"/>`;
+const pts=st.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/st.length;return[cx+R*Math.cos(a),cy+R*Math.sin(a),a]});
+pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length];const a1=p[2]+.26,a2=q[2]-.26+(i===pts.length-1?2*Math.PI:0);const r2=R;
+o+=`<path d="M${cx+r2*Math.cos(a1)},${cy+r2*Math.sin(a1)} A${r2},${r2} 0 0 1 ${cx+r2*Math.cos(a2)},${cy+r2*Math.sin(a2)}" fill="none" stroke="var(--g)" stroke-width="5" marker-end="url(#ah)"/>`});
+const hr=Math.min(R*.5,90);
+o+=`<circle cx="${cx}" cy="${cy}" r="${hr}" fill="var(--ink)"/><text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="${narrow?14:17}" font-weight="700" fill="var(--bg)" style="stroke:none">knowledge/</text><text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="13" fill="var(--bg)" style="stroke:none">memory in git</text>`;
+pts.forEach(([x,y,a],i)=>{const nr=narrow?20:26;o+=`<circle cx="${x}" cy="${y}" r="${nr}" fill="var(--bg)" stroke="var(--g)" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)" style="stroke:none">${i+1}</text>`;
+const c=Math.cos(a),dx=c>.3?1:c<-.3?-1:0,lx=x+dx*(nr+10),ly=y+(dx===0?(Math.sin(a)<0?-nr-24:nr+22):-4);const anc=dx>0?'start':dx<0?'end':'middle';
+o+=`<text x="${lx}" y="${ly}" text-anchor="${anc}" font-size="${narrow?14:16}" font-weight="700" fill="var(--ink)">${st[i][0]}</text>`;if(!narrow)o+=`<text x="${lx}" y="${ly+18}" text-anchor="${anc}" font-size="13" fill="var(--mute)">${st[i][1]}</text>`});
+s.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>

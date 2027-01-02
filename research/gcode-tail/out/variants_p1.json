@@ -1,0 +1,380 @@
+{
+ "2": {
+  "name": "Vertebrate Mitochondrial",
+  "sense_reassigned": [
+   "ATA"
+  ],
+  "in_arg_or_ser": [],
+  "stop_involved": [
+   "TGA",
+   "AGA",
+   "AGG"
+  ],
+  "changes": {
+   "TGA": "*->W",
+   "ATA": "I->M",
+   "AGA": "R->*",
+   "AGG": "R->*"
+  }
+ },
+ "3": {
+  "name": "Yeast Mitochondrial",
+  "sense_reassigned": [
+   "CTT",
+   "CTC",
+   "CTA",
+   "CTG",
+   "ATA"
+  ],
+  "in_arg_or_ser": [],
+  "stop_involved": [
+   "TGA"
+  ],
+  "changes": {
+   "TGA": "*->W",
+   "CTT": "L->T",
+   "CTC": "L->T",
+   "CTA": "L->T",
+   "CTG": "L->T",
+   "ATA": "I->M"
+  }
+ },
+ "4": {
+  "name": "Mold Mitochondrial",
+  "sense_reassigned": [],
+  "in_arg_or_ser": [],
+  "stop_involved": [
+   "TGA"
+  ],
+  "changes": {
+   "TGA": "*->W"
+  }
+ },
+ "5": {
+  "name": "Invertebrate Mitochondrial",
+  "sense_reassigned": [
+   "ATA",
+   "AGA",
+   "AGG"
+  ],
+  "in_arg_or_ser": [
+   "AGA",
+   "AGG"
+  ],
+  "stop_involved": [
+   "TGA"
+  ],
+  "changes": {
+   "TGA": "*->W",
+   "ATA": "I->M",
+   "AGA": "R->S",
+   "AGG": "R->S"
+  }
+ },
+ "6": {
+  "name": "Ciliate Nuclear",
+  "sense_reassigned": [],
+  "in_arg_or_ser": [],
+  "stop_involved": [
+   "TAA",
+   "TAG"
+  ],
+  "changes": {
+   "TAA": "*->Q",
+   "TAG": "*->Q"
+  }
+ },
+ "9": {
+  "name": "Echinoderm Mitochondrial",
+  "sense_reassigned": [
+   "AAA",
+   "AGA",
+   "AGG"
+  ],
+  "in_arg_or_ser": [
+   "AGA",
+   "AGG"
+  ],
+  "stop_involved": [
+   "TGA"
+  ],
+  "changes": {
+   "TGA": "*->W",
+   "AAA": "K->N",
+   "AGA": "R->S",
+   "AGG": "R->S"
+  }
+ },
+ "10": {
+  "name": "Euplotid Nuclear",
+  "sense_reassigned": [],
+  "in_arg_or_ser": [],
+  "stop_involved": [
+   "TGA"
+  ],
+  "changes": {
+   "TGA": "*->C"
+  }
+ },
+ "11": {
+  "name": "Bacterial",
+  "sense_reassigned": [],
+  "in_arg_or_ser": [],
+  "stop_involved": [],
+  "changes": {}
+ },
+ "12": {
+  "name": "Alternative Yeast Nuclear",
+  "sense_reassigned": [
+   "CTG"
+  ],
+  "in_arg_or_ser": [],
+  "stop_involved": [],
+  "changes": {
+   "CTG": "L->S"
+  }
+ },
+ "13": {
+  "name": "Ascidian Mitochondrial",
+  "sense_reassigned": [
+   "ATA",
+   "AGA",
+   "AGG"
+  ],
+  "in_arg_or_ser": [
+   "AGA",
+   "AGG"
+  ],
+  "stop_involved": [
+   "TGA"
+  ],
+  "changes": {
+   "TGA": "*->W",
+   "ATA": "I->M",
+   "AGA": "R->G",
+   "AGG": "R->G"
+  }
+ },
+ "14": {
+  "name": "Alternative Flatworm Mitochondrial",
+  "sense_reassigned": [
+   "AAA",
+   "AGA",
+   "AGG"
+  ],
+  "in_arg_or_ser": [
+   "AGA",
+   "AGG"
+  ],
+  "stop_involved": [
+   "TAA",
+   "TGA"
+  ],
+  "changes": {
+   "TAA": "*->Y",
+   "TGA": "*->W",
+   "AAA": "K->N",
+   "AGA": "R->S",
+   "AGG": "R->S"
+  }
+ },
+ "15": {
+  "name": "Blepharisma Macronuclear",
+  "sense_reassigned": [],
+  "in_arg_or_ser": [],
+  "stop_involved": [
+   "TAG"
+  ],
+  "changes": {
+   "TAG": "*->Q"
+  }
+ },
+ "16": {
+  "name": "Chlorophycean Mitochondrial",
+  "sense_reassigned": [],
+  "in_arg_or_ser": [],
+  "stop_involved": [
+   "TAG"
+  ],
+  "changes": {
+   "TAG": "*->L"
+  }
+ },
+ "21": {
+  "name": "Trematode Mitochondrial",
+  "sense_reassigned": [
+   "ATA",
+   "AAA",
+   "AGA",
+   "AGG"
+  ],
+  "in_arg_or_ser": [
+   "AGA",
+   "AGG"
+  ],
+  "stop_involved": [
+   "TGA"
+  ],
+  "changes": {
+   "TGA": "*->W",
+   "ATA": "I->M",
+   "AAA": "K->N",
+   "AGA": "R->S",
+   "AGG": "R->S"
+  }
+ },
+ "22": {
+  "name": "Scenedesmus obliquus Mitochondrial",
+  "sense_reassigned": [],
+  "in_arg_or_ser": [],
+  "stop_involved": [
+   "TCA",
+   "TAG"
+  ],
+  "changes": {
+   "TCA": "S->*",
+   "TAG": "*->L"
+  }
+ },
+ "23": {
+  "name": "Thraustochytrium Mitochondrial",
+  "sense_reassigned": [],
+  "in_arg_or_ser": [],
+  "stop_involved": [
+   "TTA"
+  ],
+  "changes": {
+   "TTA": "L->*"
+  }
+ },
+ "24": {
+  "name": "Pterobranchia Mitochondrial",
+  "sense_reassigned": [
+   "AGA",
+   "AGG"
+  ],
+  "in_arg_or_ser": [
+   "AGA",
+   "AGG"
+  ],
+  "stop_involved": [
+   "TGA"
+  ],
+  "changes": {
+   "TGA": "*->W",
+   "AGA": "R->S",
+   "AGG": "R->K"
+  }
+ },
+ "25": {
+  "name": "Candidate Division SR1",
+  "sense_reassigned": [],
+  "in_arg_or_ser": [],
+  "stop_involved": [
+   "TGA"
+  ],
+  "changes": {
+   "TGA": "*->G"
+  }
+ },
+ "26": {
+  "name": "Pachysolen tannophilus Nuclear",
+  "sense_reassigned": [
+   "CTG"
+  ],
+  "in_arg_or_ser": [],
+  "stop_involved": [],
+  "changes": {
+   "CTG": "L->A"
+  }
+ },
+ "27": {
+  "name": "Karyorelict Nuclear",
+  "sense_reassigned": [],
+  "in_arg_or_ser": [],
+  "stop_involved": [
+   "TAA",
+   "TAG"
+  ],
+  "changes": {
+   "TAA": "*->Q",
+   "TAG": "*->Q"
+  }
+ },
+ "28": {
+  "name": "Condylostoma Nuclear",
+  "sense_reassigned": [],
+  "in_arg_or_ser": [],
+  "stop_involved": [],
+  "changes": {}
+ },
+ "29": {
+  "name": "Mesodinium Nuclear",
+  "sense_reassigned": [],
+  "in_arg_or_ser": [],
+  "stop_involved": [
+   "TAA",
+   "TAG"
+  ],
+  "changes": {
+   "TAA": "*->Y",
+   "TAG": "*->Y"
+  }
+ },
+ "30": {
+  "name": "Peritrich Nuclear",
+  "sense_reassigned": [],
+  "in_arg_or_ser": [],
+  "stop_involved": [
+   "TAA",
+   "TAG"
+  ],
+  "changes": {
+   "TAA": "*->E",
+   "TAG": "*->E"
+  }
+ },
+ "31": {
+  "name": "Blastocrithidia Nuclear",
+  "sense_reassigned": [],
+  "in_arg_or_ser": [],
+  "stop_involved": [
+   "TGA"
+  ],
+  "changes": {
+   "TGA": "*->W"
+  }
+ },
+ "32": {
+  "name": "Balanophoraceae Plastid",
+  "sense_reassigned": [],
+  "in_arg_or_ser": [],
+  "stop_involved": [
+   "TAG"
+  ],
+  "changes": {
+   "TAG": "*->W"
+  }
+ },
+ "33": {
+  "name": "Cephalodiscidae Mitochondrial",
+  "sense_reassigned": [
+   "AGA",
+   "AGG"
+  ],
+  "in_arg_or_ser": [
+   "AGA",
+   "AGG"
+  ],
+  "stop_involved": [
+   "TAA",
+   "TGA"
+  ],
+  "changes": {
+   "TAA": "*->Y",
+   "TGA": "*->W",
+   "AGA": "R->S",
+   "AGG": "R->K"
+  }
+ }
+}

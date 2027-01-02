@@ -156,9 +156,46 @@ Those are exactly the two standing anomalies of code-evolution theory `[LIT]`:
 Arg is the classic exception to biosynthetic and coevolution accounts and is
 often argued to be a late addition, and Ser is the only amino acid with two
 disjoint, non-adjacent codon blocks (UCN and AGY). The claim is therefore
-testable against the late-addition hypothesis, and it predicts that variant and
-engineered codes which reassign Arg or Ser codons should move the worst-case
-statistic disproportionately to their effect on the mean.
+testable against the late-addition hypothesis, and it predicted that variant
+codes reassigning Arg or Ser codons should move the worst-case statistic
+disproportionately to their effect on the mean. That prediction was tested
+below and **failed**.
+
+### Tested against the 27 natural codes — and mostly not supported
+
+The late-addition reading above was a hypothesis, so it was tested.
+Predictions fixed first in `PREREGISTRATION2.md`; run in `variants.py`,
+output in `out/variants.txt`. Data: all NCBI translation tables `[SOURCED]`.
+
+**P1 — are reassigned sense codons concentrated in the Arg/Ser blocks?**
+`[OBSERVED]` 28 sense-codon reassignments across the 26 variant tables, 14 of
+them (50.0%) in the SGC's Arg or Ser blocks against a 19.7% null share. The bet
+(>=40%) is met on that count — but the pre-registered confound bites: the
+concentration is almost entirely one recurrent event, **AGA/AGG Arg
+reassignment, which recurs in 7 tables (5, 9, 13, 14, 21, 24, 33), all
+mitochondrial and many closely related**. De-duplicated to 13 distinct
+reassignments, the share is 38.5% — still about twice the baseline, but below
+the bet, on n = 13, without phylogenetic correction.
+
+A second thing the prediction got wrong: **Ser-block codons are never the source
+of a reassignment, only the destination** (R→S, five times). Arg codons move
+away; Ser is what they become. So the Arg half of the finding has suggestive
+support and **the Ser half has none in this form**. That distinction was not in
+the prediction and is a genuine correction to it.
+
+**P2 — do variants move the worst case more than the mean?** `[OBSERVED]`
+**Refuted.** Over 30 sampled rulers, median |z_mean| = 0.302 against median
+|z_worstcase| = 0.207, and the worst case moves more in only 8 of 26 tables.
+Also worth stating: every |z| is below 0.8 null standard deviations, so the
+natural variants barely move either statistic — consistent with variant codes
+retaining near-optimal placement `[LIT]`.
+
+**So:** the Arg/Ser result stands as a statement about the *structure* of the
+standard code, which is what the null analysis measures. The evolutionary
+reading floated above — that the deficit is the price of late, loosely
+constrained additions — does **not** get support from the variant codes, and
+the one risky prediction it made is refuted. That interpretation should be
+treated as open, and this note no longer advances it.
 
 ## What this contradicts
 
@@ -224,4 +261,5 @@ cd research/gcode-tail && python3 -I run2.py 50000 200000
 cd research/gcode-tail && python3 -I jackknife.py  # ~6 min
 cd research/gcode-tail && python3 -I robust.py 150       # ruler x weighting sweep, ~7 min
 cd research/gcode-tail && python3 -I robust_jack.py 20   # localisation across rulers, ~4 min
+cd research/gcode-tail && python3 -I variants.py 30      # the 27 natural codes, ~3 min
 ```

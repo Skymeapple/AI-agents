@@ -1,0 +1,45 @@
+{
+ "many_messages": {
+  "sets": 6000,
+  "min_slack": 0.005395711221767273,
+  "min_ratio": 1.2466766748275537
+ },
+ "protocols": {
+  "protocols": 60,
+  "min_ratio": 7.262308595197122
+ },
+ "sharpness": {
+  "single_unit_ratio": {
+   "0.01": 1.40549417212021,
+   "0.1": 1.0986122886681102,
+   "0.3": 1.014911985416813,
+   "0.45": 1.0008387911061023,
+   "0.49": 1.000033342002668
+  },
+  "tilted_well": {
+   "1.0": {
+    "cost_shallow_over_gap": 3.9998960872627634,
+    "weight_shallow": 0.020108154146926273
+   },
+   "2.0": {
+    "cost_shallow_over_gap": 4.000004809368079,
+    "weight_shallow": 0.0004322692858514407
+   },
+   "3.0": {
+    "cost_shallow_over_gap": 4.000004478884075,
+    "weight_shallow": 9.765042352511693e-06
+   }
+  }
+ },
+ "quantum_pairs": {
+  "pairs": 2500,
+  "min_slack": 1.3140581501050673e-05,
+  "min_ratio": 1.077688028925736
+ },
+ "logical_qubits": {
+  "states": 500,
+  "min_slack_entropy": 0.024615509835720615,
+  "min_slack_information": 0.016985704969753036,
+  "min_cost_over_entropy": 1.6341895213263855
+ }
+}

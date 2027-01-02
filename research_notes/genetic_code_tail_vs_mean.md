@@ -45,16 +45,56 @@ measure. Above 0.5 means the SGC is worse than most of its mean-matched peers.
 | Q99 | 0.210 | 0.620 |
 | `cmax` per-codon worst case, averaged | **0.895** | **0.981** |
 
-Only two statements survive both transforms:
+### Generalised: the family across all 548 published rulers
+
+`[OBSERVED]` The table above is one ruler. Running the whole family over every
+usable published AAindex1 scale under both transforms gives 1096 settings, 1062
+with a testable band (`tailfamily_allscales.py`, `out/tailfamily_allscales*`).
+Percentage of settings in which the SGC is **worse** than most of its
+mean-matched peers:
+
+| measure | all testable (n=1062) | rulers with SGC mean rank < 0.01 (n=173) |
+|---|---|---|
+| `cmax` | **82%** | **92%** |
+| CVaR90 | 68% | 71% |
+| CVaR75 | 68% | 68% |
+| CVaR95 | 64% | 65% |
+| CVaR50 | 60% | 43% |
+| Q95 | 55% | 53% |
+| Q90 | 52% | 61% |
+| CVaR99 | 51% | 55% |
+| Q99 | 45% | 47% |
+| `gmax` | 40% | 57% |
+| Q75 | 28% | 24% |
+
+**No measure except `cmax` gives a decisive verdict across real published
+rulers.** Everything else sits between 28% and 71%, i.e. between a weak lean and
+a coin flip. The one measure that does speak decisively is the one that is not a
+risk measure. That is the finding.
+
+The shape is at least coherent: a mild tendency to be worse in the mid-upper
+tail (CVaR75-CVaR95) and better at the very tip (`gmax` 40%, Q75 28%), with
+nothing strong in either direction.
+
+It also corrects this note's own earlier explanation. Splitting by transform:
+`cmax` is 81% (absolute, n=532) against 84% (squared, n=530); `gmax` 39% against
+40%; CVaR90 64% against 72%. So **squaring is not the main source of the
+variation** - the earlier claim that everything between flips on whether damage
+is squared was specific to polar requirement, not general. The ruler is what
+varies, not the transform.
+
+### On polar requirement alone, two statements survive both transforms
+
+They do **not** generalise as strong claims - `gmax` puts the SGC better in only
+60% of published rulers - so they are reported as ruler-specific:
 
 1. `[OBSERVED]` The SGC's **single worst substitution** is better than 79-93% of
    the codes that match its mean. It does protect the extreme.
 2. `[OBSERVED]` The SGC's **per-codon worst case, averaged over codons**, is worse
    than 90-98% of them.
 
-Everything between reverses depending on whether damage is squared. So
-"is the code a tail optimiser?" has no metric-free answer, and the honest result
-of this exercise is that finding.
+So the question of whether the code is a tail optimiser has no metric-free
+answer, and the honest result of this exercise is that finding.
 
 `cmax` should not have carried a headline. Despite its name it is not a risk
 measure: it is a per-site aggregate dominated by the bulk of codons, which is why
@@ -167,6 +207,7 @@ pip install biopython numpy aaindex   # NOT added to this project's dependencies
 cd research/gcode-tail
 python3 -I tailfamily.py 10000000     # the tail-measure family, ~5 min
 python3 -I tailfamily.py 10000000 sq  # same under MS0
+python3 -I tailfamily_allscales.py 200000  # the family x 548 rulers, ~17 min
 python3 -I aaindex_sweep.py 200000    # polar requirement + all 548 scales, ~20 min
 python3 -I polar_deep.py 10000000     # conditional cmax test, ~7 min
 python3 -I diag.py                    # worst-case substitutions

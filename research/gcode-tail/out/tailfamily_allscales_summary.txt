@@ -1,0 +1,48 @@
+ruler x transform settings: 1096 total, 1062 with a testable band
+
+all testable  (n=1062)
+  measure    median  SGC worse(>0.5)  SGC better(<0.5)
+  CVaR50     0.546            60%              40%
+  CVaR75     0.673            68%              32%
+  CVaR90     0.678            68%              32%
+  CVaR95     0.622            64%              36%
+  CVaR99     0.513            51%              49%
+  Q75        0.258            28%              72%
+  Q90        0.521            52%              48%
+  Q95        0.540            55%              45%
+  Q99        0.456            45%              55%
+  cmax       0.837            82%              18%
+  gmax       0.402            40%              60%
+
+mean rank < 0.05  (n=331)
+  measure    median  SGC worse(>0.5)  SGC better(<0.5)
+  CVaR50     0.497            50%              50%
+  CVaR75     0.658            68%              31%
+  CVaR90     0.680            69%              30%
+  CVaR95     0.640            66%              33%
+  CVaR99     0.563            56%              44%
+  Q75        0.239            25%              74%
+  Q90        0.479            49%              50%
+  Q95        0.537            55%              45%
+  Q99        0.472            48%              52%
+  cmax       0.920            85%              15%
+  gmax       0.544            55%              45%
+
+mean rank < 0.01  (n=173)
+  measure    median  SGC worse(>0.5)  SGC better(<0.5)
+  CVaR50     0.466            43%              57%
+  CVaR75     0.695            68%              30%
+  CVaR90     0.686            71%              29%
+  CVaR95     0.631            65%              34%
+  CVaR99     0.548            55%              45%
+  Q75        0.238            24%              76%
+  Q90        0.620            61%              38%
+  Q95        0.521            53%              47%
+  Q99        0.472            47%              53%
+  cmax       0.937            92%               8%
+  gmax       0.561            57%              43%
+
+by transform: absolute n=532, squared n=530
+  cmax    abs median 0.809 (worse in 81%)   sq median 0.848 (worse in 84%)
+  gmax    abs median 0.401 (worse in 39%)   sq median 0.403 (worse in 40%)
+  CVaR90  abs median 0.627 (worse in 64%)   sq median 0.707 (worse in 72%)

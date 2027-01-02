@@ -13,7 +13,7 @@ neither a declaration nor an external link. This project works them off.
 - `Thousand/`: the Lean proofs. `python check.py` builds everything and audits every named declaration; only
   propext, Classical.choice and Quot.sound are allowed as assumptions.
 
-State after the first two batches (the third is in progress):
+State on 2027-01-02, when the work was stopped:
 472 of the 949 entries are complete (447 proved here, 25 found in Mathlib) and 3 are partial, with 845
 audited declarations. An independent AI review found one wrong definition (a "square" that allowed a folded
 figure), which is corrected, and readings that were too narrow, which are marked `partial` or completed. The

@@ -77,3 +77,18 @@ had never been told which Java the prover reads. Two changes:
 
 That run scored 0/16 on the gate without notes and 0/16 with them. The arms,
 splits, measures and number of generations are unchanged.
+
+## Amendment 2, before any test-split program was translated
+
+The second learning run was also stopped after one generation (gate 0/16 again).
+The notes now suggested helpers such as `fit(v, 2, "1000")` that build the
+modulus from a text parameter: ordinary Java, inside the described subset, and
+unreadable to the checker, which only accepted a literal in place. The checker
+now follows constant strings through parameters, and allows helpers overloaded
+by arity. No prompt changed.
+
+Re-checking that run's stored translations with the wider reader, with the gate's
+16 attempts: no notes, 0 proved; with notes, at least 2 proved and most others no
+longer refuted. Because many attempts on hard programs end `unknown`, one
+secondary measure is added: the share of first attempts with no difference found
+(`proved` or `unknown`). The primary measure stays as it was.

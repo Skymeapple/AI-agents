@@ -116,9 +116,9 @@ class Parser:
                 self.mods()
                 params.append((self.need(*TYPES), self.name()))
                 self.take(",")
-            if name in self.methods:
-                raise Unsupported("overloaded methods")
-            self.methods[name] = Method(ty, params, self.block())
+            if (name, len(params)) in self.methods:
+                raise Unsupported("methods overloaded on parameter types")
+            self.methods[name, len(params)] = Method(ty, params, self.block())
         if self.i != len(self.t):
             raise Unsupported("more than one class")
 
@@ -249,12 +249,7 @@ class Parser:
             a = self.args()
             if len(a) != 1:
                 raise Unsupported("BigDecimal constructor with several arguments")
-            if a[0][0] != "str":
-                e = ("call", ("var", "BigDecimal"), "valueOf", a)
-            elif re.fullmatch(r"[+-]?\d+(\.\d+)?", a[0][1]):
-                e = ("lit", sem.parse_num(a[0][1]))
-            else:
-                raise Unsupported('BigDecimal must be built from a plain "123.45" literal')
+            e = ("new", a[0])
         else:
             e = ("var", self.name())
             if self.peek() == "(":
@@ -274,7 +269,7 @@ class Interp:
         self.top = self.pending = None
         for name, _, e in p.consts:
             self.consts[name] = self.ev(e, {}, True)
-        run = self.methods.get("run")
+        run = self.methods.get(("run", 1))
         if not run or [t for t, _ in run.params] != ["Rec"] or run.type != "void":
             raise Unsupported("expected `static void run(Rec r)`")
 
@@ -285,8 +280,8 @@ class Interp:
         return self.rec, self.throws
 
     def call(self, name, args, g):
-        m = self.methods.get(name)
-        if not m or len(m.params) != len(args):
+        m = self.methods.get((name, len(args)))
+        if not m:
             raise Unsupported(f"method {name}")
         self.depth += 1
         if self.depth > 20:
@@ -401,9 +396,15 @@ class Interp:
         if k == "lit":
             return e[1]
         if k == "str":
-            if len(e[1]) != 1:
-                raise Unsupported("strings other than one character")
-            return Chr(ord(e[1]))
+            return Chr(ord(e[1])) if len(e[1]) == 1 else e[1]
+        if k == "new":
+            v = self.ev(e[1], env, g)
+            if isinstance(v, sem.Val):
+                return v
+            text = chr(v.t) if isinstance(v, Chr) and isinstance(v.t, int) else v
+            if not isinstance(text, str) or not re.fullmatch(r"[+-]?\d+(\.\d+)?", text):
+                raise Unsupported('BigDecimal must be built from a plain "123.45" string')
+            return sem.parse_num(text)
         if k == "var":
             if e[1] in env:
                 return env[e[1]]
@@ -481,8 +482,8 @@ class Interp:
         a = self.ev(recv, env, g)
         args = [self.ev(x, env, g) for x in argx]
         if isinstance(a, Chr):
-            if name == "equals" and len(args) == 1 and isinstance(args[0], Chr):
-                return sem.eq(a, args[0])
+            if name == "equals" and len(args) == 1 and isinstance(args[0], (Chr, str)):
+                return sem.eq(a, args[0]) if isinstance(args[0], Chr) else False
             raise Unsupported(f"String.{name}")
         a = self.val(a)
         n = len(args)

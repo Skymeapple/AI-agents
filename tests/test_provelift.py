@@ -93,6 +93,16 @@ def test_unmodelled_cobol_is_declined(body):
         check.eval_cobol(p, {"A": 100, "B": 0})
 
 
+def test_helper_may_take_its_modulus_as_text():
+    p = program("COMPUTE B = A * 2")
+    help_ = ("static BigDecimal s(BigDecimal v, int d, String m) "
+             "{ return v.setScale(d, RoundingMode.DOWN).remainder(new BigDecimal(m)); } "
+             "static BigDecimal s(BigDecimal v, String m) { return s(v, 2, m); }")
+    two = 'r.b = s(r.a.multiply(new BigDecimal(2)), "%s");'
+    assert check.check(p, klass(two % "1000", help_)).status == "proved"
+    assert check.check(p, klass(two % "100", help_)).status == "refuted"
+
+
 def test_break_leaves_only_the_inner_loop():
     p = program("COMPUTE B = 6")
     v = check.check(p, klass(

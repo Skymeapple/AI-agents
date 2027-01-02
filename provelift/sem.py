@@ -91,6 +91,12 @@ def ite(c, a, b):
         return b
     if a is None or b is None:  # unassigned Java local; javac rejects its use
         return b if a is None else a
+    if a is b:
+        return a
+    if isinstance(a, str) or isinstance(b, str) or type(a).__name__ == "Mode":
+        if a == b:
+            return a
+        raise Unsupported("a string or rounding mode chosen by the data")
     if isinstance(a, Chr):
         return a if a == b else Chr(z3.If(c, _z(a.t), _z(b.t)))
     if isinstance(a, (bool, z3.BoolRef)):

@@ -1,0 +1,61 @@
+import Cor312.Skeleton
+
+/-!
+# Tests of the Corollary 3.12 skeleton
+-/
+
+namespace Cor312.Tests
+
+open Cor312
+
+/-! ## Formula (1.5) by direct computation at `ℓ = 5` (`ℓ⋆ = 2`) -/
+
+/-- `(1/2)((d − D/10) + (2d − 4D/10)) = (3/2)(d − D/6)`, computed without `logTheta_sq`. -/
+example (d D : ℝ) : logTheta sq 2 d D = 3 / 2 * (d - D / 6) := by
+  simp [logTheta, sq, qDeg, ell, Finset.sum_Icc_succ_top]
+  ring
+
+/-! ## The height bound is a genuine constraint -/
+
+/-- At `ℓ = 5`, `C = 0`, `d(P) = 1` the bound reads `deg(q_E) ≤ 10`. -/
+example : Ineq sq 2 0 1 10 := by
+  rw [cor312_sq_iff_heightBound (by norm_num)]; unfold HeightBound ell; norm_num
+example : ¬ Ineq sq 2 0 1 11 := by
+  rw [cor312_sq_iff_heightBound (by norm_num)]; unfold HeightBound ell; norm_num
+
+/-- The `w = 1` inequality at the same data holds for every `D`, e.g. `10⁶`. -/
+example : Ineq one 2 0 1 (10 ^ 6) := by
+  rw [cor312_one_iff (by norm_num)]; norm_num
+
+/-- Boundary: at `ℓ = 3` (`ℓ⋆ = 1`) the factor `1 − 12/(ℓ(ℓ+1))` is `0`, so the
+bound is empty; the argument needs `ℓ ≥ 5`. -/
+example (D : ℝ) : HeightBound 1 0 0 D := by unfold HeightBound ell; norm_num
+
+/-! ## Both readings of the identifications are realisable -/
+
+/-- Identifications that read the Θ-degree exist (scale by `j²`). -/
+example : ReadsThetaDegree (fun j => ⟨max ((j : ℝ) ^ 2) 1, by positivity⟩) ⟨1, one_pos⟩ 1 5 := by
+  intro j hj
+  have : (1 : ℝ) ≤ (j : ℝ) ^ 2 := by
+    have : (1 : ℝ) ≤ j := by exact_mod_cast (Finset.mem_Icc.mp hj).1
+    nlinarith
+  change max ((j : ℝ) ^ 2) 1 * 1 = (j : ℝ) ^ 2 * (1 * 1)
+  rw [max_eq_left this]; ring
+
+/-- Consistent identifications exist. -/
+example : Consistent (fun _ => ⟨1, one_pos⟩) ⟨1, one_pos⟩ 5 := fun _ _ => rfl
+
+/-- At `ℓ⋆ = 1` the two readings coincide (`1² = 1`), so the incompatibility needs `ℓ⋆ ≥ 2`. -/
+example : Consistent (fun _ => ⟨1, one_pos⟩) ⟨1, one_pos⟩ 1 ∧
+    ReadsThetaDegree (fun _ => ⟨1, one_pos⟩) ⟨1, one_pos⟩ 1 1 := by
+  refine ⟨fun _ _ => rfl, fun j hj => ?_⟩
+  obtain rfl : j = 1 := by simp at hj; omega
+  change (1 : ℝ) * 1 = ((1 : ℕ) : ℝ) ^ 2 * (1 * 1); norm_num
+
+/-- The multiradial hypothesis is satisfiable whenever the bound holds (take `S = {logQ}`),
+so it is not self-contradictory; its content is that it holds for every curve. -/
+example {ls : ℕ} (hls : 1 ≤ ls) {C d D : ℝ} (h : HeightBound ls C d D) :
+    MultiradialComparison ls C d D :=
+  ⟨{logQ ls D}, rfl, fun _x hx => hx ▸ (cor312_sq_iff_heightBound hls C d D).mpr h⟩
+
+end Cor312.Tests

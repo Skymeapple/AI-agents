@@ -1,11 +1,15 @@
-# abc ⇒ downstream consequences, formalised in Lean 4
+# abc ⇒ downstream consequences, and the Corollary 3.12 dispute, in Lean 4
+
+Two libraries share one Lake project. `ABCChain` formalises abc ⇒ FLT and
+Fermat–Catalan. `Cor312` formalises the real-number skeleton of IUT III,
+Corollary 3.12 and the Scholze–Stix objection (see the section below).
 
 **This does not formalise Mochizuki's inter-universal Teichmüller (IUT) theory,
 and it does not prove the abc conjecture.** It takes abc as a *hypothesis* and
 machine-checks the classical chain of consequences that IUT, if correct, would
 deliver. The step "IUT ⇒ abc" (IUTch IV, Thm 1.10 / Cor. 2.3 via IUTch III,
 Cor. 3.12) is not formalised here. Its key step, Corollary 3.12, is what
-Scholze and Stix dispute (2018), and no formal statement of it exists.
+Scholze and Stix dispute (2018). `Cor312` formalises only its real-number skeleton.
 
 - **Proved (no `sorry`, no `axiom`, no `native_decide`; only `propext`,
   `Classical.choice`, `Quot.sound`):**
@@ -35,7 +39,10 @@ Scholze and Stix dispute (2018), and no formal statement of it exists.
 | `ABCChain/FLT.lean` | reduction to `gcd(a, b) = 1`, then `cⁿ < K c⁶` |
 | `ABCChain/FermatCatalan.lean` | `ε = 1/84`, using `1/m+1/n+1/k < 1 ⇒ ≤ 41/42` |
 | `ABCChain/Tests.lean` | small values, non-vacuity, exponent boundary, `ε = 0` counterexample, cross-check |
-| `Audit.lean` | `#print axioms` for the main theorems |
+| `Cor312/Statement.lean` | definitions only for the Corollary 3.12 skeleton |
+| `Cor312/Skeleton.lean` | the proofs in the table below |
+| `Cor312/Tests.lean` | numeric checks and satisfiability of both hypotheses |
+| `Audit.lean` | `#print axioms` for the main theorems of both libraries |
 
 ## Design choices
 
@@ -51,6 +58,55 @@ Scholze and Stix dispute (2018), and no formal statement of it exists.
 - The Fermat–Catalan proof follows `fermat_catalan.variants.of_abc` in
   formal-conjectures (Apache-2.0), adapted to these definitions. The `grind` step there
   is replaced by an explicit 343-case split.
+
+## `Cor312`: Corollary 3.12 and the Scholze–Stix objection
+
+**What this is.** Corollary 3.12 claims `−|log(q)| ≤ −|log(Θ)|`, a comparison of
+real numbers. Scholze and Stix (*Why abc is still a conjecture*, 2018) reduce their
+objection to statements about real numbers too: formulas (1.4)–(1.6), and the
+identifications of copies of ℝ in §2.1.8–§2.2. `Cor312` formalises exactly that
+layer and proves what follows from each side's hypotheses.
+
+**What this is not.** It does not formalise Hodge theatres, the Θ-link,
+multiradial representations, (Ind1)–(Ind3) or holomorphic hulls, so it does not
+formalise Corollary 3.12 itself. It cannot decide the dispute: the
+disagreement is over which hypothesis below describes IUT correctly, and
+that question lies outside this model.
+
+| Theorem (`Cor312/Skeleton.lean`) | Statement |
+|---|---|
+| `logTheta_sq`, `logTheta_one` | the closed forms in Scholze–Stix (1.5) and (1.6) are correct: `(ℓ⋆+1)/2·(d − D/6)` and `(ℓ⋆+1)/2·d − D/(2ℓ)` |
+| `cor312_sq_iff_heightBound` | with the `j²` factors, Corollary 3.12 ⇔ `(D/6)(1 − 12/(ℓ(ℓ+1))) ≤ d + 2C/(ℓ⋆+1)`, which is the height bound behind abc |
+| `heightBound_of_multiradial` | Mochizuki's route: a set of admissible values containing `−|log(q)|` and bounded by the `j²` formula gives the bound |
+| `cor312_one_iff`, `no_heightBound_of_cor312_one` | without the `j²` factors the inequality is `0 ≤ (ℓ⋆+1)/2·d + C`, in which `D` does not appear, so no height bound follows ("empty inequality") |
+| `gap_ge`, `cor312_sq_of_blur` | recovering the `j²` version from the `w = 1` version needs a blur of at least `(ℓ⋆)²/3·|log(q)|`; with that much blur the inequality holds for every `D` ("a factor of at least O(ℓ²) rendering the inequality useless") |
+| `strictMono_linear_eq_posScaling` | isomorphisms of ordered 1-dimensional ℝ-vector spaces on ℝ are the positive scalings |
+| `scaling_forced` | reading the `j`-th Θ-degree `j²·deg(q)` forces the identification to be `j²` times the `q`-side one |
+| `not_consistent_and_reads` | for `ℓ⋆ ≥ 2`, no family of identifications is both consistent and reads the Θ-degree |
+| `dichotomy` | consistent identifications ⇒ the empty inequality; identifications that read the Θ-degree ⇒ the height bound, and those identifications are inconsistent |
+
+**Where the dispute sits, in these terms.**
+- *Scholze–Stix:* `Consistent` must hold, because the copies of ℝ are canonically
+  isomorphic. By `dichotomy`, Corollary 3.12 is then empty, and the `j²` reading is
+  incompatible with it.
+- *Mochizuki:* `Consistent` must fail, because the copies must be kept distinct. The
+  comparison goes through `MultiradialComparison` instead.
+- Lean confirms that `MultiradialComparison` for every curve gives the height bound,
+  and that it is satisfiable for any single curve. Whether IUT establishes
+  `−|log(q)| ∈ S` is the unproved step, and it is not formalised. The LANA report
+  (July 2026, eq. (9-1)) proposes a formulation of this step.
+
+**Modelling choices to check.**
+- Scholze–Stix's `≈` is modelled as equality plus an explicit error `C`.
+- The per-place terms are summed first; formula (1.5) is linear in them.
+- The abstract pilot is a single nonzero real `γ`, because the Θ-link identifies the
+  abstract Θ-pilot with the abstract `q`-pilot.
+- `Tests.lean` checks the following:
+  - (1.5) by direct computation at `ℓ = 5`;
+  - the bound is a real constraint: `deg(q_E) = 10` passes and `11` fails at `ℓ = 5, d = 1`;
+  - `ℓ = 3` is degenerate;
+  - at `ℓ⋆ = 1` the two readings coincide;
+  - both hypotheses are satisfiable.
 
 ## Build
 

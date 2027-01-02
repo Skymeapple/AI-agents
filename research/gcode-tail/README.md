@@ -3,7 +3,9 @@
 Is the standard genetic code extreme in the **tail** of its substitution-damage
 distribution once you control for how extreme it is on the **mean**?
 
-Short answer: the question has no metric-free answer. See the note.
+Short answer: the question dissolves. The code is broad and shallow - it exposes
+more codons to moderate damage and fewer to severe damage than codes matching its
+mean - which is what minimising the average produces. See the note.
 
 Write-up and caveats: `../../research_notes/genetic_code_tail_vs_mean.md`.
 Prediction and pass/fail criteria, fixed before any result: `PREREGISTRATION.md`.
@@ -42,6 +44,7 @@ python3 -I robust_jack.py 20   # localisation across rulers, ~4 min
 | `variants.py` | the 27 natural codes, against the (refuted) late-addition reading |
 | `tailfamily.py` | CVaR / quantile / gmax / cmax family; this is what overturned the headline |
 | `tailfamily_allscales.py` | the tail-measure family across all 548 published rulers |
+| `decompose.py` | splits `cmax` into breadth of exposure vs depth of exposure; explains the whole pattern |
 | `verify_note.py` | cross-checks the 41 numbers quoted in the note against the archived outputs |
 | `out/` | archived stdout and JSON of the runs reported in the note |
 

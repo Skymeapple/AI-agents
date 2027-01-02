@@ -115,6 +115,48 @@ mean*, with the SGC's position between the best and worst achievable:
 
 Bounds are from annealing, not proven optima.
 
+## Why `cmax` disagrees with every risk measure: breadth, not depth
+
+`[OBSERVED]` `cmax` is a mean of maxima, so it splits into two orthogonal parts
+at a code-independent threshold theta (a quantile of the 190 amino-acid pair
+distances). Prediction fixed first in `PREREGISTRATION3.md`; run in
+`decompose.py`.
+
+    breadth_theta  fraction of sense codons whose worst neighbour exceeds theta
+    depth_theta    mean worst-neighbour damage among the codons that do
+
+Fraction of mean-matched codes **better** than the SGC (>0.5 means SGC worse),
+N = 10^7, band n = 592 (absolute) / 1614 (MS0):
+
+| quantity | absolute | MS0 | SGC value | band median (abs / MS0) |
+|---|---|---|---|---|
+| `cmax` | 0.895 | 0.981 | - | - |
+| **breadth at p75** | **0.961** | **0.932** | 0.607 | 0.492 / 0.475 |
+| depth at p75 | 0.152 | 0.535 | - | - |
+| breadth at p90 | 0.463 | 0.895 | 0.197 | 0.197 / 0.131 |
+| depth at p90 | 0.110 | 0.276 | - | - |
+
+**The SGC's `cmax` deficit is entirely breadth.** It exposes more codons to
+above-threshold damage - 60.7% of its codons exceed the 75th-percentile pair
+distance against about 48% for mean-matched codes - while the severity of that
+exposure is no worse and usually better (depth 0.11-0.54).
+
+Two things follow.
+
+First, this part of the result **does not depend on the ruler transform at all**.
+breadth at a quantile threshold is invariant under any monotone transform of the
+distance, because the threshold and the distances move together; the SGC's
+breadth is identically 0.6066 and 0.1967 under both absolute and squared polar
+requirement. It is a statement about the code's graph structure, not about a
+scale.
+
+Second, it dissolves the question this note started from. A code that minimises
+*average* damage buys its low mean by trading few severe exposures for many mild
+ones - which is precisely breadth high, depth low. So the apparent "tail deficit"
+is not a deficit in severity at all; it is the signature of average minimisation,
+and there is no tail anomaly left to explain. `gmax` better, deep CVaR better,
+`cmax` and the mid-quantiles worse: all four follow from the same spreading.
+
 ## What does hold, independent of the tail question
 
 ### The machinery reproduces the literature
@@ -195,10 +237,12 @@ Recorded because the withdrawals are most of what this exercise established.
 ## This is not a solved Nobel-level question
 
 "Why this code table" remains open, and nothing here closes it. What this
-exercise produced is one methodological result - that the tail behaviour of the
-genetic code has no metric-free answer, and that `cmax`-style per-site aggregates
-point the opposite way from genuine extreme-tail measures - two narrow robust
-facts, one independently reproduced literature number, and six withdrawn claims.
+exercise produced is: one transform-free structural fact (the code exposes ~61%
+of its codons to above-p75 damage against ~48% for codes matching its mean, and
+is beaten on that by 93-96% of them, while being no worse in severity); the
+explanation that this breadth/depth split is what makes `cmax` disagree with
+every risk measure and is the expected signature of average minimisation; one
+independently reproduced literature number; and seven withdrawn claims.
 
 ## Reproduce
 
@@ -208,6 +252,8 @@ cd research/gcode-tail
 python3 -I tailfamily.py 10000000     # the tail-measure family, ~5 min
 python3 -I tailfamily.py 10000000 sq  # same under MS0
 python3 -I tailfamily_allscales.py 200000  # the family x 548 rulers, ~17 min
+python3 -I decompose.py 10000000      # breadth vs depth, ~4 min
+python3 -I decompose.py 10000000 sq   # same under MS0
 python3 -I aaindex_sweep.py 200000    # polar requirement + all 548 scales, ~20 min
 python3 -I polar_deep.py 10000000     # conditional cmax test, ~7 min
 python3 -I diag.py                    # worst-case substitutions

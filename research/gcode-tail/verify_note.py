@@ -30,6 +30,18 @@ for tag, exp in [("abs", {"gmax": 0.069, "CVaR99": 0.142, "cmax": 0.8953, "Q90":
     for k, v in exp.items():
         chk(f"tailfamily[{tag}].{k}", v, d[k]["frac_better"])
 
+for tag, exp in [("abs", {"cmax": 0.8953, "breadth75": 0.9611, "depth75": 0.1520,
+                          "breadth90": 0.4628, "depth90": 0.1102}),
+                 ("sq", {"cmax": 0.9808, "breadth75": 0.9318, "depth75": 0.5353,
+                         "breadth90": 0.8947, "depth90": 0.2761})]:
+    d = json.load(open(f"out/decompose_{tag}.json"))["quantities"]
+    for k, v in exp.items():
+        chk(f"decompose[{tag}].{k}", v, d[k]["frac_better"])
+for tag in ("abs", "sq"):
+    d = json.load(open(f"out/decompose_{tag}.json"))["quantities"]
+    chk(f"decompose[{tag}] SGC breadth75", 0.6066, d["breadth75"]["sgc"], 1e-3)
+    chk(f"decompose[{tag}] SGC breadth90", 0.1967, d["breadth90"]["sgc"], 1e-3)
+
 rows = [r for r in json.load(open("out/tailfamily_allscales.json")) if "frac_better" in r]
 sub01 = [r for r in rows if r["mean_rank"] < 0.01]
 for k, (a, b) in {"cmax": (82, 92), "CVaR90": (68, 71), "CVaR75": (68, 68),

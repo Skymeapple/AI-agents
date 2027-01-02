@@ -21,6 +21,7 @@ python3 -I aaindex_sweep.py 200000   # polar requirement + all 548 scales, ~20 m
 python3 -I polar_deep.py 10000000    # conditional test on polar requirement, ~7 min
 python3 -I polar_deep.py 10000000 sq # same, MS0 as Haig & Hurst
 python3 -I variants.py 30             # the 27 natural codes
+python3 -I verify_note.py              # check the note against out/, seconds
 python3 -I diag.py        # headline numbers, N=1e6, seeded, ~3 min
 python3 -I run2.py 50000 200000   # full grid: 3 nulls x 4 metrics + controls
 python3 -I jackknife.py   # leave-one-amino-acid-out robustness
@@ -40,7 +41,9 @@ python3 -I robust_jack.py 20   # localisation across rulers, ~4 min
 | `polar_deep.py` | two-pass conditional test on polar requirement at N=1e7, where the band is too sparse at 2e5 |
 | `variants.py` | the 27 natural codes, against the (refuted) late-addition reading |
 | `tailfamily.py` | CVaR / quantile / gmax / cmax family; this is what overturned the headline |
-| `out/` | archived stdout of the runs reported in the note |
+| `tailfamily_allscales.py` | the tail-measure family across all 548 published rulers |
+| `verify_note.py` | cross-checks the 41 numbers quoted in the note against the archived outputs |
+| `out/` | archived stdout and JSON of the runs reported in the note |
 
 Every input carries provenance; see the module docstring of `gcode.py`. PAM,
 BLOSUM, GONNET, DAYHOFF, BENNER and the GENETIC matrix are excluded as circular

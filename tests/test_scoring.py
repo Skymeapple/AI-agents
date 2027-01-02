@@ -77,6 +77,18 @@ def test_growing_track_beats_shrinking_track_on_momentum():
     assert scorer._momentum(growing).value > scorer._momentum(shrinking).value
 
 
+def test_acceleration_compares_recent_output_with_the_annual_mean():
+    # 2 + 4 + 12 works over three years is a mean of 6; the 12 from June 2026
+    # are the only ones inside the last 12 months, so the ratio is 2.
+    rising = make_track("rising", years=((2024, 2), (2025, 4), (2026, 12)))
+    steady = make_track("steady", years=((2024, 6), (2025, 6), (2026, 6)))
+    fast = scorer_for(rising)._acceleration(rising)
+    flat = scorer_for(steady)._acceleration(steady)
+    assert "historical mean 6.0/year (ratio 2.00)" in fast.provenance.detail
+    assert "historical mean 6.0/year (ratio 1.00)" in flat.provenance.detail
+    assert fast.value > 0.5 > flat.value
+
+
 def test_impact_is_measured_not_imputed_when_citations_are_missing():
     track = make_track(citations=None)
     part = scorer_for(track)._impact(track)

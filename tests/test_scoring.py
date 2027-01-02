@@ -77,6 +77,18 @@ def test_growing_track_beats_shrinking_track_on_momentum():
     assert scorer._momentum(growing).value > scorer._momentum(shrinking).value
 
 
+def test_acceleration_is_last_twelve_months_over_the_mean_year():
+    # Works are dated 1 June, so as of 2026-09-18 only the six from 2026 fall in
+    # the last 12 months. Mean year = (2 + 4 + 6) / 3 = 4, so ratio = 6 / 4 = 1.5
+    # and score = 1 / (1 + exp(-2.0 * (1.5 - 1.2))) = 0.645656.
+    track = make_track(years=((2024, 2), (2025, 4), (2026, 6)))
+    part = scorer_for(track)._acceleration(track)
+    assert part.value == pytest.approx(0.645656, abs=1e-6)
+    assert part.grade is Grade.OBSERVED
+    assert "6 works in the last 12 months" in part.provenance.detail
+    assert "mean 4.0/year (ratio 1.50)" in part.provenance.detail
+
+
 def test_impact_is_measured_not_imputed_when_citations_are_missing():
     track = make_track(citations=None)
     part = scorer_for(track)._impact(track)

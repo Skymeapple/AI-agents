@@ -17,6 +17,7 @@
 2. 在该稳态，通道系数之比 q_j = r_j^D / r_j^L 落在 [1, ρⁿ]，ρ = y/x。
    这就是“自催化级数不超过 n”。它不要求特定的速率定律，也允许对映选择性不完全：
    系数为 k[X]ⁿ + k′[X̄]ⁿ（k ≥ k′）时自动成立。
+   至少有一条通道系数非零。
 3. 可以有成对反应 L + D ⇌ 非手性产物（拮抗），它对两者的净消耗 M 相同。
 
 于是任何非外消旋稳态必属下列两种情形之一。
@@ -90,7 +91,28 @@ N_D > 0。两者都矛盾。所以 P_L > 0，N_L = P_L + |M| > 0，K_min < x。
 - 情形 II 的动力学，n = 1、2、3，初始偏差 1e-6：驱动力为阈值的 0.97 倍时回到外消旋；
   1.10 倍时自发放大，终态达到理论上限的约 99%。
 
-数值检验不能代替证明。证明未经他人核对，也没有形式化。
+数值检验不能代替证明。
+
+## Lean 4 形式化
+
+`lean/Homochirality.lean` 在 Lean 4.37.1 和 Mathlib v4.37.1 下编译通过，没有 `sorry`；
+`#print axioms` 只列出标准公理 `propext`、`Classical.choice`、`Quot.sound`。
+
+| 定理 | 内容 |
+|---|---|
+| `caseI`、`caseI_threshold` | 情形 I 的界；n > 1 且 𝒜₁ > 4 artanh(1/n) |
+| `caseII`、`caseII_threshold` | 情形 II 的界（严格不等）；n > 0 且 𝒜₂ > 2 ln(1+1/n) |
+| `caseI_sharp` | 任给 0 < Λ < 𝒜₁，存在两通道稳态使等号成立 |
+| `caseII_sharp` | 高于界的每个 𝒜₂ 都能由一条通道加一个成对反应实现 |
+| `leaky_order` | 系数 k[X]ⁿ + k′[X̄]ⁿ（0 ≤ k′ ≤ k，n ≥ 0）满足假设 2 |
+
+Lean 中的证明比上文短：不分拆 P、N，而是找一个 t，使每条通道都满足 r^D(K−y) ≤ t·r^L(K−x)，再求和。
+两条紧性定理也说明假设不是空的。
+
+复查方法：在 Mathlib v4.37.1 的检出目录里运行 `lake exe cache get`，
+再运行 `lake env lean <本仓库>/research/homochirality/lean/Homochirality.lean`。仓库的 CI 不跑这一步。
+
+Lean 保证的是“假设推出结论”。假设 1–3 是否适合某个真实化学体系，以及稳态是否稳定，不在其内。
 
 ## 哪些是已知的，哪些可能是新的
 
@@ -106,8 +128,20 @@ N_D > 0。两者都矛盾。所以 P_L > 0，N_L = P_L + |M| > 0，K_min < x。
 - 形如 tanh(𝒜/4) 的响应上限：Owen, Gingrich, Horowitz，
   [PRX 10, 011066](https://arxiv.org/abs/1905.07449)。情形 I 的阈值很可能与之同源。
 
-在有限的检索（数次网页搜索）中没有找到的：把级数 n、ee 和亲和势联系起来的两条闭式界，
-以及它们对任意多通道和不完全选择性成立的证明。这不等于确认首创；投稿前需要系统查新。
+- 维持 ee 所需的最小功率 kRTc·ee·ln((1+ee)/(1−ee))：Plasson, Brandenburg 2010，
+  [Homochirality and the Need for Energy](https://doi.org/10.1007/s11084-009-9181-6)。
+  其中每次消旋耗散的自由能正是 RT·Λ，所以上文“高 ee 时趋于 RT·Λ”**也不是新结论**。
+- 流动反应器中连续级数 n 的对称破缺与熵产生（数值）：
+  [PCCP 2020, 22, 14013](https://pubs.rsc.org/cp/article/22/25/14013/679765/Spontaneous-mirror-symmetry-breaking-an-entropy)。
+- 复制子选择的亲和势下界（相邻问题）：Kolchinsky，[arXiv:2112.02809](https://arxiv.org/abs/2112.02809)。
+
+没有找到先例的：把级数 n、ee 和亲和势联系起来的两条闭式界，
+以及它们对任意多通道和不完全选择性成立的证明与紧性。
+
+查新范围（2027-01-02）：11 次 Tavily 网页搜索；OpenAlex 4 组关键词各看前 12 条；
+OpenAlex 所列引用上述 PRL 与 Thermodynamic Space 两篇的文献，只看了标题。
+没有查 Web of Science、SciFinder、专利和非英文文献，多数论文也没有读全文。
+所以结论是“未找到”，不是“首创”。
 
 ## 局限
 

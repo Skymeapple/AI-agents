@@ -57,25 +57,29 @@
 |---|---|
 | 有内容的段落（含第一个段名之前的主程序代码） | 654 |
 | 除固定的一串外部操作外没有可比内容 | 66 |
-| 从头到尾可读 | 295，其中 243 个含外部步骤 |
-| 与 cobc 对跑 | 39,598 次运行，途经 53,445 个外部步骤，零分歧 |
-| 首次得证（`claude-haiku-5-5`，无笔记） | 258（87%） |
-| 两次修复后得证 | 285（97%），其余 10 个：8 个未决，2 个 Java 超出可读范围 |
-| 得证译文在 cobc 与 JVM 上实跑，每个最多 150 次 | 285 个，零分歧 |
-| 模型费用 | 2.37 美元（全部切片合计） |
+| 从头到尾可读 | 349，其中 286 个含外部步骤 |
+| 与 cobc 对跑 | 47,018 次运行，途经 60,962 个外部步骤，零分歧 |
+| 首次得证（`claude-haiku-5-5`，无笔记） | 308（88%） |
+| 两次修复后得证 | 341（98%），其余 8 个：6 个未决，1 个最后一次被反证，1 个 Java 超出可读范围 |
+| 得证译文在 cobc 与 JVM 上实跑，每个最多 150 次 | 341 个，零分歧 |
+| 模型费用 | 2.80 美元（全部切片合计） |
 
 读这些数字要注意：
 
 - 段落多数简单，以 MOVE、IF 和检查返回码为主。高得证率说明这类代码容易，
-  不说明困难程序的可证率提高了。未得证的 10 个多数是求解超时，
+  不说明困难程序的可证率提高了。未得证的 8 个多数是求解超时，
   机器负载高时超时会更多。
-- 含外部循环（读到文件尾为止之类）的段落有 15 个，13 个得证，结论对任意循环次数成立，
-  其中 4 个是批处理程序的主循环。最大的一个（CBACT04C 计息主循环）未决。
+- 含外部循环（读到文件尾为止之类）的段落有 15 个，14 个得证，结论对任意循环次数成立，
+  其中 5 个是批处理程序的主循环。余下的一个（CBACT04C 计息主循环）未决。
+- 补上 `FUNCTION`（TRIM、UPPER-CASE、LOWER-CASE、LENGTH、CURRENT-DATE）和 `STRING` 之后，
+  可读段落由 295 增至 349。新增的 54 个里 49 个得证；原来未得证的 10 个里 8 个得证，
+  靠的是按文本的首尾位置分情况证明。COTRTUPC 的 1000-PROCESS-INPUTS 原来得证，
+  现在没有：它调用的一段过去读不懂，只算外部步骤，如今并入了证明。
 - 每个段落单独证明。被调段落若自己做外部操作，或用了读不懂的语法，在调用者的证明里
   也只是一个外部步骤，要靠它自己的证明。**所有段落都得证才等于整个程序得证**，见下一节。
 - 切片不比较 DISPLAY 的输出；整个程序的证明比较。
 
-不可读的主要原因：`FUNCTION`、`STRING`、`INSPECT`，编辑型 PICTURE，没有随附抄本的 CICS、MQ 字段，
+不可读的主要原因：`NUMVAL` 等其他 `FUNCTION`、`INSPECT`，编辑型 PICTURE，向后的 GO TO，没有随附抄本的 CICS、MQ 字段，
 OCCURS DEPENDING ON。明细见 [results/carddemo.json](results/carddemo.json)。
 
 ### 四个批处理程序完整得证
@@ -196,18 +200,19 @@ python -m provelift.analyze
 ## 局限
 
 - **子集仍有限。** 支持：文本与组项、限定名、COMP、COMP-3、固定长度 OCCURS、REDEFINES、
-  引用修改、88 级、PERFORM THRU、向前的 GO TO、EXIT、INITIALIZE、DIVIDE REMAINDER、缩写条件。
-  不支持：FUNCTION、STRING、INSPECT、编辑型 PICTURE、向后的 GO TO、OCCURS DEPENDING ON、
+  引用修改、88 级、PERFORM THRU、向前的 GO TO、EXIT、INITIALIZE、DIVIDE REMAINDER、缩写条件、
+  STRING，FUNCTION 中的 TRIM、UPPER-CASE、LOWER-CASE、LENGTH（CURRENT-DATE 作为外部步骤）。
+  不支持：其余 FUNCTION、UNSTRING、INSPECT、编辑型 PICTURE、向后的 GO TO、OCCURS DEPENDING ON、
   按字节查看 COMP-3、HANDLE CONDITION 之类会跳转的处理程序。
 - **“已证明”有前提。** COBOL 本身没有确定结果的输入（下标越界、数字字段里不是数字等）
   不在证明范围内。DISPLAY 的输出只在整个程序的证明里比较。判决会列出用到的前提。
 - **外部步骤本身不在证明内。** Java 一侧的文件、数据库、屏幕代码是否与原来等价，需要另外测试。
   切片没有列出的状态（例如文件读到哪里）归入“相同的历史”。
-- Java 一侧可以读出一个字节的数值，但不能反过来由数值造出字符，所以把数字写成 COMP 字节的段落
-  可读而证不了（CBEXPORT 有两个）。
 - 外部操作若把超出 PICTURE 的值放进 COMP 字段，不在证明范围内。
 - **语料是另一个模型写的**，不是企业生产代码；训练与测试来自同一份写作说明。
-- **基准是 GnuCOBOL**，不是 IBM 大型机，后者的中间精度规则不同。
+- **基准是 GnuCOBOL**，不是 IBM 大型机，后者的中间精度规则不同。GnuCOBOL 自身也有差别：
+  `FUNCTION LENGTH(B(1:1))` 在 3.1.2 里是 1，在 3.2 里是整个 B 的长度，检查器因此拒绝这种写法。
+  README 里的对跑用 3.1.2，CI 用 3.2。
 - 检查器本身没有被形式化证明，它的可信度来自与真实编译器对跑。
 - “未决”不等于正确：104 个未决译文实跑后有 1 个确实出错。
 - 求解有时间限制，换一台机器，少数结果可能在 `proved` 与 `unknown` 之间变化。
@@ -217,7 +222,7 @@ python -m provelift.analyze
 
 ## 下一步，按预期收益排序
 
-1. 补 `FUNCTION`（TRIM、UPPER-CASE、CURRENT-DATE 占多数）、`STRING`、`INSPECT` 和编辑型 PICTURE。
+1. 补编辑型 PICTURE、`INSPECT`、`NUMVAL`，以及向后的 GO TO。
 2. 完整证明会写文件的批处理程序（CBTRN02C 过账、CBACT04C 计息），并支持 WRITE、REWRITE。
 3. 提高可证率：按月循环的复利、乘积与除法嵌套、上千字节的记录比较。
 4. 换成企业生产代码和 IBM 编译器重做校准。

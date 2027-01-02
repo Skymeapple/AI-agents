@@ -111,3 +111,8 @@ proofs and all 170 refutations stand.
 Text inputs then became all 256 byte values instead of printable ASCII, LOW-VALUE
 and HIGH-VALUE, and the prompt says so. Checked again with that version, all 156
 proofs and all 170 refutations stand.
+
+FUNCTION (TRIM, UPPER-CASE, LOWER-CASE, LENGTH) and STRING were added next, with
+a further way to prove terms about text. The prompt describes them only for a
+program that uses them, which none of the experiment's does. Checked again with
+that version, all 156 proofs and all 170 refutations stand.
